@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { CheckItem, CheckList, Dot } from "@/components/common"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
+import { FormGrid, FormPage } from "@/components/common/FormPage"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -41,7 +41,8 @@ export function NewBroadcastForm({
   const chosen = basis === "marketing" ? picked : []
   const incomplete = triggered && basis === "marketing" && chosen.length === 0
   return (
-    <FormCard
+    <FormPage
+      inline
       title={triggered ? <Trans>New triggered e-mail</Trans> : <Trans>New broadcast</Trans>}
       description={
         triggered ? (
@@ -87,7 +88,6 @@ export function NewBroadcastForm({
             required
             placeholder={triggered ? t`Welcome mail` : t`October newsletter`}
             onChange={(e) => setName(e.target.value)}
-            className="h-9"
             data-testid="new-broadcast-name"
           />
           <FieldDescription>
@@ -106,7 +106,7 @@ export function NewBroadcastForm({
               <SelectContent>
                 {inboxes.map((i) => (
                   <SelectItem key={i.id} value={i.id}>
-                    <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-[3px]" />
+                    <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-mark" />
                     {i.name}
                   </SelectItem>
                 ))}
@@ -148,6 +148,6 @@ export function NewBroadcastForm({
           )}
         </>
       )}
-    </FormCard>
+    </FormPage>
   )
 }

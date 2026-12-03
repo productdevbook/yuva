@@ -30,7 +30,7 @@ import { keys, type ConversationFilters } from "@/lib/keys"
 type ConversationPage = { items: ConversationListItem[]; next_cursor?: string }
 type Lists = InfiniteData<ConversationPage, string | undefined>
 type MessagePage = { items: Message[]; next_cursor?: string }
-export type Messages = InfiniteData<MessagePage, string | undefined>
+type Messages = InfiniteData<MessagePage, string | undefined>
 
 type Event = Exclude<RealtimeMessage, { type: "ready" } | { type: "resync_required" }>
 export type LiveEvent = Event extends infer E

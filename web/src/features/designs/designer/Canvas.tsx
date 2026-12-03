@@ -17,15 +17,7 @@ import { createPortal } from "react-dom"
 
 import { Button } from "@/components/ui/button"
 import { textOn } from "@/features/designs/colors"
-import {
-  childContainers,
-  containerOf,
-  footerInEnglish,
-  ROOT,
-  versions,
-  type Block,
-  type BlockOf,
-} from "@/features/designs/doc"
+import { containerOf, footerInEnglish, ROOT, versions, type Block, type BlockOf } from "@/features/designs/doc"
 import { useDesigner } from "@/features/designs/designer/context"
 import { RichEditor } from "@/features/designs/designer/editor"
 import { BlockIcon } from "@/features/designs/designer/icons"
@@ -50,7 +42,7 @@ const HEADING = {
 } as const
 
 const richClass =
-  "[&_p]:my-0 [&_p+p]:mt-[0.9em] [&_ul]:my-[0.6em] [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:my-[0.6em] [&_ol]:list-decimal [&_ol]:ps-6 [&_li_p]:my-0 [&_a]:text-(--email-link) [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-black/6 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]"
+  "[&_p]:my-0 [&_p+p]:mt-para [&_ul]:my-list-gap [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:my-list-gap [&_ol]:list-decimal [&_ol]:ps-6 [&_li_p]:my-0 [&_a]:text-(--email-link) [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-black/6 [&_code]:px-1 [&_code]:font-mono [&_code]:text-code"
 
 function defaultPadding(b: Block, nested: boolean): [number, number, number, number] {
   const x = nested ? 0 : 24
@@ -85,7 +77,7 @@ function Indicator({ show }: { show: boolean }) {
   if (!show) return null
   return (
     <div className="pointer-events-none relative z-20 h-0" aria-hidden>
-      <div className="absolute inset-x-1 -top-[2px] h-[3px] rounded-full bg-brand shadow-[0_0_0_2px_white]" />
+      <div className="absolute inset-x-1 -top-0.5 h-0.75 rounded-full bg-brand ring-2 ring-background" />
     </div>
   )
 }
@@ -140,7 +132,7 @@ function Tools({ block, container, index, count }: { block: Block; container: st
   return (
     <div className="flex items-center gap-px phone:hidden" data-container={container}>
       <Button
-        variant="ghost"
+        variant="plain"
         size="icon-xs"
         aria-label={t`Move up`}
         disabled={index === 0}
@@ -149,7 +141,7 @@ function Tools({ block, container, index, count }: { block: Block; container: st
         <ArrowUpIcon />
       </Button>
       <Button
-        variant="ghost"
+        variant="plain"
         size="icon-xs"
         aria-label={t`Move down`}
         disabled={index === count - 1}
@@ -158,7 +150,7 @@ function Tools({ block, container, index, count }: { block: Block; container: st
         <ArrowDownIcon />
       </Button>
       <Button
-        variant="ghost"
+        variant="plain"
         size="icon-xs"
         aria-label={t`Duplicate`}
         onClick={stop(() => duplicate(block.id))}
@@ -167,10 +159,9 @@ function Tools({ block, container, index, count }: { block: Block; container: st
         <CopyIcon />
       </Button>
       <Button
-        variant="ghost"
+        variant="plain-bad"
         size="icon-xs"
         aria-label={t`Delete`}
-        className="hover:text-destructive"
         onClick={stop(() => remove(block.id))}
         data-testid="block-delete"
       >
@@ -219,7 +210,7 @@ function BlockView({
         setDropRef(el)
       }}
       className={cn(
-        "relative outline-offset-[-1px] transition-[outline-color,opacity]",
+        "relative -outline-offset-1 transition-all",
         selected
           ? "z-10 outline-2 outline-brand"
           : errors.length
@@ -246,7 +237,7 @@ function BlockView({
         <div
           data-tag
           className={cn(
-            "absolute -top-3.5 start-1.5 z-30 items-center gap-0.5 rounded-full py-0.5 ps-0.5 pe-2 font-sans text-[11px] leading-4 font-medium shadow-sm",
+            "absolute -top-3.5 start-1.5 z-30 items-center gap-0.5 rounded-full py-0.5 ps-0.5 pe-2 font-sans text-tiny leading-4 font-medium shadow-sm",
             errors.length > 0 ? "flex bg-destructive text-white" : "hidden bg-card text-muted-foreground"
           )}
         >
@@ -301,7 +292,7 @@ function BlockView({
         <span className="absolute top-1 end-1.5 z-20 flex gap-1">
           {untranslated && (
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-warning px-2 py-0.5 font-sans text-[11px] leading-4 font-medium text-white shadow-sm"
+              className="inline-flex items-center gap-1 rounded-full bg-warn px-2 py-0.5 font-sans text-tiny leading-4 font-medium text-white shadow-sm"
               data-testid="untranslated-tag"
             >
               <LanguagesIcon className="size-3" />
@@ -310,7 +301,7 @@ function BlockView({
           )}
           {hiddenHere && (
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-0.5 font-sans text-[11px] leading-4 font-medium text-muted-foreground shadow-sm"
+              className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-0.5 font-sans text-tiny leading-4 font-medium text-muted-foreground shadow-sm"
               data-testid="hidden-tag"
             >
               <EyeOffIcon className="size-3" />
@@ -568,10 +559,7 @@ function SpacerBody({ block }: { block: BlockOf<"spacer"> }) {
   const { selected } = useDesigner()
   return (
     <div
-      className={cn(
-        "grid place-items-center font-sans text-[11px] text-black/40",
-        selected === block.id && "bg-[repeating-linear-gradient(45deg,rgb(0_0_0/0.04)_0_6px,transparent_6px_12px)]"
-      )}
+      className={cn("grid place-items-center font-sans text-tiny text-black/40", selected === block.id && "bg-hatch")}
       style={{ height: block.height }}
     >
       {selected === block.id && `${block.height}px`}
@@ -584,7 +572,7 @@ function SocialIcon({ network, color }: { network: string; color: string }) {
   const file = color === "light" ? "light" : "dark"
   if (failed)
     return (
-      <span className="grid size-6 place-items-center rounded-full bg-black/10 font-sans text-[10px] font-semibold uppercase">
+      <span className="grid size-6 place-items-center rounded-full bg-black/10 font-sans text-mini font-semibold uppercase">
         {network.slice(0, 2)}
       </span>
     )
@@ -612,7 +600,7 @@ function SocialBody({ block }: { block: BlockOf<"social"> }) {
     >
       {block.items.map((it, i) =>
         block.style === "text" ? (
-          <span key={i} className="text-[14px] underline underline-offset-2" style={{ color: d.view.colors.link }}>
+          <span key={i} className="text-body underline underline-offset-2" style={{ color: d.view.colors.link }}>
             {names[it.network]}
           </span>
         ) : (
@@ -640,7 +628,7 @@ export function RequiredFooter() {
           preference links.
         </Trans>
         {english && (
-          <span className="mt-1 block text-warning" data-testid="footer-english">
+          <span className="mt-1 block text-warn" data-testid="footer-english">
             <Trans>This version gets it in English: Yuva has no footer words in its language.</Trans>
           </span>
         )}
@@ -667,8 +655,4 @@ export function EmptyCanvas() {
       <Trans>Drag a block here, or pick one from the list.</Trans>
     </div>
   )
-}
-
-export function hasChildren(b: Block) {
-  return childContainers(b).length > 0
 }

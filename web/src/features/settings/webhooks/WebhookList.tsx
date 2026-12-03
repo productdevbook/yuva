@@ -1,18 +1,25 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { PauseIcon, Trash2Icon, WebhookIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
 import { ErrorLine } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyRow, EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { formatRelative } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Card, EmptyRow, headButton, LinkRow, ProductTag, Rows, Section } from "@/features/settings/ui"
+import { SettingsList } from "@/components/common/SettingsGroup"
+import { Section } from "@/components/common/FormParts"
+import { ProductTag } from "@/components/common/ProductTag"
 import { EndpointStatus } from "@/features/settings/webhooks/parts"
 import { useWebhooks } from "@/features/settings/webhooks/queries"
 import { SignatureHint } from "@/features/settings/webhooks/SignatureHint"
 import { WebhookForm, WebhookSecret, type CreatedEndpoint } from "@/features/settings/webhooks/WebhookForm"
+import { useSelection } from "@/hooks/use-selection"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { api, unwrap, type WebhookEndpoint } from "@/lib/api"
@@ -25,7 +32,7 @@ function Dot({ e }: { e: WebhookEndpoint }) {
       aria-hidden
       className={cn(
         "size-2.5 shrink-0 rounded-full",
-        !e.enabled ? (e.disabled_reason ? "bg-destructive" : "bg-input") : e.failing_since ? "bg-warning" : "bg-success"
+        !e.enabled ? (e.disabled_reason ? "bg-bad" : "bg-input") : e.failing_since ? "bg-warn" : "bg-ok"
       )}
     />
   )
@@ -46,13 +53,10 @@ function LastDelivery({ e }: { e: WebhookEndpoint }) {
   const { i18n } = useLingui()
   const last = useLastDelivery(e.id).data
   return (
-    <span
-      className="w-52 shrink-0 truncate text-caption text-muted-foreground max-lg:hidden"
-      data-testid="webhook-last"
-    >
+    <span className="max-lg:hidden" data-testid="webhook-last">
       {last ? (
         <>
-          <span className={last.state === "failed" ? "text-destructive" : undefined}>{last.event_type}</span>
+          <span className={last.state === "failed" ? "text-bad" : undefined}>{last.event_type}</span>
           {" · "}
           {formatRelative(last.created_at, i18n.locale)}
         </>
@@ -65,101 +69,133 @@ function LastDelivery({ e }: { e: WebhookEndpoint }) {
   )
 }
 
-export function WebhookTable({ onAdd }: { onAdd?: () => void }) {
-  const { canManage } = useSession()
+export function WebhookTable() {
+  const { t } = useLingui()
+  const qc = useQueryClient()
+  const { workspaceId: ws, canManage } = useSession()
   const inboxes = useInboxes().data ?? []
   const list = useWebhooks(undefined)
+  const rows = list.data ?? []
+  const selection = useSelection(rows.map((e) => e.id))
   if (!canManage) return null
+  const refresh = () => void qc.invalidateQueries({ queryKey: keys.webhooks(ws) })
   return (
     <>
-      <p className="text-muted-foreground">
-        <Trans>
-          Signed HTTP calls to your backend for conversations, messages and feedback. Each endpoint can listen to one
-          product or to all.
-        </Trans>
-      </p>
-      {list.data && list.data.length === 0 ? (
-        <EmptyBox
+      {list.isPending ? (
+        <SettingsList>
+          <ListSkeleton rows={3} />
+        </SettingsList>
+      ) : rows.length === 0 ? (
+        <EmptyView
+          icon={<WebhookIcon aria-hidden className="size-6 text-faint" />}
           title={<Trans>No endpoints yet</Trans>}
+          text={<Trans>Add an address on your server and pick the events Yuva should tell it about.</Trans>}
           testId="webhooks-empty"
-          actions={
-            onAdd && (
-              <Button className={headButton.primary} onClick={onAdd}>
-                <Trans>Add endpoint</Trans>
-              </Button>
-            )
-          }
-        >
-          <Trans>Add an address on your server and pick the events Yuva should tell it about.</Trans>
-        </EmptyBox>
+        />
       ) : (
-        <section className="overflow-hidden rounded-xl border bg-card">
-          {list.isPending ? (
-            <Skeleton className="m-4 h-10" />
-          ) : (
-            <ul>
-              {(list.data ?? []).map((e) => {
-                const inbox = e.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
-                const count = e.events.length
-                const status = !e.enabled
-                  ? e.disabled_reason
-                    ? "disabled"
-                    : "off"
-                  : e.failing_since
-                    ? "failing"
-                    : "on"
-                return (
-                  <li key={e.id} className="flex items-center gap-3 border-b px-4 py-[11px] last:border-b-0">
-                    <Dot e={e} />
-                    <Link
-                      to={`/settings/webhooks/${e.id}`}
-                      className="flex min-w-0 flex-1 flex-col leading-[1.3] outline-none focus-visible:underline"
-                      data-testid="webhook-row"
-                      data-status={status}
-                    >
-                      <span className="truncate font-mono text-[13px]" dir="ltr">
-                        {e.url}
-                      </span>
-                      <span className="truncate text-caption text-faint">
-                        {e.description && <>{e.description} · </>}
-                        {count === 1 ? <Trans>1 event</Trans> : <Trans>{count} events</Trans>}
-                        {status === "disabled" && (
-                          <span className="text-destructive">
-                            {" · "}
-                            <Trans>Turned off by Yuva</Trans>
-                          </span>
-                        )}
-                        {status === "failing" && (
-                          <span className="text-warning">
-                            {" · "}
-                            <Trans>Failing</Trans>
-                          </span>
-                        )}
-                      </span>
-                    </Link>
-                    {inbox ? (
+        <section aria-label={t`Webhooks`} className="flex flex-col">
+          <SelectAllRow selection={selection} total={rows.length} />
+          <SettingsList>
+            {rows.map((e) => {
+              const inbox = e.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
+              const count = e.events.length
+              const status = !e.enabled ? (e.disabled_reason ? "disabled" : "off") : e.failing_since ? "failing" : "on"
+              return (
+                <ListRow
+                  key={e.id}
+                  to={`/settings/webhooks/${e.id}`}
+                  rowId={e.id}
+                  variant="two-line"
+                  testId="webhook-row"
+                  check={{
+                    checked: selection.has(e.id),
+                    selecting: selection.selecting,
+                    name: e.url,
+                    onToggle: (range) => selection.toggle(e.id, range),
+                  }}
+                  icon={<Dot e={e} />}
+                  sender={
+                    <span className="font-mono" dir="ltr" data-status={status}>
+                      {e.url}
+                    </span>
+                  }
+                  labels={
+                    inbox ? (
                       <ProductTag name={inbox.name} color={inbox.branding.color} />
                     ) : (
-                      <span className="shrink-0 text-caption text-muted-foreground phone:hidden">
+                      <span className="text-caption text-muted-foreground">
                         <Trans>All products</Trans>
                       </span>
-                    )}
-                    <LastDelivery e={e} />
+                    )
+                  }
+                  meta={<LastDelivery e={e} />}
+                  title={
+                    <span className="text-muted-foreground">
+                      {e.description && <>{e.description} · </>}
+                      {count === 1 ? <Trans>1 event</Trans> : <Trans>{count} events</Trans>}
+                      {status === "disabled" && (
+                        <span className="text-bad">
+                          {" · "}
+                          <Trans>Turned off by Yuva</Trans>
+                        </span>
+                      )}
+                      {status === "failing" && (
+                        <span className="text-warn">
+                          {" · "}
+                          <Trans>Failing</Trans>
+                        </span>
+                      )}
+                    </span>
+                  }
+                  action={
                     <Button
-                      variant="outline"
-                      className="h-[30px] rounded-lg border-input px-2.5 font-normal"
+                      size="bar"
+                      variant="plain"
                       render={<Link to={`/settings/webhooks/${e.id}?tab=deliveries`} />}
                     >
                       <Trans>Deliveries</Trans>
                     </Button>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-          <ErrorLine error={list.error} className="px-4 pb-4" />
+                  }
+                />
+              )
+            })}
+          </SettingsList>
         </section>
       )}
+      <ErrorLine error={list.error} />
+      <EachBulkBar
+        selection={selection}
+        name={(id) => rows.find((e) => e.id === id)?.url ?? id}
+        placement="sticky"
+        actions={[
+          {
+            key: "off",
+            label: <Trans>Turn off</Trans>,
+            title: t`Turn off the selected endpoints`,
+            icon: <PauseIcon aria-hidden />,
+            run: (id) =>
+              unwrap(
+                api.PATCH("/v1/webhooks/{webhookId}", { params: { path: { webhookId: id } }, body: { enabled: false } })
+              ),
+            after: refresh,
+          },
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            title: t`Delete the selected endpoints`,
+            icon: <Trash2Icon aria-hidden />,
+            bad: true,
+            deletes: true,
+            confirm: {
+              title: <Trans>Delete the selected endpoints?</Trans>,
+              description: <Trans>Pending deliveries are dropped with them.</Trans>,
+              confirm: <Trans>Delete</Trans>,
+            },
+            run: (id) => unwrap(api.DELETE("/v1/webhooks/{webhookId}", { params: { path: { webhookId: id } } })),
+            after: refresh,
+          },
+        ]}
+      />
       <SignatureHint />
     </>
   )
@@ -187,8 +223,8 @@ export function WebhookList({ inboxId }: { inboxId?: string }) {
       }
       action={
         <Button
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           disabled={adding}
           onClick={() => {
             setCreated(null)
@@ -211,41 +247,46 @@ export function WebhookList({ inboxId }: { inboxId?: string }) {
         />
       )}
       {created && <WebhookSecret created={created} onDone={() => setCreated(null)} />}
-      <Card flush>
-        {list.isPending ? (
-          <Skeleton className="m-5 h-10" />
-        ) : list.data && list.data.length === 0 ? (
-          <EmptyRow>
-            <Trans>No endpoints yet.</Trans>
-          </EmptyRow>
-        ) : (
-          <Rows>
-            {(list.data ?? []).map((e) => {
-              const inbox = e.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
-              const count = e.events.length
-              return (
-                <LinkRow key={e.id} to={`/settings/webhooks/${e.id}`} testId="webhook-row">
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-mono text-caption font-medium">{e.url}</p>
-                    <p className="truncate text-caption text-muted-foreground">
-                      {e.description && <>{e.description} · </>}
-                      {!inboxId && (
-                        <>
-                          {inbox ? inbox.name : <Trans>All inboxes</Trans>}
-                          {" · "}
-                        </>
-                      )}
-                      {count === 1 ? <Trans>1 event</Trans> : <Trans>{count} events</Trans>}
-                    </p>
-                  </div>
-                  <EndpointStatus e={e} />
-                </LinkRow>
-              )
-            })}
-          </Rows>
-        )}
-        <ErrorLine error={list.error} className="px-5 pb-4" />
-      </Card>
+      {list.isPending ? (
+        <SettingsList>
+          <ListSkeleton rows={2} />
+        </SettingsList>
+      ) : (list.data ?? []).length === 0 ? (
+        <EmptyRow>
+          <Trans>No endpoints yet.</Trans>
+        </EmptyRow>
+      ) : (
+        <SettingsList>
+          {(list.data ?? []).map((e) => {
+            const inbox = e.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
+            const count = e.events.length
+            return (
+              <ListRow
+                key={e.id}
+                to={`/settings/webhooks/${e.id}`}
+                rowId={e.id}
+                variant="two-line"
+                testId="webhook-row"
+                sender={<span className="font-mono">{e.url}</span>}
+                meta={<EndpointStatus e={e} />}
+                title={
+                  <span className="text-muted-foreground">
+                    {e.description && <>{e.description} · </>}
+                    {!inboxId && (
+                      <>
+                        {inbox ? inbox.name : <Trans>All inboxes</Trans>}
+                        {" · "}
+                      </>
+                    )}
+                    {count === 1 ? <Trans>1 event</Trans> : <Trans>{count} events</Trans>}
+                  </span>
+                }
+              />
+            )
+          })}
+        </SettingsList>
+      )}
+      <ErrorLine error={list.error} />
       <SignatureHint />
     </Section>
   )

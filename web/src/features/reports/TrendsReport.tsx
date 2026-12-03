@@ -4,10 +4,12 @@ import { useMemo, useState } from "react"
 import { Area, AreaChart, Line, LineChart, XAxis, YAxis } from "recharts"
 import { useSearchParams } from "react-router"
 
-import { ErrorLine, Stat, StatCard } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { ErrorLine, Stat, Stats } from "@/components/common"
+import { DataTable } from "@/components/common/DataTable"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Segmented } from "@/components/common/Segmented"
 import { formatDuration, useEnumText } from "@/components/common/text"
+import { ShortcutTip } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -15,7 +17,7 @@ import { Legend } from "@/features/analytics/Overview"
 import { Panel } from "@/features/analytics/parts"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { addDays, dayKey, daysBetween, downloadReport, useReport, type ReportQuery } from "@/features/reports/data"
-import { ActionsPortal, headClass, ReportSkeleton, SlaBar, ToolbarPortal } from "@/features/reports/parts"
+import { ActionsPortal, ReportSkeleton, SlaBar, ToolbarPortal } from "@/features/reports/parts"
 import type { ChannelKind, ConversationOrigin, ReportGranularity, ReportGroupBy, ReportValues } from "@/lib/api"
 import { useNow } from "@/hooks/use-now"
 import { cn } from "@/lib/utils"
@@ -89,7 +91,11 @@ function hasActivity(v: ReportValues | undefined) {
   return n.some((x) => x) || !!v.ratings?.good || !!v.ratings?.bad || slaShare(v) !== undefined
 }
 
-type Kind = "count" | "time" | "share"
+export type DeltaKind = "count" | "time" | "share"
+
+export function hasDelta(cur: number | undefined, prev: number | undefined, kind: DeltaKind) {
+  return cur !== undefined && prev !== undefined && (kind === "share" || prev !== 0)
+}
 
 export function Delta({
   cur,
@@ -99,13 +105,11 @@ export function Delta({
 }: {
   cur?: number
   prev?: number
-  kind: Kind
+  kind: DeltaKind
   better?: "up" | "down"
 }) {
   const { t, i18n } = useLingui()
-  if (cur === undefined || prev === undefined || (kind !== "share" && prev === 0)) {
-    return <span>{t`No earlier figure`}</span>
-  }
+  if (!hasDelta(cur, prev, kind) || cur === undefined || prev === undefined) return null
   const change = kind === "share" ? (cur - prev) * 100 : (cur / prev - 1) * 100
   const text =
     kind === "share"
@@ -121,11 +125,7 @@ export function Delta({
           maximumFractionDigits: 0,
         }).format(change / 100)
   const tone =
-    !better || Math.round(change) === 0
-      ? "text-faint"
-      : change > 0 === (better === "up")
-        ? "text-success"
-        : "text-destructive"
+    !better || Math.round(change) === 0 ? "text-faint" : change > 0 === (better === "up") ? "text-ok" : "text-bad"
   return <span className={tone}>{t`${text} vs previous period`}</span>
 }
 
@@ -169,9 +169,9 @@ function useGroupName(by: ReportGroupBy | undefined) {
 }
 
 const pick =
-  "[&>select]:h-[30px] [&>select]:rounded-lg [&>select]:bg-card [&>select]:py-0 [&>select]:text-body [&>select]:shadow-none dark:[&>select]:bg-card"
+  "[&>select]:h-7.5 [&>select]:rounded-lg [&>select]:bg-card [&>select]:py-0 [&>select]:text-body [&>select]:shadow-none dark:[&>select]:bg-card"
 const pickOn = "[&>select]:border-brand/40 [&>select]:bg-brand-wash [&>select]:text-brand dark:[&>select]:bg-brand-wash"
-const dateInput = "h-[30px] rounded-lg border border-input bg-card px-2 text-body text-foreground"
+const dateInput = "h-7.5 rounded-lg border border-input bg-card px-2 text-body text-foreground"
 
 function Filter({
   label,
@@ -187,10 +187,10 @@ function Filter({
   children: React.ReactNode
 }) {
   return (
-    <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-[640px]:flex-col @max-[640px]:items-stretch @max-[640px]:gap-1">
+    <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:flex-col @max-form:items-stretch @max-form:gap-1">
       {label}
       <NativeSelect
-        className={cn(pick, value && pickOn, "@max-[640px]:w-full")}
+        className={cn(pick, value && pickOn, "@max-form:w-full")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         data-testid={testId}
@@ -260,11 +260,11 @@ function Controls({
     <>
       <ToolbarPortal>
         <div
-          className="flex flex-wrap items-center gap-2 @max-[640px]:grid @max-[640px]:grid-cols-[minmax(0,1fr)_auto]"
+          className="flex flex-wrap items-center gap-2 @max-form:grid @max-form:grid-cols-fill-auto"
           data-testid="trends-controls"
         >
           <NativeSelect
-            className={cn(pick, "@max-[640px]:w-full")}
+            className={cn(pick, "@max-form:w-full")}
             value={preset}
             onChange={(e) => setPreset(e.target.value as Preset)}
             aria-label={t`Period`}
@@ -278,7 +278,7 @@ function Controls({
           </NativeSelect>
           {preset === "custom" && (
             <>
-              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-[640px]:justify-between">
+              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:justify-between">
                 <Trans>From</Trans>
                 <input
                   type="date"
@@ -290,7 +290,7 @@ function Controls({
                   data-testid="trends-from"
                 />
               </label>
-              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-[640px]:justify-between">
+              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:justify-between">
                 <Trans>To</Trans>
                 <input
                   type="date"
@@ -310,8 +310,8 @@ function Controls({
             onChange={setGranularity}
             items={GRANULARITIES.map((g) => ({ value: g, label: granularityText[g], testId: `trends-gran-${g}` }))}
           />
-          <span className="h-5 w-px shrink-0 bg-border @max-[640px]:hidden" aria-hidden />
-          <div className="contents @max-[640px]:col-span-2 @max-[640px]:grid @max-[640px]:grid-cols-2 @max-[640px]:gap-2">
+          <span className="h-5 w-px shrink-0 bg-border @max-form:hidden" aria-hidden />
+          <div className="contents @max-form:col-span-2 @max-form:grid @max-form:grid-cols-2 @max-form:gap-2">
             <Filter
               label={<Trans>Group by</Trans>}
               value={group}
@@ -404,10 +404,18 @@ function Controls({
         </div>
       </ToolbarPortal>
       <ActionsPortal>
-        <Button variant="outline" disabled={invalid || exporting} onClick={onExport} data-testid="trends-export">
-          <DownloadIcon className="size-4" />
-          <Trans>Export CSV</Trans>
-        </Button>
+        <ShortcutTip label={t`Export CSV`}>
+          <Button
+            variant="plain"
+            size="icon-bar"
+            disabled={invalid || exporting}
+            onClick={onExport}
+            aria-label={t`Export CSV`}
+            data-testid="trends-export"
+          >
+            <DownloadIcon aria-hidden />
+          </Button>
+        </ShortcutTip>
       </ActionsPortal>
     </>
   )
@@ -469,7 +477,7 @@ function VolumeChart({
   const compact = new Intl.NumberFormat(i18n.locale, { notation: "compact" })
   return (
     <Panel
-      dotted
+      flat
       title={<Trans>Conversations and replies</Trans>}
       action={
         <Legend
@@ -567,7 +575,7 @@ function TimesChart({
   const label = periodLabel(granularity, i18n.locale)
   return (
     <Panel
-      dotted
+      flat
       title={<Trans>Response times</Trans>}
       action={
         <>
@@ -665,8 +673,9 @@ function GroupTable({
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "opened", desc: true })
   const fmt = new Intl.NumberFormat(i18n.locale)
   const pct = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
-  const dur = (v: number | undefined) => (v === undefined ? "–" : formatDuration(v, i18n.locale))
-  const share = (v: number | undefined) => (v === undefined ? "–" : pct.format(v))
+  const none = t`None`
+  const dur = (v: number | undefined) => (v === undefined ? none : formatDuration(v, i18n.locale))
+  const share = (v: number | undefined) => (v === undefined ? none : pct.format(v))
   const rows = groups.map((g) => ({
     key: g.key ?? "",
     name: name(g.key),
@@ -706,86 +715,72 @@ function GroupTable({
     const c = typeof x === "string" ? x.localeCompare(String(y), i18n.locale) : Number(x) - Number(y)
     return sort.desc ? -c : c
   })
-  const head = (key: SortKey, label: React.ReactNode, end = true) => (
-    <th
-      scope="col"
-      className={cn("h-9 px-3 font-semibold", end ? "text-end" : "text-start")}
-      aria-sort={sort.key === key ? (sort.desc ? "descending" : "ascending") : "none"}
-    >
-      <button
-        type="button"
-        className={cn(
-          "tracking-[inherit] uppercase outline-none focus-visible:underline",
-          sort.key === key ? "text-foreground" : "hover:text-foreground"
-        )}
-        onClick={() => setSort((s) => ({ key, desc: s.key === key ? !s.desc : key !== "name" }))}
-        data-testid={`trends-sort-${key}`}
-      >
-        {label}
-        {sort.key === key && (sort.desc ? " ↓" : " ↑")}
-      </button>
-    </th>
-  )
-  const cells = (v: ReportValues, sla: number | undefined, rating: number | undefined) => {
-    const { met, breached } = slaCounts(v)
-    return (
-      <>
-        <td className="px-3 py-2.5 text-end tabular-nums">{fmt.format(v.opened ?? 0)}</td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{fmt.format(v.closed ?? 0)}</td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{fmt.format(v.replies ?? 0)}</td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{dur(v.first_reply_median_seconds)}</td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{dur(v.first_reply_p90_seconds)}</td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{dur(v.resolution_median_seconds)}</td>
-        <td className="px-3 py-2.5 tabular-nums">
-          <span className="flex items-center justify-end gap-2">
-            <SlaBar met={met} breached={breached} />
-            {share(sla)}
-          </span>
-        </td>
-        <td className="px-3 py-2.5 text-end tabular-nums">{share(rating)}</td>
-      </>
-    )
+  type Row = (typeof rows)[number]
+  const column = (key: SortKey, header: React.ReactNode, cell: (r: Row) => React.ReactNode, width?: number) => ({
+    key,
+    header,
+    width,
+    sort: {
+      active: sort.key === key,
+      desc: sort.desc,
+      onSort: () => setSort((s) => ({ key, desc: s.key === key ? !s.desc : key !== "name" })),
+      testId: `trends-sort-${key}`,
+    },
+    cell,
+  })
+  const total: Row = {
+    key: "",
+    name: t`All`,
+    color: undefined,
+    v: totals,
+    sla: slaShare(totals),
+    rating: ratingShare(totals),
   }
   return (
-    <section className="overflow-x-auto rounded-[10px] border bg-background" data-testid="trends-groups">
-      <table className="w-full min-w-[860px] text-body">
-        <caption className="sr-only">{t`Figures by group`}</caption>
-        <thead className={headClass}>
-          <tr className="border-b">
-            {head("name", <Trans>Name</Trans>, false)}
-            {head("opened", <Trans>Opened</Trans>)}
-            {head("closed", <Trans>Closed</Trans>)}
-            {head("replies", <Trans>Replies</Trans>)}
-            {head("firstReply", <Trans>First reply</Trans>)}
-            {head("firstReplyP90", <Trans>First reply, 90th percentile</Trans>)}
-            {head("resolution", <Trans>Resolved in</Trans>)}
-            {head("sla", <Trans>SLA met</Trans>)}
-            {head("rating", <Trans>Satisfied</Trans>)}
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((r) => (
-            <tr key={r.key || "none"} className="border-b" data-testid="trends-group-row">
-              <th scope="row" className="max-w-56 px-3 py-2.5 text-start font-medium">
-                <span className="flex min-w-0 items-center gap-2">
-                  {r.color && (
-                    <i className="size-2 shrink-0 rounded-[3px]" style={{ backgroundColor: r.color }} aria-hidden />
-                  )}
-                  <span className="truncate">{r.name}</span>
-                </span>
-              </th>
-              {cells(r.v, r.sla, r.rating)}
-            </tr>
-          ))}
-          <tr className="bg-muted/50 font-semibold" data-testid="trends-group-total">
-            <th scope="row" className="px-3 py-2.5 text-start">
-              <Trans>All</Trans>
-            </th>
-            {cells(totals, slaShare(totals), ratingShare(totals))}
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <DataTable
+      look="ruled"
+      testId="trends-groups"
+      label={t`Figures by group`}
+      rows={sorted}
+      rowKey={(r) => r.key || "none"}
+      rowTestId="trends-group-row"
+      total={total}
+      totalTestId="trends-group-total"
+      columns={[
+        column("name", <Trans>Name</Trans>, (r) => (
+          <span className="flex min-w-0 items-center gap-2">
+            {r.color && <i className="size-2 shrink-0 rounded-mark" style={{ backgroundColor: r.color }} aria-hidden />}
+            <span className="truncate font-medium">{r.name}</span>
+          </span>
+        )),
+        column("opened", <Trans>Opened</Trans>, (r) => fmt.format(r.v.opened ?? 0), 96),
+        column("closed", <Trans>Closed</Trans>, (r) => fmt.format(r.v.closed ?? 0), 96),
+        column("replies", <Trans>Replies</Trans>, (r) => fmt.format(r.v.replies ?? 0), 96),
+        column("firstReply", <Trans>First reply</Trans>, (r) => dur(r.v.first_reply_median_seconds)),
+        column(
+          "firstReplyP90",
+          <Trans>First reply, 90th percentile</Trans>,
+          (r) => dur(r.v.first_reply_p90_seconds),
+          200
+        ),
+        column("resolution", <Trans>Resolved in</Trans>, (r) => dur(r.v.resolution_median_seconds)),
+        column(
+          "sla",
+          <Trans>SLA met</Trans>,
+          (r) => {
+            const { met, breached } = slaCounts(r.v)
+            return (
+              <span className="flex items-center justify-end gap-2">
+                <SlaBar met={met} breached={breached} />
+                {share(r.sla)}
+              </span>
+            )
+          },
+          136
+        ),
+        column("rating", <Trans>Satisfied</Trans>, (r) => share(r.rating), 96),
+      ]}
+    />
   )
 }
 
@@ -851,7 +846,8 @@ export function TrendsReport() {
   const prev = before.data?.totals
   const fmt = new Intl.NumberFormat(i18n.locale)
   const pct = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
-  const dur = (v: number | undefined) => (v === undefined ? "–" : formatDuration(v, i18n.locale))
+  const none = t`None`
+  const dur = (v: number | undefined) => (v === undefined ? none : formatDuration(v, i18n.locale))
   const builtUntil = report.data?.built_until
   const builtText = useMemo(
     () =>
@@ -866,7 +862,7 @@ export function TrendsReport() {
     value: string
     cur?: number
     prev?: number
-    kind: Kind
+    kind: DeltaKind
     better?: "up" | "down"
   }[] = [
     {
@@ -916,7 +912,7 @@ export function TrendsReport() {
     {
       key: "sla",
       label: t`SLA met`,
-      value: slaShare(cur) === undefined ? "–" : pct.format(slaShare(cur)!),
+      value: slaShare(cur) === undefined ? none : pct.format(slaShare(cur)!),
       cur: slaShare(cur),
       prev: slaShare(prev),
       kind: "share",
@@ -925,7 +921,7 @@ export function TrendsReport() {
     {
       key: "rating",
       label: t`Satisfied`,
-      value: ratingShare(cur) === undefined ? "–" : pct.format(ratingShare(cur)!),
+      value: ratingShare(cur) === undefined ? none : pct.format(ratingShare(cur)!),
       cur: ratingShare(cur),
       prev: ratingShare(prev),
       kind: "share",
@@ -969,7 +965,7 @@ export function TrendsReport() {
         onExport={onExport}
       />
       {invalid && (
-        <p className="text-caption text-destructive" role="alert">
+        <p className="text-caption text-bad" role="alert">
           <Trans>The end must not be before the start, and the range can be at most 13 months.</Trans>
         </p>
       )}
@@ -986,34 +982,39 @@ export function TrendsReport() {
               {builtText ? <Trans>Data up to {builtText}</Trans> : <Trans>The figures are still being prepared.</Trans>}
             </p>
             {empty ? (
-              <EmptyBox
-                icon={ChartLineIcon}
+              <EmptyView
+                icon={<ChartLineIcon aria-hidden className="size-6 text-faint" />}
                 title={<Trans>No activity in this period</Trans>}
-                className="rounded-[10px] border-solid bg-background"
+                text={
+                  <Trans>Nothing was opened, replied to or closed here. Try a longer period or other filters.</Trans>
+                }
                 testId="trends-empty"
-              >
-                <Trans>Nothing was opened, replied to or closed here. Try a longer period or other filters.</Trans>
-              </EmptyBox>
+              />
             ) : (
               <>
-                <StatCard testId="trends-tiles">
+                <Stats testId="trends-tiles">
                   {tiles.map((x) => (
                     <Stat
                       key={x.key}
                       label={x.label}
-                      value={x.value}
-                      hint={<Delta cur={x.cur} prev={x.prev} kind={x.kind} better={x.better} />}
+                      value={x.cur === undefined ? none : x.value}
+                      quiet={x.cur === undefined}
+                      hint={
+                        hasDelta(x.cur, x.prev, x.kind) ? (
+                          <Delta cur={x.cur} prev={x.prev} kind={x.kind} better={x.better} />
+                        ) : undefined
+                      }
                       testId={`trends-tile-${x.key}`}
                     />
                   ))}
-                </StatCard>
-                <div className="grid grid-cols-2 gap-x-5 gap-y-7 @max-[1000px]:grid-cols-1">
+                </Stats>
+                <div className="grid grid-cols-2 gap-x-5 gap-y-7 @max-report:grid-cols-1">
                   <VolumeChart series={report.data.series} granularity={granularity} />
                   <TimesChart series={report.data.series} granularity={granularity} />
                 </div>
                 {group && report.data.groups && (
                   <>
-                    <h2 className="m-0 mt-3 text-base font-semibold tracking-[-0.01em]">
+                    <h2 className="m-0 mt-3 text-base font-semibold tracking-tight">
                       <Trans>By group</Trans>
                     </h2>
                     <GroupTable by={group} groups={report.data.groups} totals={report.data.totals} />

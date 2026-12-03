@@ -6,7 +6,8 @@ import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useMySlack, useMySlackMutations } from "@/features/settings/slack/queries"
-import { Card, Field, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, Section } from "@/components/common/FormParts"
 
 export function SlackAccount() {
   const { t, i18n } = useLingui()
@@ -24,7 +25,7 @@ export function SlackAccount() {
       title={<Trans>Slack account</Trans>}
       description={<Trans>Link your Slack user so replies you write in Slack threads are written as you.</Trans>}
     >
-      <Card data-testid="slack-account">
+      <SettingsGroup data-testid="slack-account">
         {link.linked ? (
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex min-w-0 flex-1 basis-48 flex-col">
@@ -36,9 +37,8 @@ export function SlackAccount() {
               )}
             </div>
             <Button
-              variant="outline"
-              size="sm"
-              className="text-destructive"
+              variant="line-bad"
+              size="bar"
               disabled={unlink.isPending}
               data-testid="slack-unlink"
               onClick={() =>
@@ -85,7 +85,12 @@ export function SlackAccount() {
                       onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                       data-testid="slack-code"
                     />
-                    <Button type="submit" disabled={code.length !== 6 || confirmCode.isPending}>
+                    <Button
+                      size="bar"
+                      variant="ink"
+                      type="submit"
+                      disabled={code.length !== 6 || confirmCode.isPending}
+                    >
                       <Trans>Link</Trans>
                     </Button>
                   </div>
@@ -115,7 +120,13 @@ export function SlackAccount() {
                     onChange={(e) => setEmail(e.target.value)}
                     data-testid="slack-email"
                   />
-                  <Button type="submit" variant="outline" disabled={start.isPending} data-testid="slack-link-start">
+                  <Button
+                    size="bar"
+                    type="submit"
+                    variant="line"
+                    disabled={start.isPending}
+                    data-testid="slack-link-start"
+                  >
                     {pending ? <Trans>Send a new code</Trans> : <Trans>Send me a code</Trans>}
                   </Button>
                 </div>
@@ -125,7 +136,7 @@ export function SlackAccount() {
           </>
         )}
         <ErrorLine error={unlink.error} className="text-small" />
-      </Card>
+      </SettingsGroup>
       {confirmDialog}
     </Section>
   )

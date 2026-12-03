@@ -4,8 +4,8 @@ export type Doc = EmailDesignDocument
 export type Block = EmailBlock
 export type BlockType = Block["type"]
 export type BlockOf<T extends BlockType> = Extract<Block, { type: T }>
-export type Translation = EmailDesignTranslation
-export type TextType = "heading" | "text" | "button" | "image" | "footer"
+type Translation = EmailDesignTranslation
+type TextType = "heading" | "text" | "button" | "image" | "footer"
 
 export const ROOT = "root"
 
@@ -27,7 +27,7 @@ export const MAX_BLOCKS = 200
 
 const ID_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-export function newId() {
+function newId() {
   const bytes = crypto.getRandomValues(new Uint8Array(10))
   return Array.from(bytes, (b) => ID_CHARS[b % ID_CHARS.length]).join("")
 }
@@ -45,7 +45,7 @@ function parseContainer(key: string) {
   return { kind: "column" as const, id, index: Number(index) }
 }
 
-export function accepts(container: string, type: BlockType) {
+function accepts(container: string, type: BlockType) {
   const c = parseContainer(container)
   if (c.kind === "root") return true
   if (c.kind === "section") return type !== "section"
@@ -56,7 +56,7 @@ export function hasMessageBlock(doc: Doc) {
   return walk(doc).some((e) => e.block.type === "message")
 }
 
-export function childContainers(b: Block): string[] {
+function childContainers(b: Block): string[] {
   if (b.type === "section") return [containerOf("section", b.id)]
   if (b.type === "columns") return b.columns.map((_, i) => containerOf("column", b.id, i))
   return []
@@ -91,7 +91,7 @@ function mapBlocks(blocks: Block[], fn: (b: Block) => Block | null): Block[] {
   return out
 }
 
-export function setChildren(doc: Doc, container: string, blocks: Block[]): Doc {
+function setChildren(doc: Doc, container: string, blocks: Block[]): Doc {
   const c = parseContainer(container)
   if (c.kind === "root") return { ...doc, blocks }
   return {
@@ -109,7 +109,7 @@ export function setChildren(doc: Doc, container: string, blocks: Block[]): Doc {
   }
 }
 
-export type Entry = { block: Block; container: string; index: number; depth: number; parent?: string }
+type Entry = { block: Block; container: string; index: number; depth: number; parent?: string }
 
 export function walk(doc: Doc): Entry[] {
   const out: Entry[] = []
@@ -128,7 +128,7 @@ export function walk(doc: Doc): Entry[] {
   return out
 }
 
-export function locate(doc: Doc, id: string) {
+function locate(doc: Doc, id: string) {
   return walk(doc).find((e) => e.block.id === id) ?? null
 }
 
@@ -164,7 +164,7 @@ function contains(block: Block, container: string) {
   return walk({ ...EMPTY_DOC, blocks: [block] }).some((e) => childContainers(e.block).includes(container))
 }
 
-export function canMove(doc: Doc, id: string, container: string) {
+function canMove(doc: Doc, id: string, container: string) {
   const b = findBlock(doc, id)
   if (!b || !accepts(container, b.type)) return false
   return !contains(b, container)
@@ -187,7 +187,7 @@ export function nudge(doc: Doc, id: string, by: -1 | 1): Doc {
   return moveBlock(doc, id, at.container, by > 0 ? to + 1 : to)
 }
 
-export function cloneBlock(b: Block): Block {
+function cloneBlock(b: Block): Block {
   const copy = structuredClone(b)
   for (const e of walk({ ...EMPTY_DOC, blocks: [copy] })) e.block.id = newId()
   return copy
@@ -245,7 +245,7 @@ export function setColumnCount(doc: Doc, id: string, count: 2 | 3): Doc {
   })
 }
 
-export const EMPTY_DOC: Doc = {
+const EMPTY_DOC: Doc = {
   schema: 1,
   theme: {
     width: 600,
@@ -265,7 +265,7 @@ export const EMPTY_DOC: Doc = {
   blocks: [],
 }
 
-export type Defaults = {
+type Defaults = {
   heading: string
   text: string
   button: string
@@ -390,7 +390,7 @@ export function fallbackOf(doc: Doc) {
   return doc.fallback_locale ?? doc.locale
 }
 
-export function translationOf(doc: Doc, tag: string | null): Translation | undefined {
+function translationOf(doc: Doc, tag: string | null): Translation | undefined {
   return tag ? doc.translations?.[tag] : undefined
 }
 

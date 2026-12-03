@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { macroSteps, type MacroPick } from "@/features/conversation/macros"
 import { useLabels, useMemberMap } from "@/lib/workspace"
 
-export function useDuration() {
+function useDuration() {
   const { i18n } = useLingui()
   return (minutes: number) => {
     const [unit, n] =
@@ -19,7 +19,7 @@ export function useDuration() {
   }
 }
 
-export function useStepText() {
+function useStepText() {
   const { t } = useLingui()
   const text = useEnumText()
   const labels = useLabels().data ?? []
@@ -68,9 +68,8 @@ export function MacroChips({ pick, onChange }: { pick: MacroPick; onChange: (pic
         <ZapIcon className="size-3 shrink-0 text-brand" />
         <span className="max-w-48 truncate font-medium">{pick.macro.name}</span>
         <Button
-          variant="ghost"
+          variant="faint"
           size="icon-xs"
-          className="text-faint"
           aria-label={t`Remove ${pick.macro.name}`}
           onClick={() => onChange(undefined)}
         >
@@ -82,9 +81,8 @@ export function MacroChips({ pick, onChange }: { pick: MacroPick; onChange: (pic
           <li key={s.key} className={chip} data-testid="macro-chip">
             <span className="max-w-56 truncate">{s.label}</span>
             <Button
-              variant="ghost"
+              variant="faint"
               size="icon-xs"
-              className="text-faint"
               aria-label={t`Remove ${s.label}`}
               onClick={() => {
                 const dropped = [...pick.dropped, s.key]

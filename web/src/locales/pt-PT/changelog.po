@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pt-PT\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} entrada} other {{shownCount} entradas}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} de {total} entradas publicadas"
@@ -41,7 +36,6 @@ msgstr "Final do endereço"
 msgid "Agents may publish"
 msgstr "Agentes podem publicar"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Todos os etiquetas"
@@ -58,7 +52,7 @@ msgstr "Propriedade de análise"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Outro changelog usa este endereço, agora ou antes."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Qualquer estado"
 
@@ -90,16 +84,11 @@ msgstr "Changelog"
 msgid "Changelogs"
 msgstr "Registos de alterações"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Registos de alterações ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Escolher uma imagem"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Limpar filtros"
 
@@ -112,11 +101,6 @@ msgstr "Conta as visualizações das páginas do changelog sem cookies."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Criar changelog"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Criar registo de alterações ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Elimina o changelog com suas entradas e traduções. O endereço públic
 msgid "Description"
 msgstr "Descrição"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Detalhes"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Rascunho"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Rascunhos"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Cada produto tem um registo de novidades. Os proprietários e administradores criam-no e publicam-no."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Entradas"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Entradas ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Corrigido"
 msgid "How it looks"
 msgstr "Como fica"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Como fica em {0}"
+msgid "How it looks in {name}"
+msgstr "Como fica em {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "O rascunho é eliminado. Os outros idiomas permanecem."
 msgid "Keep mine"
 msgstr "Manter o meu"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etiqueta"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etiquetas"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Idioma"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Idiomas"
@@ -293,9 +270,9 @@ msgstr "Marcar como atualizada"
 msgid "More"
 msgstr "Mais"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "mover"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Mais para {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Novo"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "novo post"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Novo post"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Novo post ({newKey})"
+msgid "No changelog yet"
+msgstr "Ainda sem registo de alterações"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Desativado: os agentes escrevem rascunhos e os enviam, e proprietários 
 msgid "Only owners and admins can do this."
 msgstr "Somente proprietários e administradores podem fazer isso."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "abrir"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Original"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Imagem"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Visualização"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Pré-visualização ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Pré-visualizar ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Publicar"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Publicar ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Publicada"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "A publicação agendada falhou."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Notas de versão apresentadas nos seus produtos e na web"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Pesquisar entradas…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "selecionar"
+msgid "Select all"
+msgstr "Selecionar tudo"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Enviar por"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Configurações"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Configurações ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Alguém salvou esta tradução enquanto você editava."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Comece com um título. Você escreve o texto depois, e ele continua rascunho até ser publicado."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Estado"
@@ -680,10 +636,6 @@ msgstr "Tentar de novo"
 msgid "Unpublish"
 msgstr "Despublicar"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Despublicar ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Despublicar esta entrada?"
@@ -709,7 +661,10 @@ msgstr "Alterações não salvas"
 msgid "Unschedule"
 msgstr "Desagendar"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Entrada sem título"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Ver"
 msgid "View changelog"
 msgstr "Ver o changelog"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Novidades"
 

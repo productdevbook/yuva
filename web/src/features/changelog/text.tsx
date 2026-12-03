@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils"
 export const LABELS: ChangelogLabel[] = ["new", "improved", "fixed"]
 
 export const LABEL_TONES: Record<ChangelogLabel, string> = {
-  new: "border-success/40 bg-success/10 text-success",
+  new: "border-ok/40 bg-ok/10 text-ok",
   improved: "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300",
-  fixed: "border-warning/50 bg-warning/10 text-warning",
+  fixed: "border-warn/50 bg-warn/10 text-warn",
 }
 
 export function useLabelText(): Record<ChangelogLabel, string> {
@@ -48,7 +48,7 @@ export function toLocalInput(d: Date) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
 }
 
-export function useChangelogErrorText() {
+function useChangelogErrorText() {
   const { t } = useLingui()
   const base = useErrorText()
   return (err: unknown): string => {
@@ -71,25 +71,9 @@ export function ErrorLine({ error, className }: { error: unknown; className?: st
   const text = useChangelogErrorText()
   if (!error) return null
   return (
-    <p role="alert" className={cn("text-body text-destructive", className)}>
+    <p role="alert" className={cn("text-body text-bad", className)}>
       {text(error)}
     </p>
-  )
-}
-
-export function EntryLabel({ label, className }: { label: ChangelogLabel; className?: string }) {
-  const text = useLabelText()
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md border px-1.5 py-0.5 text-caption leading-none font-medium",
-        LABEL_TONES[label],
-        className
-      )}
-      data-testid={`label-${label}`}
-    >
-      {text[label]}
-    </span>
   )
 }
 

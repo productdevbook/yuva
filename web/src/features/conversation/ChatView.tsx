@@ -1,21 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import {
-  ArrowLeftIcon,
-  ChevronDownIcon,
-  ChevronUpIcon,
-  PanelRightIcon,
-  PaperclipIcon,
-  SearchIcon,
-  SearchXIcon,
-  XIcon,
-} from "lucide-react"
+import { ChevronDownIcon, ChevronUpIcon, PanelRightIcon, PaperclipIcon, SearchIcon, XIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 
 import {
   ContactAvatar,
   Dot,
-  EmptyState,
   ImportedChip,
   isVisitor,
   MemberAvatar,
@@ -27,14 +17,16 @@ import {
   VisitorAvatar,
 } from "@/components/common"
 import { inboxRoot } from "@/app/shell"
-import { TopPortal, usePhoneBackTarget } from "@/components/common/PageLayout"
+import { useAutoOpened } from "@/components/common/autoOpen"
+import { TopPortal } from "@/components/common/PageParts"
 import { keyLabel, SHORTCUTS } from "@/components/common/ShortcutSheet"
 import { useEnumText, useErrorText } from "@/components/common/text"
 import { useConfirm } from "@/components/common/ConfirmDialog"
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { FoldPanel } from "@/components/common/Fold"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { PropertiesPanel } from "@/components/common/PropertiesPanel"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { ConversationPanel, type PanelPart } from "@/features/contact/ConversationPanel"
 import { FallbackLine, LiveLine, useChatFallback } from "@/features/conversation/LiveLine"
@@ -84,7 +76,6 @@ import {
 } from "@/features/conversation/queries"
 import { BroadcastLine } from "@/features/conversation/BroadcastLine"
 import { RelatedLine } from "@/features/conversation/RelatedLine"
-import { look } from "@/features/inbox/PageFrame"
 import { useListActions, usePinnedIds } from "@/features/inbox/memberState"
 import { MailThread } from "@/features/mail/MailThread"
 import { useConversations } from "@/features/inbox/queries"
@@ -105,36 +96,21 @@ import { useSession } from "@/lib/session"
 import { useTyping } from "@/lib/typing"
 import { cn } from "@/lib/utils"
 import { useChannel, useChannelMap, useInboxes, useLabels, useMemberMap } from "@/lib/workspace"
+import { EmptyView } from "@/components/common/EmptyView"
 
 type Props = {
   id: string
   flat?: boolean
-  onBack?: () => void
+  detail?: boolean
+  header?: React.ReactNode
+  keys?: boolean
+  triage?: boolean
   panel: boolean
   inlinePanel: boolean
   onPanel: (open: boolean) => void
 }
 
 const LinkIdeaDialog = lazy(() => import("@/features/roadmap/LinkIdeaDialog"))
-
-function BackButton({ onBack }: { onBack?: () => void }) {
-  const { t } = useLingui()
-  usePhoneBackTarget(onBack ? { label: t`Back to the list`, onClick: onBack } : undefined)
-  if (!onBack) return null
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className="max-md:hidden"
-      onClick={onBack}
-      aria-label={t`Back to the list`}
-      title={t`Back to the list`}
-      data-testid="chat-back"
-    >
-      <ArrowLeftIcon className="rtl:rotate-180" />
-    </Button>
-  )
-}
 
 export function ChatView(props: Props) {
   const errorText = useErrorText()
@@ -150,7 +126,6 @@ export function ChatView(props: Props) {
     return (
       <div className="flex min-h-0 flex-1 flex-col" data-testid="conversation-loading">
         <div className="flex h-15 items-center gap-3 border-b px-3">
-          <BackButton onBack={props.onBack} />
           <Skeleton className="size-10 rounded-full" />
           <div className="flex flex-col gap-1.5">
             <Skeleton className="h-4 w-40" />
@@ -167,17 +142,16 @@ export function ChatView(props: Props) {
   if (!c || isGone(conversation.error)) {
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        {props.onBack && (
-          <div className="flex h-15 items-center border-b px-3">
-            <BackButton onBack={props.onBack} />
-          </div>
-        )}
-        <EmptyState icon={SearchXIcon} title={<Trans>This conversation is not available</Trans>}>
-          <p>{errorText(conversation.error ?? new ApiError(404))}</p>
-          <Button variant="outline" size="sm" className="mt-4" render={<Link to={inboxRoot(apart)} />}>
-            <Trans>Back to the list</Trans>
-          </Button>
-        </EmptyState>
+        <EmptyView
+          className="flex-1"
+          title={<Trans>This conversation is not available</Trans>}
+          text={errorText(conversation.error ?? new ApiError(404))}
+          action={
+            <Button variant="outline" size="bar" render={<Link to={inboxRoot(apart)} />}>
+              <Trans>Back to the list</Trans>
+            </Button>
+          }
+        />
       </div>
     )
   }
@@ -185,8 +159,7 @@ export function ChatView(props: Props) {
     return (
       <MailThread
         id={c.id}
-        onBack={props.onBack}
-        onLeave={props.onBack ?? (() => navigate(inboxRoot(apart)))}
+        onLeave={() => navigate(inboxRoot(apart))}
         panel={props.panel}
         inlinePanel={props.inlinePanel}
         onPanel={props.onPanel}
@@ -200,7 +173,10 @@ function Loaded({
   contact,
   channel,
   flat,
-  onBack,
+  detail,
+  header,
+  keys = true,
+  triage,
   panel,
   inlinePanel,
   onPanel,
@@ -249,8 +225,8 @@ function Loaded({
   const [findQuery, setFindQuery] = useState("")
   const [findIndex, setFindIndex] = useState(-1)
   const [dragging, setDragging] = useState(false)
-  const shownPanel = inlinePanel ? panel : sheet
-  const setPanel = inlinePanel ? onPanel : setSheet
+  const shownPanel = inlinePanel || detail ? panel : sheet
+  const setPanel = inlinePanel || detail ? onPanel : setSheet
   const revision = useDraftRevision(c.id)
   const queued = usePendingReplies(c.id)
 
@@ -394,16 +370,18 @@ function Loaded({
   const lastMine = !!last && (last.sent_by ?? last.author).member_id === me
   const { mutate: mark } = useMarkRead(c.id)
   const marked = useRef<string | null>(null)
+  const autoOpened = useAutoOpened()
   useEffect(() => {
     const go = () => {
-      if (trashed || !lastId || marked.current === lastId || document.visibilityState !== "visible") return
+      if (autoOpened || trashed || !lastId || marked.current === lastId || document.visibilityState !== "visible")
+        return
       marked.current = lastId
       mark(lastId)
     }
     go()
     document.addEventListener("visibilitychange", go)
     return () => document.removeEventListener("visibilitychange", go)
-  }, [lastId, mark, trashed])
+  }, [autoOpened, lastId, mark, trashed])
 
   const fail = (err: unknown) => toast(errorText(err))
   const changed = (body: ConversationUpdate): { done: string; revert: ConversationUpdate } | undefined => {
@@ -549,6 +527,7 @@ function Loaded({
           [SHORTCUTS.restore]: () => canManage && restore(),
         }
       : {
+          [SHORTCUTS.take]: () => c.assignee_id !== me && actions.claim(),
           [SHORTCUTS.reply]: handlers.reply,
           [SHORTCUTS.note]: handlers.note,
           [SHORTCUTS.attach]: () => reply.current?.attach(),
@@ -586,7 +565,8 @@ function Loaded({
           [SHORTCUTS.expand]: handlers.expand,
           [SHORTCUTS.emoji]: handlers.emoji,
           [SHORTCUTS.insert]: handlers.insert,
-        }
+        },
+    keys
   )
 
   const sep = <span aria-hidden>·</span>
@@ -631,7 +611,7 @@ function Loaded({
       <button
         type="button"
         onClick={togglePanel}
-        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg text-start leading-[1.3] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg text-start leading-snug outline-none focus-visible:ring-2 focus-visible:ring-ring"
         title={t`Contact details (C)`}
       >
         {phone && (
@@ -651,7 +631,7 @@ function Loaded({
         )}
         <span className="flex min-w-0 flex-1 flex-col">
           {!flat && (
-            <span className="truncate text-[16px] font-semibold" data-testid={subject ? "header-subject" : undefined}>
+            <span className="truncate text-base font-semibold" data-testid={subject ? "header-subject" : undefined}>
               {subject || name}
             </span>
           )}
@@ -665,14 +645,14 @@ function Loaded({
             {!phone && actions.live && (
               <span className="size-2 shrink-0 rounded-full bg-success" data-testid="contact-live" aria-hidden />
             )}
-            <span className="max-w-[60%] shrink-0 truncate" data-testid="person-name">
+            <span className="max-w-3/5 shrink-0 truncate" data-testid="person-name">
               {name}
             </span>
             {inbox && (
               <>
                 {sep}
                 <span className="inline-flex min-w-0 items-center gap-1 truncate">
-                  <Dot color={inbox.branding.color} className="size-[7px] rounded-[2px]" />
+                  <Dot color={inbox.branding.color} className="size-1.75 rounded-xs" />
                   <span className="truncate">{inbox.name}</span>
                 </span>
               </>
@@ -720,7 +700,7 @@ function Loaded({
             label={
               <span className="inline-flex min-w-0 items-center gap-1.5">
                 {assignee && (
-                  <MemberAvatar name={assigneeName} className="-ms-1 size-5 text-[9px]" ring="ring-transparent" />
+                  <MemberAvatar name={assigneeName} className="-ms-1 size-5 text-nano" ring="ring-transparent" />
                 )}
                 <span className="truncate phone:max-w-28" data-testid={assignee ? "header-assignee" : undefined}>
                   {assignee ? assigneeName.split(/\s+/)[0] : <Trans>Unassigned</Trans>}
@@ -737,6 +717,28 @@ function Loaded({
         </>
       )}
       <div className="ms-auto flex items-center gap-1.5">
+        {triage && !trashed && !c.spam && !c.assignee_id && (
+          <>
+            <Button
+              variant="line"
+              size="bar-tall"
+              onClick={() => update({ spam: true })}
+              title={t`Spam (${SHORTCUTS.spam})`}
+              data-testid="triage-spam"
+            >
+              <Trans>Spam</Trans>
+            </Button>
+            <Button
+              size="bar-tall"
+              variant="ink"
+              onClick={actions.claim}
+              title={t`Take it (${SHORTCUTS.take})`}
+              data-testid="triage-take"
+            >
+              <Trans>Take</Trans>
+            </Button>
+          </>
+        )}
         {!trashed && <CloseButton c={c} actions={actions} />}
         {!trashed && (
           <ConversationMenu
@@ -759,8 +761,9 @@ function Loaded({
           />
         )}
         <Button
-          variant="outline"
-          className={cn(look.btnSm, "w-[30px] px-0", shownPanel && "bg-muted")}
+          variant="line"
+          size="icon-bar-tall"
+          className={cn(detail && !phone && "hidden")}
           onClick={togglePanel}
           aria-pressed={shownPanel}
           aria-label={`${t`Details`} (${detailsKey})`}
@@ -772,99 +775,84 @@ function Loaded({
       </div>
     </div>
   )
-  const statusTone =
-    c.status === "open"
-      ? "bg-success/10 text-success"
-      : c.status === "closed"
-        ? "bg-seg text-fg2"
-        : "bg-warning/10 text-warning"
   const highPriority = c.priority === "urgent" || c.priority === "high"
   const meta = (
-    <div
-      className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-small text-muted-foreground"
-      data-testid="header-details"
-    >
-      <span
-        className={cn(
-          "inline-flex h-[22px] max-w-full items-center truncate rounded-[5px] px-2 text-caption font-semibold whitespace-nowrap [&_*]:text-inherit",
-          statusTone
-        )}
-        data-testid="header-status"
+    <>
+      <div
+        className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-small text-muted-foreground"
+        data-testid="header-details"
       >
+        {subject && (
+          <button
+            type="button"
+            onClick={togglePanel}
+            className="max-w-60 truncate rounded-sm font-medium text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            title={t`Contact details (C)`}
+            data-testid="person-name"
+          >
+            {name}
+          </button>
+        )}
+        {source && (
+          <>
+            {subject && sep}
+            <span className="shrink-0">{sourceText[source]}</span>
+          </>
+        )}
+        {inbox && (
+          <>
+            {sep}
+            <span className="inline-flex min-w-0 items-center gap-1 truncate">
+              <Dot color={inbox.branding.color} className="size-1.75 rounded-xs" />
+              <span className="truncate">{inbox.name}</span>
+            </span>
+          </>
+        )}
+        {place && !actions.chat && (
+          <span className="inline-flex min-w-0 items-center gap-2 phone:hidden">
+            {sep}
+            <span className="min-w-0 truncate" data-testid="header-place">
+              {place}
+            </span>
+          </span>
+        )}
+        {chipLabels.map((l) => (
+          <span
+            key={l.id}
+            className="inline-flex h-5.5 items-center gap-1 rounded-md bg-seg px-2 text-caption font-medium text-fg2 phone:hidden"
+            data-testid="header-label"
+          >
+            <Dot color={l.color} className="size-1.5" />
+            {l.name}
+          </span>
+        ))}
+        {highPriority && (
+          <span
+            className="inline-flex h-5.5 items-center rounded-md bg-destructive/10 px-2 text-caption font-semibold text-destructive"
+            data-testid="header-priority"
+          >
+            {text.priority[c.priority]}
+          </span>
+        )}
+        {!trashed && (
+          <SlaPopover c={c} open={menu === "sla"} onOpenChange={openMenu("sla")} className="h-5.5 rounded-md px-2" />
+        )}
+        {c.imported && <ImportedChip at={c.imported.at} />}
+        {c.broadcast_id && <BroadcastLine id={c.broadcast_id} />}
+        {c.kind === "feedback" && c.feedback && <CategoryChip category={c.feedback.category} inboxId={c.inbox_id} />}
+        {!actions.chat && <PageLine c={c} />}
+        {c.related_conversation_id && (
+          <RelatedLine id={c.related_conversation_id} hrefFor={(id) => `/conversations/${id}`} />
+        )}
+        <IncidentChips conversationId={c.id} items={incidents} />
+        {c.idea && <IdeaChip conversationId={c.id} idea={c.idea} />}
+        <IssueChips subject={{ kind: "conversation", id: c.id }} items={issues} />
+        <Watchers conversationId={c.id} />
+      </div>
+      <div className="mt-2 text-small text-muted-foreground" data-testid="header-status">
         <Status c={c} lastInbound={lastInbound} />
-      </span>
-      {subject && (
-        <button
-          type="button"
-          onClick={togglePanel}
-          className="max-w-60 truncate rounded-sm font-medium text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-          title={t`Contact details (C)`}
-          data-testid="person-name"
-        >
-          {name}
-        </button>
-      )}
-      {source && (
-        <>
-          {subject && sep}
-          <span className="shrink-0">{sourceText[source]}</span>
-        </>
-      )}
-      {inbox && (
-        <>
-          {sep}
-          <span className="inline-flex min-w-0 items-center gap-1 truncate">
-            <Dot color={inbox.branding.color} className="size-[7px] rounded-[2px]" />
-            <span className="truncate">{inbox.name}</span>
-          </span>
-        </>
-      )}
-      {place && !actions.chat && (
-        <span className="inline-flex min-w-0 items-center gap-2 phone:hidden">
-          {sep}
-          <span className="min-w-0 truncate" data-testid="header-place">
-            {place}
-          </span>
-        </span>
-      )}
-      {chipLabels.map((l) => (
-        <span
-          key={l.id}
-          className="inline-flex h-[22px] items-center gap-1 rounded-[5px] bg-seg px-2 text-caption font-medium text-fg2 phone:hidden"
-          data-testid="header-label"
-        >
-          <Dot color={l.color} className="size-1.5" />
-          {l.name}
-        </span>
-      ))}
-      {highPriority && (
-        <span
-          className="inline-flex h-[22px] items-center rounded-[5px] bg-destructive/10 px-2 text-caption font-semibold text-destructive"
-          data-testid="header-priority"
-        >
-          {text.priority[c.priority]}
-        </span>
-      )}
-      {!trashed && (
-        <SlaPopover
-          c={c}
-          open={menu === "sla"}
-          onOpenChange={openMenu("sla")}
-          className="h-[22px] rounded-[5px] px-2"
-        />
-      )}
-      {c.imported && <ImportedChip at={c.imported.at} />}
-      {c.broadcast_id && <BroadcastLine id={c.broadcast_id} />}
-      {c.kind === "feedback" && c.feedback && <CategoryChip category={c.feedback.category} inboxId={c.inbox_id} />}
-      {!actions.chat && <PageLine c={c} />}
-      {c.related_conversation_id && (
-        <RelatedLine id={c.related_conversation_id} hrefFor={(id) => `/conversations/${id}`} />
-      )}
-      <IncidentChips conversationId={c.id} items={incidents} />
-      {c.idea && <IdeaChip conversationId={c.id} idea={c.idea} />}
-      <IssueChips subject={{ kind: "conversation", id: c.id }} items={issues} />
-      <Watchers conversationId={c.id} />
-    </div>
+      </div>
+    </>
   )
   const detailsLine = (
     <>
@@ -1080,7 +1068,7 @@ function Loaded({
           <Trans>Closed. A reply opens it again.</Trans>
         )}
       </span>
-      <Button variant="outline" size="sm" className="h-[30px]" onClick={actions.reopen} data-testid="closed-reopen">
+      <Button variant="outline" size="sm" className="h-7.5" onClick={actions.reopen} data-testid="closed-reopen">
         <Trans>Reopen</Trans>
       </Button>
     </div>
@@ -1111,10 +1099,10 @@ function Loaded({
         <ForwardDialog c={c} target={forwarding.target} messages={shown} onClose={() => setForwarding(null)} />
       )}
       {discussing && <FromConversationDialog c={c} messages={shown} onClose={() => setDiscussing(false)} />}
-      {!inlinePanel && (
+      {!inlinePanel && !detail && (
         <Sheet open={sheet} onOpenChange={setSheet}>
           <SheetContent
-            className="w-[min(360px,92vw)] overflow-y-auto phone:inset-x-0 phone:top-auto phone:bottom-0 phone:max-h-[82svh] phone:w-full phone:rounded-t-2xl phone:border-s-0 phone:border-t"
+            className="w-90 max-w-viewport overflow-y-auto phone:inset-x-0 phone:top-auto phone:bottom-0 phone:max-h-vh-90 phone:w-full phone:rounded-t-2xl phone:border-s-0 phone:border-t"
             data-testid="contact-panel"
           >
             <SheetHeader className="py-3">
@@ -1122,7 +1110,9 @@ function Loaded({
                 <Trans>Details</Trans>
               </SheetTitle>
             </SheetHeader>
-            {panelBody}
+            <PropertiesPanel look="ruled" docked={false} className="w-full border-s-0">
+              {panelBody}
+            </PropertiesPanel>
           </SheetContent>
         </Sheet>
       )}
@@ -1132,14 +1122,14 @@ function Loaded({
     return (
       <section
         aria-label={name}
-        className="relative -mb-16 flex min-h-[calc(100svh-3.625rem)] min-w-0 flex-col"
+        className="relative -mb-16 flex min-h-page min-w-0 flex-col"
         data-testid="conversation"
         data-conversation-id={c.id}
         {...dropProps}
       >
         {dropOverlay}
         <h1
-          className="m-0 mt-3 text-page leading-[34px] text-balance break-words"
+          className="m-0 mt-3 text-page leading-8.5 text-balance break-words"
           data-testid={subject ? "header-subject" : undefined}
         >
           {subject || name}
@@ -1159,6 +1149,68 @@ function Loaded({
       </section>
     )
   }
+  const box = (
+    <section aria-label={t`Messages`} className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      {!trashed && collision}
+      {middle}
+      {spamBanner}
+      {actions.chat && <LiveLine c={c} contact={contact} channel={channel} typing={contactTyping} />}
+      <div className="flex min-h-0 flex-1 flex-col">{thread}</div>
+      {closedBar}
+      {!trashed && <div className="shrink-0 border-t phone:pb-safe">{replyBox(true)}</div>}
+    </section>
+  )
+  const titleBlock = (
+    <div className="min-w-0 grow basis-80 phone:flex-1">
+      <h1
+        className="m-0 text-title font-semibold [overflow-wrap:anywhere] phone:text-heading phone:leading-6.25"
+        data-testid={subject ? "header-subject" : "header-name"}
+      >
+        {subject || name}
+      </h1>
+      {meta}
+    </div>
+  )
+  if (detail) {
+    return (
+      <DetailLayout
+        fill
+        pane
+        header={header}
+        panel={
+          <PropertiesPanel label={t`Details`} look="ruled" docked={false} className="phone:border-t-0">
+            <div className="flex flex-col" data-testid="contact-panel">
+              {panelBody}
+            </div>
+          </PropertiesPanel>
+        }
+        panelOpen={shownPanel}
+        onPanelOpenChange={setPanel}
+        panelLabel={t`Details`}
+        sheet={!inlinePanel}
+        testId="conversation-detail"
+      >
+        <section
+          aria-label={name}
+          className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+          data-testid="conversation"
+          data-conversation-id={c.id}
+          {...dropProps}
+        >
+          {dropOverlay}
+          <header
+            className="flex shrink-0 flex-wrap items-start gap-x-3 gap-y-2 border-b border-hairline px-5 pt-4 pb-3.5 phone:px-4"
+            data-testid="person"
+          >
+            {titleBlock}
+            {toolbar}
+          </header>
+          {box}
+        </section>
+        {dialogs}
+      </DetailLayout>
+    )
+  }
   const inlineShown = inlinePanel && panel
   return (
     <section
@@ -1170,10 +1222,9 @@ function Loaded({
     >
       {dropOverlay}
       <header className="flex shrink-0 flex-wrap items-start gap-x-3 gap-y-2" data-testid="person">
-        <BackButton onBack={onBack} />
-        <div className="min-w-0 flex-[1_1_320px] phone:flex-[1_1_0]">
+        <div className="min-w-0 grow basis-80 phone:flex-1">
           <h1
-            className="m-0 text-title font-semibold [overflow-wrap:anywhere] phone:text-[19px] phone:leading-[25px]"
+            className="m-0 text-title font-semibold [overflow-wrap:anywhere] phone:text-heading phone:leading-6.25"
             data-testid={subject ? "header-subject" : "header-name"}
           >
             {subject || name}
@@ -1184,8 +1235,8 @@ function Loaded({
       </header>
       <div
         className={cn(
-          "mt-3.5 grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-3.5 phone:mt-2.5",
-          inlineShown ? "grid-cols-[minmax(0,1fr)_320px] max-[1320px]:grid-cols-[minmax(0,1fr)_280px]" : "grid-cols-1"
+          "mt-3.5 grid min-h-0 flex-1 grid-rows-1 gap-3.5 phone:mt-2.5",
+          inlineShown ? "grid-cols-with-aside max-aside:grid-cols-with-details" : "grid-cols-1"
         )}
       >
         <section
@@ -1198,12 +1249,12 @@ function Loaded({
           {actions.chat && <LiveLine c={c} contact={contact} channel={channel} typing={contactTyping} />}
           <div className="flex min-h-0 flex-1 flex-col">{thread}</div>
           {closedBar}
-          {!trashed && <div className="shrink-0 border-t phone:pb-[env(safe-area-inset-bottom)]">{replyBox(true)}</div>}
+          {!trashed && <div className="shrink-0 border-t phone:pb-safe">{replyBox(true)}</div>}
         </section>
         {inlineShown && (
-          <FoldPanel label={t`Details`} testId="contact-panel">
-            {panelBody}
-          </FoldPanel>
+          <PropertiesPanel look="ruled" docked={false} label={t`Details`} className="w-full border">
+            <div data-testid="contact-panel">{panelBody}</div>
+          </PropertiesPanel>
         )}
       </div>
       {dialogs}
@@ -1233,8 +1284,8 @@ function StickyComposer({ children }: { children: React.ReactNode }) {
 
 function Composer({ children }: { children: React.ReactNode }) {
   return (
-    <div className="shrink-0 bg-background px-7 pt-1 pb-5 phone:px-2 phone:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      <div className="mx-auto flex max-w-[760px] flex-col gap-2">{children}</div>
+    <div className="shrink-0 bg-background px-7 pt-1 pb-5 phone:px-2 phone:pb-safe-2">
+      <div className="mx-auto flex max-w-190 flex-col gap-2">{children}</div>
     </div>
   )
 }

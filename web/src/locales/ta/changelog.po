@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} பதிவு} other {{shownCount} பதிவுகள்}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{total} இல் {published} உள்ளீடுகள் வெளியிடப்பட்டன"
@@ -41,7 +36,6 @@ msgstr "முகவரியின் முடிவு"
 msgid "Agents may publish"
 msgstr "முகவர்கள் வெளியிடலாம்"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "அனைத்து லேபிள்களும்"
@@ -58,7 +52,7 @@ msgstr "பகுப்பாய்வுப் பண்பு"
 msgid "Another changelog already uses this address, now or before."
 msgstr "வேறொரு மாற்றப் பதிவு இந்த முகவரியை இப்போது அல்லது முன்பு பயன்படுத்துகிறது."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "எந்த நிலையும்"
 
@@ -90,16 +84,11 @@ msgstr "மாற்றப் பதிவு"
 msgid "Changelogs"
 msgstr "மாற்றப் பதிவுகள்"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "மாற்றப் பதிவுகள் ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "படத்தைத் தேர்ந்தெடு"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "வடிகட்டிகளை அழி"
 
@@ -112,11 +101,6 @@ msgstr "குக்கீகள் இல்லாமல் மாற்றப�
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "மாற்றப் பதிவை உருவாக்கு"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "மாற்றப் பதிவை உருவாக்கு ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "மாற்றப் பதிவை அதன் உள்ளீடு
 msgid "Description"
 msgstr "விளக்கம்"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "விவரங்கள்"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "வரைவு"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "வரைவுகள்"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "ஒவ்வொரு தயாரிப்புக்கும் ஒரு மாற்றப் பதிவு உண்டு. உரிமையாளர்களும் நிர்வாகிகளும் அதை உருவாக்கி வெளியிடுவார்கள்."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "உள்ளீடுகள்"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "உள்ளீடுகள் ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "சரிசெய்யப்பட்டது"
 msgid "How it looks"
 msgstr "இது எப்படித் தெரிகிறது"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "{0} இல் இது எப்படித் தெரிகிறது"
+msgid "How it looks in {name}"
+msgstr "{name} இல் இது எப்படித் தெரிகிறது"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "இதன் வரைவு நீக்கப்படும். ம�
 msgid "Keep mine"
 msgstr "என்னுடையதை வை"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "லேபிள்"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "லேபிள்கள்"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "மொழி"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "மொழிகள்"
@@ -293,9 +270,9 @@ msgstr "புதுப்பிக்கப்பட்டது எனக் �
 msgid "More"
 msgstr "மேலும்"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "நகர்"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "{name}-க்கு மேலும்"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "புதிய"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "புதிய இடுகை"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "புதிய இடுகை"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "புதிய இடுகை ({newKey})"
+msgid "No changelog yet"
+msgstr "இன்னும் மாற்றப் பதிவு இல்லை"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "ஆஃப்: முகவர்கள் வரைவுகளை எ�
 msgid "Only owners and admins can do this."
 msgstr "உரிமையாளர்களும் நிர்வாகிகளும் மட்டுமே இதைச் செய்யலாம்."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "திற"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "அசல்"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "படம்"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "முன்னோட்டம்"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "முன்னோட்டம் ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "முன்னோட்டம் ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "வெளியிடு"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "வெளியிடு ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "வெளியிடப்பட்டது"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "திட்டமிட்ட வெளியீடு தோல்வியடைந்தது."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "உங்கள் தயாரிப்புகளிலும் இணையத்திலும் காட்டப்படும் வெளியீட்டுக் குறிப்புகள்"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "பதிவுகளில் தேடு…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "தேர்ந்தெடு"
+msgid "Select all"
+msgstr "அனைத்தையும் தேர்ந்தெடு"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "இதன் வழியாக அனுப்பு"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "அமைப்புகள்"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "அமைப்புகள் ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "நீங்கள் திருத்தும்போது ஒர�
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "தலைப்புடன் தொடங்குங்கள். உரையை அடுத்து எழுதுவீர்கள், வெளியிடப்படும் வரை அது வரைவாக இருக்கும்."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "நிலை"
@@ -680,10 +636,6 @@ msgstr "மீண்டும் முயல்"
 msgid "Unpublish"
 msgstr "வெளியீட்டைத் திரும்பப் பெறு"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "வெளியீட்டைத் திரும்பப் பெறு ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "இந்த உள்ளீட்டின் வெளியீட்டைத் திரும்பப் பெறவா?"
@@ -709,7 +661,10 @@ msgstr "சேமிக்கப்படாத மாற்றங்கள்"
 msgid "Unschedule"
 msgstr "திட்டத்தை ரத்து செய்"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "தலைப்பில்லா பதிவு"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "பார்"
 msgid "View changelog"
 msgstr "மாற்றப் பதிவைப் பார்"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "புதியவை என்ன"
 

@@ -15,7 +15,7 @@ import {
   useEnrollments,
   useRemoveEnrollment,
 } from "@/features/broadcasts/broadcastQueries"
-import { ApprovalSection, AudienceSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
+import { ApprovalSection, AudienceSection, ScheduleSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
 import { Summary } from "@/features/broadcasts/BroadcastPage"
 import { backOf, DetailFrame, DetailHeading, useViewNames } from "@/features/broadcasts/BroadcastsFrame"
 import { keyHint, PaceLine, useNumber, WaitingLine, WindowLine } from "@/features/broadcasts/BroadcastParts"
@@ -25,9 +25,10 @@ import { Deliveries, Report, ReportStats } from "@/features/broadcasts/Report"
 import { TestSendDialog, useTestSend } from "@/features/broadcasts/TestSend"
 import { sentenceCase, useTriggerSentence } from "@/features/broadcasts/Trigger"
 import { designLink } from "@/features/designs/queries"
-import { Card, EmptyRow, Row, Rows, Section } from "@/features/settings/ui"
-import { FrameButton, FrameTabs } from "@/features/status/PageFrame"
-import { Skeleton } from "@/components/ui/skeleton"
+import { Card, Row, Rows, Section } from "@/components/common/FormParts"
+import { ViewTabs } from "@/components/shell/ViewTabs"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useNow } from "@/hooks/use-now"
 import type { Broadcast } from "@/lib/api"
@@ -111,16 +112,14 @@ function Counts({ b }: { b: Broadcast }) {
       <div className="grid grid-cols-3 gap-2 phone:grid-cols-1" data-testid="triggered-counts">
         {tiles.map((x) => (
           <div key={x.key} className="min-w-0 rounded-2xl border bg-card px-4 py-3.5" data-tile={x.key}>
-            <b className="block text-page tabular-nums">{num(x.value)}</b>
+            <b className="block text-detail tabular-nums">{num(x.value)}</b>
             <span className="block text-small break-words text-faint">{x.label}</span>
           </div>
         ))}
       </div>
       <Card flush>
         {skipped.length === 0 ? (
-          <EmptyRow>
-            <Trans>Nobody was left out.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>Nobody was left out.</Trans>} />
         ) : (
           <Rows data-testid="triggered-skipped">
             {skipped.map(([reason, n]) => (
@@ -152,16 +151,11 @@ function Waiting({ b }: { b: Broadcast }) {
       <ErrorLine error={remove.error} />
       <Card flush>
         {waiting.isPending ? (
-          <div className="flex flex-col gap-2 p-4">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-          </div>
+          <ListSkeleton rows={3} />
         ) : waiting.error && items.length === 0 ? (
           <ErrorLine error={waiting.error} className="p-4" />
         ) : items.length === 0 ? (
-          <EmptyRow>
-            <Trans>Nobody is waiting.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>Nobody is waiting.</Trans>} />
         ) : (
           <Rows data-testid="triggered-waiting">
             {items.map((e) => {
@@ -177,7 +171,7 @@ function Waiting({ b }: { b: Broadcast }) {
                   data-testid="triggered-waiting-row"
                 >
                   <PersonAvatar name={name} className="size-8 phone:hidden" />
-                  <span className="grid min-w-0 flex-1 items-center gap-x-4 gap-y-0.5 sm:grid-cols-[minmax(0,1fr)_10rem_14rem]">
+                  <span className="grid min-w-0 flex-1 items-center gap-x-4 gap-y-0.5 sm:grid-cols-field-two">
                     <span className="flex min-w-0 flex-col">
                       <Link to={`/contacts/${e.contact.id}`} className="truncate text-body font-medium hover:underline">
                         {name}
@@ -203,7 +197,7 @@ function Waiting({ b }: { b: Broadcast }) {
                   </span>
                   {canManage && live && (
                     <Button
-                      variant="ghost"
+                      variant="plain"
                       size="sm"
                       disabled={remove.isPending}
                       onClick={() =>
@@ -231,7 +225,7 @@ function Waiting({ b }: { b: Broadcast }) {
         {waiting.hasNextPage && (
           <div className="flex justify-center border-t p-2">
             <Button
-              variant="ghost"
+              variant="plain"
               size="sm"
               onClick={() => void waiting.fetchNextPage()}
               disabled={waiting.isFetchingNextPage}
@@ -370,79 +364,94 @@ export function TriggeredPage({ b }: { b: Broadcast }) {
   const actions = canManage && (
     <>
       {scheduled && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => action.mutate("unschedule")}
           title={keyHint(t`Back to draft`, BROADCAST_KEYS.unschedule)}
           data-testid="triggered-unschedule"
         >
           <Trans>Back to draft</Trans>
-        </FrameButton>
+        </Button>
       )}
       {live && (
-        <FrameButton onClick={edit} title={keyHint(t`Edit`, TRIGGERED_KEYS.edit)} data-testid="triggered-edit">
+        <Button
+          variant="line"
+          size="bar"
+          onClick={edit}
+          title={keyHint(t`Edit`, TRIGGERED_KEYS.edit)}
+          data-testid="triggered-edit"
+        >
           <Trans>Edit</Trans>
-        </FrameButton>
+        </Button>
       )}
       {b.design_id && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           onClick={() => setTesting(true)}
           title={keyHint(t`Send a test`, BROADCAST_KEYS.test)}
           data-testid="triggered-test"
         >
           <Trans>Send a test</Trans>
-        </FrameButton>
+        </Button>
       )}
       {active && (
-        <FrameButton
-          ink
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => action.mutate("pause")}
           title={keyHint(t`Pause`, BROADCAST_KEYS.pause)}
           data-testid="triggered-pause"
         >
           <Trans>Pause</Trans>
-        </FrameButton>
+        </Button>
       )}
       {paused && (
-        <FrameButton
-          ink
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => action.mutate("resume")}
           title={keyHint(t`Resume`, BROADCAST_KEYS.pause)}
           data-testid="triggered-resume"
         >
           <Trans>Resume</Trans>
-        </FrameButton>
+        </Button>
       )}
       {live && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={stop}
           title={keyHint(t`Stop the triggered e-mail`, TRIGGERED_KEYS.stop)}
           data-testid="triggered-stop"
         >
           <Trans>Stop</Trans>
-        </FrameButton>
+        </Button>
       )}
       {!live && (
-        <FrameButton onClick={onDelete} data-testid="broadcast-delete">
+        <Button variant="line" size="bar" onClick={onDelete} data-testid="broadcast-delete">
           <Trans>Delete</Trans>
-        </FrameButton>
+        </Button>
       )}
     </>
   )
   return (
     <DetailFrame
       testId="triggered-page"
-
-      wide
       back={backOf("triggered", views)}
+      title={b.name}
       heading={<DetailHeading b={b} sub={<span data-testid="triggered-sentence">{sentence}</span>} />}
       actions={actions}
+      tabs={tabs.length > 1 && <ViewTabs label={t`Triggered e-mail`} tabs={tabs} current={tab} />}
       aside={
         <>
           <AudienceSection b={b} />
+          <ScheduleSection b={b} />
           <SenderSection inboxId={b.inbox_id} channelId={b.channel_id} />
           <ApprovalSection b={b} />
         </>
@@ -463,11 +472,6 @@ export function TriggeredPage({ b }: { b: Broadcast }) {
       )}
       <Banner b={b} />
       {!scheduled && <ReportStats b={b} />}
-      {tabs.length > 1 && (
-        <div className="border-b">
-          <FrameTabs label={t`Triggered e-mail`} items={tabs} current={tab} />
-        </div>
-      )}
       {tab === "report" && (
         <>
           <Counts b={b} />

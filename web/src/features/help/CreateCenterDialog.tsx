@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { useCreateHelpCenter } from "@/features/help/queries"
 import { ErrorLine } from "@/features/help/text"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { slugify, validSlug } from "@/features/status/CreatePageForm"
 import type { HelpCenter } from "@/lib/api"
 
@@ -92,10 +92,10 @@ export function CreateCenterDialog({
           </Field>
           <ErrorLine error={create.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ok || create.isPending} data-testid="create-help-center">
+            <Button variant="ink" type="submit" disabled={!ok || create.isPending} data-testid="create-help-center">
               {create.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Create help center</Trans>
             </Button>

@@ -14,10 +14,9 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { InstallSnippets } from "@/features/analytics/Install"
 import { useCreateProperty, useProperty, useWaitForFirstEvent } from "@/features/analytics/queries"
-import { PropertyCard } from "@/features/home/PropertyCard"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { PropertyCard } from "@/components/common/PropertyCard"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { PreviewCaption } from "@/features/setup/previews"
-import { BackHome } from "@/features/setup/BackHome"
 import type { SetupState } from "@/features/setup/setup"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
@@ -160,6 +159,7 @@ function NewPropertyStep() {
         </div>
         <ErrorLine error={create.error} />
         <Button
+          variant="ink"
           type="submit"
           size="lg"
           className="self-start"
@@ -182,15 +182,15 @@ export function WaitForFirstEvent({ propertyId }: { propertyId: string }) {
   if (first) {
     const at = formatDateTime(first, i18n.locale)
     return (
-      <Notice icon={CheckCircle2Icon} className="bg-success/8 [&>svg]:text-success" data-testid="first-event">
+      <Notice tone="ok" icon={CheckCircle2Icon} data-testid="first-event">
         <p className="font-medium text-foreground">
           <Trans>The first event arrived at {at}.</Trans>
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" render={<Link to={`/analytics/${propertyId}/realtime`} />}>
+          <Button variant="ink" size="bar" render={<Link to={`/analytics/${propertyId}/realtime`} />}>
             <Trans>Watch it live</Trans>
           </Button>
-          <Button size="sm" variant="outline" render={<Link to={`/analytics/${propertyId}`} />}>
+          <Button size="bar" variant="line" render={<Link to={`/analytics/${propertyId}`} />}>
             <Trans>Open the overview</Trans>
           </Button>
         </div>
@@ -245,11 +245,6 @@ function InstallPropertyStep({ propertyId }: { propertyId: string }) {
           </StepHeader>
           <InstallSnippets property={p} />
           <WaitForFirstEvent propertyId={p.id} />
-          {arrived && (
-            <div>
-              <BackHome variant="outline" />
-            </div>
-          )}
         </div>
       )}
     </WizardFrame>

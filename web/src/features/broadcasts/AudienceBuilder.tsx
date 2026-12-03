@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
 import { listLink, useLists } from "@/features/broadcasts/queries"
-import { Card } from "@/features/settings/ui"
+import { Card } from "@/components/common/FormParts"
 import type {
   BroadcastAudience,
   BroadcastAudienceCount,
@@ -28,7 +28,7 @@ const MAX_CONDITIONS = 10
 
 export type Audience = BroadcastAudience
 
-export function useOpNames(): Record<BroadcastConditionOp, string> {
+function useOpNames(): Record<BroadcastConditionOp, string> {
   const { t } = useLingui()
   return {
     eq: t`is`,
@@ -42,7 +42,7 @@ export function useOpNames(): Record<BroadcastConditionOp, string> {
   }
 }
 
-export function useExcludedNames(): Record<keyof BroadcastAudienceExcluded, string> {
+function useExcludedNames(): Record<keyof BroadcastAudienceExcluded, string> {
   const { t } = useLingui()
   return {
     unsubscribed: t`Unsubscribed`,
@@ -91,13 +91,14 @@ export function ConditionRow({
   return (
     <li className="flex flex-wrap items-start gap-2 px-3.5 py-2.5" data-testid="audience-condition">
       <Input
+        variant="mono"
         value={c.attribute}
         disabled={disabled}
         maxLength={64}
         placeholder={t`attribute, e.g. plan`}
         aria-label={t`Attribute of condition ${n}`}
         aria-invalid={bad || undefined}
-        className="min-w-32 flex-1 font-mono text-small"
+        className="min-w-32 flex-1 text-small"
         onChange={(e) => onChange({ ...c, attribute: e.target.value.trim() })}
         data-testid="condition-attribute"
       />
@@ -155,7 +156,7 @@ export function ConditionRow({
       {!disabled && onRemove && (
         <Button
           type="button"
-          variant="ghost"
+          variant="plain"
           size="icon"
           onClick={onRemove}
           aria-label={t`Remove condition ${n}`}
@@ -228,15 +229,16 @@ function Locales({
             }}
           >
             <Input
+              size="sm"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={t`tr, en-GB`}
               aria-label={t`Language to keep`}
-              className="h-8 w-28"
+              className="w-28"
               maxLength={35}
               data-testid="audience-locale-input"
             />
-            <Button type="submit" variant="outline" size="sm" disabled={!valid}>
+            <Button type="submit" variant="line" size="sm" disabled={!valid}>
               <Trans>Add</Trans>
             </Button>
           </form>
@@ -350,7 +352,7 @@ export function AudienceBuilder({
         {!disabled && value.conditions.length < MAX_CONDITIONS && (
           <Button
             type="button"
-            variant="outline"
+            variant="line"
             size="sm"
             className="w-fit"
             onClick={() =>
@@ -492,7 +494,7 @@ export function AudienceCount({
         </ul>
       </div>
       {missing.length > 0 && (
-        <Notice tone="warning" icon={TriangleAlertIcon} className="px-3 py-2.5" data-testid="audience-missing-fields">
+        <Notice size="xs" tone="warning" icon={TriangleAlertIcon} data-testid="audience-missing-fields">
           <p>
             <Trans>These merge fields have no fallback and would be empty for some recipients:</Trans>
           </p>

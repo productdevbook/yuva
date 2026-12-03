@@ -1,12 +1,15 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { XIcon } from "lucide-react"
+import { CodeIcon, MessageSquarePlusIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router"
 
-import { PageLayout, PageTop } from "@/components/common"
-import { FilterMenu, FilterRow, PageTitle } from "@/components/common/ListBox"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { MoreMenu } from "@/components/common/MoreMenu"
 import { DOCS_KEYS } from "@/components/common/ShortcutSheet"
+import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { ThreadList, useViewText } from "@/features/docs/discussions/DiscussionsPane"
 import { Thread } from "@/features/docs/discussions/ThreadPane"
 import {
@@ -18,19 +21,21 @@ import {
   useThreadView,
   type ThreadView,
 } from "@/features/docs/discussions/queries"
+import { DiscussionPanel } from "@/features/docs/discussions/DiscussionPanel"
 import { QueueList } from "@/features/docs/discussions/QueuePane"
 import { useThreadFilters } from "@/features/docs/DiscussionsTab"
 import { FromDocsDialog } from "@/features/docs/FromDocs"
 import { InstallDialog } from "@/features/docs/InstallDialog"
 import { PagesTab } from "@/features/docs/PagesTab"
 import { useDocsDays, useDocsSummary } from "@/features/docs/queries"
+import { HelpShell } from "@/app/HelpShell"
 import { DocsSitePicker, DocsSort, DocsWindow, usePickedSite } from "@/features/docs/Toolbar"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { ideaLink } from "@/features/roadmap/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Discussion, DiscussionTeamSort } from "@/lib/api"
 
-export type DocsTabKey = "pages" | "discussions" | "queue"
+type DocsTabKey = "pages" | "discussions" | "queue"
 
 function ThreadSheet({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useLingui()
@@ -46,15 +51,15 @@ function ThreadSheet({ id, onClose }: { id: string; onClose: () => void }) {
       <aside
         role="region"
         aria-label={t`Discussion`}
-        className="fixed inset-y-0 end-0 z-50 flex w-[min(640px,100%)] flex-col border-s bg-card shadow-[0_0_60px_-20px_rgb(15_23_42/0.4)]"
+        className="fixed inset-y-0 end-0 z-50 flex w-160 max-w-full flex-col border-s bg-card shadow-dialog"
         data-testid="docs-sheet"
       >
         <div className="flex shrink-0 justify-end px-3 pt-2">
-          <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`} data-testid="docs-sheet-close">
+          <Button variant="plain" size="icon-sm" onClick={onClose} aria-label={t`Close`} data-testid="docs-sheet-close">
             <XIcon />
           </Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-24 phone:px-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-page phone:px-4">
           <Thread embedded discussionId={id} key={id} />
         </div>
       </aside>
@@ -62,45 +67,8 @@ function ThreadSheet({ id, onClose }: { id: string; onClose: () => void }) {
   )
 }
 
-function ThreadFilters({ pending }: { pending: number }) {
-  const { t, i18n } = useLingui()
-  const [view, setView] = useThreadView()
-  const [sort, setSort] = useThreadSort()
-  const viewText = useViewText()
-  const sortText: Record<DiscussionTeamSort, string> = {
-    activity: t`Recent activity`,
-    new: t`Newest`,
-    top: t`Most votes`,
-    votes: t`Most votes`,
-  }
-  const count = new Intl.NumberFormat(i18n.locale).format(pending)
-  return (
-    <>
-      <FilterMenu
-        value={view === "all" ? "" : view}
-        onChange={(v) => setView((v || "all") as ThreadView)}
-        options={THREAD_VIEWS.filter((v) => v !== "all").map((v) => ({
-          value: v,
-          label: v === "pending" && pending > 0 ? `${viewText[v]} · ${count}` : viewText[v],
-        }))}
-        anyLabel={viewText.all}
-        label={t`Show`}
-        testId="thread-view"
-      />
-      <FilterMenu
-        value={sort === "activity" ? "" : sort}
-        onChange={(v) => setSort((v || "activity") as DiscussionTeamSort)}
-        options={THREAD_SORTS.filter((s) => s !== "activity").map((s) => ({ value: s, label: sortText[s] }))}
-        anyLabel={sortText.activity}
-        label={t`Sort`}
-        testId="thread-sort"
-      />
-    </>
-  )
-}
-
 export function DocsPage({ tab }: { tab: DocsTabKey }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const location = useLocation()
   const { pathname, search } = location
@@ -111,7 +79,10 @@ export function DocsPage({ tab }: { tab: DocsTabKey }) {
   const site = usePickedSite(inboxId)
   const pending = useDocsSummary(inboxId, site, days).data?.totals.pending_posts ?? 0
   const filters = useThreadFilters()
-  const [view] = useThreadView()
+  const [view, setView] = useThreadView()
+  const [sort, setSort] = useThreadSort()
+  const viewText = useViewText()
+  const [filterOpen, setFilterOpen] = useState(false)
   const threads = useDiscussions(filters).data?.pages.flatMap((p) => p.items) ?? []
   const [dialog, setDialog] = useState<"from" | "install" | null>(null)
   const sheetId = tab === "discussions" ? "" : (params.get("thread") ?? "")
@@ -166,27 +137,46 @@ export function DocsPage({ tab }: { tab: DocsTabKey }) {
       {dialog === "install" && <InstallDialog onClose={() => setDialog(null)} />}
     </>
   )
+  const actions = (
+    <MoreMenu
+      actions={[
+        {
+          key: "from",
+          label: <Trans>From a conversation</Trans>,
+          icon: <MessageSquarePlusIcon aria-hidden />,
+          shortcut: DOCS_KEYS.fromConversation,
+          onClick: () => setDialog("from"),
+          testId: "docs-from-conversation",
+        },
+        {
+          key: "install",
+          label: <Trans>How to add</Trans>,
+          icon: <CodeIcon aria-hidden />,
+          shortcut: DOCS_KEYS.install,
+          onClick: () => setDialog("install"),
+          testId: "docs-install",
+        },
+      ]}
+    />
+  )
   if (detail && discussionId)
     return (
-      <PageLayout testId="docs-home" label={t`Discussion`}>
-        <PageTop back={back} />
-        <div className="max-w-[760px]">
-          <Thread embedded discussionId={discussionId} key={discussionId} />
-        </div>
+      <DetailLayout
+        testId="docs-home"
+        panel={<DiscussionPanel id={discussionId} />}
+        header={
+          <PageHeader
+            crumbs={[{ label: back.label, to: back.to, testId: "top-back" }, { label: t`Discussion` }]}
+            actions={actions}
+            testId="detail-header"
+          />
+        }
+      >
+        <Thread embedded discussionId={discussionId} key={discussionId} />
         {dialogs}
-      </PageLayout>
+      </DetailLayout>
     )
 
-  const titles: Record<DocsTabKey, string> = {
-    pages: t`Docs`,
-    discussions: t`Discussions`,
-    queue: t`Waiting for approval`,
-  }
-  const subs: Record<DocsTabKey, React.ReactNode> = {
-    pages: <Trans>Ratings, questions and discussions from the documentation pages on your own site</Trans>,
-    discussions: <Trans>Questions readers ask under your documentation pages</Trans>,
-    queue: <Trans>Posts from new readers wait here until a member approves them</Trans>,
-  }
   const empty = {
     all: <Trans>No discussions yet. Readers start them under your documentation pages.</Trans>,
     unanswered: <Trans>Every open discussion has an answer.</Trans>,
@@ -194,67 +184,122 @@ export function DocsPage({ tab }: { tab: DocsTabKey }) {
     locked: <Trans>No locked discussions.</Trans>,
     hidden: <Trans>No hidden discussions.</Trans>,
   }[view]
+  const sortText: Record<DiscussionTeamSort, string> = {
+    activity: t`Recent activity`,
+    new: t`Newest`,
+    top: t`Most votes`,
+    votes: t`Most votes`,
+  }
+  const pendingText = new Intl.NumberFormat(i18n.locale).format(pending)
   const count = pending
+  const chips: ActiveFilter[] =
+    tab === "discussions"
+      ? [
+          ...(view !== "all"
+            ? [{ key: "view", label: t`Show`, value: viewText[view], onRemove: () => setView("all") }]
+            : []),
+          ...(sort !== "activity"
+            ? [{ key: "sort", label: t`Sort`, value: sortText[sort], onRemove: () => setSort("activity") }]
+            : []),
+        ]
+      : []
+  const crumbs =
+    tab === "queue"
+      ? [{ label: t`Discussions`, to: "/docs/discussions", testId: "top-back" }, { label: t`Waiting for approval` }]
+      : [{ label: tab === "pages" ? t`Docs` : t`Discussions` }]
   return (
-    <PageLayout testId="docs-home" label={titles[tab]}>
-      {tab === "queue" && <PageTop back={{ to: "/docs/discussions", label: t`Discussions` }} />}
-      <PageTitle
-        title={titles[tab]}
-        sub={subs[tab]}
-        actions={
-          <>
-            <Button
-              variant="outline"
-              onClick={() => setDialog("from")}
-              title={`${t`From a conversation`} (${DOCS_KEYS.fromConversation})`}
-              data-testid="docs-from-conversation"
-            >
-              <Trans>From a conversation</Trans>
-            </Button>
-            <Button
-              variant={tab === "pages" ? "default" : "outline"}
-              onClick={() => setDialog("install")}
-              title={`${t`How to add`} (${DOCS_KEYS.install})`}
-              data-testid="docs-install"
-            >
-              <Trans>How to add</Trans>
-            </Button>
-          </>
-        }
-        testId="docs-head"
-      />
-      <FilterRow testId="docs-toolbar">
-        <DocsSitePicker />
-        {tab === "pages" && (
-          <>
-            <DocsWindow />
-            <DocsSort />
-          </>
-        )}
-        {tab === "discussions" && (
-          <>
-            <ThreadFilters pending={pending} />
-            {pending > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8"
-                render={<Link to="/docs/discussions/queue" />}
-                data-testid="docs-queue-link"
-              >
-                <Plural value={count} one="# post waiting for approval" other="# posts waiting for approval" />
-              </Button>
-            )}
-          </>
-        )}
-      </FilterRow>
-      {tab === "pages" && (
-        <PagesTab sheetHref={sheetHref} sheetOpen={!!sheetId} onInstall={() => setDialog("install")} />
-      )}
+    <HelpShell
+      view={tab === "pages" ? "docs" : "discussions"}
+      testId="docs-home"
+      headTestId="docs-head"
+      crumbs={crumbs}
+      scope={<DocsSitePicker look="chip" />}
+      chips={chips}
+      onClearChips={() => {
+        setView("all")
+        setSort("activity")
+      }}
+      actions={actions}
+      filter={
+        tab !== "queue" && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="docs-toolbar">
+              {tab === "pages" ? (
+                <>
+                  <FilterField label={<Trans>Ratings over</Trans>}>{() => <DocsWindow />}</FilterField>
+                  <FilterField label={<Trans>Sort</Trans>}>{() => <DocsSort />}</FilterField>
+                </>
+              ) : (
+                <>
+                  <FilterField label={<Trans>Show</Trans>}>
+                    {(id) => (
+                      <NativeSelect
+                        id={id}
+                        size="sm"
+                        value={view}
+                        onChange={(e) => setView(e.target.value as ThreadView)}
+                        className="w-44"
+                        data-testid="thread-view"
+                      >
+                        {THREAD_VIEWS.map((v) => (
+                          <NativeSelectOption key={v} value={v}>
+                            {v === "pending" && pending > 0 ? `${viewText[v]} · ${pendingText}` : viewText[v]}
+                          </NativeSelectOption>
+                        ))}
+                      </NativeSelect>
+                    )}
+                  </FilterField>
+                  <FilterField label={<Trans>Sort</Trans>}>
+                    {(id) => (
+                      <NativeSelect
+                        id={id}
+                        size="sm"
+                        value={sort}
+                        onChange={(e) => setSort(e.target.value as DiscussionTeamSort)}
+                        className="w-44"
+                        data-testid="thread-sort"
+                      >
+                        {THREAD_SORTS.map((x) => (
+                          <NativeSelectOption key={x} value={x}>
+                            {sortText[x]}
+                          </NativeSelectOption>
+                        ))}
+                      </NativeSelect>
+                    )}
+                  </FilterField>
+                </>
+              )}
+            </div>
+          </FilterButton>
+        )
+      }
+      tools={
+        tab === "discussions" &&
+        pending > 0 && (
+          <Button
+            variant="plain"
+            size="bar"
+            className="text-warn phone:hidden"
+            render={<Link to="/docs/discussions/queue" />}
+            data-testid="docs-queue-link"
+          >
+            <Plural value={count} one="# post waiting for approval" other="# posts waiting for approval" />
+          </Button>
+        )
+      }
+    >
+      {tab === "pages" && <PagesTab sheetHref={sheetHref} sheetOpen={!!sheetId} />}
       {tab === "discussions" && <ThreadList filters={filters} showPage keyboard={!dialog} selectable empty={empty} />}
       {tab === "queue" && <QueueList hrefOf={queueLink} keyboard={!sheetId && !dialog} />}
       {sheetId && <ThreadSheet id={sheetId} onClose={closeSheet} />}
       {dialogs}
-    </PageLayout>
+    </HelpShell>
   )
 }

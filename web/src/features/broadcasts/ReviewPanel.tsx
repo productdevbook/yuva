@@ -246,7 +246,7 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
   return { titles, problem }
 }
 
-export function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | null {
+function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | null {
   switch (key) {
     case "sender_identity":
       return { to: `/settings/inboxes/${b.inbox_id}` }
@@ -319,27 +319,56 @@ export function worstOf(items: BroadcastReviewItem[]): BroadcastReviewStatus {
 }
 
 const stateTone = {
-  ok: "border-success/35 text-success",
-  warning: "border-warning/40 text-warning",
-  blocking: "border-destructive/35 text-destructive",
+  ok: "border-success/35 text-ok",
+  warning: "border-warning/40 text-warn",
+  blocking: "border-bad/35 text-bad",
 }
 
-export function CheckState({ status, className }: { status: BroadcastReviewStatus; className?: string }) {
+export function CheckState({
+  status,
+  fix,
+  className,
+}: {
+  status: BroadcastReviewStatus
+  fix?: { to: string } | { onClick: () => void }
+  className?: string
+}) {
+  const { t } = useLingui()
+  const cls = cn(
+    "inline-flex min-w-14 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2 py-px text-caption font-medium",
+    stateTone[status],
+    fix && "outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+    className
+  )
+  const label =
+    status === "ok" ? <Trans>Ready</Trans> : status === "warning" ? <Trans>Check</Trans> : <Trans>Fix</Trans>
+  if (fix && "to" in fix)
+    return (
+      <Link to={fix.to} className={cls} title={t`Fix it`} data-status={status} data-testid="check-fix">
+        {label}
+      </Link>
+    )
+  if (fix)
+    return (
+      <button
+        type="button"
+        onClick={fix.onClick}
+        className={cls}
+        title={t`Fix it`}
+        data-status={status}
+        data-testid="check-fix"
+      >
+        {label}
+      </button>
+    )
   return (
-    <span
-      className={cn(
-        "inline-flex min-w-14 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2 py-px text-caption font-medium",
-        stateTone[status],
-        className
-      )}
-      data-status={status}
-    >
-      {status === "ok" ? <Trans>Ready</Trans> : status === "warning" ? <Trans>Check</Trans> : <Trans>Fix</Trans>}
+    <span className={cls} data-status={status}>
+      {label}
     </span>
   )
 }
 
-export function Checklist({
+function Checklist({
   b,
   review,
   onFix,
@@ -350,7 +379,6 @@ export function Checklist({
   onFix: (spot: Spot) => void
   readOnly: boolean
 }) {
-  const { t } = useLingui()
   const { titles, problem } = useItemText(b, review)
   const doc = useDesign(b.design_id ?? "").data?.document
   const items = [...review.items].sort(
@@ -369,26 +397,16 @@ export function Checklist({
             data-key={it.key}
             data-status={it.status}
           >
-            <CheckState status={it.status} className="mt-0.5" />
+            <CheckState
+              status={it.status}
+              fix={fix ? ("to" in fix ? { to: fix.to } : { onClick: () => onFix(fix.spot) }) : undefined}
+              className="mt-0.5"
+            />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className={cn("text-body", it.status === "ok" ? "text-muted-foreground" : "font-medium")}>
                 {titles[it.key]}
               </span>
               {text && <span className="text-small text-muted-foreground">{text}</span>}
-              {fix &&
-                ("to" in fix ? (
-                  <Link to={fix.to} className="w-fit text-small text-brand underline-offset-4 hover:underline">
-                    {t`Fix it`}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onFix(fix.spot)}
-                    className="w-fit text-small text-brand underline-offset-4 hover:underline"
-                  >
-                    {t`Fix it`}
-                  </button>
-                ))}
             </div>
           </li>
         )
@@ -494,7 +512,7 @@ export function ReviewDialog({
   }
   return (
     <Dialog open onOpenChange={(o) => !o && !schedule.isPending && onClose()}>
-      <DialogContent className="max-h-[90svh] gap-4 overflow-y-auto sm:max-w-xl" data-testid="review-dialog">
+      <DialogContent className="max-h-vh-90 gap-4 overflow-y-auto sm:max-w-xl" data-testid="review-dialog">
         {step === 1 ? (
           <>
             <DialogHeader>
@@ -504,7 +522,7 @@ export function ReviewDialog({
                 </span>
                 {review && (
                   <span
-                    className={cn("text-caption font-medium", ready ? "text-success" : "text-destructive")}
+                    className={cn("text-caption font-medium", ready ? "text-ok" : "text-bad")}
                     data-testid="review-ready"
                   >
                     {ready ? <Trans>Ready</Trans> : <Trans>Not ready</Trans>}
@@ -672,7 +690,7 @@ export function ReviewDialog({
                           </p>
                         )}
                         {closed && (
-                          <p className="text-warning" data-testid="send-window-closed">
+                          <p className="text-warn" data-testid="send-window-closed">
                             <Trans>
                               The sending hours are closed then; sending starts at {openTime} on {openDate}.
                             </Trans>
@@ -689,10 +707,11 @@ export function ReviewDialog({
               )}
             </div>
             <DialogFooter className="sticky -bottom-6 -mx-6 -mb-6 border-t bg-card px-6 py-4">
-              <Button variant="ghost" onClick={onClose}>
+              <Button variant="plain" onClick={onClose}>
                 <Trans>Cancel</Trans>
               </Button>
               <Button
+                variant="ink"
                 onClick={() => {
                   schedule.reset()
                   setConfirmed(null)
@@ -779,10 +798,10 @@ export function ReviewDialog({
             )}
             {schedule.error && !changed && <ErrorLine error={schedule.error} />}
             <DialogFooter>
-              <Button variant="ghost" onClick={() => setStep(1)} disabled={schedule.isPending}>
+              <Button variant="plain" onClick={() => setStep(1)} disabled={schedule.isPending}>
                 <Trans>Back</Trans>
               </Button>
-              <Button onClick={submit} disabled={schedule.isPending} data-testid="confirm-send">
+              <Button variant="ink" onClick={submit} disabled={schedule.isPending} data-testid="confirm-send">
                 {schedule.isPending && <LoaderIcon className="animate-spin" />}
                 {mode === "now" ? (
                   triggered ? (

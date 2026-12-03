@@ -2,13 +2,13 @@ import { Trans } from "@lingui/react/macro"
 
 import { YuvaMark } from "@/components/common"
 import { LanguageMenu } from "@/components/common/LanguageMenu"
-import { ThemeToggle } from "@/components/common/PageLayout"
+import { ThemeToggle } from "@/components/common/PageParts"
 import { useVersion } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { PageHeader } from "@/components/shell/PageHeader"
 
 export const authField = "h-9 rounded-md px-2.5"
-export const authAlert =
-  "rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-body text-destructive"
+export const authAlert = "rounded-md bg-bad-wash px-3 py-2.5 text-small text-bad"
 
 const QUICK_START = "https://github.com/productdevbook/yuva/blob/main/docs/install.md"
 
@@ -24,33 +24,35 @@ export function AuthLayout({
   const version = useVersion().data?.version
   return (
     <div className="flex min-h-svh flex-col border-t-2 border-brand bg-background" data-testid="auth-layout">
-      <header className="mx-auto flex w-full max-w-[1440px] shrink-0 items-center gap-2 px-4 py-[18px] sm:px-6">
-        <span className="flex min-w-0 flex-1 items-center gap-2.5 px-1 sm:px-2.5">
-          <YuvaMark className="size-6 shrink-0" />
-          <span className="text-[16px] font-semibold tracking-[-0.01em]">Yuva</span>
-          {version && (
-            <span className="rounded border border-input px-1.5 font-mono text-[11px] text-muted-foreground">
-              {version}
-            </span>
-          )}
-        </span>
-        <LanguageMenu />
-        <ThemeToggle />
-      </header>
-      <main className="flex flex-1 flex-col px-4 pt-6 pb-16 sm:pt-10">
-        <div className={cn("mx-auto w-full", wide ? "max-w-[720px]" : "max-w-[440px]")}>{children}</div>
+      <PageHeader
+        lead={<YuvaMark className="size-5 shrink-0" />}
+        title={
+          <span className="flex items-center gap-2">
+            Yuva
+            {version && <span className="font-mono text-tiny font-normal text-muted-foreground">{version}</span>}
+          </span>
+        }
+        actions={
+          <>
+            <LanguageMenu />
+            <ThemeToggle />
+          </>
+        }
+      />
+      <main className="pb-page flex flex-1 flex-col px-4 pt-6 sm:pt-10">
+        <div className={cn("mx-auto w-full", wide ? "max-w-180" : "max-w-110")}>{children}</div>
         {below && (
           <div
             className={cn(
-              "mx-auto mt-8 flex w-full flex-col items-center gap-2 border-t border-line-soft pt-5 text-center text-small text-muted-foreground",
-              wide ? "max-w-[720px]" : "max-w-[440px]"
+              "mx-auto mt-8 flex w-full flex-col items-center gap-2 border-t border-hairline pt-5 text-center text-small text-muted-foreground",
+              wide ? "max-w-180" : "max-w-110"
             )}
           >
             {below}
           </div>
         )}
       </main>
-      <footer className="flex flex-wrap justify-center gap-x-[18px] gap-y-1.5 px-4 pt-5 pb-7 text-small text-muted-foreground">
+      <footer className="flex flex-wrap justify-center gap-x-4.5 gap-y-1.5 px-4 pt-5 pb-7 text-small text-muted-foreground">
         <span>
           <Trans>
             Self-hosting?{" "}
@@ -93,7 +95,7 @@ export function AuthHeading({
             tone === "brand" && "text-brand",
             tone === "muted" && "text-muted2",
             tone === "success" && "text-ok",
-            tone === "danger" && "text-destructive"
+            tone === "danger" && "text-bad"
           )}
         >
           {icon}

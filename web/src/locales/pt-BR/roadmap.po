@@ -16,10 +16,6 @@ msgstr "{inboxName} não tem um canal de chat da web. Adicione um primeiro, porq
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# feedback} other {# feedbacks}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# ideia} other {# ideias}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} aguardando aprovação"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Conta as visualizações de página do quadro público sem cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Criar quadro"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Criar quadro ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "As publicações de todos são publicadas na hora, exceto as de autores 
 msgid "Feedback"
 msgstr "Feedback"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "De"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Boas notícias: “{title}” foi lançada. Obrigado por pedir."
@@ -203,10 +197,6 @@ msgstr "Ideia"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Ideia criada"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ideias em que seus clientes votam, com o feedback por trás delas"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Tornar privado"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Tornar privado ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Tornar público"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Tornar público ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nome"
 msgid "New idea"
 msgstr "Nova ideia"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Nova ideia ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Nova ideia a partir deste feedback"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Nenhum quadro é público ainda. Torne um público em Configurações."
+msgid "No board yet"
+msgstr "Nenhum quadro ainda"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Use de 3 a 48 letras, números e hifens internos."
 msgid "View board"
 msgstr "Ver quadro"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Visibilidade"

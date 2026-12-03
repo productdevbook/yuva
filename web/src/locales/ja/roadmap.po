@@ -16,10 +16,6 @@ msgstr "{inboxName} にはウェブチャットチャンネルがありません
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, other {フィードバック # 件}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {# 件のアイデア}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "承認待ち {pending} 件"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Cookie を使わずに公開ボードのページビューを集計します。"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "ボードを作成"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "ボードを作成 ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "スパムとして記録した投稿者を除き、全員の投稿がす
 msgid "Feedback"
 msgstr "フィードバック"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "差出人"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "朗報です。「{title}」がリリースされました。ご要望ありがとうございました。"
@@ -203,10 +197,6 @@ msgstr "アイデア"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "アイデアを作成しました"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "顧客が投票するアイデアと、その元になったフィードバック"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "非公開にする"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "非公開にする（{publicKey}）"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "公開する"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "公開する（{publicKey}）"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "名前"
 msgid "New idea"
 msgstr "新しいアイデア"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "新しいアイデア ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "このフィードバックから新しいアイデアを作成"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "公開中のボードはまだありません。設定でボードを公開してください。"
+msgid "No board yet"
+msgstr "ボードはまだありません"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "英数字と内側のハイフンで3〜48文字にしてください。
 msgid "View board"
 msgstr "ボードを表示"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "公開範囲"

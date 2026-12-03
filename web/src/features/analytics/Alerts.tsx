@@ -3,12 +3,16 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { BellIcon, GaugeIcon, GlobeIcon, SendIcon, TargetIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 
 import { ErrorLine, Segmented } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { formatDate, formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { useAlerts, useSendReport, useSubscription, useUpdateSubscription } from "@/features/analytics/queries"
-import { Card, EmptyRow, Rows, Section, ToggleRow } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Section, ToggleRow } from "@/components/common/FormParts"
 import {
   ApiError,
   type AnalyticsAlert,
@@ -18,7 +22,7 @@ import {
 } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
-export const ALERT_KINDS: AnalyticsAlertKind[] = ["spike", "drop", "goal_drop", "support_load", "new_referrer"]
+const ALERT_KINDS: AnalyticsAlertKind[] = ["spike", "drop", "goal_drop", "support_load", "new_referrer"]
 
 const ICONS: Record<AnalyticsAlertKind, React.ComponentType<{ className?: string }>> = {
   spike: TrendingUpIcon,
@@ -123,7 +127,7 @@ function NotifyMe({ p }: { p: AnalyticsProperty }) {
         <ErrorLine error={sub.error} />
       ) : (
         <>
-          <Card data-testid="analytics-notify">
+          <SettingsGroup data-testid="analytics-notify">
             <div className="flex flex-col gap-2">
               <span className="text-body font-medium" id="report-frequency">
                 <Trans>Report</Trans>
@@ -149,8 +153,8 @@ function NotifyMe({ p }: { p: AnalyticsProperty }) {
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 disabled={send.isPending}
                 onClick={() => send.mutate()}
                 data-testid="send-report"
@@ -159,20 +163,20 @@ function NotifyMe({ p }: { p: AnalyticsProperty }) {
                 <Trans>Send me one now</Trans>
               </Button>
               {send.isSuccess && (
-                <span role="status" className="text-small text-success" data-testid="send-report-done">
+                <span role="status" className="text-small text-ok" data-testid="send-report-done">
                   <Trans>On its way to {email}.</Trans>
                 </span>
               )}
               {busy ? (
-                <span role="alert" className="text-small text-destructive">
+                <span role="alert" className="text-small text-bad">
                   <Trans>Five reports an hour at most. Try again later.</Trans>
                 </span>
               ) : (
                 <ErrorLine error={send.error} className="text-small" />
               )}
             </div>
-          </Card>
-          <Card data-testid="analytics-alert-kinds">
+          </SettingsGroup>
+          <SettingsGroup data-testid="analytics-alert-kinds">
             <span className="text-body font-medium">
               <Trans>Alerts</Trans>
             </span>
@@ -199,7 +203,7 @@ function NotifyMe({ p }: { p: AnalyticsProperty }) {
             <p className="text-small text-faint">
               <Trans>Checked every hour. Each alert is sent once and also shows as a note on the chart.</Trans>
             </p>
-          </Card>
+          </SettingsGroup>
           <ErrorLine error={update.error} />
         </>
       )}
@@ -217,43 +221,38 @@ function AlertHistory({ p }: { p: AnalyticsProperty }) {
       title={<Trans>Past alerts</Trans>}
       description={<Trans>Everything this property raised, newest first, whoever was notified.</Trans>}
     >
-      <Card flush>
+      <div className="overflow-hidden rounded-panel border border-hairline">
         {alerts.isPending ? (
-          <Skeleton className="m-4 h-10" />
+          <div aria-busy>
+            <ListSkeleton rows={3} />
+          </div>
         ) : alerts.error ? (
           <ErrorLine error={alerts.error} className="p-4" />
         ) : items.length === 0 ? (
-          <EmptyRow>
-            <Trans>No alerts yet.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>No alerts yet.</Trans>} />
         ) : (
-          <Rows data-testid="analytics-alerts">
+          <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0" data-testid="analytics-alerts">
             {items.map((a) => {
               const Icon = ICONS[a.kind] ?? BellIcon
               return (
-                <li key={a.id} className="flex items-start gap-3 px-4 py-3" data-testid={`alert-${a.kind}`}>
-                  <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] border bg-surface text-warning">
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-body font-medium">{text.kind[a.kind]}</span>
-                      <span className="text-caption text-faint tabular-nums">{when(a, i18n.locale, p.timezone)}</span>
-                    </span>
-                    <span className="text-small break-words text-muted-foreground" dir="auto">
-                      {text.sentence(a)}
-                    </span>
-                  </span>
-                </li>
+                <ListRow
+                  key={a.id}
+                  variant="two-line"
+                  testId={`alert-${a.kind}`}
+                  icon={<Icon className="size-4 text-warn" />}
+                  sender={text.kind[a.kind]}
+                  title={<span dir="auto">{text.sentence(a)}</span>}
+                  date={when(a, i18n.locale, p.timezone)}
+                />
               )
             })}
-          </Rows>
+          </ul>
         )}
         {alerts.hasNextPage && (
-          <div className="flex justify-center border-t p-2">
+          <div className="flex justify-center border-t border-hairline p-2">
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={() => void alerts.fetchNextPage()}
               disabled={alerts.isFetchingNextPage}
             >
@@ -261,7 +260,7 @@ function AlertHistory({ p }: { p: AnalyticsProperty }) {
             </Button>
           </div>
         )}
-      </Card>
+      </div>
     </Section>
   )
 }

@@ -21,8 +21,10 @@ import {
 import { useState } from "react"
 
 import { Segmented, useConfirm } from "@/components/common"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
-import { ListBox, ListBoxEmpty, ListBoxSkeleton } from "@/components/common/ListBox"
+import { FormGrid, FormPage } from "@/components/common/FormPage"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -36,7 +38,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ICON_COMPONENTS } from "@/features/help/icons"
 import { useCollectionMutations, useHelpCollections } from "@/features/help/queries"
 import { collectionName, ErrorLine, HELP_ICONS, useIconText, useLocaleName } from "@/features/help/text"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import type { HelpCenter, HelpCollection, HelpCollectionTranslationInput, HelpIcon } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -123,7 +125,8 @@ function CollectionForm({
   }
 
   return (
-    <FormCard
+    <FormPage
+      inline
       title={edit ? <Trans>Edit collection</Trans> : <Trans>New collection</Trans>}
       description={
         <Trans>A group of articles. Name it in each language you publish; one name is enough to start.</Trans>
@@ -212,7 +215,7 @@ function CollectionForm({
           })}
         </div>
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -244,78 +247,83 @@ function Row({
   const name = collectionName(c, i18n.locale, center.default_locale)
   const missing = center.locales.filter((l) => !c.translations[l])
   return (
-    <div
-      ref={setDropRef}
-      data-row
-      className={cn(
-        "flex min-h-14 items-center gap-2 border-line-soft py-2 pe-2 transition-colors hover:bg-subtle",
-        isOver && "bg-brand-wash",
-        isDragging && "opacity-50"
-      )}
-      style={{ paddingInlineStart: `${0.375 + depth * 1.75}rem` }}
-      data-testid="help-collection-row"
-      onKeyDown={(e) => {
-        if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return
-        e.preventDefault()
-        onMove(e.key === "ArrowUp" ? -1 : 1)
-      }}
-    >
-      <button
-        ref={setDragRef}
-        type="button"
-        className="grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-faint outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
-        aria-label={t`Move ${name}. Drag, or press Alt with the arrow keys.`}
-        {...attributes}
-        {...listeners}
-      >
-        <GripVerticalIcon className="size-4" />
-      </button>
-      <Icon className="size-4 shrink-0 text-muted-foreground" />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-body font-semibold">{name}</span>
-        {missing.length > 0 && center.locales.length > 1 && (
-          <span className="block truncate text-caption text-faint">
-            {missing.map((l) => l.toUpperCase()).join(" ")} <Trans>not named</Trans>
-          </span>
-        )}
-      </span>
-      <span className="shrink-0 text-small text-faint tabular-nums" title={t`Articles in this collection`}>
-        {c.article_count}
-      </span>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={<Button variant="ghost" size="icon-sm" aria-label={t`More for ${name}`} />}
-          data-testid="help-collection-menu"
+    <ListRow
+      rowRef={setDropRef}
+      depth={depth}
+      className={cn(isOver && "bg-row-selected", isDragging && "opacity-50")}
+      testId="help-collection-row"
+      icon={
+        <button
+          ref={setDragRef}
+          type="button"
+          className="-ms-1 grid size-6 cursor-grab touch-none place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+          aria-label={t`Move ${name}. Drag, or press Alt with the arrow keys.`}
+          {...attributes}
+          {...listeners}
+          onKeyDown={(e) => {
+            if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return
+            e.preventDefault()
+            onMove(e.key === "ArrowUp" ? -1 : 1)
+          }}
         >
-          <MoreHorizontalIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={onEdit}>
-            <PencilIcon />
-            <Trans>Edit</Trans>
-          </DropdownMenuItem>
-          {depth === 0 && (
-            <DropdownMenuItem onClick={onAdd}>
-              <FolderPlusIcon />
-              <Trans>Add a sub-collection</Trans>
+          <GripVerticalIcon aria-hidden className="size-3.5" />
+        </button>
+      }
+      title={
+        <span className="inline-flex min-w-0 items-center gap-2">
+          <Icon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="truncate">{name}</span>
+        </span>
+      }
+      secondary={
+        missing.length > 0 &&
+        center.locales.length > 1 && (
+          <>
+            {missing.map((l) => l.toUpperCase()).join(" ")} <Trans>not named</Trans>
+          </>
+        )
+      }
+      meta={
+        <span className="tabular-nums" title={t`Articles in this collection`}>
+          {c.article_count}
+        </span>
+      }
+      action={
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<Button variant="plain" size="icon-bar" aria-label={t`More for ${name}`} />}
+            data-testid="help-collection-menu"
+          >
+            <MoreHorizontalIcon aria-hidden />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={onEdit}>
+              <PencilIcon />
+              <Trans>Edit</Trans>
             </DropdownMenuItem>
-          )}
-          <DropdownMenuItem disabled={index === 0} onClick={() => onMove(-1)}>
-            <ArrowUpIcon />
-            <Trans>Move up</Trans>
-          </DropdownMenuItem>
-          <DropdownMenuItem disabled={index === count - 1} onClick={() => onMove(1)}>
-            <ArrowDownIcon />
-            <Trans>Move down</Trans>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={onDelete}>
-            <Trash2Icon />
-            <Trans>Delete</Trans>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+            {depth === 0 && (
+              <DropdownMenuItem onClick={onAdd}>
+                <FolderPlusIcon />
+                <Trans>Add a sub-collection</Trans>
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem disabled={index === 0} onClick={() => onMove(-1)}>
+              <ArrowUpIcon />
+              <Trans>Move up</Trans>
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={index === count - 1} onClick={() => onMove(1)}>
+              <ArrowDownIcon />
+              <Trans>Move down</Trans>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" onClick={onDelete}>
+              <Trash2Icon />
+              <Trans>Delete</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      }
+    />
   )
 }
 
@@ -392,31 +400,40 @@ export function CollectionsTab({
   }
 
   return (
-    <div data-testid="help-collections">
+    <div className="flex min-w-0 flex-col" data-testid="help-collections">
       {form && (
-        <CollectionForm
-          key={form.edit?.id ?? form.parentId ?? "new"}
-          center={center}
-          all={all}
-          edit={form.edit}
-          parentId={form.parentId}
-          onClose={() => setDialog(null)}
-        />
+        <div className="px-4 pt-3 phone:px-3">
+          <CollectionForm
+            key={form.edit?.id ?? form.parentId ?? "new"}
+            center={center}
+            all={all}
+            edit={form.edit}
+            parentId={form.parentId}
+            onClose={() => setDialog(null)}
+          />
+        </div>
       )}
-      <ErrorLine error={query.error ?? m.reorder.error ?? m.remove.error} className="mt-3" />
+      <ErrorLine error={query.error ?? m.reorder.error ?? m.remove.error} className="px-4 pt-3 phone:px-3" />
       {query.isPending ? (
-        <ListBox>
-          <ListBoxSkeleton rows={4} />
-        </ListBox>
+        <div aria-busy>
+          <ListSkeleton rows={4} />
+        </div>
       ) : all.length === 0 ? (
-        <ListBox>
-          <ListBoxEmpty testId="help-collections-empty">
-            <Trans>No collections yet. Articles can stay without one.</Trans>
-          </ListBoxEmpty>
-        </ListBox>
+        <EmptyView
+          testId="help-collections-empty"
+          title={<Trans>No collections yet</Trans>}
+          text={<Trans>Articles can stay without one.</Trans>}
+          action={
+            !form && (
+              <Button variant="line" size="bar" onClick={() => setDialog({})}>
+                <Trans>New collection</Trans>
+              </Button>
+            )
+          }
+        />
       ) : (
         <DndContext sensors={sensors} onDragEnd={onDragEnd}>
-          <ListBox>
+          <ul className="m-0 flex list-none flex-col p-0" data-testid="list">
             {tops.flatMap((top, i) => [
               <Row
                 key={top.id}
@@ -445,10 +462,10 @@ export function CollectionsTab({
                 />
               )),
             ])}
-          </ListBox>
+          </ul>
         </DndContext>
       )}
-      <p className="m-0 mt-3 text-small text-muted-foreground">
+      <p className="m-0 px-4 pt-3 text-caption text-muted-foreground phone:px-3">
         <Trans>
           Group articles so visitors can browse. A collection can hold one level of sub-collections. Drag to change the
           order.

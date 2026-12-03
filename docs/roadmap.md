@@ -315,10 +315,10 @@ Status: done in `v0.0.15`; every Accept item verified on 2026-10-23 at `6de390b`
 - `GET /v1/home` with inbox counts, visitors per property (today, last 30 minutes, seven days), the
   last broadcast and the setup checklist shared with `get_setup_state`.
 - `/setup` as one hub of six cards with done states; the analytics and newsletter flows inside it.
-- Home at `/` for owners and admins, the inbox at `/conversations`; agents keep the inbox at `/`.
+- The inbox at `/conversations` for owners and admins; agents keep the inbox at `/`. (A Home page at `/` shipped here and was removed in M43; the panel opens on New.)
 
-Accept: a new workspace's owner lands on Home, sets up chat and analytics from `/setup` and sees both
-turn done; Home shows the inbox counts, each site's visitors and the last broadcast from one request;
+Accept: a new workspace's owner lands on New, sets up chat and analytics from `/setup` and sees both
+turn done; `GET /v1/home` returns the inbox counts, each site's visitors and the last broadcast in one request;
 an agent opens the inbox at `/` and never sees an inbox or property they may not see.
 
 ## M18 — Feedback on its own
@@ -751,15 +751,14 @@ Status: done on main (M41.1 to M41.7). Spec `docs/specs/panel-redesign.md`, deci
 - **M41.1 Shell:** a 40px header (workspace and product, the pages menu, search, bell, account)
   and a single-select section sidebar replace the icon rail and the list column.
 - **M41.2 Home:** an overview (my conversations, waiting for you, today, later today, products,
-  recent) with setup as a card on it.
+  recent) with setup as a card on it. Removed in M43: the panel has no home page and opens on New.
 - **M41.3–M41.7 Pages:** Inbox and Mail; People, Team, Reports; Broadcasts and Analytics; Feedback
   and roadmap, Help center, Status; Settings, Imports and the setup flows, each with plain inline
   forms, one form per step for multi-step work, and bulk actions on its lists.
 
 Accept: every route that worked before M41 still opens; each section shows its sidebar with exactly
 one highlighted item; no page scrolls sideways on a 390px phone; light and dark both pass; an
-agent's Home shows their own conversations and no imports; an owner finishes mail setup from the
-Home card and lands back on Home at 1 of 4.
+agent sees no imports; an owner finishes mail setup from the Setup item in the sidebar, which then shows 1/4.
 
 ## M42 — Conversation screens redesign
 
@@ -780,6 +779,22 @@ Accept: every shortcut in the sheet works in the thread view; a chat opens at it
 on a 390px phone the conversation is a detail page without a section strip and nothing scrolls
 sideways; a chat whose visitor left and who has an e-mail address shows "Reply by e-mail" and its
 To line.
+
+## M43 — Panel v4
+
+Status: done in `v0.6.0` (M43.1 to M43.8). Spec `docs/specs/panel-v4.md`. Panel only (`web/`), on shadcn;
+every route, endpoint and shortcut stays.
+
+- **M43.1 Components and shell:** one app sidebar (workspace menu, personal block, collapsible
+  sections, products) replaces the header and the section sidebars; the shared header, list row,
+  group header, bulk bar, detail layout, properties panel and list/detail components; on a phone a
+  bottom tab bar and a More sheet.
+- **M43.2–M43.8 Pages:** each page assembled only from those components, in the order of the spec.
+
+Accept: every route that worked before M43 still opens; the sidebar shows exactly one active item;
+no page defines its own header, list row, property row or back bar; on a 390px phone every page is
+one column with the tab bar, two-pane pages go list → detail and back, and nothing scrolls
+sideways; light and dark both pass.
 
 ## Later
 

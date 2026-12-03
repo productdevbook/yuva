@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react"
 
-export type RailView = "conversations" | "mentions" | "assistants"
+type RailView = "conversations" | "mentions" | "assistants"
 
 let view: RailView = "conversations"
 const listeners = new Set<() => void>()

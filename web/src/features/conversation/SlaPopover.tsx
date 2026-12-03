@@ -3,9 +3,9 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { SlaBadge, useSlaNow, useSlaText } from "@/components/common"
 import { formatDateTime, formatDuration, formatRelative } from "@/components/common/text"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { look } from "@/features/inbox/PageFrame"
 import type { Conversation, ConversationSlaTarget, SlaTargetName } from "@/lib/api"
 import { targetState } from "@/lib/sla"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 function useTargetText(): Record<SlaTargetName, string> {
@@ -61,14 +61,14 @@ export function SlaPopover({
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger
-        render={<button type="button" className={cn(look.chip, "gap-1.5", className)} />}
+        render={<Button variant="line" size="bar-tall" className={className} />}
         aria-label={t`SLA targets (W)`}
         title={t`SLA targets (W)`}
         data-testid="sla-trigger"
       >
         <SlaBadge sla={sla} />
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-80 max-w-[calc(100vw-32px)] gap-3" data-testid="sla-popover">
+      <PopoverContent align="start" className="w-80 max-w-viewport gap-3" data-testid="sla-popover">
         <p className="font-medium">{policy ? <Trans>SLA · {policyName}</Trans> : <Trans>SLA</Trans>}</p>
         {sla.targets.length === 0 ? (
           <p className="text-muted-foreground">

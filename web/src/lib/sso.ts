@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react"
 
 import { api, ApiError, currentWorkspace, unwrap } from "@/lib/api"
 
-export type SsoPrompt = { kind: "required"; email: string } | { kind: "scope"; workspaceId: string }
+type SsoPrompt = { kind: "required"; email: string } | { kind: "scope"; workspaceId: string }
 
 let prompt: SsoPrompt | null = null
 const listeners = new Set<() => void>()

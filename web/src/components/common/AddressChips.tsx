@@ -4,7 +4,7 @@ import { forwardRef, useId, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
-export const MAX_ADDRESSES = 20
+const MAX_ADDRESSES = 20
 
 const ADDRESS = /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"()]+$/
 
@@ -183,7 +183,7 @@ export const AddressChips = forwardRef<
           role="listbox"
           aria-label={label}
           className={cn(
-            "absolute start-0 z-20 max-h-56 w-[min(360px,100%)] overflow-y-auto rounded-xl border bg-popover p-1 shadow-md",
+            "absolute start-0 z-20 max-h-56 w-90 max-w-full overflow-y-auto rounded-xl border bg-popover p-1 shadow-md",
             below ? "top-full mt-1" : "bottom-full mb-1"
           )}
         >

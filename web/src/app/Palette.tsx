@@ -38,7 +38,7 @@ function useItems(open: boolean): Item[] {
   const text = useEnumText()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { canManage, isOwner, apart, homePath } = useSession()
+  const { canManage, isOwner, apart } = useSession()
   const analytics = useAnalyticsVisible()
   const { openShortcuts } = useShell()
   const inboxList = useInboxes().data
@@ -132,7 +132,6 @@ function useItems(open: boolean): Item[] {
         focusListSearch()
       },
     })
-    go(t`Home`, canManage ? homePath : "/home", keyLabel(SHORTCUTS.home))
     if (inboxList?.some((i) => i.purpose === "mail")) go(t`Mail`, "/mail", keyLabel(SHORTCUTS.mail))
     if (pathname.startsWith("/mail"))
       list.push({ group: t`Mail`, label: t`Write a new mail`, keys: [MAIL_KEYS.compose], run: openCompose })
@@ -169,7 +168,7 @@ function useItems(open: boolean): Item[] {
       go(t`Webhooks`, "/settings/webhooks")
       go(t`Issue trackers`, "/settings/issue-trackers")
       go(t`Workspace`, "/settings/workspace")
-      go(t`Teams`, "/settings/teams")
+      go(t`Teams`, "/team/teams")
     }
     if (isOwner) go(t`Audit log`, "/settings/audit-log")
     if (isOwner) go(t`Single sign-on`, "/settings/sso")
@@ -191,7 +190,6 @@ function useItems(open: boolean): Item[] {
     setFilter,
     canManage,
     apart,
-    homePath,
     isOwner,
     analytics,
     pathname,
@@ -216,9 +214,7 @@ export function Palette({ open, onOpenChange }: PaletteProps) {
       description={t`Search people, actions or settings`}
       className={cn(
         "gap-0 bg-card p-0",
-        phone
-          ? phoneDialog
-          : "top-[14vh] w-[560px] max-w-[calc(100%-32px)] rounded-[18px]! border shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] sm:max-w-[560px]"
+        phone ? phoneDialog : "top-vh-14 w-140 max-w-inset rounded-dialog! border shadow-dialog sm:max-w-140"
       )}
     >
       <PaletteBody open={open} onOpenChange={onOpenChange} phone={phone} />
@@ -249,12 +245,12 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
   const search = q.trim()
   return (
     <Command
-      className={cn("bg-card p-0", phone ? "h-full rounded-none!" : "rounded-[18px]!")}
+      className={cn("bg-card p-0", phone ? "h-full rounded-none!" : "rounded-dialog!")}
       data-testid="palette"
       loop
     >
       {phone ? (
-        <div className="flex shrink-0 items-center gap-1 border-b px-2 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]">
+        <div className="flex shrink-0 items-center gap-1 border-b px-2 py-1.5 pt-safe-1.5">
           <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg border bg-subtle px-3 text-muted-foreground">
             <SearchIcon aria-hidden className="size-4 shrink-0" />
             <CommandPrimitive.Input
@@ -280,10 +276,10 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
           onValueChange={setQ}
           placeholder={t`Search people, actions or settings…`}
           aria-label={t`Search people, actions or settings`}
-          className="w-full border-b bg-transparent px-[18px] py-4 text-base outline-none md:text-body placeholder:text-faint"
+          className="w-full border-b bg-transparent px-4.5 py-4 text-base outline-none md:text-body placeholder:text-faint"
         />
       )}
-      <CommandList className={cn("p-1.5", phone ? "max-h-none min-h-0 flex-1" : "max-h-[50vh]")}>
+      <CommandList className={cn("p-1.5", phone ? "max-h-none min-h-0 flex-1" : "max-h-vh-50")}>
         <CommandEmpty className="py-10 text-faint">
           <Trans>No results</Trans>
         </CommandEmpty>
@@ -298,7 +294,7 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
                 key={`${x.label}:${i}`}
                 value={`${x.label} ${x.hint ?? ""} ${g.name} ${i}`}
                 onSelect={() => run(x)}
-                className="gap-2.5 rounded-[10px]! px-3 py-[9px]"
+                className="gap-2.5 rounded-panel! px-3 py-2.25"
               >
                 <span className="truncate">{x.label}</span>
                 {x.hint && <small className="min-w-0 truncate text-caption text-faint">{x.hint}</small>}
@@ -332,7 +328,7 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
                   },
                 })
               }
-              className="gap-2.5 rounded-[10px]! px-3 py-[9px]"
+              className="gap-2.5 rounded-panel! px-3 py-2.25"
             >
               <Trans>Search conversations for “{search}”</Trans>
             </CommandItem>

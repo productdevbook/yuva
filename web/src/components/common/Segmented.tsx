@@ -3,11 +3,11 @@ import { useEffect, useRef } from "react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
-const segmentTrack = "gap-0.5 rounded-[10px] bg-muted p-[3px]"
+const segmentTrack = "gap-0.5 rounded-panel bg-muted p-0.75"
 const segmentItem =
-  "h-7 min-w-0 rounded-[7px] border border-transparent px-3 text-body font-medium text-muted-foreground hover:bg-transparent hover:text-foreground"
+  "h-7 min-w-0 rounded-md border border-transparent px-3 text-body font-medium text-muted-foreground hover:bg-transparent hover:text-foreground"
 const pressed =
-  "aria-pressed:border-border aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:border-transparent dark:aria-pressed:bg-input"
+  "aria-pressed:border-border aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-xs dark:aria-pressed:border-transparent dark:aria-pressed:bg-input"
 
 export function Segmented<T extends string>({
   value,

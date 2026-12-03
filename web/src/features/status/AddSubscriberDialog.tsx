@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { useRefreshList } from "@/features/broadcasts/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, type MailingList, type Subscription } from "@/lib/api"
 
 export function AddStatusSubscriberDialog({
@@ -79,7 +79,7 @@ export function AddStatusSubscriberDialog({
               data-testid="sub-email"
             />
           </Field>
-          <Notice icon={MailIcon} className="text-small">
+          <Notice size="sm" icon={MailIcon}>
             <Trans>
               Until they click the link they stay waiting for confirmation. Unconfirmed addresses are deleted after 30
               days.
@@ -87,10 +87,10 @@ export function AddStatusSubscriberDialog({
           </Notice>
           {code !== "invalid_email" && <ErrorLine error={add.error} />}
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={add.isPending || !email.trim()} data-testid="sub-add">
+            <Button variant="ink" type="submit" disabled={add.isPending || !email.trim()} data-testid="sub-add">
               <Trans>Send the confirmation</Trans>
             </Button>
           </DialogFooter>

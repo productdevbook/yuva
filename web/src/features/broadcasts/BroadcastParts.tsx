@@ -2,20 +2,20 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { BanIcon, ClockIcon, ShieldAlertIcon } from "lucide-react"
 import { Link } from "react-router"
 
-import { Notice } from "@/components/common"
-import { formatDateTime, formatRelative, formatShort, useEnumText } from "@/components/common/text"
+import { Notice, ProgressBar } from "@/components/common"
+import { formatDateTime, formatRelative, useEnumText } from "@/components/common/text"
 import { keyLabel } from "@/components/common/ShortcutSheet"
 import type { Broadcast, BroadcastKind, BroadcastState, Channel, WorkspaceBroadcasts } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { clock, utcLine, zoneCity } from "@/lib/zones"
-import { Badge } from "@/components/ui/badge"
+import { ToneChip, type Tone } from "@/components/common/ToneChip"
 import { cn } from "@/lib/utils"
 
 export function keyHint(label: string, key: string) {
   return `${label} (${keyLabel(key).join("")})`
 }
 
-export type SenderState = "ready" | "no_smtp" | "no_from"
+type SenderState = "ready" | "no_smtp" | "no_from"
 
 export function senderState(ch: Channel): SenderState {
   const e = ch.email
@@ -33,16 +33,16 @@ export function useSenderText(): Record<SenderState, string> {
   }
 }
 
-const tones: Record<BroadcastState, string> = {
-  draft: "border-faint/40 text-faint",
-  scheduled: "border-blue-600/35 text-blue-600 dark:border-blue-400/35 dark:text-blue-400",
-  preparing: "border-brand/35 text-brand",
-  sending: "border-brand/35 text-brand",
-  active: "border-brand/35 text-brand",
-  paused: "border-warning/40 text-warning",
-  sent: "border-success/35 text-success",
-  cancelled: "border-faint/40 text-faint",
-  failed: "border-destructive/35 text-destructive",
+const tones: Record<BroadcastState, Tone> = {
+  draft: "quiet",
+  scheduled: "info",
+  preparing: "violet",
+  sending: "violet",
+  active: "violet",
+  paused: "warn",
+  sent: "ok",
+  cancelled: "quiet",
+  failed: "bad",
 }
 
 export function StateBadge({
@@ -57,17 +57,9 @@ export function StateBadge({
   const { t } = useLingui()
   const text = useEnumText()
   return (
-    <Badge
-      variant="outline"
-      className={cn("bg-transparent", tones[state], className)}
-      data-testid="broadcast-state"
-      data-state={state}
-    >
-      {(state === "sending" || state === "preparing" || state === "active") && (
-        <span className="size-1.5 animate-pulse rounded-full bg-current" aria-hidden />
-      )}
+    <ToneChip tone={tones[state]} className={className} testId="broadcast-state">
       {kind === "triggered" && state === "cancelled" ? t`Stopped` : text.broadcastState[state]}
-    </Badge>
+    </ToneChip>
   )
 }
 
@@ -83,28 +75,15 @@ const dots: Record<BroadcastState, string> = {
   failed: "bg-bad",
 }
 
-export function StateLine({ state, kind, at }: { state: BroadcastState; kind?: BroadcastKind; at?: string }) {
-  const { t, i18n } = useLingui()
+export function StateDot({ state, kind }: { state: BroadcastState; kind?: BroadcastKind }) {
+  const { t } = useLingui()
   const text = useEnumText()
   const live = state === "sending" || state === "preparing" || state === "active"
+  const label = kind === "triggered" && state === "cancelled" ? t`Stopped` : text.broadcastState[state]
   return (
-    <span
-      className="flex min-w-0 items-center gap-1.5 text-small text-fg2"
-      data-testid="broadcast-state"
-      data-state={state}
-    >
-      <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", dots[state], live && "animate-pulse")} />
-      <span className="min-w-0 truncate">
-        {kind === "triggered" && state === "cancelled" ? t`Stopped` : text.broadcastState[state]}
-        {at && (
-          <>
-            {" · "}
-            <time dateTime={at} className="text-muted-foreground">
-              {formatShort(at, i18n.locale)}
-            </time>
-          </>
-        )}
-      </span>
+    <span className="inline-flex size-4 items-center justify-center" title={label} data-state={state}>
+      <span aria-hidden className={cn("size-2 rounded-full", dots[state], live && "animate-pulse")} />
+      <span className="sr-only">{label}</span>
     </span>
   )
 }
@@ -116,27 +95,17 @@ export function progressOf(b: Broadcast) {
   return { done: Math.min(done, c.recipients), total: c.recipients }
 }
 
-export function ProgressBar({ b, className }: { b: Broadcast; className?: string }) {
+export function BroadcastProgress({ b, className }: { b: Broadcast; className?: string }) {
+  const { t } = useLingui()
   const { done, total } = progressOf(b)
-  const share = total > 0 ? Math.min(1, done / total) : 0
   return (
-    <span
-      className={cn("relative block h-1.5 w-full overflow-hidden rounded-full bg-muted", className)}
-      role="progressbar"
-      aria-valuemin={0}
-      aria-valuemax={total || undefined}
-      aria-valuenow={done}
-      data-testid="broadcast-progress"
-    >
-      <span
-        className={cn(
-          "absolute inset-y-0 start-0 rounded-full transition-[width] duration-700",
-          b.state === "paused" ? "bg-warning" : "bg-brand",
-          b.state === "preparing" && "w-1/4 animate-pulse"
-        )}
-        style={b.state === "preparing" ? undefined : { width: `${share * 100}%` }}
-      />
-    </span>
+    <ProgressBar
+      value={b.state === "preparing" || total === 0 ? undefined : Math.min(100, (done / total) * 100)}
+      label={t`Progress`}
+      tone={b.state === "paused" ? "warn" : "brand"}
+      className={className}
+      testId="broadcast-progress"
+    />
   )
 }
 
@@ -158,7 +127,7 @@ export function WaitingLine({ until, zone }: { until: string; zone: string }) {
   const city = zoneCity(zone)
   return (
     <p className="flex items-start gap-1.5 text-body text-muted-foreground" data-testid="broadcast-waiting">
-      <ClockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
+      <ClockIcon className="mt-0.5 size-4 shrink-0 text-warn" />
       <span>
         <Trans>
           Daily limit reached · continues at {time} {city} time
@@ -175,7 +144,7 @@ export function WindowLine({ opens, zone }: { opens: string; zone: string }) {
   const relative = formatRelative(opens, i18n.locale)
   return (
     <p className="flex items-start gap-1.5 text-body text-muted-foreground" data-testid="broadcast-window-closed">
-      <ClockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
+      <ClockIcon className="mt-0.5 size-4 shrink-0 text-warn" />
       <span>
         <Trans>
           Waiting for sending hours · opens at {time} {city} time ({relative})

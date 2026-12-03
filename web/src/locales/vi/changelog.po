@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, other {{shownCount} mục}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "Đã xuất bản {published} trên {total} mục"
@@ -41,7 +36,6 @@ msgstr "Phần cuối địa chỉ"
 msgid "Agents may publish"
 msgstr "Nhân viên được phép xuất bản"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Tất cả nhãn"
@@ -58,7 +52,7 @@ msgstr "Thuộc tính phân tích"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Một nhật ký thay đổi khác đang dùng hoặc từng dùng địa chỉ này."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Mọi trạng thái"
 
@@ -90,16 +84,11 @@ msgstr "Nhật ký thay đổi"
 msgid "Changelogs"
 msgstr "Nhật ký thay đổi"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Nhật ký thay đổi ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Chọn ảnh"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Xóa bộ lọc"
 
@@ -112,11 +101,6 @@ msgstr "Đếm lượt xem trang của nhật ký thay đổi mà không dùng c
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Tạo nhật ký thay đổi"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Tạo nhật ký thay đổi ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Xóa nhật ký thay đổi cùng các mục và bản dịch của nó.
 msgid "Description"
 msgstr "Mô tả"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Chi tiết"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Bản nháp"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Bản nháp"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Mỗi sản phẩm có một nhật ký thay đổi. Chủ sở hữu và quản trị viên tạo và đăng nó."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Mục"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Mục ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Đã sửa"
 msgid "How it looks"
 msgstr "Hiển thị như thế nào"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Hiển thị như thế nào trong {0}"
+msgid "How it looks in {name}"
+msgstr "Hiển thị như thế nào trong {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Bản nháp của nó bị xóa. Các ngôn ngữ khác vẫn còn."
 msgid "Keep mine"
 msgstr "Giữ của tôi"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Nhãn"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Nhãn"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Ngôn ngữ"
@@ -293,9 +270,9 @@ msgstr "Đánh dấu là mới nhất"
 msgid "More"
 msgstr "Thêm"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "di chuyển"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Thêm cho {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Mới"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "bài viết mới"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Bài viết mới"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Bài viết mới ({newKey})"
+msgid "No changelog yet"
+msgstr "Chưa có nhật ký thay đổi"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Tắt: nhân viên hỗ trợ viết bản nháp rồi gửi lên, còn 
 msgid "Only owners and admins can do this."
 msgstr "Chỉ chủ sở hữu và quản trị viên mới làm được điều này."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "mở"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Bản gốc"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Ảnh"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Xem trước"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Xem trước ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Xem trước ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Xuất bản"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Xuất bản ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Đã xuất bản"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Việc xuất bản theo lịch không thành công."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Ghi chú phát hành hiển thị trong sản phẩm của bạn và trên web"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Tìm trong các mục…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "chọn"
+msgid "Select all"
+msgstr "Chọn tất cả"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Gửi qua"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Cài đặt"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Cài đặt ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Có người đã lưu bản dịch này khi bạn đang chỉnh sửa."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Bắt đầu bằng tiêu đề. Bạn viết nội dung sau, và nó vẫn là bản nháp cho đến khi được xuất bản."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Trạng thái"
@@ -680,10 +636,6 @@ msgstr "Thử lại"
 msgid "Unpublish"
 msgstr "Gỡ xuất bản"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Gỡ xuất bản ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Gỡ xuất bản mục này?"
@@ -709,7 +661,10 @@ msgstr "Thay đổi chưa lưu"
 msgid "Unschedule"
 msgstr "Hủy lịch"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Mục không có tiêu đề"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Xem"
 msgid "View changelog"
 msgstr "Xem nhật ký thay đổi"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Có gì mới"
 

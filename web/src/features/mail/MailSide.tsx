@@ -1,13 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Link } from "react-router"
 
-import { ContactAvatar, InfoSection, KV } from "@/components/common"
-import { Fold, FoldRow, FoldSub } from "@/components/common/Fold"
+import { ContactAvatar } from "@/components/common"
+import {
+  PropertyBody,
+  PropertyFold,
+  PropertyItem,
+  PropertyNote,
+  PropertyRow,
+} from "@/components/common/PropertiesPanel"
 import { formatDateTime, formatShort, useEnumText } from "@/components/common/text"
 import { LabelEditor } from "@/features/contact/ConversationPanel"
 import { useAuthorLabel } from "@/features/inbox/SidePanels"
 import { useConversations } from "@/features/inbox/queries"
-import { mailPath, useFolderLabels, useMailInboxes, type Folder } from "@/features/mail/folders"
+import { mailPath, useMailInboxes, type Folder } from "@/features/mail/folders"
 import { useMailCounts } from "@/features/mail/queries"
 import type { Conversation, ConversationUpdate, Message } from "@/lib/api"
 
@@ -18,24 +23,6 @@ export function useFolderCounts(box: string): Partial<Record<Folder, number>> {
   if (!counts) return {}
   if (box === "all") return { inbox: counts.all, starred: counts.starred }
   return { inbox: counts.inboxes.find((c) => c.id === box)?.count ?? 0 }
-}
-
-export function MailListInfo({ box, folder }: { box: string; folder: Folder }) {
-  const { t } = useLingui()
-  const labels = useFolderLabels()
-  const counts = useMailCounts()
-  const inbox = useMailInboxes().find((i) => i.id === box)
-  const open = box === "all" ? counts?.all : counts?.inboxes.find((c) => c.id === box)?.count
-  return (
-    <InfoSection title={labels[folder]} testId="mail-summary">
-      <KV label={t`Mailbox`} value={inbox?.name ?? t`All mail`} />
-      {inbox?.mailbox?.addresses[0] && (
-        <KV label={t`Address`} value={<span className="font-mono">{inbox.mailbox.addresses[0]}</span>} />
-      )}
-      <KV label={t`In the inbox`} value={open ?? "–"} tone={open ? "brand" : undefined} />
-      {box === "all" && counts && <KV label={t`Starred`} value={counts.starred} />}
-    </InfoSection>
-  )
 }
 
 export function MailPanel({
@@ -75,24 +62,23 @@ export function MailPanel({
     o.inbox_purpose === "mail" ? mailPath(box ?? o.inbox_id, folder ?? "inbox", o.id) : `/conversations/${o.id}`
   return (
     <>
-      <Fold
+      <PropertyFold
         title={<Trans>This mail</Trans>}
         summary={status}
         open={folds.details}
         onOpenChange={(o) => onFold("details", o)}
         testId="mail-details"
       >
-        {inbox && <FoldRow label={<Trans>Mailbox</Trans>} value={inbox.mailbox?.addresses[0] ?? inbox.name} />}
-        <FoldRow label={<Trans>Status</Trans>} value={status} />
-        <FoldRow label={<Trans>Started</Trans>} value={formatDateTime(c.created_at, i18n.locale)} />
-        {mails.length > 0 && <FoldRow label={<Trans>Messages</Trans>} value={fmt.format(mails.length)} />}
-        {files > 0 && <FoldRow label={<Trans>Attachments</Trans>} value={fmt.format(files)} />}
-        <FoldSub>
-          <Trans>Labels</Trans>
-        </FoldSub>
-        <LabelEditor c={c} update={update} />
-      </Fold>
-      <Fold
+        {inbox && <PropertyRow label={<Trans>Mailbox</Trans>} value={inbox.mailbox?.addresses[0] ?? inbox.name} />}
+        <PropertyRow label={<Trans>Status</Trans>} value={status} />
+        <PropertyRow label={<Trans>Started</Trans>} value={formatDateTime(c.created_at, i18n.locale)} />
+        {mails.length > 0 && <PropertyRow label={<Trans>Messages</Trans>} value={fmt.format(mails.length)} />}
+        {files > 0 && <PropertyRow label={<Trans>Attachments</Trans>} value={fmt.format(files)} />}
+        <PropertyBody title={<Trans>Labels</Trans>}>
+          <LabelEditor c={c} update={update} />
+        </PropertyBody>
+      </PropertyFold>
+      <PropertyFold
         title={<Trans>In this thread</Trans>}
         summary={fmt.format(mails.length)}
         open={folds.thread}
@@ -104,15 +90,15 @@ export function MailPanel({
             key={m.id}
             type="button"
             onClick={() => jump(m.id)}
-            className="flex w-full min-w-0 items-center gap-2 border-t border-line-soft py-[7px] text-start text-small outline-none first:border-t-0 hover:[&_b]:underline focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-h-9 w-full min-w-0 items-center gap-2.5 border-b border-hairline px-3.5 text-start text-small text-fg2 outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             <ContactAvatar
               id={m.direction === "out" ? (m.author.member_id ?? c.id) : c.contact_id}
               name={m.direction === "out" ? authorLabel(m.author) : name}
-              className="size-6 text-[10px]"
+              className="size-6 text-mini"
             />
             <span className="min-w-0 flex-1">
-              <b className="block truncate font-medium underline-offset-[3px]">
+              <b className="block truncate font-medium underline-offset-3">
                 {m.direction === "out" ? authorLabel(m.author) : name}
               </b>
               <small className="block truncate text-caption text-muted-foreground">{m.email?.from ?? ""}</small>
@@ -122,8 +108,8 @@ export function MailPanel({
             </time>
           </button>
         ))}
-      </Fold>
-      <Fold
+      </PropertyFold>
+      <PropertyFold
         title={<Trans>Earlier with {first}</Trans>}
         summary={history.isPending ? "" : before.length > 0 ? fmt.format(before.length) : t`None`}
         open={folds.before}
@@ -131,26 +117,17 @@ export function MailPanel({
         testId="mail-before"
       >
         {before.length === 0 ? (
-          <p className="text-muted-foreground">
+          <PropertyNote>
             <Trans>Nothing earlier.</Trans>
-          </p>
+          </PropertyNote>
         ) : (
           before.map((o) => (
-            <Link
-              key={o.id}
-              to={linkOf(o)}
-              className="block border-t border-line-soft py-[7px] text-small outline-none first:border-t-0 hover:[&_b]:underline focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <b className="block truncate font-medium underline-offset-[3px]">
-                {o.subject.trim() || <Trans>(no subject)</Trans>}
-              </b>
-              <small className="block truncate text-caption text-muted-foreground">
-                {formatDateTime(o.last_message_at ?? o.created_at, i18n.locale)}
-              </small>
-            </Link>
+            <PropertyItem key={o.id} to={linkOf(o)} trail={formatShort(o.last_message_at ?? o.created_at, i18n.locale)}>
+              {o.subject.trim() || <Trans>(no subject)</Trans>}
+            </PropertyItem>
           ))
         )}
-      </Fold>
+      </PropertyFold>
     </>
   )
 }

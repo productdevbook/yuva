@@ -10,7 +10,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { timeZones } from "@/lib/utils"
 
-export type InboxDraft = {
+type InboxDraft = {
   name: string
   locale: string
   zone: string

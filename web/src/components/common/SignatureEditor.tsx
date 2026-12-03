@@ -44,6 +44,7 @@ export function SignatureEditor({
   return (
     <div className="flex flex-col gap-2">
       <Textarea
+        variant="mono"
         ref={area}
         id={id}
         rows={5}
@@ -51,7 +52,6 @@ export function SignatureEditor({
         value={value}
         disabled={disabled}
         placeholder={placeholder}
-        className="rounded-[10px] bg-background font-mono text-small"
         onChange={(e) => onChange(e.target.value)}
       />
       <div className="flex flex-wrap items-center gap-2">

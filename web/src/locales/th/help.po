@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, other {{shown} บทความ}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "เพิ่มคอลเลกชันย่อย"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "ที่อยู่"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "ที่อยู่และการค้นหา"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "จำนวนการดูบทความ"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "บทความ"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "เขียนและเผยแพร่บทความได้ในภาษาเหล่านี้ ผู้เข้าชมจะเห็นภาษาของตนเมื่อมี"
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "บทความไม่จำเป็นต้องอยู่ในคอลเลกชัน"
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "บทความในคอลเลกชันนี้"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "บทความที่ผู้คนอ่านก่อนเขียนถึงคุณ"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "เปลี่ยนแปลงแล้ว"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "ล้างตัวกรอง"
 
@@ -281,11 +275,8 @@ msgstr "บล็อกโค้ด"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "คอลเลกชัน"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "คอลเลกชัน"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "ลบศูนย์ช่วยเหลือพร้อมคอล
 msgid "Description"
 msgstr "คำอธิบาย"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "รายละเอียด"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "ฉบับร่าง"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "ส่งฉบับร่างแล้ว เจ้าของหรือผู้ดูแลระบบสามารถเผยแพร่ได้"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "ฉบับร่าง"
@@ -431,25 +425,17 @@ msgstr "คำแปลทั้งหมด การแก้ไข และ�
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "ทุกอย่างที่เขียนเผยแพร่แล้ว"
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "กรองตามคอลเลกชัน"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "กรองตามสถานะ"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "การจัดรูปแบบ"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "ไม่พบอะไรเลย"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "จัดกลุ่มบทความให้ผู้เข้า
 msgid "Heading"
 msgstr "หัวเรื่อง"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ศูนย์ช่วยเหลือ"
@@ -485,7 +469,6 @@ msgstr "ลบศูนย์ช่วยเหลือแล้ว"
 msgid "Help centers are turned off on this server."
 msgstr "ศูนย์ช่วยเหลือปิดอยู่บนเซิร์ฟเวอร์นี้"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "เป็นประโยชน์"
@@ -542,7 +525,6 @@ msgstr "ฉบับร่างและการแก้ไขจะถูก
 msgid "Keep mine"
 msgstr "เก็บของฉันไว้"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "ภาษา"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "ภาษา"
@@ -560,10 +543,6 @@ msgstr "ภาษา"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "{d} วันที่ผ่านมา"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "7 วันที่ผ่านมา"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "เพิ่มเติม"
 msgid "More for {name}"
 msgstr "เพิ่มเติมสำหรับ {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "เลื่อน"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "ย้าย {name} ลากหรือกด Alt พร้อมปุ่มลูกศร"
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "บทความใหม่"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "บทความใหม่"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "บทความใหม่ ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "คอลเลกชันใหม่"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "คอลเลกชันใหม่ ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "ไม่มีบทความที่ถูกอ่านในช่วงนี้"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "ยังไม่มีบทความ เขียนคำตอบแรกที่ลูกค้าถามซ้ำแล้วซ้ำอีก"
+msgid "No articles yet"
+msgstr "ยังไม่มีบทความ"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "ไม่มีคอลเลกชัน"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "ยังไม่มีคอลเลกชัน บทความอยู่โดยไม่มีคอลเลกชันได้"
+msgid "No collections yet"
+msgstr "ยังไม่มีคอลเลกชัน"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "ไม่มีฉบับร่าง ทุกอย่างที่เขียนไว้เผยแพร่แล้ว"
+msgid "No drafts."
+msgstr "ไม่มีฉบับร่าง"
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "เฉพาะเจ้าของและผู้ดูแลระ
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "เปิด"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "ต้นฉบับภาษา{language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "ข้อความต้นฉบับ ({alt} C)"
+msgid "Original text"
+msgstr "ข้อความต้นฉบับ"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "ปลั๊ก"
 msgid "Preview"
 msgstr "ตัวอย่าง"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "ตัวอย่าง ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "ตัวอย่าง ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "เผยแพร่"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "เผยแพร่ ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "ผลลัพธ์ที่เปิด"
 msgid "Revisions"
 msgstr "การแก้ไข"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "การแก้ไข ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "บันทึกแล้ว"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "กำลังบันทึก"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "ค้นหา"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "ค้นหาบทความ…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "ช่องว่างในการค้นหา"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "ค้นหาในชื่อ"
 msgid "Search words"
 msgstr "คำค้นหา"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "ค้นหาแล้วไม่พบ"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "การค้นหา"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "การค้นหาที่ไม่มีผลลัพธ์"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "เลือก"
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "ส่งแล้ว"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "การตั้งค่า"
@@ -1020,10 +950,6 @@ msgstr "แสดงใต้ชื่อบนหน้าแรก"
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "แสดงเมื่อบทความไม่มีคำแปลในภาษาของผู้เข้าชม"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "ไซต์"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "ลิงก์ไซต์"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "เริ่มจากชื่อ แล้วเขียนเนื้อหาต่อไป จะเป็นฉบับร่างจนกว่าจะเผยแพร่"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "ส่งฉบับร่าง"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "สถานะ"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "ส่งฉบับร่าง ({publishKey})"
+msgid "Submit draft"
+msgstr "ส่งฉบับร่าง"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "พิมพ์คำที่จะค้นหา"
 msgid "Unpublish"
 msgstr "ยกเลิกการเผยแพร่"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ยกเลิกการเผยแพร่ ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "ยกเลิกการเผยแพร่คำแปลที่เลือกไหม"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "ยกเลิกการเผยแพร่คำแปลนี้หรือไม่"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "ยังไม่เผยแพร่"
 
@@ -1205,6 +1127,10 @@ msgstr "การเปลี่ยนแปลงที่ยังไม่เ
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "การเปลี่ยนแปลงที่ยังไม่บันทึก"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "บทความไม่มีชื่อ"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "ดู"
 msgid "View site"
 msgstr "ดูเว็บไซต์"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "ดูเว็บไซต์ ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "การดู"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "การมองเห็น"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "คำที่ผู้เข้าชมพิมพ์แล้วไม่พบอะไรเลย การเขียนบทความใหม่สำหรับแต่ละคำเป็นวิธีแก้ที่เร็วที่สุด"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "เขียน"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "เขียนคำตอบเป็น Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "เขียนบทความด้วย Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "เขียนคำตอบแรกสำหรับคำถามที่ลูกค้าถามอยู่เสมอ"
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "เขียนที่นี่ แสดงบนหน้าที่ Yuva โฮสต์ และค้นหาได้จากวิดเจ็ตแชทและกล่องตอบกลับ หน้าเอกสารบนเว็บไซต์ของคุณอยู่ใน <0>Docs</0>"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

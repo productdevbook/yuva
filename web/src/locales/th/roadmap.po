@@ -16,10 +16,6 @@ msgstr "{inboxName} ไม่มีช่องทางแชตเว็บ �
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, other {ความคิดเห็น # รายการ}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {# ไอเดีย}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} รออนุมัติ"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "นับการดูหน้าของบอร์ดสาธารณะโดยไม่ใช้คุกกี้"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "สร้างบอร์ด"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "สร้างบอร์ด ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "โพสต์ของทุกคนเผยแพร่ทันท
 msgid "Feedback"
 msgstr "ความคิดเห็น"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "จาก"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "ข่าวดี: “{title}” ส่งมอบแล้ว ขอบคุณที่ขอเข้ามา"
@@ -203,10 +197,6 @@ msgstr "ไอเดีย"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "สร้างไอเดียแล้ว"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "ไอเดียที่ลูกค้าโหวต พร้อมความคิดเห็นเบื้องหลัง"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "ตั้งเป็นส่วนตัว"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "ตั้งเป็นส่วนตัว ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "ตั้งเป็นสาธารณะ"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "ตั้งเป็นสาธารณะ ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "ชื่อ"
 msgid "New idea"
 msgstr "ไอเดียใหม่"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "ไอเดียใหม่ ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "สร้างไอเดียใหม่จากความคิดเห็นนี้"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "ยังไม่มีบอร์ดที่เป็นสาธารณะ ตั้งให้บอร์ดหนึ่งเป็นสาธารณะได้ในการตั้งค่า"
+msgid "No board yet"
+msgstr "ยังไม่มีบอร์ด"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "ใช้ตัวอักษร ตัวเลข และขีด�
 msgid "View board"
 msgstr "ดูบอร์ด"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "การมองเห็น"

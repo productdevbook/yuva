@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Switch } from "@/components/ui/switch"
 import { useUpdateBroadcast } from "@/features/broadcasts/broadcastQueries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Broadcast, BroadcastSendWindow } from "@/lib/api"
 import { timeZones } from "@/lib/utils"
 import {
@@ -52,7 +52,7 @@ export function windowOf(h: HoursText): BroadcastSendWindow | null {
   return h.on && !hoursInvalid(h) ? { start: h.start, end: h.end } : null
 }
 
-export function zoneChoices(...first: (string | undefined)[]) {
+function zoneChoices(...first: (string | undefined)[]) {
   return [...new Set([...first.filter((z): z is string => !!z), browserZone(), "UTC", ...timeZones()])]
 }
 
@@ -91,7 +91,7 @@ export function ZonePicker({
           <Button
             id={id}
             type="button"
-            variant="outline"
+            variant="line"
             disabled={disabled}
             className={cn("h-9 w-full justify-between rounded-xl px-3 font-normal", className)}
             data-testid="broadcast-zone"
@@ -322,10 +322,15 @@ export function SendTimeDialog({ b, inboxZone, onClose }: { b: Broadcast; inboxZ
           />
           <ErrorLine error={update.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={blocked || update.isPending} data-testid="broadcast-hours-save">
+            <Button
+              variant="ink"
+              type="submit"
+              disabled={blocked || update.isPending}
+              data-testid="broadcast-hours-save"
+            >
               {update.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Save</Trans>
             </Button>

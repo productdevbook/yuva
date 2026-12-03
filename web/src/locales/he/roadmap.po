@@ -16,10 +16,6 @@ msgstr "ל־{inboxName} אין ערוץ צ׳אט אינטרנט. הוסיפו א
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {משוב אחד} two {# משובים} other {# משובים}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {רעיון אחד} two {# רעיונות} other {# רעיונות}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} ממתינים לאישור"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "סופר צפיות בדפי הלוח הציבורי בלי קובצי cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "יצירת לוח"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "יצירת לוח ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "הפוסטים של כולם מתפרסמים מיד, חוץ מאלה ש
 msgid "Feedback"
 msgstr "משוב"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "מאת"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "חדשות טובות: “{title}” שוחרר. תודה שביקשתם אותו."
@@ -203,10 +197,6 @@ msgstr "רעיון"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "הרעיון נוצר"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "רעיונות שהלקוחות שלך מצביעים עליהם, עם המשוב שמאחוריהם"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "הפיכה לפרטי"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "הפיכה לפרטי ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "הפיכה לציבורי"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "הפיכה לציבורי ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "שם"
 msgid "New idea"
 msgstr "רעיון חדש"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "רעיון חדש ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "רעיון חדש מהמשוב הזה"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "אף לוח עדיין לא ציבורי. הפכו אחד לציבורי בהגדרות."
+msgid "No board yet"
+msgstr "אין עדיין לוח"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "השתמשו ב-3 עד 48 אותיות, ספרות ומקפים פנימ
 msgid "View board"
 msgstr "הצגת הלוח"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "חשיפה"

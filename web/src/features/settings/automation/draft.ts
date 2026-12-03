@@ -47,7 +47,7 @@ export type Draft = {
 }
 
 let seq = 0
-export const nextId = () => ++seq
+const nextId = () => ++seq
 
 export function blankCondition(field: AutomationConditionField): CondDraft {
   return {
@@ -100,7 +100,7 @@ export function fromRule(rule: AutomationRule | MailFilterSuggestion | null): Dr
   }
 }
 
-export function conditionComplete(c: CondDraft, mail = false) {
+function conditionComplete(c: CondDraft, mail = false) {
   if (mail && MAIL_FIELDS.includes(c.field) && c.field !== "has_attachment") {
     const n = c.value.trim().length
     if (n < MIN_MAIL_TEXT || n > MAX_MAIL_TEXT) return false
@@ -116,7 +116,7 @@ export function conditionComplete(c: CondDraft, mail = false) {
   return true
 }
 
-export function actionComplete(a: ActionDraft, personal = false) {
+function actionComplete(a: ActionDraft, personal = false) {
   switch (a.type) {
     case "star":
       return personal || (a.member_ids ?? []).length > 0

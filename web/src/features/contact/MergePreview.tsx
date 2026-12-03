@@ -9,7 +9,7 @@ import { useInboxes } from "@/lib/workspace"
 function Part({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="text-[11px] leading-4 font-semibold tracking-[0.06em] text-faint uppercase">{title}</h3>
+      <h3 className="text-tiny leading-4 font-semibold tracking-wider text-faint uppercase">{title}</h3>
       {children}
     </section>
   )
@@ -60,7 +60,7 @@ export function MergePreview({ source, target }: { source: Contact; target: Cont
         {source.external_ids.length === 0 ? (
           none
         ) : (
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-body">
+          <dl className="grid grid-cols-kv gap-x-4 gap-y-0.5 text-body">
             {source.external_ids.map((x) => (
               <div key={`${x.inbox_id}:${x.external_id}`} className="contents">
                 <dt className="truncate text-muted-foreground">
@@ -76,7 +76,7 @@ export function MergePreview({ source, target }: { source: Contact; target: Cont
         {attrs.length === 0 ? (
           none
         ) : (
-          <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-0.5 text-body">
+          <dl className="grid grid-cols-kv gap-x-4 gap-y-0.5 text-body">
             {attrs.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="truncate text-muted-foreground">{k}</dt>

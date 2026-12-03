@@ -5,7 +5,6 @@ import { useNavigate } from "react-router"
 
 import { ErrorLine, TypeToConfirmDialog } from "@/components/common"
 import { Button } from "@/components/ui/button"
-import { look } from "@/features/inbox/PageFrame"
 import { Sec, secCard } from "@/features/settings/workspace/parts"
 import { api, setWorkspace, unwrap } from "@/lib/api"
 import { meKey, useSession } from "@/lib/session"
@@ -35,8 +34,8 @@ export function DeleteWorkspace() {
         title={<Trans>Danger zone</Trans>}
         description={<Trans>These cannot be undone</Trans>}
       >
-        <div className={cn(secCard, "border-destructive/30")}>
-          <div className="flex items-center gap-4 p-5 @max-[760px]:flex-col @max-[760px]:items-start @max-[760px]:p-4">
+        <div className={cn(secCard, "border-bad/30")}>
+          <div className="flex items-center gap-4 p-5 @max-detail:flex-col @max-detail:items-start @max-detail:p-4">
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <b className="font-semibold">
                 <Trans>Delete workspace</Trans>
@@ -50,9 +49,9 @@ export function DeleteWorkspace() {
             </span>
             {membership.role === "owner" ? (
               <Button
+                size="sm"
                 type="button"
-                variant="outline"
-                className={cn(look.btn, "border-destructive/35 text-destructive hover:border-destructive")}
+                variant="line-bad"
                 onClick={() => {
                   remove.reset()
                   setOpen(true)

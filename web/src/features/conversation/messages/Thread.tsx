@@ -139,7 +139,7 @@ function EmailTags({ m }: { m: Message }) {
         </button>
       )}
       {open && (
-        <dl className="grid basis-full grid-cols-[auto_1fr] gap-x-2 gap-y-0.5" data-testid="email-recipients">
+        <dl className="grid basis-full grid-cols-kv gap-x-2 gap-y-0.5" data-testid="email-recipients">
           {to && (
             <>
               <dt>
@@ -243,7 +243,7 @@ function Face({
 }) {
   const author = useAuthorName(m, ctx)
   const by = useAuthorName({ ...m, author: m.sent_by ?? m.author }, ctx)
-  const size = small ? "size-6 text-[10px]" : "size-[34px]"
+  const size = small ? "size-6 text-mini" : "size-8.5"
   if (side === "in") return <ContactAvatar id={ctx.contact?.id ?? m.conversation_id} name={name} className={size} />
   if (side === "bot") return <BotAvatar name={author} url={m.author.avatar_url} className={size} />
   return (
@@ -259,7 +259,7 @@ function Who({ who, className }: { who: string; className?: string }) {
 }
 
 const avatarSlot =
-  "size-[34px] min-w-[34px] self-start bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0"
+  "size-8.5 min-w-8.5 self-start bg-transparent group-has-data-[slot=message-footer]/message:translate-y-0"
 
 function Delivery({ m }: { m: Message }) {
   if (!m.delivery) return null
@@ -312,17 +312,17 @@ function Line({
       <MessageAvatar className={cn("size-6 min-w-6 bg-transparent", !last && "invisible")}>
         <Face m={m} side={side} ctx={ctx} name={name} small />
       </MessageAvatar>
-      <MessageContent className="max-w-[78%] gap-1 phone:max-w-[90%]">
+      <MessageContent className="max-w-39/50 gap-1 phone:max-w-9/10">
         {text && (
           <Bubble variant="muted" align={out ? "end" : "start"} className="max-w-full">
             <BubbleContent
               className={cn(
                 "px-3 py-2 text-reading",
                 side === "bot"
-                  ? "rounded-[14px] rounded-ee-[4px] bg-subtle! ring-1 ring-border ring-inset"
+                  ? "rounded-card rounded-ee-sm bg-subtle! ring-1 ring-border ring-inset"
                   : out
-                    ? "rounded-[14px] rounded-ee-[4px] bg-brand-wash! ring-1 ring-brand/25 ring-inset"
-                    : "rounded-[14px] rounded-es-[4px] bg-seg!",
+                    ? "rounded-card rounded-ee-sm bg-brand-wash! ring-1 ring-brand/25 ring-inset"
+                    : "rounded-card rounded-es-sm bg-seg!",
                 ctx.find?.current === m.id && hitRing
               )}
             >
@@ -404,7 +404,7 @@ function Mail({
       <MessageAvatar className={avatarSlot}>
         <Face m={m} side={side} ctx={ctx} name={name} />
       </MessageAvatar>
-      <MessageContent className={cn("gap-1", wide ? "max-w-[88%] phone:max-w-full phone:flex-1" : "max-w-[720px]")}>
+      <MessageContent className={cn("gap-1", wide ? "max-w-22/25 phone:max-w-full phone:flex-1" : "max-w-180")}>
         <MessageHeader className={headerClass}>
           <span title={e && !out ? e.from : undefined} className="min-w-0">
             <Who who={who} />
@@ -486,7 +486,7 @@ function FeedbackMessage({
       <MessageAvatar className={avatarSlot}>
         <Face m={m} side="in" ctx={ctx} name={name} />
       </MessageAvatar>
-      <MessageContent className="max-w-[88%] gap-1 phone:max-w-[94%]">
+      <MessageContent className="max-w-22/25 gap-1 phone:max-w-47/50">
         <MessageHeader className={headerClass}>
           <Badge className={cn(tagClass, "rounded-md", categoryTone(category).tag)}>
             {find(category, ctx.inboxId).name}
@@ -594,7 +594,7 @@ function Note({ m, ctx, name, me }: { m: Message; ctx: ThreadContext; name: stri
       <MessageAvatar className={avatarSlot}>
         <Face m={m} side={side} ctx={ctx} name={name} />
       </MessageAvatar>
-      <MessageContent className="max-w-[720px] gap-1.5">
+      <MessageContent className="max-w-180 gap-1.5">
         <MessageHeader className={headerClass}>
           <Who who={who} />
           <Time iso={m.created_at} />
@@ -668,7 +668,7 @@ function Forward({ m, ctx }: { m: Message; ctx: ThreadContext }) {
       data-testid={incoming ? "forward-answer" : "forward"}
       data-message-id={m.id}
     >
-      <MessageContent className="w-auto max-w-[80%] gap-1 phone:max-w-[88%]">
+      <MessageContent className="w-auto max-w-4/5 gap-1 phone:max-w-22/25">
         <MessageHeader className={cn(headerClass, incoming ? "justify-start" : "justify-end", "items-center")}>
           <SendIcon className="size-3 rtl:-scale-x-100" />
           <span>
@@ -721,7 +721,7 @@ function ForwardDraft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
   const busy = send.isPending || discard.isPending
   return (
     <MessageFrame align="end" className="pb-2" data-testid="forward-draft" data-message-id={m.id}>
-      <MessageContent className="max-w-[88%] gap-1.5 phone:max-w-[94%]">
+      <MessageContent className="max-w-22/25 gap-1.5 phone:max-w-47/50">
         <MessageHeader className={cn(headerClass, "items-center justify-end")}>
           <SendIcon className="size-3 rtl:-scale-x-100" />
           <span>
@@ -778,7 +778,7 @@ function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
   }
   return (
     <MessageFrame align="end" className="pb-2" data-testid="draft" data-message-id={m.id}>
-      <MessageContent className="max-w-[88%] gap-1.5 phone:max-w-[94%]">
+      <MessageContent className="max-w-22/25 gap-1.5 phone:max-w-47/50">
         <MessageHeader className="px-1 font-normal text-caption text-faint">
           <Trans>Draft by {author}</Trans>
         </MessageHeader>
@@ -791,6 +791,7 @@ function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
             }}
           >
             <Textarea
+              variant="reading"
               autoFocus
               name="draft-body"
               value={body}
@@ -805,7 +806,7 @@ function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
                 }
               }}
               aria-label={t`Draft text`}
-              className="min-h-28 bg-card text-reading md:text-reading"
+              className="min-h-28 bg-card"
               data-testid="draft-editor"
             />
             <div className="flex items-center justify-end gap-2">
@@ -828,7 +829,7 @@ function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
             className="max-w-full *:data-[slot=bubble-content]:border-dashed *:data-[slot=bubble-content]:border-warning/50 *:data-[slot=bubble-content]:bg-warning/5"
           >
             <BubbleContent
-              className={cn("rounded-2xl rounded-se-md px-[15px] py-[11px]", ctx.find?.current === m.id && hitRing)}
+              className={cn("rounded-2xl rounded-se-md px-3.75 py-2.75", ctx.find?.current === m.id && hitRing)}
             >
               <div className="text-reading break-words whitespace-pre-wrap">{m.body}</div>
             </BubbleContent>
@@ -868,7 +869,7 @@ function Rated({ m, ctx, name }: { m: Message; ctx: ThreadContext; name: string 
     <Marker className="justify-center py-2" data-testid="rated">
       <MarkerContent
         className={cn(
-          "max-w-[88%] rounded-2xl border px-3.5 py-2 text-center text-body text-foreground",
+          "max-w-22/25 rounded-2xl border px-3.5 py-2 text-center text-body text-foreground",
           rating === "good" ? "border-success/25 bg-success/6" : "border-destructive/25 bg-destructive/5"
         )}
       >
@@ -907,8 +908,8 @@ function ImportedMarker() {
 
 function Pending({ p }: { p: PendingReply }) {
   return (
-    <MessageFrame className="gap-3 pt-2 pb-2 ps-[46px]" data-testid="pending-reply">
-      <MessageContent className="max-w-[720px] gap-1.5">
+    <MessageFrame className="gap-3 pt-2 pb-2 ps-11.5" data-testid="pending-reply">
+      <MessageContent className="max-w-180 gap-1.5">
         {p.body.trim() && (
           <Bubble variant="ghost" className="max-w-full opacity-70">
             <BubbleContent>
@@ -928,8 +929,8 @@ function Pending({ p }: { p: PendingReply }) {
 function Typing({ name }: { name: string }) {
   return (
     <MessageFrame className="items-center gap-3 pt-1.5" role="status" data-testid="typing">
-      <span className="grid w-[34px] place-items-center text-faint">
-        <TypingDots className="gap-[3px] [&>span]:size-[4px]" />
+      <span className="grid w-8.5 place-items-center text-faint">
+        <TypingDots className="gap-0.75 [&>span]:size-1" />
       </span>
       <span className="text-small text-faint">
         <Trans>{name} is typing…</Trans>
@@ -948,7 +949,7 @@ function Row({ className, messageId, scrollAnchor: _, ...props }: React.Componen
     return (
       <div
         data-message-id={messageId}
-        className={cn("min-w-0 shrink-0 scroll-mt-24 scroll-mb-[calc(var(--composer-h,0px)+1rem)]", className)}
+        className={cn("min-w-0 shrink-0 scroll-mt-24 scroll-mb-above-composer", className)}
         {...props}
       />
     )
@@ -1012,7 +1013,7 @@ function DayChip({ items, root }: { items: Message[]; root: React.RefObject<HTML
       data-testid="day-chip"
       data-active={start && scrolling}
     >
-      <span className="rounded-full border bg-card px-3 py-1 text-caption text-muted-foreground shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
+      <span className="rounded-full border bg-card px-3 py-1 text-caption text-muted-foreground shadow-xs">
         {dayLabel(m.created_at)}
       </span>
     </div>
@@ -1049,7 +1050,7 @@ function Older({
   )
 }
 
-export type ThreadProps = {
+type ThreadProps = {
   items: Message[]
   ctx: ThreadContext
   conversation: Conversation
@@ -1358,7 +1359,7 @@ function ThreadView({
     )
   }
 
-  const pad = mailMode ? "px-[18px] pt-2 phone:px-3" : undefined
+  const pad = mailMode ? "px-4.5 pt-2 phone:px-3" : undefined
   const body = (
     <>
       {top && <Row className={pad}>{top}</Row>}
@@ -1387,7 +1388,7 @@ function ThreadView({
               key={r.key}
               messageId={r.m.id}
               onKeyDown={removeKey(r.m)}
-              className={cn(mailMode && !isMail(r.m) && "border-t border-line-soft px-[18px] py-1.5 phone:px-3")}
+              className={cn(mailMode && !isMail(r.m) && "border-t border-line-soft px-4.5 py-1.5 phone:px-3")}
             >
               {render(r.m, r.i)}
             </Row>
@@ -1403,11 +1404,11 @@ function ThreadView({
         )
       )}
       {sending.map((p) => (
-        <Row key={p.key} className={cn(mailMode && "border-t border-line-soft px-[18px] phone:px-3")}>
+        <Row key={p.key} className={cn(mailMode && "border-t border-line-soft px-4.5 phone:px-3")}>
           <Pending p={p} />
         </Row>
       ))}
-      {tail && <Row className={cn(mailMode && "px-[18px] phone:px-3")}>{tail}</Row>}
+      {tail && <Row className={cn(mailMode && "px-4.5 phone:px-3")}>{tail}</Row>}
       {typing && (
         <Row>
           <Typing name={name.split(" ")[0]} />
@@ -1419,10 +1420,10 @@ function ThreadView({
   if (content)
     return (
       <div role="log" aria-label={t`Messages`} className="relative flex-1 [overflow-anchor:none]" data-testid="thread">
-        <div ref={content} className="mx-auto flex w-full max-w-[776px] flex-col px-7 pt-6 pb-8">
+        <div ref={content} className="mx-auto flex w-full max-w-194 flex-col px-7 pt-6 pb-8">
           {body}
         </div>
-        <div className="pointer-events-none sticky bottom-[calc(var(--composer-h,0px)+1rem)] z-10 flex h-0 justify-center">
+        <div className="pointer-events-none sticky bottom-above-composer z-10 flex h-0 justify-center">
           <Button
             variant="secondary"
             size="icon-sm"
@@ -1450,7 +1451,7 @@ function ThreadView({
         <MessageScrollerContent
           className={cn(
             "mx-auto w-full gap-0",
-            mailMode ? "max-w-none p-0 pb-4" : "max-w-[776px] px-7 pt-6 pb-8 phone:px-3"
+            mailMode ? "max-w-none p-0 pb-4" : "max-w-194 px-7 pt-6 pb-8 phone:px-3"
           )}
         >
           {body}

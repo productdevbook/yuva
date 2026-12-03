@@ -3,17 +3,20 @@ import { CheckIcon, PencilIcon, SendIcon, Trash2Icon } from "lucide-react"
 import { useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 
-import { ErrorLine, InfoSection, KV, toast, topButton, topInk, useConfirm } from "@/components/common"
+import { ErrorLine, Notice, toast, useConfirm } from "@/components/common"
+import { DetailHead } from "@/components/common/DetailLayout"
+import { PropertyRow, PropertyGroup } from "@/components/common/PropertiesPanel"
 import { INCIDENT_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { Timeline, TimelineItem } from "@/components/common/Timeline"
 import { formatDateTime, formatDuration, formatMs, formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { look } from "@/features/inbox/PageFrame"
+import { Overline } from "@/components/common/Overline"
 import { IncidentForm } from "@/features/status/IncidentForm"
 import { LinkedConversations } from "@/features/status/LinkedSection"
 import { NotifyCheck } from "@/features/status/NotifyCheck"
 import { NoticesSection } from "@/features/status/Notices"
-import { Pill, ProductTag } from "@/features/status/PageFrame"
+import { Pill } from "@/components/common/ToneChip"
 import {
   statusLink,
   useCancelNotice,
@@ -43,7 +46,6 @@ import type {
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { useInboxes, useMemberMap } from "@/lib/workspace"
-import { Section, Card } from "@/features/settings/ui"
 
 export function incidentTone(i: Pick<StatusIncident, "state">) {
   if (isClosed(i)) return "success" as const
@@ -51,14 +53,14 @@ export function incidentTone(i: Pick<StatusIncident, "state">) {
   return "warning" as const
 }
 
-export function componentTone(c: StatusComponentStateValue) {
+function componentTone(c: StatusComponentStateValue) {
   return c === "operational" ? "success" : c === "major_outage" ? "danger" : c === "maintenance" ? "info" : "warning"
 }
 
 function updateDot(state: StatusIncidentState) {
-  if (state === "resolved" || state === "completed") return "bg-success"
+  if (state === "resolved" || state === "completed") return "bg-ok"
   if (state === "scheduled") return "bg-brand"
-  return "bg-warning"
+  return "bg-warn"
 }
 
 function useStageHints(): Record<StatusIncidentState, string> {
@@ -118,8 +120,8 @@ function Stage({
           >
             <span
               className={cn(
-                "grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
-                here ? "bg-foreground text-background" : done ? "bg-success text-white" : "border"
+                "grid size-5 shrink-0 place-items-center rounded-full text-tiny font-semibold",
+                here ? "bg-foreground text-background" : done ? "bg-ok text-background" : "border"
               )}
               aria-hidden
             >
@@ -149,14 +151,12 @@ function UpdateItem({ i, u, pageId }: { i: StatusIncident; u: StatusIncidentUpda
       ? t`API key`
       : undefined
   return (
-    <li className="group/update flex gap-3.5" data-testid="status-update">
-      <span className="flex shrink-0 flex-col items-center" aria-hidden>
-        <span className={cn("mt-1.5 size-2.5 rounded-full", updateDot(u.state))} />
-        <span className="w-px flex-1 bg-border" />
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5 pb-4.5">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-faint">
-          <b className="text-body font-semibold text-foreground">{text.incident[u.state]}</b>
+    <TimelineItem
+      testId="status-update"
+      marker={<span className={cn("size-2.5 rounded-full", updateDot(u.state))} />}
+      meta={
+        <>
+          <span className="font-medium text-foreground">{text.incident[u.state]}</span>
           <time dateTime={u.created_at} title={formatDateTime(u.created_at, i18n.locale)}>
             {formatShort(u.created_at, i18n.locale)}
           </time>
@@ -177,67 +177,72 @@ function UpdateItem({ i, u, pageId }: { i: StatusIncident; u: StatusIncidentUpda
               · <Trans>edited</Trans>
             </span>
           )}
-          {!editing && u.body && (
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              className="ms-auto"
-              aria-label={t`Edit this update`}
-              onClick={() => {
-                setBody(u.body)
-                setEditing(true)
-              }}
-              data-testid="status-update-edit"
-            >
-              <PencilIcon />
-            </Button>
-          )}
-        </div>
-        {editing ? (
-          <form
-            className="flex flex-col gap-2"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (body.trim())
-                m.editUpdate.mutate(
-                  { id: i.id, updateId: u.id, body: body.trim() },
-                  { onSuccess: () => setEditing(false) }
-                )
+        </>
+      }
+      action={
+        !editing &&
+        u.body && (
+          <Button
+            variant="plain"
+            size="icon-bar"
+            className="opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 phone:opacity-100"
+            aria-label={t`Edit this update`}
+            onClick={() => {
+              setBody(u.body)
+              setEditing(true)
             }}
+            data-testid="status-update-edit"
           >
-            <Textarea
-              value={body}
-              maxLength={5000}
-              rows={3}
-              autoFocus
-              onChange={(e) => setBody(e.target.value)}
-              aria-label={t`Update text`}
-              data-testid="status-update-text"
-            />
-            <ErrorLine error={m.editUpdate.error} className="text-caption" />
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
-                <Trans>Cancel</Trans>
-              </Button>
-              <Button
-                type="submit"
-                size="sm"
-                disabled={!body.trim() || m.editUpdate.isPending}
-                data-testid="status-update-save"
-              >
-                <Trans>Save</Trans>
-              </Button>
-            </div>
-          </form>
-        ) : (
-          u.body && <PlainText text={u.body} className="text-body text-muted-foreground" />
-        )}
-      </div>
-    </li>
+            <PencilIcon />
+          </Button>
+        )
+      }
+    >
+      {editing ? (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (body.trim())
+              m.editUpdate.mutate(
+                { id: i.id, updateId: u.id, body: body.trim() },
+                { onSuccess: () => setEditing(false) }
+              )
+          }}
+        >
+          <Textarea
+            value={body}
+            maxLength={5000}
+            rows={3}
+            autoFocus
+            onChange={(e) => setBody(e.target.value)}
+            aria-label={t`Update text`}
+            data-testid="status-update-text"
+          />
+          <ErrorLine error={m.editUpdate.error} className="text-caption" />
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="plain" size="bar" onClick={() => setEditing(false)}>
+              <Trans>Cancel</Trans>
+            </Button>
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              disabled={!body.trim() || m.editUpdate.isPending}
+              data-testid="status-update-save"
+            >
+              <Trans>Save</Trans>
+            </Button>
+          </div>
+        </form>
+      ) : (
+        u.body && <PlainText text={u.body} className="text-small text-fg2" />
+      )}
+    </TimelineItem>
   )
 }
 
-export function useIncidentMonitor(pageId: string, incident: StatusIncident): StatusMonitor | undefined {
+function useIncidentMonitor(pageId: string, incident: StatusIncident): StatusMonitor | undefined {
   const monitors = useStatusMonitors(pageId).data ?? []
   const touched = new Set(incident.components.map((c) => c.component_id))
   return (
@@ -263,16 +268,22 @@ function MonitorSeen({ pageId, m }: { pageId: string; m: StatusMonitor }) {
   const median = summary?.p50_ms === undefined ? undefined : formatMs(summary.p50_ms, i18n.locale)
   const name = m.name
   return (
-    <Section title={<Trans>Seen by the monitor</Trans>}>
-      <Card data-testid="status-incident-monitor">
+    <section className="flex flex-col gap-3">
+      <Overline>
+        <Trans>Seen by the monitor</Trans>
+      </Overline>
+      <div
+        className="flex flex-col gap-3 rounded-panel border border-hairline p-3.5"
+        data-testid="status-incident-monitor"
+      >
         {groups.length > 0 && (
           <span className="flex h-15 items-end gap-0.5" title={t`Response time, last 24 hours`} aria-hidden>
             {groups.map((g, n) => (
               <span
                 key={n}
                 className={cn(
-                  "min-w-px flex-1 rounded-t-[2px]",
-                  g.checks === 0 ? "bg-muted" : g.failed ? "bg-warning" : "bg-success/70",
+                  "min-w-px flex-1 rounded-t-mark",
+                  g.checks === 0 ? "bg-muted" : g.failed ? "bg-warn" : "bg-ok/70",
                   n !== groups.length - 1 && "opacity-70"
                 )}
                 style={{ height: g.checks === 0 ? 2 : Math.max(3, Math.round((60 * g.ms) / top)) }}
@@ -292,43 +303,8 @@ function MonitorSeen({ pageId, m }: { pageId: string; m: StatusMonitor }) {
         <Link to={`/monitors/${m.id}`} className="-mt-2 w-fit text-small text-brand underline-offset-4 hover:underline">
           <Trans>Open {name} in Monitors</Trans>
         </Link>
-      </Card>
-    </Section>
-  )
-}
-
-function ComponentsBlock({ i, names, open }: { i: StatusIncident; names: Map<string, string>; open: boolean }) {
-  const { i18n } = useLingui()
-  const text = useStatusText()
-  const window =
-    i.kind === "maintenance" && i.scheduled_start && i.scheduled_end
-      ? `${formatDateTime(i.scheduled_start, i18n.locale)} – ${formatDateTime(i.scheduled_end, i18n.locale)}`
-      : null
-  return (
-    <Section title={<Trans>Components</Trans>}>
-      <Card data-testid="status-incident-components">
-        {i.components.length === 0 ? (
-          <p className="text-body text-faint">
-            <Trans>No component is named.</Trans>
-          </p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {i.components.map((c) => {
-              const state = open ? c.state : "operational"
-              return (
-                <li key={c.component_id} className="flex items-center gap-2" data-testid="status-incident-touched">
-                  <span className="min-w-0 flex-1 truncate">
-                    {names.get(c.component_id) ?? <Trans>Deleted component</Trans>}
-                  </span>
-                  <Pill tone={componentTone(state)}>{text.component[state]}</Pill>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-        {window && <p className="text-small text-muted-foreground">{window}</p>}
-      </Card>
-    </Section>
+      </div>
+    </section>
   )
 }
 
@@ -348,41 +324,41 @@ function IncidentInfo({
   const startedAt = i.started_at ?? i.published_at ?? i.created_at
   const tone = { success: "ok", info: undefined, warning: "warn" } as const
   const stateTone = (s: StatusComponentStateValue) =>
-    s === "operational" ? "text-ok" : s === "major_outage" ? "text-bad" : s === "maintenance" ? undefined : "text-warn"
+    s === "operational" ? "ok" : s === "major_outage" ? "bad" : s === "maintenance" ? undefined : "warn"
   return (
     <>
-      <InfoSection title={text.kind[i.kind]}>
-        <KV label={<Trans>Page</Trans>} value={page.name} to={statusLink(page.id)} />
-        <KV label={<Trans>State</Trans>} value={text.incident[i.state]} tone={tone[incidentTone(i)]} />
-        {i.kind === "incident" && <KV label={<Trans>Impact</Trans>} value={text.impact[i.impact]} />}
-        <KV
-          label={<Trans>Visibility</Trans>}
+      <PropertyGroup title={text.kind[i.kind]} testId="status-incident-info">
+        <PropertyRow label={t`Page`} value={page.name} to={statusLink(page.id)} />
+        <PropertyRow label={t`State`} value={text.incident[i.state]} tone={tone[incidentTone(i)]} />
+        {i.kind === "incident" && <PropertyRow label={t`Impact`} value={text.impact[i.impact]} />}
+        <PropertyRow
+          label={t`Visibility`}
           value={i.published_at ? t`Public` : t`Draft`}
           tone={i.published_at ? undefined : "warn"}
         />
         {i.kind === "maintenance" && i.scheduled_start ? (
-          <KV label={<Trans>Starts</Trans>} value={formatDateTime(i.scheduled_start, i18n.locale)} />
+          <PropertyRow label={t`Starts`} value={formatDateTime(i.scheduled_start, i18n.locale)} />
         ) : (
-          <KV label={<Trans>Started</Trans>} value={formatDateTime(startedAt, i18n.locale)} />
+          <PropertyRow label={t`Started`} value={formatDateTime(startedAt, i18n.locale)} />
         )}
-        {i.resolved_at && <KV label={<Trans>Ended</Trans>} value={formatDateTime(i.resolved_at, i18n.locale)} />}
-        <KV label={<Trans>Updates</Trans>} value={i.updates.length} />
-      </InfoSection>
+        {i.resolved_at && <PropertyRow label={t`Ended`} value={formatDateTime(i.resolved_at, i18n.locale)} />}
+        <PropertyRow label={t`Updates`} value={i.updates.length} />
+      </PropertyGroup>
       {i.components.length > 0 && (
-        <InfoSection title={<Trans>Components</Trans>}>
+        <PropertyGroup title={t`Components`}>
           {i.components.map((c) => {
             const state = open ? c.state : "operational"
             const name = names.get(c.component_id) ?? t`Deleted component`
             return (
-              <div key={c.component_id} className="flex min-w-0 flex-col py-1 text-small leading-5">
-                <span className="truncate text-muted-foreground" title={name}>
-                  {name}
-                </span>
-                <span className={stateTone(state)}>{text.component[state]}</span>
-              </div>
+              <PropertyRow
+                key={c.component_id}
+                label={<span title={name}>{name}</span>}
+                value={text.component[state]}
+                tone={stateTone(state)}
+              />
             )
           })}
-        </InfoSection>
+        </PropertyGroup>
       )}
     </>
   )
@@ -401,7 +377,7 @@ export function IncidentDetail({
   justResolved: boolean
   onClosed: (id: string) => void
   onDeleted: () => void
-  layout?: (parts: { actions: React.ReactNode; body: React.ReactNode; aside: React.ReactNode }) => React.ReactNode
+  layout: (parts: { actions: React.ReactNode; body: React.ReactNode; aside: React.ReactNode }) => React.ReactNode
 }) {
   const { t, i18n } = useLingui()
   const pageId = page.id
@@ -501,14 +477,12 @@ export function IncidentDetail({
   const monitorName = monitor?.name ?? ""
   const updates = [...i.updates].sort((a, b) => b.created_at.localeCompare(a.created_at))
   const resolveLabel = maintenance ? t`Complete` : t`Resolve`
-  const btn = layout ? topButton : look.btnSm
-  const ink = layout ? topInk : look.btnInkSm
   const actions = (
     <>
       {open && (
         <Button
-          variant="outline"
-          className={btn}
+          variant="plain"
+          size="bar"
           onClick={() => setEditing(true)}
           title={t`Edit details (${editKey})`}
           data-testid="status-incident-edit"
@@ -518,8 +492,8 @@ export function IncidentDetail({
       )}
       {draft && (
         <Button
-          variant="outline"
-          className={cn(btn, "text-destructive hover:text-destructive")}
+          variant="plain-bad"
+          size="bar"
           disabled={m.remove.isPending}
           onClick={remove}
           title={t`Delete draft (${removeKey})`}
@@ -531,7 +505,8 @@ export function IncidentDetail({
       )}
       {canResolve && (
         <Button
-          className={ink}
+          variant="ink"
+          size="bar"
           onClick={startResolve}
           title={`${resolveLabel} (${resolveKey})`}
           data-testid="status-incident-resolve"
@@ -542,11 +517,14 @@ export function IncidentDetail({
     </>
   )
   const heading = (
-    <header className={cn("flex flex-wrap items-start gap-x-3 gap-y-2", layout && "mt-3")}>
-      <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <ProductTag name={inbox?.name ?? page.name} color={inbox?.branding.color} />
-          <span className="text-caption text-faint">{text.kind[i.kind]}</span>
+    <DetailHead
+      product={{ name: inbox?.name ?? page.name, color: inbox?.branding.color }}
+      title={i.title}
+      testId="status-incident-title-heading"
+      meta={
+        <>
+          <span aria-hidden>·</span>
+          <span>{text.kind[i.kind]}</span>
           <Pill tone={incidentTone(i)} data-testid="status-incident-state">
             {text.incident[i.state]}
           </Pill>
@@ -558,27 +536,19 @@ export function IncidentDetail({
               <Trans>Draft</Trans>
             </Pill>
           )}
-        </div>
-        <h2
-          className={cn(
-            "font-semibold break-words",
-            layout ? "m-0 text-page leading-[34px] text-balance" : "text-[19px] leading-[1.3] tracking-[-0.01em]"
-          )}
-          data-testid="status-incident-title-heading"
-        >
-          {i.title}
-        </h2>
-        <p className="text-caption text-faint">
-          {maintenance && i.scheduled_start && i.scheduled_end ? (
-            `${formatDateTime(i.scheduled_start, i18n.locale)} – ${formatDateTime(i.scheduled_end, i18n.locale)}`
-          ) : (
-            <Trans>
-              started {started} · {lasted}
-            </Trans>
-          )}
-        </p>
-      </div>
-    </header>
+        </>
+      }
+    >
+      <p className="m-0 text-caption text-muted-foreground">
+        {maintenance && i.scheduled_start && i.scheduled_end ? (
+          `${formatDateTime(i.scheduled_start, i18n.locale)} – ${formatDateTime(i.scheduled_end, i18n.locale)}`
+        ) : (
+          <Trans>
+            started {started} · {lasted}
+          </Trans>
+        )}
+      </p>
+    </DetailHead>
   )
   const main = (
     <>
@@ -594,42 +564,37 @@ export function IncidentDetail({
         />
       )}
       {justResolved && !open && (
-        <div
-          role="status"
-          className="flex flex-col rounded-xl border border-success/40 bg-success/8 px-4 py-3 leading-[1.4]"
-          data-testid="status-incident-resolved-note"
-        >
-          <span className="font-semibold text-success">
+        <Notice tone="ok" role="status" data-testid="status-incident-resolved-note">
+          <span className="font-medium text-ok">
             {maintenance ? <Trans>Completed at {endedAt}</Trans> : <Trans>Resolved at {endedAt}</Trans>}
           </span>
           <span className="text-muted-foreground">
             <Trans>The components are back to operational. It moved to Past.</Trans>
           </span>
-        </div>
+        </Notice>
       )}
       {recovered && monitor && (
-        <div
-          className="flex flex-wrap items-center gap-3 rounded-xl border border-success/40 bg-success/8 px-4 py-3"
-          data-testid="status-incident-recovered"
-        >
-          <span className="flex min-w-48 flex-1 flex-col leading-[1.4]">
-            <span className="font-semibold">
-              <Trans>{monitorName} answers normally again</Trans>
+        <Notice tone="ok" data-testid="status-incident-recovered">
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="flex min-w-48 flex-1 flex-col">
+              <span className="font-medium">
+                <Trans>{monitorName} answers normally again</Trans>
+              </span>
+              <span className="text-muted-foreground">
+                <Trans>Up since {upSince}. Post the all-clear when you are sure.</Trans>
+              </span>
             </span>
-            <span className="text-muted-foreground">
-              <Trans>Up since {upSince}. Post the all-clear when you are sure.</Trans>
-            </span>
+            {canResolve && (
+              <Button variant="line" size="bar" onClick={startResolve}>
+                {resolveLabel}
+              </Button>
+            )}
           </span>
-          {canResolve && (
-            <Button variant="outline" className={look.btnSm} onClick={startResolve}>
-              {resolveLabel}
-            </Button>
-          )}
-        </div>
+        </Notice>
       )}
       {draft && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-dashed px-4 py-3">
-          <p className="min-w-60 flex-1 text-muted-foreground" data-testid="status-draft-note">
+        <Notice className="flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="m-0 min-w-60 flex-1" data-testid="status-draft-note">
             <Trans>This is a draft. Only your team sees it, and it changes no component until you publish it.</Trans>
           </p>
           <NotifyCheck
@@ -640,7 +605,8 @@ export function IncidentDetail({
             testId="status-incident-publish-notify"
           />
           <Button
-            className={look.btnInkSm}
+            variant="ink"
+            size="bar"
             disabled={m.publish.isPending}
             onClick={publish}
             title={t`Publish (${publishKey})`}
@@ -649,12 +615,12 @@ export function IncidentDetail({
             <SendIcon />
             <Trans>Publish</Trans>
           </Button>
-        </div>
+        </Notice>
       )}
       <ErrorLine error={m.publish.error ?? m.remove.error} />
       {open && (
         <form
-          className="flex flex-col gap-3 rounded-xl border bg-card p-4"
+          className="flex flex-col gap-3 rounded-panel border border-hairline p-4"
           onSubmit={(e) => {
             e.preventDefault()
             if (!body.trim()) return
@@ -685,7 +651,6 @@ export function IncidentDetail({
             value={body}
             maxLength={5000}
             rows={3}
-            className="rounded-lg"
             onChange={(e) => setBody(e.target.value)}
             placeholder={t`What do customers need to know?`}
             aria-label={t`Update text`}
@@ -723,13 +688,9 @@ export function IncidentDetail({
             )}
             <ErrorLine error={m.postUpdate.error} className="min-w-0 flex-1 text-caption" />
             <Button
+              variant="ink"
               type="submit"
-              className={cn(
-                "ms-auto h-[34px] rounded-lg px-3.5 text-white disabled:text-white disabled:opacity-60 dark:text-black dark:disabled:text-black",
-                closingNow
-                  ? "bg-success hover:bg-success/90 disabled:bg-success"
-                  : "bg-brand hover:bg-brand/90 disabled:bg-brand"
-              )}
+              className="ms-auto"
               disabled={!body.trim() || m.postUpdate.isPending}
               title={t`Post an update (${updateKey})`}
               data-testid="status-update-post"
@@ -748,20 +709,19 @@ export function IncidentDetail({
         </form>
       )}
       <section className="flex flex-col gap-3">
-        <h3 className={look.over}>
+        <Overline>
           <Trans>Updates</Trans>
-        </h3>
-        <ul className="flex flex-col" data-testid="status-updates">
+        </Overline>
+        <Timeline label={t`Updates`} testId="status-updates">
           {updates.map((u) => (
             <UpdateItem key={u.id} i={i} u={u} pageId={pageId} />
           ))}
-        </ul>
+        </Timeline>
       </section>
     </>
   )
   const blocks = (
     <>
-      <ComponentsBlock i={i} names={names} open={open} />
       <LinkedConversations
         pageId={pageId}
         incident={i}
@@ -774,70 +734,20 @@ export function IncidentDetail({
     </>
   )
   const dialogs = confirmDialog
-  if (layout)
-    return (
-      <>
-        {layout({
-          actions,
-          body: (
-            <div className="flex flex-col gap-4" data-testid="status-incident" key={i.id}>
-              {heading}
-              {main}
-              {blocks}
-            </div>
-          ),
-          aside: <IncidentInfo page={page} i={i} names={names} open={open} />,
-        })}
-        {dialogs}
-      </>
-    )
   return (
-    <div className="flex min-h-full flex-col @3xl:flex-row" data-testid="status-incident" key={i.id}>
-      <div className="flex min-w-0 flex-1 flex-col gap-4 p-6 pb-16 phone:px-4">
-        <header className="flex flex-wrap items-start gap-x-3 gap-y-2">
-          <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <ProductTag name={inbox?.name ?? page.name} color={inbox?.branding.color} />
-              <span className="text-caption text-faint">{text.kind[i.kind]}</span>
-              <Pill tone={incidentTone(i)} data-testid="status-incident-state">
-                {text.incident[i.state]}
-              </Pill>
-              {!maintenance && i.impact !== "none" && (
-                <Pill tone={i.impact === "minor" ? "warning" : "danger"}>{text.impact[i.impact]}</Pill>
-              )}
-              {draft && (
-                <Pill tone="muted" data-testid="status-incident-draft-badge">
-                  <Trans>Draft</Trans>
-                </Pill>
-              )}
-            </div>
-            <h2
-              className={cn(
-                "font-semibold break-words",
-                layout ? "m-0 text-page leading-[34px] text-balance" : "text-[19px] leading-[1.3] tracking-[-0.01em]"
-              )}
-              data-testid="status-incident-title-heading"
-            >
-              {i.title}
-            </h2>
-            <p className="text-caption text-faint">
-              {maintenance && i.scheduled_start && i.scheduled_end ? (
-                `${formatDateTime(i.scheduled_start, i18n.locale)} – ${formatDateTime(i.scheduled_end, i18n.locale)}`
-              ) : (
-                <Trans>
-                  started {started} · {lasted}
-                </Trans>
-              )}
-            </p>
+    <>
+      {layout({
+        actions,
+        body: (
+          <div className="flex flex-col gap-4" data-testid="status-incident" key={i.id}>
+            {heading}
+            {main}
+            {blocks}
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
-        </header>
-        {main}
-      </div>
-      <aside className="flex w-full shrink-0 flex-col gap-4 border-t p-4 @3xl:w-[320px] @3xl:border-s @3xl:border-t-0">
-        {blocks}
-      </aside>
+        ),
+        aside: <IncidentInfo page={page} i={i} names={names} open={open} />,
+      })}
       {dialogs}
-    </div>
+    </>
   )
 }

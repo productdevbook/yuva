@@ -3,9 +3,8 @@ import { Trash2Icon } from "lucide-react"
 
 import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
-import { BulkBar, bulkButton } from "@/components/common/ListBox"
+import { BulkBar } from "@/components/common/BulkBar"
 import { useErrorText } from "@/components/common/text"
-import { Button } from "@/components/ui/button"
 import { isActive, useBulkBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Selection } from "@/hooks/use-selection"
@@ -44,31 +43,26 @@ export function BroadcastBulkBar({ items, selection }: { items: Broadcast[]; sel
         ),
     })
   }
-  useHotkeys({ Delete: ask }, selection.selecting && n > 0)
-  useHotkeys({ Escape: selection.stop }, selection.selecting)
+  useHotkeys({ Delete: ask }, n > 0)
   return (
     <>
-      {selection.selecting && (
-        <BulkBar
-          picked={n}
-          total={items.filter(deletable).length}
-          onToggleAll={selection.toggleAll}
-          onCancel={selection.stop}
-          busy={bulk.isPending}
-        >
-          <Button
-            variant="outline"
-            className={bulkButton(true)}
-            disabled={n === 0 || bulk.isPending}
-            onClick={ask}
-            title={t`Delete the selected broadcasts (Del)`}
-            data-testid="delete-selected"
-          >
-            <Trash2Icon />
-            <Trans>Delete</Trans>
-          </Button>
-        </BulkBar>
-      )}
+      <BulkBar
+        selection={selection}
+        busy={bulk.isPending}
+        placement="dock"
+        actions={[
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            icon: <Trash2Icon aria-hidden />,
+            bad: true,
+            disabled: n === 0 || bulk.isPending,
+            onClick: ask,
+            title: t`Delete the selected broadcasts (Del)`,
+            testId: "delete-selected",
+          },
+        ]}
+      />
       {confirmDialog}
       {reportDialog}
     </>

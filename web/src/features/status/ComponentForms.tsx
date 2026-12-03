@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { useComponentMutations, useGroupMutations } from "@/features/status/queries"
 import { StateSelect } from "@/features/status/StateSelect"
-import { Field, ToggleRow } from "@/features/settings/ui"
+import { Field, ToggleRow } from "@/components/common/FormParts"
 import type { StatusComponent, StatusComponentGroup, StatusComponentStateValue } from "@/lib/api"
 
 const NONE = "none"
@@ -34,7 +34,8 @@ export function GroupForm({
     else m.create.mutate({ name: name.trim(), position: count }, { onSuccess: onClose })
   }
   return (
-    <FormCard
+    <FormPage
+      inline
       title={edit ? <Trans>Rename group</Trans> : <Trans>Add group</Trans>}
       submit={edit ? <Trans>Save</Trans> : <Trans>Add group</Trans>}
       ready={!!name.trim()}
@@ -56,7 +57,7 @@ export function GroupForm({
           data-testid="status-group-name"
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -106,7 +107,8 @@ export function ComponentForm({
     }
   }
   return (
-    <FormCard
+    <FormPage
+      inline
       title={edit ? <Trans>Edit component</Trans> : <Trans>Add component</Trans>}
       submit={edit ? <Trans>Save</Trans> : <Trans>Add component</Trans>}
       ready={!!name.trim()}
@@ -166,6 +168,6 @@ export function ComponentForm({
       <ToggleRow title={<Trans>Hidden</Trans>} hint={<Trans>Left off the public page and its overall state.</Trans>}>
         <Switch checked={hidden} onCheckedChange={setHidden} />
       </ToggleRow>
-    </FormCard>
+    </FormPage>
   )
 }

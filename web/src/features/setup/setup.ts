@@ -3,11 +3,9 @@ import type { HomeSetupItem, WorkspaceFocus } from "@/lib/api"
 export type SetupKind = "chat" | "email" | "app" | "docs"
 export const SETUP_KINDS: SetupKind[] = ["chat", "email", "app", "docs"]
 
-export const HOME_BACK = "/home"
-
 export type SetupState = { secret?: string; back?: string; existing?: boolean; emailError?: "taken" | "invalid" }
 
-export type SetupStage = "name" | "pick" | "fields" | "install" | "wait"
+type SetupStage = "name" | "pick" | "fields" | "install" | "wait"
 
 export function isTrimmed(kind: SetupKind | null | undefined, existing: boolean | undefined) {
   return !!existing && !!kind && kind !== "email"
@@ -19,7 +17,6 @@ export function stepNumber(stage: SetupStage, trimmed: boolean) {
 }
 
 export type HubId = HomeSetupItem["id"]
-export const HUB_IDS: HubId[] = ["chat", "email", "mail", "app", "docs", "analytics", "newsletter"]
 
 export function orderByFocus(items: HomeSetupItem[], focus: WorkspaceFocus | undefined) {
   const rest = (...ids: HubId[]) => items.filter((i) => !ids.includes(i.id))

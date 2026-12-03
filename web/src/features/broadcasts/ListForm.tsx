@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { useInboxChannels } from "@/features/broadcasts/queries"
-import { Field, ToggleRow } from "@/features/settings/ui"
+import { Field, ToggleRow } from "@/components/common/FormParts"
 import { ApiError, type Channel } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
@@ -115,7 +115,7 @@ export function InboxField({ value, onChange }: { value: string; onChange: (id: 
         <SelectContent>
           {inboxes.map((i) => (
             <SelectItem key={i.id} value={i.id}>
-              <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-[3px]" />
+              <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-mark" />
               {i.name}
             </SelectItem>
           ))}
@@ -206,7 +206,7 @@ export function RulesToggles({
         />
       </ToggleRow>
       {!values.double_opt_in && (
-        <Notice tone="warning" icon={TriangleAlertIcon} className="text-small" data-testid="list-single-opt-in">
+        <Notice size="sm" tone="warning" icon={TriangleAlertIcon} data-testid="list-single-opt-in">
           <Trans>
             Without a confirmation anyone can type someone else's address into your form, and you cannot show that the
             owner of the address agreed. Keep it on unless your forms are only shown to people whose address you have

@@ -54,7 +54,7 @@ export function ConversationFields({ conversationId }: { conversationId: string 
               describedBy={error ? `${id}-error` : undefined}
             />
             {error && (
-              <p id={`${id}-error`} role="alert" className="text-caption text-destructive">
+              <p id={`${id}-error`} role="alert" className="text-caption text-bad">
                 {error}
               </p>
             )}
@@ -62,7 +62,7 @@ export function ConversationFields({ conversationId }: { conversationId: string 
         )
       })}
       {stray.map(([key, message]) => (
-        <p key={key} role="alert" className="text-caption text-destructive">
+        <p key={key} role="alert" className="text-caption text-bad">
           {message}
         </p>
       ))}

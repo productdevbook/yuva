@@ -5,7 +5,7 @@ export function InboxMark({ name, color, className }: { name: string; color?: st
     <span
       aria-hidden
       className={cn(
-        "grid size-5 shrink-0 place-items-center rounded-md bg-faint text-[11px] leading-none font-semibold text-white uppercase",
+        "grid size-5 shrink-0 place-items-center rounded-md bg-faint text-tiny leading-none font-semibold text-white uppercase",
         className
       )}
       style={color ? { backgroundColor: color } : undefined}

@@ -5,7 +5,8 @@ import { useState } from "react"
 import { toast } from "@/components/common"
 import { useErrorText } from "@/components/common/text"
 import { Input } from "@/components/ui/input"
-import { Card, ChoiceSelect, Rows, Section, SettingRow } from "@/features/settings/ui"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Rows, Section } from "@/components/common/FormParts"
 import { activate, locales } from "@/i18n"
 import { api, unwrap, type Locale } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -46,25 +47,25 @@ export function ProfileForm() {
   })
   return (
     <Section>
-      <Card flush>
+      <SettingsGroup flush>
         <Rows>
-          <SettingRow
+          <SettingsRow
             title={<Trans>Name</Trans>}
-            hint={<Trans>Shown to your team and to contacts</Trans>}
+            description={<Trans>Shown to your team and to contacts</Trans>}
             htmlFor="name"
           >
             <Input
               id="name"
               value={name}
               maxLength={200}
-              className="h-9 w-60 rounded-[10px] bg-background phone:w-40"
+              className="w-60 phone:w-40"
               onChange={(e) => setName(e.target.value)}
               onBlur={() => name.trim() !== me.person.name && save.mutate({ name: name.trim() })}
             />
-          </SettingRow>
-          <SettingRow
+          </SettingsRow>
+          <SettingsRow
             title={<Trans>Job title</Trans>}
-            hint={<Trans>In {membership.workspace.name} only. Your signature can show it.</Trans>}
+            description={<Trans>In {membership.workspace.name} only. Your signature can show it.</Trans>}
             htmlFor="job-title"
           >
             <Input
@@ -72,17 +73,17 @@ export function ProfileForm() {
               value={title ?? mine?.title ?? ""}
               maxLength={100}
               disabled={!mine}
-              className="h-9 w-60 rounded-[10px] bg-background phone:w-40"
+              className="w-60 phone:w-40"
               onChange={(e) => setTitle(e.target.value)}
               onBlur={() => title !== null && title.trim() !== (mine?.title ?? "") && saveTitle.mutate(title.trim())}
             />
-          </SettingRow>
-          <SettingRow title={<Trans>E-mail</Trans>}>
+          </SettingsRow>
+          <SettingsRow title={<Trans>E-mail</Trans>}>
             <span className="truncate text-body text-faint">{me.person.email}</span>
-          </SettingRow>
-          <SettingRow
+          </SettingsRow>
+          <SettingsRow
             title={<Trans>Panel language</Trans>}
-            hint={<Trans>Also for sign-in and notification e-mails</Trans>}
+            description={<Trans>Also for sign-in and notification e-mails</Trans>}
             htmlFor="locale"
           >
             <ChoiceSelect<Locale>
@@ -92,9 +93,9 @@ export function ProfileForm() {
               onChange={(v) => save.mutate({ locale: v })}
               options={Object.entries(locales) as [Locale, string][]}
             />
-          </SettingRow>
+          </SettingsRow>
         </Rows>
-      </Card>
+      </SettingsGroup>
     </Section>
   )
 }

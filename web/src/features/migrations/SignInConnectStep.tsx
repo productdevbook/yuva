@@ -14,6 +14,7 @@ import { useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 
 import { CodeLine, CopyButton, ErrorLine, Notice, StepHeader, useCopy } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { FollowsNotice } from "@/features/migrations/parts"
@@ -26,7 +27,7 @@ import {
   useSignInResultText,
 } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Migration, MigrationPreset, MigrationSignInResult, MigrationSignInStart } from "@/lib/api"
 
 const RESULTS: MigrationSignInResult[] = [
@@ -209,7 +210,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
             <Trans>If an assistant sent you here, you can go back to it now, or choose what to bring yourself.</Trans>
           </p>
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="self-start"
             render={<Link to={`/migrations/${m.id}/choose`} />}
             data-testid="migration-connect-continue"
@@ -228,7 +230,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
           <ErrorLine error={resume.error} />
           {m.actions.includes("resume") && (
             <Button
-              size="sm"
+              variant="ink"
+              size="bar"
               className="self-start"
               onClick={() => resume.mutate(undefined, { onSuccess: (next) => navigate(`/migrations/${next.id}`) })}
               disabled={resume.isPending}
@@ -243,7 +246,7 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
       )}
 
       {team && (
-        <section className="mb-6 rounded-2xl border bg-card p-4" aria-labelledby="migration-guide">
+        <section className="mb-6 border-y border-hairline py-4" aria-labelledby="migration-guide">
           <h2 id="migration-guide" className="flex items-center gap-2 text-body font-medium">
             <KeyRoundIcon className="size-4 text-faint" />
             {microsoft ? (
@@ -271,8 +274,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
             {microsoft ? (
               <>
                 <Button
-                  variant="outline"
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   render={<a href={ENTRA_APPS} target="_blank" rel="noreferrer" />}
                   data-testid="migration-guide-link"
                 >
@@ -280,8 +283,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                   <ArrowUpRightIcon className="rtl:-scale-x-100" />
                 </Button>
                 <Button
-                  variant="ghost"
-                  size="sm"
+                  variant="plain"
+                  size="bar"
                   render={<a href={guideUrl(preset.guide)} target="_blank" rel="noreferrer" />}
                 >
                   <Trans>Full guide</Trans>
@@ -289,8 +292,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
               </>
             ) : (
               <Button
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 render={<a href={guide.link} target="_blank" rel="noreferrer" />}
                 data-testid="migration-guide-link"
               >
@@ -303,12 +306,33 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
       )}
 
       {canSign && (
-        <form
-          className="flex flex-col gap-5"
-          onSubmit={(e) => {
-            e.preventDefault()
+        <FormPage
+          submit={null}
+          onSubmit={() => {
             start()
           }}
+          error={signIn.error}
+          footer={
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              disabled={!valid || signIn.isPending || signIn.isSuccess}
+              data-testid="migration-sign-in"
+            >
+              {(signIn.isPending || signIn.isSuccess) && <LoaderIcon className="animate-spin" />}
+              {microsoft && (reconnecting || failed) ? (
+                <Trans>Sign in again</Trans>
+              ) : microsoft ? (
+                <Trans>Sign in with Microsoft</Trans>
+              ) : zendesk ? (
+                <Trans>Sign in with Zendesk</Trans>
+              ) : (
+                <Trans>Sign in with Help Scout</Trans>
+              )}
+              <ArrowUpRightIcon className="rtl:-scale-x-100" />
+            </Button>
+          }
         >
           {connected && (
             <p className="text-small text-faint">
@@ -323,6 +347,7 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
             <Field label={<Trans>Subdomain</Trans>} htmlFor="migration-subdomain">
               <div className="flex min-w-0 items-center gap-2">
                 <Input
+                  size="lg"
                   id="migration-subdomain"
                   autoComplete="off"
                   spellCheck={false}
@@ -330,7 +355,7 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                   onChange={(e) => setSubdomain(e.target.value)}
                   placeholder="acme"
                   aria-invalid={subdomain !== "" && !SUBDOMAIN.test(sub)}
-                  className="h-10 min-w-0 flex-1 rounded-xl"
+                  className="min-w-0 flex-1"
                   data-testid="migration-subdomain"
                 />
                 <span className="shrink-0 text-body text-faint">.zendesk.com</span>
@@ -352,13 +377,14 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                 htmlFor="migration-client-id"
               >
                 <Input
+                  variant="mono"
+                  size="lg"
                   id="migration-client-id"
                   autoComplete="off"
                   spellCheck={false}
                   value={clientId}
                   maxLength={200}
                   onChange={(e) => setClientId(e.target.value)}
-                  className="h-10 rounded-xl font-mono"
                   data-testid="migration-client-id"
                 />
               </Field>
@@ -368,13 +394,14 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                 hint={<Trans>Stored encrypted and never shown again, not even to you.</Trans>}
               >
                 <Input
+                  variant="mono"
+                  size="lg"
                   id="migration-client-secret"
                   type="password"
                   autoComplete="new-password"
                   value={secret}
                   maxLength={500}
                   onChange={(e) => setSecret(e.target.value)}
-                  className="h-10 rounded-xl font-mono"
                   data-testid="migration-client-secret"
                 />
               </Field>
@@ -390,6 +417,8 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                   }
                 >
                   <Input
+                    variant="mono"
+                    size="lg"
                     id="migration-tenant"
                     autoComplete="off"
                     spellCheck={false}
@@ -397,7 +426,6 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
                     maxLength={253}
                     onChange={(e) => setTenant(e.target.value)}
                     aria-invalid={tenantId !== "" && !TENANT.test(tenantId)}
-                    className="h-10 rounded-xl font-mono"
                     data-testid="migration-tenant"
                   />
                 </Field>
@@ -436,28 +464,7 @@ export function SignInConnectStep({ m, preset }: { m: Migration; preset: Migrati
               </>
             )}
           </Notice>
-
-          <ErrorLine error={signIn.error} />
-          <Button
-            type="submit"
-            size="lg"
-            className="self-start"
-            disabled={!valid || signIn.isPending || signIn.isSuccess}
-            data-testid="migration-sign-in"
-          >
-            {(signIn.isPending || signIn.isSuccess) && <LoaderIcon className="animate-spin" />}
-            {microsoft && (reconnecting || failed) ? (
-              <Trans>Sign in again</Trans>
-            ) : microsoft ? (
-              <Trans>Sign in with Microsoft</Trans>
-            ) : zendesk ? (
-              <Trans>Sign in with Zendesk</Trans>
-            ) : (
-              <Trans>Sign in with Help Scout</Trans>
-            )}
-            <ArrowUpRightIcon className="rtl:-scale-x-100" />
-          </Button>
-        </form>
+        </FormPage>
       )}
     </WizardLayout>
   )
@@ -477,7 +484,7 @@ function AdminConsent({ url, address }: { url: string; address: string }) {
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all text-foreground underline-offset-2 hover:underline"
+          className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption break-all text-foreground underline-offset-2 hover:underline"
           data-testid="migration-admin-consent-url"
         >
           {url}
@@ -486,8 +493,8 @@ function AdminConsent({ url, address }: { url: string; address: string }) {
       </div>
       <Button
         type="button"
-        variant="ghost"
-        size="sm"
+        variant="plain"
+        size="bar"
         className="self-start"
         onClick={() => void copy(message)}
         data-testid="migration-admin-consent-message"

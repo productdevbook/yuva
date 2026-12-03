@@ -7,7 +7,7 @@ import { ErrorLine, SecretDialog, useConfirm } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import { useInboxOutlet } from "@/features/settings/inboxes/InboxPage"
 import { DeleteMailboxDialog } from "@/features/settings/inboxes/Mailbox"
-import { Block, BlockRow } from "@/features/settings/ui"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { api, unwrap } from "@/lib/api"
 
 export function IdentitySecretRow() {
@@ -20,9 +20,9 @@ export function IdentitySecretRow() {
     onSuccess: (r) => setSecret(r.identity_secret),
   })
   return (
-    <BlockRow
-      label={<Trans>Identity secret</Trans>}
-      hint={
+    <SettingsRow
+      title={<Trans>Identity secret</Trans>}
+      description={
         <Trans>
           Your backend signs identity tokens with this secret so Yuva knows who your signed-in users are. It is shown
           only when created or rotated.
@@ -31,8 +31,8 @@ export function IdentitySecretRow() {
     >
       <div className="flex flex-wrap items-center gap-3">
         <Button
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           disabled={rotate.isPending}
           onClick={() =>
             confirm({
@@ -54,7 +54,7 @@ export function IdentitySecretRow() {
         onClose={() => setSecret(null)}
       />
       {confirmDialog}
-    </BlockRow>
+    </SettingsRow>
   )
 }
 
@@ -65,17 +65,17 @@ export function DeleteProduct() {
   const name = inbox.name
   const personal = !!inbox.mailbox
   return (
-    <Block
+    <SettingsGroup
       tone="danger"
       title={personal ? <Trans>Delete mailbox</Trans> : <Trans>Delete product</Trans>}
       description={<Trans>Deletes its channels, conversations, messages and attachments. This cannot be undone.</Trans>}
       footer={
-        <Button variant="destructive" size="sm" onClick={() => setOpen(true)} data-testid="delete-product">
+        <Button variant="line-bad" size="bar" onClick={() => setOpen(true)} data-testid="delete-product">
           <Trans>Delete {name}…</Trans>
         </Button>
       }
     >
       <DeleteMailboxDialog inbox={inbox} open={open} onOpenChange={setOpen} onDeleted={() => navigate("/settings")} />
-    </Block>
+    </SettingsGroup>
   )
 }

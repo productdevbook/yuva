@@ -10,7 +10,7 @@ import {
   type RoadmapBoardUpdate,
 } from "@/lib/api"
 import { useConversations } from "@/features/inbox/queries"
-import { keys, type IdeaFilters } from "@/lib/keys"
+import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 export const boardLink = (boardId: string, tab?: string) => `/board/${boardId}${tab ? `?tab=${tab}` : ""}`
@@ -46,11 +46,6 @@ export function useBoards(enabled = true) {
   })
 }
 
-export function useBoard(id: string) {
-  const boards = useBoards(!!id)
-  return { ...boards, data: boards.data?.find((b) => b.id === id) }
-}
-
 export function useCreateBoard() {
   const refresh = useRefresh()
   return useMutation({
@@ -77,22 +72,6 @@ export function useDeleteBoard(id: string) {
   })
 }
 
-export function useIdeas(f: IdeaFilters, enabled = true) {
-  const { workspaceId: ws } = useSession()
-  return useInfiniteQuery({
-    queryKey: keys.roadmapIdeas(ws, f),
-    queryFn: ({ pageParam }) =>
-      unwrap(
-        api.GET("/v1/discussions", {
-          params: { query: { kind: "idea", sort: "votes", ...f, cursor: pageParam, limit: 25 } },
-        })
-      ),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.next_cursor,
-    enabled,
-  })
-}
-
 export function useScopeIdeas(boardId: string | undefined, f: { stage?: IdeaStage; state: "published" | "pending" }) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
@@ -115,17 +94,6 @@ export function useCreateIdea() {
       unwrap(api.POST("/v1/discussions", { body: { kind: "idea", ...body } })),
     onSuccess: refresh,
   })
-}
-
-export function useBoardIdeas(boardId: string) {
-  const f = (stage: IdeaStage) => ({ board_id: boardId, stage, state: "published" as const })
-  return {
-    ideas: useIdeas(f("ideas")),
-    planned: useIdeas(f("planned")),
-    in_progress: useIdeas(f("in_progress")),
-    shipped: useIdeas(f("shipped")),
-    closed: useIdeas(f("closed")),
-  }
 }
 
 export function useIdeaSearch(boardId: string, q: string) {

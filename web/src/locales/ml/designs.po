@@ -41,10 +41,6 @@ msgstr "ഒരു ഡിസൈനിന് പരമാവധി 200 ബ്ല�
 msgid "A design can hold one message block."
 msgstr "ഒരു ഡിസൈനിൽ ഒരു സന്ദേശ ബ്ലോക്ക് മാത്രം ഉണ്ടാകാം."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "ഡിസൈൻ എന്നത് ഒരു മെയിലിന്റെ രൂപമാണ്: ഒരു ടെംപ്ലേറ്റിൽ നിന്ന് തുടങ്ങി നിങ്ങളുടെ ബ്രോഡ്കാസ്റ്റുകൾക്ക് ഉപയോഗിക്കുക."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ഫാൾബാക്ക് ഇല്ലാത്ത ഫീൽഡ് “ഹായ് ,” പോലെ വിടവ് ഉണ്ടാക്കാം."
@@ -89,14 +85,9 @@ msgstr "ഇനി വാചകമില്ലാത്ത ഒരു ബ്ലോ
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "നിങ്ങൾ എഡിറ്റ് ചെയ്യുമ്പോൾ ഓരോ പത്ത് മിനിറ്റിലും പരമാവധി ഒരു പതിപ്പ്, കൈകൊണ്ട് സേവ് ചെയ്യുമ്പോൾ, ഒന്ന് പുനഃസ്ഥാപിക്കുമ്പോൾ, മറ്റൊരാളുടെ സേവ് ഒരു വൈരുദ്ധ്യത്തിൽ ജയിക്കുമ്പോൾ സൂക്ഷിക്കുന്നു. ഏറ്റവും പുതിയ 50 നിലനിൽക്കും."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "ചേർക്കുക"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "ഒരു ബ്ലോക്ക് ചേർക്കുക"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "ആവശ്യമായ ഫൂട്ടറിന് മുകളിൽ 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "ഓരോ മെയിലിലും ചേർക്കുന്നു: നിങ്ങളുടെ നിയമപരമായ പേരും തപാൽ വിലാസവും, വ്യക്തിക്ക് മെയിൽ ലഭിക്കുന്നതിന്റെ കാരണം, അൺസബ്സ്ക്രൈബ്, മുൻഗണനാ ലിങ്കുകൾ."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "ബ്ലോക്കുകൾ ചേർക്കുന്നതും ലേഔട്ട് മാറ്റുന്നതും ഡെസ്ക്ടോപ്പിലാണ്."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "ആർക്കൈവ്"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "തിരഞ്ഞെടുത്ത ഡിസൈനുകൾ ({n}) ആർക്കൈവ് ചെയ്യണോ?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "തിരഞ്ഞെടുത്ത ഡിസൈനുകൾ ആർക്കൈവ് ചെയ്യുക (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "കാണാൻ കഴിയാത്തവർക്കായി ഈ ച
 msgid "Description for screen readers"
 msgstr "സ്ക്രീൻ റീഡറുകൾക്കുള്ള വിവരണം"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "ഡിസൈൻ"
@@ -487,10 +485,6 @@ msgstr "ഇമെയിൽ വിലാസം"
 msgid "E-mail designs"
 msgstr "ഇമെയിൽ ഡിസൈനുകൾ"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "ബ്രോഡ്കാസ്റ്റുകളിൽ വീണ്ടും ഉപയോഗിക്കുന്ന ഇമെയിൽ ലേഔട്ടുകൾ"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "വായിക്കാൻ എളുപ്പം: {value}:1"
@@ -526,6 +520,10 @@ msgstr "ഇവന്റ്"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "എല്ലാ തരവും"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "ഓരോ ഉൽപ്പന്നവും"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "മൂലം ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "ഉടമകളും അഡ്മിനുകളും ഇമെയിൽ ഡിസൈനുകൾ ഉണ്ടാക്കുകയും ബ്രോഡ്കാസ്റ്റുകൾ അയയ്ക്കുകയും ചെയ്യുന്നു."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "ഉടമകളും അഡ്മിനുകളും ഇമെയിൽ ഡിസൈനുകൾ ഉണ്ടാക്കുകയും ബ്രോഡ്കാസ്റ്റുകൾ അയയ്ക്കുകയും ചെയ്യുന്നു. ആർക്കൈവ് ചെയ്താൽ പതിപ്പുകൾ നിലനിൽക്കും."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "പേജ് പശ്ചാത്തലം"
@@ -1011,10 +1005,6 @@ msgstr "മുൻഗണനകളുടെ ലിങ്ക്"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "പ്രിവ്യൂ"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} പ്രിവ്യൂ"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "ദ്വിതീയ ടെക്സ്റ്റ്"
 msgid "Section"
 msgstr "വിഭാഗം"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} തിരഞ്ഞെടുക്കുക"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "മാറ്റാൻ ഒരു ബ്ലോക്ക് തിരഞ്ഞെടുക്കുക. ഡിസൈൻ ക്രമീകരണങ്ങൾ മുഴുവൻ മെയിലിനും ബാധകമാണ്."
@@ -1160,6 +1154,10 @@ msgstr "മാറ്റാൻ ഒരു ബ്ലോക്ക് തിരഞ്
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "മാറ്റാൻ ഒരു ബ്ലോക്ക് തിരഞ്ഞെടുക്കുക. ഈ ക്രമീകരണങ്ങൾ മുഴുവൻ മെയിലിനും ബാധകമാണ്."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "ആകൃതി"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "കാണിക്കുക"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "ആർക്കൈവ് ചെയ്തവ കാണിക്കുക"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "ആർക്കൈവ് ചെയ്ത ഡിസൈനുകൾ കാണിക്കുക"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

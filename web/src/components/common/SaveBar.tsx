@@ -25,16 +25,17 @@ export function SaveBar({
     <div
       role="region"
       aria-label={t`Unsaved changes`}
-      className="sticky bottom-4 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border bg-card px-4 py-3 shadow-[0_8px_30px_-12px_rgb(15_23_42/0.35)]"
+      className="sticky bottom-4 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-panel border border-line bg-popover py-2 ps-4 pe-2 shadow-pop"
       data-testid="save-bar"
     >
-      <span className="min-w-0 flex-1 basis-56 text-body">
+      <span className="min-w-0 flex-1 basis-56 text-small">
         <Trans>You have unsaved changes to {what}.</Trans>
         <ErrorLine error={error} className="text-caption" />
       </span>
       <Button
-        variant="outline"
-        className="h-[34px] rounded-lg border-input px-3.5 font-normal"
+        size="bar"
+        variant="line"
+
         onClick={onDiscard}
         disabled={pending}
         data-testid="save-bar-discard"
@@ -42,7 +43,9 @@ export function SaveBar({
         <Trans>Discard changes</Trans>
       </Button>
       <Button
-        className="h-[34px] rounded-lg px-3.5"
+        size="bar"
+        variant="ink"
+
         onClick={onSave}
         disabled={pending || blocked}
         data-testid="save-bar-save"

@@ -10,7 +10,8 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { FormBlock } from "@/features/settings/channels/parts"
 import { PageSection, usePatchChannel } from "@/features/settings/channels/sections"
-import { ChoiceSelect, Field, FormActions, FormCard, ToggleRow } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field, FormActions, ToggleRow } from "@/components/common/FormParts"
 import type { AppPushInput, Channel } from "@/lib/api"
 
 const GUIDE = "https://github.com/productdevbook/yuva/blob/main/docs/mobile.md#push-sent-by-yuva"
@@ -36,12 +37,12 @@ function SecretInput({
   return (
     <Field label={label} htmlFor={id}>
       <Textarea
+        variant="code"
         id={id}
         rows={5}
         spellCheck={false}
         autoComplete="off"
         dir="ltr"
-        className="font-mono text-caption"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -59,7 +60,7 @@ function SecretInput({
         }}
       />
       <div>
-        <Button type="button" variant="outline" size="sm" onClick={() => file.current?.click()}>
+        <Button type="button" variant="line" size="bar" onClick={() => file.current?.click()}>
           <Trans>Upload file</Trans>
         </Button>
       </div>
@@ -132,7 +133,7 @@ export function PushSection({ channel }: { channel: Channel }) {
         </Trans>
       }
     >
-      <FormCard
+      <SettingsGroup
         onSubmit={save}
         footer={
           <FormActions
@@ -239,13 +240,13 @@ export function PushSection({ channel }: { channel: Channel }) {
               <span className="text-body font-medium">
                 <Trans>Key set</Trans>
               </span>
-              <Button type="button" variant="outline" size="sm" onClick={() => setReplaceP8(true)}>
+              <Button type="button" variant="line" size="bar" onClick={() => setReplaceP8(true)}>
                 <Trans>Replace</Trans>
               </Button>
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 onClick={() =>
                   confirm({
                     title: t`Remove the APNs key?`,
@@ -284,13 +285,13 @@ export function PushSection({ channel }: { channel: Channel }) {
                   {push.fcm.client_email}
                 </span>
               </div>
-              <Button type="button" variant="outline" size="sm" onClick={() => setReplaceAccount(true)}>
+              <Button type="button" variant="line" size="bar" onClick={() => setReplaceAccount(true)}>
                 <Trans>Replace</Trans>
               </Button>
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 onClick={() =>
                   confirm({
                     title: t`Remove the FCM service account?`,
@@ -305,7 +306,7 @@ export function PushSection({ channel }: { channel: Channel }) {
             </div>
           )}
         </FormBlock>
-      </FormCard>
+      </SettingsGroup>
       {confirmDialog}
     </PageSection>
   )

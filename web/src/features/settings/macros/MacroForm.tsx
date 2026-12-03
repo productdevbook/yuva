@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { slugify } from "@/features/settings/inboxes/slugify"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import {
   api,
   unwrap,
@@ -103,7 +103,8 @@ export function MacroForm({ macro, onClose }: { macro: Macro | null; onClose: ()
     ["remove", t`Remove`],
   ] as const
   return (
-    <FormCard
+    <FormPage
+      inline
       title={macro ? <Trans>Edit macro</Trans> : <Trans>New macro</Trans>}
       submit={<Trans>Save</Trans>}
       ready={!(save.isPending || !valid || !snoozeOk || empty)}
@@ -151,12 +152,13 @@ export function MacroForm({ macro, onClose }: { macro: Macro | null; onClose: ()
             /
           </span>
           <Input
+            variant="mono"
             id="macro-shortcut"
             required
             maxLength={64}
             value={shortcut}
             aria-invalid={(shortcut !== "" && !valid) || undefined}
-            className="ps-6 font-mono"
+            className="ps-6"
             onChange={(e) => {
               setTouched(true)
               setShortcut(e.target.value)
@@ -167,7 +169,7 @@ export function MacroForm({ macro, onClose }: { macro: Macro | null; onClose: ()
       <Field label={<Trans>Text</Trans>} htmlFor="macro-body">
         <Textarea id="macro-body" rows={5} value={body} onChange={(e) => setBody(e.target.value)} />
       </Field>
-      <fieldset className="flex flex-col gap-4 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-4 border-y border-hairline py-4">
         <legend className="px-1.5 text-body font-medium">
           <Trans>Actions</Trans>
         </legend>
@@ -235,6 +237,6 @@ export function MacroForm({ macro, onClose }: { macro: Macro | null; onClose: ()
           />
         </Field>
       </fieldset>
-    </FormCard>
+    </FormPage>
   )
 }

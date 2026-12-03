@@ -1,7 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import {
   ArchiveIcon,
-  ArrowLeftIcon,
   ClockIcon,
   EllipsisIcon,
   FileDownIcon,
@@ -12,7 +11,6 @@ import {
   PanelRightIcon,
   ReplyAllIcon,
   ReplyIcon,
-  SearchXIcon,
   StarIcon,
   StickyNoteIcon,
   TagIcon,
@@ -21,9 +19,11 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
-import { Dot, EmptyState, PersonAvatar, toast, useContactName } from "@/components/common"
-import { FoldPanel } from "@/components/common/Fold"
-import { usePhoneBackTarget } from "@/components/common/PageLayout"
+import { PersonAvatar, toast, useContactName } from "@/components/common"
+import { useAutoOpened } from "@/components/common/autoOpen"
+import { type BulkAction, PaneActions } from "@/components/common/BulkBar"
+import { PropertiesPanel } from "@/components/common/PropertiesPanel"
+import { ToneChip } from "@/components/common/ToneChip"
 import { keyLabel, MAIL_KEYS } from "@/components/common/ShortcutSheet"
 import { formatShort, useEnumText, useErrorText } from "@/components/common/text"
 import { useConfirm } from "@/components/common/ConfirmDialog"
@@ -87,10 +87,10 @@ import { writesMailbox } from "@/lib/mailbox"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useChannelMap, useInboxes, useLabels, useMemberMap } from "@/lib/workspace"
+import { EmptyView } from "@/components/common/EmptyView"
 
 type Props = {
   id: string
-  onBack?: () => void
   onLeave: () => void
   openDraft?: string
   box?: string
@@ -98,25 +98,8 @@ type Props = {
   panel?: boolean
   inlinePanel?: boolean
   onPanel?: (open: boolean) => void
-}
-
-function BackButton({ onBack }: { onBack?: () => void }) {
-  const { t } = useLingui()
-  usePhoneBackTarget(onBack ? { label: t`Back to the list`, onClick: onBack } : undefined)
-  if (!onBack) return null
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className="max-md:hidden"
-      onClick={onBack}
-      aria-label={t`Back to the list`}
-      title={t`Back to the list`}
-      data-testid="mail-back"
-    >
-      <ArrowLeftIcon className="rtl:rotate-180" />
-    </Button>
-  )
+  panelToggle?: boolean
+  keys?: boolean
 }
 
 export function MailThread(props: Props) {
@@ -128,10 +111,9 @@ export function MailThread(props: Props) {
     return (
       <div className="flex min-h-0 flex-1 flex-col" data-testid="mail-loading">
         <div className="flex min-h-15 items-center gap-3 border-b border-border/60 px-6 phone:px-3">
-          <BackButton onBack={props.onBack} />
           <div className="flex flex-1 flex-col gap-1.5">
-            <Skeleton className="h-4 w-[55%]" />
-            <Skeleton className="h-3 w-[30%]" />
+            <Skeleton className="h-4 w-11/20" />
+            <Skeleton className="h-3 w-3/10" />
           </div>
         </div>
         <div className="flex flex-1 flex-col gap-4 bg-background px-7 py-5 phone:px-4">
@@ -143,14 +125,11 @@ export function MailThread(props: Props) {
   if (!c || isGone(conversation.error)) {
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        {props.onBack && (
-          <div className="flex h-15 items-center border-b border-border/60 px-3">
-            <BackButton onBack={props.onBack} />
-          </div>
-        )}
-        <EmptyState icon={SearchXIcon} title={<Trans>This mail is not available</Trans>}>
-          <p>{errorText(conversation.error ?? new ApiError(404))}</p>
-        </EmptyState>
+        <EmptyView
+          className="flex-1"
+          title={<Trans>This mail is not available</Trans>}
+          text={errorText(conversation.error ?? new ApiError(404))}
+        />
       </div>
     )
   }
@@ -162,12 +141,12 @@ function NoteRow({ m, ctx }: { m: Message; ctx: ThreadContext }) {
   const author = useAuthorName(m, ctx)
   return (
     <article
-      className="border-t border-line-soft bg-note px-[18px] py-3 shadow-[inset_3px_0_0_var(--color-note-border)] phone:px-3"
+      className="border-t border-line-soft bg-note px-4.5 py-3 shadow-note phone:px-3"
       data-testid="mail-note"
       data-message-id={m.id}
     >
       <span className="flex flex-wrap items-center gap-x-2 text-small text-muted-foreground">
-        <PersonAvatar name={author} className="size-6 bg-muted-foreground text-[10px] text-background" />
+        <PersonAvatar name={author} className="size-6 bg-muted-foreground text-mini text-background" />
         <b className="font-semibold text-foreground">{author}</b>
         <span>
           <Trans>Note for the team</Trans>
@@ -175,8 +154,8 @@ function NoteRow({ m, ctx }: { m: Message; ctx: ThreadContext }) {
         <span className="flex-1" />
         <time dateTime={m.created_at}>{formatShort(m.created_at, i18n.locale)}</time>
       </span>
-      <div className="mt-1.5 ms-[34px] text-reading break-words whitespace-pre-wrap phone:ms-0">{m.body}</div>
-      <div className="ms-[34px] empty:hidden phone:ms-0">
+      <div className="mt-1.5 ms-8.5 text-reading break-words whitespace-pre-wrap phone:ms-0">{m.body}</div>
+      <div className="ms-8.5 empty:hidden phone:ms-0">
         <Attachments items={m.attachments} />
       </div>
     </article>
@@ -197,7 +176,7 @@ function MailSnooze({
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
-        render={<Button variant="outline" className="h-[30px] gap-1.5 rounded-lg border-input px-2.5 font-normal" />}
+        render={<Button size="bar-tall" variant="line" />}
         aria-label={t`Snooze (B)`}
         title={t`Snooze (B)`}
         data-testid="mail-snooze"
@@ -207,7 +186,7 @@ function MailSnooze({
           <Trans>Snooze</Trans>
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-[260px] max-w-[calc(100vw-32px)]">
+      <DropdownMenuContent align="start" className="w-65 max-w-viewport">
         <DropdownMenuGroup>
           <DropdownMenuLabel>
             <Trans>When should it come back?</Trans>
@@ -227,7 +206,6 @@ function MailSnooze({
 function Loaded({
   c,
   contact,
-  onBack,
   onLeave,
   openDraft,
   box,
@@ -235,6 +213,8 @@ function Loaded({
   panel,
   inlinePanel,
   onPanel,
+  panelToggle = true,
+  keys = true,
 }: Props & { c: Conversation; contact?: Contact }) {
   const { t } = useLingui()
   const errorText = useErrorText()
@@ -311,8 +291,8 @@ function Loaded({
   const [sheet, setSheet] = useState(false)
   const [folds, setFolds] = useState<Record<MailPart, boolean>>({ details: true, thread: true, before: true })
   const setFold = (part: MailPart, open: boolean) => setFolds((f) => ({ ...f, [part]: open }))
-  const shownPanel = inlinePanel ? !!panel : sheet
-  const setPanel = (open: boolean) => (inlinePanel ? onPanel?.(open) : setSheet(open))
+  const shownPanel = onPanel ? !!panel : sheet
+  const setPanel = (open: boolean) => (onPanel ? onPanel(open) : setSheet(open))
   const togglePanel = () => setPanel(!shownPanel)
   const updater = useUpdateConversation(c.id)
 
@@ -344,16 +324,18 @@ function Loaded({
   const lastId = shown.at(-1)?.id
   const { mutate: mark } = useMarkRead(c.id)
   const marked = useRef<string | null>(null)
+  const autoOpened = useAutoOpened()
   useEffect(() => {
     const go = () => {
-      if (trashed || !lastId || marked.current === lastId || document.visibilityState !== "visible") return
+      if (autoOpened || trashed || !lastId || marked.current === lastId || document.visibilityState !== "visible")
+        return
       marked.current = lastId
       mark(lastId)
     }
     go()
     document.addEventListener("visibilitychange", go)
     return () => document.removeEventListener("visibilitychange", go)
-  }, [lastId, mark, trashed])
+  }, [autoOpened, lastId, mark, trashed])
 
   const fail = (err: unknown) => toast(errorText(err))
   const restore = () =>
@@ -450,18 +432,15 @@ function Loaded({
           [MAIL_KEYS.forward]: () => write && setForwarding({}),
           [MAIL_KEYS.labels]: () => write && editLabels(),
           ...(write ? cardKeys : {}),
-        }
+        },
+    keys
   )
 
   const subject = c.subject.trim() || t`(no subject)`
   const mailCount = mails.length
   const address = inbox?.mailbox?.addresses[0]
   const latestRaw = shown.findLast((m) => m.kind === "message" && !!m.email?.raw)
-  const statusTone = archived
-    ? "bg-seg text-fg2"
-    : c.status === "snoozed"
-      ? "bg-warning/10 text-warning"
-      : "bg-success/10 text-success"
+  const statusTone = archived ? "quiet" : c.status === "snoozed" ? "warn" : "ok"
   const chipLabels = labels.filter((l) => c.labels.includes(l.id))
   const detailsKey = keyLabel(MAIL_KEYS.details).join("")
   const starButton = (
@@ -470,26 +449,26 @@ function Loaded({
       size="icon-sm"
       disabled={!write}
       onClick={toggleStar}
-      className={cn("size-[30px]", starred ? "text-warning hover:text-warning" : "text-muted-foreground")}
+      className={cn("size-7.5", starred ? "text-warning hover:text-warning" : "text-muted-foreground")}
       aria-pressed={starred}
       aria-label={starred ? t`Remove the star` : t`Star`}
       title={starred ? t`Remove the star (S)` : t`Star (S)`}
       data-testid="mail-thread-star"
     >
-      <StarIcon className={cn("size-[18px]", starred && "fill-current")} />
+      <StarIcon className={cn("size-4.5", starred && "fill-current")} />
     </Button>
   )
   const moreMenu = write && !trashed && (
     <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
       <DropdownMenuTrigger
-        render={<Button variant="outline" className="h-[30px] w-[30px] rounded-lg border-input px-0" />}
+        render={<Button size="icon-bar-tall" variant="line" />}
         aria-label={t`Mail actions`}
         title={t`Mail actions (${MAIL_KEYS.more})`}
         data-testid="mail-more"
       >
         <EllipsisIcon />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[260px] max-w-[calc(100vw-32px)]">
+      <DropdownMenuContent align="end" className="w-65 max-w-viewport">
         <DropdownMenuItem onClick={markUnread} data-testid="mail-unread">
           <MailIcon />
           <span className="flex-1">
@@ -555,8 +534,8 @@ function Loaded({
       {!trashed && write && <MailSnooze actions={actions} open={snoozing} onOpenChange={setSnoozing} />}
       {!trashed && !write && (
         <Button
-          variant="outline"
-          className="h-[30px] gap-1.5 rounded-lg border-input px-2.5 font-normal"
+          size="bar-tall"
+          variant="line"
           onClick={markUnread}
           title={t`Mark as unread (U)`}
           data-testid="mail-unread"
@@ -570,8 +549,8 @@ function Loaded({
       <div className="ms-auto flex items-center gap-1.5">
         {!trashed && write && (
           <Button
-            variant={archived ? "outline" : "default"}
-            className="h-[30px] rounded-lg px-3 font-semibold"
+            size="bar-tall"
+            variant={archived ? "line" : "ink"}
             onClick={archive}
             title={archived ? t`Move to the Inbox (E)` : t`Archive (E)`}
             data-testid="mail-archive"
@@ -582,8 +561,9 @@ function Loaded({
         )}
         {moreMenu}
         <Button
-          variant="outline"
-          className={cn("h-[30px] w-[30px] rounded-lg border-input px-0", shownPanel && "bg-muted")}
+          variant="line"
+          size="icon-bar-tall"
+          className={cn(!panelToggle && "hidden")}
           onClick={togglePanel}
           aria-pressed={shownPanel}
           aria-label={`${t`Details`} (${detailsKey})`}
@@ -618,14 +598,14 @@ function Loaded({
       ) : null
     if (m.redacted_at)
       return (
-        <div key={m.id} className="border-t border-line-soft px-[18px] py-1.5 phone:px-3">
+        <div key={m.id} className="border-t border-line-soft px-4.5 py-1.5 phone:px-3">
           <RedactedLine m={m} ctx={ctx} />
         </div>
       )
     if (m.kind === "note") return <NoteRow key={m.id} m={m} ctx={ctx} />
     if (m.kind === "event")
       return (
-        <div key={m.id} className="border-t border-line-soft px-[18px] py-1 phone:px-3">
+        <div key={m.id} className="border-t border-line-soft px-4.5 py-1 phone:px-3">
           <EventLine m={m} ctx={ctx} />
         </div>
       )
@@ -667,7 +647,7 @@ function Loaded({
       {queued.map((p) => (
         <div
           key={p.key}
-          className="rounded-[14px] border border-dashed bg-card px-5 py-3 opacity-70"
+          className="rounded-card border border-dashed bg-card px-5 py-3 opacity-70"
           data-testid="pending-reply"
         >
           <p className="text-reading break-words whitespace-pre-wrap">{p.body}</p>
@@ -684,53 +664,51 @@ function Loaded({
       ))}
     </>
   )
-  const barButton = "h-[30px] gap-1.5 rounded-lg border-input px-2.5 font-normal"
+  const replyActions: BulkAction[] = [
+    {
+      key: "reply",
+      label: <Trans>Reply</Trans>,
+      name: t`Reply`,
+      icon: <ReplyIcon />,
+      title: t`Reply (R)`,
+      shortcut: keyLabel(MAIL_KEYS.reply).join(""),
+      testId: "mail-reply",
+      onClick: () => replyTo(false),
+    },
+    {
+      key: "reply-all",
+      label: <Trans>Reply all</Trans>,
+      name: t`Reply all`,
+      icon: <ReplyAllIcon />,
+      title: t`Reply all (A)`,
+      shortcut: keyLabel(MAIL_KEYS.replyAll).join(""),
+      testId: "mail-reply-all",
+      onClick: () => replyTo(true),
+    },
+    {
+      key: "forward",
+      label: <Trans>Forward</Trans>,
+      name: t`Forward`,
+      icon: <ForwardIcon className="rtl:-scale-x-100" />,
+      title: t`Forward (${MAIL_KEYS.forward})`,
+      shortcut: keyLabel(MAIL_KEYS.forward).join(""),
+      testId: "mail-forward",
+      onClick: () => setForwarding({}),
+    },
+    {
+      key: "note",
+      label: <Trans>Note for the team</Trans>,
+      name: t`Note for the team`,
+      icon: <StickyNoteIcon />,
+      title: t`Write a note for the team`,
+      shortcut: keyLabel(MAIL_KEYS.note).join(""),
+      testId: "mail-note-button",
+      onClick: () => reply.current?.focus("note"),
+    },
+  ]
   const replyBar = (
-    <div
-      className="flex shrink-0 flex-wrap items-center gap-2 border-t px-[18px] py-2.5 phone:px-3"
-      data-testid="mail-reply-modes"
-    >
-      <Button
-        variant="outline"
-        className={barButton}
-        onClick={() => replyTo(false)}
-        title={t`Reply (R)`}
-        data-testid="mail-reply"
-      >
-        <ReplyIcon />
-        <Trans>Reply</Trans>
-      </Button>
-      <Button
-        variant="outline"
-        className={barButton}
-        onClick={() => replyTo(true)}
-        title={t`Reply all (A)`}
-        data-testid="mail-reply-all"
-      >
-        <ReplyAllIcon />
-        <Trans>Reply all</Trans>
-      </Button>
-      <Button
-        variant="outline"
-        className={barButton}
-        onClick={() => setForwarding({})}
-        title={t`Forward (${MAIL_KEYS.forward})`}
-        data-testid="mail-forward"
-      >
-        <ForwardIcon className="rtl:-scale-x-100" />
-        <Trans>Forward</Trans>
-      </Button>
-      <span className="flex-1" />
-      <Button
-        variant="outline"
-        className={barButton}
-        onClick={() => reply.current?.focus("note")}
-        title={t`Write a note for the team`}
-        data-testid="mail-note-button"
-      >
-        <StickyNoteIcon />
-        <Trans>Note for the team</Trans>
-      </Button>
+    <div className="flex shrink-0 items-center border-t px-4.5 py-2.5 phone:px-3" data-testid="mail-reply-modes">
+      <PaneActions actions={replyActions} side="top" align="start" moreTestId="mail-reply-more" />
     </div>
   )
   const panelBody = (
@@ -753,11 +731,13 @@ function Loaded({
       data-testid="mail-thread"
       data-conversation-id={c.id}
     >
-      <header className="flex shrink-0 flex-wrap items-start gap-x-3 gap-y-2" data-testid="mail-header">
-        <BackButton onBack={onBack} />
-        <div className="min-w-0 flex-[1_1_320px] phone:flex-[1_1_0]">
+      <header
+        className="flex shrink-0 flex-wrap items-start gap-x-3 gap-y-2 border-b border-hairline px-5 pt-4 pb-3.5 phone:px-4"
+        data-testid="mail-header"
+      >
+        <div className="min-w-0 grow basis-80 phone:flex-1">
           <h1
-            className="m-0 text-title font-semibold [overflow-wrap:anywhere] phone:text-[19px] phone:leading-[25px]"
+            className="m-0 text-title font-semibold [overflow-wrap:anywhere] phone:text-heading phone:leading-6.25"
             data-testid="mail-thread-subject"
           >
             {subject}
@@ -766,14 +746,7 @@ function Loaded({
             className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-small text-muted-foreground"
             data-testid="mail-thread-lede"
           >
-            <span
-              className={cn(
-                "inline-flex h-[22px] items-center rounded-[5px] px-2 text-caption font-semibold whitespace-nowrap",
-                statusTone
-              )}
-            >
-              {text.statusOf(c.status, c.kind)}
-            </span>
+            <ToneChip tone={statusTone}>{text.statusOf(c.status, c.kind)}</ToneChip>
             <span className="min-w-0 truncate">{name}</span>
             {(address || inbox) && (
               <>
@@ -790,33 +763,21 @@ function Loaded({
               </>
             )}
             {chipLabels.map((l) => (
-              <span
-                key={l.id}
-                className="inline-flex h-[22px] items-center gap-1 rounded-[5px] bg-seg px-2 text-caption font-medium text-fg2 phone:hidden"
-              >
-                <Dot color={l.color} className="size-1.5" />
-                {l.name}
+              <span key={l.id} className="phone:hidden">
+                <ToneChip tone="raise">{l.name}</ToneChip>
               </span>
             ))}
           </div>
         </div>
         {toolbar}
       </header>
-      <div
-        className={cn(
-          "mt-3.5 grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-3.5 phone:mt-2.5",
-          inlineShown ? "grid-cols-[minmax(0,1fr)_320px] max-[1320px]:grid-cols-[minmax(0,1fr)_280px]" : "grid-cols-1"
-        )}
-      >
-        <section
-          aria-label={t`Messages`}
-          className="relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-card"
-        >
+      <div className={cn("grid min-h-0 flex-1 grid-rows-1", inlineShown ? "grid-cols-fill-auto" : "grid-cols-1")}>
+        <section aria-label={t`Messages`} className="relative flex min-h-0 min-w-0 flex-col overflow-hidden">
           {trashed && <TrashBanner c={c} onRestore={restore} busy={trasher.isPending} />}
           {!trashed && !write && (
             <p
               role="status"
-              className="shrink-0 border-b border-line-soft bg-subtle px-3.5 py-2 text-small text-fg2"
+              className="shrink-0 border-b border-hairline bg-raise px-4 py-2 text-small text-fg2"
               data-testid="mail-read-only"
             >
               <Trans>You can read this mailbox but not change it. Its owner can let you send from it.</Trans>
@@ -841,11 +802,11 @@ function Loaded({
             )}
             {messages.isPending && <Skeleton className="m-4 h-40 rounded-xl" />}
             {messageList}
-            <div className="flex flex-col gap-2 px-[18px] pb-3 empty:hidden phone:px-3">{after}</div>
+            <div className="flex flex-col gap-2 px-4.5 pb-3 empty:hidden phone:px-3">{after}</div>
           </div>
           {!trashed && write && replyBar}
           {!trashed && write && (
-            <div className="shrink-0 border-t phone:pb-[env(safe-area-inset-bottom)]">
+            <div className="shrink-0 border-t phone:pb-safe">
               <ReplyBox
                 key={`${c.id}:${revision}`}
                 ref={reply}
@@ -863,15 +824,15 @@ function Loaded({
           )}
         </section>
         {inlineShown && (
-          <FoldPanel label={t`Details`} testId="mail-panel">
-            {panelBody}
-          </FoldPanel>
+          <PropertiesPanel look="ruled" docked={false} label={t`Details`}>
+            <div data-testid="mail-panel">{panelBody}</div>
+          </PropertiesPanel>
         )}
       </div>
       {!inlinePanel && (
-        <Sheet open={sheet} onOpenChange={setSheet}>
+        <Sheet open={shownPanel} onOpenChange={setPanel}>
           <SheetContent
-            className="w-[min(360px,92vw)] overflow-y-auto phone:inset-x-0 phone:top-auto phone:bottom-0 phone:max-h-[82svh] phone:w-full phone:rounded-t-2xl phone:border-s-0 phone:border-t"
+            className="w-90 max-w-viewport overflow-y-auto phone:inset-x-0 phone:top-auto phone:bottom-0 phone:max-h-vh-90 phone:w-full phone:rounded-t-2xl phone:border-s-0 phone:border-t"
             data-testid="mail-panel"
           >
             <SheetHeader className="py-3">
@@ -879,7 +840,9 @@ function Loaded({
                 <Trans>Details</Trans>
               </SheetTitle>
             </SheetHeader>
-            {panelBody}
+            <PropertiesPanel look="ruled" docked={false} className="w-full border-s-0">
+              {panelBody}
+            </PropertiesPanel>
           </SheetContent>
         </Sheet>
       )}

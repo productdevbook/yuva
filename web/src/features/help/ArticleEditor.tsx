@@ -13,9 +13,19 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { useNavigate, useParams, useSearchParams } from "react-router"
 
-import { Notice, PageTop as FlatTop, Segmented, toast, useConfirm } from "@/components/common"
-import { Pane, PaneBack } from "@/components/common/Column"
+import { Notice, Segmented, toast, useConfirm } from "@/components/common"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { EmptyView } from "@/components/common/EmptyView"
+import {
+  PropertiesPanel,
+  PropertyBody,
+  PropertyGroup,
+  PropertyNote,
+  PropertyRow,
+} from "@/components/common/PropertiesPanel"
 import { alt, HELP_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
+import { PageHeader, ShortcutTip } from "@/components/shell/PageHeader"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -25,10 +35,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
-import { EditorToolbar } from "@/features/help/EditorToolbar"
-import { HelpLayout } from "@/features/help/HelpFrame"
+import { EditorToolbar, markdownAreaClass, titleInputClass } from "@/features/help/EditorToolbar"
 import { format, insertBlock, type Format } from "@/features/help/markdown"
 import { OriginalText, ArticlePreview } from "@/features/help/Preview"
 import {
@@ -41,9 +49,8 @@ import {
 } from "@/features/help/queries"
 import { Revisions } from "@/features/help/Revisions"
 import { collectionName, ErrorLine, useLocaleName, useStateText } from "@/features/help/text"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect } from "@/components/common/FormParts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import { useIsPhone } from "@/hooks/use-media-query"
 import { useLatest } from "@/hooks/use-latest"
 import {
   ApiError,
@@ -77,29 +84,13 @@ function StateDot({ state }: { state?: HelpArticleTranslation["state"] }) {
     <span
       className={cn(
         "size-1.5 rounded-full",
-        state === "published" && "bg-success",
-        state === "changed" && "bg-warning",
+        state === "published" && "bg-ok",
+        state === "changed" && "bg-warn",
         state === "draft" && "bg-muted-foreground/60",
         !state && "border border-dashed border-faint"
       )}
       aria-hidden
     />
-  )
-}
-
-function EditorFrame({ center, back, children }: { center: HelpCenter; back: string; children: React.ReactNode }) {
-  const flat = !useIsPhone()
-  if (!flat)
-    return (
-      <main className="min-h-0 flex-1 overflow-y-auto bg-surface" data-testid="help-editor">
-        {children}
-      </main>
-    )
-  return (
-    <HelpLayout testId="help-editor">
-      <FlatTop back={{ label: back, to: centerLink(center.id) }} />
-      {children}
-    </HelpLayout>
   )
 }
 
@@ -115,7 +106,6 @@ function Editor({
   onLocale: (l: string) => void
 }) {
   const { t, i18n } = useLingui()
-  const flat = !useIsPhone()
   const navigate = useNavigate()
   const localeName = useLocaleName()
   const stateText = useStateText()
@@ -407,366 +397,384 @@ function Editor({
   const hide = (name: PaneName, desktop: boolean) =>
     cn(pane === name ? "block" : "hidden", desktop ? "lg:block" : "lg:hidden")
 
-  return (
-    <EditorFrame center={center} back={t`Articles`}>
-      <div
-        className={cn(
-          "flex w-full flex-col gap-4",
-          flat ? "pb-16" : "mx-auto max-w-[1400px] px-6 pt-6 pb-24 phone:px-4 phone:pt-3"
-        )}
-      >
-        {!flat && <PaneBack to={centerLink(center.id)} label={t`Articles`} always />}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="-my-1 max-w-full overflow-x-auto py-1 phone:basis-full">
-            <Segmented
-              value={locale}
-              onChange={(l) => void switchTo(l)}
-              label={t`Language`}
-              items={localeItems.map((l) => ({
-                value: l,
-                label: (
-                  <span className="inline-flex items-center gap-1.5">
-                    <StateDot state={localeState(l)} />
-                    {localeName(l)}
-                    <span
-                      className={cn(
-                        "text-caption font-normal",
-                        article.translations.find((y) => y.locale === l)?.outdated ? "text-warning" : "text-faint"
-                      )}
-                    >
-                      {localeLabel(l)}
-                    </span>
-                  </span>
-                ),
-                testId: `help-editor-locale-${l}`,
-              }))}
-            />
-          </div>
-          <span className="text-small text-muted-foreground" data-testid="help-editor-state">
-            {stateText[effective]}
-            {tr?.outdated && (
-              <span className="ms-2 inline-flex items-center gap-1 text-warning">
-                <TriangleAlertIcon className="size-3.5" />
-                <Trans>Out of date</Trans>
-              </span>
-            )}
-          </span>
-          <span className="text-small text-faint" role="status" data-testid="help-editor-saving">
-            {status}
-          </span>
-          <span className="flex-1 phone:hidden" />
-          <div className="flex items-center gap-2 phone:basis-full phone:justify-end">
-            <Button
-              variant={showPreview ? "secondary" : "outline"}
-              size="sm"
-              aria-pressed={showPreview}
-              onClick={() => {
-                setShowPreview((v) => !v)
-                setPane("preview")
-              }}
-              title={t`Preview (${alt} P)`}
-              data-testid="help-toggle-preview"
-            >
-              <EyeIcon />
-              <span className="phone:sr-only">
-                <Trans>Preview</Trans>
-              </span>
-            </Button>
-            {sourceVisible && (
-              <Button
-                variant={showSource ? "secondary" : "outline"}
-                size="sm"
-                aria-pressed={showSource}
-                onClick={() => {
-                  setShowSource((v) => !v)
-                  setPane("original")
-                }}
-                title={t`Original text (${alt} C)`}
-                data-testid="help-toggle-original"
-              >
-                <ColumnsIcon />
-                <span className="phone:sr-only">
-                  <Trans>Original</Trans>
-                </span>
-              </Button>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!tr}
-              onClick={() => setHistory(true)}
-              title={t`Revisions (${alt} H)`}
-              data-testid="help-history"
-            >
-              <HistoryIcon />
-              <span className="phone:sr-only">
-                <Trans>Revisions</Trans>
-              </span>
-            </Button>
-            {tr?.url && (
-              <Button
-                variant="outline"
-                size="sm"
-                render={<a href={tr.url} target="_blank" rel="noreferrer noopener" />}
-                data-testid="help-view-article"
-              >
-                <ExternalLinkIcon />
-                <span className="phone:sr-only">
-                  <Trans>View</Trans>
-                </span>
-              </Button>
-            )}
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="ghost" size="icon-sm" aria-label={t`More`} />}
-                data-testid="help-editor-menu"
-              >
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => void keys.current.save()}>
-                  <Trans>Save now</Trans>
-                  <span className="ms-auto text-caption text-faint">{saveKey}</span>
-                </DropdownMenuItem>
-                {canPublish && published && (
-                  <DropdownMenuItem onClick={unpublish}>
-                    <Trans>Unpublish</Trans>
-                    <span className="ms-auto text-caption text-faint">{keyLabel(HELP_KEYS.unpublish).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                {canDeleteTranslation && (
-                  <DropdownMenuItem variant="destructive" onClick={removeTranslation}>
-                    <Trans>Delete this translation</Trans>
-                  </DropdownMenuItem>
-                )}
-                {canDeleteArticle && (
-                  <DropdownMenuItem variant="destructive" onClick={removeArticle}>
-                    <Trans>Delete article</Trans>
-                    <span className="ms-auto text-caption text-faint">{keyLabel(HELP_KEYS.remove).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button
-              size="sm"
-              disabled={!titleOk || m.publish.isPending || (canPublish && tr?.state === "published" && !dirty)}
-              onClick={() => void publish()}
-              title={canPublish ? t`Publish (${publishKey})` : t`Submit draft (${publishKey})`}
-              data-testid="help-publish-article"
-            >
-              {m.publish.isPending ? <LoaderIcon className="animate-spin" /> : !canPublish && <SendIcon />}
-              {canPublish ? (
-                tr?.state === "published" && !dirty ? (
-                  <Trans>Published</Trans>
-                ) : (
-                  <Trans>Publish</Trans>
-                )
-              ) : (
-                <Trans>Submit draft</Trans>
-              )}
-            </Button>
-          </div>
-        </div>
-        {tr?.outdated && source && (
-          <Notice tone="warning" icon={TriangleAlertIcon} data-testid="help-outdated">
-            <p className="font-medium">
-              <Trans>
-                The original changed after this translation was written. Compare them, then mark it up to date.
-              </Trans>
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setShowSource(true)
-                  setPane("original")
-                }}
-                data-testid="help-show-original"
-              >
-                <Trans>Show original</Trans>
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={m.save.isPending || !titleOk}
-                onClick={() => void markUpToDate()}
-                data-testid="help-mark-current"
-              >
-                <Trans>Mark up to date</Trans>
-              </Button>
-            </div>
-          </Notice>
-        )}
-        {conflict && (
-          <Notice tone="warning" icon={TriangleAlertIcon} data-testid="help-conflict">
-            <p className="font-medium">
-              <Trans>Someone saved this translation while you were editing.</Trans>
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={() => adopt(conflict)}>
-                <Trans>Use their version</Trans>
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setBase(conflict.version)
-                  setConflict(null)
-                }}
-              >
-                <Trans>Keep mine</Trans>
-              </Button>
-            </div>
-          </Notice>
-        )}
-        <ErrorLine error={saveError ?? m.publish.error ?? m.unpublish.error ?? m.update.error ?? m.remove.error} />
-        <Input
-          value={fields.title}
-          maxLength={200}
-          onChange={(e) => set({ title: e.target.value })}
-          placeholder={t`Article title`}
-          aria-label={t`Title`}
-          dir="auto"
-          className="h-12 text-title font-semibold"
-          data-testid="help-editor-title"
+  const languages = (
+    <PropertyGroup title={t`Languages`}>
+      {localeItems.map((l) => (
+        <PropertyRow
+          key={l}
+          label={localeName(l)}
+          icon={<StateDot state={localeState(l)} />}
+          value={
+            <span className={cn(article.translations.find((y) => y.locale === l)?.outdated && "text-warn")}>
+              {localeLabel(l)}
+            </span>
+          }
+          onClick={l === locale ? undefined : () => void switchTo(l)}
+          testId={`help-editor-locale-${l}`}
         />
-        <div className="flex flex-col gap-4">
-          <div className="-my-1 overflow-x-auto py-1 lg:hidden">
-            <Segmented
-              value={pane}
-              onChange={setPane}
-              label={t`Show`}
-              items={[
-                { value: "write" as const, label: t`Write` },
-                { value: "preview" as const, label: t`Preview` },
-                ...(sourceVisible ? [{ value: "original" as const, label: t`Original` }] : []),
-              ]}
+      ))}
+    </PropertyGroup>
+  )
+  return (
+    <DetailLayout
+      testId="help-editor"
+      wide
+      header={
+        <PageHeader
+          crumbs={[
+            { label: t`Articles`, to: centerLink(center.id), testId: "top-back" },
+            { label: fields.title.trim() || t`Untitled article` },
+          ]}
+          actions={
+            <>
+              <ShortcutTip label={t`Preview`} shortcut={`${alt} P`}>
+                <Button
+                  variant="plain"
+                  size="bar"
+                  aria-pressed={showPreview}
+                  onClick={() => {
+                    setShowPreview((v) => !v)
+                    setPane("preview")
+                  }}
+                  data-testid="help-toggle-preview"
+                >
+                  <EyeIcon aria-hidden />
+                  <span data-label>
+                    <Trans>Preview</Trans>
+                  </span>
+                </Button>
+              </ShortcutTip>
+              {sourceVisible && (
+                <ShortcutTip label={t`Original text`} shortcut={`${alt} C`}>
+                  <Button
+                    variant="plain"
+                    size="bar"
+                    aria-pressed={showSource}
+                    onClick={() => {
+                      setShowSource((v) => !v)
+                      setPane("original")
+                    }}
+                    data-testid="help-toggle-original"
+                  >
+                    <ColumnsIcon aria-hidden />
+                    <span data-label>
+                      <Trans>Original</Trans>
+                    </span>
+                  </Button>
+                </ShortcutTip>
+              )}
+              <ShortcutTip label={t`Revisions`} shortcut={`${alt} H`}>
+                <Button
+                  variant="plain"
+                  size="icon-bar"
+                  disabled={!tr}
+                  onClick={() => setHistory(true)}
+                  aria-label={t`Revisions`}
+                  data-testid="help-history"
+                >
+                  <HistoryIcon aria-hidden />
+                </Button>
+              </ShortcutTip>
+              {tr?.url && (
+                <Button
+                  variant="plain"
+                  size="icon-bar"
+                  render={<a href={tr.url} target="_blank" rel="noreferrer noopener" />}
+                  aria-label={t`View`}
+                  title={t`View`}
+                  data-testid="help-view-article"
+                >
+                  <ExternalLinkIcon aria-hidden />
+                </Button>
+              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="plain" size="icon-bar" aria-label={t`More`} />}
+                  data-testid="help-editor-menu"
+                >
+                  <MoreHorizontalIcon aria-hidden />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => void keys.current.save()}>
+                    <Trans>Save now</Trans>
+                    <span className="ms-auto text-caption text-muted-foreground">{saveKey}</span>
+                  </DropdownMenuItem>
+                  {canPublish && published && (
+                    <DropdownMenuItem onClick={unpublish}>
+                      <Trans>Unpublish</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(HELP_KEYS.unpublish).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  {canDeleteTranslation && (
+                    <DropdownMenuItem variant="destructive" onClick={removeTranslation}>
+                      <Trans>Delete this translation</Trans>
+                    </DropdownMenuItem>
+                  )}
+                  {canDeleteArticle && (
+                    <DropdownMenuItem variant="destructive" onClick={removeArticle}>
+                      <Trans>Delete article</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(HELP_KEYS.remove).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <ShortcutTip label={canPublish ? t`Publish` : t`Submit draft`} shortcut={publishKey}>
+                <Button
+                  size="bar"
+                  disabled={!titleOk || m.publish.isPending || (canPublish && tr?.state === "published" && !dirty)}
+                  onClick={() => void publish()}
+                  data-testid="help-publish-article"
+                >
+                  {m.publish.isPending ? (
+                    <LoaderIcon aria-hidden className="animate-spin" />
+                  ) : (
+                    !canPublish && <SendIcon aria-hidden />
+                  )}
+                  {canPublish ? (
+                    tr?.state === "published" && !dirty ? (
+                      <Trans>Published</Trans>
+                    ) : (
+                      <Trans>Publish</Trans>
+                    )
+                  ) : (
+                    <Trans>Submit draft</Trans>
+                  )}
+                </Button>
+              </ShortcutTip>
+            </>
+          }
+          testId="detail-header"
+        />
+      }
+      panel={
+        <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+          <PropertyGroup title={t`Status`}>
+            <PropertyRow
+              label={t`State`}
+              icon={<StateDot state={effective} />}
+              value={
+                <span data-testid="help-editor-state">
+                  {stateText[effective]}
+                  {tr?.outdated && (
+                    <span className="ms-2 text-warn">
+                      <Trans>Out of date</Trans>
+                    </span>
+                  )}
+                </span>
+              }
             />
-          </div>
-          <div
-            className="grid gap-4 lg:[grid-template-columns:var(--columns)]"
-            style={{ "--columns": `repeat(${columns}, minmax(0, 1fr))` } as React.CSSProperties}
-          >
-            {sourceVisible && (
-              <div className={hide("original", showSource)}>
-                <OriginalText source={source} language={originalLanguage} />
-              </div>
-            )}
-            <div className={cn("flex min-w-0 flex-col gap-2", hide("write", true))}>
-              <EditorToolbar onFormat={applyFormat} onImage={pickImage} uploading={upload.isPending} />
-              <input
-                ref={files}
-                type="file"
-                accept="image/png,image/jpeg,image/gif,image/webp"
-                hidden
-                data-testid="help-image-input"
-                onChange={(e) => {
-                  const file = e.target.files?.[0]
-                  e.target.value = ""
-                  if (file) void addImage(file)
-                }}
+            <PropertyRow
+              label={t`Saving`}
+              value={
+                <span role="status" className="text-muted-foreground" data-testid="help-editor-saving">
+                  {status ?? "–"}
+                </span>
+              }
+            />
+          </PropertyGroup>
+          {languages}
+          <PropertyGroup title={t`Address and search`} testId="help-editor-details">
+            <PropertyRow label={<label htmlFor="help-article-slug">{t`Address ending`}</label>}>
+              <Input
+                size="sm"
+                id="help-article-slug"
+                value={fields.slug}
+                maxLength={100}
+                spellCheck={false}
+                autoCapitalize="none"
+                title={t`Part of this translation’s web address. Made from the title when empty.`}
+                onChange={(e) => set({ slug: e.target.value.toLowerCase() })}
+                data-testid="help-editor-slug"
               />
-              <Textarea
-                ref={text}
-                value={fields.body}
-                onChange={(e) => set({ body: e.target.value })}
-                placeholder={t`Write the answer in Markdown…`}
-                aria-label={t`Article text`}
-                spellCheck
+            </PropertyRow>
+            <PropertyRow label={<label htmlFor="help-article-keywords">{t`Search words`}</label>}>
+              <Input
+                size="sm"
+                id="help-article-keywords"
+                value={fields.keywords}
+                maxLength={500}
                 dir="auto"
-                className="min-h-[55vh] resize-y bg-card font-mono text-[13.5px] leading-relaxed"
-                onPaste={(e) => {
-                  const image = Array.from(e.clipboardData.files).find((f) => f.type.startsWith("image/"))
-                  if (!image) return
-                  e.preventDefault()
-                  void addImage(image)
-                }}
-                onDrop={(e) => {
-                  const image = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith("image/"))
-                  if (!image) return
-                  e.preventDefault()
-                  void addImage(image)
-                }}
-                data-testid="help-editor-body"
+                title={t`Other words visitors might type, such as synonyms.`}
+                onChange={(e) => set({ keywords: e.target.value })}
+                data-testid="help-editor-keywords"
               />
-            </div>
-            {showPreview && (
-              <div className={hide("preview", showPreview)}>
-                <ArticlePreview centerId={center.id} title={fields.title} body={fields.body} />
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="grid gap-5 rounded-[14px] border bg-card p-4 sm:grid-cols-2" data-testid="help-editor-details">
-          <Field
-            label={<Trans>Address ending</Trans>}
-            htmlFor="help-article-slug"
-            hint={<Trans>Part of this translation’s web address. Made from the title when empty.</Trans>}
-          >
-            <Input
-              id="help-article-slug"
-              value={fields.slug}
-              maxLength={100}
-              spellCheck={false}
-              autoCapitalize="none"
-              onChange={(e) => set({ slug: e.target.value.toLowerCase() })}
-              data-testid="help-editor-slug"
-            />
-          </Field>
-          <Field
-            label={<Trans>Search words</Trans>}
-            htmlFor="help-article-keywords"
-            hint={<Trans>Other words visitors might type, such as synonyms.</Trans>}
-          >
-            <Input
-              id="help-article-keywords"
-              value={fields.keywords}
-              maxLength={500}
-              dir="auto"
-              onChange={(e) => set({ keywords: e.target.value })}
-              data-testid="help-editor-keywords"
-            />
-          </Field>
-          <Field label={<Trans>Collection</Trans>} htmlFor="help-article-collection">
-            <ChoiceSelect
-              id="help-article-collection"
-              value={article.collection_id ?? ""}
-              onChange={(v) => m.update.mutate({ collection_id: v || null })}
-              options={[
-                ["", t`No collection`] as const,
-                ...collections.map((c) => [c.id, collectionName(c, i18n.locale, center.default_locale)] as const),
-              ]}
-              label={t`Collection`}
-            />
-          </Field>
-          <Field
-            label={<Trans>Suggest on pages</Trans>}
-            htmlFor="help-article-paths"
-            hint={
+            </PropertyRow>
+            <PropertyRow label={<label htmlFor="help-article-collection">{t`Collection`}</label>}>
+              <ChoiceSelect
+                id="help-article-collection"
+                value={article.collection_id ?? ""}
+                onChange={(v) => m.update.mutate({ collection_id: v || null })}
+                options={[
+                  ["", t`No collection`] as const,
+                  ...collections.map((c) => [c.id, collectionName(c, i18n.locale, center.default_locale)] as const),
+                ]}
+                label={t`Collection`}
+              />
+            </PropertyRow>
+          </PropertyGroup>
+          <PropertyGroup title={t`Suggest on pages`}>
+            <PropertyBody>
+              <Textarea
+                variant="code"
+                id="help-article-paths"
+                aria-label={t`Suggest on pages`}
+                value={paths}
+                rows={2}
+                spellCheck={false}
+                onChange={(e) => setPaths(e.target.value)}
+                onBlur={() => {
+                  const next = paths
+                    .split("\n")
+                    .map((p) => p.trim())
+                    .filter(Boolean)
+                  if (next.join("\n") !== article.paths.join("\n")) m.update.mutate({ paths: next })
+                }}
+                data-testid="help-editor-paths"
+              />
+            </PropertyBody>
+            <PropertyNote>
               <Trans>
                 One path per line, such as /billing/*. The chat widget suggests this article on matching pages.
               </Trans>
-            }
-          >
-            <Textarea
-              id="help-article-paths"
-              value={paths}
-              rows={2}
-              spellCheck={false}
-              onChange={(e) => setPaths(e.target.value)}
-              onBlur={() => {
-                const next = paths
-                  .split("\n")
-                  .map((p) => p.trim())
-                  .filter(Boolean)
-                if (next.join("\n") !== article.paths.join("\n")) m.update.mutate({ paths: next })
+            </PropertyNote>
+          </PropertyGroup>
+        </PropertiesPanel>
+      }
+    >
+      {tr?.outdated && source && (
+        <Notice tone="warning" icon={TriangleAlertIcon} data-testid="help-outdated">
+          <p className="font-medium">
+            <Trans>
+              The original changed after this translation was written. Compare them, then mark it up to date.
+            </Trans>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="bar"
+              variant="line"
+              onClick={() => {
+                setShowSource(true)
+                setPane("original")
               }}
-              className="font-mono text-small"
-              data-testid="help-editor-paths"
+              data-testid="help-show-original"
+            >
+              <Trans>Show original</Trans>
+            </Button>
+            <Button
+              size="bar"
+              variant="line"
+              disabled={m.save.isPending || !titleOk}
+              onClick={() => void markUpToDate()}
+              data-testid="help-mark-current"
+            >
+              <Trans>Mark up to date</Trans>
+            </Button>
+          </div>
+        </Notice>
+      )}
+      {conflict && (
+        <Notice tone="warning" icon={TriangleAlertIcon} data-testid="help-conflict">
+          <p className="font-medium">
+            <Trans>Someone saved this translation while you were editing.</Trans>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="bar" variant="line" onClick={() => adopt(conflict)}>
+              <Trans>Use their version</Trans>
+            </Button>
+            <Button
+              size="bar"
+              variant="line"
+              onClick={() => {
+                setBase(conflict.version)
+                setConflict(null)
+              }}
+            >
+              <Trans>Keep mine</Trans>
+            </Button>
+          </div>
+        </Notice>
+      )}
+      <ErrorLine error={saveError ?? m.publish.error ?? m.unpublish.error ?? m.update.error ?? m.remove.error} />
+      <Input
+        value={fields.title}
+        maxLength={200}
+        onChange={(e) => set({ title: e.target.value })}
+        placeholder={t`Article title`}
+        aria-label={t`Title`}
+        dir="auto"
+        className={titleInputClass}
+        data-testid="help-editor-title"
+      />
+      <div className="flex flex-col gap-4">
+        <div className="-my-1 overflow-x-auto py-1 lg:hidden">
+          <Segmented
+            value={pane}
+            onChange={setPane}
+            label={t`Show`}
+            items={[
+              { value: "write" as const, label: t`Write` },
+              { value: "preview" as const, label: t`Preview` },
+              ...(sourceVisible ? [{ value: "original" as const, label: t`Original` }] : []),
+            ]}
+          />
+        </div>
+        <div
+          className="grid gap-4 lg:[grid-template-columns:var(--columns)]"
+          style={{ "--columns": `repeat(${columns}, minmax(0, 1fr))` } as React.CSSProperties}
+        >
+          {sourceVisible && (
+            <div className={hide("original", showSource)}>
+              <OriginalText source={source} language={originalLanguage} />
+            </div>
+          )}
+          <div className={cn("flex min-w-0 flex-col gap-2", hide("write", true))}>
+            <EditorToolbar onFormat={applyFormat} onImage={pickImage} uploading={upload.isPending} />
+            <input
+              ref={files}
+              type="file"
+              accept="image/png,image/jpeg,image/gif,image/webp"
+              hidden
+              data-testid="help-image-input"
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                e.target.value = ""
+                if (file) void addImage(file)
+              }}
             />
-          </Field>
+            <Textarea
+              ref={text}
+              value={fields.body}
+              onChange={(e) => set({ body: e.target.value })}
+              placeholder={t`Write the article in Markdown…`}
+              aria-label={t`Article text`}
+              spellCheck
+              dir="auto"
+              className={markdownAreaClass}
+              onPaste={(e) => {
+                const image = Array.from(e.clipboardData.files).find((f) => f.type.startsWith("image/"))
+                if (!image) return
+                e.preventDefault()
+                void addImage(image)
+              }}
+              onDrop={(e) => {
+                const image = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith("image/"))
+                if (!image) return
+                e.preventDefault()
+                void addImage(image)
+              }}
+              data-testid="help-editor-body"
+            />
+          </div>
+          {showPreview && (
+            <div className={hide("preview", showPreview)}>
+              <ArticlePreview centerId={center.id} title={fields.title} body={fields.body} />
+            </div>
+          )}
         </div>
       </div>
       {history && tr && (
@@ -793,49 +801,38 @@ function Editor({
         />
       )}
       {confirmDialog}
-    </EditorFrame>
+    </DetailLayout>
   )
 }
 
 export function ArticleEditorPage() {
   const { t } = useLingui()
-  const flat = !useIsPhone()
   const { centerId = "", articleId = "" } = useParams()
   const [params, setParams] = useSearchParams()
   const center = useHelpCenter(centerId)
   const article = useHelpArticle(centerId, articleId)
   const c = center.data
   const a = article.data
-  if (flat && (!c || !a))
+  if (!c || !a)
     return (
-      <HelpLayout testId="help-editor">
-        <FlatTop back={{ label: t`Articles`, to: centerLink(centerId) }} />
+      <DetailLayout
+        testId="help-editor"
+        header={
+          <PageHeader
+            crumbs={[{ label: t`Articles`, to: centerLink(centerId), testId: "top-back" }]}
+            testId="detail-header"
+          />
+        }
+      >
         {center.isPending || article.isPending ? (
-          <div className="mt-3 flex max-w-[760px] flex-col gap-4" aria-busy="true">
-            <Skeleton className="h-8 w-60" />
-            <Skeleton className="h-64 w-full" />
+          <div className="flex flex-col gap-4" aria-busy="true">
+            <ListSkeleton rows={4} />
           </div>
         ) : (
-          <ErrorLine error={center.error ?? article.error} className="mt-3" />
+          <EmptyView title={<ErrorLine error={center.error ?? article.error} />} />
         )}
-      </HelpLayout>
+      </DetailLayout>
     )
-  if (center.isPending || article.isPending) {
-    return (
-      <Pane wide className="gap-4">
-        <Skeleton className="h-8 w-60" />
-        <Skeleton className="h-64 w-full rounded-[14px]" />
-      </Pane>
-    )
-  }
-  if (!c || !a) {
-    return (
-      <Pane wide>
-        <PaneBack to={centerLink(centerId)} label={t`Articles`} always />
-        <ErrorLine error={center.error ?? article.error} />
-      </Pane>
-    )
-  }
   const wanted = params.get("locale")
   const known = (l: string | null): l is string =>
     !!l && (c.locales.includes(l) || a.translations.some((x) => x.locale === l))

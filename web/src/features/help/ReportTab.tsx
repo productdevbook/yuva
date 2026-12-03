@@ -2,26 +2,17 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { Link } from "react-router"
 
-import { Segmented } from "@/components/common"
-import { Skeleton } from "@/components/ui/skeleton"
+import { Button } from "@/components/ui/button"
+
+import { Segmented, Stat, Stats } from "@/components/common"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { articleLink, useHelpReport } from "@/features/help/queries"
 import { ErrorLine, useLocaleName } from "@/features/help/text"
-import { Card, EmptyRow, Section } from "@/features/settings/ui"
+import { Card, Section } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
 import type { HelpCenter, HelpReportArticle } from "@/lib/api"
 
 const WINDOWS = [7, 30, 90] as const
-
-function Tile({ label, value, testId }: { label: string; value: number; testId: string }) {
-  const { i18n } = useLingui()
-  return (
-    <div className="flex flex-col gap-1 rounded-[14px] border bg-card px-4 py-3.5" data-testid={testId}>
-      <span className="text-small text-faint">{label}</span>
-      <span className="text-[24px] leading-[30px] font-semibold tracking-[-0.01em] tabular-nums">
-        {new Intl.NumberFormat(i18n.locale).format(value)}
-      </span>
-    </div>
-  )
-}
 
 function ArticleTable({ center, items }: { center: HelpCenter; items: HelpReportArticle[] }) {
   const { i18n } = useLingui()
@@ -29,9 +20,9 @@ function ArticleTable({ center, items }: { center: HelpCenter; items: HelpReport
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-body">
+      <table className="w-full min-w-136 text-body">
         <thead>
-          <tr className="border-b text-start text-[11px] tracking-[0.05em] text-faint uppercase">
+          <tr className="border-b text-start text-tiny tracking-wider text-faint uppercase">
             <th className="px-4 py-2 text-start font-medium">
               <Trans>Article</Trans>
             </th>
@@ -83,7 +74,7 @@ function ArticleTable({ center, items }: { center: HelpCenter; items: HelpReport
   )
 }
 
-export function ReportTab({ center }: { center: HelpCenter }) {
+export function ReportTab({ center, onWrite }: { center: HelpCenter; onWrite: (query: string) => void }) {
   const { t, i18n } = useLingui()
   const localeName = useLocaleName()
   const [days, setDays] = useState<(typeof WINDOWS)[number]>(30)
@@ -106,17 +97,21 @@ export function ReportTab({ center }: { center: HelpCenter }) {
         />
       </div>
       {report.isPending ? (
-        <Skeleton className="h-40 w-full rounded-[14px]" />
+        <ListSkeleton rows={3} />
       ) : report.error || !r ? (
         <ErrorLine error={report.error} />
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Tile label={t`Article views`} value={r.views} testId="help-report-views" />
-            <Tile label={t`Searches`} value={r.searches} testId="help-report-searches" />
-            <Tile label={t`Searches with no result`} value={r.no_result_searches} testId="help-report-no-result" />
-            <Tile label={t`Results opened`} value={r.clicks} testId="help-report-clicks" />
-          </div>
+          <Stats>
+            <Stat label={t`Article views`} value={number.format(r.views)} testId="help-report-views" />
+            <Stat label={t`Searches`} value={number.format(r.searches)} testId="help-report-searches" />
+            <Stat
+              label={t`Searches with no result`}
+              value={number.format(r.no_result_searches)}
+              testId="help-report-no-result"
+            />
+            <Stat label={t`Results opened`} value={number.format(r.clicks)} testId="help-report-clicks" />
+          </Stats>
           <Section title={<Trans>Top articles</Trans>}>
             <Card flush>
               {r.top_articles.length === 0 ? (
@@ -148,6 +143,16 @@ export function ReportTab({ center }: { center: HelpCenter }) {
                       </span>
                       <span className="shrink-0 text-small text-faint">{localeName(q.locale)}</span>
                       <span className="w-12 shrink-0 text-end text-body tabular-nums">{number.format(q.searches)}</span>
+                      {q.query !== "(scrubbed)" && (
+                        <Button
+                          variant="plain"
+                          size="xs"
+                          onClick={() => onWrite(q.query)}
+                          data-testid="help-miss-write"
+                        >
+                          <Trans>Write</Trans>
+                        </Button>
+                      )}
                     </li>
                   ))}
                 </ul>

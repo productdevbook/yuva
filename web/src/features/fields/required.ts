@@ -8,7 +8,7 @@ export function setRequiredAsker(ask: Ask | null) {
   asker = ask
 }
 
-export function isFieldRequired(err: unknown): err is ApiError {
+function isFieldRequired(err: unknown): err is ApiError {
   return err instanceof ApiError && err.status === 409 && err.code === "field_required"
 }
 

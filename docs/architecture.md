@@ -1847,8 +1847,9 @@ never does) and a host-only cookie is expired once a domain is known. `<html lan
 shells use logical Tailwind utilities (`ms`, `pe`, `start`, `end`, `rtl:`). Dates, numbers and
 relative times format with the active locale.
 
-Home and setup (M17): owners and admins open `/` on Home, agents on the inbox; the managers' inbox
-lives at `/conversations`. Home's own content is one request, `GET /v1/home` (member sessions
+Home and setup (M17): the panel has no home page (removed in M43; no redirect, `/home` falls to the
+catch-all) and opens on New, the unassigned triage view. Agents open the inbox at `/`, owners and
+admins at `/conversations`, to which `/` redirects. The setup checklist is read from one request, `GET /v1/home` (member sessions
 only), for a period of `days` (7, 14 or 30, by default 14) ending today in `timezone`, optionally
 narrowed to one inbox with `inbox_id` (`404` for an inbox the member cannot see). It answers the
 period and the previous one of the same length; inbox counts, open feedback and the five
@@ -1874,11 +1875,11 @@ of the workspace's analytics query slots; blocks the member may not see are left
 shell already loads on every page stays out of it and Home reads it from there: inbox names and
 colours (`GET /v1/inboxes`), members and their live presence (`GET /v1/members` and realtime), and
 mentions (`GET /v1/me/mentions`, whose seen state changes live); the conversation a teammate is
-looking at is named from the open conversations list, as in the team menu. The checklist is the same setup state
+looking at is named from the open conversations list, as in the team menu. The panel now uses only the checklist from it. The checklist is the same setup state
 the MCP `get_setup_state` tool returns. `/setup` is one hub of cards (live chat, e-mail, mobile
 app, documentation pages, analytics, newsletter); a card that is set up links to its place, one that
 is not runs its flow inside the setup layout, and `/analytics/new` opens the same analytics flow. The
-panel no longer jumps to `/setup` on its own; Home shows what is left.
+panel no longer jumps to `/setup` on its own; the sidebar's Setup item (with the done count, for example 1/4) shows what is left.
 
 Home data added in M41.2. `GET /v1/conversations/counts` adds `unassigned_inboxes`: `unassigned`
 per inbox, read from the same grouped query as `outbound_inboxes`, so no extra query; MCP
@@ -1937,7 +1938,7 @@ remote images, http(s)):
   retry sends only the channel, and Cancel deletes an inbox that got no channel. The inbox settings
   start the same flow for chat, app or docs on an existing inbox with a trimmed step list (sites or
   platforms, install, first message), and the last step offers inviting the team and the inbox
-  settings. Home's checklist links to it (it no longer opens on its own), and adding an
+  settings. the sidebar's Setup item links to it (it no longer opens on its own), and adding an
   inbox later uses the same page (`/setup/new`). E-mail has its own five steps (Address, Replies,
   Receiving, Test, Done; after Name and Channel for a new inbox): the channel is created when
   Replies is submitted (Amazon SES, another SMTP server, or receive only), the SMTP password lives
@@ -1963,43 +1964,77 @@ remote images, http(s)):
 - Connect an assistant (Settings › Connected apps): one page per client (Claude, Claude Code, Codex,
   ChatGPT, Cursor, VS Code, other MCP clients) with the server's own `/mcp` URL, a copyable command
   or config, install links where the client has them, and the steps; a new grant shows up there live.
-- Main screen (M41, `docs/specs/panel-redesign.md`): every page except setup, the OAuth consent
-  page lives in one shell, built from shadcn components. A 40px header
-  that does not stick holds the Yuva mark (to Home), the workspace and product selector, "/", the
-  current page as a menu of every page in three groups (Work: Home, Inbox, Mail, People; Reach:
-  Broadcasts, Analytics, Feedback and roadmap, Help center, Status; Workspace: Reports, Team,
-  Settings, Imports), each with its `G` shortcut and, for Inbox, Mail and Feedback, the count
-  already loaded; then search, which opens the command palette (⌘K), a bell with the latest
-  mentions from `/v1/me/mentions` (unseen ones marked, a dot while any is unseen, mark all as read,
-  all mentions), and the avatar menu (availability, theme, Getting started for owners and admins,
-  account, sign out). The menu follows the product filter and permissions: Home and Imports for
-  owners and admins, Mail when a mailbox exists, Analytics when a property does. Inside a section
-  a 232px sidebar lists the section's places under small headings with plain counts where the data
-  is already loaded, exactly one highlighted (`aria-current="page"`); filters and scopes never go
-  in it, they stay above the list or page they narrow. Inbox has its views (Mine, Unassigned,
-  Waiting, My teams, Snoozed, Done, All, Spam, Trash as the role allows, with the counts from
-  `/v1/conversations/counts`), replies to mail we sent, Mentions, Assistants (pending drafts from
-  `/v1/drafts`), the saved views and one item per support inbox; Mail its folders and mailboxes;
-  Settings its places in Workspace, Channels, Conversations, Developer, Security and You; Imports
-  the list and New import; Home has none. A Settings place is a plain page: its title and one line
+- Main screen (M43, `docs/specs/panel-v4.md`): every page except setup, the OAuth consent page
+  and the designer lives in one frame (`web/src/components/shell/AppFrame`), built from shadcn
+  components: the app background with a 232px app sidebar and the page as an inset panel (8px
+  radius, hairline border). There is no header bar. The sidebar is the only app-wide navigation:
+  a fixed top row with the workspace menu and two icon buttons, Search (the command palette, ⌘K)
+  and New conversation; below it one scrolling list with My conversations (`mine` count),
+  New (`unassigned` count), Mentions (unseen count from `/v1/me/mentions`), People and, while an
+  owner's or admin's setup is unfinished and not hidden, Setup with the done count of its first four items
+  (hiding is kept per member and workspace in `localStorage`), then
+  collapsible sections (Broadcasts: Broadcasts, Triggered, Designs, Subscribers and lists;
+  Customer-facing: Help center, Status, Feedback; Workspace: Team mail, Analytics, Reports, Spam
+  and trash, Team) and Products (each support inbox with its colour, opening to its Conversations and,
+  when it has an analytics property, Analytics), and at the end a help menu (keyboard shortcuts,
+  docs, what's new, send feedback). Each section's and product's open state is kept per member in
+  `localStorage`. Items are 28px with a 16px icon (each icon used once) and a plain count; exactly
+  the item of the current place is filled (`aria-current="page"`). Settings and Imports open in
+  `SettingsShell`, a full-screen mode with its own grouped nav that replaces the app sidebar. Entries follow the product filter and permissions as `usePageGroups` decides: Designs and Imports for owners and admins, Team mail when a mailbox exists, Analytics
+  when a property does. The workspace menu holds the workspaces (switch, create), the member's
+  name and availability, Settings, Team (with how many members are online), Imports, Getting started, profile, notifications, the
+  product filter (until each page has its own product filter), theme, language, install, sign
+  out, and the Yuva version linking to what's new. The `G` shortcuts keep their targets. Pages
+  are assembled from shared components, never their own copies: `components/shell` has
+  `PageHeader` (48px, breadcrumb or title, then filter, display, actions, primary action and the
+  details toggle), `ProductCrumb`, `ViewTabs`, `FilterChips`, `DisplayMenu` (kept per member and
+  page), `InlineSearch`, `TabBar`, `MoreSheet` and `PhoneBackBar`; `components/common` has
+  `ListRow` (36px, one line; `two-line` for mail; on a phone only icon, title, one figure and
+  date), `GroupHeader`, `BulkBar`, `EmptyView`, `DetailLayout` with `DetailTitle`,
+  `PropertiesPanel` with `PropertySection` and `PropertyRow`, and `ListDetail` (two panes, on a
+  phone list or detail with the back bar). Type, hairline, band, row and app colours are tokens
+  in `index.css` for light and dark; the phone breakpoint is 640px. Layout sizes are `@theme` tokens too (`w-sidebar`, `w-panel`,
+  `w-label`, `w-list`, `w-nav`, `max-w-form`, `max-w-detail`, the `wide` breakpoint at 1360px); pages use no
+  arbitrary values. `PageHeader` takes `back` (link or `onClick`, so Compose saves its draft before leaving; it also
+  sets the phone back bar). A Settings place renders `SettingsHeader`, which puts the shared `PageHeader` into
+  `SettingsShell`'s header slot and its one-line description at the top of the column; `SettingsGroup plain` is a
+  titled section without the box. The desktop frame is always the viewport's height, so the inset panel keeps its
+  8px gap at the bottom; every page body, list pane, `DetailLayout` column, `PropertiesPanel` and the settings column
+  ends with `pb-page` (56px, 24px on a phone above the tab bar) plus the floating `BulkBar`'s height while a selection
+  exists. Teams live at `/team/teams` (`/settings/teams` redirects). `Stats`/`Stat` show figures
+  and `DetailLayout flush` sits inside `SettingsShell`'s column.
+  The M41 `PageBar`, `ChangelogLayout`, `ListBox` list and bulk bar, `KpiTile`, `StatTile`,
+  `PageLayout` (with its nav, info column, `PageTop` and `KV` rows), `SectionPage`, the section
+  sidebar (`SectionSidebar`, `app/places`), the `Selection` bar, `FormCard`, the settings `PageHeader`,
+  `SectionHeading`, `EmptyState` and the `Flat*` rows are gone; the phone back target (`usePhoneBackTarget`, `PageBackLink`) lives with `PhoneBackBar`.
+  Mentions (`ViewTabs` Unread and All, day `GroupHeader`s) and Assistants (`ViewTabs` per draft
+  author and Connected apps; Connect opens Settings › Connected apps) are `PageHeader` pages of
+  two-line `ListRow`s; Mail's filters is a page in the Team mail layout (`MailNav` in its nav pane,
+  the rules in `DetailLayout`). Settings
+  has its places in Workspace, Channels, Conversations, Developer, Security and You. A Settings place is a plain page: its title and one line
   on what it holds, then forms with the label above each 36px field, help below it and the buttons
   at the bottom. Adding a product, channel, API channel, label, saved reply, macro, field,
   reply-time policy, automation rule or issue tracker opens an inline form above the list, never a
   dialog (Mail's "Filter messages like this" keeps its dialog); API keys and webhook endpoints keep
   their setup steps. A product, channel, webhook endpoint or assistant opens as a page with a back
   arrow in the header; a product's and a channel's own tabs are the only tab rows. Imports
-  (`/settings/migrations`) is one bordered list filtered by All, Active or Finished, each row with
-  its source, product, state, progress and menu; a new import walks "1. Source · 2. Connect ·
-  3. Choose · 4. Start" (Map is part of Choose, Review is Start) with the read-only notice on every
-  step, and from Copy on an import is a detail page with its facts and its step's actions, all
-  inside the shell. Below 900px the sidebar is a horizontal strip under the header. Contacts
+  (`/settings/migrations`) is one bordered list of `ListRow`s under `ViewTabs` (All, Active,
+  Finished), each row with its source, product, state, counts and menu; a new import walks
+  "1. Source · 2. Connect · 3. Choose · 4. Start" (Map is part of Choose, Review is Start) with the
+  read-only notice on every step and its forms as `FormPage`s, and from Copy on an import is a
+  `DetailLayout` with its facts in a `PropertiesPanel` and its step's actions, all inside
+  `SettingsShell`. Contacts
   (`/contacts`), Team (`/team`: each member's presence, what they are looking at and their open
   load from `assignees` in `/v1/conversations/counts`), Reports (`/reports`: today's `/v1/stats`,
   trends, ratings, per member) and Settings open their pages in the main area at the same URLs as
   before; Mentions and Assistants refresh from the realtime events named with their endpoints,
   and a row opens its conversation at the note or draft (`?m=<message id>`, loading older pages
-  until it is there). On a phone every list section has the two screens of the conversations:
-  the list first, then the chosen page with a back button in the header. The conversations list
+  until it is there). On a phone (640px and narrower) the app sidebar is hidden and the panel
+  is full width without inset; a 56px tab bar at the bottom holds My conversations, New, Team mail
+  (when a mailbox exists), People and More, which opens the whole app sidebar as a full-screen
+  sheet. Every list section has the two screens of the conversations: the list first, then the
+  chosen page with a 44px back bar ("‹ <list>") at the top, shown below 768px wherever a page
+  names its way back. The conversations list
   has new conversation and a menu to the command palette and the shortcuts; a search field (Postgres FTS over people and messages);
   filter chips (All, Unread, Mine, Unassigned, Snoozed, Done, which are the list filters `status`
   and `assignee`, Unread filtering the loaded rows by `unread`) and an inbox picker; a Filter
@@ -2066,7 +2101,7 @@ remote images, http(s)):
   folds, remembered per browser: Person (details, products, new conversation, merge, open in
   People), This conversation (status, product, assignee, channel, started, team, priority,
   labels, fields, participants, device, media), Earlier conversations and Notes. On a phone the
-  conversation is a detail page: no section strip, the back arrow in the app header. Mail
+  conversation is a detail page: no section strip, the back bar at the top. Mail
   threads (`/mail/...`) are the same page: subject and a lede (status, person, address, message
   count, labels), star, Snooze, Archive or Move to the Inbox as the primary button and a more
   menu (unread, labels, forward, filter messages like this, `.eml`, trash), the same mail stack,

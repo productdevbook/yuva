@@ -2,8 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
-import { BulkBar, bulkButton } from "@/components/common/ListBox"
-import { Button } from "@/components/ui/button"
+import { BulkBar } from "@/components/common/BulkBar"
 import { useErrorText } from "@/components/common/text"
 import { useBulkDiscussions } from "@/features/docs/discussions/queries"
 import type { Selection } from "@/hooks/use-selection"
@@ -47,64 +46,57 @@ export function DiscussionBulkBar({ items, selection }: { items: Discussion[]; s
   return (
     <>
       <BulkBar
-        picked={selection.count}
-        total={items.length}
-        onToggleAll={selection.toggleAll}
-        onCancel={selection.stop}
+        selection={selection}
         busy={bulk.isPending}
-      >
-        {canManage && (
-          <>
-            <Button
-              variant="outline"
-              className={bulkButton()}
-              disabled={n === 0 || bulk.isPending}
-              onClick={hide}
-              data-testid="hide-selected"
-            >
-              <Trans>Hide</Trans>
-            </Button>
-            <Button
-              variant="outline"
-              className={bulkButton(true)}
-              disabled={n === 0 || bulk.isPending}
-              onClick={() =>
-                confirm({
-                  title: <Trans>Mark the selected discussions as spam ({n})?</Trans>,
-                  description: (
-                    <Trans>
-                      They are hidden with every other post of their authors still waiting for approval, and the
-                      authors’ later posts always wait for a member.
-                    </Trans>
-                  ),
-                  confirm: <Trans>Mark as spam</Trans>,
-                  run: () => send("spam"),
-                })
-              }
-              data-testid="spam-selected"
-            >
-              <Trans>Spam</Trans>
-            </Button>
-          </>
-        )}
-        <Button
-          variant="outline"
-          className={bulkButton(true)}
-          disabled={n === 0 || bulk.isPending || !mine}
-          title={mine ? undefined : t`You can delete only discussions you started`}
-          onClick={() =>
-            confirm({
-              title: <Trans>Delete the selected discussions ({n})?</Trans>,
-              description: <Trans>A deleted post cannot be brought back.</Trans>,
-              confirm: <Trans>Delete</Trans>,
-              run: () => send("delete"),
-            })
-          }
-          data-testid="delete-selected"
-        >
-          <Trans>Delete</Trans>
-        </Button>
-      </BulkBar>
+        placement="sticky"
+        actions={[
+          ...(canManage
+            ? [
+                {
+                  key: "hide",
+                  label: <Trans>Hide</Trans>,
+                  disabled: n === 0 || bulk.isPending,
+                  onClick: hide,
+                  testId: "hide-selected",
+                },
+                {
+                  key: "spam",
+                  label: <Trans>Spam</Trans>,
+                  bad: true,
+                  disabled: n === 0 || bulk.isPending,
+                  onClick: () =>
+                    confirm({
+                      title: <Trans>Mark the selected discussions as spam ({n})?</Trans>,
+                      description: (
+                        <Trans>
+                          They are hidden with every other post of their authors still waiting for approval, and the
+                          authors’ later posts always wait for a member.
+                        </Trans>
+                      ),
+                      confirm: <Trans>Mark as spam</Trans>,
+                      run: () => send("spam"),
+                    }),
+                  testId: "spam-selected",
+                },
+              ]
+            : []),
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            bad: true,
+            disabled: n === 0 || bulk.isPending || !mine,
+            title: mine ? undefined : t`You can delete only discussions you started`,
+            onClick: () =>
+              confirm({
+                title: <Trans>Delete the selected discussions ({n})?</Trans>,
+                description: <Trans>A deleted post cannot be brought back.</Trans>,
+                confirm: <Trans>Delete</Trans>,
+                run: () => send("delete"),
+              }),
+            testId: "delete-selected",
+          },
+        ]}
+      />
       {confirmDialog}
       {reportDialog}
     </>

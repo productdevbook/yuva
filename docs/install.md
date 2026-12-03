@@ -110,8 +110,9 @@ the code is in `docker compose logs yuva`.
 
 ### 6. Set up what you need
 
-The first owner lands on **Home** (`/`), which shows what is not set up yet. Open **Set up Yuva**
-(`/setup`) from that list. It has six cards; pick the ones you want, each takes a few minutes, and
+The first owner lands on **New**, the conversations nobody has taken yet. While setup is unfinished the
+sidebar shows **Setup** with your progress, for example 1/4; open it to reach **Set up Yuva**
+(`/setup`). It has six cards; pick the ones you want, each takes a few minutes, and
 you can come back at any time:
 
 | Card | What it does | Guide |
@@ -126,9 +127,8 @@ you can come back at any time:
 A card that is set up shows how many you have and opens the place where you change it. Yuva does not
 open the setup by itself; **Do this later** returns you to where you were. Then invite your team.
 
-Owners and admins open Home at `/` (shortcut `g h`): the inbox today, each website and app with its
-visitors today, in the last 30 minutes and over seven days, the last broadcast and the setup list.
-Agents open the inbox at `/`; the inbox is also at `/conversations`. A shortcut to the analytics setup,
+Everyone opens on **New**. The inbox is at `/conversations` (owners and admins) or `/` (agents). Closing
+the sidebar item with its cross hides it for you. A shortcut to the analytics setup,
 `/analytics/new`, still works.
 
 ## Kubernetes with Helm

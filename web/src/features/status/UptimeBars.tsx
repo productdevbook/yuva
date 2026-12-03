@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils"
 type Day = components["schemas"]["PublicStatusDay"]
 
 const tone: Record<StatusComponentStateValue, string> = {
-  operational: "bg-success/55",
-  degraded: "bg-warning",
-  partial_outage: "bg-warning",
-  major_outage: "bg-destructive",
-  maintenance: "bg-blue-600/70 dark:bg-blue-400/70",
+  operational: "bg-ok/55",
+  degraded: "bg-warn",
+  partial_outage: "bg-warn",
+  major_outage: "bg-bad",
+  maintenance: "bg-info/70",
 }
 
 export function usePercent() {
@@ -45,7 +45,7 @@ export function UptimeBars({ days, count, className }: { days: Day[]; count: num
       {slots.map((d) => (
         <span
           key={d.date}
-          className={cn("min-w-px flex-1 rounded-[2px]", d.uptime === undefined ? "bg-muted" : tone[d.state])}
+          className={cn("min-w-px flex-1 rounded-mark", d.uptime === undefined ? "bg-muted" : tone[d.state])}
           title={`${formatDate(d.date, i18n.locale)} · ${d.uptime === undefined ? (known.has(d.date) ? text.component[d.state] : "–") : percent(d.uptime)}`}
         />
       ))}

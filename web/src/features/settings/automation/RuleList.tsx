@@ -15,13 +15,16 @@ import {
   ChevronUpIcon,
   GripVerticalIcon,
   PencilIcon,
+  PlusIcon,
   ScrollTextIcon,
+  WorkflowIcon,
   Trash2Icon,
   TriangleAlertIcon,
 } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, Notice, useConfirm } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { RuleForm } from "@/features/settings/automation/RuleForm"
@@ -29,7 +32,9 @@ import { RunLog } from "@/features/settings/automation/RunLog"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/automation/queries"
 import { LIMIT, useAutomationText } from "@/features/settings/automation/text"
 import { Intro } from "@/features/settings/GeneralTabs"
-import { Card, Pill, Row, Rows } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
 import { api, unwrap, type AutomationRule, type MailFilterSuggestion } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -135,7 +140,7 @@ function RuleRow({
       <button
         ref={dragRef}
         type="button"
-        className="grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-faint outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+        className="grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-faint outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
         aria-label={t`Move ${name}. Drag, or press Alt with the arrow keys.`}
         {...attributes}
         {...listeners}
@@ -157,12 +162,12 @@ function RuleRow({
         className="mt-1.5"
         data-testid="automation-enabled"
       />
-      <Button variant="ghost" size="icon-sm" aria-label={t`Log`} onClick={onLog} data-testid="automation-log">
+      <Button variant="plain" size="icon-bar" aria-label={t`Log`} onClick={onLog} data-testid="automation-log">
         <ScrollTextIcon />
       </Button>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="plain"
+        size="icon-bar"
         aria-label={t`Move up`}
         disabled={index === 0 || busy}
         onClick={() => onMove(-1)}
@@ -170,18 +175,18 @@ function RuleRow({
         <ChevronUpIcon />
       </Button>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="plain"
+        size="icon-bar"
         aria-label={t`Move down`}
         disabled={index === total - 1 || busy}
         onClick={() => onMove(1)}
       >
         <ChevronDownIcon />
       </Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t`Edit`} onClick={onEdit}>
+      <Button variant="plain" size="icon-bar" aria-label={t`Edit`} onClick={onEdit}>
         <PencilIcon />
       </Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t`Delete`} data-testid="automation-delete" onClick={onDelete}>
+      <Button variant="plain" size="icon-bar" aria-label={t`Delete`} data-testid="automation-delete" onClick={onDelete}>
         <Trash2Icon />
       </Button>
       <div className="basis-full ps-10">
@@ -274,10 +279,13 @@ export function RuleList({
               {rules.length}/{LIMIT}
             </span>
             <Button
+              size="bar"
+              variant="ink"
               disabled={full || !!editing || !!prefill}
               onClick={() => setEditing("new")}
               data-testid="automation-new"
             >
+              <PlusIcon />
               {filter ? <Trans>New filter</Trans> : <Trans>New rule</Trans>}
             </Button>
           </span>
@@ -305,12 +313,24 @@ export function RuleList({
         />
       )}
       <ErrorLine error={query.error} />
-      <Card flush>
-        {rules.length === 0 ? (
-          <p className="px-4 py-4 text-faint" data-testid="automation-empty">
-            {filter ? <Trans>No filters yet.</Trans> : <Trans>No rules yet.</Trans>}
-          </p>
-        ) : (
+      {rules.length === 0 ? (
+        <>
+          <EmptyView
+            icon={<WorkflowIcon aria-hidden className="size-6 text-faint" />}
+            title={filter ? <Trans>No filters yet</Trans> : <Trans>No rules yet</Trans>}
+            text={
+              filter ? (
+                <Trans>Filters star, archive, trash, label or hand over mail as it arrives.</Trans>
+              ) : (
+                <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
+              )
+            }
+            testId="automation-empty"
+          />
+          <ErrorLine error={remove.error ?? reorder.error ?? toggle.error} />
+        </>
+      ) : (
+        <SettingsGroup flush>
           <DndContext sensors={sensors} onDragEnd={onDragEnd}>
             <Rows>
               {rules.map((r, i) => (
@@ -339,9 +359,9 @@ export function RuleList({
               ))}
             </Rows>
           </DndContext>
-        )}
-        <ErrorLine error={remove.error ?? reorder.error ?? toggle.error} className="px-5 pb-4" />
-      </Card>
+          <ErrorLine error={remove.error ?? reorder.error ?? toggle.error} className="pb-4" />
+        </SettingsGroup>
+      )}
       {confirmDialog}
       {logging && <RunLog rule={logging} onClose={() => setLogging(null)} />}
     </>

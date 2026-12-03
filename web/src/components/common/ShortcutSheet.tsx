@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { useEffect, useSyncExternalStore } from "react"
 
 import { Kbd } from "@/components/common/Kbd"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -10,6 +11,7 @@ export const SHORTCUTS = {
   attach: "f",
   snooze: "s",
   hand: "a",
+  take: "m",
   assignTeam: "M",
   labels: "l",
   fields: "d",
@@ -27,7 +29,6 @@ export const SHORTCUTS = {
   search: "/",
   help: "?",
   previous: "k",
-  home: "g h",
   contacts: "g c",
   conversations: "g i",
   mail: "g e",
@@ -165,11 +166,96 @@ export const LIST_KEYS = {
   export: "E",
 } as const
 
-export const HOME_KEYS = {
+export const TRIAGE_KEYS = {
   next: "j",
   previous: "k",
-  take: "a",
+  apply: "e",
+  take: "m",
+  assign: "a",
+  snooze: "h",
+  close: "c",
+  spam: "!",
+  undo: "z",
+  select: "x",
 } as const
+
+type PageSheet = "triage"
+
+let pageSheet: PageSheet | null = null
+const pageSheetListeners = new Set<() => void>()
+
+export function usePageShortcuts(sheet: PageSheet) {
+  useEffect(() => {
+    pageSheet = sheet
+    pageSheetListeners.forEach((l) => l())
+    return () => {
+      if (pageSheet === sheet) pageSheet = null
+      pageSheetListeners.forEach((l) => l())
+    }
+  }, [sheet])
+}
+
+function usePageSheet() {
+  return useSyncExternalStore(
+    (l) => {
+      pageSheetListeners.add(l)
+      return () => pageSheetListeners.delete(l)
+    },
+    () => pageSheet
+  )
+}
+
+function useTriageKeys(): [string[], string][] {
+  const { t } = useLingui()
+  const k = (key: string) => [key.toUpperCase()]
+  return [
+    [[`${k(TRIAGE_KEYS.next)[0]} / ${k(TRIAGE_KEYS.previous)[0]}`], t`Next / previous`],
+    [k(TRIAGE_KEYS.apply), t`Apply the suggestion`],
+    [k(TRIAGE_KEYS.take), t`Take it`],
+    [k(TRIAGE_KEYS.assign), t`Assign…`],
+    [k(TRIAGE_KEYS.snooze), t`Snooze…`],
+    [k(TRIAGE_KEYS.close), t`Close without a reply`],
+    [[TRIAGE_KEYS.spam], t`Spam`],
+    [k(TRIAGE_KEYS.undo), t`Undo`],
+    [k(TRIAGE_KEYS.select), t`Select / deselect`],
+    [["Esc"], t`Close the menu or the selection`],
+  ]
+}
+
+function TriageSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const items = useTriageKeys()
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        showCloseButton={false}
+        className="w-90 max-w-full gap-3 rounded-xl border border-line bg-popover px-5 py-4.5 shadow-dialog sm:max-w-90"
+        data-testid="shortcut-sheet"
+      >
+        <DialogHeader className="flex-row items-center gap-2">
+          <DialogTitle className="grow text-section font-semibold">
+            <Trans>Shortcuts</Trans>
+          </DialogTitle>
+          <span className="text-caption text-faint">
+            <Trans>Esc closes</Trans>
+          </span>
+        </DialogHeader>
+        <dl className="flex flex-col gap-2 text-small">
+          {items.map(([ks, label]) => (
+            <div key={label} className="flex items-center gap-3.5">
+              <dt className="w-9 shrink-0">
+                <Kbd look="key">{ks.join(" ")}</Kbd>
+              </dt>
+              <dd className="text-fg2">{label}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-caption leading-normal text-faint">
+          <Trans>With rows selected, keys act on them; otherwise on the open conversation.</Trans>
+        </p>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 export const DESIGN_KEYS = {
   create: "c",
@@ -310,7 +396,14 @@ export const mod = apple ? "⌘" : "Ctrl"
 export const alt = apple ? "⌥" : "Alt"
 
 export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const sheet = usePageSheet()
+  if (sheet === "triage") return <TriageSheet open={open} onOpenChange={onOpenChange} />
+  return <AllShortcuts open={open} onOpenChange={onOpenChange} />
+}
+
+function AllShortcuts({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useLingui()
+  const triage = useTriageKeys()
   const k = keyLabel
   const groups: { title: string; items: [string[], string][] }[] = [
     {
@@ -337,6 +430,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
       title: t`This conversation`,
       items: [
         [k(SHORTCUTS.hand), t`Assign or hand to a teammate`],
+        [k(SHORTCUTS.take), t`Take it: assign it to me`],
         [k(SHORTCUTS.assignTeam), t`Assign to a team`],
         [k(SHORTCUTS.snooze), t`Snooze`],
         [k(SHORTCUTS.labels), t`Labels`],
@@ -386,6 +480,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(SHORTCUTS.restore), t`Restore the selected conversations, in the Trash`],
         [["Del"], t`Delete the selected conversations for good, in the Trash`],
         [k(SHORTCUTS.spam), t`Mark the selected conversations as not spam, in Spam`],
+        [k(SHORTCUTS.spam), t`Mark the selected conversations as spam, in New`],
         [k(SHORTCUTS.saveView), t`Save the list as a view`],
         [["Alt", "↑", "↓"], t`Reorder the selected view in the sidebar`],
         [["Esc"], t`Clear the selection`],
@@ -462,6 +557,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(DOCS_KEYS.queue), t`Waiting for approval`],
         [k(DOCS_KEYS.fromConversation), t`From a conversation`],
         [k(DOCS_KEYS.install), t`How to add`],
+        [["F"], t`Filter the list`],
         [[DOCS_KEYS.previousThread, DOCS_KEYS.nextThread], t`Previous or next discussion`],
         [["Esc"], t`Close the discussion`],
       ],
@@ -497,6 +593,8 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [["↵", "o"], t`Open the triggered e-mail`],
         [["Esc"], t`Back to the list`],
         [[SHORTCUTS.search], t`Search triggered e-mails`],
+        [k(SHORTCUTS.select), t`Select the triggered e-mail under the cursor`],
+        [["Del"], t`Delete the selected triggered e-mails`],
         [k(TRIGGERED_KEYS.create), t`New triggered e-mail`],
         [k(BROADCAST_KEYS.test), t`Send a test`],
         [k(BROADCAST_KEYS.send), t`Review, then start or schedule`],
@@ -515,6 +613,8 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [["↑", "↓", k(SHORTCUTS.next)[0], k(SHORTCUTS.previous)[0]], t`Move through the contacts`],
         [["↵", "o"], t`Open the contact`],
         [[SHORTCUTS.search], t`Search contacts`],
+        [["F"], t`Filter the contacts`],
+        [[k(SHORTCUTS.next)[0], k(SHORTCUTS.previous)[0]], t`Open the next or previous contact`],
         [k(SHORTCUTS.select), t`Select the contact under the cursor`],
         [["Del"], t`Delete the selected contacts`],
         [["Esc"], t`Clear the selection`],
@@ -581,6 +681,9 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(INCIDENT_KEYS.past), t`Past`],
         [k(INCIDENT_KEYS.incident), t`New incident`],
         [k(INCIDENT_KEYS.maintenance), t`Plan maintenance`],
+        [k(SHORTCUTS.select), t`Select the draft under the cursor`],
+        [["Del"], t`Delete the selected drafts`],
+        [["F"], t`Filter the list`],
         [k(INCIDENT_KEYS.update), t`Post an update`],
         [k(INCIDENT_KEYS.publish), t`Publish the draft`],
         [k(INCIDENT_KEYS.resolve), t`Resolve or complete`],
@@ -601,6 +704,9 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(MONITOR_KEYS.up), t`Up`],
         [k(MONITOR_KEYS.paused), t`Paused`],
         [k(MONITOR_KEYS.add), t`Add a monitor`],
+        [["F"], t`Filter the list`],
+        [k(SHORTCUTS.select), t`Select the monitor under the cursor`],
+        [["Del"], t`Delete the selected monitors`],
         [k(MONITOR_KEYS.edit), t`Edit the monitor`],
         [k(MONITOR_KEYS.pause), t`Pause or resume the monitor`],
         [k(MONITOR_KEYS.incident), t`Open an incident`],
@@ -620,6 +726,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(HELP_KEYS.newArticle), t`New article`],
         [k(HELP_KEYS.newCollection), t`New collection`],
         [k(HELP_KEYS.search), t`Search the articles`],
+        [["F"], t`Filter the list`],
         [k(HELP_KEYS.preview), t`Preview the help center`],
         [k(HELP_KEYS.openPage), t`Open the public help center`],
         [k(HELP_KEYS.publishCenter), t`Publish or unpublish the help center`],
@@ -653,6 +760,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(SHORTCUTS.close), t`Resolve or reopen the selected feedback`],
         [k(SHORTCUTS.trash), t`Move the selected feedback to the Trash`],
         [k(FEEDBACK_KEYS.form), t`Feedback form`],
+        [["F"], t`Filter the list`],
       ],
     },
     {
@@ -663,6 +771,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(ROADMAP_KEYS.board), t`Board`],
         [k(ROADMAP_KEYS.settings), t`Board settings`],
         [k(ROADMAP_KEYS.newIdea), t`New idea`],
+        [["F"], t`Filter the list`],
         [k(ROADMAP_KEYS.newBoard), t`Create the board`],
         [k(ROADMAP_KEYS.move), t`Move to a stage`],
         [[ROADMAP_KEYS.moveBack, ROADMAP_KEYS.moveForward], t`Move to the previous or next stage`],
@@ -685,6 +794,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [k(CHANGELOG_KEYS.create), t`Create the changelog`],
         [k(CHANGELOG_KEYS.manage), t`Manage the changelogs`],
         [k(CHANGELOG_KEYS.newEntry), t`New entry`],
+        [["F"], t`Filter the list`],
         [k(CHANGELOG_KEYS.openPage), t`Open the public changelog`],
         [k(CHANGELOG_KEYS.preview), t`Preview`],
         [k(CHANGELOG_KEYS.publish), t`Publish or unpublish the changelog`],
@@ -697,6 +807,8 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
         [["↵"], t`Open the site, goal or funnel`],
         [["Esc"], t`Back to the goals or funnels`],
         [k(ANALYTICS_KEYS.add), t`Add a website or app`],
+        [k(SHORTCUTS.select), t`Select the goal or funnel under the cursor`],
+        [["Del"], t`Delete the selected goals or funnels`],
       ],
     },
     {
@@ -742,16 +854,12 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
       ],
     },
     {
-      title: t`Home`,
-      items: [
-        [[HOME_KEYS.next, HOME_KEYS.previous], t`Move through the rows`],
-        [k(HOME_KEYS.take), t`Assign the selected waiting conversation to you`],
-      ],
+      title: t`New conversations`,
+      items: triage,
     },
     {
       title: t`Everywhere`,
       items: [
-        [k(SHORTCUTS.home), t`Home`],
         [k(SHORTCUTS.conversations), t`Conversations`],
         [k(SHORTCUTS.mail), t`Mail`],
         [k(SHORTCUTS.mentions), t`Mentions`],
@@ -776,7 +884,7 @@ export function ShortcutSheet({ open, onOpenChange }: { open: boolean; onOpenCha
   ]
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-2xl" data-testid="shortcut-sheet">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-2xl" data-testid="shortcut-sheet">
         <DialogHeader>
           <DialogTitle>
             <Trans>Keyboard shortcuts</Trans>

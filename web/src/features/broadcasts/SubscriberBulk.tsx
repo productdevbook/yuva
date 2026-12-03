@@ -1,8 +1,9 @@
 import { Trans } from "@lingui/react/macro"
+import { MailMinusIcon, Trash2Icon } from "lucide-react"
 
 import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
-import { BulkButton, SelectionBar } from "@/components/common/Selection"
+import { BulkBar } from "@/components/common/BulkBar"
 import { useErrorText } from "@/components/common/text"
 import { useBulkSubscriptions } from "@/features/broadcasts/queries"
 import type { Selection } from "@/hooks/use-selection"
@@ -36,49 +37,52 @@ export function SubscriberBulkBar({
   const n = selection.count
   return (
     <>
-      <SelectionBar selection={selection} busy={bulk.isPending}>
-        <BulkButton
-          selection={selection}
-          disabled={bulk.isPending}
-          onClick={() =>
-            confirm({
-              title: <Trans>Unsubscribe the selected subscribers ({n})?</Trans>,
-              description: (
-                <Trans>
-                  They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they
-                  can subscribe again, by confirming a mail.
-                </Trans>
-              ),
-              confirm: <Trans>Unsubscribe</Trans>,
-              run: () => send("unsubscribe"),
-            })
-          }
-          data-testid="unsubscribe-selected"
-        >
-          <Trans>Unsubscribe</Trans>
-        </BulkButton>
-        <BulkButton
-          selection={selection}
-          destructive
-          disabled={bulk.isPending}
-          onClick={() =>
-            confirm({
-              title: <Trans>Delete the selected subscriptions ({n})?</Trans>,
-              description: (
-                <Trans>
-                  Their consent records are deleted with them, so you can no longer show how they agreed. To stop
-                  mailing them, unsubscribe them instead.
-                </Trans>
-              ),
-              confirm: <Trans>Delete</Trans>,
-              run: () => send("delete"),
-            })
-          }
-          data-testid="delete-selected"
-        >
-          <Trans>Delete</Trans>
-        </BulkButton>
-      </SelectionBar>
+      <BulkBar
+        selection={selection}
+        busy={bulk.isPending}
+        placement="dock"
+        actions={[
+          {
+            key: "unsubscribe",
+            label: <Trans>Unsubscribe</Trans>,
+            icon: <MailMinusIcon aria-hidden />,
+            disabled: n === 0 || bulk.isPending,
+            onClick: () =>
+              confirm({
+                title: <Trans>Unsubscribe the selected subscribers ({n})?</Trans>,
+                description: (
+                  <Trans>
+                    They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they
+                    can subscribe again, by confirming a mail.
+                  </Trans>
+                ),
+                confirm: <Trans>Unsubscribe</Trans>,
+                run: () => send("unsubscribe"),
+              }),
+            testId: "unsubscribe-selected",
+          },
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            icon: <Trash2Icon aria-hidden />,
+            bad: true,
+            disabled: n === 0 || bulk.isPending,
+            onClick: () =>
+              confirm({
+                title: <Trans>Delete the selected subscriptions ({n})?</Trans>,
+                description: (
+                  <Trans>
+                    Their consent records are deleted with them, so you can no longer show how they agreed. To stop
+                    mailing them, unsubscribe them instead.
+                  </Trans>
+                ),
+                confirm: <Trans>Delete</Trans>,
+                run: () => send("delete"),
+              }),
+            testId: "delete-selected",
+          },
+        ]}
+      />
       {confirmDialog}
       {reportDialog}
     </>

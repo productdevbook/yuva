@@ -108,7 +108,12 @@ export function VersionsPanel({ designId, inboxId, current, onRestore, restoring
           <p className="text-small text-muted-foreground">
             <Trans>Restoring saves this version as the newest one. You can undo it.</Trans>
           </p>
-          <Button disabled={!detail.data || restoring} onClick={() => onRestore(chosen)} data-testid="version-restore">
+          <Button
+            variant="ink"
+            disabled={!detail.data || restoring}
+            onClick={() => onRestore(chosen)}
+            data-testid="version-restore"
+          >
             {restoring ? <LoaderIcon className="animate-spin" /> : <RotateCcwIcon />}
             <Trans>Restore</Trans>
           </Button>

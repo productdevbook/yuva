@@ -2,13 +2,15 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { ErrorLine, InboxMark, toast } from "@/components/common"
+import { SaveBarProvider, useSaveBarEntry } from "@/components/common/SaveBar"
 import { SignatureEditor } from "@/components/common/SignatureEditor"
 import { SignatureHtml } from "@/components/common/SignatureHtml"
 import { useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useMySignatures, useResetSignature, useSetSignature } from "@/features/settings/signature/queries"
-import { PageHeader, Section, StatusTag } from "@/features/settings/ui"
+import { StatusTag } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import type { Inbox, MemberSignature } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
@@ -21,6 +23,7 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
   const reset = useResetSignature(inbox.id)
   const busy = save.isPending || reset.isPending
   const error = save.error ?? reset.error
+  const submit = useSaveBarEntry({ enabled: draft !== (sig.body ?? inbox.signature), pending: busy })
   const done = (text: string) => ({
     onSuccess: (saved?: MemberSignature) => {
       if (saved) setDraft(saved.body ?? "")
@@ -29,9 +32,9 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
     onError: (e: unknown) => toast(errorText(e)),
   })
   return (
-    <section className="flex flex-col overflow-hidden rounded-xl border bg-card" data-testid="signature-inbox">
-      <div className="flex items-center gap-3 border-b px-[18px] py-3.5">
-        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-7 rounded-lg text-[13px]" />
+    <section className="flex flex-col overflow-hidden border-y border-hairline" data-testid="signature-inbox">
+      <div className="flex items-center gap-3 border-b px-4.5 py-3.5">
+        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-7 rounded-lg text-small" />
         <h2 className="min-w-0 flex-1 truncate font-semibold">{inbox.name}</h2>
         {own ? (
           sig.body === "" ? (
@@ -49,7 +52,7 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
           </StatusTag>
         )}
       </div>
-      <div className="flex flex-col gap-1.5 border-b px-[18px] py-3.5">
+      <div className="flex flex-col gap-1.5 border-b px-4.5 py-3.5">
         <p className="text-caption text-faint">
           <Trans>Your replies by e-mail end with</Trans>
         </p>
@@ -62,10 +65,13 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
         )}
       </div>
       <form
-        className="flex flex-col gap-3 px-[18px] py-3.5"
+        className="flex flex-col gap-3 px-4.5 py-3.5"
         onSubmit={(e) => {
           e.preventDefault()
-          save.mutate(draft, done(t`Saved`))
+          save.mutate(draft, {
+            onSuccess: (saved) => setDraft(saved.body ?? ""),
+            onError: (e) => toast(errorText(e)),
+          })
         }}
       >
         <label htmlFor={`signature-${inbox.id}`} className="text-small font-medium">
@@ -80,13 +86,11 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
         />
         <ErrorLine error={error} className="text-caption" />
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="submit" size="sm" disabled={busy || (own && draft === sig.body)} data-testid="signature-save">
-            <Trans>Save</Trans>
-          </Button>
+          <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden />
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             disabled={busy || (own && sig.body === "" && draft === "")}
             onClick={() => {
               setDraft("")
@@ -99,8 +103,8 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
           {own && (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               disabled={busy}
               onClick={() =>
                 reset.mutate(undefined, {
@@ -123,25 +127,26 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
 }
 
 export function SignaturePage() {
+  const { t } = useLingui()
   const inboxes = useInboxes()
   const sigs = useMySignatures()
   const byId = new Map((inboxes.data ?? []).map((i) => [i.id, i]))
   return (
     <>
-      <PageHeader
+      <SettingsHeader
         title={<Trans>Signature</Trans>}
         description={<Trans>What your e-mailed replies end with, per inbox. Chat replies and notes carry none.</Trans>}
       />
       {(inboxes.isPending || sigs.isPending) && <Skeleton className="h-48 rounded-xl" />}
       <ErrorLine error={inboxes.error ?? sigs.error} />
-      <Section>
-        <div className="flex max-w-[760px] flex-col gap-4">
+      <SaveBarProvider what={t`Signature`}>
+        <div className="flex flex-col gap-6">
           {(sigs.data ?? []).map((s) => {
             const inbox = byId.get(s.inbox_id)
             return inbox && <SignatureBlock key={`${inbox.id}:${s.body ?? ""}`} inbox={inbox} sig={s} />
           })}
         </div>
-      </Section>
+      </SaveBarProvider>
     </>
   )
 }

@@ -17,7 +17,7 @@ export function useCurrentProperty() {
   return useOutletContext<{ property: AnalyticsProperty }>().property
 }
 
-export type BarItem = {
+type BarItem = {
   key: string
   label: React.ReactNode
   value: number
@@ -26,7 +26,7 @@ export type BarItem = {
   ltr?: boolean
 }
 
-export function Meter({ value, max }: { value: number; max: number }) {
+function Meter({ value, max }: { value: number; max: number }) {
   return (
     <span aria-hidden className="h-2 min-w-10 flex-1 overflow-hidden rounded-full bg-seg">
       <span
@@ -37,7 +37,7 @@ export function Meter({ value, max }: { value: number; max: number }) {
   )
 }
 
-export const meterRowClass =
+const meterRowClass =
   "flex h-10 w-full min-w-0 items-center gap-3 border-t border-line-soft px-4 text-body text-foreground outline-none first:border-t-0"
 
 export function MeterRow({
@@ -60,7 +60,7 @@ export function MeterRow({
   const inner = (
     <>
       <span
-        className={cn("min-w-0 flex-[0_1_45%] truncate text-start", mono && "font-mono text-[13px]")}
+        className={cn("min-w-0 grow-0 basis-9/20 truncate text-start", mono && "font-mono text-small")}
         dir={ltr ? "ltr" : undefined}
       >
         {label}
@@ -147,8 +147,8 @@ export function CsvButton({ run, testId }: { run: () => Promise<void>; testId?: 
       <ErrorLine error={save.error} className="text-small" />
       <Button
         type="button"
-        variant="ghost"
-        size="sm"
+        variant="plain"
+        size="bar"
         disabled={save.isPending}
         onClick={() => save.mutate()}
         title={t`Download CSV`}
@@ -158,6 +158,14 @@ export function CsvButton({ run, testId }: { run: () => Promise<void>; testId?: 
         CSV
       </Button>
     </span>
+  )
+}
+
+export function LoadMore({ table }: { table: { fetchNextPage: () => Promise<unknown>; isFetchingNextPage: boolean } }) {
+  return (
+    <Button variant="plain" size="bar" onClick={() => void table.fetchNextPage()} disabled={table.isFetchingNextPage}>
+      <Trans>Load more</Trans>
+    </Button>
   )
 }
 
@@ -182,8 +190,8 @@ export function QueryProblem({ error }: { error: unknown }) {
         </p>
         {from && (
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             className="w-fit"
             onClick={() => setRange({ from, to: todayIso() })}
             data-testid="narrow-range"
@@ -222,6 +230,8 @@ export function Panel({
   footer,
   className,
   dotted,
+  flush,
+  flat,
   testId,
 }: {
   title?: React.ReactNode
@@ -230,18 +240,28 @@ export function Panel({
   footer?: React.ReactNode
   className?: string
   dotted?: boolean
+  flush?: boolean
+  flat?: boolean
   testId?: string
 }) {
   return (
     <section className={cn("flex min-w-0 flex-col", className)} data-testid={testId}>
       {(title || action) && (
         <header className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 pb-2.5">
-          {title && <h2 className="m-0 min-w-0 flex-1 text-base font-semibold tracking-[-0.01em]">{title}</h2>}
+          {title && <h2 className="m-0 min-w-0 flex-1 text-base font-semibold tracking-tight">{title}</h2>}
           {action}
         </header>
       )}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border bg-background">
-        <div className={cn("flex min-w-0 flex-1 flex-col px-3 py-3", dotted && cn(chartDots, "px-4 pt-5"))}>
+      <div
+        className={cn("flex min-w-0 flex-1 flex-col", !flat && "overflow-hidden rounded-panel border bg-background")}
+      >
+        <div
+          className={cn(
+            "flex min-w-0 flex-1 flex-col",
+            !flush && !flat && "px-3 py-3",
+            dotted && !flat && cn(chartDots, "px-4 pt-5")
+          )}
+        >
           {children}
         </div>
         {footer && <div className="flex flex-wrap items-center gap-2 border-t px-4 py-2">{footer}</div>}

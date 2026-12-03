@@ -12,7 +12,8 @@ import {
 import { useState } from "react"
 import { Link } from "react-router"
 
-import { ErrorLine, Notice, StepHeader } from "@/components/common"
+import { Notice, StepHeader } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -25,7 +26,7 @@ import {
 } from "@/features/migrations/queries"
 import { guideUrl, useGuides, useTestCodeText } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Migration, MigrationCredentialsInput, MigrationPreset, MigrationTestResult } from "@/lib/api"
 
 const SUBDOMAIN = /^[a-z0-9][a-z0-9-]{0,62}$/
@@ -129,7 +130,8 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
             <Trans>If an assistant sent you here, you can go back to it now, or choose what to bring yourself.</Trans>
           </p>
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="self-start"
             render={<Link to={reconnecting ? "/settings/migrations" : `/migrations/${m.id}/choose`} />}
             data-testid="migration-connect-continue"
@@ -140,7 +142,7 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
         </Notice>
       )}
 
-      <section className="mb-6 rounded-2xl border bg-card p-4" aria-labelledby="migration-guide">
+      <section className="mb-6 border-y border-hairline py-4" aria-labelledby="migration-guide">
         <h2 id="migration-guide" className="flex items-center gap-2 text-body font-medium">
           <KeyRoundIcon className="size-4 text-faint" />
           <Trans>Create an API token in {provider}</Trans>
@@ -154,8 +156,8 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
         )}
         <div className="mt-4 flex flex-wrap gap-2">
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             render={<a href={guideUrl(preset.guide)} target="_blank" rel="noreferrer" />}
             data-testid="migration-guide-link"
           >
@@ -166,12 +168,26 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
       </section>
 
       {canSet && (
-        <form
-          className="flex flex-col gap-5"
-          onSubmit={(e) => {
-            e.preventDefault()
+        <FormPage
+          submit={null}
+          onSubmit={() => {
             if (valid) run.mutate()
           }}
+          error={run.error}
+          footer={
+            !result?.ok && (
+              <Button
+                variant="ink"
+                type="submit"
+                size="bar"
+                disabled={!valid || run.isPending}
+                data-testid="migration-test"
+              >
+                {run.isPending && <LoaderIcon className="animate-spin" />}
+                {result ? <Trans>Test again</Trans> : <Trans>Test connection</Trans>}
+              </Button>
+            )
+          }
         >
           {connected && (
             <p className="text-small text-faint">
@@ -185,6 +201,7 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
               hint={<Trans>The HTTPS address you open it at, such as https://help.example.com.</Trans>}
             >
               <Input
+                size="lg"
                 id="migration-base-url"
                 type="url"
                 autoComplete="off"
@@ -194,7 +211,6 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
                 onChange={(e) => setBaseUrl(e.target.value)}
                 placeholder="https://help.example.com"
                 aria-invalid={base !== "" && !base.startsWith("https://")}
-                className="h-10 rounded-xl"
                 data-testid="migration-base-url"
               />
             </Field>
@@ -202,6 +218,7 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
           {fields.includes("account") && (
             <Field label={<Trans>Account number</Trans>} htmlFor="migration-account">
               <Input
+                size="lg"
                 id="migration-account"
                 inputMode="numeric"
                 autoComplete="off"
@@ -211,7 +228,6 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
                 onChange={(e) => setAccount(e.target.value)}
                 placeholder="1"
                 aria-invalid={account !== "" && !/^[0-9]{1,18}$/.test(accountId)}
-                className="h-10 rounded-xl"
                 data-testid="migration-account"
               />
             </Field>
@@ -219,6 +235,7 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
           {fields.includes("subdomain") && (
             <Field label={<Trans>Subdomain</Trans>} htmlFor="migration-subdomain">
               <Input
+                size="lg"
                 id="migration-subdomain"
                 autoComplete="off"
                 spellCheck={false}
@@ -227,7 +244,6 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
                 onChange={(e) => setSubdomain(e.target.value)}
                 placeholder="acme"
                 aria-invalid={subdomain !== "" && !SUBDOMAIN.test(sub)}
-                className="h-10 rounded-xl"
                 data-testid="migration-subdomain"
               />
             </Field>
@@ -251,6 +267,8 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
           {fields.includes("website_id") && (
             <Field label={<Trans>Website</Trans>} htmlFor="migration-website-id">
               <Input
+                variant="mono"
+                size="lg"
                 id="migration-website-id"
                 autoComplete="off"
                 spellCheck={false}
@@ -259,7 +277,6 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
                 onChange={(e) => setWebsiteId(e.target.value)}
                 placeholder="00000000-0000-0000-0000-000000000000"
                 aria-invalid={website !== "" && !WEBSITE_ID.test(website)}
-                className="h-10 rounded-xl font-mono"
                 data-testid="migration-website-id"
               />
             </Field>
@@ -270,13 +287,14 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
             hint={<Trans>Stored encrypted and never shown again, not even to you.</Trans>}
           >
             <Input
+              variant="mono"
+              size="lg"
               id="migration-token"
               type="password"
               autoComplete="new-password"
               value={token}
               maxLength={4000}
               onChange={(e) => setToken(e.target.value)}
-              className="h-10 rounded-xl font-mono"
               data-testid="migration-token"
             />
           </Field>
@@ -286,13 +304,14 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
               htmlFor="migration-secret"
             >
               <Input
+                variant="mono"
+                size="lg"
                 id="migration-secret"
                 type="password"
                 autoComplete="new-password"
                 value={secret}
                 maxLength={4000}
                 onChange={(e) => setSecret(e.target.value)}
-                className="h-10 rounded-xl font-mono"
                 data-testid="migration-secret"
               />
             </Field>
@@ -323,20 +342,7 @@ export function TokenConnectStep({ m, preset }: { m: Migration; preset: Migratio
               )}
             </Notice>
           )}
-          <ErrorLine error={run.error} />
-          {!result?.ok && (
-            <Button
-              type="submit"
-              size="lg"
-              className="self-start"
-              disabled={!valid || run.isPending}
-              data-testid="migration-test"
-            >
-              {run.isPending && <LoaderIcon className="animate-spin" />}
-              {result ? <Trans>Test again</Trans> : <Trans>Test connection</Trans>}
-            </Button>
-          )}
-        </form>
+        </FormPage>
       )}
     </WizardLayout>
   )

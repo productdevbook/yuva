@@ -6,15 +6,17 @@ import { Navigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
 import { BotAvatar, MemberAvatar } from "@/components/common/Avatar"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
 import { useNear } from "@/hooks/use-near"
 import { AUDIT_GROUPS, useAuditSentence, type AuditGroup } from "@/features/settings/audit/sentence"
 import { GeneralHeader } from "@/features/settings/GeneralTabs"
-import { Card, ChoiceSelect, Field, Rows } from "@/features/settings/ui"
+import { SettingsList } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { api, unwrap, type AuditEntry } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -35,10 +37,10 @@ function Actor({ entry }: { entry: AuditEntry }) {
   if (actor.kind === "system") {
     return (
       <span className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex size-[26px] shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <span className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-full bg-raise text-muted-foreground">
           <TerminalIcon className="size-3.5" />
         </span>
-        <span className="truncate text-body font-medium">
+        <span className="truncate text-small font-medium">
           <Trans>System</Trans>
         </span>
       </span>
@@ -47,10 +49,10 @@ function Actor({ entry }: { entry: AuditEntry }) {
   if (actor.kind === "operator") {
     return (
       <span className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex size-[26px] shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <span className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-full bg-raise text-muted-foreground">
           <TerminalIcon className="size-3.5" />
         </span>
-        <span className="truncate text-body font-medium">
+        <span className="truncate text-small font-medium">
           <Trans>Operator</Trans>
         </span>
       </span>
@@ -63,7 +65,7 @@ function Actor({ entry }: { entry: AuditEntry }) {
     <span className="flex min-w-0 items-center gap-2">
       {actor.kind === "api_key" ? <BotAvatar name={name} /> : <MemberAvatar name={name} />}
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-body font-medium">{name || actor.kind}</span>
+        <span className="truncate text-small font-medium">{name || actor.kind}</span>
         {caption && <span className="truncate text-caption text-faint">{caption}</span>}
       </span>
     </span>
@@ -176,8 +178,8 @@ export function AuditLogPage() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   return (
     <>
-      <GeneralHeader current="audit-log" />
-      <p className="max-w-2xl text-muted-foreground">
+      <GeneralHeader current="audit-log" plain />
+      <p className="m-0 text-small text-muted-foreground">
         <Trans>
           Who changed members, access, keys, webhooks, mail accounts, retention and exports, newest first. Only owners
           see this.
@@ -194,37 +196,49 @@ export function AuditLogPage() {
         setTo={setTo}
       />
       {list.isPending ? (
-        <Skeleton className="h-64 rounded-xl" />
+        <SettingsList>
+          <ListSkeleton rows={6} />
+        </SettingsList>
       ) : items.length === 0 ? (
-        <EmptyBox icon={ScrollTextIcon} title={<Trans>Nothing here</Trans>} testId="audit-empty">
-          {filtered ? (
-            <Trans>No entry matches these filters.</Trans>
-          ) : (
-            <Trans>Changes to members, keys, webhooks and other sensitive settings show up here.</Trans>
-          )}
-        </EmptyBox>
+        <EmptyView
+          icon={<ScrollTextIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>Nothing here</Trans>}
+          text={
+            filtered ? (
+              <Trans>No entry matches these filters.</Trans>
+            ) : (
+              <Trans>Changes to members, keys, webhooks and other sensitive settings show up here.</Trans>
+            )
+          }
+          testId="audit-empty"
+        />
       ) : (
-        <Card flush data-testid="audit-log">
-          <Rows>
-            {items.map((e) => (
-              <li
-                key={e.id}
-                className="grid grid-cols-[150px_minmax(0,220px)_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 py-3 phone:grid-cols-1"
-                data-testid="audit-row"
-              >
-                <time dateTime={e.created_at} className="text-small text-faint">
-                  {formatDateTime(e.created_at, i18n.locale)}
-                </time>
-                <Actor entry={e} />
-                <p className="min-w-0 text-body break-words">{sentence(e)}</p>
-              </li>
-            ))}
-          </Rows>
-          <div ref={setEnd} className="flex justify-center px-3 py-2 empty:hidden">
+        <>
+          <SettingsList testId="audit-log">
+            {items.map((e) => {
+              const text = sentence(e)
+              return (
+                <ListRow
+                  key={e.id}
+                  rowId={e.id}
+                  testId="audit-row"
+                  variant="two-line"
+                  sender={<Actor entry={e} />}
+                  date={
+                    <time dateTime={e.created_at} title={formatDateTime(e.created_at, i18n.locale)}>
+                      {formatDateTime(e.created_at, i18n.locale)}
+                    </time>
+                  }
+                  title={<span title={typeof text === "string" ? text : undefined}>{text}</span>}
+                />
+              )
+            })}
+          </SettingsList>
+          <div ref={setEnd} className="flex justify-center py-2 empty:hidden">
             {list.hasNextPage && (
               <Button
-                variant="ghost"
-                size="sm"
+                variant="plain"
+                size="bar"
                 onClick={() => void list.fetchNextPage()}
                 disabled={list.isFetchingNextPage}
               >
@@ -232,7 +246,7 @@ export function AuditLogPage() {
               </Button>
             )}
           </div>
-        </Card>
+        </>
       )}
       <ErrorLine error={list.error} />
     </>

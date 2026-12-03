@@ -1,13 +1,11 @@
 import { Trans } from "@lingui/react/macro"
-import { TriangleAlertIcon } from "lucide-react"
 import { createContext, useContext } from "react"
 import { createPortal } from "react-dom"
 
-import { ErrorLine, Stat, StatCard } from "@/components/common"
+import { ErrorLine, Stat, Stats } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { look } from "@/features/inbox/PageFrame"
-import { cn } from "@/lib/utils"
 
 type Slots = { toolbar: HTMLElement | null; actions: HTMLElement | null }
 
@@ -23,31 +21,15 @@ export function ActionsPortal({ children }: { children: React.ReactNode }) {
   return actions ? createPortal(children, actions) : null
 }
 
-export const headClass = "text-[11px] leading-4 font-semibold tracking-[0.05em] text-faint uppercase"
-
-export function Tiles({
-  children,
-  className,
-  testId,
-}: {
-  children: React.ReactNode
-  className?: string
-  testId?: string
-}) {
-  return (
-    <div className={cn("flex flex-wrap gap-2.5", className)} data-testid={testId}>
-      {children}
-    </div>
-  )
-}
+export const headClass = "text-tiny leading-4 font-semibold tracking-wider text-faint uppercase"
 
 export function SlaBar({ met, breached }: { met: number; breached: number }) {
   if (met + breached === 0) return null
   return (
-    <span className="flex h-2 w-[72px] shrink-0 gap-0.5" aria-hidden>
-      {met > 0 && <i className="block h-full rounded-s bg-success" style={{ flexGrow: met, flexBasis: 0 }} />}
+    <span className="flex h-2 w-18 shrink-0 gap-0.5" aria-hidden>
+      {met > 0 && <i className="block h-full rounded-s bg-ok" style={{ flexGrow: met, flexBasis: 0 }} />}
       {breached > 0 && (
-        <i className="block h-full min-w-0.5 rounded-e bg-destructive" style={{ flexGrow: breached, flexBasis: 0 }} />
+        <i className="block h-full min-w-0.5 rounded-e bg-bad" style={{ flexGrow: breached, flexBasis: 0 }} />
       )}
     </span>
   )
@@ -55,27 +37,27 @@ export function SlaBar({ met, breached }: { met: number; breached: number }) {
 
 export function LoadProblem({ error, onRetry, testId }: { error: unknown; onRetry: () => void; testId?: string }) {
   return (
-    <div className="mx-auto flex max-w-sm flex-col items-center gap-2.5 py-12 text-center" data-testid={testId}>
-      <span className="grid size-8 place-items-center rounded-full bg-destructive text-white">
-        <TriangleAlertIcon className="size-4" aria-hidden />
-      </span>
-      <ErrorLine error={error} />
-      <Button variant="outline" className={look.btnSm} onClick={onRetry}>
-        <Trans>Try again</Trans>
-      </Button>
-    </div>
+    <EmptyView
+      testId={testId}
+      title={<ErrorLine error={error} />}
+      action={
+        <Button variant="line" size="bar" onClick={onRetry}>
+          <Trans>Try again</Trans>
+        </Button>
+      }
+    />
   )
 }
 
 export function ReportSkeleton({ tiles = 5, testId }: { tiles?: number; testId?: string }) {
   return (
     <div className="flex flex-col gap-5" aria-busy="true" data-testid={testId}>
-      <StatCard>
+      <Stats>
         {Array.from({ length: tiles }, (_, i) => (
           <Stat key={i} value={<Skeleton className="my-1 h-6 w-16" />} label={<Skeleton className="h-3 w-20" />} />
         ))}
-      </StatCard>
-      <Skeleton className="h-72 rounded-[10px]" />
+      </Stats>
+      <Skeleton className="h-72 rounded-panel" />
     </div>
   )
 }

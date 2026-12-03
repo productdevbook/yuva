@@ -41,10 +41,6 @@ msgstr "Egy dizájn legfeljebb 200 blokkot tartalmazhat."
 msgid "A design can hold one message block."
 msgstr "Egy sablonban egy üzenetblokk lehet."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "A dizájn a levél megjelenése: kezdd egy sablonnal, majd használd a tömeges leveleidhez."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "A tartalék érték nélküli mező rést hagyhat, például „Szia ,”."
@@ -89,14 +85,9 @@ msgstr "Maradt egy fordítás egy olyan blokkhoz, amelynek már nincs szövege."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Egy verziót legfeljebb tízpercenként őrzünk meg szerkesztés közben, kézi mentéskor, egy visszaállításkor és amikor valaki más mentése nyer egy ütközésben. A legutóbbi 50 marad meg."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Hozzáadás"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Blokk hozzáadása"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Adj hozzá saját sorokat a kötelező lábléc fölé"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Minden levélhez hozzáadva: a jogi neved és postai címed, miért kapja a személy a levelet, valamint a leiratkozási és beállítási linkek."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Blokkokat hozzáadni és az elrendezést módosítani számítógépen lehet."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Archiválás"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Archiválod a kijelölt terveket ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "A kijelölt tervek archiválása (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Írd le ezt a képet azoknak, akik nem látják, vagy jelöld dekoratív
 msgid "Description for screen readers"
 msgstr "Leírás képernyőolvasóknak"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Dizájn"
@@ -487,10 +485,6 @@ msgstr "E-mail-cím"
 msgid "E-mail designs"
 msgstr "E-mail-dizájnok"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "E-mail elrendezések, amelyeket újrahasználsz a tömeges levelekben"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Jól olvasható: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Esemény"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Minden fajta"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Minden termék"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Eredeti ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "A tulajdonosok és adminok hoznak létre e-mail-dizájnokat és küldenek tömeges leveleket."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "A tulajdonosok és adminok hoznak létre e-mail-dizájnokat és küldenek tömeges leveleket. Az archiválás megőrzi a verziókat."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Oldal háttere"
@@ -1011,10 +1005,6 @@ msgstr "Beállítások linkje"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Előnézet"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} előnézete"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Másodlagos szöveg"
 msgid "Section"
 msgstr "Szakasz"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} kijelölése"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Válassz egy blokkot a módosításhoz. A dizájn beállításai az egész levélre vonatkoznak."
@@ -1160,6 +1154,10 @@ msgstr "Válassz egy blokkot a módosításhoz. A dizájn beállításai az egé
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Válassz egy blokkot a módosításhoz. Ezek a beállítások az egész levélre vonatkoznak."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Összes kijelölése"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Alak"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Megjelenítés"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Archiváltak mutatása"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Archivált dizájnok megjelenítése"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

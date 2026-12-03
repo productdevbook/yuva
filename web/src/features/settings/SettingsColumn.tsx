@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router"
 
 import { ProductsHome } from "@/features/settings/ProductsPage"
 import { SettingsLayout } from "@/features/settings/SettingsFrame"
-import { Page } from "@/features/settings/ui"
+import { Page } from "@/components/common/FormParts"
 import { api, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -15,6 +15,7 @@ const WIDE = [
   "/settings/slack",
   "/settings/webhooks",
   "/settings/connected-apps",
+  "/settings/migrations",
 ]
 
 function isWide(pathname: string) {
@@ -27,7 +28,7 @@ export function SettingsPane() {
   const { pathname } = useLocation()
   const own = pathname === "/settings/workspace" || /^\/settings\/inboxes\/[^/]+\/channels\/[^/]+$/.test(pathname)
   return (
-    <SettingsLayout>
+    <SettingsLayout wide={isWide(pathname)}>
       {own ? (
         <Outlet />
       ) : (

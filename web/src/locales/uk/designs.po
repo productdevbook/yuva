@@ -41,10 +41,6 @@ msgstr "У дизайні може бути не більше 200 блоків."
 msgid "A design can hold one message block."
 msgstr "У дизайні може бути один блок повідомлення."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Дизайн — це вигляд листа: почніть із шаблону, потім використовуйте його для своїх розсилок."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Поле без запасного значення може залишити прогалину, наприклад «Вітаю, ,»."
@@ -89,14 +85,9 @@ msgstr "Залишився переклад для блоку, у якому б�
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Версія зберігається не частіше за раз на десять хвилин під час редагування, під час ручного збереження, під час відновлення версії та коли чуже збереження перемагає в конфлікті. Залишається найновіших 50."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Додати"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Додати блок"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Додайте свої рядки над обов'язковим під
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Додається до кожного листа: ваша юридична назва й поштова адреса, чому людина отримує лист, а також посилання відписки та вподобань."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Додавати блоки й змінювати макет можна на комп’ютері."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Архівувати"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Архівувати вибрані макети ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Архівувати вибрані макети (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Опишіть це зображення для тих, хто його 
 msgid "Description for screen readers"
 msgstr "Опис для програм читання з екрана"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Дизайн"
@@ -487,10 +485,6 @@ msgstr "Адреса електронної пошти"
 msgid "E-mail designs"
 msgstr "Дизайни листів"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Макети листів, які ви використовуєте в розсилках"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Легко читається: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Подія"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Будь-який вид"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Усі продукти"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Оригінал ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Дизайни листів створюють, а розсилки надсилають власники й адміністратори."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Дизайни листів створюють, а розсилки надсилають власники й адміністратори. Під час архівування версії зберігаються."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Тло сторінки"
@@ -1011,10 +1005,6 @@ msgstr "Посилання на вподобання"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Попередній перегляд"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Попередній перегляд: {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Другорядний текст"
 msgid "Section"
 msgstr "Розділ"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Вибрати: {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Виберіть блок, щоб змінити його. Налаштування дизайну стосуються всього листа."
@@ -1160,6 +1154,10 @@ msgstr "Виберіть блок, щоб змінити його. Налашт�
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Виберіть блок, щоб змінити його. Ці налаштування стосуються всього листа."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Вибрати все"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Форма"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Показати"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Показати архівні"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Показати архівовані дизайни"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

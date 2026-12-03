@@ -26,7 +26,6 @@ import { useConversations } from "@/features/inbox/queries"
 import {
   ApiError,
   type Contact,
-  type ContactSummary,
   type ConversationListItem,
   type ConversationStatus,
   type UndeliverableEmail,
@@ -59,7 +58,7 @@ function UndeliverableNote({ contactId, u }: { contactId: string; u: Undeliverab
   const clear = useClearUndeliverable(contactId)
   const since = formatDateTime(u.created_at, i18n.locale)
   return (
-    <div className="flex flex-col gap-1 ps-[25px] text-caption" data-testid="undeliverable">
+    <div className="flex flex-col gap-1 ps-6.25 text-caption" data-testid="undeliverable">
       <span className="text-destructive">
         {u.reason === "complaint" ? (
           <Trans>Undeliverable: marked as spam by the recipient, {since}</Trans>
@@ -126,7 +125,6 @@ function AddAddress({ contact }: { contact: Contact }) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && (e.stopPropagation(), setOpen(false))}
         placeholder={t`name@example.com`}
-        className="h-9"
         data-testid="add-address-input"
       />
       <ErrorLine error={update.error} />
@@ -163,17 +161,17 @@ export function Identities({
               <li
                 key={e}
                 className={cn(
-                  "flex flex-col gap-1.5 rounded-[9px] border px-2.5 py-2",
+                  "flex flex-col gap-1.5 rounded-lg border px-2.5 py-2",
                   u && "border-destructive/30 bg-destructive/10"
                 )}
               >
                 <span className="flex min-h-5 items-center gap-2.5 text-small">
-                  <MailIcon className="size-[15px] shrink-0 text-faint" aria-hidden />
+                  <MailIcon className="size-3.75 shrink-0 text-faint" aria-hidden />
                   <span className="min-w-0 flex-1 truncate" title={e}>
                     {e}
                   </span>
                   {u && (
-                    <span className="inline-flex h-5 shrink-0 items-center rounded-md bg-destructive/10 px-[7px] text-[11px] font-semibold text-destructive">
+                    <span className="inline-flex h-5 shrink-0 items-center rounded-md bg-destructive/10 px-1.75 text-tiny font-semibold text-destructive">
                       <Trans>Undeliverable</Trans>
                     </span>
                   )}
@@ -185,9 +183,9 @@ export function Identities({
           {contact.external_ids.map((x) => (
             <li
               key={`${x.inbox_id}:${x.external_id}`}
-              className="flex min-h-9 items-center gap-2.5 rounded-[9px] border px-2.5 py-1.5 text-small"
+              className="flex min-h-9 items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-small"
             >
-              <SmartphoneIcon className="size-[15px] shrink-0 text-faint" aria-hidden />
+              <SmartphoneIcon className="size-3.75 shrink-0 text-faint" aria-hidden />
               <span className="min-w-0 flex-1 truncate">{inboxes.find((i) => i.id === x.inbox_id)?.name ?? "?"}</span>
               <span className="truncate font-mono text-caption text-muted-foreground" title={x.external_id}>
                 {x.external_id}
@@ -210,7 +208,7 @@ export function Attributes({ contact }: { contact: Contact }) {
   if (contact.locale) entries.unshift([t`Language`, languageName(contact.locale, i18n.locale)])
   if (entries.length === 0) return null
   return (
-    <dl className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-x-3 gap-y-2 text-small" data-testid="attributes">
+    <dl className="grid grid-cols-label gap-x-3 gap-y-2 text-small" data-testid="attributes">
       {entries.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="truncate text-faint" lang="" title={k}>
@@ -222,27 +220,6 @@ export function Attributes({ contact }: { contact: Contact }) {
         </div>
       ))}
     </dl>
-  )
-}
-
-export function Satisfaction({ summary }: { summary?: ContactSummary }) {
-  if (!summary) return null
-  const { good, bad } = summary.ratings
-  if (good + bad === 0) return null
-  return (
-    <div className="flex gap-2 text-small" data-testid="satisfaction">
-      <span className="rounded-full bg-success/10 px-2.5 py-1 text-success">
-        <Trans>{good} good</Trans>
-      </span>
-      <span
-        className={cn(
-          "rounded-full px-2.5 py-1",
-          bad ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"
-        )}
-      >
-        <Trans>{bad} bad</Trans>
-      </span>
-    </div>
   )
 }
 
@@ -320,14 +297,14 @@ export function ConversationRows({
               to={`/conversations/${c.id}`}
               className={cn(
                 "flex gap-3 transition-colors hover:bg-muted",
-                roomy ? "px-4 py-3.5" : "rounded-[10px] border bg-card p-3 hover:border-input hover:bg-card",
+                roomy ? "px-4 py-3.5" : "rounded-panel border bg-card p-3 hover:border-input hover:bg-card",
                 c.id === currentId && "bg-brand-wash hover:bg-brand-wash"
               )}
               data-testid="contact-conversation"
             >
               {roomy && (
-                <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] border text-muted-foreground">
-                  <ChannelIcon kind={channel?.kind ?? "api"} className="size-[15px]" />
+                <span className="grid size-8.5 shrink-0 place-items-center rounded-panel border text-muted-foreground">
+                  <ChannelIcon kind={channel?.kind ?? "api"} className="size-3.75" />
                 </span>
               )}
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -343,7 +320,7 @@ export function ConversationRows({
                           ? "text-brand"
                           : "text-faint"
                         : cn(
-                            "h-[22px] gap-1.5 rounded-full px-2 font-medium before:size-1.5 before:rounded-full before:bg-current",
+                            "h-5.5 gap-1.5 rounded-full px-2 font-medium before:size-1.5 before:rounded-full before:bg-current",
                             c.status === "open"
                               ? "bg-success/10 text-success"
                               : c.status === "snoozed"
@@ -580,7 +557,6 @@ export function NewConversationDialog({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               maxLength={500}
-              className="h-9"
             />
           </div>
           {warning && (

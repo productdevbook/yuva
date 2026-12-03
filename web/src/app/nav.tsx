@@ -11,7 +11,6 @@ import { useMailUnread } from "@/features/mail/queries"
 import { useSession } from "@/lib/session"
 
 export type PageKey =
-  | "home"
   | "inbox"
   | "mail"
   | "people"
@@ -25,7 +24,7 @@ export type PageKey =
   | "settings"
   | "imports"
 
-export type PageEntry = {
+type PageEntry = {
   key: PageKey
   label: string
   keys: string[]
@@ -34,23 +33,20 @@ export type PageEntry = {
   countLabel?: string
 }
 
-export type PageGroup = { key: string; title: string; entries: PageEntry[] }
+type PageGroup = { key: string; title: string; entries: PageEntry[] }
 
-export function useSection() {
-  const { apart, canManage } = useSession()
-  return sectionOf(useLocation().pathname, useRailView(), apart, canManage)
+function useSection() {
+  const { apart } = useSession()
+  return sectionOf(useLocation().pathname, useRailView(), apart)
 }
 
 export function useGo() {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const section = useSection()
-  const { apart, homePath, canManage } = useSession()
+  const { apart } = useSession()
   return (key: Section) => {
-    if (key === "home") {
-      const home = canManage ? homePath : "/home"
-      if (pathname !== home) navigate(home)
-    } else if (key === "mentions" || key === "assistants") {
+    if (key === "mentions" || key === "assistants") {
       setRailView(key)
       if (pathname !== `/${key}`) navigate(`/${key}`)
     } else if (key === "conversations") {
@@ -62,16 +58,13 @@ export function useGo() {
   }
 }
 
-export function isImports(pathname: string) {
+function isImports(pathname: string) {
   return pathname === "/settings/migrations" || pathname.startsWith("/migrations/")
 }
 
-export function pageOf(section: Section, pathname: string): PageKey {
+function pageOf(section: Section, pathname: string): PageKey {
   if (isImports(pathname)) return "imports"
-  if (pathname === "/settings/teams") return "team"
   switch (section) {
-    case "home":
-      return "home"
     case "mail":
       return "mail"
     case "contacts":
@@ -104,7 +97,7 @@ export function usePage(): PageKey {
   return pageOf(useSection(), useLocation().pathname)
 }
 
-export function useUnreadCount() {
+function useUnreadCount() {
   const list = useConversations({ kind: ["conversation"], purpose: "support" })
   return (list.data?.pages.flatMap((p) => p.items) ?? []).filter((c) => c.unread).length
 }
@@ -126,7 +119,6 @@ export function usePageGroups(): PageGroup[] {
     open: () => go(section),
   })
   const work: PageEntry[] = [
-    entry("home", t`Home`, SHORTCUTS.home, "home"),
     {
       ...entry("inbox", t`Inbox`, SHORTCUTS.conversations, "conversations"),
       count: unread,

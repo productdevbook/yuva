@@ -44,7 +44,7 @@ export function Revisions({
   const kinds = { save: <Trans>Saved</Trans>, publish: <Trans>Published</Trans>, restore: <Trans>Restored</Trans> }
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-[min(28rem,94vw)]" data-testid="help-revisions">
+      <SheetContent className="w-112 max-w-viewport" data-testid="help-revisions">
         <SheetHeader>
           <SheetTitle>
             <Trans>Revisions</Trans>
@@ -59,7 +59,7 @@ export function Revisions({
         <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 pb-4">
           <ErrorLine error={error ?? revisions.error} />
           {revisions.isPending ? (
-            <Skeleton className="h-20 w-full rounded-xl" />
+            <Skeleton className="h-20 w-full rounded-panel" />
           ) : (revisions.data ?? []).length === 0 ? (
             <p className="py-6 text-center text-body text-faint">
               <Trans>No earlier versions yet.</Trans>
@@ -67,7 +67,7 @@ export function Revisions({
           ) : (
             <ul className="flex flex-col gap-2">
               {(revisions.data ?? []).map((r) => (
-                <li key={r.id} className="rounded-[14px] border bg-card" data-testid="help-revision">
+                <li key={r.id} className="rounded-panel border bg-card" data-testid="help-revision">
                   <button
                     type="button"
                     className="flex w-full flex-col items-start gap-0.5 px-3 py-2.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -93,8 +93,8 @@ export function Revisions({
                         {r.body || <Trans>Empty</Trans>}
                       </div>
                       <Button
-                        size="sm"
-                        variant="outline"
+                        size="bar"
+                        variant="line"
                         className="self-end"
                         disabled={restoring}
                         onClick={() => onRestore(r)}

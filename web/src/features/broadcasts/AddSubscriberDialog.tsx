@@ -19,7 +19,7 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { useRefreshList } from "@/features/broadcasts/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, type MailingList, type Subscription, type SubscriptionCreate } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
@@ -105,7 +105,7 @@ export function AddSubscriberDialog({
   const code = add.error instanceof ApiError ? add.error.code : undefined
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] p-0 sm:max-w-lg" data-testid="add-subscriber-dialog">
+      <DialogContent className="max-h-vh-90 p-0 sm:max-w-lg" data-testid="add-subscriber-dialog">
         <form
           className="flex min-w-0 flex-col"
           onSubmit={(e) => {
@@ -215,7 +215,7 @@ export function AddSubscriberDialog({
                 </Field>
               </>
             ) : (
-              <Notice icon={MailIcon} className="text-small">
+              <Notice size="sm" icon={MailIcon}>
                 <Trans>
                   Until they click the link they stay waiting for confirmation and get no other mail. Unconfirmed
                   subscriptions are deleted after 30 days.
@@ -253,7 +253,7 @@ export function AddSubscriberDialog({
                   </span>
                 </Label>
                 {touched && !attested && (
-                  <p role="alert" className="text-small text-destructive">
+                  <p role="alert" className="text-small text-bad">
                     <Trans>Confirm the consent to add them.</Trans>
                   </p>
                 )}
@@ -262,7 +262,7 @@ export function AddSubscriberDialog({
             {code !== "invalid_email" && <ErrorLine error={add.error} />}
           </div>
           <DialogFooter className="sticky bottom-0 border-t bg-card px-6 py-3">
-            <Button type="submit" disabled={add.isPending} data-testid="sub-add">
+            <Button variant="ink" type="submit" disabled={add.isPending} data-testid="sub-add">
               {agreed ? <Trans>Add subscriber</Trans> : <Trans>Send the confirmation</Trans>}
             </Button>
           </DialogFooter>

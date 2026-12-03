@@ -245,6 +245,7 @@ msgstr "Szabály hozzáadása"
 msgid "Add a step"
 msgstr "Lépés hozzáadása"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Webhely hozzáadása"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Minden cél"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Minden webhely és alkalmazás"
 
@@ -586,11 +588,6 @@ msgstr "Konverziók időben"
 msgid "Conversions per 100 visitors."
 msgstr "Konverziók 100 látogatóra."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Cookie nélküli látogatók a webhelyeiden és alkalmazásaidban"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Másold ki most; nem jelenik meg újra. Az elvesztett linkek csak visszavonhatók és újra létrehozhatók."
@@ -619,10 +616,6 @@ msgstr "Megszámolva mint"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Országok"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Országok és városok, cím tárolása nélkül."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "A napok a tulajdonság időzónájában vannak. Az összegeik nélkülü
 msgid "Days waiting to be summed up"
 msgstr "Összegzésre váró napok"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Törlés"
@@ -726,9 +722,17 @@ msgstr "Export törlése"
 msgid "Delete funnel"
 msgstr "Tölcsér törlése"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Tölcsérek törlése"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Cél törlése"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Célok törlése"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Tulajdonság törlése"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Törlöd a(z) „{0}” szegmenst?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "A kijelölt exportok törlése (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Törli a kijelölt tölcséreket ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "A kijelölt tölcsérek törlése (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Törli a kijelölt célokat ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "A kijelölt célok törlése (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Törli a kijelölt linkeket ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "A kijelölt linkek törlése (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Megosztási link szerkesztése"
 msgid "Embed"
 msgstr "Beágyazás"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Beágyazások"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Add meg a linkkel kapott jelszót."
@@ -999,6 +1030,10 @@ msgstr "Lejárt"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Lejár"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Lejár: {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Hoszt"
 msgid "Host or app"
 msgstr "Hoszt vagy alkalmazás"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Hányan térnek vissza az első látogatásuk utáni hetekben."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Hogyan telepítsd"
@@ -1305,7 +1336,6 @@ msgstr "Elmúlt 7 nap"
 msgid "Last 90 days"
 msgstr "Elmúlt 90 nap"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Utolsó esemény"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "élő"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Továbbiak betöltése"
 
@@ -1432,10 +1460,6 @@ msgstr "Havi korlát"
 msgid "Months"
 msgstr "Hónapok"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "mozgás"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Mozgatás lefelé"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Tartós azonosító kell: a látogató ezen keresztül kapcsolódik."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Soha"
+msgid "Never expires"
+msgstr "Soha nem jár le"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Csak hozzájárulással"
 msgid "Only with prop"
 msgstr "Csak propokkal"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "megnyitás"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Nyisd meg a webhelyed egy oldalát a kódrészlettel a helyén. Ez zöldre vált, amint a szerver tárolta az első oldalmegtekintést. A Do Not Track vagy Global Privacy Control beállítású böngészők nem küldenek semmit, ezért teszteléshez használj másikat."
@@ -1927,10 +1946,6 @@ msgstr "Tartós azonosító"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Telefon"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Telefonok, számítógépek, rendszerek és böngészők."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Visszavonod: {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "A kijelölt linkek visszavonása"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Visszavonja a kijelölt linkeket ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Visszavonva"
 
@@ -2223,10 +2247,6 @@ msgstr "{pct}-ig görgetve itt: {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Görgetések"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Keresés, linkek, kampányok és az alkalmazásboltok."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Regisztrált"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Webhelyek és alkalmazások"
 
@@ -2437,6 +2458,14 @@ msgstr "A link azonnal leáll, és a listán marad."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "A link e nap végén leáll ({timezone}). Hagyd üresen, hogy visszavonásig érvényes legyen."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "A linkek azonnal leállnak, és eltűnnek a listáról."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "A linkek azonnal leállnak, és a listán maradnak."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "A modul hozzáad egy klienspluginet és a useYuvaAnalytics() composable-t. A NUXT_PUBLIC_YUVA_ANALYTICS_KEY futásidőben felülírja a kulcsot."
@@ -2465,13 +2494,17 @@ msgstr "A tartomány a részletes rekordokon kívül esik."
 msgid "The report could not be loaded"
 msgstr "A jelentést nem lehetett betölteni"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "A szkript, a riasztások, a megosztás és hogy mit őrzünk meg."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "A szerver saját adatbázisa"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "A céljaik megmaradnak."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "A számaik is törlődnek. Ez nem vonható vissza."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM-forrás"
 msgid "UTM term"
 msgstr "UTM-kifejezés"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "A Do Not Track vagy Global Privacy Control beállítású látogatók ne
 msgid "Visits"
 msgstr "Látogatások"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Sikernek számító látogatások és események"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Egy oldal- vagy képernyő-megtekintéssel és semmi mással rendelkező látogatások."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Webhely"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Webhely vagy alkalmazás"
@@ -2820,10 +2849,6 @@ msgstr "Hetek"
 msgid "What changed"
 msgstr "Mi változott"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Mit csináltak az emberek a webhelyeden és az alkalmazásaidban."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Mi tűnik ki"
@@ -2840,25 +2865,9 @@ msgstr "Mit exportálj"
 msgid "Where conversions come from"
 msgstr "Honnan jönnek a konverziók"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Hol morzsolódnak le az emberek egy cél felé vezető úton."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Hol kezdődik és végződik a tulajdonság napja."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Mely oldalakat látogatják az emberek, és melyek vezetnek kérdésekhez"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Mely látogatások végződnek kérdéssel a csapatodhoz."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Ki van itt az elmúlt 30 percben."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

@@ -13,7 +13,8 @@ import {
 import { ChatInstall } from "@/features/settings/channels/chat/ChatInstall"
 import { chatChannelInput, chatErrorField, chatForm, type ChatForm } from "@/features/settings/channels/chat/form"
 import { PageSection, useLatestChannel, usePatchChannel } from "@/features/settings/channels/sections"
-import { Card, FormActions, FormCard } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { FormActions } from "@/components/common/FormParts"
 import type { Channel } from "@/lib/api"
 
 function useChatSection(channel: Channel) {
@@ -49,7 +50,7 @@ function FormSection({
   const s = useChatSection(channel)
   return (
     <PageSection id={id} title={title}>
-      <FormCard
+      <SettingsGroup
         onSubmit={s.submit}
         footer={
           <FormActions
@@ -61,7 +62,7 @@ function FormSection({
         }
       >
         {children(s)}
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -98,7 +99,7 @@ function SwitchSection({
   }
   return (
     <PageSection id={id} title={title}>
-      <Card>{children({ f, set })}</Card>
+      <SettingsGroup>{children({ f, set })}</SettingsGroup>
     </PageSection>
   )
 }
@@ -148,9 +149,9 @@ export function UpdatesSection({ channel }: { channel: Channel }) {
 export function ChatInstallSection({ channel }: { channel: Channel }) {
   return (
     <PageSection id="install" title={<Trans>Install</Trans>}>
-      <Card>
+      <SettingsGroup>
         <ChatInstall channel={channel} />
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }

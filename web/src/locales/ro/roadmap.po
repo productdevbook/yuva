@@ -16,10 +16,6 @@ msgstr "{inboxName} nu are un canal de chat web. Adaugă mai întâi unul, pentr
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# feedback} few {# feedback-uri} other {# de feedback-uri}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# idee} few {# idei} other {# de idei}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} așteaptă aprobarea"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Numără vizualizările paginii panoului public fără cookie-uri."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Creează un panou"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Creează un panou ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Postările tuturor sunt publicate imediat, cu excepția celor ale autori
 msgid "Feedback"
 msgstr "Feedback"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "De la"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Veste bună: „{title}” a fost livrată. Mulțumim că ai cerut-o."
@@ -203,10 +197,6 @@ msgstr "Idee"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Idee creată"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Idei pentru care votează clienții tăi, cu feedbackul din spatele lor"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Fă-l privat"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Fă-l privat ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Fă-l public"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Fă-l public ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nume"
 msgid "New idea"
 msgstr "Idee nouă"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Idee nouă ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Idee nouă din acest feedback"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Niciun panou nu este încă public. Fă unul public în Setări."
+msgid "No board yet"
+msgstr "Încă nu există panou"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Folosește de la 3 la 48 de litere, cifre și cratime interioare."
 msgid "View board"
 msgstr "Vezi panoul"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Vizibilitate"

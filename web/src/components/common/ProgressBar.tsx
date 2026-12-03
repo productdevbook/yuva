@@ -5,6 +5,7 @@ export function ProgressBar({
   label,
   text,
   thin,
+  tone = "brand",
   className,
   testId,
 }: {
@@ -12,13 +13,14 @@ export function ProgressBar({
   label: string
   text?: string
   thin?: boolean
+  tone?: "brand" | "warn"
   className?: string
   testId?: string
 }) {
   const known = value !== undefined
   return (
     <span
-      className={cn("relative block w-full overflow-hidden rounded-full bg-muted", thin ? "h-1" : "h-2", className)}
+      className={cn("relative block w-full overflow-hidden rounded-full bg-track", thin ? "h-1" : "h-2", className)}
       role="progressbar"
       aria-label={label}
       aria-valuemin={known ? 0 : undefined}
@@ -29,7 +31,8 @@ export function ProgressBar({
     >
       <span
         className={cn(
-          "absolute inset-y-0 start-0 rounded-full bg-brand transition-[width] duration-700",
+          "absolute inset-y-0 start-0 rounded-full transition-all duration-700",
+          tone === "warn" ? "bg-warn" : "bg-brand",
           !known && "w-1/4 animate-pulse"
         )}
         style={known ? { width: `${Math.max(0, Math.min(100, value))}%` } : undefined}

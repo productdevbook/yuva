@@ -16,10 +16,6 @@ msgstr "{inboxName} non ha un canale di chat web. Aggiungine prima uno, perché 
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# feedback} other {# feedback}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# idea} other {# idee}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} in attesa di approvazione"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Conta le visualizzazioni di pagina della bacheca pubblica senza cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Crea bacheca"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Crea bacheca ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "I post di tutti vengono pubblicati subito, tranne quelli degli autori ch
 msgid "Feedback"
 msgstr "Feedback"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Da"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Buone notizie: «{title}» è stata rilasciata. Grazie per averla chiesta."
@@ -203,10 +197,6 @@ msgstr "Idea"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Idea creata"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Idee votate dai tuoi clienti, con il feedback che le sostiene"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Rendi privata"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Rendi privata ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Rendi pubblica"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Rendi pubblica ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nome"
 msgid "New idea"
 msgstr "Nuova idea"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Nuova idea ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Nuova idea da questo feedback"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Nessuna bacheca è ancora pubblica. Rendine pubblica una in Impostazioni."
+msgid "No board yet"
+msgstr "Ancora nessuna bacheca"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Usa da 3 a 48 lettere, numeri e trattini interni."
 msgid "View board"
 msgstr "Vedi bacheca"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Visibilità"

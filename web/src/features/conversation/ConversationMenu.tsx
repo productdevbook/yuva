@@ -34,9 +34,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { priorityClass } from "@/features/conversation/controls/shared"
-import { look } from "@/features/inbox/PageFrame"
 import type { Conversation, ConversationUpdate, Priority } from "@/lib/api"
-import { cn } from "@/lib/utils"
 import { useInboxes, useLabels } from "@/lib/workspace"
 
 export type MenuView = "root" | "priority" | "labels" | "move"
@@ -116,14 +114,14 @@ export function ConversationMenu({
       }}
     >
       <DropdownMenuTrigger
-        render={<Button variant="outline" className={cn(look.btnSm, "w-[30px] px-0")} />}
+        render={<Button variant="line" size="icon-bar-tall" />}
         aria-label={t`More actions`}
         title={t`More actions`}
         data-testid="conversation-menu"
       >
         <EllipsisIcon />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="max-h-[70svh] min-w-60">
+      <DropdownMenuContent align="end" className="max-h-vh-70 min-w-60">
         {view === "root" && (
           <>
             {enter(

@@ -4,9 +4,10 @@ import { useState } from "react"
 import { Link } from "react-router"
 
 import { ContactAvatar, Dot, ErrorLine, Segmented, sourceOf, useSourceText } from "@/components/common"
-import { Fold, FoldRow, FoldSub } from "@/components/common/Fold"
+import { PropertyBody, PropertyFold, PropertyRow } from "@/components/common/PropertiesPanel"
 import { formatDateTime, PRIORITIES, useEnumText } from "@/components/common/text"
 import { Badge } from "@/components/ui/badge"
+import { ToneChip } from "@/components/common/ToneChip"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BeforeRows, DetailRows, ProductRows, Seen } from "@/features/contact/ContactCard"
@@ -39,7 +40,7 @@ function readFolds(): Record<PanelPart, boolean> {
   }
 }
 
-export function usePanelFolds(reveal?: { part: PanelPart; n: number }) {
+function usePanelFolds(reveal?: { part: PanelPart; n: number }) {
   const [folds, setFolds] = useState(readFolds)
   const set = (part: PanelPart, open: boolean) =>
     setFolds((f) => {
@@ -74,7 +75,7 @@ export function LabelEditor({ c, update }: { c: Conversation; update: (body: Con
             key={l.id}
             variant="secondary"
             render={<button type="button" />}
-            className="h-6 gap-1 rounded-[5px] ps-2 pe-1.5 font-medium"
+            className="h-6 gap-1 rounded-md ps-2 pe-1.5 font-medium"
             onClick={() => update({ labels: c.labels.filter((id) => id !== l.id) })}
             aria-label={t`Remove label ${l.name}`}
             data-testid="panel-label"
@@ -92,8 +93,7 @@ export function LabelEditor({ c, update }: { c: Conversation; update: (body: Con
           rest.length > 0 && (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-6 px-1.5 text-small"
+              size="xs"
               aria-expanded={picking}
               onClick={() => setPicking((p) => !p)}
               data-testid="panel-label-add"
@@ -111,7 +111,7 @@ export function LabelEditor({ c, update }: { c: Conversation; update: (body: Con
               key={l.id}
               variant="outline"
               size="sm"
-              className="h-[26px] gap-1.5 px-2 text-small font-normal"
+              className="h-6.5 gap-1.5 px-2 text-small font-normal"
               onClick={() => update({ labels: [...c.labels, l.id] })}
               data-testid="panel-label-option"
             >
@@ -137,10 +137,7 @@ function TeamPick({ c }: { c: Conversation }) {
     { value: "none", label: t`None` },
   ]
   return (
-    <>
-      <FoldSub>
-        <Trans>Team</Trans>
-      </FoldSub>
+    <PropertyBody title={<Trans>Team</Trans>}>
       <Segmented
         value={c.team_id ?? "none"}
         onChange={(v) => updater.mutate({ team_id: v === "none" ? null : v })}
@@ -150,7 +147,7 @@ function TeamPick({ c }: { c: Conversation }) {
         itemClassName="h-6 px-2 text-small"
       />
       <ErrorLine error={updater.error} className="mt-1 text-caption" />
-    </>
+    </PropertyBody>
   )
 }
 
@@ -193,7 +190,7 @@ export function ConversationPanel({
 
   return (
     <>
-      <Fold
+      <PropertyFold
         title={<Trans>Person</Trans>}
         summary={personSum}
         open={folds.person}
@@ -201,75 +198,71 @@ export function ConversationPanel({
         testId="panel-person"
       >
         {contact.isPending ? (
-          <Skeleton className="h-10 w-full" />
+          <PropertyBody>
+            <Skeleton className="h-10 w-full" />
+          </PropertyBody>
         ) : !person ? (
-          <ErrorLine error={contact.error} />
+          <PropertyBody>
+            <ErrorLine error={contact.error} />
+          </PropertyBody>
         ) : (
           <>
-            <div className="flex min-w-0 items-center gap-2.5">
-              <ContactAvatar id={person.id} name={name} className="size-7 text-caption" />
-              <div className="min-w-0">
-                <b className="block truncate text-body font-semibold" data-testid="contact-sheet-name">
-                  {name}
-                </b>
-                {person.emails[0] && person.emails[0] !== name && (
-                  <span className="block truncate text-muted-foreground">{person.emails[0]}</span>
-                )}
+            <PropertyBody>
+              <div className="flex min-w-0 items-center gap-2.5">
+                <ContactAvatar id={person.id} name={name} className="size-7 text-caption" />
+                <div className="min-w-0">
+                  <b className="block truncate text-body font-semibold" data-testid="contact-sheet-name">
+                    {name}
+                  </b>
+                  {person.emails[0] && person.emails[0] !== name && (
+                    <span className="block truncate text-muted-foreground">{person.emails[0]}</span>
+                  )}
+                </div>
               </div>
-            </div>
-            <div className="mt-2.5">
               <Seen contactId={person.id} />
-            </div>
-            {person.blocked && (
-              <Badge variant="destructive" className="mt-2">
-                <Trans>Blocked</Trans>
-              </Badge>
-            )}
-            <div className="mt-2.5 empty:hidden">
-              <DetailRows contact={person} />
-            </div>
-            {person.inboxes.length > 1 && (
-              <div className="mt-2.5">
-                <ProductRows contact={person} />
-              </div>
-            )}
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-[30px]"
-                onClick={() => setStarting(true)}
-                data-testid="new-conversation-open"
-              >
-                <Trans>New conversation</Trans>
-              </Button>
-              {canManage && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-[30px]"
-                  onClick={() => setMerging(true)}
-                  data-testid="merge-contact"
-                >
-                  <Trans>Merge…</Trans>
-                </Button>
+              {person.blocked && (
+                <ToneChip tone="bad" className="self-start">
+                  <Trans>Blocked</Trans>
+                </ToneChip>
               )}
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-[30px]"
-                render={<Link to={`/contacts/${person.id}`} />}
-                data-testid="open-contact-page"
-              >
-                <Trans>Open in People</Trans>
-              </Button>
-            </div>
+            </PropertyBody>
+            <DetailRows contact={person} />
+            {person.inboxes.length > 1 && (
+              <PropertyBody>
+                <ProductRows contact={person} />
+              </PropertyBody>
+            )}
+            <PropertyBody>
+              <div className="flex flex-wrap gap-1.5">
+                <Button
+                  variant="line"
+                  size="bar-tall"
+                  onClick={() => setStarting(true)}
+                  data-testid="new-conversation-open"
+                >
+                  <Trans>New conversation</Trans>
+                </Button>
+                {canManage && (
+                  <Button variant="line" size="bar-tall" onClick={() => setMerging(true)} data-testid="merge-contact">
+                    <Trans>Merge…</Trans>
+                  </Button>
+                )}
+                <Button
+                  variant="line"
+                  size="bar-tall"
+                  render={<Link to={`/contacts/${person.id}`} />}
+                  data-testid="open-contact-page"
+                >
+                  <Trans>Open in People</Trans>
+                </Button>
+              </div>
+            </PropertyBody>
             {canManage && <MergeContactDialog target={person} open={merging} onOpenChange={setMerging} />}
             <NewConversationDialog contact={person} open={starting} onOpenChange={setStarting} />
           </>
         )}
-      </Fold>
-      <Fold
+      </PropertyFold>
+      <PropertyFold
         title={<Trans>This conversation</Trans>}
         summary={convSum}
         open={folds.conv}
@@ -277,77 +270,65 @@ export function ConversationPanel({
         testId="panel-conversation"
       >
         <div data-testid="conversation-info">
-          <FoldRow label={<Trans>Status</Trans>} value={text.statusOf(c.status, c.kind)} />
-          {inbox && <FoldRow label={<Trans>Product</Trans>} value={inbox.name} />}
-          <FoldRow
+          <PropertyRow label={<Trans>Status</Trans>} value={text.statusOf(c.status, c.kind)} />
+          {inbox && <PropertyRow label={<Trans>Product</Trans>} value={inbox.name} />}
+          <PropertyRow
             label={<Trans>Assignee</Trans>}
             value={assignee ? assignee.name || assignee.email : <Trans>Unassigned</Trans>}
           />
-          {source && <FoldRow label={<Trans>Channel</Trans>} value={sourceText[source]} />}
-          <FoldRow label={<Trans>Started</Trans>} value={formatDateTime(c.created_at, i18n.locale)} />
+          {source && <PropertyRow label={<Trans>Channel</Trans>} value={sourceText[source]} />}
+          <PropertyRow label={<Trans>Started</Trans>} value={formatDateTime(c.created_at, i18n.locale)} />
         </div>
         <TeamPick c={c} />
-        <FoldSub>
-          <Trans>Priority</Trans>
-        </FoldSub>
-        <Segmented
-          value={c.priority}
-          onChange={(p) => update({ priority: p as Priority })}
-          items={priorities.map((p) => ({ value: p, label: text.priority[p], testId: `panel-priority-${p}` }))}
-          label={t`Priority`}
-          className="max-w-full flex-wrap"
-          itemClassName="h-6 px-2 text-small"
-        />
-        <FoldSub>
-          <Trans>Labels</Trans>
-        </FoldSub>
-        <LabelEditor c={c} update={update} />
+        <PropertyBody title={<Trans>Priority</Trans>}>
+          <Segmented
+            value={c.priority}
+            onChange={(p) => update({ priority: p as Priority })}
+            items={priorities.map((p) => ({ value: p, label: text.priority[p], testId: `panel-priority-${p}` }))}
+            label={t`Priority`}
+            className="max-w-full flex-wrap"
+            itemClassName="h-6 px-2 text-small"
+          />
+        </PropertyBody>
+        <PropertyBody title={<Trans>Labels</Trans>}>
+          <LabelEditor c={c} update={update} />
+        </PropertyBody>
         {hasFields && (
-          <>
-            <FoldSub>
-              <Trans>Fields</Trans>
-            </FoldSub>
+          <PropertyBody title={<Trans>Fields</Trans>}>
             <div data-testid="fields-section">
               <ConversationFields conversationId={c.id} />
             </div>
-          </>
+          </PropertyBody>
         )}
         {email && (
-          <>
-            <FoldSub>
-              <Trans>Participants</Trans>
-            </FoldSub>
+          <PropertyBody title={<Trans>Participants</Trans>}>
             <Participants conversationId={c.id} bare />
-          </>
+          </PropertyBody>
         )}
         {person && (person.client_info || c.client_info) && (
-          <>
-            <FoldSub>
-              <Trans>Device</Trans>
-            </FoldSub>
+          <PropertyBody title={<Trans>Device</Trans>}>
             <div data-testid="device-section">
               <DeviceInfo contact={person} conversationId={c.id} />
             </div>
-          </>
+          </PropertyBody>
         )}
-        <FoldSub>
-          <Trans>Media, links and docs</Trans>
-        </FoldSub>
-        {media ? (
-          <ConversationMedia conversationId={c.id} />
-        ) : (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="-ms-2 h-7 px-2 text-small"
-            onClick={() => setMedia(true)}
-            data-testid="contact-tab-media"
-          >
-            <Trans>Show</Trans>
-          </Button>
-        )}
-      </Fold>
-      <Fold
+        <PropertyBody title={<Trans>Media, links and docs</Trans>}>
+          {media ? (
+            <ConversationMedia conversationId={c.id} />
+          ) : (
+            <Button
+              variant="plain"
+              size="bar"
+              className="-ms-2 self-start"
+              onClick={() => setMedia(true)}
+              data-testid="contact-tab-media"
+            >
+              <Trans>Show</Trans>
+            </Button>
+          )}
+        </PropertyBody>
+      </PropertyFold>
+      <PropertyFold
         title={<Trans>Earlier conversations</Trans>}
         summary={conversations.isPending ? "" : others.length > 0 ? String(others.length) : t`None`}
         open={folds.past}
@@ -355,20 +336,24 @@ export function ConversationPanel({
         testId="panel-earlier"
       >
         {conversations.isPending ? (
-          <Skeleton className="h-10 w-full" />
+          <PropertyBody>
+            <Skeleton className="h-10 w-full" />
+          </PropertyBody>
         ) : (
           <BeforeRows items={conversations.items} currentId={c.id} dots limit={8} />
         )}
-      </Fold>
-      <Fold
+      </PropertyFold>
+      <PropertyFold
         title={<Trans>Notes</Trans>}
         summary={noteCount === undefined ? "" : noteCount === "0" ? t`None` : noteCount}
         open={folds.notes}
         onOpenChange={(o) => setFold("notes", o)}
         testId="panel-notes"
       >
-        <ContactNotes contactId={c.contact_id} />
-      </Fold>
+        <PropertyBody>
+          <ContactNotes contactId={c.contact_id} />
+        </PropertyBody>
+      </PropertyFold>
     </>
   )
 }

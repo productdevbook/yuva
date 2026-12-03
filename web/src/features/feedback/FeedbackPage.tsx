@@ -7,24 +7,23 @@ import {
   ContactAvatar,
   Dot,
   ErrorLine,
-  InfoColumn,
-  InfoSection,
   isVisitor,
-  KV,
-  PageLayout,
-  PageTop,
-  SectionHeading,
+  Segmented,
   toast,
   TopPortal,
   TopSlotProvider,
   useCopy,
   VisitorAvatar,
 } from "@/components/common"
+import { DetailLayout, DetailTitle } from "@/components/common/DetailLayout"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
 import { useFeedbackCategories } from "@/components/common/feedbackCategories"
 import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { formatDateTime, useEnumText, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
 import { useContact } from "@/features/contact/queries"
 import { contactName } from "@/features/contact/Section"
 import { useConversationActions } from "@/features/conversation/actions"
@@ -33,8 +32,7 @@ import { useFeedbackRows } from "@/features/conversation/Feedback"
 import { isPreviewable } from "@/features/conversation/messages/Attachments"
 import { useConversation, useMessages, useUpdateConversation } from "@/features/conversation/queries"
 import { feedbackBack } from "@/features/feedback/FeedbackHome"
-import { CategoryPill, feedbackPlace, progressTone } from "@/features/feedback/FeedbackList"
-import { ConversationEyebrow } from "@/features/inbox/InboxSide"
+import { CategoryPill, feedbackPlace } from "@/features/feedback/FeedbackList"
 import { Lightbox } from "@/features/feedback/Lightbox"
 import { IssuesCard } from "@/features/feedback/IssuesCard"
 import { RoadmapCard } from "@/features/feedback/RoadmapCard"
@@ -62,36 +60,17 @@ function ProgressPicker({ c }: { c: Conversation }) {
       { onError: (e) => toast(errorText(e)) }
     )
   return (
-    <div
-      role="radiogroup"
-      aria-label={t`Progress`}
-      className="flex flex-wrap rounded-[10px] border bg-surface p-[3px]"
-      data-testid="progress-strip"
-    >
-      {STEPS.map((p) => {
-        const on = current === p
-        return (
-          <button
-            key={p}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => set(p)}
-            className={cn(
-              "h-[30px] flex-auto rounded-[7px] px-2 text-[13px] whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-              on
-                ? cn(
-                    "border-0 bg-background font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.1)]",
-                    p === "none" ? "text-foreground" : progressTone[p]
-                  )
-                : "text-muted-foreground hover:text-foreground"
-            )}
-            data-testid={`progress-step-${p}`}
-          >
-            {p === "none" ? t`None` : text.progress[p]}
-          </button>
-        )
-      })}
+    <div className="overflow-x-auto" data-testid="progress-strip">
+      <Segmented
+        value={current}
+        onChange={set}
+        label={t`Progress`}
+        items={STEPS.map((p) => ({
+          value: p,
+          label: p === "none" ? t`None` : text.progress[p],
+          testId: `progress-step-${p}`,
+        }))}
+      />
     </div>
   )
 }
@@ -114,7 +93,7 @@ function Shots({ c }: { c: Conversation }) {
           key={a.id}
           type="button"
           onClick={() => setOpen(i)}
-          className="block h-32 w-[72px] overflow-hidden rounded-[10px] border bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="block h-32 w-18 overflow-hidden rounded-lg border border-hairline bg-raise outline-none focus-visible:ring-2 focus-visible:ring-ring"
           title={a.name}
           data-testid="attachment"
         >
@@ -137,39 +116,32 @@ function useCopyDetails(c: Conversation, f: Feedback) {
   return { rows, copied, copyAll }
 }
 
-function Meta({ c, f }: { c: Conversation; f: Feedback }) {
+function DeviceGroup({ c, f }: { c: Conversation; f: Feedback }) {
   const { t } = useLingui()
   const { rows, copied, copyAll } = useCopyDetails(c, f)
+  if (rows.length === 0) return null
   return (
-    <section data-testid="feedback-details">
-      <SectionHeading
-        title={<Trans>Device and app</Trans>}
-        more={
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            className="text-muted-foreground"
-            onClick={() => void copyAll()}
-            aria-label={t`Copy the feedback details`}
-            title={t`Copy the feedback details (Y)`}
-            data-testid="copy-feedback"
-          >
-            {copied ? <CheckIcon /> : <CopyIcon />}
-          </Button>
-        }
-      />
-      <dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-6 border-t border-line-soft">
-        {rows.map(([k, v, mono]) => (
-          <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-line-soft py-2 text-body">
-            <dt className="shrink-0 text-muted-foreground">{k}</dt>
-            <dd className={cn("m-0 min-w-0 truncate text-end", mono && "font-mono text-xs leading-5")} title={v}>
-              {v}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <PropertyGroup
+      testId="feedback-details"
+      title={t`Device and app`}
+      action={
+        <Button
+          type="button"
+          variant="plain"
+          size="icon-xs"
+          onClick={() => void copyAll()}
+          aria-label={t`Copy the feedback details`}
+          title={t`Copy the feedback details (Y)`}
+          data-testid="copy-feedback"
+        >
+          {copied ? <CheckIcon /> : <CopyIcon />}
+        </Button>
+      }
+    >
+      {rows.map(([k, v, mono]) => (
+        <PropertyRow key={k} label={k} title={v} value={<span className={cn(mono && "font-mono")}>{v}</span>} />
+      ))}
+    </PropertyGroup>
   )
 }
 
@@ -205,7 +177,7 @@ function Actions({
   useHotkeys({
     [SHORTCUTS.reply]: onReply,
     [SHORTCUTS.close]: toggle,
-    [SHORTCUTS.progress]: () => progress.current?.querySelector<HTMLElement>("[aria-checked=true]")?.focus(),
+    [SHORTCUTS.progress]: () => progress.current?.querySelector<HTMLElement>("[aria-pressed=true]")?.focus(),
     [SHORTCUTS.idea]: onIdea,
     [SHORTCUTS.createIssue]: () => onIssue("create"),
     [SHORTCUTS.linkIssue]: () => onIssue("link"),
@@ -213,20 +185,15 @@ function Actions({
   return (
     <TopPortal>
       <Button
-        variant="outline"
-        className="h-8 rounded-[9px] border-input bg-card px-3 font-normal"
+        variant="plain"
+        size="bar"
         onClick={toggle}
         title={closed ? undefined : t`Resolve (E)`}
         data-testid={closed ? "reopen-conversation" : "close-conversation"}
       >
         {closed ? <Trans>Reopen</Trans> : <Trans>Resolve</Trans>}
       </Button>
-      <Button
-        className="h-8 rounded-[9px] bg-foreground px-3 text-background hover:bg-foreground/90"
-        onClick={onReply}
-        title={t`Reply (R)`}
-        data-testid="feedback-reply"
-      >
+      <Button size="bar" onClick={onReply} title={t`Reply (R)`} data-testid="feedback-reply">
         <Trans>Reply</Trans>
       </Button>
     </TopPortal>
@@ -239,7 +206,7 @@ function Detail({ c, onReply }: { c: Conversation; onReply: () => void }) {
   const inbox = useInboxes().data?.find((i) => i.id === c.inbox_id)
   const [ideaLinking, setIdeaLinking] = useState<"link" | "new" | null>(null)
   const [issueMode, setIssueMode] = useState<IssueMode | null>(null)
-  const progress = useRef<HTMLElement>(null)
+  const progress = useRef<HTMLDivElement>(null)
   const f = c.feedback
   const name = contact ? contactName(contact, t`Unnamed contact`) : c.contact_id ? "…" : ""
   const raw = (f?.text || c.subject).trim()
@@ -247,12 +214,12 @@ function Detail({ c, onReply }: { c: Conversation; onReply: () => void }) {
   const body = rest.join("\n").trim()
   const where = feedbackPlace(f)
   return (
-    <article className="max-w-[720px]" data-testid="feedback-detail" data-conversation-id={c.id}>
-      <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2 text-small text-muted-foreground">
+    <article data-testid="feedback-detail" data-conversation-id={c.id}>
+      <div className="flex min-w-0 flex-wrap items-center gap-2 text-small text-muted-foreground">
         {f && <CategoryPill category={f.category} inboxId={c.inbox_id} />}
         {inbox && (
           <>
-            <Dot color={inbox.branding.color} className="size-[7px] rounded-full" />
+            <Dot color={inbox.branding.color} className="size-1.75 rounded-full" />
             <span className="truncate">{inbox.name}</span>
           </>
         )}
@@ -263,10 +230,10 @@ function Detail({ c, onReply }: { c: Conversation; onReply: () => void }) {
           </>
         )}
       </div>
-      <h1 className="m-0 mt-2.5 text-page leading-[34px] text-balance break-words" dir="auto">
-        {title}
-      </h1>
-      <p className="m-0 mt-1.5 text-reading text-muted-foreground">
+      <div className="mt-2" dir="auto">
+        <DetailTitle value={title} className="text-balance" />
+      </div>
+      <p className="m-0 mt-1.5 text-small text-muted-foreground">
         {contact && (
           <>
             <Link
@@ -281,32 +248,34 @@ function Detail({ c, onReply }: { c: Conversation; onReply: () => void }) {
         <time dateTime={c.created_at}>{formatDateTime(c.created_at, i18n.locale)}</time>
       </p>
       {body && (
-        <p className="m-0 mt-6 text-base leading-7 whitespace-pre-line text-fg2" dir="auto">
+        <p className="m-0 mt-6 text-body leading-6 whitespace-pre-line text-fg2" dir="auto">
           {body}
         </p>
       )}
       <div className="mt-4 empty:hidden">
         <Shots c={c} />
       </div>
-      <section ref={progress}>
-        <SectionHeading
-          title={<Trans>Progress</Trans>}
-          lead={
-            c.idea ? (
-              <Trans>
-                Moving the idea to Planned, In progress or Shipped sets this for linked feedback that has no progress
-                yet.
-              </Trans>
-            ) : (
-              <Trans>Progress · the person sees this</Trans>
-            )
-          }
-        />
-        <ProgressPicker c={c} />
-      </section>
-      <RoadmapCard c={c} onLink={() => setIdeaLinking("link")} onNew={() => setIdeaLinking("new")} />
-      <IssuesCard c={c} onCreate={() => setIssueMode("create")} onLink={() => setIssueMode("link")} />
-      {f && <Meta c={c} f={f} />}
+      <div className="mt-8 flex flex-col gap-8">
+        <div ref={progress}>
+          <SettingsGroup
+            title={<Trans>Progress</Trans>}
+            description={
+              c.idea ? (
+                <Trans>
+                  Moving the idea to Planned, In progress or Shipped sets this for linked feedback that has no progress
+                  yet.
+                </Trans>
+              ) : (
+                <Trans>Progress · the person sees this</Trans>
+              )
+            }
+          >
+            <ProgressPicker c={c} />
+          </SettingsGroup>
+        </div>
+        <RoadmapCard c={c} onLink={() => setIdeaLinking("link")} onNew={() => setIdeaLinking("new")} />
+        <IssuesCard c={c} onCreate={() => setIssueMode("create")} onLink={() => setIssueMode("link")} />
+      </div>
       <Actions
         c={c}
         name={name}
@@ -340,47 +309,51 @@ function DetailInfo({ c }: { c: Conversation }) {
   const visitor = !!contact && isVisitor(contact.name, contact.emails[0])
   const progress = c.feedback?.progress
   return (
-    <>
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
       {contact && (
-        <Link
-          to={`/contacts/${contact.id}`}
-          className="mb-4 flex min-w-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          data-testid="feedback-contact"
-        >
-          {visitor ? (
-            <VisitorAvatar className="size-9" />
-          ) : (
-            <ContactAvatar id={contact.id} name={name} className="size-9 text-small font-semibold" />
+        <PropertyGroup title={t`From`}>
+          <PropertyRow
+            label={t`Person`}
+            icon={
+              visitor ? (
+                <VisitorAvatar className="size-5" />
+              ) : (
+                <ContactAvatar id={contact.id} name={name} className="size-5 text-tiny font-medium" />
+              )
+            }
+            value={name}
+            to={`/contacts/${contact.id}`}
+            testId="feedback-contact"
+          />
+          {contact.emails[0] && contact.emails[0] !== name && (
+            <PropertyRow label={t`E-mail`} value={contact.emails[0]} title={contact.emails[0]} />
           )}
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-reading font-semibold">{name}</span>
-            {contact.emails[0] && contact.emails[0] !== name && (
-              <span className="truncate font-mono text-xs text-muted-foreground">{contact.emails[0]}</span>
-            )}
-          </span>
-        </Link>
+        </PropertyGroup>
       )}
-      <InfoSection title={t`Feedback`} testId="feedback-info">
-        <KV label={t`Status`} value={text.statusOf(c.status, c.kind)} />
-        <KV label={t`Progress`} value={progress ? text.progress[progress] : t`None`} />
-        {inbox && <KV label={t`Product`} value={inbox.name} />}
-        <KV label={t`Started`} value={formatDateTime(c.created_at, i18n.locale)} />
-      </InfoSection>
+      <PropertyGroup title={t`Feedback`} testId="feedback-info">
+        <PropertyRow label={t`Status`} value={text.statusOf(c.status, c.kind)} />
+        <PropertyRow label={t`Progress`} value={progress ? text.progress[progress] : t`None`} />
+        {inbox && (
+          <PropertyRow
+            label={t`Product`}
+            icon={<Dot color={inbox.branding.color} className="size-1.75 rounded-full" />}
+            value={inbox.name}
+          />
+        )}
+        <PropertyRow label={t`Started`} value={formatDateTime(c.created_at, i18n.locale)} />
+      </PropertyGroup>
       {contact?.activity && (
-        <InfoSection title={t`From this person`} testId="feedback-person">
-          <KV
+        <PropertyGroup title={t`From this person`} testId="feedback-person">
+          <PropertyRow
             label={t`Conversations`}
             value={fmt.format(contact.activity.conversations)}
             to={`/contacts/${contact.id}`}
           />
-          <KV
-            label={t`Open`}
-            value={fmt.format(contact.activity.open_conversations)}
-            tone={contact.activity.open_conversations > 0 ? "brand" : undefined}
-          />
-        </InfoSection>
+          <PropertyRow label={t`Open`} value={fmt.format(contact.activity.open_conversations)} />
+        </PropertyGroup>
       )}
-    </>
+      {c.feedback && <DeviceGroup c={c} f={c.feedback} />}
+    </PropertiesPanel>
   )
 }
 
@@ -392,44 +365,42 @@ export function FeedbackPage({ id }: { id: string }) {
   const thread = params.get("thread") === "1"
   const conversation = useConversation(id)
   const c = conversation.data
+  const title = c ? ((c.feedback?.text || c.subject).trim().split("\n")[0] ?? "") : ""
   useLayoutEffect(() => {
     window.scrollTo({ top: 0 })
   }, [id, thread])
   const back = thread ? { label: t`Feedback`, to: `/feedback/${id}` } : { label: t`Feedback`, to: feedbackBack() }
   useHotkeys({ Escape: () => navigate(back.to) })
   return (
-    <PageLayout
-      testId="feedback-page"
-      label={t`Feedback`}
-      aside={
-        c &&
-        !thread && (
-          <InfoColumn label={t`Details`}>
-            <DetailInfo c={c} />
-          </InfoColumn>
-        )
-      }
-    >
-      <PageTop back={back} slot={setSlot}>
-        {thread && <ConversationEyebrow id={id} />}
-      </PageTop>
-      <div className="max-w-[980px]">
-        <TopSlotProvider value={slot}>
-          {thread ? (
-            <ChatView key={id} id={id} flat panel={false} inlinePanel={false} onPanel={() => {}} />
-          ) : conversation.isPending ? (
-            <div className="mt-3 flex max-w-[720px] flex-col gap-3">
-              <Skeleton className="h-5 w-32" />
-              <Skeleton className="h-8 w-3/4" />
-              <Skeleton className="h-16 w-full" />
-            </div>
-          ) : c ? (
-            <Detail key={c.id} c={c} onReply={() => navigate(`/feedback/${c.id}?thread=1`)} />
-          ) : (
-            <ErrorLine error={conversation.error} className="mt-3" />
-          )}
-        </TopSlotProvider>
-      </div>
-    </PageLayout>
+    <TopSlotProvider value={slot}>
+      <DetailLayout
+        testId="feedback-page"
+        fill={thread}
+        header={
+          <PageHeader
+            crumbs={[
+              { label: t`Feedback`, to: feedbackBack(), testId: "top-back" },
+              ...(thread ? [{ label: title || t`Feedback`, to: `/feedback/${id}` }, { label: t`Conversation` }] : []),
+              ...(!thread ? [{ label: title || "…" }] : []),
+            ]}
+            actions={<span ref={setSlot} className="flex items-center gap-1" />}
+            testId="detail-header"
+          />
+        }
+        panel={c && !thread ? <DetailInfo c={c} /> : undefined}
+      >
+        {thread ? (
+          <ChatView key={id} id={id} flat panel={false} inlinePanel={false} onPanel={() => {}} />
+        ) : conversation.isPending ? (
+          <div aria-busy>
+            <ListSkeleton rows={3} />
+          </div>
+        ) : c ? (
+          <Detail key={c.id} c={c} onReply={() => navigate(`/feedback/${c.id}?thread=1`)} />
+        ) : (
+          <ErrorLine error={conversation.error} />
+        )}
+      </DetailLayout>
+    </TopSlotProvider>
   )
 }

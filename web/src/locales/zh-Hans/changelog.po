@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, other {{shownCount} 条条目}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "已发布 {published} / {total} 个条目"
@@ -41,7 +36,6 @@ msgstr "地址结尾"
 msgid "Agents may publish"
 msgstr "客服可以发布"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "所有标签"
@@ -58,7 +52,7 @@ msgstr "分析属性"
 msgid "Another changelog already uses this address, now or before."
 msgstr "另一个更新日志正在使用或曾经使用这个地址。"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "任意状态"
 
@@ -90,16 +84,11 @@ msgstr "更新日志"
 msgid "Changelogs"
 msgstr "更新日志"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "更新日志 ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "选择图片"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "清除筛选"
 
@@ -112,11 +101,6 @@ msgstr "不使用 Cookie 统计更新日志的页面浏览量。"
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "创建更新日志"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "创建更新日志 ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "删除更新日志及其条目和翻译。公开地址将停止工作。
 msgid "Description"
 msgstr "描述"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "详情"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "草稿"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "草稿"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "每个产品有一个更新日志。所有者和管理员创建并发布。"
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "条目"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "条目 ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "已修复"
 msgid "How it looks"
 msgstr "显示效果"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "在 {0} 中的显示效果"
+msgid "How it looks in {name}"
+msgstr "在 {name} 中的显示效果"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "它的草稿会被删除。其他语言会保留。"
 msgid "Keep mine"
 msgstr "保留我的"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "标签"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "标签"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "语言"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "语言"
@@ -293,9 +270,9 @@ msgstr "标记为最新"
 msgid "More"
 msgstr "更多"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "移动"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "{name} 的更多操作"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "新"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "新建文章"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "新建文章"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "新建文章 ({newKey})"
+msgid "No changelog yet"
+msgstr "还没有更新日志"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "关闭：客服代理撰写草稿并提交，由所有者和管理员发
 msgid "Only owners and admins can do this."
 msgstr "只有所有者和管理员可以这样做。"
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "打开"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "原件"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "图片"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "预览"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "预览（{alt} P）"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "预览（{previewKey}）"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "发布"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "发布（{publishKey}）"
 
@@ -452,10 +416,6 @@ msgstr "已发布"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "按计划发布失败。"
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "在你的产品和网页中显示的发布说明"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "搜索条目…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "选择"
+msgid "Select all"
+msgstr "全选"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "发送渠道"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "设置"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "设置 ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "你编辑时有人保存了此翻译。"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "从标题开始。接下来再写正文，在发布之前它一直是草稿。"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "状态"
@@ -680,10 +636,6 @@ msgstr "重试"
 msgid "Unpublish"
 msgstr "取消发布"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "取消发布（{publishKey}）"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "要撤回此条目吗？"
@@ -709,7 +661,10 @@ msgstr "未保存的更改"
 msgid "Unschedule"
 msgstr "取消安排"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "无标题条目"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "查看"
 msgid "View changelog"
 msgstr "查看更新日志"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "新动态"
 

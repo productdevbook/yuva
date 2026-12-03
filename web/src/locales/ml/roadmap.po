@@ -16,10 +16,6 @@ msgstr "{inboxName} ന് വെബ് ചാറ്റ് ചാനൽ ഇല�
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# ഫീഡ്ബാക്ക്} other {# ഫീഡ്ബാക്കുകൾ}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# ആശയം} other {# ആശയങ്ങൾ}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "കുക്കികൾ ഇല്ലാതെ പൊതു ബോർഡിന്റെ പേജ് കാഴ്ചകൾ എണ്ണുന്നു."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "ബോർഡ് സൃഷ്ടിക്കുക"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "ബോർഡ് സൃഷ്ടിക്കുക ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "നിങ്ങൾ സ്പാം എന്ന് അടയാളപ്
 msgid "Feedback"
 msgstr "ഫീഡ്ബാക്ക്"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "അയച്ചത്"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "സന്തോഷവാർത്ത: “{title}” റിലീസ് ചെയ്തു. ഇത് ആവശ്യപ്പെട്ടതിന് നന്ദി."
@@ -203,10 +197,6 @@ msgstr "ആശയം"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "ആശയം ആരംഭിച്ചു"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "നിങ്ങളുടെ ഉപഭോക്താക്കൾ വോട്ട് ചെയ്യുന്ന ആശയങ്ങൾ, അവയ്ക്ക് പിന്നിലെ ഫീഡ്‌ബാക്കോടെ"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "സ്വകാര്യമാക്കുക"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "സ്വകാര്യമാക്കുക ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "പൊതുവാക്കുക"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "പൊതുവാക്കുക ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "പേര്"
 msgid "New idea"
 msgstr "പുതിയ ആശയം"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "പുതിയ ആശയം ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "ഈ ഫീഡ്ബാക്കിൽ നിന്ന് പുതിയ ആശയം"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "ഇതുവരെ ഒരു ബോർഡും പൊതുവല്ല. ക്രമീകരണങ്ങളിൽ ഒന്ന് പൊതുവാക്കുക."
+msgid "No board yet"
+msgstr "ഇതുവരെ ബോർഡില്ല"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "3 മുതൽ 48 വരെ അക്ഷരങ്ങൾ, അക്കങ
 msgid "View board"
 msgstr "ബോർഡ് കാണുക"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "ദൃശ്യത"

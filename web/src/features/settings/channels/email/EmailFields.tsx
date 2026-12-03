@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, ShieldCheckIcon } from "lucide-react"
-import { Link } from "react-router"
+import { CheckIcon } from "lucide-react"
 
 import { CodeLine, Notice } from "@/components/common"
 import { Button } from "@/components/ui/button"
@@ -10,11 +9,11 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { SesStatus } from "@/features/settings/channels/email/Ses"
 import { isSesHost, SES_NAME, TLS, type EmailField, type EmailForm } from "@/features/settings/channels/email/form"
-import { FieldError, FormBlock } from "@/features/settings/channels/parts"
-import { Field, ToggleRow } from "@/features/settings/ui"
+import { FieldError } from "@/features/settings/channels/parts"
+import { Field, ToggleRow } from "@/components/common/FormParts"
 import type { EmailSes, SmtpTls } from "@/lib/api"
 
-export type Props = {
+type Props = {
   f: EmailForm
   set: (patch: Partial<EmailForm>) => void
   error: (field: EmailField) => string | undefined
@@ -23,7 +22,7 @@ export type Props = {
   ses?: EmailSes
 }
 
-export function useInvalid({ error, taken }: Pick<Props, "error" | "taken">) {
+function useInvalid({ error, taken }: Pick<Props, "error" | "taken">) {
   return (field: EmailField) => ({
     "aria-invalid": !!error(field) || (field === "address" && taken) || undefined,
     "aria-describedby": error(field) ? `err-${field}` : undefined,
@@ -59,7 +58,7 @@ export function ReceivingFields({ f, set, error, taken }: Props) {
           {taken ? <Trans>Another channel already receives mail at this address.</Trans> : error("address")}
         </FieldError>
       </Field>
-      <Notice className="text-caption" data-testid="ingress-hint">
+      <Notice size="xs" data-testid="ingress-hint">
         <p>
           <Trans>
             Forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail
@@ -69,14 +68,6 @@ export function ReceivingFields({ f, set, error, taken }: Props) {
         <CodeLine value={ingress} />
       </Notice>
     </>
-  )
-}
-
-function Receiving(p: Props) {
-  return (
-    <FormBlock title={<Trans>Receiving</Trans>}>
-      <ReceivingFields {...p} />
-    </FormBlock>
   )
 }
 
@@ -107,16 +98,16 @@ function SmtpPassword({
       {value === null ? (
         <div className="flex h-9 items-center gap-2" data-testid={`${testId}-set`}>
           <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-body">
-            <CheckIcon className="size-4 shrink-0 text-success" />
+            <CheckIcon className="size-4 shrink-0 text-ok" />
             <Trans>Password set</Trans>
           </span>
-          <Button type="button" variant="outline" size="sm" onClick={() => onChange({ password: "" })}>
+          <Button type="button" variant="line" size="bar" onClick={() => onChange({ password: "" })}>
             <Trans>Replace</Trans>
           </Button>
           <Button
             type="button"
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             onClick={() => onChange({ password: "", passwordSet: false, clearing: true })}
           >
             <Trans>Remove</Trans>
@@ -137,8 +128,8 @@ function SmtpPassword({
           {(isSet || clearing) && (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={() => onChange({ password: null, passwordSet: true, clearing: false })}
             >
               <Trans>Keep</Trans>
@@ -319,21 +310,13 @@ export function SendingFields(p: Props) {
       <p className="text-caption text-muted-foreground">
         <Trans>Replies go out through your own SMTP account. Leave the host empty to only receive mail.</Trans>
       </p>
-      <div className="grid gap-5 sm:grid-cols-[1fr_7rem]">
+      <div className="grid gap-5 sm:grid-cols-field-narrow">
         <SmtpHostField {...p} />
         <SmtpPortField {...p} />
       </div>
       <SmtpEncryptionField {...p} />
       <SmtpLoginFields {...p} />
     </>
-  )
-}
-
-export function Sending(p: Props) {
-  return (
-    <FormBlock title={<Trans>Sending</Trans>}>
-      <SendingFields {...p} />
-    </FormBlock>
   )
 }
 
@@ -392,14 +375,6 @@ export function AutoReplyFields(p: Props) {
   )
 }
 
-function AutoReply(p: Props) {
-  return (
-    <FormBlock title={<Trans>Auto-reply</Trans>}>
-      <AutoReplyFields {...p} />
-    </FormBlock>
-  )
-}
-
 export function BroadcastFields(p: Props) {
   const { t } = useLingui()
   const { f, set, error } = p
@@ -431,7 +406,7 @@ export function BroadcastFields(p: Props) {
       </ToggleRow>
       {f.bc && (
         <>
-          <div className="grid gap-5 sm:grid-cols-[1fr_7rem]">
+          <div className="grid gap-5 sm:grid-cols-field-narrow">
             <Field label={<Trans>SMTP host</Trans>} htmlFor="broadcast-smtp-host">
               <Input
                 id="broadcast-smtp-host"
@@ -542,24 +517,6 @@ export function BroadcastFields(p: Props) {
   )
 }
 
-function BroadcastSending(p: Props) {
-  return (
-    <FormBlock title={<Trans>Broadcast sending</Trans>} data-testid="broadcast-sending">
-      <BroadcastFields {...p} />
-      {p.sendingLink && (
-        <Link
-          to={p.sendingLink}
-          className="inline-flex w-fit items-center gap-1.5 text-body text-brand underline-offset-4 hover:underline"
-          data-testid="channel-deliverability-link"
-        >
-          <ShieldCheckIcon className="size-4" />
-          <Trans>Check deliverability and set up DKIM</Trans>
-        </Link>
-      )}
-    </FormBlock>
-  )
-}
-
 export function sesShown({ f, ses }: Pick<Props, "f" | "ses">) {
   return !!ses || isSesHost(f.host) || (f.bc && isSesHost(f.bcHost))
 }
@@ -619,27 +576,6 @@ export function SesFields(p: Props) {
           </div>
         </>
       )}
-    </>
-  )
-}
-
-function SesTenant(p: Props) {
-  if (!sesShown(p)) return null
-  return (
-    <FormBlock title={<Trans>Amazon SES tenant</Trans>} data-testid="ses-tenant">
-      <SesFields {...p} />
-    </FormBlock>
-  )
-}
-
-export function EmailFields(p: Props) {
-  return (
-    <>
-      <Receiving {...p} />
-      <Sending {...p} />
-      <BroadcastSending {...p} />
-      <SesTenant {...p} />
-      <AutoReply {...p} />
     </>
   )
 }

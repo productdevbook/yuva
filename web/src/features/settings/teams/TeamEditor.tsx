@@ -4,13 +4,13 @@ import { useState } from "react"
 
 import { AssignmentFields, capValid } from "@/components/common/AssignmentFields"
 import { ErrorLine } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -69,57 +69,58 @@ function Details({
     mode !== team.assignment_mode ||
     capNumber !== (team.assignment_cap ?? null)
   return (
-    <form
-      className="flex flex-col gap-4"
-      onSubmit={(e) => {
-        e.preventDefault()
-        save.mutate()
-      }}
+    <FormPage
+      title={team ? <Trans>Edit team</Trans> : <Trans>New team</Trans>}
+      submit={team ? <Trans>Save</Trans> : <Trans>Create team</Trans>}
+      onSubmit={() => save.mutate()}
+      busy={save.isPending}
+      ready={name.trim() !== "" && changed && capValid(cap)}
+      error={save.error}
+      className="max-w-none"
+      footer={
+        <>
+          <Button
+            variant="ink"
+            type="submit"
+            size="bar"
+            disabled={save.isPending || name.trim() === "" || !changed || !capValid(cap)}
+            data-testid="team-save"
+          >
+            {team ? <Trans>Save</Trans> : <Trans>Create team</Trans>}
+          </Button>
+          <Button type="button" size="bar" variant="line" onClick={onClose}>
+            {team ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}
+          </Button>
+        </>
+      }
     >
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field>
-          <FieldLabel htmlFor="team-name">
-            <Trans>Name</Trans>
-          </FieldLabel>
-          <Input
-            id="team-name"
-            required
-            autoFocus={!team}
-            maxLength={64}
-            value={name}
-            placeholder={t`Billing`}
-            onChange={(e) => setName(e.target.value)}
-            className="h-9"
-          />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="team-description">
-            <Trans>Description</Trans>
-          </FieldLabel>
-          <Input
-            id="team-description"
-            maxLength={500}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="h-9"
-          />
-        </Field>
-      </div>
+      <Field>
+        <FieldLabel htmlFor="team-name">
+          <Trans>Name</Trans>
+        </FieldLabel>
+        <Input
+          id="team-name"
+          required
+          autoFocus={!team}
+          maxLength={64}
+          value={name}
+          placeholder={t`Billing`}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="team-description">
+          <Trans>Description</Trans>
+        </FieldLabel>
+        <Input
+          id="team-description"
+          maxLength={500}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+      </Field>
       <AssignmentFields scope="team" mode={mode} cap={cap} onMode={setMode} onCap={setCap} />
-      <ErrorLine error={save.error} />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="submit"
-          disabled={save.isPending || name.trim() === "" || !changed || !capValid(cap)}
-          data-testid="team-save"
-        >
-          {team ? <Trans>Save</Trans> : <Trans>Create team</Trans>}
-        </Button>
-        <Button type="button" variant="outline" onClick={onClose}>
-          {team ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}
-        </Button>
-      </div>
-    </form>
+    </FormPage>
   )
 }
 
@@ -135,15 +136,18 @@ function Picks({
   children: React.ReactNode
 }) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-2">
-      <legend className="mb-1 flex w-full items-center justify-between text-body font-medium">
-        {title}
-        <span className="text-caption font-normal text-faint tabular-nums">
+    <SettingsGroup
+      title={title}
+      action={
+        <span className="text-caption text-muted-foreground tabular-nums">
           {count}/{limit}
         </span>
-      </legend>
-      <ul className="max-h-48 divide-y overflow-y-auto rounded-xl border">{children}</ul>
-    </fieldset>
+      }
+      flush
+      className="max-h-72 overflow-y-auto"
+    >
+      {children}
+    </SettingsGroup>
   )
 }
 
@@ -163,15 +167,9 @@ function Pick({
   testId: string
 }) {
   return (
-    <li>
-      <Label className="gap-3 px-3.5 py-2.5 font-normal">
-        <Checkbox checked={checked} disabled={disabled} onCheckedChange={onChange} data-testid={testId} />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-body">{label}</span>
-          {detail && <span className="truncate text-caption text-faint">{detail}</span>}
-        </span>
-      </Label>
-    </li>
+    <SettingsRow label title={label} description={detail} className="min-h-10 py-2">
+      <Checkbox checked={checked} disabled={disabled} onCheckedChange={onChange} data-testid={testId} />
+    </SettingsRow>
   )
 }
 
@@ -197,7 +195,7 @@ function Access({ team }: { team: Team }) {
     onSettled: () => qc.invalidateQueries({ queryKey: keys.teams(ws) }),
   })
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <div className="flex flex-col gap-6">
       <Picks title={<Trans>Members</Trans>} count={team.member_ids.length} limit={MAX_MEMBERS}>
         {members.map((m) => (
           <Pick
@@ -239,18 +237,9 @@ export function TeamEditor({
 }) {
   const team = useTeams().data?.find((x) => x.id === teamId) ?? null
   return (
-    <Card className="mt-4 gap-0 py-0 shadow-none" data-testid="team-editor">
-      <CardHeader className="border-b px-4 py-3 [.border-b]:pb-3">
-        <CardTitle className="text-[15px] font-semibold">
-          {teamId ? <Trans>Edit team</Trans> : <Trans>New team</Trans>}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6 px-4 py-4">
-        {(teamId === null || team) && (
-          <Details key={team?.id ?? "new"} team={team} onSaved={onSaved} onClose={onClose} />
-        )}
-        {team && <Access team={team} />}
-      </CardContent>
-    </Card>
+    <div className="flex flex-col gap-8" data-testid="team-editor">
+      {(teamId === null || team) && <Details key={team?.id ?? "new"} team={team} onSaved={onSaved} onClose={onClose} />}
+      {team && <Access team={team} />}
+    </div>
   )
 }

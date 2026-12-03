@@ -16,10 +16,6 @@ msgstr "{inboxName} 沒有網頁聊天管道。請先新增一個，因為公開
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, other {# 則反饋}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {# 個想法}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} 個等待稽覈"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "在不使用 Cookie 的情況下統計公開看板的頁面瀏覽量。"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "建立看板"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "建立看板 ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "所有人的帖子都會立即釋出,但你標記為垃圾的作者除�
 msgid "Feedback"
 msgstr "反饋"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "發件人"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "好消息：「{title}」已發布。感謝你的提議。"
@@ -203,10 +197,6 @@ msgstr "想法"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "想法已建立"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "客戶投票的想法，以及背後的意見回饋"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "設為私有"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "設為私有（{publicKey}）"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "設為公開"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "設為公開（{publicKey}）"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "名稱"
 msgid "New idea"
 msgstr "新想法"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "新想法 ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "用此反饋建立新想法"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "還沒有公開的看板。請在設定中公開一個。"
+msgid "No board yet"
+msgstr "尚無看板"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "使用 3 到 48 個字母、數字和中間的連字號。"
 msgid "View board"
 msgstr "檢視看板"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "可見度"

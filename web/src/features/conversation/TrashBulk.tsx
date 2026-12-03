@@ -5,10 +5,8 @@ import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
 import { useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { look } from "@/features/inbox/PageFrame"
 import { useCounts, useDeleteConversations, useEmptyTrash } from "@/features/inbox/queries"
 import { ApiError } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 export function useTrashTools() {
   const { t } = useLingui()
@@ -89,7 +87,7 @@ export function TrashStrip({ onEmpty, busy }: { onEmpty: (count: number) => void
   return (
     <div
       role="status"
-      className="mx-3 mb-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border border-border bg-card py-2 ps-3 pe-2 text-small"
+      className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-hairline bg-raise px-4 py-2 text-small text-fg2"
       data-testid="trash-strip"
     >
       <Trash2Icon className="size-3.5 shrink-0 text-faint" />
@@ -97,9 +95,9 @@ export function TrashStrip({ onEmpty, busy }: { onEmpty: (count: number) => void
         <Trans>{count} in the Trash across your inboxes. They are deleted for good after 30 days.</Trans>
       </span>
       <Button
-        variant="outline"
-        size="sm"
-        className={cn(look.btnSm, "ms-auto text-destructive")}
+        variant="line-bad"
+        size="bar"
+        className="ms-auto"
         onClick={() => onEmpty(count)}
         disabled={busy}
         data-testid="empty-trash"

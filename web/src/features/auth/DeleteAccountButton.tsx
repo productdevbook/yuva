@@ -37,7 +37,7 @@ export function DeleteAccountButton({
     <>
       <Button
         type="button"
-        variant="destructive"
+        variant="line-bad"
         size={size}
         onClick={() => {
           remove.reset()
@@ -67,7 +67,7 @@ export function DeleteAccountButton({
         pending={remove.isPending}
         error={
           lastOwner ? (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               <Trans>
                 You are the only owner of a workspace. Make someone else an owner there, or delete that workspace,
                 before you delete your account.

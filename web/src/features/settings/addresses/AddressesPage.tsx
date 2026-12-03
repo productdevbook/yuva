@@ -1,15 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Trash2Icon } from "lucide-react"
+import { AtSignIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, toast, useConfirm } from "@/components/common"
 import { AddressState } from "@/components/common/AddressState"
+import { EmptyView } from "@/components/common/EmptyView"
 import { useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { useAddressActions, useMyAddresses } from "@/features/settings/addresses/queries"
-import { Card, EmptyRow, PageHeader, Row, Rows, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows } from "@/components/common/FormParts"
+import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
 import { ApiError, type MemberAddress } from "@/lib/api"
 
 function useAddressError() {
@@ -45,6 +48,8 @@ function CodeForm({ address }: { address: MemberAddress }) {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Input
+          variant="mono"
+          size="sm"
           value={code}
           inputMode="numeric"
           autoComplete="one-time-code"
@@ -52,16 +57,22 @@ function CodeForm({ address }: { address: MemberAddress }) {
           aria-label={t`Code`}
           placeholder="123456"
           onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          className="h-8 w-32 font-mono tracking-widest"
+          className="w-32 tracking-widest"
           data-testid="address-code"
         />
-        <Button type="submit" size="sm" disabled={busy || code.length !== 6} data-testid="address-verify">
+        <Button
+          variant="ink"
+          type="submit"
+          size="bar"
+          disabled={busy || code.length !== 6}
+          data-testid="address-verify"
+        >
           <Trans>Verify</Trans>
         </Button>
         <Button
           type="button"
-          variant="ghost"
-          size="sm"
+          variant="plain"
+          size="bar"
           disabled={busy}
           onClick={() => {
             add.mutate(address.address, { onSuccess: () => toast(t`A new code is on its way`) })
@@ -72,7 +83,7 @@ function CodeForm({ address }: { address: MemberAddress }) {
         </Button>
       </div>
       {error && (
-        <p role="alert" className="text-caption text-destructive">
+        <p role="alert" className="text-caption text-bad">
           {text(error)}
         </p>
       )}
@@ -99,9 +110,9 @@ function AddressRow({ address: a }: { address: MemberAddress }) {
       </div>
       <AddressState address={a} />
       <Button
-        variant="ghost"
-        size="icon-sm"
-        className="text-faint hover:text-destructive"
+        variant="faint"
+        size="icon-bar"
+        className="hover:text-bad"
         aria-label={t`Remove ${address}`}
         onClick={() =>
           confirm({
@@ -132,78 +143,94 @@ export function AddressesPage() {
   const list = useMyAddresses()
   const { add } = useAddressActions()
   const [address, setAddress] = useState("")
+  const [adding, setAdding] = useState(false)
   const items = list.data ?? []
+  const close = () => {
+    setAdding(false)
+    setAddress("")
+    add.reset()
+  }
   return (
     <>
-      <PageHeader
-        title={<Trans>Your addresses</Trans>}
-        description={
-          <Trans>
-            Send mail from your own address instead of the inbox's. Verify it with a code, and the inbox's domain must
-            be set up to send as it.
-          </Trans>
+      <GeneralHeader current="addresses" plain />
+      <Intro
+        action={
+          <Button size="bar" variant="ink" onClick={() => setAdding(true)} disabled={adding} data-testid="address-open">
+            <PlusIcon />
+            <Trans>Add an address</Trans>
+          </Button>
         }
-      />
-      {list.isPending && <Skeleton className="h-32 rounded-xl" />}
+      >
+        <Trans>
+          Send mail from your own address instead of the inbox's. Verify it with a code, and the inbox's domain must be
+          set up to send as it.
+        </Trans>
+      </Intro>
+      {adding && (
+        <SettingsGroup
+          title={<Trans>Add an address</Trans>}
+          onSubmit={() =>
+            add.mutate(address.trim(), {
+              onSuccess: (saved) => {
+                close()
+                toast(saved.verification === "approval" ? t`Waiting for approval` : t`Code sent`)
+              },
+            })
+          }
+          testId="address-form"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              id="address-new"
+              type="email"
+              value={address}
+              maxLength={320}
+              autoFocus
+              aria-label={t`Address`}
+              placeholder={t`you@example.com`}
+              onChange={(e) => setAddress(e.target.value)}
+              className="max-w-80 flex-1"
+              data-testid="address-new"
+            />
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              disabled={add.isPending || address.trim().length < 3}
+              data-testid="address-add"
+            >
+              <Trans>Add</Trans>
+            </Button>
+            <Button type="button" variant="plain" size="bar" onClick={close}>
+              <Trans>Cancel</Trans>
+            </Button>
+          </div>
+          {add.error && (
+            <p role="alert" className="m-0 text-caption text-bad" data-testid="address-add-error">
+              {text(add.error)}
+            </p>
+          )}
+        </SettingsGroup>
+      )}
       <ErrorLine error={list.error} />
-      <Section>
-        <div className="flex max-w-[760px] flex-col gap-4">
-          <Card flush>
-            {items.length === 0 && !list.isPending ? (
-              <EmptyRow>
-                <Trans>You have not added an address yet.</Trans>
-              </EmptyRow>
-            ) : (
-              <Rows>
-                {items.map((a) => (
-                  <AddressRow key={a.id} address={a} />
-                ))}
-              </Rows>
-            )}
-          </Card>
-          <form
-            className="flex flex-col gap-2"
-            onSubmit={(e) => {
-              e.preventDefault()
-              add.mutate(address.trim(), {
-                onSuccess: (saved) => {
-                  setAddress("")
-                  toast(saved.verification === "approval" ? t`Waiting for approval` : t`Code sent`)
-                },
-              })
-            }}
-          >
-            <label htmlFor="address-new" className="text-small font-medium">
-              <Trans>Add an address</Trans>
-            </label>
-            <div className="flex flex-wrap items-center gap-2">
-              <Input
-                id="address-new"
-                type="email"
-                value={address}
-                maxLength={320}
-                placeholder={t`you@example.com`}
-                onChange={(e) => setAddress(e.target.value)}
-                className="h-8 max-w-80 flex-1"
-                data-testid="address-new"
-              />
-              <Button
-                type="submit"
-                size="sm"
-                disabled={add.isPending || address.trim().length < 3}
-                data-testid="address-add"
-              >
-                <Trans>Add</Trans>
-              </Button>
-            </div>
-            {add.error && (
-              <p role="alert" className="text-caption text-destructive" data-testid="address-add-error">
-                {text(add.error)}
-              </p>
-            )}
-          </form>
-        </div>
-      </Section>
+      {list.isPending ? (
+        <ListSkeleton rows={2} />
+      ) : items.length === 0 ? (
+        <EmptyView
+          icon={<AtSignIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>No addresses yet</Trans>}
+          text={<Trans>Add one, confirm the code we mail to it, then pick it as the sender.</Trans>}
+          testId="addresses-empty"
+        />
+      ) : (
+        <SettingsGroup flush>
+          <Rows>
+            {items.map((a) => (
+              <AddressRow key={a.id} address={a} />
+            ))}
+          </Rows>
+        </SettingsGroup>
+      )}
     </>
   )
 }

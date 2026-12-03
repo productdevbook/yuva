@@ -4,6 +4,13 @@ import { useState } from "react"
 import { Link } from "react-router"
 
 import { ErrorLine, ProgressBar, Segmented } from "@/components/common"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ToneChip } from "@/components/common/ToneChip"
 import { formatBytes, formatDate, formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -11,7 +18,7 @@ import { FilterBar, RangePicker } from "@/features/analytics/Controls"
 import { exportDownloadUrl, useExportActions, useExports, useHealth } from "@/features/analytics/queries"
 import { FILTER_DIMENSIONS, todayIso, useView, useViewSearch } from "@/features/analytics/state"
 import { useAnalyticsText } from "@/features/analytics/text"
-import { Card, ChoiceSelect, EmptyRow, Field, Row, Rows, Section, StatusTag } from "@/features/settings/ui"
+import { ChoiceSelect, Field, Section } from "@/components/common/FormParts"
 import {
   ApiError,
   type AnalyticsExport,
@@ -19,6 +26,7 @@ import {
   type AnalyticsFilterDimension,
   type AnalyticsProperty,
 } from "@/lib/api"
+import { useSelection } from "@/hooks/use-selection"
 import { useSession } from "@/lib/session"
 
 type Format = "csv" | "ndjson"
@@ -86,22 +94,23 @@ function NewExport({ p }: { p: AnalyticsProperty }) {
   const busy = err?.status === 429
   const rangeProblem = err?.code === "range_too_large" || err?.code === "needs_raw_window"
   return (
-    <Card
+    <SettingsGroup
       footer={
         <>
           {busy ? (
-            <p role="alert" className="min-w-0 flex-1 text-body text-destructive">
+            <p role="alert" className="min-w-0 flex-1 text-body text-bad">
               <Trans>Three exports are already running in this workspace. Try again when one finishes.</Trans>
             </p>
           ) : rangeProblem ? (
-            <p role="alert" className="min-w-0 flex-1 text-body text-destructive">
+            <p role="alert" className="min-w-0 flex-1 text-body text-bad">
               <Trans>This range cannot be exported. Pick a shorter one, or one inside the detailed records.</Trans>
             </p>
           ) : (
             <ErrorLine error={create.error} className="min-w-0 flex-1" />
           )}
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="ms-auto"
             disabled={!valid || create.isPending}
             onClick={submit}
@@ -114,7 +123,7 @@ function NewExport({ p }: { p: AnalyticsProperty }) {
       }
       data-testid="export-new"
     >
-      <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+      <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
         <Segmented value={kind} onChange={setKind} label={t`What to export`} items={kinds} />
       </div>
       {kind === "raw" ? (
@@ -148,12 +157,12 @@ function NewExport({ p }: { p: AnalyticsProperty }) {
             </Field>
           </div>
           {tooLong ? (
-            <p role="alert" className="text-small text-destructive">
+            <p role="alert" className="text-small text-bad">
               <Trans>Raw exports cover at most 31 days.</Trans>
             </p>
           ) : (
             rawFrom && (
-              <p className={early ? "text-small text-destructive" : "text-small text-faint"}>
+              <p className={early ? "text-small text-bad" : "text-small text-faint"}>
                 <Trans>Detailed records are kept since {rawDay}.</Trans>
               </p>
             )
@@ -234,7 +243,7 @@ function NewExport({ p }: { p: AnalyticsProperty }) {
           )}
         </>
       )}
-    </Card>
+    </SettingsGroup>
   )
 }
 
@@ -255,7 +264,17 @@ function useFailure() {
   }
 }
 
-function ExportRow({ e, ws, onDelete }: { e: AnalyticsExport; ws: string; onDelete: () => void }) {
+function ExportRow({
+  e,
+  ws,
+  onDelete,
+  check,
+}: {
+  e: AnalyticsExport
+  ws: string
+  onDelete: () => void
+  check?: RowCheck
+}) {
   const { t, i18n } = useLingui()
   const failure = useFailure()
   const kinds: Record<AnalyticsExportKind, string> = {
@@ -267,34 +286,49 @@ function ExportRow({ e, ws, onDelete }: { e: AnalyticsExport; ws: string; onDele
   const size = formatBytes(e.size_bytes, i18n.locale)
   const expires = formatDateTime(e.expires_at, i18n.locale)
   const pct = Math.round(e.progress)
+  const running = e.status === "queued" || e.status === "running"
   return (
-    <Row className="items-start" data-testid="export-row">
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-          <p className="min-w-0 text-body font-medium">
-            {kinds[e.kind]} <span className="font-normal text-faint">· {e.format.toUpperCase()}</span>
-          </p>
-          {e.status === "done" ? (
-            <StatusTag tone="success" data-testid="export-status">
-              <Trans>Ready</Trans>
-            </StatusTag>
-          ) : e.status === "failed" ? (
-            <StatusTag tone="danger" data-testid="export-status">
-              <Trans>Failed</Trans>
-            </StatusTag>
-          ) : e.status === "running" ? (
-            <StatusTag data-testid="export-status">
-              <Trans>Running</Trans>
-            </StatusTag>
-          ) : (
-            <StatusTag data-testid="export-status">
-              <Trans>Waiting</Trans>
-            </StatusTag>
-          )}
-        </div>
-        <p className="text-caption text-muted-foreground">{range}</p>
-        {(e.status === "queued" || e.status === "running") && (
-          <div className="flex max-w-sm items-center gap-3">
+    <ListRow
+      variant="two-line"
+      testId="export-row"
+      check={check}
+      sender={
+        <>
+          {kinds[e.kind]} <span className="font-normal text-faint">· {e.format.toUpperCase()}</span>
+        </>
+      }
+      labels={
+        e.status === "done" ? (
+          <ToneChip tone="ok" testId="export-status">
+            <Trans>Ready</Trans>
+          </ToneChip>
+        ) : e.status === "failed" ? (
+          <ToneChip tone="bad" testId="export-status">
+            <Trans>Failed</Trans>
+          </ToneChip>
+        ) : e.status === "running" ? (
+          <ToneChip testId="export-status">
+            <Trans>Running</Trans>
+          </ToneChip>
+        ) : (
+          <ToneChip testId="export-status">
+            <Trans>Waiting</Trans>
+          </ToneChip>
+        )
+      }
+      meta={
+        e.status === "done" ? (
+          <>
+            <Plural value={e.rows} one="# row" other="# rows" />
+            {`, ${size}`}
+          </>
+        ) : undefined
+      }
+      date={<Trans>deleted {expires}</Trans>}
+      title={range}
+      secondary={
+        running ? (
+          <span className="flex max-w-sm items-center gap-3">
             <ProgressBar
               thin
               value={e.status === "running" ? pct : undefined}
@@ -302,58 +336,55 @@ function ExportRow({ e, ws, onDelete }: { e: AnalyticsExport; ws: string; onDele
               text={`${pct}%`}
               testId="export-progress"
             />
-            <span className="shrink-0 text-caption text-faint tabular-nums">
+            <span className="shrink-0 tabular-nums">
               <Plural value={e.rows} one="# row" other="# rows" />
             </span>
-          </div>
-        )}
-        {e.status === "failed" && (
-          <p className="text-caption text-destructive" data-testid="export-error">
+          </span>
+        ) : e.status === "failed" ? (
+          <span className="text-bad" data-testid="export-error">
             {failure(e)}
-          </p>
-        )}
-        <p className="text-caption text-faint">
+          </span>
+        ) : undefined
+      }
+      action={
+        <span className="flex items-center gap-1">
           {e.status === "done" && (
-            <>
-              <Plural value={e.rows} one="# row" other="# rows" />
-              {`, ${size} · `}
-            </>
+            <Button
+              variant="line"
+              size="bar"
+              render={<a href={exportDownloadUrl(e.property_id, e.id, ws)} download={e.file_name} />}
+              data-testid="export-download"
+            >
+              <DownloadIcon />
+              <Trans>Download</Trans>
+            </Button>
           )}
-          <Trans>deleted {expires}</Trans>
-        </p>
-      </div>
-      <div className="-my-1 flex shrink-0 items-center gap-1">
-        {e.status === "done" && (
           <Button
-            variant="outline"
-            size="sm"
-            render={<a href={exportDownloadUrl(e.property_id, e.id, ws)} download={e.file_name} />}
-            data-testid="export-download"
+            variant="plain"
+            size="icon-bar"
+            aria-label={t`Delete export`}
+            title={t`Delete export`}
+            onClick={onDelete}
+            data-testid="export-delete"
           >
-            <DownloadIcon />
-            <Trans>Download</Trans>
+            <Trash2Icon />
           </Button>
-        )}
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={t`Delete export`}
-          title={t`Delete export`}
-          onClick={onDelete}
-          data-testid="export-delete"
-        >
-          <Trash2Icon />
-        </Button>
-      </div>
-    </Row>
+        </span>
+      }
+    />
   )
 }
 
 export function Exports({ p }: { p: AnalyticsProperty }) {
+  const { t } = useLingui()
   const { workspaceId } = useSession()
   const list = useExports(p.id)
   const { remove } = useExportActions(p.id)
   const items = list.data ?? []
+  const selection = useSelection(
+    items.map((e) => e.id),
+    p.id
+  )
   return (
     <div className="flex flex-col gap-6" data-testid="analytics-exports">
       <Section
@@ -363,21 +394,53 @@ export function Exports({ p }: { p: AnalyticsProperty }) {
         <NewExport p={p} />
       </Section>
       <Section title={<Trans>Exports</Trans>}>
-        <Card flush>
-          {list.isPending ? null : items.length === 0 ? (
-            <EmptyRow>
-              <Trans>No exports yet.</Trans>
-            </EmptyRow>
+        <div className="overflow-hidden rounded-panel border border-hairline">
+          {list.isPending ? (
+            <div aria-busy>
+              <ListSkeleton rows={3} />
+            </div>
+          ) : items.length === 0 ? (
+            <EmptyView title={<Trans>No exports yet.</Trans>} />
           ) : (
-            <Rows>
-              {items.map((e) => (
-                <ExportRow key={e.id} e={e} ws={workspaceId} onDelete={() => remove.mutate(e.id)} />
-              ))}
-            </Rows>
+            <>
+              <SelectAllRow selection={selection} total={items.length} />
+              <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
+                {items.map((e) => (
+                  <ExportRow
+                    key={e.id}
+                    e={e}
+                    ws={workspaceId}
+                    onDelete={() => remove.mutate(e.id)}
+                    check={{
+                      checked: selection.has(e.id),
+                      selecting: selection.selecting || selection.count > 0,
+                      name: e.file_name ?? e.id,
+                      onToggle: (range) => selection.toggle(e.id, range),
+                    }}
+                  />
+                ))}
+              </ul>
+            </>
           )}
           <ErrorLine error={list.error ?? remove.error} className="px-4 py-3" />
-        </Card>
+        </div>
       </Section>
+      <EachBulkBar
+        selection={selection}
+        name={(id) => items.find((e) => e.id === id)?.file_name ?? id}
+        actions={[
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            title: t`Delete the selected exports (Del)`,
+            icon: <Trash2Icon aria-hidden />,
+            bad: true,
+            deletes: true,
+            hotkey: "Delete",
+            run: (id) => remove.mutateAsync(id),
+          },
+        ]}
+      />
     </div>
   )
 }

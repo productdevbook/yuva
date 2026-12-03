@@ -19,10 +19,10 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useSuggestions } from "@/features/conversation/composer/Recipients"
 import { useForward } from "@/features/conversation/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { ApiError, type Conversation, type Message } from "@/lib/api"
 
-export const MAX_FORWARD_TO = 10
+const MAX_FORWARD_TO = 10
 
 const forwardable = (m: Message) => m.kind === "message" && !m.draft && !m.redacted_at
 
@@ -92,7 +92,7 @@ export function ForwardDialog({
 
   return (
     <Dialog open onOpenChange={(o) => !o && !forward.isPending && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid="forward-dialog">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="forward-dialog">
         <form
           className="flex flex-col gap-5"
           onSubmit={(e) => {

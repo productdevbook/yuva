@@ -9,7 +9,7 @@ import { useInboxes } from "@/lib/workspace"
 
 export type Folder = "inbox" | "starred" | "snoozed" | "sent" | "drafts" | "scheduled" | "archive" | "trash"
 
-export const FOLDERS: Folder[] = ["inbox", "starred", "snoozed", "sent", "drafts", "scheduled", "archive", "trash"]
+const FOLDERS: Folder[] = ["inbox", "starred", "snoozed", "sent", "drafts", "scheduled", "archive", "trash"]
 
 const folderFilters: Record<Folder, ConversationFilters> = {
   inbox: { status: ["open"] },

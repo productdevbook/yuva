@@ -11,7 +11,6 @@ import { hostOfOrigin, setupKind, useChannel } from "@/features/setup/InstallSte
 import { LiveChat, useForgetPreviewVisitor } from "@/features/setup/LiveChat"
 import { DEFAULT_COLOR, DocsMock, FirstConversation, PhoneMock, PreviewCaption } from "@/features/setup/previews"
 import { isTrimmed, stepNumber, type SetupState } from "@/features/setup/setup"
-import { BackHome } from "@/features/setup/BackHome"
 import { SetupLayout } from "@/features/setup/SetupLayout"
 import type { Channel } from "@/lib/api"
 import { useRealtimeStatus } from "@/lib/realtime"
@@ -108,7 +107,8 @@ export function WaitStep({ inboxId, channelId }: { inboxId: string; channelId: s
             <Trans>{name} is ready. Reply to it when you like.</Trans>
           </StepHeader>
           <Button
-            size="lg"
+            variant="ink"
+            size="bar"
             onClick={() => navigate(`/conversations/${first.id}`)}
             data-testid="setup-open-conversation"
           >
@@ -116,13 +116,13 @@ export function WaitStep({ inboxId, channelId }: { inboxId: string; channelId: s
             <ArrowRightIcon className="rtl:rotate-180" />
           </Button>
           <div className="mt-6 flex flex-wrap gap-2">
-            <BackHome variant="outline" />
-            <Button variant="outline" render={<Link to="/settings/members" />} data-testid="setup-invite">
+            <Button size="bar" variant="line" render={<Link to="/settings/members" />} data-testid="setup-invite">
               <UsersIcon />
               <Trans>Invite your team</Trans>
             </Button>
             <Button
-              variant="outline"
+              size="bar"
+              variant="line"
               render={<Link to={`/settings/inboxes/${inboxId}`} />}
               data-testid="setup-settings"
             >
@@ -162,7 +162,7 @@ export function WaitStep({ inboxId, channelId }: { inboxId: string; channelId: s
           </StepHeader>
           <div className="flex flex-col gap-6">
             <Listening />
-            <Notice className="text-small">
+            <Notice size="sm">
               <Trans>You can leave this page: the conversation will wait for you in your conversation list.</Trans>
             </Notice>
           </div>

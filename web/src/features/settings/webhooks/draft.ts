@@ -2,7 +2,7 @@ import { DEFAULT_EVENTS } from "@/features/settings/webhooks/events"
 import { useWizardDraft } from "@/hooks/use-wizard-draft"
 import type { WebhookEventType } from "@/lib/api"
 
-export type WebhookDraft = {
+type WebhookDraft = {
   url: string
   description: string
   scope: "all" | "inbox"
@@ -22,7 +22,7 @@ export function useWebhookDraft(lockedInbox: string | null) {
   })
 }
 
-export type WebhookDone = {
+type WebhookDone = {
   endpointId: string
   url: string
   inboxName: string | null

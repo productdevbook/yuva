@@ -1,6 +1,6 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { MemberAvatar } from "@/components/common"
-import { formatDateTime } from "@/components/common/text"
+import { formatDateTime, formatDuration } from "@/components/common/text"
 import { useContactPresence } from "@/features/contact/queries"
 import { currentRating, RatingMark } from "@/features/conversation/rating"
 import { useNow } from "@/hooks/use-now"
@@ -11,14 +11,11 @@ import { useTyping } from "@/lib/typing"
 import { useMemberMap } from "@/lib/workspace"
 
 function WaitingFor({ since }: { since: string }) {
+  const { t, i18n } = useLingui()
   const now = useNow(30_000)
-  const minutes = Math.max(0, Math.floor((now - new Date(since).getTime()) / 60_000))
-  const hours = Math.floor(minutes / 60)
-  const days = Math.floor(hours / 24)
-  if (minutes < 1) return <Trans>Just wrote</Trans>
-  if (hours < 1) return <Plural value={minutes} one="Waiting for # minute" other="Waiting for # minutes" />
-  if (days < 1) return <Plural value={hours} one="Waiting for # hour" other="Waiting for # hours" />
-  return <Plural value={days} one="Waiting for # day" other="Waiting for # days" />
+  const sec = (now - new Date(since).getTime()) / 1000
+  const waited = formatDuration(sec, i18n.locale)
+  return <>{sec < 60 ? t`Just arrived` : t`Waiting for ${waited}`}</>
 }
 
 export function Status({ c, lastInbound }: { c: Conversation; lastInbound?: Message }) {
@@ -28,7 +25,7 @@ export function Status({ c, lastInbound }: { c: Conversation; lastInbound?: Mess
   const presence = useContactPresence(c.contact_id).data
   if (presence?.online) {
     return (
-      <span className="inline-flex items-center gap-[5px] text-success" data-testid="contact-online">
+      <span className="inline-flex items-center gap-1.25 text-success" data-testid="contact-online">
         <span className="size-1.5 rounded-full bg-current" />
         <Trans>Online now</Trans>
       </span>
@@ -49,13 +46,7 @@ export function Status({ c, lastInbound }: { c: Conversation; lastInbound?: Mess
   }
   if (c.status === "open") {
     const waiting = c.last_message_at && lastInbound && lastInbound.created_at >= c.last_message_at
-    return waiting ? (
-      <span className="text-brand">
-        <WaitingFor since={lastInbound.created_at} />
-      </span>
-    ) : (
-      <Trans>Open</Trans>
-    )
+    return waiting ? <WaitingFor since={lastInbound.created_at} /> : <Trans>Open</Trans>
   }
   if (c.status === "pending") return <Trans>Waiting for the customer</Trans>
   if (c.status === "snoozed" && c.snooze_until) {
@@ -87,10 +78,10 @@ export function Watchers({ conversationId }: { conversationId: string }) {
     return (
       <span
         key={id}
-        className="ms-1 inline-flex items-center gap-[5px] rounded-full border border-mate/35 bg-mate/10 py-0.5 ps-0.5 pe-2 text-caption text-muted-foreground"
+        className="ms-1 inline-flex items-center gap-1.25 rounded-full border border-mate/35 bg-mate/10 py-0.5 ps-0.5 pe-2 text-caption text-muted-foreground"
         data-testid="viewer-chip"
       >
-        <MemberAvatar name={full} className="size-[18px]" />
+        <MemberAvatar name={full} className="size-4.5" />
         {typing.includes(id) ? <Trans>{name} is typing…</Trans> : <Trans>{name} is looking</Trans>}
       </span>
     )

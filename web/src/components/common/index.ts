@@ -2,10 +2,8 @@ export { CheckItem, CheckList } from "@/components/common/CheckList"
 export { ChannelIcon } from "@/components/common/ChannelIcon"
 export { CodeBlock, CodeLine, softBreaks, CopyButton, useCopy } from "@/components/common/CopyButton"
 export { Dot, LabelChip } from "@/components/common/Dot"
-export { EmptyState } from "@/components/common/EmptyState"
 export { ErrorLine } from "@/components/common/ErrorLine"
 export { ImportedChip } from "@/components/common/ImportedChip"
-export { InboxBadges } from "@/components/common/InboxBadges"
 export { InboxMark } from "@/components/common/InboxMark"
 export { Kbd } from "@/components/common/Kbd"
 export { Notice } from "@/components/common/Notice"
@@ -32,11 +30,9 @@ export {
   hostOf,
   hostPath,
   isVisitor,
-  originOf,
   pageOf,
   placeOf,
   SOURCE_FILTERS,
-  SourceBadge,
   SourceIcon,
   sourceOf,
   useContactName,
@@ -52,47 +48,6 @@ export {
   SummaryList,
   WizardFrame,
   type Choice,
-  type WizardStep,
 } from "@/components/common/Wizard"
-export {
-  BackArrow,
-  InfoColumn,
-  InfoSection,
-  KV,
-  ListGroup,
-  ListRow,
-  listRowClass,
-  MoreLink,
-  NavGroup,
-  NavList,
-  PageHeading,
-  PageLayout,
-  PageTop,
-  SectionHeading,
-  ThemeToggle,
-  TopPortal,
-  topButton,
-  topInk,
-  TopSep,
-  TopSlotProvider,
-  type NavItem,
-} from "@/components/common/PageLayout"
-export {
-  dayOf,
-  FlatEmpty,
-  FlatRow,
-  FlatTag,
-  FlatTime,
-  FlatWho,
-  groupRuns,
-  UnreadBadge,
-  useDayLabel,
-} from "@/components/common/FlatList"
-export { SectionPage } from "@/components/common/SectionPage"
-export {
-  PlaceButton,
-  PlaceCount,
-  SectionSidebar,
-  type Place,
-  type PlaceGroup,
-} from "@/components/common/SectionSidebar"
+export { BackArrow, MoreLink, ThemeToggle, TopPortal, TopSlotProvider } from "@/components/common/PageParts"
+export { dayOf, groupRuns, useDayLabel } from "@/components/common/FlatList"

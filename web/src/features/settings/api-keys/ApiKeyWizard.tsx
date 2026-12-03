@@ -28,7 +28,7 @@ import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { API_KEY_PATHS, chosenScopes, useApiKeyDraft, type ApiKeyWizardState } from "@/features/settings/api-keys/draft"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { idempotencyKey } from "@/features/setup/draft"
 import { PreviewCaption } from "@/features/setup/previews"
 import { api, unwrap, type ApiKeyCreate, type ApiKeyScope } from "@/lib/api"
@@ -55,8 +55,8 @@ function Preview({ name, avatar, scopes }: { name: string; avatar: string; scope
   const text = useEnumText()
   const url = avatar.trim()
   return (
-    <div className="flex w-full max-w-[24rem] flex-col gap-5" aria-hidden="true">
-      <div className="flex items-end gap-2.5 rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_24px_60px_-28px_rgb(15_23_42/0.35)]">
+    <div className="flex w-full max-w-96 flex-col gap-5" aria-hidden="true">
+      <div className="flex items-end gap-2.5 border-y border-hairline py-5 shadow-lift">
         <BotAvatar name={name || t`Bot`} url={url.startsWith("https://") ? url : undefined} className="size-8" />
         <div className="flex min-w-0 flex-col gap-1">
           <span className="truncate text-caption font-medium text-muted-foreground">{name || t`Bot`}</span>
@@ -122,8 +122,8 @@ function Layout({
       leave={
         stage === "done" ? null : (
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             data-testid="setup-later"
             onClick={() => {
               onLeave?.()
@@ -172,11 +172,11 @@ export function ApiKeyNameStep() {
       >
         <Field label={<Trans>Name</Trans>} htmlFor="key-name">
           <Input
+            size="lg"
             id="key-name"
             autoFocus
             required
             maxLength={200}
-            className="h-10 rounded-xl"
             value={draft.name}
             placeholder={t`Production backend`}
             onChange={(e) => patch({ name: e.target.value })}
@@ -188,9 +188,9 @@ export function ApiKeyNameStep() {
           hint={<Trans>Shown on its messages. The key's name when empty.</Trans>}
         >
           <Input
+            size="lg"
             id="key-bot-name"
             maxLength={200}
-            className="h-10 rounded-xl"
             value={draft.botName}
             placeholder={draft.name.trim() || t`Billing bot`}
             onChange={(e) => patch({ botName: e.target.value })}
@@ -202,11 +202,12 @@ export function ApiKeyNameStep() {
           hint={<Trans>An https image URL.</Trans>}
         >
           <Input
+            variant="code"
+            size="lg"
             id="key-bot-avatar"
             type="url"
             pattern="https://.*"
             maxLength={2000}
-            className="h-10 rounded-xl font-mono text-caption"
             value={draft.avatar}
             placeholder="https://"
             onChange={(e) => patch({ avatar: e.target.value })}
@@ -327,7 +328,7 @@ export function ApiKeyAccessStep() {
             hint={
               touched &&
               scopes.length === 0 && (
-                <p role="alert" className="text-caption text-destructive">
+                <p role="alert" className="text-caption text-bad">
                   <Trans>Pick at least one scope.</Trans>
                 </p>
               )
@@ -449,7 +450,7 @@ export function ApiKeyReviewStep() {
           ]}
         />
         {showScopes && (
-          <ul className="flex flex-col gap-1 rounded-xl border p-3 text-small" data-testid="key-scope-list">
+          <ul className="flex flex-col gap-1 border-y border-hairline py-3 text-small" data-testid="key-scope-list">
             {scopes.map((s) => (
               <li key={s} className="flex flex-col">
                 <span>{text.scope[s]}</span>
@@ -464,12 +465,13 @@ export function ApiKeyReviewStep() {
           hint={<Trans>The key stops working at the end of this day.</Trans>}
         >
           <Input
+            size="lg"
             id="key-expiry"
             type="date"
             min={today}
             value={expiry}
             onChange={(e) => setExpiry(e.target.value)}
-            className="h-10 rounded-xl sm:max-w-48"
+            className="sm:max-w-48"
           />
         </Field>
         <ErrorLine error={create.error} />
@@ -541,7 +543,7 @@ export function ApiKeyDoneStep() {
               <Trans>Secret</Trans>
             </p>
             <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all">
+              <code className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption break-all">
                 {secret}
               </code>
               <CopyButton value={secret} />
@@ -551,7 +553,7 @@ export function ApiKeyDoneStep() {
             </p>
             <div className="flex items-start gap-2">
               <code
-                className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all"
+                className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption break-all"
                 data-testid="setup-api-key-curl"
               >
                 {curl}
@@ -578,14 +580,15 @@ export function ApiKeyDoneStep() {
         )}
         <div className="flex flex-wrap gap-2">
           <Button
-            size="lg"
+            variant="ink"
+            size="bar"
             onClick={() => navigate(state.back ?? HOME, { replace: true })}
             data-testid="setup-api-key-back"
           >
             <KeyRoundIcon />
             <Trans>Back to API keys</Trans>
           </Button>
-          <Button size="lg" variant="outline" render={<Link to={API_KEY_PATHS.name} state={{ back: state.back }} />}>
+          <Button size="bar" variant="line" render={<Link to={API_KEY_PATHS.name} state={{ back: state.back }} />}>
             <Trans>Create another</Trans>
           </Button>
         </div>

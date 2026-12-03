@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} kayıt} other {{shownCount} kayıt}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} / {total} kayıt yayımlandı"
@@ -41,7 +36,6 @@ msgstr "Adres sonu"
 msgid "Agents may publish"
 msgstr "Temsilciler yayımlayabilir"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Tüm etiketler"
@@ -58,7 +52,7 @@ msgstr "Analiz mülkü"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Başka bir değişiklik günlüğü bu adresi şu anda veya daha önce kullanıyor."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Herhangi bir durum"
 
@@ -90,16 +84,11 @@ msgstr "Değişiklik günlüğü"
 msgid "Changelogs"
 msgstr "Değişiklik günlükleri"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Değişiklik günlükleri ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Görsel seç"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
 
@@ -112,11 +101,6 @@ msgstr "Değişiklik günlüğünün sayfa görüntülemelerini çerezsiz sayar.
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Değişiklik günlüğü oluştur"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Değişiklik günlüğü oluştur ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Değişiklik günlüğünü kayıtları ve çevirileriyle birlikte siler
 msgid "Description"
 msgstr "Açıklama"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Bilgiler"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Taslak"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Taslaklar"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Her ürünün bir değişiklik günlüğü vardır. Sahipler ve yöneticiler bunları oluşturur ve yayınlar."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Kayıtlar"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Kayıtlar ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Düzeltildi"
 msgid "How it looks"
 msgstr "Nasıl görünür"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "{0} içinde nasıl görünür"
+msgid "How it looks in {name}"
+msgstr "{name} içinde nasıl görünür"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Taslağı silinir. Diğer diller kalır."
 msgid "Keep mine"
 msgstr "Benimkini koru"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etiket"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etiketler"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Dil"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Diller"
@@ -293,9 +270,9 @@ msgstr "Güncel olarak işaretle"
 msgid "More"
 msgstr "Daha fazla"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "gezin"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "{name} için diğer işlemler"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Yeni"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "yeni yazı"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Yeni yazı"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Yeni yazı ({newKey})"
+msgid "No changelog yet"
+msgstr "Henüz değişiklik günlüğü yok"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Kapalı: temsilciler taslak yazıp gönderir, sahipler ve yöneticiler y
 msgid "Only owners and admins can do this."
 msgstr "Bunu yalnızca sahipler ve yöneticiler yapabilir."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "aç"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Orijinal"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Görsel"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Önizleme"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Önizleme ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Önizle ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Yayınla"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Yayınla ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Yayında"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Zamanlanmış yayımlama başarısız oldu."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Ürünlerinizde ve web'de gösterilen sürüm notları"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Kayıtlarda ara…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "seç"
+msgid "Select all"
+msgstr "Tümünü seç"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Gönderim kanalı"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Ayarlar"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Ayarlar ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Siz düzenlerken birisi bu çeviriyi kaydetti."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Bir başlıkla başlayın. Metni sonra yazarsınız; yayımlanana kadar taslak kalır."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Durum"
@@ -680,10 +636,6 @@ msgstr "Yeniden dene"
 msgid "Unpublish"
 msgstr "Yayından kaldır"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Yayından kaldır ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Bu kayıt yayından kaldırılsın mı?"
@@ -709,7 +661,10 @@ msgstr "Kaydedilmemiş değişiklikler"
 msgid "Unschedule"
 msgstr "Zamanlamayı kaldır"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Başlıksız kayıt"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Görünüm"
 msgid "View changelog"
 msgstr "Değişiklik günlüğünü görüntüle"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Yenilikler"
 

@@ -11,12 +11,12 @@ import { Figure, SkippedList, WaitingLine } from "@/features/migrations/parts"
 import { useMigrationPreview, useMigrationStep } from "@/features/migrations/queries"
 import { isHelpdesk } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
-import { StatusTag } from "@/features/settings/ui"
+import { StatusTag } from "@/components/common/FormParts"
 import type { Migration, MigrationEstimate, MigrationPreset, MigrationPreviewThread } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { useMemberMap } from "@/lib/workspace"
 
-export function useTimeRange() {
+function useTimeRange() {
   const { t, i18n } = useLingui()
   return (min: number, max: number) => {
     const from = formatDuration(Math.max(60, min), i18n.locale)
@@ -46,7 +46,7 @@ export function ReviewStep({ m, preset }: { m: Migration; preset: MigrationPrese
 
       <div className="flex flex-col gap-8">
         {scanning && (
-          <div className="flex flex-col gap-3 rounded-2xl border p-4" data-testid="migration-scanning">
+          <div className="flex flex-col gap-3 border-y border-hairline py-4" data-testid="migration-scanning">
             <p role="status" aria-live="polite" className="flex items-center gap-2 text-body font-medium">
               <ScanSearchIcon className="size-4 text-faint" />
               <Trans>Planning the import with your choices…</Trans>
@@ -63,7 +63,8 @@ export function ReviewStep({ m, preset }: { m: Migration; preset: MigrationPrese
         <ErrorLine error={start.error} />
         <div className="flex flex-wrap items-center gap-3">
           <Button
-            size="lg"
+            variant="ink"
+            size="bar"
             onClick={() => start.mutate(undefined, { onSuccess: () => navigate(`/migrations/${m.id}/copy`) })}
             disabled={scanning || !est || !m.actions.includes("start") || start.isPending}
             data-testid="migration-start"
@@ -72,7 +73,7 @@ export function ReviewStep({ m, preset }: { m: Migration; preset: MigrationPrese
             <ArrowRightIcon className="rtl:rotate-180" />
           </Button>
           {m.actions.includes("update") && (
-            <Button variant="ghost" size="lg" render={<Link to={`/migrations/${m.id}/choose`} />}>
+            <Button variant="plain" size="bar" render={<Link to={`/migrations/${m.id}/choose`} />}>
               <Trans>Change the choice</Trans>
             </Button>
           )}
@@ -133,7 +134,7 @@ function DryRun({ est, desk }: { est: MigrationEstimate; desk: boolean }) {
             detail={<Plural value={created} one="# new" other="# new" />}
           />
         </div>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-body">
+        <dl className="grid grid-cols-kv gap-x-4 gap-y-1.5 text-body">
           {oldest && newest && (
             <>
               <dt className="text-faint">
@@ -178,7 +179,7 @@ function DryRun({ est, desk }: { est: MigrationEstimate; desk: boolean }) {
           <h2 id="migration-labels" className="text-title">
             <Trans>Labels</Trans>
           </h2>
-          <ul className="flex flex-col divide-y rounded-xl border">
+          <ul className="flex flex-col divide-y border-y border-hairline">
             {est.labels.map((l) => {
               return (
                 <li key={l.name} className="flex items-baseline justify-between gap-3 px-3.5 py-2 text-body">
@@ -247,7 +248,7 @@ function PreviewThread({ thread }: { thread: MigrationPreviewThread }) {
       ? thread.assignee.name || thread.assignee.address
       : ""
   return (
-    <li className="overflow-hidden rounded-xl border bg-card">
+    <li className="overflow-hidden border-y border-hairline">
       <div className="flex flex-col gap-1 border-b px-3.5 py-3">
         <div className="flex items-center gap-2">
           <ContactAvatar id={thread.contact.address} name={who} className="size-6 text-caption" />
@@ -292,8 +293,8 @@ function PreviewThread({ thread }: { thread: MigrationPreviewThread }) {
               )}
               <div
                 className={cn(
-                  "flex max-w-[85%] min-w-0 flex-col gap-0.5 rounded-xl px-3 py-2",
-                  msg.note ? "border border-note-border bg-note" : out ? "bg-brand-wash" : "bg-surface"
+                  "flex max-w-17/20 min-w-0 flex-col gap-0.5 rounded-xl px-3 py-2",
+                  msg.note ? "border border-note-border bg-note" : out ? "bg-brand-wash" : "bg-raise"
                 )}
                 data-note={msg.note || undefined}
               >

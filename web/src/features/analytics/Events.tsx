@@ -1,19 +1,20 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, MousePointerClickIcon } from "lucide-react"
+import { MousePointerClickIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useSearchParams } from "react-router"
 
-import { Notice, Segmented } from "@/components/common"
+import { Notice, Segmented, Stat, StatCard } from "@/components/common"
+import { DataTable } from "@/components/common/DataTable"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import { CsvButton, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
+import { CsvButton, LoadMore, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
 import { downloadCsv, useAnalytics, useAnalyticsTable, useShare } from "@/features/analytics/queries"
 import { useView } from "@/features/analytics/state"
 import { formatMetric, formatMoney, num, OTHER, useAnalyticsText, valueText } from "@/features/analytics/text"
 import type { AnalyticsDimension, AnalyticsFilter, AnalyticsQuery, AnalyticsRevenue, AnalyticsRow } from "@/lib/api"
-import { cn } from "@/lib/utils"
-import { usePhoneBackTarget } from "@/components/common/PageLayout"
+import { usePhoneBackTarget } from "@/components/shell/PhoneBackBar"
+import { DetailTitle } from "@/components/common/DetailLayout"
 
 const BUILT_IN_URL = ["outbound_click", "file_download"]
 
@@ -59,88 +60,57 @@ function EventTable({
         <CsvButton testId="analytics-csv" run={() => downloadCsv(property.id, body, csvName)} />
       </div>
       <QueryProblem error={table.error} />
-      <div className="overflow-hidden rounded-[10px] border bg-background">
-        <table className="w-full table-fixed text-body" data-testid={testId}>
-          <thead>
-            <tr className="border-b text-caption text-muted2">
-              <th className="px-4 py-2.5 text-start font-medium">{head}</th>
-              <th className="w-28 px-2 py-2.5 text-end font-medium @max-2xl:hidden" title={text.metricHelp.visitors}>
-                {text.metric.visitors}
-              </th>
-              <th className="w-24 px-2 py-2.5 text-end font-medium" title={text.metricHelp.events}>
-                {text.metric.events}
-              </th>
-              <th className="w-40 px-4 py-2.5 text-end font-medium @max-2xl:hidden" title={text.metricHelp.revenue}>
-                {text.metric.revenue}
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line-soft">
-            {table.isPending ? (
-              <tr>
-                <td colSpan={4} className="p-4">
-                  <Skeleton className="h-24 w-full" />
-                </td>
-              </tr>
-            ) : rows.length === 0 ? (
-              <tr>
-                <td colSpan={4} className="px-4 py-6 text-faint">
-                  <Trans>Nothing counted in this range.</Trans>
-                </td>
-              </tr>
-            ) : (
-              rows.map((r, i) => {
-                const v = r.dimensions[0] ?? ""
-                return (
-                  <tr key={`${v}${i}`} className="hover:bg-subtle">
-                    <td className="truncate px-4 py-2.5">
-                      {onPick && v !== OTHER ? (
-                        <button
-                          type="button"
-                          className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
-                          onClick={() => onPick(v)}
-                          title={pickTitle}
-                          data-testid="analytics-row"
-                        >
-                          {label(r)}
-                        </button>
-                      ) : (
-                        label(r)
-                      )}
-                    </td>
-                    <td className="px-2 py-2 text-end tabular-nums @max-2xl:hidden">
-                      {formatMetric("visitors", num(r.metrics, "visitors"), i18n.locale)}
-                    </td>
-                    <td className="px-2 py-2.5 text-end font-mono text-xs tabular-nums">
-                      {formatMetric("events", num(r.metrics, "events"), i18n.locale)}
-                    </td>
-                    <td
-                      className={cn(
-                        "px-4 py-2 text-end tabular-nums @max-2xl:hidden",
-                        !r.metrics.revenue?.length && "text-faint"
-                      )}
-                    >
-                      <RevenueAmounts revenue={r.metrics.revenue} />
-                    </td>
-                  </tr>
-                )
-              })
-            )}
-          </tbody>
-        </table>
-        {table.hasNextPage && (
-          <div className="flex justify-center border-t p-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => void table.fetchNextPage()}
-              disabled={table.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
+      <DataTable
+        tableTestId={testId}
+        rows={rows}
+        rowKey={(r, i) => `${r.dimensions[0] ?? ""}${i}`}
+        loading={table.isPending}
+        empty={<Trans>Nothing counted in this range.</Trans>}
+        footer={table.hasNextPage && <LoadMore table={table} />}
+        columns={[
+          {
+            key: "name",
+            header: head,
+            cell: (r) => {
+              const v = r.dimensions[0] ?? ""
+              return onPick && v !== OTHER ? (
+                <button
+                  type="button"
+                  className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={() => onPick(v)}
+                  title={pickTitle}
+                  data-testid="analytics-row"
+                >
+                  {label(r)}
+                </button>
+              ) : (
+                label(r)
+              )
+            },
+          },
+          {
+            key: "events",
+            header: text.metric.events,
+            title: text.metricHelp.events,
+            width: 96,
+            cell: (r) => formatMetric("events", num(r.metrics, "events"), i18n.locale),
+          },
+          {
+            key: "visitors",
+            header: text.metric.visitors,
+            title: text.metricHelp.visitors,
+            cell: (r) => formatMetric("visitors", num(r.metrics, "visitors"), i18n.locale),
+          },
+          {
+            key: "revenue",
+            header: text.metric.revenue,
+            title: text.metricHelp.revenue,
+            width: 160,
+            cellClassName: (r) => (r.metrics.revenue?.length ? undefined : "text-muted-foreground"),
+            cell: (r) => <RevenueAmounts revenue={r.metrics.revenue} />,
+          },
+        ]}
+      />
     </>
   )
 }
@@ -164,34 +134,29 @@ export function RevenueTiles({ revenue }: { revenue?: AnalyticsRevenue[] }) {
         const avg = formatMoney(r.average, r.currency, r.digits, i18n.locale)
         const n = new Intl.NumberFormat(i18n.locale).format(r.events)
         return (
-          <div
+          <Stat
             key={r.currency}
-            className="flex min-w-0 flex-col rounded-[10px] border bg-background px-4 py-3 @max-2xl:px-3"
-            data-testid="revenue-tile"
-          >
-            <span className="max-w-full truncate text-small text-faint">
-              <Trans>Revenue</Trans> · {r.currency}
-            </span>
-            <b className="truncate text-page tabular-nums">{formatMoney(r.total, r.currency, r.digits, i18n.locale)}</b>
-            <span className="max-w-full truncate text-caption text-faint tabular-nums">
+            label={
+              <>
+                <Trans>Revenue</Trans> · {r.currency}
+              </>
+            }
+            value={formatMoney(r.total, r.currency, r.digits, i18n.locale)}
+            hint={
               <Trans>
                 {n} payments, {avg} on average
               </Trans>
-            </span>
-          </div>
+            }
+            testId="revenue-tile"
+          />
         )
       })}
     </>
   )
 }
 
-export function Tile({ label, value, help }: { label: string; value: React.ReactNode; help?: string }) {
-  return (
-    <div className="flex min-w-0 flex-col rounded-[10px] border bg-background px-4 py-3 @max-2xl:px-3" title={help}>
-      <span className="max-w-full truncate text-small text-faint">{label}</span>
-      <b className="text-page tabular-nums">{value}</b>
-    </div>
-  )
+function Tile({ label, value, help }: { label: string; value: React.ReactNode; help?: string }) {
+  return <Stat label={label} value={value} title={help} />
 }
 
 function EventDetail({ name }: { name: string }) {
@@ -243,25 +208,19 @@ function EventDetail({ name }: { name: string }) {
   return (
     <section className="flex flex-col gap-4" data-testid="analytics-event">
       <div className="flex flex-col items-start gap-1">
-        <Button variant="ghost" size="sm" className="-ms-2 max-md:hidden" onClick={() => setParam("event", null)}>
-          <ArrowLeftIcon className="rtl:rotate-180" />
-          <Trans>All events</Trans>
-        </Button>
-        <h2 className="text-title break-words" data-testid="event-name">
-          <span dir="auto">{shown}</span>
-          {shown !== name && (
-            <span className="ms-2 font-mono text-body text-faint" dir="ltr">
-              {name}
-            </span>
-          )}
-        </h2>
+        <DetailTitle value={shown} testId="event-name" />
+        {shown !== name && (
+          <span className="font-mono text-small text-muted-foreground" dir="ltr">
+            {name}
+          </span>
+        )}
       </div>
       <QueryProblem error={totals.error} />
-      <div className="grid grid-cols-3 gap-2 @max-2xl:grid-cols-2" data-testid="event-totals">
+      <StatCard testId="event-totals">
         {totals.isPending ? (
           <>
-            <Skeleton className="h-[74px] rounded-[10px]" />
-            <Skeleton className="h-[74px] rounded-[10px]" />
+            <Stat label={text.metric.visitors} value={<Skeleton className="my-1 h-6 w-16" />} />
+            <Stat label={text.metric.events} value={<Skeleton className="my-1 h-6 w-16" />} />
           </>
         ) : (
           <>
@@ -276,14 +235,14 @@ function EventDetail({ name }: { name: string }) {
             <RevenueTiles revenue={row?.metrics.revenue} />
           </>
         )}
-      </div>
+      </StatCard>
       <div className="flex flex-col gap-2">
         <h3 className="text-body font-medium">
           <Trans>Break down by prop</Trans>
         </h3>
         <div className="flex flex-wrap items-center gap-2">
           {suggestions.length > 0 && (
-            <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+            <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
               <Segmented
                 value={suggestions.includes(key) ? key : ""}
                 onChange={(v) => setParam("prop", v)}
@@ -301,16 +260,17 @@ function EventDetail({ name }: { name: string }) {
             }}
           >
             <Input
+              size="sm"
               value={other}
               onChange={(e) => setOther(e.target.value)}
               maxLength={300}
               dir="ltr"
               placeholder={suggestions.length > 0 ? t`Other prop` : t`Prop name, like plan`}
               aria-label={t`Prop name`}
-              className="h-8 w-44"
+              className="w-44"
               data-testid="prop-input"
             />
-            <Button type="submit" variant="outline" size="sm" disabled={!other.trim()}>
+            <Button type="submit" variant="line" size="bar" disabled={!other.trim()}>
               <Trans>Show</Trans>
             </Button>
           </form>
@@ -341,7 +301,7 @@ function EventDetail({ name }: { name: string }) {
           testId="analytics-props"
         />
       ) : (
-        <p className="rounded-[10px] border border-dashed px-4 py-6 text-center text-body text-faint">
+        <p className="rounded-panel border border-dashed px-4 py-6 text-center text-body text-faint">
           <Trans>Pick a prop to see the values this event carried.</Trans>
         </p>
       )}

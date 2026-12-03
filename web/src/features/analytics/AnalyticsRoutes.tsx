@@ -1,7 +1,7 @@
 import "@/features/analytics/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon } from "lucide-react"
+import { ChartLineIcon, Share2Icon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import {
   Link,
@@ -15,30 +15,34 @@ import {
   useSearchParams,
 } from "react-router"
 
-import { Dot, ErrorLine, PageTop, Segmented } from "@/components/common"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
-import { FilterRow, KeyHints, ListBox, ListBoxEmpty, ListBoxSkeleton, PageTitle } from "@/components/common/ListBox"
-import { ANALYTICS_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { keyHint } from "@/features/broadcasts/BroadcastParts"
+import { Dot, ErrorLine, Segmented } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
+import { FormGrid, FormPage } from "@/components/common/FormPage"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { ProductScopeCrumb, useProductScope } from "@/components/common/ProductFilter"
+import { ANALYTICS_KEYS } from "@/components/common/ShortcutSheet"
+import { ShortcutTip, type PrimaryAction } from "@/components/shell/PageHeader"
+import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { UsageBanner } from "@/features/analytics/AnalyticsColumn"
 import {
-  AnalyticsLayout,
+  AnalyticsShell,
+  AnalyticsViews,
   PropertyPicker,
+  PropertyProductCrumb,
   useDetailBack,
   useScopedProperties,
-  useViewLedes,
-  useViewNames,
+  viewLink,
   VIEWS,
   type ViewKey,
 } from "@/features/analytics/AnalyticsFrame"
 import { BreakdownView } from "@/features/analytics/Breakdown"
-import { ComparePicker, FilterBar, RangePicker, SegmentPicker } from "@/features/analytics/Controls"
+import { ComparePicker, RangePicker, SegmentPicker, useFilterChips } from "@/features/analytics/Controls"
 import { EventsView } from "@/features/analytics/Events"
 import { FunnelsView } from "@/features/analytics/Funnels"
 import { GoalsView } from "@/features/analytics/Goals"
@@ -51,11 +55,11 @@ import { Realtime } from "@/features/analytics/Realtime"
 import { RetentionView } from "@/features/analytics/Retention"
 import { SettingsView } from "@/features/analytics/Settings"
 import { SupportView } from "@/features/analytics/Support"
-import { useViewSearch } from "@/features/analytics/state"
+import { useView, useViewSearch } from "@/features/analytics/state"
 import { formatCompact } from "@/features/analytics/text"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { Ago } from "@/features/inbox/PageFrame"
+import { Ago } from "@/components/common/Ago"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useNow } from "@/hooks/use-now"
 import { useSession } from "@/lib/session"
@@ -86,7 +90,8 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
     ...Object.fromEntries(inboxes.map((i) => [i.id, i.name])),
   }
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Add a website or app</Trans>}
       description={
         <Trans>
@@ -118,7 +123,7 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
         <FieldLabel>
           <Trans>Platform</Trans>
         </FieldLabel>
-        <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+        <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
           <Segmented
             value={kind}
             onChange={setKind}
@@ -144,7 +149,6 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
             maxLength={100}
             onChange={(e) => setName(e.target.value)}
             placeholder={kind === "web" ? t`For example Fieldnote website` : t`For example Fieldnote for iPhone`}
-            className="h-9"
             data-testid="analytics-name"
           />
         </Field>
@@ -158,7 +162,6 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
             value={domains}
             onChange={(e) => setDomains(e.target.value)}
             placeholder="www.example.com"
-            className="h-9"
             data-testid="analytics-domains"
           />
           <FieldDescription>
@@ -182,7 +185,7 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
                 <SelectItem value={NO_INBOX}>{products[NO_INBOX]}</SelectItem>
                 {inboxes.map((i) => (
                   <SelectItem key={i.id} value={i.id}>
-                    <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-[3px]" />
+                    <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-mark" />
                     {i.name}
                   </SelectItem>
                 ))}
@@ -194,7 +197,7 @@ function AddPropertyForm({ onClose }: { onClose: () => void }) {
           </Field>
         )}
       </FormGrid>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -206,14 +209,15 @@ function AnalyticsHome({ adding = false }: { adding?: boolean }) {
   return <PropertyList adding={adding} />
 }
 
-const head = "h-9 px-3 text-start text-caption font-medium text-muted-foreground"
-const cell = "px-3 py-2.5 text-body"
-
 function PropertyList({ adding }: { adding: boolean }) {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const navigate = useNavigate()
-  const { list, items } = useScopedProperties()
+  const { chosen, set } = useProductScope()
+  const { search } = useLocation()
+  const scoped = useScopedProperties()
+  const list = scoped.list
+  const items = chosen ? scoped.items.filter((p) => p.inbox_id === chosen) : scoped.items
   const inboxes = useInboxes().data ?? []
   const colors = new Map(inboxes.map((i) => [i.id, i.branding.color]))
   const now = useNow(60_000)
@@ -221,150 +225,111 @@ function PropertyList({ adding }: { adding: boolean }) {
   const open = (id: string) => navigate(`/analytics/${id}`)
   const { cursorId } = useListCursor(items, null, open, !adding, listRef, true, true)
   const add = () => navigate("/analytics/new")
-  useHotkeys({ [ANALYTICS_KEYS.add]: add }, canManage && !adding)
   return (
-    <AnalyticsLayout testId="analytics-home">
-      <section className="@container/list min-w-0">
-        <PageTitle
-          title={t`Analytics`}
-          sub={<Trans>Cookieless visitors across your sites and apps</Trans>}
-          actions={
-            canManage && (
-              <Button
-                onClick={add}
-                disabled={adding}
-                title={keyHint(t`Add a website or app`, ANALYTICS_KEYS.add)}
-                data-testid="analytics-home-add"
-              >
-                <PlusIcon />
-                <Trans>Add a website or app</Trans>
-              </Button>
-            )
-          }
-          testId="analytics-head"
-        />
-        {adding && canManage && <AddPropertyForm onClose={() => navigate("/analytics", { replace: true })} />}
-        {list.data && <UsageBanner usage={list.data.usage} className="mt-4" />}
-        <div ref={listRef} className="mt-4">
-          <ListBox testId="analytics-properties">
-            {list.isPending ? (
-              <ListBoxSkeleton rows={3} />
-            ) : list.error ? (
-              <ErrorLine error={list.error} className="px-4 py-4" />
-            ) : items.length === 0 ? (
-              <ListBoxEmpty
-                testId="analytics-empty"
-                action={
-                  canManage &&
-                  !adding && (
-                    <Button variant="outline" size="sm" onClick={add}>
-                      <Trans>Add a website or app</Trans>
-                    </Button>
-                  )
-                }
-              >
-                <span className="flex max-w-xl flex-col gap-2">
-                  <span className="font-semibold text-foreground">
-                    <Trans>Count your website’s visitors</Trans>
-                  </span>
-                  <Trans>
-                    Pages, sources, places and devices, without cookies, without storing IP addresses and without a
-                    consent banner where the law allows it.
-                  </Trans>
-                </span>
-              </ListBoxEmpty>
-            ) : (
-              <Table className="table-fixed text-body">
-                <TableHeader>
-                  <TableRow className="border-line-soft hover:bg-transparent">
-                    <TableHead className={cn(head, "ps-4")}>
-                      <Trans>Website or app</Trans>
-                    </TableHead>
-                    <TableHead className={cn(head, "w-36 @max-xl/list:hidden")}>
-                      <Trans>Last event</Trans>
-                    </TableHead>
-                    <TableHead className={cn(head, "w-32 pe-4 text-end")}>
-                      <Trans>Visitors today</Trans>
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {items.map((p) => {
-                    const quiet = !p.last_event_at || now - Date.parse(p.last_event_at) > 86_400_000
-                    const color = inboxes.length > 1 && p.inbox_id ? colors.get(p.inbox_id) : undefined
-                    return (
-                      <TableRow
-                        key={p.id}
-                        onClick={() => open(p.id)}
-                        className={cn(
-                          "cursor-pointer border-line-soft hover:bg-subtle",
-                          cursorId === p.id && "bg-subtle [&>td:first-child]:shadow-[inset_2px_0_0_var(--brand)]"
-                        )}
-                        data-row-id={p.id}
-                        data-testid="analytics-property"
-                      >
-                        <TableCell className={cn(cell, "min-w-0 overflow-hidden ps-4")}>
-                          <Link
-                            to={`/analytics/${p.id}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="flex min-w-0 flex-col rounded-sm leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              {color && <Dot color={color} className="size-[7px] shrink-0 rounded-[2px]" />}
-                              <span className="truncate font-medium text-foreground">{p.name}</span>
-                            </span>
-                            <span className="truncate text-small text-muted-foreground" dir="ltr">
-                              {p.domains.join(", ")}
-                            </span>
-                          </Link>
-                        </TableCell>
-                        <TableCell className={cn(cell, "w-36 text-small @max-xl/list:hidden")}>
-                          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                            <span
-                              aria-hidden
-                              className={cn("size-1.5 shrink-0 rounded-full", quiet ? "bg-warning" : "bg-success")}
-                            />
-                            {p.last_event_at ? (
-                              <Ago iso={p.last_event_at} />
-                            ) : (
-                              <span data-testid="analytics-quiet">
-                                <Trans>No events yet</Trans>
-                              </span>
-                            )}
-                          </span>
-                        </TableCell>
-                        <TableCell className={cn(cell, "w-32 pe-4 text-end font-medium tabular-nums")}>
-                          {formatCompact(p.visitors_today, i18n.locale)}
-                        </TableCell>
-                      </TableRow>
-                    )
-                  })}
-                </TableBody>
-              </Table>
-            )}
-          </ListBox>
-        </div>
-        <KeyHints
-          items={[
-            [[SHORTCUTS.next, SHORTCUTS.previous], <Trans key="move">move</Trans>],
-            [
-              ["↵"],
-              <Trans key="open" context="keyboard hint">
-                open
-              </Trans>,
-            ],
+    <AnalyticsShell
+      testId="analytics-home"
+      title={t`Analytics`}
+      primary={
+        canManage && !adding
+          ? { label: t`Add a website`, onClick: add, shortcut: ANALYTICS_KEYS.add, testId: "analytics-home-add" }
+          : undefined
+      }
+      tabs={
+        <ViewTabs
+          current="all"
+          label={t`Sites and apps`}
+          tabs={[
+            {
+              key: "all",
+              label: t`All sites and apps`,
+              to: { pathname: "/analytics", search },
+              count: list.isPending ? undefined : items.length,
+              testId: "analytics-nav-all-tab",
+            },
           ]}
-        />
-      </section>
-    </AnalyticsLayout>
+        >
+          <ProductScopeCrumb value={chosen} onChange={(id) => set("inbox", id)} look="chip" />
+        </ViewTabs>
+      }
+    >
+      {adding && canManage && <AddPropertyForm onClose={() => navigate("/analytics", { replace: true })} />}
+      {list.data && <UsageBanner usage={list.data.usage} />}
+      <div ref={listRef} className="flex flex-1 flex-col">
+        {list.error ? (
+          <ErrorLine error={list.error} />
+        ) : !list.isPending && items.length === 0 ? (
+          <EmptyView
+            look="hero"
+            testId="analytics-empty"
+            icon={<ChartLineIcon aria-hidden className="size-6.5 text-faint" />}
+            title={<Trans>Count your website’s visitors</Trans>}
+            text={
+              <Trans>
+                Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent
+                banner where the law allows it.
+              </Trans>
+            }
+          />
+        ) : (
+          <ul
+            className="m-0 flex list-none flex-col p-0"
+            aria-label={t`Sites and apps`}
+            aria-busy={list.isPending}
+            data-testid="analytics-properties"
+          >
+            {list.isPending ? (
+              <ListSkeleton rows={4} />
+            ) : (
+              items.map((p) => {
+                const color = inboxes.length > 1 && p.inbox_id ? colors.get(p.inbox_id) : undefined
+                const quiet = !p.last_event_at || now - Date.parse(p.last_event_at) > 86_400_000
+                return (
+                  <ListRow
+                    key={p.id}
+                    to={`/analytics/${p.id}`}
+                    rowId={p.id}
+                    cursor={cursorId === p.id}
+                    testId="analytics-property"
+                    icon={color ? <Dot color={color} className="size-1.75 shrink-0 rounded-mark" /> : undefined}
+                    title={p.name}
+                    secondary={<span dir="ltr">{p.domains.join(", ")}</span>}
+                    labels={
+                      <span className="inline-flex items-center gap-1.5 text-caption text-muted-foreground">
+                        <span
+                          aria-hidden
+                          className={cn("size-1.5 shrink-0 rounded-full", quiet ? "bg-warn" : "bg-ok")}
+                        />
+                        {p.last_event_at ? (
+                          <Ago iso={p.last_event_at} />
+                        ) : (
+                          <span data-testid="analytics-quiet">
+                            <Trans>No events yet</Trans>
+                          </span>
+                        )}
+                      </span>
+                    }
+                    meta={
+                      <span className="tabular-nums" title={t`Visitors today`}>
+                        {formatCompact(p.visitors_today, i18n.locale)}
+                      </span>
+                    }
+                  />
+                )
+              })
+            )}
+          </ul>
+        )}
+      </div>
+    </AnalyticsShell>
   )
 }
 
 const HEADED: ViewKey[] = ["overview", "pages", "goals"]
 
-const pickerClass = "h-8 rounded-md bg-card"
+const pickerClass = "h-7 shrink-0 rounded-md bg-background text-small"
 
 function PropertyLayout() {
+  const { t } = useLingui()
   const { propertyId = "" } = useParams()
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -372,13 +337,13 @@ function PropertyLayout() {
   const search = useViewSearch(true)
   const [params] = useSearchParams()
   const [inboxId] = useInboxFilter()
+  const { clearFilters } = useView()
+  const chips = useFilterChips()
   const property = useProperty(propertyId)
   const list = useAnalyticsProperties().data
   const usage = list?.usage
   const last = pathname.split("/")[3] as ViewKey | undefined
   const current: ViewKey = last && VIEWS.includes(last) ? last : "overview"
-  const names = useViewNames()
-  const ledes = useViewLedes()
   const p = property.data
   const seenInbox = useRef(inboxId)
   useEffect(() => {
@@ -393,75 +358,106 @@ function PropertyLayout() {
   useHotkeys({ Escape: () => back && navigate(back.to) }, !!back)
   if (!p) {
     return (
-      <AnalyticsLayout testId="analytics-property">
-        <PageTitle title={names[current]} />
-        <FilterRow>
-          <PropertyPicker current={current} />
-        </FilterRow>
-        <div className="mt-6">
-          {property.error ? <ErrorLine error={property.error} /> : <Skeleton className="h-64 rounded-[10px]" />}
-        </div>
-      </AnalyticsLayout>
+      <AnalyticsShell
+        testId="analytics-property"
+        title={t`Analytics`}
+        tabs={
+          <AnalyticsViews propertyId={propertyId} current={current}>
+            <PropertyPicker current={current} />
+          </AnalyticsViews>
+        }
+      >
+        {property.error ? <ErrorLine error={property.error} /> : <Skeleton className="h-64 rounded-lg" />}
+      </AnalyticsShell>
     )
   }
   const controls = current !== "realtime" && current !== "settings" && current !== "retention"
   const headed = HEADED.includes(current)
+  const filtered = controls && (headed ? current !== "pages" : current !== "funnels")
   const picked = params.get("goal")
   const newGoal = new URLSearchParams(search)
   newGoal.set("goal", "new")
-  const action =
-    current === "goals"
-      ? canManage &&
-        picked !== "new" &&
-        !back && (
-          <Button render={<Link to={`?${newGoal.toString()}`} />} data-testid="analytics-goal-new">
-            <PlusIcon />
-            <Trans>New goal</Trans>
-          </Button>
-        )
-      : canManage &&
-        current !== "pages" &&
-        current !== "settings" && (
-          <Button
-            variant="outline"
-            render={<Link to={`/analytics/${p.id}/settings?tab=sharing`} />}
-            data-testid="analytics-share"
-          >
-            <Trans>Share</Trans>
-          </Button>
-        )
-  return (
-    <AnalyticsLayout testId="analytics-property">
-      <div key={p.id} className="@container flex min-w-0 flex-col">
-        {back ? (
-          <PageTop back={back} actions={action || undefined} />
-        ) : (
-          <PageTitle
-            title={names[current]}
-            sub={ledes[current]}
-            actions={action || undefined}
-            testId="analytics-head"
-          />
-        )}
-        <FilterRow testId="analytics-toolbar">
-          <PropertyPicker property={p} current={current} />
-          {controls && (
-            <>
-              {current !== "goals" && <RangePicker plain className={pickerClass} />}
-              {!headed && current !== "events" && current !== "funnels" && <ComparePicker className={pickerClass} />}
-              {!headed && current !== "funnels" && <SegmentPicker propertyId={p.id} className={pickerClass} />}
-              {headed ? current !== "pages" && <FilterBar /> : current !== "funnels" && <FilterBar />}
-            </>
-          )}
-        </FilterRow>
-        <div className="mt-6 flex flex-col gap-4">
-          {usage && <UsageBanner usage={usage} />}
-          {!p.first_event_at && current !== "settings" && <WaitForFirstEvent propertyId={p.id} />}
-          <Outlet context={{ property: p }} />
-        </div>
-      </div>
-    </AnalyticsLayout>
+  const primary: PrimaryAction | undefined =
+    !canManage || back
+      ? undefined
+      : current === "goals"
+        ? picked === "new"
+          ? undefined
+          : { label: t`New goal`, to: `?${newGoal.toString()}`, testId: "analytics-goal-new" }
+        : {
+            label: t`Add a website`,
+            onClick: () => navigate("/analytics/new"),
+            shortcut: ANALYTICS_KEYS.add,
+            testId: "analytics-add-primary",
+          }
+  const share = canManage && current !== "goals" && current !== "pages" && current !== "settings" && (
+    <ShortcutTip label={t`Share`}>
+      <Button
+        variant="plain"
+        size="icon-bar"
+        render={<Link to={`/analytics/${p.id}/settings?tab=sharing`} />}
+        aria-label={t`Share`}
+        data-testid="analytics-share"
+      >
+        <Share2Icon aria-hidden />
+      </Button>
+    </ShortcutTip>
   )
+  return (
+    <AnalyticsShell
+      key={p.id}
+      testId="analytics-property"
+      title={back ? undefined : t`Analytics`}
+      crumbs={
+        back
+          ? [
+              { label: p.name, to: viewLink(p.id, "overview", search) },
+              { label: back.label, to: back.to, testId: "top-back" },
+              { label: back.name },
+            ]
+          : undefined
+      }
+      actions={share || undefined}
+      primary={primary}
+      tabs={
+        back ? undefined : (
+          <AnalyticsViews propertyId={p.id} current={current}>
+            <PropertyProductCrumb property={p} current={current} />
+            <PropertyPicker property={p} current={current} />
+          </AnalyticsViews>
+        )
+      }
+      controls={
+        controls && (
+          <>
+            {current !== "goals" && <RangePicker plain className={pickerClass} />}
+            {!headed && current !== "events" && current !== "funnels" && <ComparePicker className={pickerClass} />}
+            {!headed && current !== "funnels" && <SegmentPicker propertyId={p.id} className={pickerClass} />}
+          </>
+        )
+      }
+      chips={filtered ? chips : []}
+      onClearChips={clearFilters}
+    >
+      {usage && <UsageBanner usage={usage} />}
+      {!p.first_event_at && current !== "settings" && <WaitForFirstEvent propertyId={p.id} />}
+      <Outlet context={{ property: p }} />
+    </AnalyticsShell>
+  )
+}
+
+function PropertyRoute() {
+  const { propertyId = "" } = useParams()
+  const view = VIEWS.find((v) => v === propertyId)
+  return view ? <FirstPropertyView view={view} /> : <PropertyLayout />
+}
+
+function FirstPropertyView({ view }: { view: ViewKey }) {
+  const { search } = useLocation()
+  const { list, items } = useScopedProperties()
+  if (list.isPending) return null
+  const first = items[0]
+  return <Navigate to={first ? viewLink(first.id, view, search) : "/analytics"} replace />
 }
 
 function ToInstall() {
@@ -475,7 +471,7 @@ export default function AnalyticsRoutes() {
       <Route index element={<AnalyticsHome />} />
       <Route path="new" element={<AnalyticsHome adding />} />
       <Route path="new/:propertyId" element={<ToInstall />} />
-      <Route path=":propertyId" element={<PropertyLayout />}>
+      <Route path=":propertyId" element={<PropertyRoute />}>
         <Route index element={<Overview />} />
         <Route path="realtime" element={<Realtime />} />
         <Route path="pages" element={<PagesView />} />

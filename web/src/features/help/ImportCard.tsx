@@ -27,7 +27,7 @@ import {
 } from "@/features/help/queries"
 import { ErrorLine, useLocaleName } from "@/features/help/text"
 import { useMigrations } from "@/features/migrations/queries"
-import { Card, ChoiceSelect, Field, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, Section, ToggleRow } from "@/components/common/FormParts"
 import { api, type HelpCenter, type HelpImport, type HelpImportCreate } from "@/lib/api"
 import { saveDownload } from "@/lib/download"
 import { useSession } from "@/lib/session"
@@ -92,7 +92,7 @@ function Counts({ item }: { item: HelpImport }) {
         <Plural value={c.images_stored} one="# image stored" other="# images stored" />
       </li>
       {c.images_failed > 0 && (
-        <li className="text-destructive" data-testid="help-import-images-failed">
+        <li className="text-bad" data-testid="help-import-images-failed">
           <Plural value={c.images_failed} one="# image failed" other="# images failed" />
         </li>
       )}
@@ -111,7 +111,7 @@ function Counts({ item }: { item: HelpImport }) {
         </li>
       )}
       {c.failed > 0 && (
-        <li className="text-destructive">
+        <li className="text-bad">
           <Plural value={c.failed} one="# item could not be written" other="# items could not be written" />
         </li>
       )}
@@ -186,7 +186,7 @@ function Redirects({ center, item }: { center: HelpCenter; item: HelpImport }) {
           Set these up at the old address yourself. A new address answers “not found” until you publish the article.
         </Trans>
       </p>
-      <div className="max-h-72 overflow-auto rounded-xl border">
+      <div className="max-h-72 overflow-auto rounded-panel border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -219,8 +219,8 @@ function Redirects({ center, item }: { center: HelpCenter; item: HelpImport }) {
       <ErrorLine error={list.error} />
       {list.hasNextPage && (
         <Button
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           className="self-start"
           disabled={list.isFetchingNextPage}
           onClick={() => void list.fetchNextPage()}
@@ -247,9 +247,9 @@ function DetailDialog({ center, item, onClose }: { center: HelpCenter; item: Hel
             {states[item.state]} · {date(item.created_at)}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex max-h-[70vh] flex-col gap-5 overflow-y-auto">
+        <div className="flex max-h-vh-70 flex-col gap-5 overflow-y-auto">
           {item.error && (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               {item.error}
             </p>
           )}
@@ -266,7 +266,7 @@ function DetailDialog({ center, item, onClose }: { center: HelpCenter; item: Hel
           <Redirects center={center} item={item} />
         </div>
         <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="plain" onClick={onClose}>
             <Trans>Close</Trans>
           </Button>
         </DialogFooter>
@@ -432,10 +432,10 @@ function StartDialog({ center, onClose }: { center: HelpCenter; onClose: () => v
           </ToggleRow>
           <ErrorLine error={start.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ok || start.isPending} data-testid="help-import-start">
+            <Button variant="ink" type="submit" disabled={!ok || start.isPending} data-testid="help-import-start">
               {start.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Start import</Trans>
             </Button>
@@ -452,14 +452,14 @@ function ActiveImport({ center, item }: { center: HelpCenter; item: HelpImport }
   const states = useStateText()
   const cancel = useCancelHelpImport(center.id)
   return (
-    <div className="flex flex-col gap-3 rounded-xl border bg-background p-3" data-testid="help-import-active">
+    <div className="flex flex-col gap-3 rounded-panel border bg-background p-3" data-testid="help-import-active">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-body font-medium">
           {SOURCE_NAMES[item.source]} · {item.state === "queued" ? states.queued : phases[item.phase]}
         </p>
         <Button
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           disabled={cancel.isPending}
           onClick={() => cancel.mutate(item.id)}
           data-testid="help-import-cancel"
@@ -493,13 +493,13 @@ export function ImportCard({ center }: { center: HelpCenter }) {
               Bring in the articles of a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts.
             </Trans>
           </p>
-          <Button size="sm" disabled={!!active} onClick={() => setStarting(true)} data-testid="help-import-open">
+          <Button size="bar" disabled={!!active} onClick={() => setStarting(true)} data-testid="help-import-open">
             <Trans>Import articles</Trans>
           </Button>
         </div>
         {active && <ActiveImport center={center} item={active} />}
         {past.length > 0 && (
-          <ul className="flex flex-col divide-y rounded-xl border" data-testid="help-import-history">
+          <ul className="flex flex-col divide-y rounded-panel border" data-testid="help-import-history">
             {past.map((i) => (
               <li key={i.id}>
                 <button
@@ -508,9 +508,7 @@ export function ImportCard({ center }: { center: HelpCenter }) {
                   className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-start text-body hover:bg-muted/50"
                 >
                   <span className="font-medium">{SOURCE_NAMES[i.source]}</span>
-                  <span
-                    className={cn("text-small", i.state === "failed" ? "text-destructive" : "text-muted-foreground")}
-                  >
+                  <span className={cn("text-small", i.state === "failed" ? "text-bad" : "text-muted-foreground")}>
                     {states[i.state]}
                   </span>
                   <span className="ms-auto text-small text-faint">{date(i.created_at)}</span>
@@ -521,7 +519,7 @@ export function ImportCard({ center }: { center: HelpCenter }) {
         )}
         <ErrorLine error={list.error} />
         {list.hasNextPage && (
-          <Button variant="outline" size="sm" className="self-start" onClick={() => void list.fetchNextPage()}>
+          <Button variant="line" size="bar" className="self-start" onClick={() => void list.fetchNextPage()}>
             <Trans>Show older imports</Trans>
           </Button>
         )}

@@ -20,9 +20,9 @@ import type { Contact } from "@/lib/api"
 
 function Who({ name, note }: { name: string; note: React.ReactNode }) {
   return (
-    <span className="flex max-w-[calc(50%-1rem)] min-w-0 items-center gap-2">
+    <span className="flex max-w-half min-w-0 items-center gap-2">
       <PersonAvatar name={name} className="size-7 shrink-0" />
-      <span className="flex min-w-0 flex-col leading-[1.3]">
+      <span className="flex min-w-0 flex-col leading-snug">
         <span className="truncate font-medium">{name}</span>
         <span className="text-caption text-faint">{note}</span>
       </span>
@@ -58,7 +58,7 @@ export function MergeContactDialog({
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="grid-cols-[minmax(0,1fr)] sm:max-w-lg" data-testid="merge-dialog">
+      <DialogContent className="grid-cols-1 sm:max-w-lg" data-testid="merge-dialog">
         <DialogHeader>
           <DialogTitle className="[overflow-wrap:anywhere]">
             <Trans>Merge a contact into {targetName}</Trans>

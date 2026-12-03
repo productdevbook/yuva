@@ -7,7 +7,9 @@ import { ErrorLine, Segmented } from "@/components/common"
 import { DELIVERY_STATES, formatDateTime, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Card, EmptyRow, Rows, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Rows, Section } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
 import { DeliverySheet } from "@/features/settings/webhooks/DeliverySheet"
 import { AttemptResult, Attempts, DeliveryStateTag, NextAttempt } from "@/features/settings/webhooks/parts"
 import { useRefreshLog } from "@/features/settings/webhooks/queries"
@@ -47,13 +49,19 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
       title={<Trans>Deliveries</Trans>}
       description={<Trans>Newest first. Finished deliveries are kept for 7 days.</Trans>}
       action={
-        <Button variant="ghost" size="sm" onClick={refresh} disabled={list.isFetching} data-testid="deliveries-refresh">
+        <Button
+          variant="plain"
+          size="bar"
+          onClick={refresh}
+          disabled={list.isFetching}
+          data-testid="deliveries-refresh"
+        >
           <Trans>Refresh</Trans>
         </Button>
       }
     >
       <Segmented label={t`Deliveries`} value={state} onChange={setState} items={states} className="-mx-1" />
-      <Card flush>
+      <SettingsGroup flush>
         {list.isPending ? (
           <Skeleton className="m-5 h-16" />
         ) : items.length === 0 ? (
@@ -66,7 +74,7 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
               <li key={d.id}>
                 <Item
                   render={<button type="button" />}
-                  className="flex-nowrap rounded-none [button]:hover:bg-muted"
+                  className="flex-nowrap rounded-none [button]:hover:bg-row-hover"
                   onClick={() => setOpen(d.id)}
                   data-testid="delivery-row"
                 >
@@ -96,8 +104,8 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
         {list.hasNextPage && (
           <div className="border-t px-3 py-2">
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={() => void list.fetchNextPage()}
               disabled={list.isFetchingNextPage}
             >
@@ -105,8 +113,8 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
             </Button>
           </div>
         )}
-        <ErrorLine error={list.error} className="px-5 pb-4" />
-      </Card>
+        <ErrorLine error={list.error} className="pb-4" />
+      </SettingsGroup>
       <DeliverySheet endpoint={endpoint} deliveryId={open} onClose={() => setOpen(null)} />
     </Section>
   )

@@ -89,7 +89,6 @@ export function FieldInput({
       type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
       step={field.type === "number" ? "any" : undefined}
       maxLength={field.type === "text" ? 1000 : undefined}
-      className="h-9"
       value={draft}
       onChange={(e) => {
         setDraft(e.target.value)

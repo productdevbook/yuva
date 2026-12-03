@@ -53,7 +53,7 @@ export function PreviewPane({
         {fetching && <LoaderIcon className="size-3 animate-spin" />}
       </div>
       <ErrorLine error={error} />
-      <div className="overflow-hidden rounded-[14px] border bg-card">
+      <div className="overflow-hidden rounded-panel border bg-card">
         <MailFrame html={doc} title={frameTitle} dark={dark} />
       </div>
     </div>
@@ -89,16 +89,16 @@ export function OriginalText({
         <Trans>Original in {language}</Trans>
       </div>
       {source ? (
-        <div className="rounded-xl border bg-surface px-4 py-3">
+        <div className="rounded-panel border bg-surface px-4 py-3">
           <h2 className="mb-2 text-title break-words" dir="auto">
             {source.title}
           </h2>
-          <div className="font-mono text-[13.5px] leading-relaxed break-words whitespace-pre-wrap" dir="auto">
+          <div className="font-mono text-body leading-relaxed break-words whitespace-pre-wrap" dir="auto">
             {source.body}
           </div>
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed px-4 py-6 text-body text-faint">
+        <p className="rounded-panel border border-dashed px-4 py-6 text-body text-faint">
           {empty ?? <Trans>The main language has no text for this article yet.</Trans>}
         </p>
       )}

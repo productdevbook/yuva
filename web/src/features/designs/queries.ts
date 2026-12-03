@@ -275,7 +275,7 @@ export function useBulkImages() {
   })
 }
 
-export type RenderInput = { document: EmailDesignDocument; inbox_id?: string; dark?: boolean; locale?: string }
+type RenderInput = { document: EmailDesignDocument; inbox_id?: string; dark?: boolean; locale?: string }
 
 export function useRender(input: RenderInput | null) {
   const { workspaceId: ws } = useSession()

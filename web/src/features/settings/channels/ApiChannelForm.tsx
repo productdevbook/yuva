@@ -2,10 +2,10 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -51,7 +51,8 @@ export function ApiChannelForm({
     },
   })
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Add an API channel</Trans>}
       description={<Trans>The kind cannot be changed later.</Trans>}
       submit={<Trans>Save</Trans>}
@@ -80,15 +81,15 @@ export function ApiChannelForm({
         error={settings ? undefined : <Trans>This is not a JSON object.</Trans>}
       >
         <Textarea
+          variant="code"
           id="channel-settings"
           rows={6}
           spellCheck={false}
-          className="font-mono text-caption"
           value={raw}
           aria-invalid={!settings}
           onChange={(e) => setRaw(e.target.value)}
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

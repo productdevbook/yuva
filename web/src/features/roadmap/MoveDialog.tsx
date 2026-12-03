@@ -15,7 +15,7 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { progressOf, useLinkedFeedback, useMoveStage } from "@/features/roadmap/queries"
 import { STAGE_DOT } from "@/features/roadmap/stages"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Discussion, IdeaStage } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -98,8 +98,8 @@ export function MoveDialog({
                 <Button
                   key={s}
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   role="radio"
                   aria-checked={s === to}
                   className={cn(
@@ -109,7 +109,7 @@ export function MoveDialog({
                   onClick={() => setTo(s)}
                   data-testid={`move-stage-${s}`}
                 >
-                  <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full", STAGE_DOT[s])} />
+                  <span aria-hidden className={cn("size-1.75 shrink-0 rounded-full", STAGE_DOT[s])} />
                   {text.stage[s]}
                 </Button>
               ))}
@@ -131,10 +131,15 @@ export function MoveDialog({
           </Field>
           <ErrorLine error={move.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose} disabled={move.isPending}>
+            <Button type="button" variant="plain" onClick={onClose} disabled={move.isPending}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={to === idea.stage || move.isPending} data-testid="move-submit">
+            <Button
+              variant="ink"
+              type="submit"
+              disabled={to === idea.stage || move.isPending}
+              data-testid="move-submit"
+            >
               <Trans>Move</Trans>
             </Button>
           </DialogFooter>

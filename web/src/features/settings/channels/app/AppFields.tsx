@@ -4,8 +4,8 @@ import { PLATFORMS, useEnumText } from "@/components/common/text"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Switch } from "@/components/ui/switch"
 import type { AppForm } from "@/features/settings/channels/app/form"
-import { FieldError, FormBlock } from "@/features/settings/channels/parts"
-import { ToggleRow } from "@/features/settings/ui"
+import { FieldError } from "@/features/settings/channels/parts"
+import { ToggleRow } from "@/components/common/FormParts"
 import { Label } from "@/components/ui/label"
 
 export function AppAccessFields({ f, set }: { f: AppForm; set: (patch: Partial<AppForm>) => void }) {
@@ -47,13 +47,5 @@ export function AppAccessFields({ f, set }: { f: AppForm; set: (patch: Partial<A
         />
       </ToggleRow>
     </>
-  )
-}
-
-export function AppFields(p: { f: AppForm; set: (patch: Partial<AppForm>) => void }) {
-  return (
-    <FormBlock title={<Trans>Mobile app</Trans>}>
-      <AppAccessFields {...p} />
-    </FormBlock>
   )
 }

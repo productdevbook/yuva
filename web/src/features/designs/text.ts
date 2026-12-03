@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import type { BlockType } from "@/features/designs/doc"
 import type { EmailDesignIssue, EmailFont, EmailSocialNetwork, EmailTemplateLocale } from "@/lib/api"
 
-export const WARNING_CODES = new Set([
+const WARNING_CODES = new Set([
   "low_contrast",
   "html_near_clip",
   "html_clipped",

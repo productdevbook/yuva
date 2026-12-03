@@ -71,7 +71,7 @@ export function UploadStep({ m, preset }: { m: Migration; preset: MigrationPrese
         )}
       </StepHeader>
 
-      <section className="mb-6 rounded-2xl border bg-card p-4" aria-labelledby="migration-guide">
+      <section className="mb-6 border-y border-hairline py-4" aria-labelledby="migration-guide">
         <h2 id="migration-guide" className="flex items-center gap-2 text-body font-medium">
           <PackageOpenIcon className="size-4 text-faint" />
           <Trans>Get the file</Trans>
@@ -83,8 +83,8 @@ export function UploadStep({ m, preset }: { m: Migration; preset: MigrationPrese
         </ol>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             render={<a href={guide.link} target="_blank" rel="noreferrer" />}
             data-testid="migration-guide-link"
           >
@@ -93,8 +93,8 @@ export function UploadStep({ m, preset }: { m: Migration; preset: MigrationPrese
           </Button>
           {guide.link !== guideUrl(preset.guide) && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               render={<a href={guideUrl(preset.guide)} target="_blank" rel="noreferrer" />}
             >
               <Trans>Full guide</Trans>
@@ -115,7 +115,8 @@ export function UploadStep({ m, preset }: { m: Migration; preset: MigrationPrese
             <Trans>Next, choose what to bring. The scan reads the file once.</Trans>
           </p>
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="self-start"
             render={<Link to={`/migrations/${m.id}/choose`} />}
             data-testid="migration-upload-continue"
@@ -237,8 +238,8 @@ export function UploadStep({ m, preset }: { m: Migration; preset: MigrationPrese
               ) : (
                 state.file && (
                   <Button
-                    variant="outline"
-                    size="sm"
+                    variant="line"
+                    size="bar"
                     className="self-start"
                     onClick={() => void upload.start(state.file!)}
                     data-testid="migration-upload-retry"
@@ -292,7 +293,7 @@ function ProblemNotice({ problem, onFresh }: { problem: LocalProblem; onFresh?: 
           </Trans>
         </p>
         {onFresh && (
-          <Button size="sm" variant="outline" className="self-start" onClick={onFresh}>
+          <Button size="bar" variant="line" className="self-start" onClick={onFresh}>
             <Trans>Send this file from the start</Trans>
           </Button>
         )}
@@ -302,7 +303,7 @@ function ProblemNotice({ problem, onFresh }: { problem: LocalProblem; onFresh?: 
   const size = problem.kind === "too_large" ? formatBytes(problem.size, i18n.locale) : ""
   const max = problem.kind === "too_large" ? formatBytes(problem.max, i18n.locale) : ""
   return (
-    <p role="alert" className="text-body text-destructive" data-testid="migration-upload-problem">
+    <p role="alert" className="text-body text-bad" data-testid="migration-upload-problem">
       {problem.kind === "too_large" ? (
         <Trans>
           The file is {size}; this server takes export files of up to {max}. Split the export, or ask the server's
@@ -340,7 +341,7 @@ function Progress({ state, onStop }: { state: Upload; onStop: () => void }) {
   const active = [...state.active.entries()].sort((a, b) => a[0] - b[0])
   return (
     <section
-      className="flex flex-col gap-3 rounded-2xl border p-4"
+      className="flex flex-col gap-3 border-y border-hairline py-4"
       aria-labelledby="migration-upload-title"
       data-testid="migration-upload"
       data-phase={state.phase}
@@ -354,7 +355,7 @@ function Progress({ state, onStop }: { state: Upload; onStop: () => void }) {
           <span className="block text-small text-faint">{size}</span>
         </span>
         {!completing && (
-          <Button variant="outline" size="sm" onClick={onStop} data-testid="migration-upload-stop">
+          <Button variant="line" size="bar" onClick={onStop} data-testid="migration-upload-stop">
             <Trans>Stop</Trans>
           </Button>
         )}
@@ -394,23 +395,23 @@ function Progress({ state, onStop }: { state: Upload; onStop: () => void }) {
             <span
               key={n}
               className={cn(
-                "h-2 w-3 rounded-[2px] bg-muted",
+                "h-2 w-3 rounded-xs bg-raise",
                 state.done.has(n) && "bg-brand",
                 state.active.has(n) && "animate-pulse bg-brand/40",
-                state.active.get(n) === "retrying" && "bg-warning"
+                state.active.get(n) === "retrying" && "bg-warn"
               )}
             />
           ))}
         </div>
       )}
       {active.length > 0 && (
-        <ul className="flex flex-col divide-y rounded-xl border text-small" aria-label={t`Parts in progress`}>
+        <ul className="flex flex-col divide-y border-y border-hairline text-small" aria-label={t`Parts in progress`}>
           {active.map(([n, st]) => {
             const part = num(n + 1)
             return (
               <li key={n} className="flex items-center gap-2.5 px-3 py-2" data-state={st}>
                 {st === "retrying" ? (
-                  <TriangleAlertIcon className="size-3.5 shrink-0 text-warning" aria-hidden="true" />
+                  <TriangleAlertIcon className="size-3.5 shrink-0 text-warn" aria-hidden="true" />
                 ) : (
                   <LoaderIcon className="size-3.5 shrink-0 animate-spin text-faint" aria-hidden="true" />
                 )}
@@ -419,9 +420,7 @@ function Progress({ state, onStop }: { state: Upload; onStop: () => void }) {
                     Part {part} of {totalParts}
                   </Trans>
                 </span>
-                <span className={cn("shrink-0", st === "retrying" ? "text-warning" : "text-faint")}>
-                  {partText[st]}
-                </span>
+                <span className={cn("shrink-0", st === "retrying" ? "text-warn" : "text-faint")}>{partText[st]}</span>
               </li>
             )
           })}

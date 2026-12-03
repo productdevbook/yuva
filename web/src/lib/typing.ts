@@ -86,10 +86,6 @@ export function useAllTyping(): Map<string, TypingAuthor[]> {
   return useSyncExternalStore(subscribe, () => everything)
 }
 
-export function useContactTyping(conversationId: string) {
-  return useTyping(conversationId).some((a) => a.type === "contact")
-}
-
 function post(conversationId: string, typing: boolean) {
   void api
     .POST("/v1/conversations/{conversationId}/typing", { params: { path: { conversationId } }, body: { typing } })

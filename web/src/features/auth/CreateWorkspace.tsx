@@ -1,14 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeftIcon, ArrowRightIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
+import { LogOutIcon, UserRoundIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router"
 
+import { FormPage } from "@/components/common/FormPage"
 import { useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { AuthHeading, AuthLayout, authAlert as alert, authField as field } from "@/features/auth/AuthLayout"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, useSignup, type Me } from "@/lib/api"
 import { meKey, useSession, useSignOut } from "@/lib/session"
 
@@ -39,7 +40,7 @@ const MAILBOX_PROVIDERS = new Set([
   "tuta",
 ])
 
-export function workspaceNameFromEmail(email: string): string {
+function workspaceNameFromEmail(email: string): string {
   const labels = (email.split("@")[1] ?? "").toLowerCase().split(".").filter(Boolean)
   labels.pop()
   if (labels.length > 1 && SECOND_LEVEL.has(labels[labels.length - 1]!)) labels.pop()
@@ -60,6 +61,7 @@ export function CreateWorkspace({
   const { t } = useLingui()
   const qc = useQueryClient()
   const errorText = useErrorText()
+  const navigate = useNavigate()
   const askName = !me.person.name.trim()
   const [person, setPerson] = useState("")
   const [name, setName] = useState(() => workspaceNameFromEmail(me.person.email))
@@ -86,27 +88,18 @@ export function CreateWorkspace({
 
   return (
     <AuthLayout below={!back && <FirstWorkspaceFooter />}>
-      {back && (
-        <Link
-          to={back}
-          className="mb-5 inline-flex w-fit items-center gap-1.5 text-small text-faint transition-colors hover:text-foreground"
-          data-testid="create-workspace-back"
-        >
-          <ArrowLeftIcon className="size-3.5 rtl:rotate-180" />
-          <Trans>Back</Trans>
-        </Link>
-      )}
       <AuthHeading title={<Trans>Create your workspace</Trans>}>
         <Trans>
           A workspace holds your team, inboxes and conversations. You are its owner and can invite others later.
         </Trans>
       </AuthHeading>
-      <form
-        className="flex flex-col gap-5"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (name.trim()) create.mutate()
-        }}
+      <FormPage
+        submit={<Trans>Create workspace</Trans>}
+        onSubmit={() => create.mutate()}
+        ready={!!name.trim() && (!askName || !!person.trim())}
+        busy={create.isPending}
+        onCancel={back ? () => navigate(back) : undefined}
+        testId="create-workspace"
       >
         {askName && (
           <Field
@@ -150,16 +143,7 @@ export function CreateWorkspace({
             {message}
           </p>
         )}
-        <Button
-          type="submit"
-          size="lg"
-          disabled={!name.trim() || (askName && !person.trim()) || create.isPending}
-          data-testid="create-workspace-submit"
-        >
-          <Trans>Create workspace</Trans>
-          <ArrowRightIcon className="rtl:rotate-180" />
-        </Button>
-      </form>
+      </FormPage>
     </AuthLayout>
   )
 }
@@ -181,9 +165,8 @@ function FirstWorkspaceFooter() {
       </p>
       <Button
         type="button"
-        variant="ghost"
-        size="sm"
-        className="text-faint"
+        variant="faint"
+        size="bar"
         onClick={async () => {
           await signOut()
           navigate("/sign-in", { replace: true })

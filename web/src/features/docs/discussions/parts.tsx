@@ -8,14 +8,14 @@ import {
   LockIcon,
   MessageSquareIcon,
 } from "lucide-react"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 
 import { Dot, toast, useConfirm } from "@/components/common"
-import { boxRowClass, RowCheckbox } from "@/components/common/ListBox"
+import { ListRow } from "@/components/common/ListRow"
+import { ToneChip } from "@/components/common/ToneChip"
 import { useAuthorName } from "@/components/common/DiscussionAuthor"
 import { formatShort, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
 import { pageLabel } from "@/features/docs/PageContext"
 import { threadLink, useModerate, type Moderation } from "@/features/docs/discussions/queries"
 import type { Discussion, DiscussionAuthor, DiscussionPost } from "@/lib/api"
@@ -40,42 +40,40 @@ export function AuthorName({ author, className }: { author: DiscussionAuthor; cl
 
 export function TeamTag() {
   return (
-    <span className="shrink-0 rounded-full border px-1.5 py-px text-caption text-muted-foreground">
+    <ToneChip tone="raise">
       <Trans>Team</Trans>
-    </span>
+    </ToneChip>
   )
 }
 
 export function StateTag({ state }: { state: DiscussionPost["state"] }) {
   if (state === "published") return null
   return state === "pending" ? (
-    <span
-      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning/10 px-2 py-px text-caption font-medium text-warning"
-      data-testid="state-pending"
-    >
-      <HourglassIcon className="size-3" />
-      <Trans>Waiting for approval</Trans>
-    </span>
+    <ToneChip tone="warn" testId="state-pending">
+      <span className="inline-flex items-center gap-1">
+        <HourglassIcon aria-hidden className="size-3" />
+        <Trans>Waiting for approval</Trans>
+      </span>
+    </ToneChip>
   ) : (
-    <span
-      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-muted px-2 py-px text-caption font-medium text-muted-foreground"
-      data-testid="state-hidden"
-    >
-      <EyeOffIcon className="size-3" />
-      <Trans>Hidden</Trans>
-    </span>
+    <ToneChip tone="quiet" testId="state-hidden">
+      <span className="inline-flex items-center gap-1">
+        <EyeOffIcon aria-hidden className="size-3" />
+        <Trans>Hidden</Trans>
+      </span>
+    </ToneChip>
   )
 }
 
-export function ThreadIcon({ d, className }: { d: Discussion; className?: string }) {
+function ThreadIcon({ d, className }: { d: Discussion; className?: string }) {
   const { t } = useLingui()
   const [Icon, tone, label] =
     d.state === "hidden"
       ? [EyeOffIcon, "text-faint", t`Hidden`]
       : d.state === "pending"
-        ? [HourglassIcon, "text-warning", t`Waiting for approval`]
+        ? [HourglassIcon, "text-warn", t`Waiting for approval`]
         : d.answer_post_id
-          ? [CircleCheckIcon, "text-success", t`Answered`]
+          ? [CircleCheckIcon, "text-ok", t`Answered`]
           : d.locked
             ? [LockIcon, "text-faint", t`Locked`]
             : [CircleDotIcon, "text-brand", t`Unanswered`]
@@ -93,31 +91,28 @@ export function ThreadTags({ d }: { d: Discussion }) {
       {d.state === "published" &&
         d.kind !== "idea" &&
         (d.answer_post_id ? (
-          <span
-            className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-caption font-medium text-success"
-            data-testid="thread-answered"
-          >
-            <CircleCheckIcon className="size-3.5" />
-            <Trans>Answered</Trans>
-          </span>
+          <ToneChip tone="ok" testId="thread-answered">
+            <span className="inline-flex items-center gap-1">
+              <CircleCheckIcon aria-hidden className="size-3" />
+              <Trans>Answered</Trans>
+            </span>
+          </ToneChip>
         ) : (
-          <span
-            className="inline-flex items-center gap-1 rounded-full bg-brand-wash px-2 py-0.5 text-caption font-medium text-brand"
-            data-testid="thread-unanswered"
-          >
-            <CircleDotIcon className="size-3.5" />
-            <Trans>Unanswered</Trans>
-          </span>
+          <ToneChip tone="brand" testId="thread-unanswered">
+            <span className="inline-flex items-center gap-1">
+              <CircleDotIcon aria-hidden className="size-3" />
+              <Trans>Unanswered</Trans>
+            </span>
+          </ToneChip>
         ))}
       <StateTag state={d.state} />
       {d.locked && (
-        <span
-          className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-caption font-medium text-muted-foreground"
-          data-testid="thread-locked"
-        >
-          <LockIcon className="size-3" />
-          <Trans>Locked</Trans>
-        </span>
+        <ToneChip tone="quiet" testId="thread-locked">
+          <span className="inline-flex items-center gap-1">
+            <LockIcon aria-hidden className="size-3" />
+            <Trans>Locked</Trans>
+          </span>
+        </ToneChip>
       )}
     </span>
   )
@@ -181,6 +176,7 @@ export function ThreadRow({
   check?: { checked: boolean; selecting: boolean; onToggle: (range: boolean) => void }
 }) {
   const { t, i18n } = useLingui()
+  const navigate = useNavigate()
   const authorName = useAuthorName()(d.author)
   const inboxes = useInboxes().data ?? []
   const inbox = inboxes.length > 1 ? inboxes.find((i) => i.id === d.inbox_id) : undefined
@@ -188,74 +184,45 @@ export function ThreadRow({
   const [votes, replies, pending] = [d.votes, d.reply_count, d.pending_posts ?? 0].map((n) => fmt.format(n))
   const when = formatShort(d.last_activity_at, i18n.locale)
   return (
-    <div
-      data-row
-      data-row-id={d.id}
-      className={boxRowClass({ current, cursor, checked: check?.checked })}
-      aria-selected={check?.checked || undefined}
-    >
-      {check && <RowCheckbox checked={check.checked} name={d.title} onToggle={check.onToggle} className="mt-[14px]" />}
-      <Link
-        to={to ?? threadLink(d.id)}
-        state={from ? { from } : undefined}
-        aria-current={current ? "page" : undefined}
-        onClick={(e) => {
-          if (!check?.selecting || e.metaKey || e.ctrlKey) return
-          e.preventDefault()
-          check.onToggle(e.shiftKey)
-        }}
-        className={cn("relative flex min-w-0 flex-1 items-start gap-3 py-3 pe-3.5 outline-none", !check && "ps-0.5")}
-        data-testid="thread-row"
-      >
-        <ThreadIcon d={d} className="mt-0.5" />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="flex items-center gap-2">
-            <span className={cn("min-w-0 flex-1 truncate text-body font-medium", d.state === "hidden" && "text-faint")}>
-              {d.title}
-            </span>
-            <time className="shrink-0 text-caption text-faint" dateTime={d.last_activity_at}>
-              {when}
-            </time>
-          </span>
-          <span className="flex items-center gap-2 text-caption text-faint">
-            <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate">
-              {inbox && <Dot color={inbox.branding.color} className="size-[7px] shrink-0 rounded-[2px]" />}
-              <span className="truncate">
-                {showPage ? (
-                  <span dir="ltr">{pageLabel(d.page, d.page_title)}</span>
-                ) : (
-                  <Trans>Started by {authorName}</Trans>
-                )}
-              </span>
-            </span>
-            <span className="flex shrink-0 items-center gap-2.5">
-              {(d.pending_posts ?? 0) > 0 && (
-                <span
-                  className="inline-flex items-center gap-1 font-medium text-warning tabular-nums"
-                  title={t`${pending} waiting for approval`}
-                  data-testid="thread-pending"
-                >
-                  <HourglassIcon className="size-3.5" />
-                  {pending}
-                </span>
-              )}
-              <Count n={d.votes} icon={ArrowBigUpIcon} label={t`${votes} votes`} />
-              <Count n={d.reply_count} icon={MessageSquareIcon} label={t`${replies} replies`} />
-            </span>
-          </span>
+    <ListRow
+      rowId={d.id}
+      cursor={cursor}
+      current={current}
+      onClick={() =>
+        check?.selecting
+          ? check.onToggle(false)
+          : navigate(to ?? threadLink(d.id), { state: from ? { from } : undefined })
+      }
+      check={check && { ...check, name: d.title }}
+      testId="thread-row"
+      icon={<ThreadIcon d={d} />}
+      title={<span className={cn(d.state === "hidden" && "text-muted-foreground")}>{d.title}</span>}
+      secondary={
+        <span className="inline-flex min-w-0 items-center gap-1.5">
+          {inbox && <Dot color={inbox.branding.color} className="size-1.75 shrink-0 rounded-xs" />}
+          {showPage ? <span dir="ltr">{pageLabel(d.page, d.page_title)}</span> : <Trans>Started by {authorName}</Trans>}
         </span>
-      </Link>
-    </div>
-  )
-}
-
-export function ListSkeleton() {
-  return (
-    <div className="flex flex-col gap-2 p-4">
-      <Skeleton className="h-12 w-full rounded-lg" />
-      <Skeleton className="h-12 w-full rounded-lg" />
-      <Skeleton className="h-12 w-full rounded-lg" />
-    </div>
+      }
+      labels={
+        (d.pending_posts ?? 0) > 0 && (
+          <span
+            className="inline-flex items-center gap-1 text-caption font-medium text-warn tabular-nums"
+            title={t`${pending} waiting for approval`}
+            data-testid="thread-pending"
+          >
+            <HourglassIcon aria-hidden className="size-3.5" />
+            {pending}
+          </span>
+        )
+      }
+      meta={
+        <span className="flex items-center gap-2.5">
+          <Count n={d.votes} icon={ArrowBigUpIcon} label={t`${votes} votes`} />
+          <Count n={d.reply_count} icon={MessageSquareIcon} label={t`${replies} replies`} />
+        </span>
+      }
+      date={<time dateTime={d.last_activity_at}>{when}</time>}
+    />
   )
 }
 
@@ -266,8 +233,8 @@ export function LoadMore({
 }) {
   if (!list.hasNextPage) return null
   return (
-    <div className="mt-3">
-      <Button variant="outline" size="sm" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
+    <div className="px-4 py-3 phone:px-3">
+      <Button variant="line" size="bar" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
         <Trans>Load more</Trans>
       </Button>
     </div>

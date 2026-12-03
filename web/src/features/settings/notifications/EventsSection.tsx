@@ -16,7 +16,8 @@ import {
   type EventName,
 } from "@/features/settings/notifications/events"
 import { useSaveSettings } from "@/features/settings/notifications/queries"
-import { Card, Field, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, Section } from "@/components/common/FormParts"
 import type { NotificationChannels, NotificationSettings } from "@/lib/api"
 
 export function EventsSection({ settings }: { settings: NotificationSettings }) {
@@ -41,13 +42,13 @@ export function EventsSection({ settings }: { settings: NotificationSettings }) 
       description={<Trans>For every inbox in this workspace, unless an inbox below says otherwise.</Trans>}
       action={
         !sameEvents(settings.events, settings.defaults) && (
-          <Button variant="ghost" size="sm" onClick={() => save.mutate({ events: settings.defaults })}>
+          <Button variant="plain" size="bar" onClick={() => save.mutate({ events: settings.defaults })}>
             <Trans>Reset to defaults</Trans>
           </Button>
         )
       }
     >
-      <Card
+      <SettingsGroup
         flush
         footer={
           <Field
@@ -75,7 +76,7 @@ export function EventsSection({ settings }: { settings: NotificationSettings }) 
         }
       >
         <div className="flex flex-col" data-testid="notification-events">
-          <div className="flex items-center gap-3 px-5 pt-4 pb-2 text-caption font-medium text-faint">
+          <div className="flex items-center gap-3 pt-4 pb-2 text-caption font-medium text-faint">
             <span className="flex-1" />
             <span className="w-14 text-center">
               <Trans>Push</Trans>
@@ -88,7 +89,7 @@ export function EventsSection({ settings }: { settings: NotificationSettings }) 
             const label = text[e].label
             const fallback = plain[toChoice(settings.defaults[e]) as Exclude<Choice, "inherit">]
             return (
-              <div key={e} className="flex items-center gap-3 border-t px-5 py-3">
+              <div key={e} className="flex items-center gap-3 border-t py-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-body font-medium">{label}</p>
                   <p className="text-caption text-muted-foreground">{text[e].hint}</p>
@@ -112,8 +113,8 @@ export function EventsSection({ settings }: { settings: NotificationSettings }) 
             )
           })}
         </div>
-        <ErrorLine error={save.error} className="px-5 pb-4" />
-      </Card>
+        <ErrorLine error={save.error} className="pb-4" />
+      </SettingsGroup>
       <Notice icon={MoonIcon} data-testid="away-hint">
         <p>
           <Trans>

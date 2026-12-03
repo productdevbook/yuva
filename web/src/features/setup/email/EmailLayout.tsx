@@ -6,7 +6,7 @@ import { emailPaths } from "@/features/setup/email/draft"
 import { type SetupState } from "@/features/setup/setup"
 import { SetupLayout } from "@/features/setup/SetupLayout"
 
-export type EmailStage = "address" | "replies" | "receive" | "test" | "done"
+type EmailStage = "address" | "replies" | "receive" | "test" | "done"
 const STAGES: EmailStage[] = ["address", "replies", "receive", "test", "done"]
 
 export function EmailLayout({
@@ -49,7 +49,7 @@ export function EmailLayout({
       stepHref={stepHref}
       leave={
         channelId && stage !== "done" ? (
-          <Button variant="ghost" size="sm" onClick={finish} data-testid="setup-later">
+          <Button variant="plain" size="bar" onClick={finish} data-testid="setup-later">
             <Trans>Finish later</Trans>
           </Button>
         ) : undefined

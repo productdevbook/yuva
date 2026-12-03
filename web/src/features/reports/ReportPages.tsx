@@ -4,12 +4,15 @@ import { useMemo, useState } from "react"
 import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
 import { Outlet, useLocation, useSearchParams } from "react-router"
 
-import { ErrorLine, InboxMark, PageLayout, Stat, StatCard } from "@/components/common"
-import { PageTitle } from "@/components/common/ListBox"
+import { ErrorLine, InboxMark, Stat, Stats as StatRow } from "@/components/common"
 import { ChipGroup } from "@/components/common/ChipGroup"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Segmented } from "@/components/common/Segmented"
 import { formatDuration } from "@/components/common/text"
+import { FilterChips, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PageHeader, ShortcutTip } from "@/components/shell/PageHeader"
+import { ViewTabs } from "@/components/shell/ViewTabs"
+import { DataTable } from "@/components/common/DataTable"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import {
@@ -23,7 +26,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { Panel } from "@/features/analytics/parts"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { look } from "@/features/inbox/PageFrame"
 import {
   addDays,
   createdSince,
@@ -36,9 +38,10 @@ import {
   useReport,
   useWindowStats,
 } from "@/features/reports/data"
-import { headClass, LoadProblem, ReportSkeleton, SlaBar, SlotsContext, ToolbarPortal } from "@/features/reports/parts"
-import { Delta, ratingShare, slaShare } from "@/features/reports/TrendsReport"
-import { Face, headButton, ProductTag } from "@/features/settings/ui"
+import { LoadProblem, ReportSkeleton, SlaBar, SlotsContext, ToolbarPortal } from "@/features/reports/parts"
+import { Delta, hasDelta, ratingShare, slaShare, type DeltaKind } from "@/features/reports/TrendsReport"
+import { Face } from "@/components/common/FormParts"
+import { ProductTag } from "@/components/common/ProductTag"
 import { useNow } from "@/hooks/use-now"
 import type { ConversationListItem, Stats } from "@/lib/api"
 import { cn } from "@/lib/utils"
@@ -179,7 +182,7 @@ function CsvDialog({ csv, onClose }: { csv: ReturnType<typeof useCsv>; onClose: 
           </DialogDescription>
         </DialogHeader>
         <div
-          className="overflow-x-auto rounded-lg border bg-surface px-3 py-2.5 font-mono text-caption leading-[1.7] text-muted-foreground"
+          className="overflow-x-auto rounded-lg border bg-surface px-3 py-2.5 font-mono text-caption leading-relaxed text-muted-foreground"
           data-testid="report-csv-preview"
         >
           {csv.lines.map((l, i) => (
@@ -190,11 +193,11 @@ function CsvDialog({ csv, onClose }: { csv: ReturnType<typeof useCsv>; onClose: 
         </div>
         <DialogFooter className="items-center">
           <span className="min-w-0 flex-1 truncate font-mono text-caption text-faint">{csv.name}</span>
-          <Button variant="outline" className={headButton.secondary} onClick={onClose}>
+          <Button variant="line" onClick={onClose}>
             <Trans>Cancel</Trans>
           </Button>
           <Button
-            className={headButton.primary}
+            variant="ink"
             onClick={() => {
               csv.download()
               onClose()
@@ -229,6 +232,7 @@ function PeriodBar() {
           { replace: true }
         )
       }
+      itemClassName="h-6 px-2 text-small"
       items={RANGES.map((r) => ({ value: r, label: names[r], testId: `report-range-${r}` }))}
     />
   )
@@ -236,10 +240,12 @@ function PeriodBar() {
 
 export function ReportsPane() {
   const { t, i18n } = useLingui()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const range = useRange()
   const rangeNames = useRangeText()
   const scope = useScopeName()
+  const [inboxId, setInbox] = useInboxFilter()
+  const inboxes = useInboxes().data ?? []
   const now = new Date(useNow(60_000))
   const tab = (["today", "trends", "ratings", "members"] as const).find((k) => k === pathname.split("/")[2]) ?? "today"
   const trends = tab === "trends"
@@ -248,7 +254,7 @@ export function ReportsPane() {
   const [toolbar, setToolbar] = useState<HTMLElement | null>(null)
   const [actions, setActions] = useState<HTMLElement | null>(null)
   const slots = useMemo(() => ({ toolbar, actions }), [toolbar, actions])
-  const names = { today: t`Today`, trends: t`Trends`, ratings: t`Ratings`, members: t`Members` }
+  const names = { today: t`Overview`, trends: t`Trends`, ratings: t`Ratings`, members: t`Members` }
   const day = new Intl.DateTimeFormat(i18n.locale, { month: "short", day: "numeric" })
   const period =
     range === "today"
@@ -260,48 +266,80 @@ export function ReportsPane() {
     ratings: t`Scores and comments after a conversation closed`,
     members: t`Each person’s replies, closes and ratings`,
   }
+  const product = inboxes.find((i) => i.id === inboxId)
+  const chips: ActiveFilter[] =
+    product && !trends
+      ? [
+          {
+            key: "inbox",
+            label: t`Product`,
+            value: product.name,
+            color: product.branding.color ?? "",
+            onRemove: () => setInbox(""),
+          },
+        ]
+      : []
   return (
     <SlotsContext.Provider value={slots}>
-      <PageLayout testId="reports" label={t`Reports`}>
-        <div className="@container flex min-w-0 flex-col">
-          <PageTitle
-            title={names[tab]}
-            sub={<span data-testid="report-range-note">{trends ? ledes.trends : `${period} · ${scope}`}</span>}
-            actions={
-              <>
-                {!trends && (
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="reports">
+        <PageHeader
+          title={t`Reports`}
+          actions={
+            <>
+              {!trends && (
+                <ShortcutTip label={t`Download CSV`}>
                   <Button
-                    variant="outline"
+                    variant="plain"
+                    size="icon-bar"
                     disabled={!csv.ready}
                     onClick={() => setCsvOpen(true)}
+                    aria-label={t`Download CSV`}
                     data-testid="report-export"
                   >
-                    <DownloadIcon />
-                    <Trans>Download CSV</Trans>
+                    <DownloadIcon aria-hidden />
                   </Button>
-                )}
-                <span ref={setActions} className="contents" />
-              </>
-            }
-            testId="reports-head"
-          />
-          {!trends && <p className="m-0 mt-1 text-body text-muted-foreground">{ledes[tab]}</p>}
-          <div
-            ref={setToolbar}
-            className="mt-4 flex flex-wrap items-center gap-2 empty:hidden"
-            data-testid="reports-toolbar"
-          />
-          {!trends && (
-            <ToolbarPortal>
-              <PeriodBar />
-            </ToolbarPortal>
-          )}
-          <div className="mt-4 flex flex-col gap-4">
+                </ShortcutTip>
+              )}
+              <span ref={setActions} className="contents" />
+            </>
+          }
+          testId="reports-head"
+        />
+        <ViewTabs
+          current={tab}
+          label={t`Reports`}
+          tabs={(["today", "trends", "ratings", "members"] as const).map((k) => ({
+            key: k,
+            label: names[k],
+            to: { pathname: `/reports/${k}`, search: k === "trends" || trends ? "" : search },
+            testId: `report-tab-${k}`,
+          }))}
+        />
+        <FilterChips filters={chips} />
+        <div className="pb-page flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
+          <main
+            aria-label={t`Reports`}
+            className="@container mx-auto flex w-full max-w-300 min-w-0 flex-col gap-4 px-6 pt-5 phone:px-4 phone:pt-4"
+          >
+            <p className="m-0 text-small text-muted-foreground">
+              <span data-testid="report-range-note">{trends ? ledes.trends : `${period} · ${scope}`}</span>
+              {!trends && ` · ${ledes[tab]}`}
+            </p>
+            <div
+              ref={setToolbar}
+              className="flex flex-wrap items-center gap-2 empty:hidden"
+              data-testid="reports-toolbar"
+            />
+            {!trends && (
+              <ToolbarPortal>
+                <PeriodBar />
+              </ToolbarPortal>
+            )}
             <Outlet />
-          </div>
+          </main>
         </div>
         {csvOpen && <CsvDialog csv={csv} onClose={() => setCsvOpen(false)} />}
-      </PageLayout>
+      </div>
     </SlotsContext.Provider>
   )
 }
@@ -359,7 +397,7 @@ function NewChart({ items, more }: { items: ConversationListItem[]; more: boolea
         </span>
       }
       testId="report-chart"
-      dotted
+      flat
     >
       <ChartContainer
         config={config}
@@ -398,25 +436,22 @@ function NewChart({ items, more }: { items: ConversationListItem[]; more: boolea
   )
 }
 
-const PRODUCT_GRID =
-  "grid grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-3 px-4"
-
 function SlaCounts({ met, breached }: { met: number; breached: number }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const fmt = new Intl.NumberFormat(i18n.locale)
-  if (met + breached === 0) return <span className="text-muted-foreground">–</span>
+  if (met + breached === 0) return <span className="text-muted-foreground">{t`None`}</span>
   return (
     <>
-      <span className="text-success">{fmt.format(met)}</span>
+      <span className="text-ok">{fmt.format(met)}</span>
       <span className="text-faint"> / </span>
-      <span className={breached ? "text-destructive" : "text-muted-foreground"}>{fmt.format(breached)}</span>
+      <span className={breached ? "text-bad" : "text-muted-foreground"}>{fmt.format(breached)}</span>
     </>
   )
 }
 
 function SlaCell({ met, breached, testId }: { met: number; breached: number; testId: string }) {
   return (
-    <span className="flex items-center gap-2 tabular-nums" data-testid={testId}>
+    <span className="flex items-center justify-end gap-2 tabular-nums" data-testid={testId}>
       <SlaBar met={met} breached={breached} />
       <span className="min-w-0">
         <SlaCounts met={met} breached={breached} />
@@ -426,7 +461,7 @@ function SlaCell({ met, breached, testId }: { met: number; breached: number; tes
 }
 
 function ByProduct({ items }: { items: ConversationListItem[] }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const [inboxId] = useInboxFilter()
   const since = sinceOf(useRange())
   const inboxes = (useInboxes().data ?? []).filter((i) => !inboxId || i.id === inboxId)
@@ -438,52 +473,56 @@ function ByProduct({ items }: { items: ConversationListItem[] }) {
   const rows = inboxes
     .map((inbox, i) => ({ inbox, s: stats[i]?.data, n: items.filter((c) => c.inbox_id === inbox.id).length }))
     .sort((a, b) => b.n - a.n)
+  const cell = (s: Stats | undefined, v: number | undefined) =>
+    !s ? (
+      <Skeleton className="ms-auto h-4 w-10" />
+    ) : v !== undefined ? (
+      formatDuration(v, i18n.locale)
+    ) : (
+      <span className="text-muted-foreground">{t`None`}</span>
+    )
   return (
-    <section className="overflow-x-auto rounded-[10px] border bg-background" data-testid="report-inboxes">
-      <div className="min-w-[560px]">
-        <div className={cn(PRODUCT_GRID, headClass, "h-9 border-b")}>
-          <span>
-            <Trans>Product</Trans>
-          </span>
-          <span>
-            <Trans>New</Trans>
-          </span>
-          <span>
-            <Trans>First reply</Trans>
-          </span>
-          <span>
-            <Trans>Resolved in</Trans>
-          </span>
-          <span>
-            <Trans>SLA met / breached</Trans>
-          </span>
-        </div>
-        {rows.map(({ inbox, s, n }) => {
-          const cell = (v: number | undefined) =>
-            !s ? <Skeleton className="h-4 w-10" /> : v !== undefined ? formatDuration(v, i18n.locale) : "–"
-          return (
-            <div
-              key={inbox.id}
-              className={cn(PRODUCT_GRID, "min-h-[46px] border-b text-body last:border-b-0")}
-              data-testid="report-inbox"
-            >
-              <span className="flex min-w-0 items-center gap-2.5">
-                <InboxMark name={inbox.name} color={inbox.branding.color} className="size-[22px]" />
-                <span className="truncate font-medium">{inbox.name}</span>
-              </span>
-              <span className="text-muted-foreground tabular-nums">{fmt.format(n)}</span>
-              <span className="text-muted-foreground tabular-nums">{cell(s?.median_first_reply_seconds)}</span>
-              <span className="text-muted-foreground tabular-nums">{cell(s?.median_resolution_seconds)}</span>
-              {s ? (
-                <SlaCell met={s.sla.met} breached={s.sla.breached} testId="report-inbox-sla" />
-              ) : (
-                <Skeleton className="h-4 w-10" />
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </section>
+    <DataTable
+      look="ruled"
+      testId="report-inboxes"
+      rows={rows}
+      rowKey={(r) => r.inbox.id}
+      rowTestId="report-inbox"
+      columns={[
+        {
+          key: "product",
+          header: <Trans>Product</Trans>,
+          cell: ({ inbox }) => (
+            <span className="flex min-w-0 items-center gap-2.5">
+              <InboxMark name={inbox.name} color={inbox.branding.color} className="size-5" />
+              <span className="truncate font-medium">{inbox.name}</span>
+            </span>
+          ),
+        },
+        { key: "new", header: <Trans>New</Trans>, width: 72, cell: ({ n }) => fmt.format(n) },
+        {
+          key: "first",
+          header: <Trans>First reply</Trans>,
+          cell: ({ s }) => cell(s, s?.median_first_reply_seconds),
+        },
+        {
+          key: "resolved",
+          header: <Trans>Resolved in</Trans>,
+          cell: ({ s }) => cell(s, s?.median_resolution_seconds),
+        },
+        {
+          key: "sla",
+          header: <Trans>SLA met / breached</Trans>,
+          width: 176,
+          cell: ({ s }) =>
+            s ? (
+              <SlaCell met={s.sla.met} breached={s.sla.breached} testId="report-inbox-sla" />
+            ) : (
+              <Skeleton className="ms-auto h-4 w-10" />
+            ),
+        },
+      ]}
+    />
   )
 }
 
@@ -499,12 +538,12 @@ function useComparison() {
   return { cur, prev }
 }
 
-function Hint({ text, delta }: { text?: React.ReactNode; delta: React.ReactNode }) {
+function delta(cur: number | undefined, prev: number | undefined, kind: DeltaKind, better?: "up" | "down") {
+  if (!hasDelta(cur, prev, kind)) return undefined
   return (
-    <>
-      {text && <span className="block truncate">{text}</span>}
-      <span className="block truncate">{delta}</span>
-    </>
+    <span className="block truncate">
+      <Delta cur={cur} prev={prev} kind={kind} better={better} />
+    </span>
   )
 }
 
@@ -513,6 +552,7 @@ export function TodayReport() {
   const range = useRange()
   const { since, recent } = useRecent()
   const fmt = new Intl.NumberFormat(i18n.locale)
+  const none = t`None`
   const fresh = createdSince(recent.data?.items ?? [], since)
   const { cur, prev } = useComparison()
   return (
@@ -522,16 +562,12 @@ export function TodayReport() {
         const breached = fmt.format(s.sla.breached)
         return (
           <>
-            <StatCard testId="report-tiles">
+            <StatRow testId="report-tiles">
               <Stat
-                label={t`New`}
-                value={recent.data ? `${fmt.format(fresh.length)}${recent.data.complete ? "" : "+"}` : "–"}
-                hint={
-                  <Hint
-                    text={t`conversations started`}
-                    delta={<Delta cur={cur?.opened} prev={prev?.opened} kind="count" />}
-                  />
-                }
+                label={t`New conversations`}
+                value={recent.data ? `${fmt.format(fresh.length)}${recent.data.complete ? "" : "+"}` : none}
+                quiet={!recent.data}
+                hint={delta(cur?.opened, prev?.opened, "count")}
                 testId="report-new"
               />
               {s.sla.met + s.sla.breached > 0 && (
@@ -540,81 +576,47 @@ export function TodayReport() {
                   value={new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(
                     s.sla.met / (s.sla.met + s.sla.breached)
                   )}
-                  hint={
-                    <Hint
-                      text={t`${met} met, ${breached} breached`}
-                      delta={<Delta cur={slaShare(cur)} prev={slaShare(prev)} kind="share" better="up" />}
-                    />
-                  }
+                  title={t`${met} met, ${breached} breached`}
+                  hint={delta(slaShare(cur), slaShare(prev), "share", "up")}
                   testId="report-sla"
                 />
               )}
               <Stat
-                label={t`Replied`}
+                label={t`Replies`}
                 value={fmt.format(s.replies)}
-                hint={
-                  <Hint
-                    text={t`messages sent`}
-                    delta={<Delta cur={cur?.replies} prev={prev?.replies} kind="count" />}
-                  />
-                }
+                hint={delta(cur?.replies, prev?.replies, "count")}
               />
               <Stat
                 label={t`Closed`}
                 value={fmt.format(s.closed)}
-                hint={
-                  <Hint
-                    text={t`conversations`}
-                    delta={<Delta cur={cur?.closed} prev={prev?.closed} kind="count" better="up" />}
-                  />
-                }
+                hint={delta(cur?.closed, prev?.closed, "count", "up")}
               />
               <Stat
                 label={t`First reply`}
                 value={
                   s.median_first_reply_seconds !== undefined
                     ? formatDuration(s.median_first_reply_seconds, i18n.locale)
-                    : "–"
+                    : none
                 }
-                hint={
-                  <Hint
-                    text={range === "today" ? t`median today` : t`median`}
-                    delta={
-                      <Delta
-                        cur={cur?.first_reply_median_seconds}
-                        prev={prev?.first_reply_median_seconds}
-                        kind="time"
-                        better="down"
-                      />
-                    }
-                  />
-                }
+                quiet={s.median_first_reply_seconds === undefined}
+                title={range === "today" ? t`median today` : t`median`}
+                hint={delta(cur?.first_reply_median_seconds, prev?.first_reply_median_seconds, "time", "down")}
               />
               <Stat
                 label={t`Resolved in`}
                 value={
                   s.median_resolution_seconds !== undefined
                     ? formatDuration(s.median_resolution_seconds, i18n.locale)
-                    : "–"
+                    : none
                 }
-                hint={
-                  <Hint
-                    text={t`median, first message to closed`}
-                    delta={
-                      <Delta
-                        cur={cur?.resolution_median_seconds}
-                        prev={prev?.resolution_median_seconds}
-                        kind="time"
-                        better="down"
-                      />
-                    }
-                  />
-                }
+                quiet={s.median_resolution_seconds === undefined}
+                title={t`median, first message to closed`}
+                hint={delta(cur?.resolution_median_seconds, prev?.resolution_median_seconds, "time", "down")}
                 testId="report-resolved"
               />
-            </StatCard>
+            </StatRow>
             {recent.isPending ? (
-              <Skeleton className="h-60 rounded-[10px]" />
+              <Skeleton className="h-60 rounded-panel" />
             ) : (
               <NewChart items={fresh} more={!recent.data?.complete} />
             )}
@@ -629,9 +631,9 @@ export function TodayReport() {
 function Score({ good }: { good: boolean }) {
   const { t } = useLingui()
   return good ? (
-    <ThumbsUpIcon className="size-4 text-success" aria-label={t`Good`} />
+    <ThumbsUpIcon className="size-4 text-ok" aria-label={t`Good`} />
   ) : (
-    <ThumbsDownIcon className="size-4 text-destructive" aria-label={t`Bad`} />
+    <ThumbsDownIcon className="size-4 text-bad" aria-label={t`Bad`} />
   )
 }
 
@@ -661,16 +663,16 @@ export function RatingsReport() {
         const rated = s.ratings.good + s.ratings.bad
         if (rated === 0) {
           return (
-            <EmptyBox
-              icon={ThumbsUpIcon}
+            <EmptyView
+              icon={<ThumbsUpIcon aria-hidden className="size-6 text-faint" />}
               title={<Trans>No ratings in this period</Trans>}
-              className="rounded-[10px] border-solid bg-background"
+              text={<Trans>People rate a conversation with a thumb when it is closed. Try a longer period.</Trans>}
               testId="report-no-ratings"
-              actions={
+              action={
                 range !== "30d" && (
                   <Button
-                    variant="outline"
-                    className={look.btnSm}
+                    variant="line"
+                    size="bar"
                     onClick={() =>
                       setParams((prev) => new URLSearchParams({ ...Object.fromEntries(prev), range: "30d" }), {
                         replace: true,
@@ -682,41 +684,35 @@ export function RatingsReport() {
                   </Button>
                 )
               }
-            >
-              <Trans>People rate a conversation with a thumb when it is closed. Try a longer period.</Trans>
-            </EmptyBox>
+            />
           )
         }
         return (
-          <div
-            className="grid items-start gap-4 grid-cols-[340px_minmax(0,1fr)] @max-[1000px]:grid-cols-1"
-            data-testid="report-ratings"
-          >
-            <section className="flex flex-col gap-3.5 rounded-[10px] border bg-background p-5">
+          <div className="grid items-start gap-4 grid-cols-report @max-report:grid-cols-1" data-testid="report-ratings">
+            <section className="flex flex-col gap-3.5 border-e border-hairline pe-5 @max-report:border-e-0 @max-report:border-b @max-report:pe-0 @max-report:pb-5">
               <span className="text-small text-faint">
                 <Trans>Satisfied</Trans>
               </span>
               <span className="flex flex-wrap items-baseline gap-x-2.5">
-                <b className="text-[40px] leading-[44px] font-semibold tracking-[-0.02em] tabular-nums">
+                <b className="text-page leading-11 font-semibold tracking-tight tabular-nums">
                   {pct.format(share(s.ratings.good, s.ratings.bad) ?? 0)}
                 </b>
                 <span className="text-small text-muted-foreground">
                   <Trans>good</Trans> · <Plural value={rated} one="# rating" other="# ratings" />
                 </span>
               </span>
-              <span className="text-small" data-testid="report-ratings-delta">
-                <Delta cur={ratingShare(cur)} prev={ratingShare(prev)} kind="share" better="up" />
-              </span>
+              {hasDelta(ratingShare(cur), ratingShare(prev), "share") && (
+                <span className="text-small" data-testid="report-ratings-delta">
+                  <Delta cur={ratingShare(cur)} prev={ratingShare(prev)} kind="share" better="up" />
+                </span>
+              )}
               <span className="flex h-2.5 gap-0.5" role="img" aria-label={t`Satisfied`}>
                 {s.ratings.good > 0 && (
-                  <i
-                    className="block h-full rounded-s-full bg-success"
-                    style={{ flexGrow: s.ratings.good, flexBasis: 0 }}
-                  />
+                  <i className="block h-full rounded-s-full bg-ok" style={{ flexGrow: s.ratings.good, flexBasis: 0 }} />
                 )}
                 {s.ratings.bad > 0 && (
                   <i
-                    className="block h-full min-w-1 rounded-e-full bg-destructive"
+                    className="block h-full min-w-1 rounded-e-full bg-bad"
                     style={{ flexGrow: s.ratings.bad, flexBasis: 0 }}
                   />
                 )}
@@ -733,6 +729,7 @@ export function RatingsReport() {
               </span>
             </section>
             <Panel
+              flat
               title={<Trans>What people wrote</Trans>}
               action={
                 <ChipGroup
@@ -748,7 +745,7 @@ export function RatingsReport() {
                 />
               }
             >
-              <div className="-mx-3 -mb-3 border-t">
+              <div className="border-y border-hairline">
                 {recent.isPending ? (
                   <Skeleton className="m-4 h-24" />
                 ) : shown.length === 0 ? (
@@ -764,16 +761,19 @@ export function RatingsReport() {
                       const who = c.contact.name || c.contact.email || ""
                       const good = c.rating!.rating === "good"
                       return (
-                        <li key={c.id} className="flex items-start gap-3 border-b px-4 py-3.5 last:border-b-0">
+                        <li
+                          key={c.id}
+                          className="flex items-start gap-3 border-b border-hairline px-4 py-3.5 last:border-b-0"
+                        >
                           <span
                             className={cn(
                               "grid size-7 shrink-0 place-items-center rounded-full",
-                              good ? "bg-success/15" : "bg-destructive/15"
+                              good ? "bg-ok/15" : "bg-bad/15"
                             )}
                           >
                             <Score good={good} />
                           </span>
-                          <span className="flex min-w-0 flex-1 flex-col gap-1 leading-[1.45]">
+                          <span className="flex min-w-0 flex-1 flex-col gap-1 leading-normal">
                             <span className="text-body break-words">“{c.rating!.comment}”</span>
                             <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-caption text-faint">
                               {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
@@ -803,9 +803,6 @@ export function RatingsReport() {
   )
 }
 
-const MEMBER_GRID =
-  "grid grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,1.3fr)] items-center gap-4 px-4"
-
 type MemberSort = "replies" | "closed" | "rating"
 
 export function MembersReport() {
@@ -833,84 +830,92 @@ export function MembersReport() {
         )
         if (people.length === 0) {
           return (
-            <div className="rounded-[10px] border bg-background">
-              <p className="px-4 py-12 text-center text-body text-faint">
-                <Trans>Nobody has replied or closed anything in this period.</Trans>
-              </p>
-            </div>
+            <p className="m-0 px-4 py-12 text-center text-body text-faint">
+              <Trans>Nobody has replied or closed anything in this period.</Trans>
+            </p>
           )
         }
         const most = Math.max(1, ...people.map((p) => p.replies))
-        const head = (key: MemberSort, label: React.ReactNode) => (
-          <button
-            type="button"
-            className={cn(
-              "w-fit text-start tracking-[inherit] uppercase outline-none focus-visible:underline",
-              sort === key ? "text-foreground" : "hover:text-foreground"
-            )}
-            aria-sort={sort === key ? "descending" : undefined}
-            onClick={() => setSort(key)}
-            data-testid={`report-sort-${key}`}
-          >
-            {label}
-            {sort === key && " ↓"}
-          </button>
-        )
+        const sorter = (key: MemberSort) => ({
+          active: sort === key,
+          desc: true,
+          onSort: () => setSort(key),
+          testId: `report-sort-${key}`,
+        })
+        const nameOf = (id: string) => {
+          const m = members.get(id)
+          return m ? m.name || m.email : t`Deleted member`
+        }
         return (
           <>
-            <section className="overflow-x-auto rounded-[10px] border bg-background" data-testid="report-members">
-              <div className="min-w-[680px]">
-                <div className={cn(MEMBER_GRID, headClass, "h-9 border-b")}>
-                  <span>
-                    <Trans>Member</Trans>
-                  </span>
-                  {head("replies", <Trans>Replies</Trans>)}
-                  {head("closed", <Trans>Closed</Trans>)}
-                  {head("rating", <Trans>Rating</Trans>)}
-                  <span>
-                    <Trans>SLA met / breached</Trans>
-                  </span>
-                </div>
-                {people.map((p) => {
-                  const m = members.get(p.member_id)
-                  const name = m ? m.name || m.email : t`Deleted member`
-                  const ratedText = fmt.format(p.rated)
-                  const sla = s.sla.members.find((x) => x.member_id === p.member_id)
-                  return (
-                    <div
-                      key={p.member_id}
-                      className={cn(MEMBER_GRID, "min-h-[50px] border-b text-body last:border-b-0")}
-                    >
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <Face id={p.member_id} name={name} className="size-7" />
-                        <span className="truncate font-medium">{name}</span>
+            <DataTable
+              look="ruled"
+              testId="report-members"
+              rows={people}
+              rowKey={(p) => p.member_id}
+              columns={[
+                {
+                  key: "member",
+                  header: <Trans>Member</Trans>,
+                  cell: (p) => (
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <Face id={p.member_id} name={nameOf(p.member_id)} className="size-5" />
+                      <span className="truncate font-medium">{nameOf(p.member_id)}</span>
+                    </span>
+                  ),
+                },
+                {
+                  key: "replies",
+                  header: <Trans>Replies</Trans>,
+                  width: 160,
+                  sort: sorter("replies"),
+                  cell: (p) => (
+                    <span className="flex items-center gap-2">
+                      <span className="flex h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+                        <span className="rounded-full bg-brand" style={{ width: `${(p.replies / most) * 100}%` }} />
                       </span>
-                      <span className="flex items-center gap-2">
-                        <span className="flex h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
-                          <span className="rounded-full bg-brand" style={{ width: `${(p.replies / most) * 100}%` }} />
+                      <span className="w-7 shrink-0">{fmt.format(p.replies)}</span>
+                    </span>
+                  ),
+                },
+                {
+                  key: "closed",
+                  header: <Trans>Closed</Trans>,
+                  width: 88,
+                  sort: sorter("closed"),
+                  cell: (p) => fmt.format(p.closed),
+                },
+                {
+                  key: "rating",
+                  header: <Trans>Rating</Trans>,
+                  width: 176,
+                  sort: sorter("rating"),
+                  cell: (p) => {
+                    const ratedText = fmt.format(p.rated)
+                    return p.rated ? (
+                      <>
+                        <Trans>{pct.format(p.share)} good</Trans>
+                        <span className="text-caption text-muted-foreground">
+                          {" "}
+                          · <Trans>{ratedText} rated</Trans>
                         </span>
-                        <span className="w-7 shrink-0 text-muted-foreground tabular-nums">{fmt.format(p.replies)}</span>
-                      </span>
-                      <span className="text-muted-foreground tabular-nums">{fmt.format(p.closed)}</span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {p.rated ? (
-                          <>
-                            <Trans>{pct.format(p.share)} good</Trans>
-                            <span className="text-caption text-faint">
-                              {" "}
-                              · <Trans>{ratedText} rated</Trans>
-                            </span>
-                          </>
-                        ) : (
-                          "–"
-                        )}
-                      </span>
-                      <SlaCell met={sla?.met ?? 0} breached={sla?.breached ?? 0} testId="report-member-sla" />
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
+                      </>
+                    ) : (
+                      <span className="text-muted-foreground">{t`None`}</span>
+                    )
+                  },
+                },
+                {
+                  key: "sla",
+                  header: <Trans>SLA met / breached</Trans>,
+                  width: 176,
+                  cell: (p) => {
+                    const sla = s.sla.members.find((x) => x.member_id === p.member_id)
+                    return <SlaCell met={sla?.met ?? 0} breached={sla?.breached ?? 0} testId="report-member-sla" />
+                  },
+                },
+              ]}
+            />
             <p className="text-caption text-faint">
               <Trans>
                 Rating is the share of rated conversations a member answered that people marked good, across all

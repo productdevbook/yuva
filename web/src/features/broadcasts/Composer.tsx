@@ -3,10 +3,12 @@ import { CheckIcon, LockIcon, LoaderIcon, MailWarningIcon, TriangleAlertIcon } f
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
 
-import { ErrorLine, InboxMark, InfoSection, Notice, PersonAvatar, Segmented, useConfirm } from "@/components/common"
+import { ErrorLine, InboxMark, Notice, PersonAvatar, Segmented, useConfirm } from "@/components/common"
+import { PropertyBody, PropertyGroup } from "@/components/common/PropertiesPanel"
 import { BROADCAST_KEYS } from "@/components/common/ShortcutSheet"
 import { formatDuration, useLanguageName } from "@/components/common/text"
 import { useScrollFade } from "@/components/common/useScrollFade"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -47,8 +49,7 @@ import {
 import { TestSendDialog, useTestSend } from "@/features/broadcasts/TestSend"
 import { versions } from "@/features/designs/doc"
 import { designLink, useDesign } from "@/features/designs/queries"
-import { Card, Field, Section, ToggleRow } from "@/features/settings/ui"
-import { FrameButton } from "@/features/status/PageFrame"
+import { Card, Field, Section, ToggleRow } from "@/components/common/FormParts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type {
   Broadcast,
@@ -181,7 +182,7 @@ function openFields(b: Broadcast): (f: Field) => boolean {
   return (f) => open.includes(f)
 }
 
-export function SaveState({
+function SaveState({
   saving,
   error,
   draft = true,
@@ -196,7 +197,7 @@ export function SaveState({
   if (held)
     return (
       <span
-        className="inline-flex items-center gap-1.5 text-small text-warning"
+        className="inline-flex items-center gap-1.5 text-small text-warn"
         role="status"
         data-testid="draft-save-state"
         data-held
@@ -254,7 +255,7 @@ function SenderPicker({
             <Trans>Inbox</Trans>
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-[9px]" />
+            <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />
             {inbox.name}
           </span>
         </div>
@@ -340,7 +341,7 @@ function SenderLine({ ch }: { ch: Channel }) {
       className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-muted-foreground"
       data-testid="sender-line"
     >
-      <span className="inline-flex items-center gap-1 text-success">
+      <span className="inline-flex items-center gap-1 text-ok">
         <CheckIcon className="size-3.5" />
         <Trans>Ready to send</Trans>
       </span>
@@ -412,10 +413,7 @@ function Counter({ value, max, soft }: { value: string; max: number; soft?: numb
   const n = [...value].length
   return (
     <span
-      className={cn(
-        "text-caption tabular-nums",
-        n > max ? "text-destructive" : soft && n > soft ? "text-warning" : "text-faint"
-      )}
+      className={cn("text-caption tabular-nums", n > max ? "text-bad" : soft && n > soft ? "text-warn" : "text-faint")}
     >
       {n}/{max}
     </span>
@@ -436,7 +434,7 @@ function Block({
   if (flat)
     return (
       <section className="flex flex-col gap-4 border-t border-line-soft pt-5">
-        <h2 className="m-0 text-base font-semibold tracking-[-0.01em]">{title}</h2>
+        <h2 className="m-0 text-base font-semibold tracking-tight">{title}</h2>
         <div id={id} className="flex flex-col gap-5">
           {children}
         </div>
@@ -500,19 +498,14 @@ function Rail({
                 : ""
         return (
           <li key={part} className="flex items-start gap-3" data-testid="before-row" data-part={part}>
-            <CheckState status={status} className="mt-0.5" />
+            <CheckState
+              status={status}
+              fix={worst ? { onClick: () => onFix(spot[part]) } : undefined}
+              className="mt-0.5"
+            />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="text-body font-medium">{name}</span>
               {text && <span className="text-small break-words text-muted-foreground">{text}</span>}
-              {worst && (
-                <button
-                  type="button"
-                  onClick={() => onFix(spot[part])}
-                  className="w-fit text-small text-brand underline-offset-4 hover:underline"
-                >
-                  <Trans>Fix it</Trans>
-                </button>
-              )}
             </div>
           </li>
         )
@@ -527,12 +520,14 @@ function Rail({
   )
   if (flat)
     return (
-      <InfoSection title={<Trans>Before you send</Trans>} testId="review-panel">
-        <div className="flex flex-col gap-3 pt-1" data-testid="before-you-send">
-          {checks}
-          {action}
-        </div>
-      </InfoSection>
+      <PropertyGroup title={t`Before you send`} testId="review-panel">
+        <PropertyBody>
+          <div className="flex flex-col gap-3" data-testid="before-you-send">
+            {checks}
+            {action}
+          </div>
+        </PropertyBody>
+      </PropertyGroup>
     )
   return (
     <aside className="flex flex-col gap-4" data-testid="review-panel">
@@ -703,7 +698,7 @@ export function Composer({ b, readOnly }: { b: Broadcast; readOnly: boolean }) {
       maxLength={200}
       disabled={ro("name")}
       onChange={(e) => set({ name: e.target.value }, e.target.value.trim() ? { name: e.target.value.trim() } : {})}
-      className="h-auto w-full border-transparent bg-transparent px-0 py-0.5 text-page leading-[34px] font-semibold shadow-none hover:border-input focus-visible:border-ring md:text-page"
+      className="h-auto w-full border-transparent bg-transparent px-0 py-0.5 text-detail shadow-none hover:border-input focus-visible:border-ring md:text-detail"
       data-testid="broadcast-name"
     />
   )
@@ -711,13 +706,15 @@ export function Composer({ b, readOnly }: { b: Broadcast; readOnly: boolean }) {
   const buttons = (
     <>
       {!readOnly && !draft && (
-        <FrameButton ink render={<Link to={broadcastLink(b.id)} />} data-testid="triggered-done">
+        <Button variant="line" size="bar" render={<Link to={broadcastLink(b.id)} />} data-testid="triggered-done">
           <Trans>Done</Trans>
-        </FrameButton>
+        </Button>
       )}
       {!readOnly && draft && (
         <>
-          <FrameButton
+          <Button
+            variant="line"
+            size="bar"
             onClick={() =>
               confirm({
                 title: <Trans>Delete “{name}”?</Trans>,
@@ -736,13 +733,13 @@ export function Composer({ b, readOnly }: { b: Broadcast; readOnly: boolean }) {
             data-testid="broadcast-delete"
           >
             <Trans>Delete draft</Trans>
-          </FrameButton>
-          <FrameButton onClick={() => setTesting(true)} title={testTitle} data-testid="open-test">
+          </Button>
+          <Button variant="line" size="bar" onClick={() => setTesting(true)} title={testTitle} data-testid="open-test">
             <Trans>Send a test</Trans>
-          </FrameButton>
-          <FrameButton ink onClick={openReview} title={sendTitle} data-testid="open-review">
+          </Button>
+          <Button variant="ink" size="bar" onClick={openReview} title={sendTitle} data-testid="open-review">
             {triggered ? <Trans>Review and start</Trans> : <Trans>Review and send</Trans>}
-          </FrameButton>
+          </Button>
         </>
       )}
     </>
@@ -767,15 +764,16 @@ export function Composer({ b, readOnly }: { b: Broadcast; readOnly: boolean }) {
       preview={preview}
       action={
         readOnly ? null : (
-          <FrameButton
-            ink
+          <Button
+            variant="ink"
+            size="bar"
             className="w-full justify-center"
             onClick={openReview}
             title={sendTitle}
             data-testid="open-send"
           >
             {triggered ? <Trans>Review and start</Trans> : <Trans>Review and send</Trans>}
-          </FrameButton>
+          </Button>
         )
       }
     />
@@ -784,7 +782,7 @@ export function Composer({ b, readOnly }: { b: Broadcast; readOnly: boolean }) {
   return (
     <DetailFrame
       testId="broadcast-page"
-
+      title={triggered && !draft ? t`Edit` : name || t`Broadcast`}
       back={triggered && !draft ? { to: broadcastLink(b.id), label: b.name } : backOf(place, views)}
       heading={
         <div className="flex flex-col items-start gap-1">

@@ -38,14 +38,14 @@ export function StartStep({ kind }: { kind: SetupKind }) {
       </StepHeader>
       <ErrorLine error={inboxes.error} />
       {!list ? (
-        !inboxes.error && <Skeleton className="h-[68px] rounded-2xl" />
+        !inboxes.error && <Skeleton className="h-17 rounded-2xl" />
       ) : (
         <ChoiceCards
           testId="setup-start"
           items={[
             ...list.map((i) => ({
               value: i.id,
-              icon: <Dot color={i.branding.color} className="size-3 rounded-[4px]" />,
+              icon: <Dot color={i.branding.color} className="size-3 rounded-sm" />,
               title: i.name,
               to: `/setup/${i.id}/add/${kind}`,
               state: { ...state, existing: true },

@@ -3,6 +3,7 @@ import { RepeatIcon } from "lucide-react"
 import { Link, useSearchParams } from "react-router"
 
 import { Segmented } from "@/components/common"
+import { DataTable, type DataColumn } from "@/components/common/DataTable"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -24,7 +25,7 @@ function Empty({
 }) {
   return (
     <div
-      className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-10 text-center"
+      className="flex flex-col items-center gap-2 rounded-panel border border-dashed px-4 py-10 text-center"
       data-testid="retention-empty"
     >
       <RepeatIcon className="size-6 text-faint" />
@@ -48,65 +49,56 @@ function Table({ cohorts, grain }: { cohorts: AnalyticsCohort[]; grain: Retentio
   const n = new Intl.NumberFormat(i18n.locale)
   const pct = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
   const width = Math.max(1, ...cohorts.map((c) => c.periods.length))
-  const columns = Array.from({ length: width - 1 }, (_, i) => i + 1)
+  const periods = Array.from({ length: width - 1 }, (_, i) => i + 1)
   const head = (period: number) =>
     grain === "day" ? t`Day ${period}` : grain === "week" ? t`Week ${period}` : t`Month ${period}`
+  const columns: DataColumn<AnalyticsCohort>[] = [
+    {
+      key: "cohort",
+      header:
+        grain === "day" ? (
+          <Trans>First day</Trans>
+        ) : grain === "week" ? (
+          <Trans>First week</Trans>
+        ) : (
+          <Trans>First month</Trans>
+        ),
+      cellClassName: () => "text-muted-foreground",
+      cell: (c) => cohortLabel(c.cohort, grain, i18n.locale),
+    },
+    { key: "visitors", header: <Trans>Visitors</Trans>, width: 88, cell: (c) => n.format(c.visitors) },
+    ...periods.map((i): DataColumn<AnalyticsCohort> => ({
+      key: `p${i}`,
+      header: head(i),
+      width: 72,
+      cellClassName: () => "px-0.5",
+      cellTitle: (c) =>
+        c.periods[i] === undefined ? undefined : `${n.format(c.periods[i])} / ${n.format(c.visitors)}`,
+      cell: (c) => {
+        const back = c.periods[i]
+        if (back === undefined) return null
+        const share = c.visitors ? back / c.visitors : 0
+        return (
+          <span
+            className="block rounded-md px-2 py-1"
+            style={{ background: `color-mix(in oklab, var(--brand) ${Math.round(6 + share * 50)}%, transparent)` }}
+          >
+            {pct.format(share)}
+          </span>
+        )
+      },
+    })),
+  ]
   return (
-    <div className="-mx-3 overflow-x-auto">
-      <table className="w-full border-separate border-spacing-0.5 text-body" data-testid="retention-table">
-        <thead>
-          <tr className="text-caption text-faint">
-            <th className="sticky start-0 z-10 bg-card px-3 py-2 text-start font-medium">
-              {grain === "day" ? (
-                <Trans>First day</Trans>
-              ) : grain === "week" ? (
-                <Trans>First week</Trans>
-              ) : (
-                <Trans>First month</Trans>
-              )}
-            </th>
-            <th className="px-2 py-2 text-end font-medium">
-              <Trans>Visitors</Trans>
-            </th>
-            {columns.map((i) => (
-              <th key={i} className="min-w-14 px-2 py-2 text-end font-medium whitespace-nowrap">
-                {head(i)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {[...cohorts].reverse().map((c) => (
-            <tr key={c.cohort} data-testid="retention-cohort">
-              <th
-                scope="row"
-                className="sticky start-0 z-10 bg-card px-3 py-1.5 text-start font-normal whitespace-nowrap text-muted-foreground"
-              >
-                {cohortLabel(c.cohort, grain, i18n.locale)}
-              </th>
-              <td className="px-2 py-1.5 text-end tabular-nums">{n.format(c.visitors)}</td>
-              {columns.map((i) => {
-                const back = c.periods[i]
-                if (back === undefined) return <td key={i} />
-                const share = c.visitors ? back / c.visitors : 0
-                return (
-                  <td
-                    key={i}
-                    className="rounded-md px-2 py-1.5 text-end tabular-nums"
-                    style={{
-                      background: `color-mix(in oklab, var(--brand) ${Math.round(6 + share * 50)}%, transparent)`,
-                    }}
-                    title={`${n.format(back)} / ${n.format(c.visitors)}`}
-                  >
-                    {pct.format(share)}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      tableTestId="retention-table"
+      className="rounded-none border-0"
+      firstWidth={160}
+      rows={[...cohorts].reverse()}
+      rowKey={(c) => c.cohort}
+      rowTestId="retention-cohort"
+      columns={columns}
+    />
   )
 }
 
@@ -128,7 +120,7 @@ export function RetentionView() {
           property.audience !== "children" && (
             <Button
               className="mt-2"
-              variant="outline"
+              variant="line"
               render={<Link to={`/analytics/${property.id}/settings?tab=tracking`} />}
               data-testid="retention-settings"
             >
@@ -166,7 +158,7 @@ export function RetentionView() {
   const builtAt = q.data?.built_at ? formatDateTime(q.data.built_at, i18n.locale) : ""
   return (
     <section className="flex flex-col gap-3" data-testid="analytics-retention">
-      <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+      <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
         <Segmented
           value={grain}
           onChange={(v) =>
@@ -190,7 +182,7 @@ export function RetentionView() {
       </div>
       <QueryProblem error={q.error} />
       {q.isPending ? (
-        <Skeleton className="h-64 rounded-[10px]" />
+        <Skeleton className="h-64 rounded-panel" />
       ) : q.data && q.data.cohorts.length === 0 ? (
         <Empty title={<Trans>No consented visitors yet</Trans>}>
           <p>
@@ -204,6 +196,7 @@ export function RetentionView() {
           title={<Trans>Visitors who came back</Trans>}
           action={<ConsentedOnly />}
           testId="retention-panel"
+          flush
           footer={
             <p className="text-caption text-faint">
               {grain === "day" ? (

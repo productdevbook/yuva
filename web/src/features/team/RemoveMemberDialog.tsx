@@ -86,7 +86,7 @@ export function RemoveMemberDialog({
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <LockIcon className="size-4 shrink-0 text-faint" />
-                    <div className="flex min-w-0 flex-1 flex-col leading-[1.3]">
+                    <div className="flex min-w-0 flex-1 flex-col leading-snug">
                       <span className="truncate font-medium">{i.name}</span>
                       <span className="truncate text-caption text-faint">
                         {(i.mailbox?.addresses ?? []).join(", ") || "–"} ·{" "}

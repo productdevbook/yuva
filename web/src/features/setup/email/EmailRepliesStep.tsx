@@ -23,7 +23,7 @@ import {
   type EmailForm,
 } from "@/features/settings/channels/email/form"
 import { useInbox } from "@/features/settings/inboxes/queries"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { useKindText } from "@/features/setup/ChannelStep"
 import { idempotencyKey, useEnsureInbox, useInboxDraft, useLeaveSetup } from "@/features/setup/draft"
 import {
@@ -227,18 +227,18 @@ export function EmailRepliesStep({ inboxId }: { inboxId: string }) {
           ]}
         />
         {method === "none" && (
-          <Notice tone="warning" className="text-small" data-testid="setup-replies-warning">
+          <Notice size="sm" tone="warning" data-testid="setup-replies-warning">
             <Trans>Replies cannot go out until you add a reply account.</Trans>
           </Notice>
         )}
         {restored && method !== "none" && !password && (
-          <Notice className="text-small" data-testid="setup-password-hint">
+          <Notice size="sm" data-testid="setup-password-hint">
             <Trans>The password is not kept when you leave this page. Enter it again.</Trans>
           </Notice>
         )}
         {ses && (
           <>
-            <Notice className="text-small">
+            <Notice size="sm">
               <Trans>
                 If this server manages Amazon SES, Yuva keeps this inbox's mail in its own tenant; you see the result on
                 the next steps.
@@ -271,7 +271,7 @@ export function EmailRepliesStep({ inboxId }: { inboxId: string }) {
         )}
         {method === "smtp" && (
           <>
-            <div className="grid gap-5 sm:grid-cols-[1fr_7rem]">
+            <div className="grid gap-5 sm:grid-cols-field-narrow">
               <SmtpHostField {...props} />
               <SmtpPortField {...props} />
             </div>
@@ -290,7 +290,7 @@ export function EmailRepliesStep({ inboxId }: { inboxId: string }) {
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-4 flex flex-col gap-5">
               {ses && (
-                <div className="grid gap-5 sm:grid-cols-[7rem_1fr]">
+                <div className="grid gap-5 sm:grid-cols-narrow-field">
                   <SmtpPortField {...props} />
                   <SmtpEncryptionField {...props} />
                 </div>

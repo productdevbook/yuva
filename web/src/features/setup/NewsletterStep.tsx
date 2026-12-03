@@ -13,7 +13,6 @@ import { NEWSLETTER_PATHS, useNewsletterDraft, type NewsletterState } from "@/fe
 import { DEFAULT_COLOR, PreviewCaption, SubscribeMock } from "@/features/setup/previews"
 import type { SetupState } from "@/features/setup/setup"
 import { idempotencyKey } from "@/features/setup/draft"
-import { BackHome } from "@/features/setup/BackHome"
 import { SetupLayout } from "@/features/setup/SetupLayout"
 import { api, ApiError, unwrap, type MailingListCreate } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -64,8 +63,8 @@ function Layout({
       leave={
         stage === "done" ? undefined : (
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             data-testid="setup-later"
             onClick={() => {
               onLeave?.()
@@ -112,7 +111,8 @@ function NeedsInbox() {
         </Trans>
       </StepHeader>
       <Button
-        size="lg"
+        variant="ink"
+        size="bar"
         render={<Link to="/setup/start/email" state={{ back: "/setup" } satisfies SetupState} />}
         data-testid="newsletter-setup-email"
       >
@@ -368,7 +368,7 @@ function Sender({ channelId }: { channelId: string }) {
   if (!channel) return <Skeleton className="h-16 rounded-2xl" />
   const address = channel.email?.address ?? channel.name
   return (
-    <Notice icon={MailCheckIcon} className="bg-success/8 [&>svg]:text-success" data-testid="newsletter-sender">
+    <Notice tone="ok" icon={MailCheckIcon} data-testid="newsletter-sender">
       <p className="font-medium text-foreground">
         <Trans>It sends through {address}.</Trans>
       </p>
@@ -427,24 +427,28 @@ export function NewsletterDoneStep({ listId }: { listId: string }) {
             </Notice>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button size="lg" render={<Link to={listLink(l.id, "form")} />} data-testid="newsletter-form">
+            <Button
+              variant="ink"
+              size="bar"
+              render={<Link to={listLink(l.id, "form")} />}
+              data-testid="newsletter-form"
+            >
               <Trans>Get the subscribe form</Trans>
               <ArrowRightIcon className="rtl:rotate-180" />
             </Button>
             <Button
-              size="lg"
-              variant="outline"
+              size="bar"
+              variant="line"
               render={<Link to={listLink(l.id, "import")} />}
               data-testid="newsletter-import"
             >
               <Trans>Import people</Trans>
             </Button>
-            <Button size="lg" variant="outline" render={<Link to={listLink(l.id)} />} data-testid="newsletter-open">
+            <Button size="bar" variant="line" render={<Link to={listLink(l.id)} />} data-testid="newsletter-open">
               <Trans>Add a subscriber</Trans>
             </Button>
-            <BackHome variant="outline" />
             {back === "/setup" && (
-              <Button size="lg" variant="outline" render={<Link to="/setup" />}>
+              <Button size="bar" variant="line" render={<Link to="/setup" />}>
                 <Trans>Back to setup</Trans>
               </Button>
             )}

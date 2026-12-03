@@ -17,7 +17,7 @@ export function catchAllDomain(channel?: Channel) {
 
 const ADDRESS = /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"()]+$/
 
-export type FromProblem = "invalid" | "domain"
+type FromProblem = "invalid" | "domain"
 
 export function fromProblem(value: string, domain: string, own: string[]): FromProblem | undefined {
   const address = value.trim().toLowerCase()
@@ -110,13 +110,13 @@ export function FromField({
   return (
     <div className={className}>
       <Input
+        size="sm"
         ref={ref}
         id={inputId}
         type="email"
         inputMode="email"
         autoComplete="off"
         spellCheck={false}
-        className="h-8 rounded-md text-small"
         value={value}
         placeholder={placeholder ?? t`name@${domain}`}
         list={suggestions.length > 0 ? `${id}-list` : undefined}

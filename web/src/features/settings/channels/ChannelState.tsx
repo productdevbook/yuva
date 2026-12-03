@@ -1,11 +1,11 @@
 import { Trans } from "@lingui/react/macro"
 
-import { Pill } from "@/features/settings/ui"
+import { Pill } from "@/components/common/ToneChip"
 import type { Channel } from "@/lib/api"
 
 type SesState = NonNullable<NonNullable<Channel["email"]>["ses"]>["state"]
 
-export type ChannelStateName = "ok" | "receive" | "unproven" | "taken" | "paused" | "identity_missing" | "error"
+type ChannelStateName = "ok" | "receive" | "unproven" | "taken" | "paused" | "identity_missing" | "error"
 
 export function channelState(ch: Channel): ChannelStateName {
   if (ch.kind !== "email") return "ok"

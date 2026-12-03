@@ -16,7 +16,7 @@ export function browserZone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone
 }
 
-export function validZone(zone: string) {
+function validZone(zone: string) {
   try {
     formatter(zone, "en", { timeZone: zone })
     return true
@@ -45,7 +45,7 @@ function partsOf(zone: string, at: Date) {
   return { y: get("year"), m: get("month"), d: get("day"), h: get("hour") % 24, min: get("minute"), s: get("second") }
 }
 
-export function offsetMs(zone: string, at: Date) {
+function offsetMs(zone: string, at: Date) {
   const p = partsOf(zone, at)
   return Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s) - Math.floor(at.getTime() / 1000) * 1000
 }
@@ -118,7 +118,7 @@ export function zonedDateTime(iso: string, zone: string, locale: string) {
   return formatter(zone, locale, { timeZone: zone, dateStyle: "medium", timeStyle: "short" }).format(new Date(iso))
 }
 
-export function minutesOf(hhmm: string) {
+function minutesOf(hhmm: string) {
   const m = /^(\d{2}):(\d{2})$/.exec(hhmm)
   return m ? Number(m[1]) * 60 + Number(m[2]) : NaN
 }

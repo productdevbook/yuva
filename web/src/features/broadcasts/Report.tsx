@@ -17,13 +17,15 @@ import type { ChartConfig } from "@/components/ui/chart"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { todayIso } from "@/features/analytics/state"
 import { useDeliveries, useReport } from "@/features/broadcasts/broadcastQueries"
 import { useNumber, usePercent } from "@/features/broadcasts/BroadcastParts"
 import { headClass } from "@/features/reports/parts"
-import { Card, EmptyRow, Rows, Section, StatusTag } from "@/features/settings/ui"
+import { Card, Rows, Section, StatusTag } from "@/components/common/FormParts"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { Broadcast, BroadcastDelivery, BroadcastDeliveryState, BroadcastReport } from "@/lib/api"
 import { cn } from "@/lib/utils"
@@ -41,14 +43,14 @@ function Tiles({ b, report }: { b: Broadcast; report: BroadcastReport }) {
       value: c.bounced,
       label: t`bounced`,
       rate: r.bounced,
-      tone: r.bounced >= 0.05 ? "text-destructive" : undefined,
+      tone: r.bounced >= 0.05 ? "text-bad" : undefined,
     },
     {
       key: "complained",
       value: c.complained,
       label: t`reported as spam`,
       rate: r.complained,
-      tone: r.complained >= 0.003 ? "text-destructive" : undefined,
+      tone: r.complained >= 0.003 ? "text-bad" : undefined,
     },
     { key: "unsubscribed", value: c.unsubscribed, label: t`unsubscribed`, rate: r.unsubscribed },
     {
@@ -56,7 +58,7 @@ function Tiles({ b, report }: { b: Broadcast; report: BroadcastReport }) {
       value: c.replied,
       label: t`replied`,
       rate: r.replied,
-      tone: c.replied ? "text-success" : undefined,
+      tone: c.replied ? "text-ok" : undefined,
     },
   ]
   if (b.click_tracking)
@@ -71,7 +73,7 @@ function Tiles({ b, report }: { b: Broadcast; report: BroadcastReport }) {
       <div className="grid grid-cols-3 gap-2 phone:grid-cols-2" data-testid="report-tiles">
         {tiles.map((x) => (
           <div key={x.key} className="min-w-0 rounded-2xl border bg-card px-4 py-3.5 phone:px-3" data-tile={x.key}>
-            <b className={cn("block text-page tabular-nums", x.tone)}>{num(x.value)}</b>
+            <b className={cn("block text-detail tabular-nums", x.tone)}>{num(x.value)}</b>
             <span className="block text-small break-words text-faint">
               {x.label}
               {x.rate !== undefined && c.sent > 0 && <> · {pct(x.rate)}</>}
@@ -93,12 +95,12 @@ function Tiles({ b, report }: { b: Broadcast; report: BroadcastReport }) {
 function Timeline({ b, report }: { b: Broadcast; report: BroadcastReport }) {
   const { t, i18n } = useLingui()
   const config: ChartConfig = {
-    sent: { label: t`Sent`, theme: { light: "#0891b2", dark: "#22d3ee" } },
-    replied: { label: t`Replied`, theme: { light: "#15803d", dark: "#0d9488" } },
-    unsubscribed: { label: t`Unsubscribed`, theme: { light: "#a1a1aa", dark: "#71717a" } },
-    bounced: { label: t`Bounced`, theme: { light: "#d97706", dark: "#f59e0b" } },
+    sent: { label: t`Sent`, color: "var(--info)" },
+    replied: { label: t`Replied`, color: "var(--ok)" },
+    unsubscribed: { label: t`Unsubscribed`, color: "var(--bar2)" },
+    bounced: { label: t`Bounced`, color: "var(--warn)" },
   }
-  if (b.click_tracking) config.clicked = { label: t`Clicked`, theme: { light: "#7c3aed", dark: "#a78bfa" } }
+  if (b.click_tracking) config.clicked = { label: t`Clicked`, color: "var(--violet)" }
   const start = b.started_at ? Date.parse(b.started_at) : 0
   const hourly = (iso: string) => start > 0 && Date.parse(iso) < start + 72 * 3600_000
   const hour = new Intl.DateTimeFormat(i18n.locale, {
@@ -130,9 +132,7 @@ function Timeline({ b, report }: { b: Broadcast; report: BroadcastReport }) {
     >
       {rows.length === 0 ? (
         <Card flush>
-          <EmptyRow>
-            <Trans>Nothing has happened yet.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>Nothing has happened yet.</Trans>} />
         </Card>
       ) : (
         <Card>
@@ -163,13 +163,11 @@ function Links({ report }: { report: BroadcastReport }) {
     >
       <Card flush>
         {links.length === 0 ? (
-          <EmptyRow>
-            <Trans>Nobody opened a link yet.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>Nobody opened a link yet.</Trans>} />
         ) : (
           <Rows data-testid="report-links">
             {links.map((l) => (
-              <li key={l.url} className="flex min-h-[48px] items-center gap-3 px-4 py-2.5">
+              <li key={l.url} className="flex min-h-12 items-center gap-3 px-4 py-2.5">
                 <a
                   href={l.url}
                   target="_blank"
@@ -212,16 +210,14 @@ function CampaignVisits({ b, report }: { b: Broadcast; report: BroadcastReport }
     >
       <Card flush>
         {visits.length === 0 ? (
-          <EmptyRow>
-            <Trans>No visits from this campaign yet.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>No visits from this campaign yet.</Trans>} />
         ) : (
           <Rows data-testid="report-campaign-visits">
             {visits.map((v) => (
               <li key={v.property_id}>
                 <Link
                   to={`/analytics/${v.property_id}/sources?${filter}`}
-                  className="flex min-h-[52px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 transition-colors hover:bg-muted"
+                  className="flex min-h-13 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 transition-colors hover:bg-muted"
                   data-testid="report-campaign-property"
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-2">
@@ -260,16 +256,14 @@ function Replies({ report }: { report: BroadcastReport }) {
     >
       <Card flush>
         {report.replies.length === 0 ? (
-          <EmptyRow>
-            <Trans>No replies yet.</Trans>
-          </EmptyRow>
+          <EmptyView title={<Trans>No replies yet.</Trans>} />
         ) : (
           <Rows data-testid="report-replies">
             {report.replies.map((r) => (
               <li key={r.conversation_id}>
                 <Link
                   to={`/conversations/${r.conversation_id}`}
-                  className="flex min-h-[52px] items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted"
+                  className="flex min-h-13 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted"
                   data-testid="report-reply"
                 >
                   <PersonAvatar name={r.contact.name || unnamed} className="size-8" />
@@ -364,8 +358,8 @@ function ByLanguage({ b, report }: { b: Broadcast; report: BroadcastReport }) {
       title={<Trans>By language</Trans>}
       description={<Trans>Each recipient counts under the version of the design they got.</Trans>}
     >
-      <div className="overflow-x-auto rounded-[14px] border bg-card" data-testid="report-by-language">
-        <table className="w-full min-w-[560px] text-body">
+      <div className="overflow-x-auto rounded-card border bg-card" data-testid="report-by-language">
+        <table className="w-full min-w-140 text-body">
           <caption className="sr-only">{t`Figures by language`}</caption>
           <thead className={headClass}>
             <tr className="border-b">
@@ -457,7 +451,7 @@ function DeliveryRow({ d, languages }: { d: BroadcastDelivery; languages: boolea
       <span
         className={cn(
           "grid min-w-0 flex-1 items-center gap-x-4 gap-y-0.5",
-          languages ? "sm:grid-cols-[minmax(0,1fr)_7rem_9rem_6.5rem]" : "sm:grid-cols-[minmax(0,1fr)_9rem_6.5rem]"
+          languages ? "sm:grid-cols-report-row" : "sm:grid-cols-report-row-short"
         )}
       >
         <span className="flex min-w-0 flex-col">
@@ -533,7 +527,7 @@ export function Deliveries({ b }: { b: Broadcast }) {
             ]}
           />
         </div>
-        <InputGroup className="h-9 min-w-48 flex-1 rounded-[10px] bg-card">
+        <InputGroup className="h-9 min-w-48 flex-1 rounded-panel bg-card">
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -565,14 +559,11 @@ export function Deliveries({ b }: { b: Broadcast }) {
       </div>
       <Card flush>
         {deliveries.isPending ? (
-          <div className="flex flex-col gap-2 p-4">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-          </div>
+          <ListSkeleton rows={3} />
         ) : items.length === 0 ? (
-          <EmptyRow>
-            {filtered ? <Trans>Nobody matches.</Trans> : <Trans>Nobody is on the list of recipients yet.</Trans>}
-          </EmptyRow>
+          <EmptyView
+            title={filtered ? <Trans>Nobody matches.</Trans> : <Trans>Nobody is on the list of recipients yet.</Trans>}
+          />
         ) : (
           <Rows data-testid="deliveries">
             {items.map((d) => (
@@ -583,7 +574,7 @@ export function Deliveries({ b }: { b: Broadcast }) {
         {deliveries.hasNextPage && (
           <div className="flex justify-center border-t p-2">
             <Button
-              variant="ghost"
+              variant="plain"
               size="sm"
               onClick={() => void deliveries.fetchNextPage()}
               disabled={deliveries.isFetchingNextPage}

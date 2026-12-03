@@ -1,6 +1,6 @@
 import { useWizardDraft } from "@/hooks/use-wizard-draft"
 
-export type NewsletterDraft = {
+type NewsletterDraft = {
   inboxId: string
   name: string
   description: string

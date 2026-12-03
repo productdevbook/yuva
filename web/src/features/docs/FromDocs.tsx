@@ -55,10 +55,7 @@ export function FromDocsDialog({ onClose }: { onClose: () => void }) {
   if (picked) return <Picked id={picked} onClose={onClose} />
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent
-        className="max-h-[90svh] grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-xl"
-        data-testid="docs-from-dialog"
-      >
+      <DialogContent className="max-h-vh-90 grid-cols-1 overflow-y-auto sm:max-w-xl" data-testid="docs-from-dialog">
         <DialogHeader>
           <DialogTitle>
             <Trans>Turn into a discussion</Trans>
@@ -93,7 +90,7 @@ export function FromDocsDialog({ onClose }: { onClose: () => void }) {
                     data-testid="docs-from-row"
                   >
                     <ContactAvatar id={c.contact_id} name={name} className="size-8 shrink-0" />
-                    <span className="flex min-w-0 flex-1 flex-col leading-[1.35]">
+                    <span className="flex min-w-0 flex-1 flex-col leading-snug">
                       <span className="flex items-center gap-2">
                         <span className="min-w-0 flex-1 truncate text-body font-medium">{name}</span>
                         <time className="shrink-0 text-caption text-faint" dateTime={c.last_activity_at}>
@@ -116,7 +113,7 @@ export function FromDocsDialog({ onClose }: { onClose: () => void }) {
           </ul>
         )}
         <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="plain" onClick={onClose}>
             <Trans>Cancel</Trans>
           </Button>
         </DialogFooter>

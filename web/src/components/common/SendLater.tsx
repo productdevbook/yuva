@@ -14,12 +14,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
-export const MIN_AHEAD = MINUTE
-export const MAX_AHEAD = 366 * DAY
+const MIN_AHEAD = MINUTE
+const MAX_AHEAD = 366 * DAY
 
 export function formatWhen(at: Date | string, locale: string, now = new Date()) {
   const d = typeof at === "string" ? new Date(at) : at
@@ -40,7 +40,7 @@ function morning(base: Date, addDays: number) {
   return d
 }
 
-export function sendTimes(now: Date) {
+function sendTimes(now: Date) {
   const later = new Date(Math.ceil((now.getTime() + 3 * 60 * MINUTE) / (15 * MINUTE)) * 15 * MINUTE)
   const tomorrow = morning(now, 1)
   const untilMonday = (8 - now.getDay()) % 7 || 7
@@ -228,7 +228,7 @@ export function SendLaterMenu({
     <>
       <DropdownMenu open={open} onOpenChange={onOpenChange}>
         <DropdownMenuTrigger render={trigger}>{children}</DropdownMenuTrigger>
-        <DropdownMenuContent align={align} side={side} className="w-[280px] max-w-[calc(100vw-32px)]">
+        <DropdownMenuContent align={align} side={side} className="w-70 max-w-viewport">
           <SendLaterTimes onPick={onPick} onCustom={() => setCustom(true)} />
           {error ? <ErrorLine error={error} className="px-2.5 pb-1 text-caption" /> : null}
         </DropdownMenuContent>

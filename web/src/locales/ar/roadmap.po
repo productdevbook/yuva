@@ -16,10 +16,6 @@ msgstr "ليس لدى {inboxName} قناة دردشة ويب. أضف واحدة 
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, zero {# ملاحظة} one {ملاحظة واحدة} two {ملاحظتان} few {# ملاحظات} many {# ملاحظة} other {# ملاحظة}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {الأفكار: #}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} بانتظار الموافقة"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "يحصي مشاهدات صفحات اللوحة العامة دون ملفات تعريف الارتباط."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "إنشاء لوحة"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "إنشاء لوحة ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "تُنشر منشورات الجميع فورًا، باستثناء م�
 msgid "Feedback"
 msgstr "الملاحظات"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "من"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "خبر سار: تم إطلاق «{title}». شكرًا لأنك طلبتها."
@@ -203,10 +197,6 @@ msgstr "الفكرة"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "تم إنشاء الفكرة"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "أفكار يصوّت عليها عملاؤك، مع الملاحظات التي تقف وراءها"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "جعلها خاصة"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "جعلها خاصة ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "جعلها عامة"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "جعلها عامة ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "الاسم"
 msgid "New idea"
 msgstr "فكرة جديدة"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "فكرة جديدة ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "فكرة جديدة من هذه الملاحظة"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "لا توجد لوحة عامة بعد. اجعل إحداها عامة من الإعدادات."
+msgid "No board yet"
+msgstr "لا توجد لوحة بعد"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "استخدم من 3 إلى 48 حرفًا وأرقامًا وشرطات �
 msgid "View board"
 msgstr "عرض اللوحة"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "الظهور"

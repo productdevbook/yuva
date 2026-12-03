@@ -35,7 +35,7 @@ export type HelpArticleFilters = {
   q?: string
 }
 
-export type IdeaFilters = { board_id: string; stage?: IdeaStage; state?: DiscussionState; q?: string }
+type IdeaFilters = { board_id: string; stage?: IdeaStage; state?: DiscussionState; q?: string }
 
 export type ChangelogEntryFilters = { state?: "draft" | "scheduled" | "published" | "changed"; label?: ChangelogLabel }
 
@@ -46,7 +46,6 @@ export const keys = {
     ["ws", ws, "changelog", "entries", changelog, f] as const,
   changelogEntry: (ws: string, changelog: string, id: string) =>
     ["ws", ws, "changelog", "entry", changelog, id] as const,
-  changelogBroadcasts: (ws: string, inbox: string) => ["ws", ws, "changelog", "broadcasts", inbox] as const,
   sso: (ws: string) => ["ws", ws, "sso"] as const,
   issueIntegrations: (ws: string) => ["ws", ws, "issue-integrations"] as const,
   slack: (ws: string) => ["ws", ws, "slack"] as const,
@@ -76,7 +75,6 @@ export const keys = {
   helpReport: (ws: string, center: string, days: number) => ["ws", ws, "help", "report", center, days] as const,
   helpSearch: (ws: string, center: string, q: string, locale: string) =>
     ["ws", ws, "help", "search", center, q, locale] as const,
-  analytics: (ws: string) => ["ws", ws, "analytics"] as const,
   analyticsProperties: (ws: string) => ["ws", ws, "analytics", "properties"] as const,
   analyticsProperty: (ws: string, id: string) => ["ws", ws, "analytics", "property", id] as const,
   analyticsData: (ws: string, id: string) => ["ws", ws, "analytics", "data", id] as const,
@@ -176,7 +174,6 @@ export const keys = {
   statusIncidents: (ws: string, id: string, open: boolean) => ["ws", ws, "status", "incidents", id, open] as const,
   statusMonitors: (ws: string, id: string) => ["ws", ws, "status", "monitors", id] as const,
   statusChecks: (ws: string, page: string, id: string) => ["ws", ws, "status", "checks", page, id] as const,
-  statusIncident: (ws: string, page: string, id: string) => ["ws", ws, "status", "incident", page, id] as const,
   statusNotices: (ws: string, page: string, incident: string) =>
     ["ws", ws, "status", "notices", page, incident] as const,
   statusReach: (ws: string, page: string, components: string[]) =>
@@ -186,7 +183,6 @@ export const keys = {
   conversationIncidents: (ws: string, id: string) => ["ws", ws, "status", "linked", "of", id] as const,
   statusReply: (ws: string, id: string, reply: string, part: string) =>
     ["ws", ws, "status", "reply", id, reply, part] as const,
-  migrations: (ws: string) => ["ws", ws, "migrations"] as const,
   migrationPages: (ws: string) => ["ws", ws, "migrations", "pages"] as const,
   migrationAttention: (ws: string) => ["ws", ws, "migrations", "attention"] as const,
   migration: (ws: string, id: string) => ["ws", ws, "migrations", "one", id] as const,

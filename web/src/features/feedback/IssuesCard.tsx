@@ -4,8 +4,7 @@ import { CircleDotIcon, ExternalLinkIcon, LinkIcon, PlusIcon, XIcon } from "luci
 import { Button } from "@/components/ui/button"
 import { IssueState, useUnlinkIssue } from "@/features/issues/IssueChips"
 import { providerName } from "@/features/issues/providers"
-import { SectionHeading } from "@/components/common"
-import { look } from "@/features/inbox/PageFrame"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import type { Conversation } from "@/lib/api"
 import { SHORTCUTS } from "@/components/common/ShortcutSheet"
 
@@ -14,23 +13,24 @@ export function IssuesCard({ c, onCreate, onLink }: { c: Conversation; onCreate:
   const { unlink, pending } = useUnlinkIssue({ kind: "conversation", id: c.id })
   const items = c.issues ?? []
   return (
-    <section data-testid="feedback-issues">
-      <SectionHeading
-        title={<Trans>Issues</Trans>}
-        lead={items.length > 0 && <Trans>The issue's state sets the progress the person sees.</Trans>}
-      />
+    <SettingsGroup
+      flush
+      title={<Trans>Issues</Trans>}
+      description={items.length > 0 && <Trans>The issue's state sets the progress the person sees.</Trans>}
+      testId="feedback-issues"
+    >
       {items.length > 0 && (
-        <ul className="m-0 mb-3 flex list-none flex-col border-t border-line-soft p-0">
+        <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
           {items.map((l) => {
             const key = l.key
             return (
-              <li key={l.id} className="flex items-center gap-3 border-b border-line-soft py-3" data-testid="issue-row">
+              <li key={l.id} className="flex items-center gap-3 px-4 py-3" data-testid="issue-row">
                 <CircleDotIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <a
                   href={l.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex min-w-0 flex-1 flex-col leading-[1.35] outline-none hover:underline focus-visible:underline"
+                  className="flex min-w-0 flex-1 flex-col leading-snug outline-none hover:underline focus-visible:underline"
                 >
                   <span className="flex items-center gap-1 font-medium text-foreground" dir="auto">
                     <span className="min-w-0 truncate">{l.title}</span>
@@ -42,9 +42,8 @@ export function IssuesCard({ c, onCreate, onLink }: { c: Conversation; onCreate:
                 </a>
                 <IssueState link={l} />
                 <Button
-                  variant="ghost"
+                  variant="faint"
                   size="icon-xs"
-                  className="text-faint"
                   disabled={pending}
                   onClick={() => unlink(l)}
                   aria-label={t`Unlink ${key}`}
@@ -58,10 +57,10 @@ export function IssuesCard({ c, onCreate, onLink }: { c: Conversation; onCreate:
           })}
         </ul>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 px-4 py-3">
         <Button
-          variant="outline"
-          className={look.btnSm}
+          variant="line"
+          size="bar"
           onClick={onCreate}
           title={t`Create issue (${SHORTCUTS.createIssue})`}
           data-testid="issue-create"
@@ -70,8 +69,8 @@ export function IssuesCard({ c, onCreate, onLink }: { c: Conversation; onCreate:
           <Trans>Create issue</Trans>
         </Button>
         <Button
-          variant="outline"
-          className={look.btnSm}
+          variant="line"
+          size="bar"
           onClick={onLink}
           title={t`Link issue (${SHORTCUTS.linkIssue})`}
           data-testid="issue-link"
@@ -80,6 +79,6 @@ export function IssuesCard({ c, onCreate, onLink }: { c: Conversation; onCreate:
           <Trans>Link issue</Trans>
         </Button>
       </div>
-    </section>
+    </SettingsGroup>
   )
 }

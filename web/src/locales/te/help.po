@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: te\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} వ్యాసం} other {{shown} వ్యాసాలు}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "ఉప-సేకరణను జోడించండి"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "చిరునామా"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "చిరునామా మరియు శోధన"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "కథనం వీక్షణలు"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "కథనాలు"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "కథనాలను ఈ భాషల్లో రాసి ప్రచురించవచ్చు. సందర్శకులకు వారి భాష ఉంటే అది కనిపిస్తుంది."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "వ్యాసాలు సేకరణ లేకుండానూ ఉండవచ్చు."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "ఈ సేకరణలోని కథనాలు"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "మీకు రాసే ముందు ప్రజలు చదివే వ్యాసాలు"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "మార్చబడింది"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "ఫిల్టర్లను క్లియర్ చేయండి"
 
@@ -281,12 +275,9 @@ msgstr "కోడ్ బ్లాక్"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "సేకరణ"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "సేకరణలు"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "సహాయ కేంద్రాన్ని దాని సేకర
 msgid "Description"
 msgstr "వివరణ"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "వివరాలు"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "చిత్తుప్రతి"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "చిత్తుప్రతి సమర్పించబడింది. యజమాని లేదా అడ్మిన్ దీన్ని ప్రచురించవచ్చు."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "డ్రాఫ్ట్‌లు"
@@ -431,25 +425,17 @@ msgstr "అన్ని అనువాదాలు, వాటి సవరణ�
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "రాసినదంతా ప్రచురించబడింది."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "సేకరణ ప్రకారం ఫిల్టర్ చేయండి"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "స్థితి ప్రకారం ఫిల్టర్"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "ఫార్మాటింగ్"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "ఏమీ కనబడలేదు"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "సందర్శకులు బ్రౌజ్ చేయడాని�
 msgid "Heading"
 msgstr "శీర్షిక"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "సహాయ కేంద్రం"
@@ -485,7 +469,6 @@ msgstr "సహాయ కేంద్రం తొలగించబడింద�
 msgid "Help centers are turned off on this server."
 msgstr "ఈ సర్వర్‌లో సహాయ కేంద్రాలు ఆఫ్‌లో ఉన్నాయి."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "ఉపయోగకరం"
@@ -542,7 +525,6 @@ msgstr "దాని చిత్తుప్రతి, సవరణలు త�
 msgid "Keep mine"
 msgstr "నాది ఉంచు"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "భాష"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "భాషలు"
@@ -560,10 +543,6 @@ msgstr "భాషలు"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "గత {d} రోజులు"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "గత 7 రోజులు"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "మరిన్ని"
 msgid "More for {name}"
 msgstr "{name} కోసం మరిన్ని"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "కదలండి"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} ను తరలించండి. లాగండి, లేదా బాణం కీలతో Alt నొక్కండి."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "కొత్త కథనం"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "కొత్త కథనం"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "కొత్త కథనం ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "కొత్త సేకరణ"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "కొత్త సేకరణ ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "ఈ కాలంలో ఏ కథనమూ చదవబడలేదు."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "ఇంకా కథనాలు లేవు. మీ కస్టమర్లు పదే పదే అడిగే మొదటి సమాధానాన్ని రాయండి."
+msgid "No articles yet"
+msgstr "ఇంకా వ్యాసాలు లేవు"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "సేకరణ లేదు"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "ఇంకా సేకరణలు లేవు. కథనాలు సేకరణ లేకుండా ఉండవచ్చు."
+msgid "No collections yet"
+msgstr "ఇంకా సేకరణలు లేవు"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "డ్రాఫ్ట్‌లు లేవు. రాసినవన్నీ ప్రచురించబడ్డాయి."
+msgid "No drafts."
+msgstr "డ్రాఫ్ట్‌లు లేవు."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "దీన్ని యజమానులు మరియు అడ్మ
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "తెరవండి"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language} లో అసలు"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "అసలు పాఠ్యం ({alt} C)"
+msgid "Original text"
+msgstr "అసలు పాఠ్యం"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "ప్లగ్"
 msgid "Preview"
 msgstr "ప్రివ్యూ"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "ప్రివ్యూ ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "ప్రివ్యూ ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "ప్రచురించు"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "ప్రచురించు ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "తెరిచిన ఫలితాలు"
 msgid "Revisions"
 msgstr "సవరణలు"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "సవరణలు ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "సేవ్ చేయబడింది"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "సేవ్ చేస్తోంది"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "సేవ్ అవుతోంది…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "వెతకండి"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "వ్యాసాలలో వెతకండి…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "శోధనలో ఖాళీలు"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "శీర్షికల్లో వెతుకు"
 msgid "Search words"
 msgstr "శోధన పదాలు"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "వెతికారు, ఏమీ దొరకలేదు"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "శోధనలు"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "ఫలితం లేని శోధనలు"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "ఎంచుకోండి"
+msgid "Select all"
+msgstr "అన్నీ ఎంచుకోండి"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "పంపినవి"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "సెట్టింగ్‌లు"
@@ -1020,10 +950,6 @@ msgstr "హోమ్ పేజీలో పేరు కింద చూపబ�
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "కథనానికి సందర్శకుడి భాషలో అనువాదం లేనప్పుడు చూపబడుతుంది."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "సైట్"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "సైట్ లింక్"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "శీర్షికతో ప్రారంభించండి. పాఠ్యాన్ని తర్వాత రాస్తారు, ప్రచురించే వరకు అది చిత్తుప్రతిగా ఉంటుంది."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "చిత్తుప్రతిని సమర్పించు"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "స్థితి"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "చిత్తుప్రతిని సమర్పించు ({publishKey})"
+msgid "Submit draft"
+msgstr "చిత్తుప్రతిని సమర్పించు"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "వెతకడానికి ఒక పదాన్ని టైప్
 msgid "Unpublish"
 msgstr "ప్రచురణ రద్దు చేయి"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ప్రచురణ రద్దు చేయి ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "ఎంచుకున్న అనువాదాల ప్రచురణను వెనక్కి తీసుకోవాలా?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "ఈ అనువాదం ప్రచురణ రద్దు చేయాలా?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "ప్రచురించబడలేదు"
 
@@ -1205,6 +1127,10 @@ msgstr "ప్రచురించని మార్పులు"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "సేవ్ చేయని మార్పులు"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "శీర్షిక లేని వ్యాసం"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "చూడు"
 msgid "View site"
 msgstr "సైట్‌ను చూడండి"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "సైట్‌ను చూడండి ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "వీక్షణలు"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "కనిపించే తీరు"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "సందర్శకులు టైప్ చేసి ఏమీ దొరకని పదాలు. ప్రతిదానికి ఒక కొత్త కథనం వేగవంతమైన పరిష్కారం."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "రాయి"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "సమాధానాన్ని Markdown లో రాయండి…"
+msgid "Write the article in Markdown…"
+msgstr "వ్యాసాన్ని Markdown‌లో రాయండి…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "మీ కస్టమర్లు మళ్లీ మళ్లీ అడిగే మొదటి సమాధానాన్ని రాయండి."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "ఇక్కడ రాస్తారు, Yuva హోస్ట్ చేసే పేజీలలో చూపబడుతుంది, చాట్ విడ్జెట్ మరియు సమాధాన పెట్టె నుండి వెతకవచ్చు. మీ సొంత సైట్‌లోని డాక్యుమెంటేషన్ పేజీలు <0>Docs</0> కింద ఉన్నాయి."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

@@ -14,7 +14,7 @@ import { Unreachable, usePersonLocale } from "@/features/account/AccountLayout"
 import { accountKeys, useReaderAccount } from "@/features/account/queries"
 import { AuthHeading, AuthLayout, authField } from "@/features/auth/AuthLayout"
 import { SignInForm } from "@/features/auth/SignInForm"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, type ReaderAccount, type ReaderToken } from "@/lib/api"
 import { useMe, useSignOut } from "@/lib/session"
 
@@ -148,7 +148,7 @@ function Consent({ account, channel, origin, host }: { account: ReaderAccount } 
           address when you write; other readers see only your name.
         </Trans>
       </AuthHeading>
-      <div className="flex items-center gap-3 border-y border-line-soft px-1 py-3">
+      <div className="flex items-center gap-3 border-y border-hairline px-1 py-3">
         <InitialsAvatar initials={account.initials} />
         <span className="flex min-w-0 flex-col">
           <span className="truncate text-body font-medium">{shown}</span>
@@ -174,25 +174,26 @@ function Consent({ account, channel, origin, host }: { account: ReaderAccount } 
         </Field>
       )}
       {!window.opener && (
-        <p role="alert" className="mt-5 text-body text-destructive">
+        <p role="alert" className="mt-5 text-body text-bad">
           <Trans>This window lost the page that opened it. Close it and sign in again from {host}.</Trans>
         </p>
       )}
       <ErrorLine error={err} className="mt-5" />
       <div className="mt-7 flex flex-col gap-2">
         <Button
-          size="lg"
+          variant="ink"
+          size="bar"
           onClick={() => run()}
           disabled={connect.isPending || !window.opener}
           data-testid="connect-confirm"
         >
           <Trans>Connect</Trans>
         </Button>
-        <Button size="lg" variant="ghost" onClick={() => window.close()}>
+        <Button size="bar" variant="plain" onClick={() => window.close()}>
           <Trans>Cancel</Trans>
         </Button>
       </div>
-      <p className="mt-6 border-t border-line-soft pt-4 text-center text-small break-words text-muted-foreground">
+      <p className="mt-6 border-t border-hairline pt-4 text-center text-small break-words text-muted-foreground">
         <Trans>Not {email}?</Trans>{" "}
         <button
           type="button"

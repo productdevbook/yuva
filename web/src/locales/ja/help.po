@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, other {{shown} 件の記事}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "サブコレクションを追加"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "アドレス"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "アドレスと検索"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "記事の閲覧数"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "記事"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "記事はこれらの言語で書いて公開できます。訪問者には、ある場合は自分の言語が表示されます。"
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "記事はコレクションなしでも構いません。"
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "このコレクション内の記事"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "問い合わせる前に読まれる記事"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "変更あり"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "フィルターをクリア"
 
@@ -281,11 +275,8 @@ msgstr "コードブロック"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "コレクション"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "コレクション"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "ヘルプセンターをコレクション、記事、リビジョン、
 msgid "Description"
 msgstr "説明"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "詳細"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "下書き"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "下書きを提出しました。オーナーまたは管理者が公開できます。"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "ドラフト"
@@ -431,25 +425,17 @@ msgstr "すべての翻訳、そのリビジョンとカウンターが削除さ
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "書かれた内容はすべて公開済みです。"
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "コレクションで絞り込む"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "ステータスで絞り込む"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "書式"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "見つかりませんでした"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "訪問者が閲覧しやすいように記事をグループ化します
 msgid "Heading"
 msgstr "見出し"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ヘルプセンター"
@@ -485,7 +469,6 @@ msgstr "ヘルプセンターを削除しました"
 msgid "Help centers are turned off on this server."
 msgstr "このサーバーではヘルプセンターがオフになっています。"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "役に立った"
@@ -542,7 +525,6 @@ msgstr "下書きとリビジョンは削除されます。他の言語は残り
 msgid "Keep mine"
 msgstr "自分の版を残す"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "言語"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "言語"
@@ -560,10 +543,6 @@ msgstr "言語"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "過去 {d} 日間"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "過去 7 日間"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "その他"
 msgid "More for {name}"
 msgstr "{name} のその他の操作"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "移動"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} を移動します。ドラッグするか、Alt とカーソルキーを押してください。"
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "新しい記事"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "新しい記事"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "新しい記事 ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "新しいコレクション"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "新しいコレクション ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "この期間に読まれた記事はありません。"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "まだ記事がありません。顧客が何度も尋ねる最初の回答を書きましょう。"
+msgid "No articles yet"
+msgstr "記事はまだありません"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "コレクションなし"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "まだコレクションがありません。記事はコレクションなしでも構いません。"
+msgid "No collections yet"
+msgstr "コレクションはまだありません"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "下書きはありません。書いたものはすべて公開済みです。"
+msgid "No drafts."
+msgstr "下書きはありません。"
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "これを行えるのはオーナーと管理者だけです。"
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "開く"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language}の原文"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "原文 ({alt} C)"
+msgid "Original text"
+msgstr "原文"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "プラグ"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "プレビュー ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "プレビュー ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "公開"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "公開 ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "開かれた結果"
 msgid "Revisions"
 msgstr "リビジョン"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "リビジョン ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "保存しました"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "保存中"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "保存中…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "検索"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "記事を検索…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "検索のギャップ"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "タイトルを検索"
 msgid "Search words"
 msgstr "検索ワード"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "検索されたが該当なし"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "検索"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "結果のない検索"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "選択"
+msgid "Select all"
+msgstr "すべて選択"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "送信数"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "設定"
@@ -1020,10 +950,6 @@ msgstr "ホームページの名前の下に表示されます。"
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "記事に訪問者の言語の翻訳がない場合に表示されます。"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "サイト"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "サイトのリンク"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "まずタイトルから始めましょう。本文は次に書き、公開されるまで下書きのままです。"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "下書きを提出"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "ステータス"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "下書きを提出 ({publishKey})"
+msgid "Submit draft"
+msgstr "下書きを提出"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "検索する言葉を入力してください。"
 msgid "Unpublish"
 msgstr "非公開にする"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "非公開にする ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "選択した翻訳の公開を取り消しますか?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "この翻訳を非公開にしますか?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "未公開"
 
@@ -1205,6 +1127,10 @@ msgstr "未公開の変更"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "未保存の変更"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "無題の記事"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "表示"
 msgid "View site"
 msgstr "サイトを表示"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "サイトを表示 ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "閲覧数"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "公開範囲"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "訪問者が入力して何も見つからなかった言葉。それぞれに新しい記事を書くのが最も早い対処です。"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "書く"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "回答を Markdown で書く…"
+msgid "Write the article in Markdown…"
+msgstr "記事を Markdown で書きます…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "お客様が繰り返し尋ねる質問への最初の回答を書きましょう。"
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "ここで書き、Yuva がホストするページに表示され、チャットウィジェットと返信ボックスから検索されます。自社サイト上のドキュメントページは <0>Docs</0> にあります。"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

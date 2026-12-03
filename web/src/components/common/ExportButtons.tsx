@@ -6,7 +6,7 @@ import { ErrorLine } from "@/components/common/ErrorLine"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-export type ExportFormat = "csv" | "json" | "iys"
+type ExportFormat = "csv" | "json" | "iys"
 
 export function ExportButtons<F extends ExportFormat = "csv" | "json">({
   run,

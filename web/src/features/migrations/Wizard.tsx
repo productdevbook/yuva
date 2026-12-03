@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react"
 import { Link, Navigate, useParams, useSearchParams } from "react-router"
 
 import { BackArrow, ErrorLine, StepBar } from "@/components/common"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { PropertiesPanel, PropertyRow, PropertySection } from "@/components/common/PropertiesPanel"
 import { formatDate } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
@@ -21,15 +23,16 @@ import { SwitchStep } from "@/features/migrations/SwitchStep"
 import { isHelpdesk, useFormatName, useMigrationText } from "@/features/migrations/text"
 import { UploadStep } from "@/features/migrations/UploadStep"
 import { SettingsLayout } from "@/features/settings/SettingsFrame"
-import { Page, PageHeader } from "@/features/settings/ui"
+import { Page } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import type { Migration, MigrationPreset } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
-export const STEPS = ["source", "connect", "choose", "map", "review", "copy", "switch", "done"] as const
-export type StepKey = (typeof STEPS)[number]
+const STEPS = ["source", "connect", "choose", "map", "review", "copy", "switch", "done"] as const
+type StepKey = (typeof STEPS)[number]
 
-export function stepsFor(file: boolean): readonly StepKey[] {
+function stepsFor(file: boolean): readonly StepKey[] {
   return file ? STEPS.filter((s) => s !== "switch") : STEPS
 }
 
@@ -39,7 +42,7 @@ function isFile(m?: Migration, preset?: MigrationPreset) {
 
 const EARLY = ["draft", "connected", "scanning", "ready"]
 
-export function currentStep(m: Migration): StepKey {
+function currentStep(m: Migration): StepKey {
   switch (m.state) {
     case "draft":
       return "connect"
@@ -127,24 +130,50 @@ export function WizardLayout({
     if (active && active !== document.body && main.current?.contains(active)) return
     main.current?.querySelector<HTMLElement>("[data-wizard-heading]")?.focus({ preventScroll: true })
   }, [step])
+  const header = (
+    <SettingsHeader
+      back={{ label: t`Imports`, to: "/settings/migrations" }}
+      title={m ? journey.from : <Trans>New import</Trans>}
+      description={
+        m ? (
+          <>
+            {journey.provider} → {journey.to}
+          </>
+        ) : (
+          <Trans>Copy the history of a mailbox or help desk into Yuva.</Trans>
+        )
+      }
+    />
+  )
+  if (!line && m)
+    return (
+      <SettingsLayout wide>
+        <DetailLayout
+          flush
+          panel={
+            <PropertiesPanel>
+              <PropertySection title={t`Import`} testId="migration-journey">
+                {journey.facts.map(([label, value]) => (
+                  <PropertyRow key={label} label={label} value={value} title={value} />
+                ))}
+              </PropertySection>
+            </PropertiesPanel>
+          }
+          testId="setup"
+        >
+          {header}
+          <div ref={main} className="flex min-w-0 flex-col">
+            {children}
+          </div>
+        </DetailLayout>
+      </SettingsLayout>
+    )
   return (
     <SettingsLayout>
       <Page width="form" testId="setup">
-        <PageHeader
-          back={{ label: t`Imports`, to: "/settings/migrations" }}
-          title={m ? journey.from : <Trans>New import</Trans>}
-          description={
-            m ? (
-              <>
-                {journey.provider} → {journey.to}
-              </>
-            ) : (
-              <Trans>Copy the history of a mailbox or help desk into Yuva.</Trans>
-            )
-          }
-        />
+        {header}
         <div ref={main} className="flex min-w-0 flex-col">
-          {line ? (
+          {line && (
             <>
               <p className="sr-only" data-testid="setup-step">
                 <StepOf step={LINE.indexOf(line) + 1} count={LINE.length} />
@@ -162,7 +191,7 @@ export function WizardLayout({
                 className="mb-6 flex items-start gap-2 text-small text-muted-foreground"
                 data-testid="migration-read-only"
               >
-                <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden />
+                <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0 text-ok" aria-hidden />
                 {journey.note}
               </p>
               {back && (
@@ -176,29 +205,11 @@ export function WizardLayout({
                 </Link>
               )}
             </>
-          ) : (
-            m && <Facts items={journey.facts} />
           )}
           {children}
         </div>
       </Page>
     </SettingsLayout>
-  )
-}
-
-function Facts({ items }: { items: [string, string][] }) {
-  return (
-    <dl
-      className="mb-6 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border bg-card px-4 py-3 sm:grid-cols-4"
-      data-testid="migration-journey"
-    >
-      {items.map(([label, value]) => (
-        <div key={label} className="flex min-w-0 flex-col gap-0.5">
-          <dt className="text-caption text-muted-foreground">{label}</dt>
-          <dd className="m-0 truncate text-body">{value}</dd>
-        </div>
-      ))}
-    </dl>
   )
 }
 
@@ -278,7 +289,7 @@ export function MigrationPage() {
     return (
       <WizardLayout step="source">
         <ErrorLine error={error} />
-        <Button variant="outline" className="mt-6" render={<Link to="/settings/migrations" />}>
+        <Button size="bar" variant="line" className="mt-6" render={<Link to="/settings/migrations" />}>
           <Trans>Back to the migrations</Trans>
         </Button>
       </WizardLayout>

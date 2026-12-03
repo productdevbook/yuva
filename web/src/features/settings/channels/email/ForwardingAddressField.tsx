@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { CopyButton, ErrorLine, useConfirm } from "@/components/common"
 import { Button } from "@/components/ui/button"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -39,7 +39,7 @@ export function ForwardingAddressField({ channel }: { channel: Channel }) {
     >
       <div className="flex min-w-0 items-center gap-2">
         <code
-          className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all"
+          className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption break-all"
           data-testid="channel-forwarding-address"
         >
           {value}
@@ -47,8 +47,8 @@ export function ForwardingAddressField({ channel }: { channel: Channel }) {
         <CopyButton value={value} />
         <Button
           type="button"
-          variant="ghost"
-          size="sm"
+          variant="plain"
+          size="bar"
           disabled={rotate.isPending}
           data-testid="rotate-forwarding-address"
           onClick={() =>

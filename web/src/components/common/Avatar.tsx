@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const rootClass =
   "@container size-7 items-center justify-center bg-muted font-medium text-muted-foreground after:hidden"
-const fallbackClass = "bg-transparent text-[length:38cqw] font-[inherit] text-inherit"
+const fallbackClass = "bg-transparent text-avatar font-inherit text-inherit"
 
 export function PersonAvatar({ name, className }: { name: string; className?: string }) {
   return (
@@ -16,7 +16,7 @@ export function PersonAvatar({ name, className }: { name: string; className?: st
   )
 }
 
-const palette = ["#d4431c", "#2563eb", "#059669", "#7c3aed", "#db2777", "#0891b2"]
+const palette = [1, 2, 3, 4, 5, 6].map((n) => `var(--avatar-${n})`)
 
 export function colorFor(id: string) {
   let h = 2166136261
@@ -24,11 +24,30 @@ export function colorFor(id: string) {
   return palette[(h >>> 0) % palette.length]
 }
 
-export function ContactAvatar({ id, name, className }: { id: string; name: string; className?: string }) {
-  return (
-    <Avatar aria-hidden className={cn(rootClass, "text-white", className)} style={{ backgroundColor: colorFor(id) }}>
+export function ContactAvatar({
+  name,
+  mark,
+  className,
+}: {
+  id?: string
+  name: string
+  mark?: string
+  className?: string
+}) {
+  const face = (
+    <Avatar aria-hidden className={cn(rootClass, "bg-line font-semibold text-fg2", className)}>
       <AvatarFallback className={fallbackClass}>{initials(name)}</AvatarFallback>
     </Avatar>
+  )
+  if (mark === undefined) return face
+  return (
+    <span aria-hidden className="relative inline-flex shrink-0">
+      {face}
+      <span
+        className="absolute -end-0.5 -bottom-0.5 size-2.5 rounded-mark border-2 border-background bg-muted-foreground"
+        style={mark ? { backgroundColor: mark } : undefined}
+      />
+    </span>
   )
 }
 
@@ -61,7 +80,7 @@ export function MemberAvatar({
         aria-hidden
         className={cn(
           rootClass,
-          "size-[26px] bg-mate text-white",
+          "size-6.5 bg-mate text-white",
           !here && online !== undefined && "opacity-55",
           className
         )}
@@ -92,6 +111,47 @@ export function VisitorAvatar({ className }: { className?: string }) {
       data-testid="visitor-avatar"
     >
       <UserRoundIcon className="size-1/2" />
+    </span>
+  )
+}
+
+const initialsSizes = {
+  row: "size-6.5 bg-line text-tiny text-fg2",
+  meta: "size-5 bg-line text-nano text-fg2",
+  message: "size-6 bg-fg2 text-tiny text-background",
+  menu: "size-5.5 text-mini text-background",
+}
+
+export function InitialsAvatar({
+  name,
+  size = "row",
+  mark,
+  tint,
+  className,
+}: {
+  name: string
+  size?: keyof typeof initialsSizes
+  mark?: string
+  tint?: string
+  className?: string
+}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "relative flex shrink-0 items-center justify-center rounded-full font-semibold",
+        initialsSizes[size],
+        className
+      )}
+      style={tint ? { backgroundColor: tint } : undefined}
+    >
+      {initials(name)}
+      {mark !== undefined && (
+        <span
+          className="absolute -end-0.5 -bottom-0.5 size-2.5 rounded-mark border-2 border-background bg-muted-foreground"
+          style={mark ? { backgroundColor: mark } : undefined}
+        />
+      )}
     </span>
   )
 }

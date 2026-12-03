@@ -17,7 +17,7 @@ import type { ChatLauncherPosition, ConversationListItem } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 export const DEFAULT_COLOR = "#d4431c"
-const lift = "shadow-[0_1px_2px_rgb(15_23_42/0.04),0_24px_60px_-28px_rgb(15_23_42/0.35)]"
+const lift = "shadow-lift"
 
 function initial(name: string) {
   return (name.trim().charAt(0) || "Y").toLocaleUpperCase()
@@ -48,7 +48,7 @@ export function ChatMock({
   const { t } = useLingui()
   return (
     <div
-      className={cn("flex w-full max-w-[22rem] flex-col overflow-hidden rounded-2xl border bg-card", lift, className)}
+      className={cn("flex w-full max-w-88 flex-col overflow-hidden rounded-2xl border bg-card", lift, className)}
       aria-hidden="true"
     >
       <div className="flex items-center gap-3 px-4 py-3.5 text-white" style={{ background: color }}>
@@ -63,7 +63,7 @@ export function ChatMock({
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-4 py-5">
-        <p className="max-w-[85%] rounded-2xl rounded-ss-md bg-surface px-3.5 py-2.5 text-body">
+        <p className="max-w-17/20 rounded-2xl rounded-ss-md bg-surface px-3.5 py-2.5 text-body">
           {greeting || t`Hi! How can we help?`}
         </p>
         {waiting ? (
@@ -73,7 +73,7 @@ export function ChatMock({
           </span>
         ) : (
           <p
-            className="ms-auto max-w-[85%] rounded-2xl rounded-ee-md px-3.5 py-2.5 text-body text-white"
+            className="ms-auto max-w-17/20 rounded-2xl rounded-ee-md px-3.5 py-2.5 text-body text-white"
             style={{ background: color }}
           >
             <Trans>Is there a way to export my notes?</Trans>
@@ -95,9 +95,7 @@ export function ChatMock({
 
 function BrowserFrame({ host, children, className }: { host: string; children: React.ReactNode; className?: string }) {
   return (
-    <div
-      className={cn("flex w-full max-w-[34rem] flex-col overflow-hidden rounded-2xl border bg-card", lift, className)}
-    >
+    <div className={cn("flex w-full max-w-136 flex-col overflow-hidden rounded-2xl border bg-card", lift, className)}>
       <div className="flex items-center gap-3 border-b px-4 py-2.5" aria-hidden="true">
         <span className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-border" />
@@ -147,7 +145,7 @@ export function SiteMock({
   waiting?: boolean
 }) {
   return (
-    <BrowserFrame host={host} className="h-[30rem]">
+    <BrowserFrame host={host} className="h-120">
       <PageSkeleton />
       <div
         className={cn(
@@ -160,7 +158,7 @@ export function SiteMock({
           greeting={greeting}
           color={color}
           waiting={waiting}
-          className="w-[17rem] [&>div:nth-child(2)]:py-3.5"
+          className="w-68 [&>div:nth-child(2)]:py-3.5"
         />
         <span
           className="grid size-11 place-items-center rounded-full text-white shadow-lg"
@@ -176,7 +174,7 @@ export function SiteMock({
 
 export function DocsMock({ host, color, waiting }: { host: string; color: string; waiting?: boolean }) {
   return (
-    <BrowserFrame host={host} className="h-[30rem]">
+    <BrowserFrame host={host} className="h-120">
       <div className="flex flex-col gap-3 p-6" aria-hidden="true">
         <span className="h-3 w-24 rounded-full bg-muted" />
         <span className="mt-2 h-5 w-2/3 rounded-full bg-muted" />
@@ -224,7 +222,7 @@ export function DocsMock({ host, color, waiting }: { host: string; color: string
 export function MailMock({ name, to, waiting }: { name: string; to: string; waiting?: boolean }) {
   const { t } = useLingui()
   return (
-    <div className={cn("w-full max-w-[26rem] overflow-hidden rounded-2xl border bg-card", lift)} aria-hidden="true">
+    <div className={cn("w-full max-w-104 overflow-hidden rounded-2xl border bg-card", lift)} aria-hidden="true">
       <div className="flex items-center justify-between border-b px-5 py-3.5">
         <p className="text-body font-medium">
           <Trans>New message</Trans>
@@ -277,8 +275,8 @@ export function MailMock({ name, to, waiting }: { name: string; to: string; wait
 
 export function PhoneMock({ name, color, waiting }: { name: string; color: string; waiting?: boolean }) {
   return (
-    <div className={cn("w-[17.5rem] rounded-[2.6rem] border bg-card p-2.5", lift)} aria-hidden="true">
-      <div className="flex h-[32rem] flex-col overflow-hidden rounded-[2.1rem] bg-background">
+    <div className={cn("w-70 rounded-device border bg-card p-2.5", lift)} aria-hidden="true">
+      <div className="flex h-128 flex-col overflow-hidden rounded-device-screen bg-background">
         <div className="flex justify-center pt-2.5">
           <span className="h-5 w-24 rounded-full bg-foreground/90" />
         </div>
@@ -297,7 +295,7 @@ export function PhoneMock({ name, color, waiting }: { name: string; color: strin
           </span>
         </div>
         <div className="flex flex-1 flex-col justify-end gap-2.5 px-4 py-4">
-          <p className="max-w-[85%] rounded-2xl rounded-ss-md bg-surface px-3 py-2 text-small">
+          <p className="max-w-17/20 rounded-2xl rounded-ss-md bg-surface px-3 py-2 text-small">
             <Trans>Hi! How can we help?</Trans>
           </p>
           {waiting ? (
@@ -307,7 +305,7 @@ export function PhoneMock({ name, color, waiting }: { name: string; color: strin
             </span>
           ) : (
             <p
-              className="ms-auto max-w-[85%] rounded-2xl rounded-ee-md px-3 py-2 text-small text-white"
+              className="ms-auto max-w-17/20 rounded-2xl rounded-ee-md px-3 py-2 text-small text-white"
               style={{ background: color }}
             >
               <Trans>The app logs me out after the update.</Trans>
@@ -328,7 +326,7 @@ export function PhoneMock({ name, color, waiting }: { name: string; color: strin
 export function SubscribeMock({ name, description, color }: { name: string; description?: string; color: string }) {
   const { t } = useLingui()
   return (
-    <div className={cn("w-full max-w-[22rem] rounded-2xl border bg-card p-5", lift)} aria-hidden="true">
+    <div className={cn("w-full max-w-88 rounded-2xl border bg-card p-5", lift)} aria-hidden="true">
       <p className="truncate font-medium">{name || t`Product news`}</p>
       <p className="mt-1 line-clamp-2 text-small text-muted-foreground">
         {description || t`One e-mail a month about what is new.`}
@@ -375,7 +373,7 @@ export function FirstConversation({ item, name, kind }: { item: ConversationList
     >
       <div className="flex items-center justify-between border-b px-5 py-3.5">
         <p className="text-body font-medium">{name}</p>
-        <span className="flex items-center gap-1.5 text-caption text-success">
+        <span className="flex items-center gap-1.5 text-caption text-ok">
           <CheckIcon className="size-3.5" />
           <Trans>Arrived</Trans>
         </span>

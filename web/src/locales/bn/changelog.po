@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bn\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount}টি এন্ট্রি} other {{shownCount}টি এন্ট্রি}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{total}টির মধ্যে {published}টি এন্ট্রি প্রকাশিত"
@@ -41,7 +36,6 @@ msgstr "ঠিকানার শেষ অংশ"
 msgid "Agents may publish"
 msgstr "এজেন্টরা প্রকাশ করতে পারবেন"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "সব লেবেল"
@@ -58,7 +52,7 @@ msgstr "অ্যানালিটিক্স প্রপার্টি"
 msgid "Another changelog already uses this address, now or before."
 msgstr "আরেকটি চেঞ্জলগ এই ঠিকানা এখন বা আগে ব্যবহার করে।"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "যেকোনো অবস্থা"
 
@@ -90,16 +84,11 @@ msgstr "চেঞ্জলগ"
 msgid "Changelogs"
 msgstr "চেঞ্জলগ"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "চেঞ্জলগ ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "ছবি বেছে নিন"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "ফিল্টার মুছুন"
 
@@ -112,11 +101,6 @@ msgstr "কুকি ছাড়াই চেঞ্জলগের পেজ �
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "চেঞ্জলগ তৈরি করুন"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "চেঞ্জলগ তৈরি করুন ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "চেঞ্জলগ তার এন্ট্রি ও অনুব�
 msgid "Description"
 msgstr "বিবরণ"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "বিবরণ"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "ড্রাফট"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "ড্রাফট"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "প্রতিটি পণ্যের একটি চেঞ্জলগ থাকে। মালিক ও অ্যাডমিনরা তা তৈরি ও প্রকাশ করেন।"
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "এন্ট্রি"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "এন্ট্রি ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "ঠিক করা হয়েছে"
 msgid "How it looks"
 msgstr "দেখতে কেমন"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "{0}-এ দেখতে কেমন"
+msgid "How it looks in {name}"
+msgstr "{name}-এ দেখতে কেমন"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "এর ড্রাফট মুছে যায়। অন্য ভ�
 msgid "Keep mine"
 msgstr "আমারটি রাখুন"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "লেবেল"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "লেবেল"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "ভাষা"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "ভাষা"
@@ -293,9 +270,9 @@ msgstr "হালনাগাদ হিসেবে চিহ্নিত কর
 msgid "More"
 msgstr "আরও"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "সরান"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "{name}-এর আরও"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "নতুন"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "নতুন পোস্ট"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "নতুন পোস্ট"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "নতুন পোস্ট ({newKey})"
+msgid "No changelog yet"
+msgstr "এখনও কোনো চেঞ্জলগ নেই"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "বন্ধ: এজেন্টরা ড্রাফট লিখে �
 msgid "Only owners and admins can do this."
 msgstr "শুধু মালিক ও অ্যাডমিনরা এটি করতে পারেন।"
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "খুলুন"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "মূল"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "ছবি"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "প্রিভিউ"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "পূর্বরূপ ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "প্রিভিউ ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "প্রকাশ করুন"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "প্রকাশ করুন ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "প্রকাশিত"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "শিডিউল করা প্রকাশ ব্যর্থ হয়েছে।"
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "আপনার পণ্যে ও ওয়েবে দেখানো রিলিজ নোট"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "এন্ট্রি খুঁজুন…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "বাছাই"
+msgid "Select all"
+msgstr "সব নির্বাচন করুন"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "যার মাধ্যমে পাঠাবেন"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "সেটিংস"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "সেটিংস ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "আপনি সম্পাদনা করার সময় কে�
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "একটি শিরোনাম দিয়ে শুরু করুন। লেখা আপনি পরে লিখবেন, এবং প্রকাশ না হওয়া পর্যন্ত তা খসড়া থাকে।"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "অবস্থা"
@@ -680,10 +636,6 @@ msgstr "আবার চেষ্টা করুন"
 msgid "Unpublish"
 msgstr "প্রকাশ প্রত্যাহার করুন"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "প্রকাশ প্রত্যাহার করুন ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "এই এন্ট্রির প্রকাশ প্রত্যাহার করবেন?"
@@ -709,7 +661,10 @@ msgstr "সংরক্ষণ না করা পরিবর্তন"
 msgid "Unschedule"
 msgstr "শিডিউল বাতিল করুন"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "শিরোনামহীন এন্ট্রি"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "দেখুন"
 msgid "View changelog"
 msgstr "চেঞ্জলগ দেখুন"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "নতুন কী আছে"
 

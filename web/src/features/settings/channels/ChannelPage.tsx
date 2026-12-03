@@ -40,7 +40,11 @@ import { ApiSettingsSection, NameSection, PageSection, RemoveSection } from "@/f
 import { InboxProvider } from "@/features/settings/inboxes/InboxPage"
 import { ChannelPill } from "@/features/settings/channels/ChannelState"
 import { LoadProblem } from "@/features/reports/parts"
-import { Card, Chip, EmptyRow, Page, PageHeader, PageTabs, Pill, Row, Rows } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Page, PageTabs, Row, Rows } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
+import { Pill, ToneChip } from "@/components/common/ToneChip"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -87,7 +91,7 @@ function StateBanner({ ch, tab }: { ch: Channel; tab: ChannelTab }) {
       <p>{body}</p>
       {action.tab !== tab && (
         <div>
-          <Button variant="outline" size="sm" render={<Link to={channelTabLink(ch, action.tab)} />}>
+          <Button variant="line" size="bar" render={<Link to={channelTabLink(ch, action.tab)} />}>
             {action.tab === "deliverability" ? <Trans>Deliverability</Trans> : <Trans>Settings</Trans>}
           </Button>
         </div>
@@ -100,7 +104,7 @@ function InstallStatus({ ch }: { ch: Channel }) {
   const list = useConversations({ inbox_id: ch.inbox_id, channel_kind: [ch.kind] })
   const first = list.data?.pages.flatMap((p) => p.items).find((c) => c.channel_id === ch.id)
   return (
-    <Card>
+    <SettingsGroup>
       <div className="flex flex-wrap items-center gap-3" data-testid="install-status">
         {first ? (
           <Pill tone="success">
@@ -118,12 +122,12 @@ function InstallStatus({ ch }: { ch: Channel }) {
             <Trans>Waiting for the first message. It shows up here as soon as it reaches Yuva.</Trans>
           )}
         </p>
-        <Button variant="outline" size="sm" onClick={() => void list.refetch()} disabled={list.isFetching}>
+        <Button variant="line" size="bar" onClick={() => void list.refetch()} disabled={list.isFetching}>
           <RefreshCwIcon />
           <Trans>Check</Trans>
         </Button>
       </div>
-    </Card>
+    </SettingsGroup>
   )
 }
 
@@ -150,7 +154,7 @@ function KeysTab({ ch }: { ch: Channel }) {
         </Link>
       }
     >
-      <Card flush>
+      <SettingsGroup flush>
         {list.data && mine.length === 0 ? (
           <EmptyRow>
             <Trans>No API keys can reach this product yet.</Trans>
@@ -160,13 +164,13 @@ function KeysTab({ ch }: { ch: Channel }) {
             {mine.map((k) => (
               <Row key={k.id}>
                 <span className="min-w-0 flex-1 truncate font-medium">{k.name}</span>
-                <Chip className="font-mono">{k.prefix}…</Chip>
+                <ToneChip mono>{k.prefix}…</ToneChip>
               </Row>
             ))}
           </Rows>
         )}
-        <ErrorLine error={list.error} className="px-4 pb-3" />
-      </Card>
+        <ErrorLine error={list.error} className="pb-3" />
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -270,15 +274,15 @@ export function ChannelPage() {
     : []
   return (
     <Page testId="settings" width="form" className="@container gap-7">
-      <PageHeader
+      <SettingsHeader
         back={{ label: inboxName ?? t`Product`, to: `/settings/inboxes/${inboxId}` }}
-        title={ch ? <span className="break-words">{ch.name}</span> : <Skeleton className="h-7 w-48" />}
+        title={ch ? ch.name : <Skeleton className="h-4 w-40" />}
         description={
           ch && (
             <span className="flex min-w-0 flex-wrap items-center gap-2 text-body">
               <span className="shrink-0 whitespace-nowrap">{text.channel[ch.kind]}</span>
               {address(ch) && (
-                <bdi className="min-w-0 truncate font-mono text-[12.5px]" dir="ltr">
+                <bdi className="min-w-0 truncate font-mono text-caption" dir="ltr">
                   {address(ch)}
                 </bdi>
               )}

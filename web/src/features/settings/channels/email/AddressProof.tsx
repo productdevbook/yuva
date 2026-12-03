@@ -8,7 +8,8 @@ import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PageSection } from "@/features/settings/channels/sections"
-import { Card, Field } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -46,9 +47,9 @@ function Verified({ channel }: { channel: Channel }) {
   const address = channel.email?.address ?? ""
   const when = v?.verified_at ? formatDateTime(v.verified_at, i18n.locale) : ""
   return (
-    <Card>
+    <SettingsGroup>
       <div className="flex items-start gap-2.5" data-testid="address-proof-verified">
-        <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+        <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />
         <div className="flex min-w-0 flex-col gap-1">
           <p className="text-body font-medium">
             <Trans>
@@ -66,7 +67,7 @@ function Verified({ channel }: { channel: Channel }) {
           </p>
         </div>
       </div>
-    </Card>
+    </SettingsGroup>
   )
 }
 
@@ -97,7 +98,7 @@ export function AddressProofSection({ channel }: { channel: Channel }) {
         <Trans>Until the address is proven, this channel receives mail only at its forwarding address.</Trans>
       }
     >
-      <Card>
+      <SettingsGroup>
         <Notice
           tone="warning"
           icon={TriangleAlertIcon}
@@ -143,17 +144,20 @@ export function AddressProofSection({ channel }: { channel: Channel }) {
               {codeOpen && (
                 <>
                   <Input
+                    variant="mono"
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={8}
                     dir="ltr"
-                    className="w-40 font-mono"
+                    className="w-40"
                     aria-label={t`Code`}
                     data-testid="address-proof-code"
                   />
                   <Button
+                    size="bar"
+                    variant="ink"
                     type="button"
                     disabled={code.length !== 8 || verify.isPending}
                     onClick={() => verify.mutate(code)}
@@ -164,8 +168,9 @@ export function AddressProofSection({ channel }: { channel: Channel }) {
                 </>
               )}
               <Button
+                size="bar"
                 type="button"
-                variant={codeOpen ? "ghost" : "outline"}
+                variant={codeOpen ? "plain" : "line"}
                 disabled={send.isPending}
                 onClick={() => {
                   setCode("")
@@ -194,8 +199,9 @@ export function AddressProofSection({ channel }: { channel: Channel }) {
           <CodeLine value={v.txt_value} testId="address-proof-txt-value" />
           <div className="flex flex-wrap items-center gap-3">
             <Button
+              size="bar"
               type="button"
-              variant="outline"
+              variant="line"
               disabled={verify.isPending}
               onClick={() => verify.mutate(undefined)}
               data-testid="address-proof-check-dns"
@@ -209,12 +215,12 @@ export function AddressProofSection({ channel }: { channel: Channel }) {
             )}
           </div>
           {dnsError && (
-            <p role="alert" className="text-body text-destructive" data-testid="address-proof-problem">
+            <p role="alert" className="text-body text-bad" data-testid="address-proof-problem">
               {dnsError}
             </p>
           )}
         </Field>
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }

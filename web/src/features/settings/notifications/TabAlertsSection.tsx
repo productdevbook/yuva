@@ -4,7 +4,8 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { Card, Section, ToggleRow } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Section, ToggleRow } from "@/components/common/FormParts"
 import { notificationPermission, playAlertSound, setTabAlerts, useTabAlerts } from "@/lib/alerts"
 
 export function TabAlertsSection() {
@@ -22,7 +23,7 @@ export function TabAlertsSection() {
         </Trans>
       }
     >
-      <Card>
+      <SettingsGroup>
         <ToggleRow
           title={<Trans>Alert me while the tab is in the background</Trans>}
           hint={
@@ -49,18 +50,18 @@ export function TabAlertsSection() {
               )}
             </p>
             {permission === "default" && (
-              <Button size="sm" onClick={ask} data-testid="tab-alerts-allow">
+              <Button variant="line" size="bar" onClick={ask} data-testid="tab-alerts-allow">
                 <BellRingIcon />
                 <Trans>Allow desktop notifications</Trans>
               </Button>
             )}
-            <Button variant="outline" size="sm" onClick={playAlertSound} data-testid="tab-alerts-sound">
+            <Button variant="line" size="bar" onClick={playAlertSound} data-testid="tab-alerts-sound">
               <Volume2Icon />
               <Trans>Play the sound</Trans>
             </Button>
           </div>
         )}
-      </Card>
+      </SettingsGroup>
     </Section>
   )
 }

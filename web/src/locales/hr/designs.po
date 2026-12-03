@@ -41,10 +41,6 @@ msgstr "Dizajn može imati najviše 200 blokova."
 msgid "A design can hold one message block."
 msgstr "Dizajn može imati jedan blok poruke."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Dizajn je izgled poruke: počnite s predloškom pa ga koristite za svoje masovne poruke."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Polje bez zamjenske vrijednosti može ostaviti prazninu, kao „Bok ,”."
@@ -89,14 +85,9 @@ msgstr "Ostao je prijevod za blok koji više nema teksta."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Verzija se čuva najviše svakih deset minuta tijekom uređivanja, kad spremite ručno, kad vratite jednu i kad tuđe spremanje pobijedi u sukobu. Najnovijih 50 ostaje."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Dodaj"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Dodaj blok"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Dodajte vlastite retke iznad obaveznog podnožja"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Dodaje se u svaku poruku: vaš pravni naziv i poštanska adresa, zašto osoba prima poruku te poveznice za odjavu i postavke."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Dodavanje blokova i mijenjanje rasporeda radi se na računalu."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arhiviraj"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Arhivirati odabrane dizajne ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Arhiviraj odabrane dizajne (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Opišite ovu sliku za ljude koji je ne vide ili je označite kao ukrasnu
 msgid "Description for screen readers"
 msgstr "Opis za čitače zaslona"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Dizajn"
@@ -487,10 +485,6 @@ msgstr "E-adresa"
 msgid "E-mail designs"
 msgstr "Dizajni e-pošte"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Izgledi e-pošte koje ponovno koristiš u masovnim porukama"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Lako čitljivo: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Događaj"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Sve vrste"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Svaki proizvod"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Izvornik ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Vlasnici i administratori izrađuju dizajne e-pošte i šalju masovne poruke."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Vlasnici i administratori izrađuju dizajne e-pošte i šalju masovne poruke. Arhiviranje čuva verzije."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Pozadina stranice"
@@ -1011,10 +1005,6 @@ msgstr "Poveznica postavki"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Pregled"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Pregled: {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Sekundarni tekst"
 msgid "Section"
 msgstr "Odjeljak"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Odaberi: {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Odaberite blok da ga promijenite. Postavke dizajna vrijede za cijelu poruku."
@@ -1160,6 +1154,10 @@ msgstr "Odaberite blok da ga promijenite. Postavke dizajna vrijede za cijelu por
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Odaberite blok da ga promijenite. Ove postavke vrijede za cijelu poruku."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Odaberi sve"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Oblik"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Prikaži"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Prikaži arhivirane"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Prikaži arhivirane dizajne"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

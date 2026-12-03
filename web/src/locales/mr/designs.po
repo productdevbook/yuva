@@ -41,10 +41,6 @@ msgstr "एका डिझाइनमध्ये जास्तीत जा
 msgid "A design can hold one message block."
 msgstr "एका डिझाइनमध्ये एकच संदेश ब्लॉक असू शकतो."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "डिझाइन म्हणजे मेलचे स्वरूप: टेम्पलेटपासून सुरू करा, मग ते तुमच्या ब्रॉडकास्टसाठी वापरा."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "फॉलबॅकशिवाय फील्ड “नमस्कार ,” सारखी रिकामी जागा सोडू शकते."
@@ -89,14 +85,9 @@ msgstr "ज्या ब्लॉकमध्ये आता मजकूर �
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "संपादनादरम्यान जास्तीत जास्त दर दहा मिनिटांनी, हाताने सेव्ह केल्यावर, एखादे पुनर्संचयित केल्यावर आणि दुसऱ्या कोणाचे सेव्ह संघर्षात जिंकल्यावर एक आवृत्ती ठेवली जाते. सर्वात नवीन 50 राहतात."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "जोडा"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "ब्लॉक जोडा"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "आवश्यक फूटरच्या वर तुमच्या
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "प्रत्येक मेलमध्ये जोडले जाते: तुमचे कायदेशीर नाव आणि टपालाचा पत्ता, व्यक्तीला मेल का मिळतो, आणि अनसबस्क्राइब व प्रेफरन्स लिंक."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "ब्लॉक जोडणे आणि मांडणी बदलणे डेस्कटॉपवर केले जाते."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "आर्काइव्ह करा"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "निवडलेले डिझाइन ({n}) संग्रहित करायचे?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "निवडलेले डिझाइन संग्रहित करा (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "ज्यांना दिसत नाही त्यांच्य
 msgid "Description for screen readers"
 msgstr "स्क्रीन रीडरसाठी वर्णन"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "डिझाइन"
@@ -487,10 +485,6 @@ msgstr "ई-मेल पत्ता"
 msgid "E-mail designs"
 msgstr "ई-मेल डिझाइन"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "ब्रॉडकास्टमध्ये पुन्हा वापरले जाणारे ईमेल लेआउट"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "वाचायला सोपे: {value}:1"
@@ -526,6 +520,10 @@ msgstr "इव्हेंट"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "प्रत्येक प्रकार"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "प्रत्येक उत्पादन"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "मूळ ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "ओनर आणि ॲडमिन ई-मेल डिझाइन बनवतात आणि ब्रॉडकास्ट पाठवतात."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "ओनर आणि ॲडमिन ई-मेल डिझाइन बनवतात आणि ब्रॉडकास्ट पाठवतात. आर्काइव्ह केल्यावर आवृत्त्या राहतात."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "पेजची पार्श्वभूमी"
@@ -1011,10 +1005,6 @@ msgstr "प्रेफरन्स लिंक"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "प्रीव्ह्यू"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} चे प्रीव्ह्यू"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "दुय्यम मजकूर"
 msgid "Section"
 msgstr "सेक्शन"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} निवडा"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "बदलण्यासाठी ब्लॉक निवडा. डिझाइन सेटिंग्ज संपूर्ण मेलला लागू होतात."
@@ -1160,6 +1154,10 @@ msgstr "बदलण्यासाठी ब्लॉक निवडा. ड�
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "बदलण्यासाठी ब्लॉक निवडा. ही सेटिंग्ज संपूर्ण मेलला लागू होतात."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "सर्व निवडा"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "आकार"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "दाखवा"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "संग्रहित दाखवा"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "आर्काइव्ह केलेली डिझाइन दाखवा"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

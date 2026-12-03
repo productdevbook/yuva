@@ -16,10 +16,6 @@ msgstr "{inboxName} nema kanal web-chata. Najprije dodajte jedan, jer ga javna p
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# povratna informacija} few {# povratne informacije} other {# povratnih informacija}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# ideja} few {# ideje} other {# ideja}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "Čeka odobrenje: {pending}"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Broji prikaze stranica javne ploče bez kolačića."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Izradi ploču"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Izradi ploču ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Objave svih objavljuju se odmah, osim objava autora koje ste označili k
 msgid "Feedback"
 msgstr "Povratne informacije"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Od"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Dobre vijesti: „{title}” je isporučeno. Hvala što ste to tražili."
@@ -203,10 +197,6 @@ msgstr "Ideja"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Ideja je izrađena"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ideje za koje glasaju vaši klijenti, s povratnim informacijama iza njih"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Učini privatnom"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Učini privatnom ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Učini javnom"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Učini javnom ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Naziv"
 msgid "New idea"
 msgstr "Nova ideja"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Nova ideja ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Nova ideja iz ove povratne informacije"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Još nijedna ploča nije javna. Jednu učinite javnom u Postavkama."
+msgid "No board yet"
+msgstr "Još nema ploče"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Upotrijebite 3 do 48 slova, znamenki i unutarnjih crtica."
 msgid "View board"
 msgstr "Prikaži ploču"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Vidljivost"

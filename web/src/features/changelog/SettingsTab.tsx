@@ -13,7 +13,8 @@ import { useDeleteChangelog, useUpdateChangelog } from "@/features/changelog/que
 import { ErrorLine } from "@/features/changelog/text"
 import { Languages } from "@/features/help/SettingsTab"
 import { useLocaleName } from "@/features/help/text"
-import { Card, ChoiceSelect, Field, FormActions, FormCard, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, FormActions, Section, ToggleRow } from "@/components/common/FormParts"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { validSlug } from "@/features/status/CreatePageForm"
 import type { Changelog, ChangelogUpdate } from "@/lib/api"
 
@@ -44,7 +45,7 @@ function General({ changelog }: { changelog: Changelog }) {
 
   return (
     <Section title={<Trans>Changelog</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           ok &&
           patch.mutate(body, {
@@ -151,7 +152,7 @@ function General({ changelog }: { changelog: Changelog }) {
           </Field>
         )}
         <ErrorLine error={patch.error} />
-      </FormCard>
+      </SettingsGroup>
     </Section>
   )
 }
@@ -235,8 +236,8 @@ function Danger({ changelog }: { changelog: Changelog }) {
               </Trans>
             </p>
             <Button
-              variant="destructive"
-              size="sm"
+              variant="line-bad"
+              size="bar"
               disabled={remove.isPending}
               onClick={() =>
                 confirm({

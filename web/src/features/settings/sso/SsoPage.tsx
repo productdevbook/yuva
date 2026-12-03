@@ -4,24 +4,17 @@ import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { CodeLine, ErrorLine, Notice, toast, useConfirm } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { SamlForm } from "@/features/settings/sso/SamlForm"
 import { useSso, useSsoMutations } from "@/features/settings/sso/queries"
-import {
-  Card,
-  ChoiceSelect,
-  Field,
-  FormActions,
-  FormCard,
-  PageHeader,
-  Pill,
-  Section,
-  ToggleRow,
-} from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field, FormActions, Section, ToggleRow } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import type { SsoDomain, SsoJitRole, SsoProtocol, SsoSettings } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
@@ -68,16 +61,15 @@ function ProviderForm({ sso }: { sso: SsoSettings }) {
     )
   return (
     <>
-      <FormCard
+      <SettingsGroup
         onSubmit={() => !secretNeeded && submit()}
         footer={
           <>
             {o && (
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
-                className="text-destructive"
+                variant="line-bad"
+                size="bar"
                 disabled={removeProvider.isPending}
                 data-testid="sso-remove-provider"
                 onClick={() =>
@@ -162,8 +154,9 @@ function ProviderForm({ sso }: { sso: SsoSettings }) {
               />
               {o && (
                 <Button
+                  size="bar"
                   type="button"
-                  variant="ghost"
+                  variant="plain"
                   onClick={() => {
                     setSecret("")
                     setReplacing(false)
@@ -178,7 +171,7 @@ function ProviderForm({ sso }: { sso: SsoSettings }) {
               <Pill tone="success" data-testid="sso-secret-set">
                 <Trans>Secret set</Trans>
               </Pill>
-              <Button type="button" variant="outline" size="sm" onClick={() => setReplacing(true)}>
+              <Button type="button" variant="line" size="bar" onClick={() => setReplacing(true)}>
                 <Trans>Replace</Trans>
               </Button>
             </div>
@@ -225,7 +218,7 @@ function ProviderForm({ sso }: { sso: SsoSettings }) {
             spellCheck={false}
           />
         </Field>
-      </FormCard>
+      </SettingsGroup>
       {confirmDialog}
     </>
   )
@@ -238,7 +231,7 @@ function DomainCard({ d }: { d: SsoDomain }) {
   const verified = d.state === "verified"
   const name = d.domain
   return (
-    <Card data-testid="sso-domain" data-state={d.state}>
+    <SettingsGroup data-testid="sso-domain" data-state={d.state}>
       <div className="flex flex-wrap items-center gap-3">
         <GlobeIcon className="size-4 shrink-0 text-faint" />
         <span className="min-w-0 flex-1 basis-40 truncate font-medium">{d.domain}</span>
@@ -253,7 +246,8 @@ function DomainCard({ d }: { d: SsoDomain }) {
         )}
         {!verified && (
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             disabled={verifyDomain.isPending}
             data-testid="sso-verify"
             onClick={() => verifyDomain.mutate(d)}
@@ -262,9 +256,8 @@ function DomainCard({ d }: { d: SsoDomain }) {
           </Button>
         )}
         <Button
-          variant="outline"
-          size="sm"
-          className="text-destructive"
+          variant="line-bad"
+          size="bar"
           disabled={removeDomain.isPending}
           data-testid="sso-domain-remove"
           onClick={() =>
@@ -285,7 +278,7 @@ function DomainCard({ d }: { d: SsoDomain }) {
         </Button>
       </div>
       {!verified && (
-        <div className="flex flex-col gap-3 rounded-xl border bg-surface p-3.5">
+        <div className="flex flex-col gap-3 border-y border-hairline py-3.5">
           <p className="text-small text-muted-foreground">
             <Trans>
               Create this TXT record at your DNS provider, then press Verify. It can take a while to appear.
@@ -298,7 +291,7 @@ function DomainCard({ d }: { d: SsoDomain }) {
             <CodeLine value={d.txt_value} testId="sso-txt-value" />
           </Field>
           {d.problem && (
-            <p className="text-small text-destructive" role="status" data-testid="sso-problem">
+            <p className="text-small text-bad" role="status" data-testid="sso-problem">
               {d.problem}
             </p>
           )}
@@ -306,7 +299,7 @@ function DomainCard({ d }: { d: SsoDomain }) {
       )}
       <ErrorLine error={verifyDomain.error ?? removeDomain.error} className="text-small" />
       {confirmDialog}
-    </Card>
+    </SettingsGroup>
   )
 }
 
@@ -329,9 +322,12 @@ function DomainsSection({ sso }: { sso: SsoSettings }) {
     >
       <div className="flex flex-col gap-4">
         {sso.domains.length === 0 && (
-          <EmptyBox icon={GlobeIcon} title={<Trans>No domain claimed</Trans>} testId="sso-domains-empty">
-            <Trans>Claim your company's e-mail domain to send its people to your provider.</Trans>
-          </EmptyBox>
+          <EmptyView
+            icon={<GlobeIcon aria-hidden className="size-6 text-faint" />}
+            title={<Trans>No domain claimed</Trans>}
+            text={<Trans>Claim your company's e-mail domain to send its people to your provider.</Trans>}
+            testId="sso-domains-empty"
+          />
         )}
         {sso.domains.map((d) => (
           <DomainCard key={d.id} d={d} />
@@ -355,7 +351,7 @@ function DomainsSection({ sso }: { sso: SsoSettings }) {
                 spellCheck={false}
                 data-testid="sso-domain-input"
               />
-              <Button type="submit" variant="outline" disabled={!domain.trim() || addDomain.isPending}>
+              <Button size="bar" type="submit" variant="line" disabled={!domain.trim() || addDomain.isPending}>
                 <PlusIcon />
                 <Trans>Add</Trans>
               </Button>
@@ -374,7 +370,7 @@ function RulesSection({ sso }: { sso: SsoSettings }) {
   const ready = !!(sso.oidc || sso.saml) && sso.domains.some((d) => d.state === "verified")
   return (
     <Section title={<Trans>Sign-in rules</Trans>}>
-      <Card>
+      <SettingsGroup>
         <ToggleRow
           title={<Trans>Require single sign-on</Trans>}
           hint={
@@ -429,7 +425,7 @@ function RulesSection({ sso }: { sso: SsoSettings }) {
           />
         </Field>
         <ErrorLine error={rules.error} className="text-small" />
-      </Card>
+      </SettingsGroup>
     </Section>
   )
 }
@@ -445,7 +441,7 @@ export function SsoPage() {
   const switching = !!sso?.protocol && sso.protocol !== protocol
   return (
     <>
-      <PageHeader
+      <SettingsHeader
         title={<Trans>Single sign-on</Trans>}
         description={
           <Trans>
@@ -459,7 +455,7 @@ export function SsoPage() {
       ) : sso ? (
         <>
           <Section title={<Trans>Provider</Trans>}>
-            <Card>
+            <SettingsGroup className="border-b-0">
               <Field label={<Trans>Protocol</Trans>} htmlFor="sso-protocol">
                 <ChoiceSelect<SsoProtocol>
                   id="sso-protocol"
@@ -482,7 +478,7 @@ export function SsoPage() {
                   )}
                 </Notice>
               )}
-            </Card>
+            </SettingsGroup>
             {protocol === "saml" ? (
               <SamlForm sso={sso} />
             ) : (

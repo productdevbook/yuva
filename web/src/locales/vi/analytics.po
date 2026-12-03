@@ -245,6 +245,7 @@ msgstr "Thêm quy tắc"
 msgid "Add a step"
 msgstr "Thêm một bước"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Thêm trang web"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Tất cả mục tiêu"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Tất cả trang web và ứng dụng"
 
@@ -586,11 +588,6 @@ msgstr "Chuyển đổi theo thời gian"
 msgid "Conversions per 100 visitors."
 msgstr "Lượt chuyển đổi trên 100 khách truy cập."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Khách truy cập không dùng cookie trên các trang web và ứng dụng của bạn"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Hãy sao chép ngay; nó sẽ không được hiện lại. Liên kết bị mất chỉ có thể thu hồi và tạo lại."
@@ -619,10 +616,6 @@ msgstr "Được đếm là"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Quốc gia"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Quốc gia và thành phố, không lưu bất kỳ địa chỉ nào."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Các ngày theo múi giờ của thuộc tính. Tổng của chúng đư
 msgid "Days waiting to be summed up"
 msgstr "Số ngày đang chờ được cộng dồn"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Xóa"
@@ -726,8 +722,16 @@ msgstr "Xóa bản xuất"
 msgid "Delete funnel"
 msgstr "Xóa phễu"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Xóa phễu"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "Xóa mục tiêu"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "Xóa mục tiêu"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "Xóa thuộc tính"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Xóa phân khúc “{0}”?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Xóa các bản xuất đã chọn (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Xóa các phễu đã chọn ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Xóa các phễu đã chọn (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Xóa các mục tiêu đã chọn ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Xóa các mục tiêu đã chọn (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Xóa các liên kết đã chọn ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Xóa các liên kết đã chọn (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Sửa liên kết chia sẻ"
 msgid "Embed"
 msgstr "Nhúng"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Bản nhúng"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Nhập mật khẩu bạn nhận cùng liên kết."
@@ -999,6 +1030,10 @@ msgstr "Đã hết hạn"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Hết hạn"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Hết hạn {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host hoặc ứng dụng"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Bao nhiêu người quay lại trong những tuần sau lần ghé đầu tiên."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Cách cài đặt"
@@ -1305,7 +1336,6 @@ msgstr "7 ngày qua"
 msgid "Last 90 days"
 msgstr "90 ngày qua"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Sự kiện cuối"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "trực tiếp"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Tải thêm"
 
@@ -1432,10 +1460,6 @@ msgstr "Giới hạn hằng tháng"
 msgid "Months"
 msgstr "Tháng"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "di chuyển"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Chuyển xuống"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Cần ID liên tục: khách được liên kết qua nó."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Không bao giờ"
+msgid "Never expires"
+msgstr "Không bao giờ hết hạn"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Chỉ khi có đồng ý"
 msgid "Only with prop"
 msgstr "Chỉ với prop"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "mở"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Hãy mở một trang của trang web bạn có đoạn mã. Mục này chuyển xanh ngay khi máy chủ lưu lượt xem trang đầu tiên. Trình duyệt có Do Not Track hoặc Global Privacy Control không gửi gì, nên hãy dùng trình duyệt khác để thử."
@@ -1927,10 +1946,6 @@ msgstr "ID liên tục"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Điện thoại"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Điện thoại, máy tính, hệ điều hành và trình duyệt."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Thu hồi {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Thu hồi các liên kết đã chọn"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Thu hồi các liên kết đã chọn ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Đã thu hồi"
 
@@ -2223,10 +2247,6 @@ msgstr "Đã cuộn đến {pct} trên {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Lượt cuộn"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Tìm kiếm, liên kết, chiến dịch và các cửa hàng ứng dụng."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Đã đăng ký"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Trang web và ứng dụng"
 
@@ -2437,6 +2458,14 @@ msgstr "Liên kết ngừng hoạt động ngay và vẫn ở trong danh sách."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Liên kết ngừng hoạt động vào cuối ngày này theo {timezone}. Để trống để giữ đến khi bị thu hồi."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Các liên kết ngừng hoạt động ngay và rời khỏi danh sách."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Các liên kết ngừng hoạt động ngay và vẫn ở trong danh sách."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Module thêm một plugin client và composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY ghi đè khóa lúc chạy."
@@ -2465,13 +2494,17 @@ msgstr "Khoảng nằm ngoài các bản ghi chi tiết."
 msgid "The report could not be loaded"
 msgstr "Không tải được báo cáo"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Mã script, cảnh báo, chia sẻ và những gì được lưu."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Cơ sở dữ liệu riêng của máy chủ"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Các mục tiêu của chúng vẫn còn."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Số liệu của chúng cũng bị xóa. Không thể hoàn tác."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Nguồn UTM"
 msgid "UTM term"
 msgstr "Từ khóa UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Khách truy cập có Do Not Track hoặc Global Privacy Control không 
 msgid "Visits"
 msgstr "Lượt truy cập"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Lượt truy cập và sự kiện được tính là thành công"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Lượt truy cập có một lượt xem trang hoặc màn hình và không có gì khác."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Trang web"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Trang web hoặc ứng dụng"
@@ -2820,10 +2849,6 @@ msgstr "Tuần"
 msgid "What changed"
 msgstr "Điều gì đã thay đổi"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Mọi người đã làm gì trên trang web và ứng dụng của bạn."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Điều nổi bật"
@@ -2840,25 +2865,9 @@ msgstr "Xuất gì"
 msgid "Where conversions come from"
 msgstr "Lượt chuyển đổi đến từ đâu"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Nơi mọi người bỏ cuộc trên đường đến một mục tiêu."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Nơi ngày của thuộc tính bắt đầu và kết thúc."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Mọi người truy cập những trang nào và trang nào dẫn đến câu hỏi"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Lượt truy cập nào kết thúc bằng một câu hỏi cho nhóm của bạn."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Ai đang ở đây trong 30 phút qua."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

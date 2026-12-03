@@ -16,10 +16,6 @@ msgstr "У {inboxName} немає каналу вебчату. Спершу до
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# відгук} few {# відгуки} many {# відгуків} other {# відгуку}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# ідея} few {# ідеї} many {# ідей} other {# ідеї}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "Очікують схвалення: {pending}"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Рахує перегляди сторінок публічної дошки без файлів cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Створити дошку"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Створити дошку ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Повідомлення всіх публікуються одразу,
 msgid "Feedback"
 msgstr "Відгуки"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Від"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Гарні новини: «{title}» випущено. Дякуємо, що попросили."
@@ -203,10 +197,6 @@ msgstr "Ідея"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Ідею створено"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ідеї, за які голосують ваші клієнти, разом із відгуками за ними"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Зробити закритою"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Зробити закритою ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Зробити публічною"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Зробити публічною ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Ім'я"
 msgid "New idea"
 msgstr "Нова ідея"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Нова ідея ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Нова ідея з цього відгуку"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Жодна дошка ще не публічна. Зробіть одну публічною в налаштуваннях."
+msgid "No board yet"
+msgstr "Дошки поки немає"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Використовуйте від 3 до 48 літер, цифр і в
 msgid "View board"
 msgstr "Переглянути дошку"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Видимість"

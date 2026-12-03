@@ -1,9 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { ErrorLine } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { formatDateTime, formatMs } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
+import { Overline } from "@/components/common/Overline"
 import { useMonitorChecks } from "@/features/status/queries"
 import { useStatusText } from "@/features/status/text"
 import type { StatusMonitor } from "@/lib/api"
@@ -18,9 +21,9 @@ export function MonitorChecks({ monitor }: { monitor: StatusMonitor }) {
   return (
     <section className="flex flex-col gap-2" data-testid="status-monitor-checks">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-body font-medium">
+        <Overline>
           <Trans>Recent checks</Trans>
-        </h3>
+        </Overline>
         <span className="text-caption text-faint">
           {outside ? (
             <Trans>Every check of the last 30 days, newest first.</Trans>
@@ -31,56 +34,48 @@ export function MonitorChecks({ monitor }: { monitor: StatusMonitor }) {
       </div>
       <ErrorLine error={list.error} />
       {list.isPending ? (
-        <Skeleton className="h-32 w-full rounded-xl" />
-      ) : (
-        <div className="overflow-hidden rounded-xl border bg-card">
-          {items.length === 0 ? (
-            <p className="px-4 py-5 text-body text-faint">
-              <Trans>Nothing has arrived yet.</Trans>
-            </p>
-          ) : (
-            <ul className="divide-y">
-              {items.map((c) => {
-                const detail = c.message || c.error
-                return (
-                  <li key={c.id} className="flex gap-3 px-4 py-2.5" data-testid="status-check">
-                    <span
-                      aria-hidden
-                      className={cn("mt-2 size-2 shrink-0 rounded-full", c.ok ? "bg-success" : "bg-destructive")}
-                    />
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                        <span className="flex-1 basis-32 text-body font-medium">
-                          <span className={c.ok ? "text-success" : "text-destructive"}>
-                            {c.ok ? <Trans>OK</Trans> : <Trans>Failed</Trans>}
-                          </span>
-                          <span className="text-muted-foreground"> · {text.checkSource[c.source]}</span>
-                          {c.state && !c.ok && (
-                            <span className="text-muted-foreground"> · {text.component[c.state]}</span>
-                          )}
-                        </span>
-                        {c.duration_ms !== undefined && (
-                          <span className="shrink-0 font-mono text-caption text-muted-foreground tabular-nums">
-                            {c.status_code ? `${c.status_code} · ` : ""}
-                            {formatMs(c.duration_ms, i18n.locale)}
-                          </span>
-                        )}
-                        <span className="shrink-0 text-caption text-faint">{formatDateTime(c.at, i18n.locale)}</span>
-                      </span>
-                      {detail && <span className="text-small break-words text-muted-foreground">{detail}</span>}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
+        <div aria-busy>
+          <ListSkeleton rows={4} />
         </div>
+      ) : items.length === 0 ? (
+        <EmptyView title={<Trans>Nothing has arrived yet.</Trans>} className="rounded-panel border border-hairline" />
+      ) : (
+        <ul className="m-0 flex list-none flex-col overflow-hidden rounded-panel border border-hairline p-0 [&>li:last-child]:border-b-0">
+          {items.map((c) => (
+            <ListRow
+              key={c.id}
+              testId="status-check"
+              icon={<span aria-hidden className={cn("size-2 rounded-full", c.ok ? "bg-ok" : "bg-bad")} />}
+              title={
+                <span>
+                  <span className={c.ok ? "text-ok" : "text-bad"}>
+                    {c.ok ? <Trans>OK</Trans> : <Trans>Failed</Trans>}
+                  </span>
+                  <span className="font-normal text-muted-foreground"> · {text.checkSource[c.source]}</span>
+                  {c.state && !c.ok && (
+                    <span className="font-normal text-muted-foreground"> · {text.component[c.state]}</span>
+                  )}
+                </span>
+              }
+              secondary={c.message || c.error}
+              meta={
+                c.duration_ms !== undefined && (
+                  <span className="font-mono tabular-nums">
+                    {c.status_code ? `${c.status_code} · ` : ""}
+                    {formatMs(c.duration_ms, i18n.locale)}
+                  </span>
+                )
+              }
+              date={formatDateTime(c.at, i18n.locale)}
+            />
+          ))}
+        </ul>
       )}
       {list.hasNextPage && (
         <div className="flex justify-center">
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             disabled={list.isFetchingNextPage}
             onClick={() => void list.fetchNextPage()}
             data-testid="status-checks-more"

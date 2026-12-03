@@ -41,10 +41,6 @@ msgstr "一个设计最多可包含 200 个区块。"
 msgid "A design can hold one message block."
 msgstr "一个设计只能有一个消息块。"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "设计是邮件的外观:从模板开始,然后用于你的群发。"
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "没有备用值的字段可能留下空缺,如“你好 ,”。"
@@ -89,14 +85,9 @@ msgstr "有一个翻译属于已不再有文本的区块。"
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "编辑时最多每十分钟保留一个版本,手动保存、恢复版本以及他人的保存在冲突中胜出时也会保留。最新的 50 个会保留下来。"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "添加"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "添加区块"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "在必需的页脚上方添加你自己的内容"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "添加到每封邮件:你的法定名称和邮寄地址、对方收到邮件的原因,以及退订和偏好设置链接。"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "添加区块和更改布局需在电脑上进行。"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "归档"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "归档所选设计({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "归档所选设计 (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "请为看不到图片的人描述此图片,或将其标记为装饰性�
 msgid "Description for screen readers"
 msgstr "屏幕阅读器描述"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "设计"
@@ -487,10 +485,6 @@ msgstr "电子邮件地址"
 msgid "E-mail designs"
 msgstr "邮件设计"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "你在群发中重复使用的邮件版式"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "易读:{value}:1"
@@ -526,6 +520,10 @@ msgstr "事件"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "所有类型"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "所有产品"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "原文（{language}）"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "所有者和管理员创建邮件设计并发送群发。"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "所有者和管理员创建邮件设计并发送群发。归档会保留版本。"
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "页面背景"
@@ -1011,10 +1005,6 @@ msgstr "偏好设置链接"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "预览"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} 预览"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "次要文字"
 msgid "Section"
 msgstr "版块"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "选择 {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "选择一个区块来更改它。设计设置适用于整封邮件。"
@@ -1160,6 +1154,10 @@ msgstr "选择一个区块来更改它。设计设置适用于整封邮件。"
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "选择一个区块来更改它。这些设置适用于整封邮件。"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "全选"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "形状"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "显示"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "显示已归档"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "显示已归档的设计"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

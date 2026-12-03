@@ -136,14 +136,7 @@ export function ChooseStep({ m, preset }: { m: Migration; preset: MigrationPrese
                   )}
                 </span>
                 {canEdit && (picked || m.options.folders) && (
-                  <Button
-                    type="button"
-                    variant="link"
-                    size="sm"
-                    className="text-small"
-                    onClick={reset}
-                    disabled={update.isPending}
-                  >
+                  <Button type="button" variant="link" size="bar" onClick={reset} disabled={update.isPending}>
                     <Trans>Use the usual choice</Trans>
                   </Button>
                 )}
@@ -214,11 +207,12 @@ export function ChooseStep({ m, preset }: { m: Migration; preset: MigrationPrese
                 <Trans>Threads whose last message is on or after</Trans>
               </span>
               <Input
+                size="lg"
                 type="date"
                 value={day}
                 max={dayOf(today)}
                 onChange={(e) => setDay(e.target.value)}
-                className="h-10 w-48 rounded-xl"
+                className="w-48"
                 data-testid="migration-since"
               />
             </Label>
@@ -247,7 +241,7 @@ export function ChooseStep({ m, preset }: { m: Migration; preset: MigrationPrese
         )}
 
         {scanning && (
-          <div className="flex flex-col gap-3 rounded-2xl border p-4" data-testid="migration-scanning">
+          <div className="flex flex-col gap-3 border-y border-hairline py-4" data-testid="migration-scanning">
             <p role="status" aria-live="polite" className="flex items-center gap-2 text-body font-medium">
               <ScanSearchIcon className="size-4 text-faint" />
               {desk ? <Trans>Listing the tickets…</Trans> : <Trans>Scanning the headers…</Trans>}
@@ -288,7 +282,8 @@ export function ChooseStep({ m, preset }: { m: Migration; preset: MigrationPrese
         <div className="flex flex-wrap items-center gap-3">
           {(!ready || changed) && (
             <Button
-              size="lg"
+              variant="ink"
+              size="bar"
               onClick={() => scan.mutate()}
               disabled={scanning || scan.isPending || (!canEdit && !m.actions.includes("scan")) || selected.size === 0}
               data-testid="migration-scan"
@@ -298,8 +293,8 @@ export function ChooseStep({ m, preset }: { m: Migration; preset: MigrationPrese
           )}
           {(ready || scanning) && !changed && (
             <Button
-              size="lg"
-              variant={ready ? "default" : "outline"}
+              size="bar"
+              variant={ready ? "ink" : "line"}
               render={<Link to={`/migrations/${m.id}/map`} />}
               data-testid="migration-choose-continue"
             >

@@ -18,12 +18,13 @@ import { useState } from "react"
 import { Link, useSearchParams } from "react-router"
 
 import { ErrorLine, toast } from "@/components/common"
+import { SaveBarProvider, useSaveBarEntry } from "@/components/common/SaveBar"
 import { InitialsAvatar, useAuthorName } from "@/components/common/DiscussionAuthor"
 import { OverflowTabs } from "@/components/common/OverflowTabs"
 import { formatRelative, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Switch } from "@/components/ui/switch"
 import { AccountLayout, Unreachable, usePersonLocale } from "@/features/account/AccountLayout"
 import {
@@ -39,10 +40,12 @@ import { DeleteAccountButton } from "@/features/auth/DeleteAccountButton"
 import { AuthLayout } from "@/features/auth/AuthLayout"
 import { SignInForm } from "@/features/auth/SignInForm"
 import { pageLabel } from "@/features/docs/PageContext"
-import { Card, EmptyRow, Field, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, Field, Section, ToggleRow } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
 import type { ReaderAccount, ReaderDiscussion, ReaderNotification } from "@/lib/api"
 import { useMe, useSignOut } from "@/lib/session"
 import { cn } from "@/lib/utils"
+import { DetailTitle } from "@/components/common/DetailLayout"
 
 type Tab = "notifications" | "discussions" | "following" | "settings"
 
@@ -56,7 +59,7 @@ function LoadMore({
   if (!list.hasNextPage) return null
   return (
     <div className="flex justify-center border-t p-2">
-      <Button variant="ghost" size="sm" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
+      <Button variant="plain" size="bar" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
         <Trans>Load more</Trans>
       </Button>
     </div>
@@ -76,14 +79,14 @@ function NotificationRow({ n, onOpen }: { n: ReaderNotification; onOpen: () => v
         target="_blank"
         rel="noreferrer"
         onClick={onOpen}
-        className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted"
+        className="flex items-start gap-3 py-3 transition-colors hover:bg-row-hover"
         data-testid="account-notification"
         data-unread={unread || undefined}
       >
         <span
           className={cn(
             "mt-0.5 grid size-8 shrink-0 place-items-center rounded-full",
-            n.kind === "answer" ? "bg-success/10 text-success" : "bg-muted text-muted-foreground"
+            n.kind === "answer" ? "bg-ok-wash text-ok" : "bg-raise text-muted-foreground"
           )}
         >
           {n.kind === "answer" ? <CircleCheckIcon className="size-4" /> : <ReplyIcon className="size-4" />}
@@ -131,30 +134,32 @@ function Notifications() {
             <Switch checked={unreadOnly} onCheckedChange={setUnreadOnly} aria-label={t`Unread only`} />
             <Trans>Unread only</Trans>
           </label>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => read.mutate(undefined, { onSuccess: () => toast(t`All marked as read`) })}
-            disabled={unread === 0 || read.isPending}
-            data-testid="account-read-all"
-          >
-            <CheckCheckIcon />
-            <Trans>Mark all as read</Trans>
-          </Button>
+          {unread > 0 && (
+            <Button
+              variant="plain"
+              size="bar"
+              onClick={() => read.mutate(undefined, { onSuccess: () => toast(t`All marked as read`) })}
+              disabled={read.isPending}
+              data-testid="account-read-all"
+            >
+              <CheckCheckIcon />
+              <Trans>Mark all as read</Trans>
+            </Button>
+          )}
         </span>
       }
     >
       <Card flush data-testid="account-notifications">
         {list.isPending ? (
-          <Skeleton className="m-4 h-12" />
+          <ListSkeleton rows={2} />
         ) : list.error ? (
-          <ErrorLine error={list.error} className="p-4" />
+          <ErrorLine error={list.error} />
         ) : items.length === 0 ? (
           <EmptyRow>
             {unreadOnly ? <Trans>Nothing unread.</Trans> : <Trans>No notifications in the last 90 days.</Trans>}
           </EmptyRow>
         ) : (
-          <ul className="divide-y">
+          <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
             {items.map((n) => (
               <NotificationRow key={n.id} n={n} onOpen={() => !n.read_at && read.mutate([n.id])} />
             ))}
@@ -172,9 +177,9 @@ function StateIcon({ d }: { d: ReaderDiscussion }) {
     d.state === "hidden"
       ? [EyeOffIcon, "text-faint", t`Hidden by the team`]
       : d.state === "pending"
-        ? [HourglassIcon, "text-warning", t`Waiting for approval`]
+        ? [HourglassIcon, "text-warn", t`Waiting for approval`]
         : d.answered
-          ? [CircleCheckIcon, "text-success", t`Answered`]
+          ? [CircleCheckIcon, "text-ok", t`Answered`]
           : d.locked
             ? [LockIcon, "text-faint", t`Locked`]
             : [CircleDotIcon, "text-brand", t`Open`]
@@ -196,7 +201,7 @@ function DiscussionRow({ d, onUnfollow }: { d: ReaderDiscussion; onUnfollow?: ()
         href={threadOnPage(d.page, d.id)}
         target="_blank"
         rel="noreferrer"
-        className="flex min-w-0 flex-1 items-start gap-3 py-3 ps-4 pe-2 transition-colors hover:bg-muted"
+        className="flex min-w-0 flex-1 items-start gap-3 py-3 pe-2 transition-colors hover:bg-row-hover"
       >
         <StateIcon d={d} />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -210,7 +215,7 @@ function DiscussionRow({ d, onUnfollow }: { d: ReaderDiscussion; onUnfollow?: ()
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-caption text-faint">
             <span>{d.started ? <Trans>You started it</Trans> : <Trans>You replied</Trans>}</span>
             {d.state === "pending" && (
-              <span className="font-medium text-warning">
+              <span className="font-medium text-warn">
                 <Trans>Waiting for approval</Trans>
               </span>
             )}
@@ -232,7 +237,7 @@ function DiscussionRow({ d, onUnfollow }: { d: ReaderDiscussion; onUnfollow?: ()
         </span>
       </a>
       {onUnfollow && (
-        <Button variant="ghost" size="sm" onClick={onUnfollow} data-testid="account-unfollow">
+        <Button variant="plain" size="bar" onClick={onUnfollow} data-testid="account-unfollow">
           <BellOffIcon />
           <span className="phone:sr-only">
             <Trans>Unfollow</Trans>
@@ -261,9 +266,9 @@ function Discussions({ kind }: { kind: "discussions" | "following" }) {
     >
       <Card flush data-testid={`account-${kind}`}>
         {list.isPending ? (
-          <Skeleton className="m-4 h-12" />
+          <ListSkeleton rows={2} />
         ) : list.error ? (
-          <ErrorLine error={list.error} className="p-4" />
+          <ErrorLine error={list.error} />
         ) : items.length === 0 ? (
           <EmptyRow>
             {kind === "discussions" ? (
@@ -273,7 +278,7 @@ function Discussions({ kind }: { kind: "discussions" | "following" }) {
             )}
           </EmptyRow>
         ) : (
-          <ul className="divide-y">
+          <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
             {items.map((d) => (
               <DiscussionRow
                 key={d.id}
@@ -302,6 +307,7 @@ function Settings({ account }: { account: ReaderAccount }) {
   const update = useUpdateReaderAccount()
   const [name, setName] = useState(account.name)
   const changed = name.trim() !== account.name
+  const submit = useSaveBarEntry({ enabled: changed, pending: update.isPending })
   return (
     <div className="flex flex-col gap-8">
       <Section title={<Trans>Profile</Trans>}>
@@ -310,7 +316,7 @@ function Settings({ account }: { account: ReaderAccount }) {
             className="flex flex-col gap-4"
             onSubmit={(e) => {
               e.preventDefault()
-              update.mutate({ name: name.trim() }, { onSuccess: () => toast(t`Saved`) })
+              update.mutate({ name: name.trim() })
             }}
           >
             <Field
@@ -318,20 +324,15 @@ function Settings({ account }: { account: ReaderAccount }) {
               htmlFor="account-name"
               hint={<Trans>Shown on your posts in every documentation site. Without one you show as “Reader”.</Trans>}
             >
-              <div className="flex flex-wrap gap-2">
-                <Input
-                  id="account-name"
-                  value={name}
-                  maxLength={200}
-                  autoComplete="name"
-                  onChange={(e) => setName(e.target.value)}
-                  className="min-w-0 flex-1"
-                  data-testid="account-name"
-                />
-                <Button type="submit" disabled={!changed || update.isPending} data-testid="account-name-save">
-                  <Trans>Save</Trans>
-                </Button>
-              </div>
+              <Input
+                id="account-name"
+                value={name}
+                maxLength={200}
+                autoComplete="name"
+                onChange={(e) => setName(e.target.value)}
+                data-testid="account-name"
+              />
+              <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden data-testid="account-name-save" />
             </Field>
             <Field label={<Trans>Sign-in address</Trans>}>
               <p className="text-body break-words text-muted-foreground">{account.email}</p>
@@ -410,25 +411,25 @@ function AccountHome() {
   return (
     <AccountLayout>
       {account.isPending ? (
-        <Skeleton className="h-20 rounded-xl" />
+        <ListSkeleton rows={1} />
       ) : !a ? (
         <ErrorLine error={account.error} />
       ) : (
         <div className="flex flex-col gap-7" data-testid="account">
           <header className="flex flex-wrap items-center gap-4">
             <InitialsAvatar initials={a.initials} className="size-12 text-title" />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <h1 className="truncate text-page">{a.name || <Trans>Your account</Trans>}</h1>
+            <div className="flex min-w-40 flex-1 flex-col">
+              <DetailTitle value={a.name || t`Your account`} className="truncate" />
               <p className="truncate text-body text-muted-foreground">{a.email}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {a.member && (
-                <Button variant="outline" render={<Link to="/" />} data-testid="account-team-panel">
+                <Button size="bar" variant="line" render={<Link to="/" />} data-testid="account-team-panel">
                   <LayoutGridIcon />
                   <Trans>Team panel</Trans>
                 </Button>
               )}
-              <Button variant="ghost" onClick={() => void signOut()} data-testid="account-sign-out">
+              <Button size="bar" variant="plain" onClick={() => void signOut()} data-testid="account-sign-out">
                 <LogOutIcon />
                 <Trans>Sign out</Trans>
               </Button>
@@ -458,7 +459,11 @@ function AccountHome() {
           {tab === "notifications" && <Notifications />}
           {tab === "discussions" && <Discussions kind="discussions" />}
           {tab === "following" && <Discussions kind="following" />}
-          {tab === "settings" && <Settings key={a.person_id} account={a} />}
+          {tab === "settings" && (
+            <SaveBarProvider what={t`Profile`}>
+              <Settings key={a.person_id} account={a} />
+            </SaveBarProvider>
+          )}
         </div>
       )}
     </AccountLayout>

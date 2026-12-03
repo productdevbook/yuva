@@ -26,7 +26,7 @@ export const PERIODS: Period[] = [
   "year",
 ]
 
-export const DEFAULT_PERIOD: Period = "30d"
+const DEFAULT_PERIOD: Period = "30d"
 
 export const FILTER_DIMENSIONS: AnalyticsFilterDimension[] = [
   "page",
@@ -59,7 +59,7 @@ export const FILTER_DIMENSIONS: AnalyticsFilterDimension[] = [
 
 export const OPS: FilterOp[] = ["is", "is_not", "contains", "not_contains", "matches"]
 
-export const KPIS: Exclude<AnalyticsMetric, "revenue">[] = [
+const KPIS: Exclude<AnalyticsMetric, "revenue">[] = [
   "visitors",
   "visits",
   "pageviews",
@@ -68,7 +68,7 @@ export const KPIS: Exclude<AnalyticsMetric, "revenue">[] = [
   "visit_duration",
 ]
 
-export const HOURLY_METRICS: AnalyticsMetric[] = ["visitors", "visits", "pageviews", "events"]
+const HOURLY_METRICS: AnalyticsMetric[] = ["visitors", "visits", "pageviews", "events"]
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -83,12 +83,12 @@ function customRange(raw: string): { from: string; to: string } | null {
   return { from, to }
 }
 
-export function parseRange(raw: string | null): AnalyticsRange {
+function parseRange(raw: string | null): AnalyticsRange {
   if (raw && PERIODS.includes(raw as Period)) return { period: raw as Period }
   return (raw && customRange(raw)) || { period: DEFAULT_PERIOD }
 }
 
-export function parseCompare(raw: string | null): AnalyticsCompare | undefined {
+function parseCompare(raw: string | null): AnalyticsCompare | undefined {
   if (raw === "previous" || raw === "year") return { with: raw }
   const custom = raw && customRange(raw)
   return custom ? { with: "range", ...custom } : undefined
@@ -132,7 +132,7 @@ function sameTarget(a: AnalyticsFilter, b: AnalyticsFilter) {
   return a.dimension === b.dimension && (a.dimension !== "prop" || a.prop === b.prop)
 }
 
-export function rangeParam(range: AnalyticsRange) {
+function rangeParam(range: AnalyticsRange) {
   return range.period ?? `custom:${range.from},${range.to}`
 }
 
@@ -141,7 +141,7 @@ function today() {
   return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
 }
 
-export function isoDay(d: Date) {
+function isoDay(d: Date) {
   return d.toISOString().slice(0, 10)
 }
 
@@ -149,7 +149,7 @@ export function todayIso() {
   return isoDay(today())
 }
 
-export function rangeDays(range: AnalyticsRange): number {
+function rangeDays(range: AnalyticsRange): number {
   if (!range.period) {
     return Math.round((Date.parse(`${range.to}T00:00:00Z`) - Date.parse(`${range.from}T00:00:00Z`)) / 86_400_000) + 1
   }

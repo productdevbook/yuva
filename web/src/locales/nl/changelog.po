@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} item} other {{shownCount} items}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} van {total} items gepubliceerd"
@@ -41,7 +36,6 @@ msgstr "Einde van het adres"
 msgid "Agents may publish"
 msgstr "Agenten mogen publiceren"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Alle labels"
@@ -58,7 +52,7 @@ msgstr "Analytics-property"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Een andere changelog gebruikt dit adres, nu of eerder."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Elke status"
 
@@ -90,16 +84,11 @@ msgstr "Changelog"
 msgid "Changelogs"
 msgstr "Changelogs"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Changelogs ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Kies een afbeelding"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Filters wissen"
 
@@ -112,11 +101,6 @@ msgstr "Telt paginaweergaven van de changelog zonder cookies."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Changelog aanmaken"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Changelog maken ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Verwijdert de changelog met zijn items en vertalingen. Het openbare adre
 msgid "Description"
 msgstr "Beschrijving"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Details"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Concept"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Concepten"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Elk product heeft een changelog. Eigenaren en beheerders maken en publiceren die."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Items"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Items ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Opgelost"
 msgid "How it looks"
 msgstr "Zo ziet het eruit"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Zo ziet het eruit in {0}"
+msgid "How it looks in {name}"
+msgstr "Zo ziet het eruit in {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Het concept wordt verwijderd. De andere talen blijven."
 msgid "Keep mine"
 msgstr "Mijn versie houden"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Label"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Labels"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Taal"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Talen"
@@ -293,9 +270,9 @@ msgstr "Markeren als actueel"
 msgid "More"
 msgstr "Meer"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "bewegen"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Meer voor {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Nieuw"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nieuw bericht"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nieuw bericht"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nieuw bericht ({newKey})"
+msgid "No changelog yet"
+msgstr "Nog geen changelog"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Uit: agenten schrijven concepten en dienen ze in, eigenaren en beheerder
 msgid "Only owners and admins can do this."
 msgstr "Alleen eigenaren en beheerders kunnen dit doen."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "openen"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Origineel"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Afbeelding"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Voorbeeld"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Voorbeeld ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Voorbeeld ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Publiceren"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Publiceren ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Gepubliceerd"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Het ingeplande publiceren is mislukt."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Releasenotes die in je producten en op het web worden getoond"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Items doorzoeken…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "selecteren"
+msgid "Select all"
+msgstr "Alles selecteren"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Versturen via"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Instellingen"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Instellingen ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Iemand heeft deze vertaling opgeslagen terwijl je bewerkte."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Begin met een titel. De tekst schrijf je daarna, en hij blijft een concept tot hij wordt gepubliceerd."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Status"
@@ -680,10 +636,6 @@ msgstr "Opnieuw proberen"
 msgid "Unpublish"
 msgstr "Intrekken"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Intrekken ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Dit item intrekken?"
@@ -709,7 +661,10 @@ msgstr "Niet-opgeslagen wijzigingen"
 msgid "Unschedule"
 msgstr "Planning ongedaan maken"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Item zonder titel"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Weergave"
 msgid "View changelog"
 msgstr "Changelog bekijken"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Nieuw"
 

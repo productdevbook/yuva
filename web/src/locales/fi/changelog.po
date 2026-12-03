@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} merkintä} other {{shownCount} merkintää}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} / {total} merkintää julkaistu"
@@ -41,7 +36,6 @@ msgstr "Osoitteen loppuosa"
 msgid "Agents may publish"
 msgstr "Edustajat saavat julkaista"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Kaikki tunnisteet"
@@ -58,7 +52,7 @@ msgstr "Analytiikkakohde"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Toinen muutosloki käyttää tätä osoitetta tai on käyttänyt sitä aiemmin."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Mikä tahansa tila"
 
@@ -90,16 +84,11 @@ msgstr "Muutosloki"
 msgid "Changelogs"
 msgstr "Muutoslokit"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Muutoslokit ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Valitse kuva"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -112,11 +101,6 @@ msgstr "Laskee muutoslokin sivunäytöt ilman evästeitä."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Luo muutosloki"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Luo muutosloki ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Poistaa muutoslokin merkintöineen ja käännöksineen. Julkinen osoite 
 msgid "Description"
 msgstr "Kuvaus"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Tiedot"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Luonnos"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Luonnokset"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Jokaisella tuotteella on muutosloki. Omistajat ja ylläpitäjät luovat ja julkaisevat sen."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Merkinnät"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Merkinnät ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Korjattu"
 msgid "How it looks"
 msgstr "Miltä se näyttää"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Miltä se näyttää kohteessa {0}"
+msgid "How it looks in {name}"
+msgstr "Miltä se näyttää kohteessa {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Sen luonnos poistetaan. Muut kielet säilyvät."
 msgid "Keep mine"
 msgstr "Säilytä omani"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Tunniste"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Tunnisteet"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Kieli"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Kielet"
@@ -293,9 +270,9 @@ msgstr "Merkitse ajan tasalle"
 msgid "More"
 msgstr "Lisää"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "liiku"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Lisää kohteelle {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Uusi"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "uusi julkaisu"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Uusi julkaisu"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Uusi julkaisu ({newKey})"
+msgid "No changelog yet"
+msgstr "Ei vielä muutoslokia"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Pois: agentit kirjoittavat luonnoksia ja lähettävät ne eteenpäin, om
 msgid "Only owners and admins can do this."
 msgstr "Vain omistajat ja ylläpitäjät voivat tehdä tämän."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "avaa"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Alkuperäinen"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Kuva"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Esikatselu"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Esikatselu ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Esikatsele ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Julkaise"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Julkaise ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Julkaistu"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Ajastettu julkaisu epäonnistui."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Julkaisutiedot, jotka näytetään tuotteissasi ja verkossa"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Hae merkinnöistä…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "valitse"
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Lähetä kautta"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Asetukset"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Asetukset ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Joku tallensi tämän käännöksen muokatessasi."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Aloita otsikolla. Kirjoitat tekstin seuraavaksi, ja se pysyy luonnoksena, kunnes se julkaistaan."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Tila"
@@ -680,10 +636,6 @@ msgstr "Yritä uudelleen"
 msgid "Unpublish"
 msgstr "Poista julkaisusta"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Poista julkaisusta ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Poistetaanko tämä merkintä julkaisusta?"
@@ -709,7 +661,10 @@ msgstr "Tallentamattomat muutokset"
 msgid "Unschedule"
 msgstr "Peruuta ajastus"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Nimetön merkintä"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Näytä"
 msgid "View changelog"
 msgstr "Näytä muutosloki"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Uutta"
 

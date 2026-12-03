@@ -4,13 +4,13 @@ import { GlobeIcon, InboxIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { RadioChoices } from "@/components/common/RadioChoices"
 import { SecretCard } from "@/components/common/SecretCard"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import {
   DEFAULT_EVENTS,
   EventPicker,
@@ -76,7 +76,8 @@ export function WebhookForm({
     onError: (err) => setProblem(urlProblem(err)),
   })
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>New webhook endpoint</Trans>}
       description={<Trans>Yuva sends a signed POST request with a JSON body for every event you pick.</Trans>}
       submit={<Trans>Add endpoint</Trans>}
@@ -96,12 +97,12 @@ export function WebhookForm({
         error={shownProblem && <UrlProblem problem={shownProblem} />}
       >
         <Input
+          variant="code"
           id="webhook-url"
           type="url"
           autoFocus
           required
           maxLength={2000}
-          className="font-mono text-caption"
           value={url}
           placeholder="https://api.example.com/yuva/webhook"
           onChange={(e) => {
@@ -177,12 +178,12 @@ export function WebhookForm({
           onIncludeNotes={setIncludeNotes}
         />
         {chosen.length === 0 && (
-          <p role="alert" className="text-small text-destructive">
+          <p role="alert" className="text-small text-bad">
             <Trans>Pick at least one event.</Trans>
           </p>
         )}
       </div>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -197,10 +198,10 @@ export function WebhookSecret({ created, onDone }: { created: CreatedEndpoint; o
       testId="webhook-created"
       actions={
         <>
-          <Button onClick={onDone} data-testid="webhook-created-done">
+          <Button size="bar" variant="ink" onClick={onDone} data-testid="webhook-created-done">
             <Trans>Done</Trans>
           </Button>
-          <Button variant="outline" render={<Link to={`/settings/webhooks/${created.id}`} />}>
+          <Button size="bar" variant="line" render={<Link to={`/settings/webhooks/${created.id}`} />}>
             <Trans>Open the endpoint</Trans>
           </Button>
         </>

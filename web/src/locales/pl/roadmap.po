@@ -16,10 +16,6 @@ msgstr "{inboxName} nie ma kanału czatu internetowego. Najpierw dodaj jeden, bo
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# opinia} few {# opinie} many {# opinii} other {# opinii}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# pomysł} few {# pomysły} many {# pomysłów} other {# pomysłu}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "Czeka na zatwierdzenie: {pending}"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Zlicza wyświetlenia stron tablicy publicznej bez plików cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Utwórz tablicę"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Utwórz tablicę ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Wpisy wszystkich są publikowane od razu, z wyjątkiem wpisów autorów 
 msgid "Feedback"
 msgstr "Opinie"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Od"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Dobre wieści: „{title}” zostało wdrożone. Dziękujemy za zgłoszenie."
@@ -203,10 +197,6 @@ msgstr "Pomysł"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Pomysł utworzony"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Pomysły, na które głosują twoi klienci, wraz z opiniami, które za nimi stoją"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Ustaw jako prywatną"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Ustaw jako prywatną ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Ustaw jako publiczną"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Ustaw jako publiczną ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nazwa"
 msgid "New idea"
 msgstr "Nowy pomysł"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Nowy pomysł ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Nowy pomysł z tej opinii"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Żadna tablica nie jest jeszcze publiczna. Upublicznij jedną w Ustawieniach."
+msgid "No board yet"
+msgstr "Brak tablicy"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Użyj od 3 do 48 liter, cyfr i myślników wewnątrz."
 msgid "View board"
 msgstr "Zobacz tablicę"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Widoczność"

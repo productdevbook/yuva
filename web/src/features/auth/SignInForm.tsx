@@ -140,7 +140,7 @@ export function SignInForm({
               />
             </div>
             <ErrorLine error={request.error} className={alert} />
-            <Button type="submit" disabled={request.isPending} size="lg" data-testid="sign-in-send">
+            <Button variant="ink" type="submit" disabled={request.isPending} size="lg" data-testid="sign-in-send">
               <MailIcon />
               <Trans>Send me a code</Trans>
             </Button>
@@ -148,7 +148,7 @@ export function SignInForm({
           <AuthDivider>
             <Trans>or</Trans>
           </AuthDivider>
-          <Button variant="outline" onClick={() => passkey.mutate()} disabled={passkey.isPending} size="lg">
+          <Button variant="line" onClick={() => passkey.mutate()} disabled={passkey.isPending} size="lg">
             <KeyRoundIcon />
             <Trans>Sign in with a passkey</Trans>
           </Button>
@@ -161,7 +161,13 @@ export function SignInForm({
         </div>
       ) : step === "sso" && sso ? (
         <div className="flex flex-col gap-4">
-          <Button size="lg" onClick={() => window.location.assign(sso.url)} autoFocus data-testid="sign-in-sso">
+          <Button
+            variant="ink"
+            size="lg"
+            onClick={() => window.location.assign(sso.url)}
+            autoFocus
+            data-testid="sign-in-sso"
+          >
             <BuildingIcon />
             <Trans>Continue with your organisation's sign-in</Trans>
           </Button>
@@ -171,11 +177,11 @@ export function SignInForm({
             </p>
           )}
           <ErrorLine error={request.error} className={alert} />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               className="-ms-3"
               onClick={() => {
                 setStep("email")
@@ -188,8 +194,8 @@ export function SignInForm({
             </Button>
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               className="-me-3"
               disabled={request.isPending}
               onClick={() => request.mutate()}
@@ -211,6 +217,8 @@ export function SignInForm({
               <Trans>Code</Trans>
             </Label>
             <Input
+              variant="mono"
+              size="xl"
               id="code"
               inputMode="numeric"
               autoComplete="one-time-code"
@@ -220,7 +228,7 @@ export function SignInForm({
               autoFocus
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-              className="h-13 rounded-md text-center font-mono text-title tracking-[0.5em] md:text-title"
+              className="text-center tracking-code"
               data-testid="sign-in-code"
             />
           </div>
@@ -230,14 +238,14 @@ export function SignInForm({
             </p>
           )}
           <ErrorLine error={request.error} className={alert} />
-          <Button type="submit" disabled={verify.isPending || code.length !== 6} size="lg">
+          <Button variant="ink" type="submit" disabled={verify.isPending || code.length !== 6} size="lg">
             <Trans>Sign in</Trans>
           </Button>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               className="-ms-3"
               onClick={() => {
                 setStep("email")
@@ -252,8 +260,8 @@ export function SignInForm({
             </Button>
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               className="-me-3"
               disabled={request.isPending}
               onClick={() => request.mutate()}

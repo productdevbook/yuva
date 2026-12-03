@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pl\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} wpis} few {{shownCount} wpisy} many {{shownCount} wpisów} other {{shownCount} wpisu}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "Opublikowane wpisy: {published} z {total}"
@@ -41,7 +36,6 @@ msgstr "Końcówka adresu"
 msgid "Agents may publish"
 msgstr "Agenci mogą publikować"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Wszystkie etykiety"
@@ -58,7 +52,7 @@ msgstr "Właściwość analityczna"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Inny dziennik zmian używa tego adresu teraz lub używał go wcześniej."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Dowolny stan"
 
@@ -90,16 +84,11 @@ msgstr "Dziennik zmian"
 msgid "Changelogs"
 msgstr "Dzienniki zmian"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Dzienniki zmian ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Wybierz obraz"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Wyczyść filtry"
 
@@ -112,11 +101,6 @@ msgstr "Liczy wyświetlenia stron dziennika zmian bez plików cookie."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Utwórz dziennik zmian"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Utwórz dziennik zmian ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Usuwa dziennik zmian razem z wpisami i tłumaczeniami. Publiczny adres p
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Szczegóły"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Wersja robocza"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Wersje robocze"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Każdy produkt ma dziennik zmian. Właściciele i administratorzy tworzą go i publikują."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Wpisy"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Wpisy ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Naprawiono"
 msgid "How it looks"
 msgstr "Jak to wygląda"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Jak to wygląda w {0}"
+msgid "How it looks in {name}"
+msgstr "Jak to wygląda w {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Jego wersja robocza zostaje usunięta. Pozostałe języki zostają."
 msgid "Keep mine"
 msgstr "Zachowaj moją"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etykieta"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etykiety"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Język"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Języki"
@@ -293,9 +270,9 @@ msgstr "Oznacz jako aktualne"
 msgid "More"
 msgstr "Więcej"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "przechodzenie"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Więcej dla „{name}”"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Nowe"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nowy wpis"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nowy wpis"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nowy wpis ({newKey})"
+msgid "No changelog yet"
+msgstr "Brak dziennika zmian"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Wyłączone: agenci piszą wersje robocze i je przekazują, a właścici
 msgid "Only owners and admins can do this."
 msgstr "Tylko właściciele i administratorzy mogą to zrobić."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "otwórz"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Oryginał"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Obraz"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Podgląd"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Podgląd ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Podgląd ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Opublikuj"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Opublikuj ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Opublikowana"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Zaplanowana publikacja się nie powiodła."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Informacje o wydaniach pokazywane w twoich produktach i w sieci"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Szukaj we wpisach…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "zaznacz"
+msgid "Select all"
+msgstr "Zaznacz wszystko"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Wyślij przez"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Ustawienia"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Ustawienia ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Ktoś zapisał to tłumaczenie, gdy je edytowałeś."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Zacznij od tytułu. Tekst napiszesz później i pozostanie wersją roboczą do czasu publikacji."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Stan"
@@ -680,10 +636,6 @@ msgstr "Spróbuj ponownie"
 msgid "Unpublish"
 msgstr "Cofnij publikację"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Cofnij publikację ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Wycofać ten wpis?"
@@ -709,7 +661,10 @@ msgstr "Niezapisane zmiany"
 msgid "Unschedule"
 msgstr "Anuluj zaplanowanie"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Wpis bez tytułu"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Widok"
 msgid "View changelog"
 msgstr "Zobacz dziennik zmian"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Nowości"
 

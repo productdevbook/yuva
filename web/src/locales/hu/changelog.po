@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} bejegyzés} other {{shownCount} bejegyzés}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{total} bejegyzésből {published} van közzétéve"
@@ -41,7 +36,6 @@ msgstr "A cím vége"
 msgid "Agents may publish"
 msgstr "Az ügynökök közzétehetnek"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Minden címke"
@@ -58,7 +52,7 @@ msgstr "Analitikai tulajdonság"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Egy másik változásnapló használja ezt a címet most vagy korábban."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Bármely állapot"
 
@@ -90,16 +84,11 @@ msgstr "Változásnapló"
 msgid "Changelogs"
 msgstr "Változásnaplók"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Változásnaplók ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Kép kiválasztása"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Szűrők törlése"
 
@@ -112,11 +101,6 @@ msgstr "Sütik nélkül számolja a változásnapló oldalmegtekintéseit."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Változásnapló létrehozása"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Változásnapló létrehozása ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Törli a változásnaplót a bejegyzéseivel és fordításaival együtt
 msgid "Description"
 msgstr "Leírás"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Részletek"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Piszkozat"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Piszkozatok"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Minden termékhez tartozik egy változásnapló. A tulajdonosok és az adminisztrátorok hozzák létre és teszik közzé."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Bejegyzések"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Bejegyzések ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Javítva"
 msgid "How it looks"
 msgstr "Így néz ki"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Így néz ki itt: {0}"
+msgid "How it looks in {name}"
+msgstr "Így néz ki itt: {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "A piszkozata törlődik. A többi nyelv megmarad."
 msgid "Keep mine"
 msgstr "Az enyém marad"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Címke"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Címkék"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Nyelv"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Nyelvek"
@@ -293,9 +270,9 @@ msgstr "Megjelölés naprakészként"
 msgid "More"
 msgstr "Továbbiak"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "mozgás"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Továbbiak ehhez: {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Új"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "új bejegyzés"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Új bejegyzés"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Új bejegyzés ({newKey})"
+msgid "No changelog yet"
+msgstr "Még nincs változásnapló"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Ki: az ügynökök piszkozatot írnak és beküldik, a tulajdonosok és 
 msgid "Only owners and admins can do this."
 msgstr "Ezt csak tulajdonosok és adminisztrátorok tehetik meg."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "megnyitás"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Eredeti"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Kép"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Előnézet"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Előnézet ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Előnézet ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Közzététel"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Közzététel ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Közzétéve"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Az ütemezett közzététel nem sikerült."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "A termékeidben és a weben megjelenő kiadási megjegyzések"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Keresés a bejegyzésekben…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "kijelölés"
+msgid "Select all"
+msgstr "Összes kijelölése"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Küldés ezen keresztül"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Beállítások"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Beállítások ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Valaki elmentette ezt a fordítást, miközben szerkesztette."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Kezdje egy címmel. A szöveget utána írja meg, és piszkozat marad, amíg közzé nem teszik."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Állapot"
@@ -680,10 +636,6 @@ msgstr "Próbáld újra"
 msgid "Unpublish"
 msgstr "Visszavonás"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Visszavonás ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Visszavonod ezt a bejegyzést?"
@@ -709,7 +661,10 @@ msgstr "Nem mentett módosítások"
 msgid "Unschedule"
 msgstr "Ütemezés törlése"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Cím nélküli bejegyzés"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Megtekintés"
 msgid "View changelog"
 msgstr "A változásnapló megtekintése"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Újdonságok"
 

@@ -2,13 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { ErrorLine } from "@/components/common"
 import { ChipMulti } from "@/components/common/ChipMulti"
 import { useEnumText } from "@/components/common/text"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
-import { ChoiceSelect, Field, ToggleRow } from "@/features/settings/ui"
+import { ChoiceSelect, Field, ToggleRow } from "@/components/common/FormParts"
 import {
   api,
   unwrap,
@@ -171,7 +171,8 @@ export function PolicyForm({ policy, onClose }: { policy: SlaPolicy | null; onCl
   })
 
   return (
-    <FormCard
+    <FormPage
+      inline
       title={policy ? <Trans>Edit policy</Trans> : <Trans>New policy</Trans>}
       submit={policy ? <Trans>Save</Trans> : <Trans>Create policy</Trans>}
       ready={!(save.isPending || !valid || !changed)}
@@ -193,7 +194,7 @@ export function PolicyForm({ policy, onClose }: { policy: SlaPolicy | null; onCl
       <ToggleRow title={<Trans>Enabled</Trans>} hint={<Trans>A policy that is off applies to nothing.</Trans>}>
         <Switch checked={enabled} onCheckedChange={setEnabled} aria-label={t`Enabled`} data-testid="sla-enabled" />
       </ToggleRow>
-      <fieldset className="flex flex-col gap-4 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-4 border-y border-hairline py-4">
         <legend className="px-1 text-small font-medium text-muted-foreground">
           <Trans>Applies to</Trans>
         </legend>
@@ -237,7 +238,7 @@ export function PolicyForm({ policy, onClose }: { policy: SlaPolicy | null; onCl
           />
         </Field>
       </fieldset>
-      <fieldset className="flex flex-col gap-4 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-4 border-y border-hairline py-4">
         <legend className="px-1 text-small font-medium text-muted-foreground">
           <Trans>Targets</Trans>
         </legend>
@@ -287,6 +288,6 @@ export function PolicyForm({ policy, onClose }: { policy: SlaPolicy | null; onCl
         </Field>
       </fieldset>
       <ErrorLine error={save.error} />
-    </FormCard>
+    </FormPage>
   )
 }

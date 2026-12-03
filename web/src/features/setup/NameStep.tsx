@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { languageName } from "@/features/contact/ContactDetails"
 import { LANGS } from "@/features/settings/inboxes/InboxPage"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { MailboxOwnerChoice } from "@/components/common/MailboxOwnerChoice"
 import { PurposeChoice } from "@/components/common/PurposeChoice"
 import { useInboxDraft, useLeaveSetup } from "@/features/setup/draft"
@@ -62,6 +62,7 @@ export function NameStep({ kind, mail: forMail }: { kind?: SetupKind; mail?: boo
       >
         <Field label={<Trans>Product name</Trans>} htmlFor="setup-name">
           <Input
+            size="xl"
             id="setup-name"
             autoFocus
             required
@@ -69,7 +70,6 @@ export function NameStep({ kind, mail: forMail }: { kind?: SetupKind; mail?: boo
             onChange={(e) => patch({ name: e.target.value })}
             maxLength={200}
             placeholder={t`For example Fieldnote`}
-            className="h-12 rounded-xl px-3.5 text-title md:text-title"
             data-testid="setup-name"
           />
         </Field>
@@ -99,9 +99,9 @@ export function NameStep({ kind, mail: forMail }: { kind?: SetupKind; mail?: boo
           </Field>
           <Field label={<Trans>Time zone</Trans>} htmlFor="setup-zone" hint={<Trans>For business hours</Trans>}>
             <Input
+              size="lg"
               id="setup-zone"
               list="setup-zones"
-              className="h-10 rounded-xl"
               value={zone}
               onChange={(e) => patch({ zone: e.target.value })}
             />
@@ -113,8 +113,9 @@ export function NameStep({ kind, mail: forMail }: { kind?: SetupKind; mail?: boo
           </Field>
         </div>
         <Button
+          variant="ink"
           type="submit"
-          size="lg"
+          size="bar"
           disabled={!name.trim() || pending}
           className="self-start"
           data-testid="setup-name-continue"

@@ -7,7 +7,7 @@ import { CodeBlock, Notice, Segmented } from "@/components/common"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { listLink, useInboxChannels } from "@/features/broadcasts/queries"
-import { Card, Field, Section } from "@/features/settings/ui"
+import { Card, Field, Section } from "@/components/common/FormParts"
 import type { MailingList } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
@@ -15,7 +15,7 @@ type Stack = "html" | "react" | "nuxt" | "shadcn" | "api"
 
 const STACKS: Stack[] = ["html", "react", "nuxt", "shadcn", "api"]
 
-export function subscribeLines(stack: Stack, server: string, key: string, listId: string, nameRequired: boolean) {
+function subscribeLines(stack: Stack, server: string, key: string, listId: string, nameRequired: boolean) {
   const name = nameRequired ? [`  name="required"`] : []
   if (stack === "react") {
     return [

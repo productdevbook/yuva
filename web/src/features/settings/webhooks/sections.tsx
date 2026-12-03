@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { PageSection } from "@/features/settings/channels/sections"
-import { Card, Field, FormActions, FormCard, ToggleRow } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, FormActions, ToggleRow } from "@/components/common/FormParts"
 import { EventPicker, sortedEvents, UrlProblem, urlProblem, validUrl } from "@/features/settings/webhooks/events"
 import { useSetEndpoint } from "@/features/settings/webhooks/queries"
 import { SignatureHint } from "@/features/settings/webhooks/SignatureHint"
@@ -43,7 +44,7 @@ export function EndpointSection({ e }: { e: WebhookEndpoint }) {
   const invalid = url.trim() !== e.url && !validUrl(url)
   return (
     <PageSection id="endpoint" title={<Trans>Endpoint</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           !invalid &&
           patch.mutate(
@@ -71,6 +72,7 @@ export function EndpointSection({ e }: { e: WebhookEndpoint }) {
           error={bad ? <UrlProblem problem={bad} /> : invalid ? <UrlProblem problem="invalid" /> : undefined}
         >
           <Input
+            variant="code"
             id="webhook-url"
             type="url"
             required
@@ -82,7 +84,6 @@ export function EndpointSection({ e }: { e: WebhookEndpoint }) {
               setUrl(ev.target.value)
             }}
             aria-invalid={!!bad || invalid || undefined}
-            className="font-mono text-caption"
             data-testid="webhook-url-input"
           />
         </Field>
@@ -100,7 +101,7 @@ export function EndpointSection({ e }: { e: WebhookEndpoint }) {
         <Field label={<Trans>Product</Trans>} hint={<Trans>The product cannot be changed later.</Trans>}>
           <p className="text-body">{inbox ? inbox.name : <Trans>All products</Trans>}</p>
         </Field>
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -113,7 +114,7 @@ export function EventsSection({ e }: { e: WebhookEndpoint }) {
   const dirty = events.join() !== sortedEvents(e.events).join() || notes !== e.include_notes
   return (
     <PageSection id="events" title={<Trans>Events</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           patch.mutate(
             { events, include_notes: notes },
@@ -147,11 +148,11 @@ export function EventsSection({ e }: { e: WebhookEndpoint }) {
           }}
         />
         {events.length === 0 && (
-          <p role="alert" className="text-small text-destructive">
+          <p role="alert" className="text-small text-bad">
             <Trans>Pick at least one event.</Trans>
           </p>
         )}
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -183,7 +184,7 @@ export function SendingSection({ e }: { e: WebhookEndpoint }) {
   const failingSince = e.failing_since ? formatDateTime(e.failing_since, i18n.locale) : ""
   return (
     <PageSection id="sending" title={<Trans>Sending</Trans>}>
-      <Card>
+      <SettingsGroup>
         {e.enabled && e.failing_since && (
           <Notice tone="warning" data-testid="webhook-failing">
             <p>
@@ -203,7 +204,7 @@ export function SendingSection({ e }: { e: WebhookEndpoint }) {
           />
         </ToggleRow>
         <ErrorLine error={patch.error} className="text-caption" />
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -225,14 +226,14 @@ export function SecretSection({ e }: { e: WebhookEndpoint }) {
     : null
   return (
     <PageSection id="secret" title={<Trans>Signing secret</Trans>}>
-      <Card>
+      <SettingsGroup>
         <div className="flex flex-wrap items-center gap-3">
           <p className="min-w-0 flex-1 text-body text-muted-foreground">
             <Trans>The secret is shown once, when it is made. Rotate it to get a new one.</Trans>
           </p>
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             disabled={rotate.isPending}
             data-testid="webhook-rotate"
             onClick={() =>
@@ -259,7 +260,7 @@ export function SecretSection({ e }: { e: WebhookEndpoint }) {
         )}
         <SignatureHint />
         <ErrorLine error={rotate.error} className="text-caption" />
-      </Card>
+      </SettingsGroup>
       <SecretDialog
         secret={secret}
         title={<Trans>New signing secret</Trans>}
@@ -290,14 +291,14 @@ export function RemoveSection({ e }: { e: WebhookEndpoint }) {
   })
   return (
     <PageSection id="remove" title={<Trans>Remove</Trans>}>
-      <Card tone="danger">
+      <SettingsGroup tone="danger">
         <div className="flex flex-wrap items-center gap-3">
           <p className="min-w-0 flex-1 text-body text-muted-foreground">
             <Trans>Pending deliveries are dropped with it.</Trans>
           </p>
           <Button
-            variant="destructive"
-            size="sm"
+            variant="line-bad"
+            size="bar"
             disabled={remove.isPending}
             data-testid="webhook-remove"
             onClick={() =>
@@ -313,7 +314,7 @@ export function RemoveSection({ e }: { e: WebhookEndpoint }) {
           </Button>
         </div>
         <ErrorLine error={remove.error} className="text-caption" />
-      </Card>
+      </SettingsGroup>
       {confirmDialog}
     </PageSection>
   )

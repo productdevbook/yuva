@@ -32,7 +32,7 @@ export function TypingCollision({
       data-testid="collision"
       data-typing={typing}
     >
-      <PersonAvatar name={full} className="size-6 shrink-0 bg-mate text-[10px] text-white" />
+      <PersonAvatar name={full} className="size-6 shrink-0 bg-mate text-mini text-white" />
       <span className="min-w-0 flex-1 truncate">
         <b className="font-semibold text-foreground">
           {typing ? <Trans>{name} is typing a reply too.</Trans> : <Trans>{name} is looking at this too.</Trans>}
@@ -61,7 +61,7 @@ export function Beaten({ name: full }: { name: string }) {
   const name = firstName(full)
   return (
     <div role="status" className={cn(line, "bg-subtle")} data-testid="beaten">
-      <PersonAvatar name={full} className="size-6 shrink-0 bg-mate text-[10px] text-white" />
+      <PersonAvatar name={full} className="size-6 shrink-0 bg-mate text-mini text-white" />
       <span className="min-w-0 flex-1">
         <b className="font-semibold text-foreground">
           <Trans>{name} replied before you.</Trans>

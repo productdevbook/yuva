@@ -1,13 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Trash2Icon } from "lucide-react"
+import { FingerprintIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, Row, Rows, RowText, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows, RowText, Section } from "@/components/common/FormParts"
 import { api, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { passkeysSupported, registerPasskey } from "@/lib/passkey"
@@ -43,7 +45,7 @@ export function Passkeys() {
       title={<Trans>Passkeys</Trans>}
       description={<Trans>Sign in with your device's fingerprint, face or screen lock instead of a code.</Trans>}
     >
-      <Card
+      <SettingsGroup
         flush
         footer={
           supported ? (
@@ -62,7 +64,7 @@ export function Passkeys() {
                 aria-label={t`Passkey name`}
                 className="sm:max-w-64"
               />
-              <Button type="submit" variant="outline" disabled={add.isPending}>
+              <Button size="bar" type="submit" variant="line" disabled={add.isPending}>
                 <Trans>Add a passkey</Trans>
               </Button>
             </form>
@@ -93,8 +95,8 @@ export function Passkeys() {
                     }
                   />
                   <Button
-                    variant="ghost"
-                    size="icon-sm"
+                    variant="plain"
+                    size="icon-bar"
                     aria-label={t`Remove ${p.name}`}
                     onClick={() =>
                       confirm({
@@ -118,18 +120,22 @@ export function Passkeys() {
           </Rows>
         ) : (
           list.data && (
-            <p className="px-5 py-4 text-body text-muted-foreground">
-              <Trans>You have no passkeys yet.</Trans>
-            </p>
+            <EmptyView
+              icon={<FingerprintIcon aria-hidden className="size-6 text-faint" />}
+              title={<Trans>No passkeys yet</Trans>}
+              text={<Trans>Name one below, then confirm it on this device.</Trans>}
+              className="p-6"
+              testId="passkeys-empty"
+            />
           )
         )}
         {add.error && (
-          <p role="alert" className="px-5 pb-4 text-body text-destructive">
+          <p role="alert" className="pb-4 text-body text-bad">
             <Trans>The passkey was not added. Try again.</Trans>
           </p>
         )}
-        <ErrorLine error={remove.error} className="px-5 pb-4" />
-      </Card>
+        <ErrorLine error={remove.error} className="pb-4" />
+      </SettingsGroup>
       {confirmDialog}
     </Section>
   )

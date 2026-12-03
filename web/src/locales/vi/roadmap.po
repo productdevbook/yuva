@@ -16,10 +16,6 @@ msgstr "{inboxName} chưa có kênh chat web. Hãy thêm một kênh trước, v
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, other {# phản hồi}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {# ý tưởng}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} đang chờ duyệt"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Đếm lượt xem trang của bảng công khai mà không dùng cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Tạo bảng"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Tạo bảng ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Bài đăng của mọi người được đăng ngay, trừ bài của 
 msgid "Feedback"
 msgstr "Phản hồi"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Từ"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Tin vui: “{title}” đã được phát hành. Cảm ơn bạn đã đề xuất."
@@ -203,10 +197,6 @@ msgstr "Ý tưởng"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Đã tạo ý tưởng"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ý tưởng khách hàng bình chọn, cùng phản hồi đằng sau chúng"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Đặt riêng tư"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Đặt riêng tư ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Công khai"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Công khai ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Tên"
 msgid "New idea"
 msgstr "Ý tưởng mới"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Ý tưởng mới ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Ý tưởng mới từ phản hồi này"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Chưa có bảng nào công khai. Hãy đặt một bảng ở chế độ công khai trong Cài đặt."
+msgid "No board yet"
+msgstr "Chưa có bảng"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Dùng 3 đến 48 chữ cái, chữ số và dấu gạch ngang ở gi�
 msgid "View board"
 msgstr "Xem bảng"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Chế độ hiển thị"

@@ -1,8 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
-  AlertCircleIcon,
   ExternalLinkIcon,
-  FileTextIcon,
   HourglassIcon,
   MessageSquareTextIcon,
   MessagesSquareIcon,
@@ -12,9 +10,15 @@ import {
 import { useEffect, useRef } from "react"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 
-import { ContactAvatar, Dot, ErrorLine, InboxMark } from "@/components/common"
-import { PaneBack } from "@/components/common/Column"
+import { ContactAvatar, Dot, ErrorLine, InboxMark, Stat, Stats } from "@/components/common"
 import { DailyChart, zeroFill } from "@/components/common/DailyChart"
+import { DetailLayout, DetailTitle } from "@/components/common/DetailLayout"
+import { EmptyRow, EmptyView } from "@/components/common/EmptyView"
+import { ListDetail } from "@/components/common/ListDetail"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
+import { ToneChip } from "@/components/common/ToneChip"
 import { DISCUSSION_KEYS } from "@/components/common/ShortcutSheet"
 import { formatShort, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
@@ -35,9 +39,8 @@ import {
 } from "@/features/docs/queries"
 import { usePickedSite } from "@/features/docs/Toolbar"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { look } from "@/features/inbox/PageFrame"
 import { useConversations } from "@/features/inbox/queries"
-import { Card, EmptyRow, Section } from "@/features/settings/ui"
+import { Card, Section } from "@/components/common/FormParts"
 import type { AnalyticsFilter, ConversationListItem, DocsPage, DocsPageDay } from "@/lib/api"
 import type { DocsDays } from "@/lib/keys"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -48,7 +51,7 @@ import { useInboxes } from "@/lib/workspace"
 
 export const GUIDE_URL = "https://github.com/productdevbook/yuva/blob/main/docs/documentation-pages.md"
 
-export function ShareBar({ up, down, className }: { up: number; down: number; className?: string }) {
+function ShareBar({ up, down, className }: { up: number; down: number; className?: string }) {
   const rated = up + down
   return (
     <span
@@ -58,15 +61,15 @@ export function ShareBar({ up, down, className }: { up: number; down: number; cl
     >
       {rated > 0 && (
         <>
-          {up > 0 && <span className="rounded-full bg-success" style={{ width: `${(up / rated) * 100}%` }} />}
-          {down > 0 && <span className="flex-1 rounded-full bg-destructive" />}
+          {up > 0 && <span className="rounded-full bg-ok" style={{ width: `${(up / rated) * 100}%` }} />}
+          {down > 0 && <span className="flex-1 rounded-full bg-bad" />}
         </>
       )}
     </span>
   )
 }
 
-export function helpfulShare(p: { up: number; down: number }, locale: string) {
+function helpfulShare(p: { up: number; down: number }, locale: string) {
   const rated = p.up + p.down
   return rated ? new Intl.NumberFormat(locale, { style: "percent" }).format(p.up / rated) : "–"
 }
@@ -94,9 +97,6 @@ function Count({
   )
 }
 
-const ROW_COLS =
-  "grid grid-cols-[minmax(0,2.2fr)_minmax(150px,1.2fr)_72px_104px] items-center gap-3 px-4 @max-3xl:grid-cols-[minmax(0,1fr)_auto]"
-
 function PageRow({
   p,
   current,
@@ -117,140 +117,87 @@ function PageRow({
   const rated = p.up + p.down
   const low = rated > 0 && p.up / rated < 0.7
   return (
-    <li>
-      <Link
-        to={docsPageLink(p.inbox_id, p.page)}
-        className={cn(
-          ROW_COLS,
-          "min-h-[54px] border-b py-2 text-small outline-none transition-colors hover:bg-surface/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-          current && "bg-brand/5",
-          cursor && "bg-surface ring-2 ring-ring ring-inset"
-        )}
-        aria-current={current ? "page" : undefined}
-        data-testid="docs-row"
-      >
-        <span className="flex min-w-0 flex-col">
-          <span className="flex items-center gap-2">
-            {inboxColor && <Dot color={inboxColor} className="size-[7px] shrink-0 rounded-[2px]" />}
-            <span className="min-w-0 flex-1 truncate text-body font-semibold">{p.title || pageLabel(p.page)}</span>
-          </span>
-          <span className="truncate text-caption text-faint" dir="ltr">
-            {pageLabel(p.page)}
-          </span>
-        </span>
-        <span className="flex items-center gap-2.5">
-          <ShareBar up={p.up} down={p.down} className="h-2 w-[84px] shrink-0 @max-3xl:hidden" />
+    <ListRow
+      to={docsPageLink(p.inbox_id, p.page)}
+      rowId={`${p.inbox_id} ${p.page}`}
+      current={current}
+      cursor={cursor}
+      testId="docs-row"
+      icon={inboxColor ? <Dot color={inboxColor} className="size-1.75 shrink-0 rounded-xs" /> : undefined}
+      title={p.title || pageLabel(p.page)}
+      secondary={<span dir="ltr">{pageLabel(p.page)}</span>}
+      labels={
+        <>
+          <ShareBar up={p.up} down={p.down} className="h-2 w-16 shrink-0" />
           <span
-            className={cn(
-              "tabular-nums",
-              rated === 0 ? "text-faint" : low ? "font-semibold text-destructive" : "text-foreground"
-            )}
+            className={cn("w-10 text-end text-caption tabular-nums", rated === 0 ? "text-faint" : low && "text-bad")}
             title={t`${share} helpful`}
             data-testid="helpful-share"
           >
             <span className="sr-only">{t`${share} helpful`}</span>
             <span aria-hidden>{share}</span>
           </span>
-          <span className="flex items-center gap-2 text-caption @max-3xl:hidden">
-            <Count n={p.up} icon={ThumbsUpIcon} label={t`${up} helpful`} className="text-success" />
-            <Count n={p.down} icon={ThumbsDownIcon} label={t`${down} not helpful`} className="text-destructive" />
-          </span>
-        </span>
-        <span className="@max-3xl:hidden">
+          <Count n={p.up} icon={ThumbsUpIcon} label={t`${up} helpful`} className="text-ok" />
+          <Count n={p.down} icon={ThumbsDownIcon} label={t`${down} not helpful`} className="text-bad" />
           <Count
             n={p.open_feedback}
             icon={MessageSquareTextIcon}
             label={t`${feedback} open feedback`}
             className={p.open_feedback ? "text-brand" : undefined}
           />
-        </span>
-        <span className="flex items-center gap-2 @max-3xl:hidden">
           <Count
             n={p.open_threads}
             icon={MessagesSquareIcon}
             label={t`${threads} open discussions`}
             className={p.unanswered_threads ? "text-brand" : undefined}
           />
-          {p.pending_posts > 0 && (
-            <span
-              className="inline-flex h-5 items-center gap-1 rounded-md bg-warning/10 px-1.5 text-[11.5px] font-semibold text-warning tabular-nums"
-              title={t`${pending} posts waiting for approval`}
-            >
-              <HourglassIcon className="size-3" />
+        </>
+      }
+      meta={
+        p.pending_posts > 0 && (
+          <ToneChip tone="warn">
+            <span className="inline-flex items-center gap-1" title={t`${pending} posts waiting for approval`}>
+              <HourglassIcon aria-hidden className="size-3" />
               {pending}
             </span>
-          )}
-        </span>
-      </Link>
-    </li>
+          </ToneChip>
+        )
+      }
+    />
   )
 }
 
-function Tiles({ tiles, testId }: { tiles: [string, string, string?][]; testId: string }) {
-  return (
-    <div className="grid grid-cols-3 gap-2.5 phone:grid-cols-2" data-testid={testId}>
-      {tiles.map(([value, label, tone]) => (
-        <div key={label} className="flex min-w-0 flex-col gap-0.5 rounded-[14px] border bg-card px-3.5 py-3">
-          <span className="truncate text-small text-faint">{label}</span>
-          <b className={cn("block text-[20px] leading-7 font-semibold tracking-[-0.01em] tabular-nums", tone)}>
-            {value}
-          </b>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function SummaryTiles({ inboxId, site, days }: { inboxId: string; site: string; days: DocsDays }) {
+function SummaryStats({ inboxId, site, days }: { inboxId: string; site: string; days: DocsDays }) {
   const { t, i18n } = useLingui()
   const summary = useDocsSummary(inboxId, site, days)
   const totals = summary.data?.totals
-  if (summary.isPending) {
-    return (
-      <div className="grid grid-cols-4 gap-2.5 @max-3xl:grid-cols-2" aria-busy="true">
-        {[0, 1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-[92px] rounded-[14px]" />
-        ))}
-      </div>
-    )
-  }
+  if (summary.isPending) return <Skeleton className="m-4 h-16" aria-busy="true" />
   if (!totals) return null
   const fmt = new Intl.NumberFormat(i18n.locale)
   const [up, down] = [totals.up, totals.down].map((n) => fmt.format(n))
-  const figures: { label: string; value: string; sub?: string; tone?: string }[] = [
-    {
-      label: t`helpful share`,
-      value: helpfulShare(totals, i18n.locale),
-      sub: totals.up + totals.down > 0 ? `${t`${up} helpful`} · ${t`${down} not helpful`}` : undefined,
-    },
-    { label: t`feedback`, value: fmt.format(totals.feedback) },
-    { label: t`new discussions`, value: fmt.format(totals.threads) },
-    {
-      label: t`waiting for approval`,
-      value: fmt.format(totals.pending_posts),
-      tone: totals.pending_posts ? "text-warning" : undefined,
-    },
-  ]
   return (
-    <div className="grid grid-cols-4 gap-2.5 @max-3xl:grid-cols-2" data-testid="docs-summary">
-      {figures.map((f) => (
-        <div key={f.label} className="flex min-w-0 flex-col gap-0.5 rounded-[14px] border bg-card px-4 py-3.5">
-          <span className="block truncate text-small text-faint first-letter:uppercase">{f.label}</span>
-          <b className={cn("block text-[24px] leading-[30px] font-semibold tracking-[-0.01em] tabular-nums", f.tone)}>
-            {f.value}
-          </b>
-          <span className="truncate text-caption text-faint">{f.sub ?? "\u00a0"}</span>
-        </div>
-      ))}
-    </div>
+    <Stats testId="docs-summary">
+      <Stat
+        label={t`helpful share`}
+        value={helpfulShare(totals, i18n.locale)}
+        hint={totals.up + totals.down > 0 ? `${t`${up} helpful`} · ${t`${down} not helpful`}` : undefined}
+      />
+      <Stat label={t`feedback`} value={fmt.format(totals.feedback)} />
+      <Stat label={t`new discussions`} value={fmt.format(totals.threads)} />
+      <Stat
+        label={t`waiting for approval`}
+        value={fmt.format(totals.pending_posts)}
+        tone={totals.pending_posts ? "brand" : undefined}
+      />
+    </Stats>
   )
 }
 
 function useRatingConfig(): ChartConfig {
   const { t } = useLingui()
   return {
-    up: { label: t`Helpful`, theme: { light: "#15803d", dark: "#0d9488" } },
-    down: { label: t`Not helpful`, theme: { light: "#dc2626", dark: "#ef4444" } },
+    up: { label: t`Helpful`, color: "var(--ok)" },
+    down: { label: t`Not helpful`, color: "var(--bad)" },
   }
 }
 
@@ -326,7 +273,7 @@ function Conversations({
     <Section title={title}>
       <Card flush data-testid={`docs-${kind}`}>
         {list.isPending ? (
-          <Skeleton className="m-4 h-10" />
+          <ListSkeleton rows={1} />
         ) : list.error ? (
           <ErrorLine error={list.error} className="p-4" />
         ) : items.length === 0 ? (
@@ -341,8 +288,8 @@ function Conversations({
         {list.hasNextPage && (
           <div className="flex justify-center border-t p-2">
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={() => void list.fetchNextPage()}
               disabled={list.isFetchingNextPage}
             >
@@ -407,18 +354,15 @@ function PageTraffic({
       }
     >
       {q.isPending ? (
-        <Skeleton className="h-20 rounded-[14px]" />
+        <ListSkeleton rows={2} />
       ) : q.error ? (
         <ErrorLine error={q.error} />
       ) : (
-        <Tiles
-          testId="docs-page-traffic"
-          tiles={[
-            [fmt.format(views), t`views`],
-            [fmt.format(visitors), t`visitors`],
-            [rate, t`ratings per 1,000 views`],
-          ]}
-        />
+        <Stats testId="docs-page-traffic">
+          <Stat value={fmt.format(views)} label={t`views`} />
+          <Stat value={fmt.format(visitors)} label={t`visitors`} />
+          <Stat value={rate} label={t`ratings per 1,000 views`} />
+        </Stats>
       )}
     </Section>
   )
@@ -428,14 +372,10 @@ function PageDetail({
   inboxId,
   page,
   sheetHref,
-  back,
-  embedded,
 }: {
   inboxId: string
   page: string
   sheetHref: (id: string) => string
-  back?: { to: string; label: string }
-  embedded?: boolean
 }) {
   const { t, i18n } = useLingui()
   const [days] = useDocsDays()
@@ -444,85 +384,119 @@ function PageDetail({
   const inbox = (useInboxes().data ?? []).find((i) => i.id === inboxId)
   const d = detail.data?.page
   const fmt = new Intl.NumberFormat(i18n.locale)
-  const tiles: [string, string, string?][] = d
-    ? [
-        [fmt.format(d.up), t`helpful`, "text-success"],
-        [fmt.format(d.down), t`not helpful`, "text-destructive"],
-        [helpfulShare(d, i18n.locale), t`helpful share`],
-        [fmt.format(d.open_feedback), t`open feedback`],
-        [fmt.format(d.open_threads), t`open discussions`],
-        [fmt.format(d.pending_posts), t`waiting for approval`, d.pending_posts ? "text-warning" : undefined],
-      ]
-    : []
+  const panel = d && (
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false} className="max-panes:hidden">
+      <PropertyGroup title={t`Page`}>
+        {inbox && (
+          <PropertyRow
+            label={t`Product`}
+            value={
+              <span className="inline-flex items-center gap-1.5">
+                <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />
+                {inbox.name}
+              </span>
+            }
+          />
+        )}
+        <PropertyRow
+          label={t`Address`}
+          value={
+            <a
+              href={page}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-w-0 items-center gap-1 underline-offset-4 hover:underline"
+              dir="ltr"
+              data-testid="docs-page-url"
+            >
+              <span className="truncate">{page}</span>
+              <ExternalLinkIcon aria-hidden className="size-3.5 shrink-0 text-faint" />
+            </a>
+          }
+          title={page}
+        />
+      </PropertyGroup>
+      <PropertyGroup title={t`Ratings`}>
+        <PropertyRow label={t`Helpful`} value={fmt.format(d.up)} tone="ok" />
+        <PropertyRow label={t`Not helpful`} value={fmt.format(d.down)} tone={d.down ? "bad" : undefined} />
+        <PropertyRow label={t`Helpful share`} value={helpfulShare(d, i18n.locale)} />
+      </PropertyGroup>
+      <PropertyGroup title={t`Open`}>
+        <PropertyRow label={t`Feedback`} value={fmt.format(d.open_feedback)} />
+        <PropertyRow label={t`Discussions`} value={fmt.format(d.open_threads)} />
+        <PropertyRow
+          label={t`Waiting for approval`}
+          value={fmt.format(d.pending_posts)}
+          tone={d.pending_posts ? "warn" : undefined}
+        />
+      </PropertyGroup>
+    </PropertiesPanel>
+  )
   return (
-    <div className={cn("flex flex-col gap-4", embedded ? "min-w-0" : "p-4 pb-16 phone:pt-4")} data-testid="docs-page">
-      {back && (
-        <div className="-mb-3">
-          <PaneBack to={back.to} label={back.label} always />
-        </div>
-      )}
-      <div className="flex flex-col gap-0.5">
-        <h2 className="text-[18px] leading-6 font-semibold tracking-[-0.01em] break-words">
-          {d?.title || pageLabel(page)}
-        </h2>
-        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-body text-muted-foreground">
-          {inbox && (
-            <span className="inline-flex items-center gap-1.5">
-              <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-[9px]" />
-              {inbox.name}
-            </span>
+    <DetailLayout pane panel={panel} testId="docs-page">
+      <div className="pb-page flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 phone:p-3">
+        <div className="flex flex-col gap-1">
+          <DetailTitle value={d?.title || pageLabel(page)} />
+          {!d && (
+            <a
+              href={page}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-w-0 items-center gap-1 break-all text-small text-muted-foreground underline-offset-4 hover:underline"
+              dir="ltr"
+            >
+              {page}
+            </a>
           )}
-          <a
-            href={page}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-w-0 items-center gap-1 break-all text-brand underline-offset-4 hover:underline"
-            dir="ltr"
-            data-testid="docs-page-url"
-          >
-            {page}
-            <ExternalLinkIcon className="size-3.5 shrink-0" />
-          </a>
-        </span>
-      </div>
-      {detail.isPending && <Skeleton className="h-28 rounded-[14px]" />}
-      <ErrorLine error={detail.error} />
-      {d && (
-        <>
-          <Tiles tiles={tiles} testId="docs-tiles" />
-          <PageTraffic inboxId={inboxId} page={page} days={days} ratings={d.up + d.down} />
-          <Section title={<Trans>Ratings per day</Trans>}>
-            <Days days={detail.data?.days ?? []} window={days} />
-          </Section>
-          <Section title={<Trans>Discussions</Trans>}>
-            <ThreadList
-              filters={{ inbox_id: inboxId, page }}
-              showPage={false}
-              link={(x) => sheetHref(x.id)}
-              empty={<Trans>No discussions on this page yet.</Trans>}
+        </div>
+        {detail.isPending && <ListSkeleton rows={2} />}
+        <ErrorLine error={detail.error} />
+        {d && (
+          <>
+            <Stats testId="docs-tiles">
+              <Stat label={t`helpful share`} value={helpfulShare(d, i18n.locale)} />
+              <Stat label={t`open feedback`} value={fmt.format(d.open_feedback)} />
+              <Stat label={t`open discussions`} value={fmt.format(d.open_threads)} />
+              <Stat
+                label={t`waiting for approval`}
+                value={fmt.format(d.pending_posts)}
+                tone={d.pending_posts ? "brand" : undefined}
+              />
+            </Stats>
+            <PageTraffic inboxId={inboxId} page={page} days={days} ratings={d.up + d.down} />
+            <Section title={<Trans>Ratings per day</Trans>}>
+              <Days days={detail.data?.days ?? []} window={days} />
+            </Section>
+            <Section title={<Trans>Discussions</Trans>}>
+              <ThreadList
+                filters={{ inbox_id: inboxId, page }}
+                showPage={false}
+                link={(x) => sheetHref(x.id)}
+                empty={<Trans>No discussions on this page yet.</Trans>}
+              />
+            </Section>
+            <Conversations
+              inboxId={inboxId}
+              page={page}
+              kind="conversation"
+              title={<Trans>Conversations</Trans>}
+              empty={<Trans>No conversations from this page.</Trans>}
             />
-          </Section>
-          <Conversations
-            inboxId={inboxId}
-            page={page}
-            kind="conversation"
-            title={<Trans>Conversations</Trans>}
-            empty={<Trans>No conversations from this page.</Trans>}
-          />
-          <Conversations
-            inboxId={inboxId}
-            page={page}
-            kind="feedback"
-            title={<Trans>Feedback</Trans>}
-            empty={<Trans>No feedback from this page.</Trans>}
-          />
-        </>
-      )}
-    </div>
+            <Conversations
+              inboxId={inboxId}
+              page={page}
+              kind="feedback"
+              title={<Trans>Feedback</Trans>}
+              empty={<Trans>No feedback from this page.</Trans>}
+            />
+          </>
+        )}
+      </div>
+    </DetailLayout>
   )
 }
 
-function DocsEmpty({ onInstall }: { onInstall: () => void }) {
+function DocsEmpty() {
   const steps = [
     {
       title: <Trans>Add the two elements under every docs page</Trans>,
@@ -544,98 +518,55 @@ function DocsEmpty({ onInstall }: { onInstall: () => void }) {
     },
   ]
   return (
-    <div className="mt-4" data-testid="docs-empty">
-      <div className="mx-auto flex max-w-[760px] flex-col gap-5">
-        <div className="flex flex-col items-start gap-1.5">
-          <span className="mb-1 grid size-12 place-items-center rounded-2xl bg-muted text-faint">
-            <FileTextIcon className="size-5" />
-          </span>
-          <h2 className="text-[20px] leading-[1.3] font-semibold tracking-[-0.01em]">
-            <Trans>No pages yet</Trans>
-          </h2>
-          <p className="text-body text-muted-foreground">
-            <Trans>
-              Docs are the pages you keep on your own site and host yourself. Once Yuva’s two elements are on them,
-              every page shows up here with its ratings, feedback and discussions.
-            </Trans>
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 phone:grid-cols-1">
-          <div className={cn(look.card, "flex flex-col gap-1.5 rounded-[14px] border-brand p-4")}>
-            <span className={look.over}>
-              <Trans>Docs</Trans>
+    <div className="flex flex-col" data-testid="docs-empty">
+      <EmptyView
+        look="hero"
+        title={<Trans>No pages yet</Trans>}
+        text={
+          <Trans>
+            Docs are the pages you keep on your own site and host yourself. Once Yuva’s two elements are on them, every
+            page shows up here with its ratings, feedback and discussions.
+          </Trans>
+        }
+        action={
+          <Button
+            variant="line"
+            size="action"
+            render={<a href={GUIDE_URL} target="_blank" rel="noreferrer" />}
+            data-testid="docs-guide"
+          >
+            <Trans>Read the guide</Trans>
+            <ExternalLinkIcon className="text-faint" />
+          </Button>
+        }
+      />
+      <ol className="m-0 mx-auto flex w-full max-w-reading list-none flex-col gap-3 p-4 pt-0">
+        {steps.map((s, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <span className="grid size-5.5 shrink-0 place-items-center rounded-full bg-raise text-small font-medium text-fg2">
+              {i + 1}
             </span>
-            <span className="font-semibold">
-              <Trans>Pages on your own site</Trans>
+            <span className="flex flex-col">
+              <span className="font-medium">{s.title}</span>
+              <span className="text-small text-muted-foreground">{s.text}</span>
             </span>
-            <span className="text-muted-foreground">
-              <Trans>
-                You write and host them. Yuva adds a rating and a discussion under each page and shows the results here.
-              </Trans>
-            </span>
-          </div>
-          <div className={cn(look.card, "flex flex-col gap-1.5 rounded-[14px] p-4")}>
-            <span className={look.over}>
-              <Trans>Help center</Trans>
-            </span>
-            <span className="font-semibold">
-              <Trans>Articles you write in Yuva</Trans>
-            </span>
-            <span className="text-muted-foreground">
-              <Trans>
-                Hosted by Yuva on its own address. Searched from the chat widget and the reply box. For support answers.
-              </Trans>
-            </span>
-            <span className="mt-1">
-              <Button variant="outline" className={look.btnSm} render={<Link to="/knowledge" />}>
-                <Trans>Open Help center</Trans>
-              </Button>
-            </span>
-          </div>
-        </div>
-        <div className={cn(look.card, "rounded-[14px]")}>
-          <ol className="flex flex-col gap-3 p-4">
-            {steps.map((s, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-brand-wash text-small font-semibold text-brand">
-                  {i + 1}
-                </span>
-                <span className="flex flex-col leading-[1.4]">
-                  <span className="font-medium">{s.title}</span>
-                  <span className="text-muted-foreground">{s.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="flex flex-wrap gap-2 border-t px-4 py-3">
-            <Button className={look.btnInk} onClick={onInstall} data-testid="docs-empty-install">
-              <Trans>How to add</Trans>
-            </Button>
-            <Button
-              variant="outline"
-              className={look.btn}
-              render={<a href={GUIDE_URL} target="_blank" rel="noreferrer" />}
-              data-testid="docs-guide"
-            >
-              <Trans>Read the guide</Trans>
-              <ExternalLinkIcon className="text-faint" />
-            </Button>
-          </div>
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
+      <p className="m-0 px-4 pb-4 text-center text-small text-muted-foreground">
+        <Trans>
+          Pages live on your own site. Articles hosted by Yuva are in{" "}
+          <Link to="/knowledge" className="text-fg2 underline-offset-4 hover:underline">
+            Help center
+          </Link>
+          .
+        </Trans>
+      </p>
     </div>
   )
 }
 
-export function PagesTab({
-  sheetHref,
-  sheetOpen,
-  onInstall,
-}: {
-  sheetHref: (id: string) => string
-  sheetOpen: boolean
-  onInstall: () => void
-}) {
+export function PagesTab({ sheetHref, sheetOpen }: { sheetHref: (id: string) => string; sheetOpen: boolean }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const phone = useIsPhone()
@@ -680,83 +611,54 @@ export function PagesTab({
       list.current?.querySelectorAll("[data-testid=docs-row]")[cursor]?.scrollIntoView({ block: "nearest" })
   }, [cursor])
 
-  if (pages.isPending) {
-    return (
-      <div className="mt-4" aria-busy="true">
-        <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-4 gap-2.5 phone:grid-cols-2">
-            {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-[92px] rounded-[14px]" />
-            ))}
-          </div>
-          <Skeleton className="h-[420px] rounded-[14px]" />
-        </div>
-      </div>
-    )
-  }
   if (pages.error)
     return (
-      <div className="mt-4 py-12">
-        <div className="mx-auto flex max-w-sm flex-col items-center gap-2.5 text-center">
-          <span className="mb-1 grid size-10 place-items-center rounded-full bg-destructive/10 text-destructive">
-            <AlertCircleIcon className="size-5" />
-          </span>
-          <ErrorLine error={pages.error} />
-        </div>
-      </div>
+      <EmptyView
+        title={<ErrorLine error={pages.error} />}
+        action={
+          <Button variant="line" size="bar" onClick={() => void pages.refetch()}>
+            <Trans>Try again</Trans>
+          </Button>
+        }
+      />
     )
-  if (items.length === 0 && !hasPick) return <DocsEmpty onInstall={onInstall} />
-
-  if (phone && selected) {
-    return (
-      <div className="mt-4">
-        <PageDetail
-          inboxId={selected.inbox}
-          page={selected.url}
-          sheetHref={sheetHref}
-          back={{ to: "/docs", label: t`Pages` }}
-          key={`${selected.inbox} ${selected.url}`}
-        />
-      </div>
-    )
-  }
+  if (!pages.isPending && items.length === 0 && !hasPick) return <DocsEmpty />
   const currentKey = selected ? `${selected.inbox} ${selected.url}` : ""
   return (
-    <div className="@container mt-4">
-      <div className="flex flex-col gap-4">
-        <SummaryTiles inboxId={inboxId} site={site} days={days} />
-        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-4 @max-5xl:grid-cols-1">
-          <section aria-label={t`Documentation pages`} className={cn(look.card, "rounded-[14px] bg-card")}>
-            <div className={cn(ROW_COLS, "h-9 border-b bg-surface/50", look.over, "@max-3xl:hidden")} aria-hidden>
-              <span>
-                <Trans>Page</Trans>
-              </span>
-              <span>
-                <Trans>Helpful</Trans>
-              </span>
-              <span>
-                <Trans>Feedback</Trans>
-              </span>
-              <span>
-                <Trans>Discussions</Trans>
-              </span>
-            </div>
-            <ul ref={list} className="flex flex-col [&>li:last-child>a]:border-b-0">
-              {items.map((p, i) => (
-                <PageRow
-                  key={`${p.inbox_id} ${p.page}`}
-                  p={p}
-                  current={`${p.inbox_id} ${p.page}` === currentKey}
-                  cursor={i === cursor}
-                  inboxColor={inboxes.length > 1 && !inboxId ? colors.get(p.inbox_id) : undefined}
-                />
-              ))}
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <SummaryStats inboxId={inboxId} site={site} days={days} />
+      <ListDetail
+        testId="docs-pages"
+        open={!!selected}
+        back={{ label: t`Pages`, to: "/docs" }}
+        list={
+          <>
+            <ul
+              ref={list}
+              className="m-0 flex list-none flex-col p-0"
+              aria-label={t`Documentation pages`}
+              aria-busy={pages.isPending}
+              data-testid="list"
+            >
+              {pages.isPending ? (
+                <ListSkeleton />
+              ) : (
+                items.map((p, i) => (
+                  <PageRow
+                    key={`${p.inbox_id} ${p.page}`}
+                    p={p}
+                    current={`${p.inbox_id} ${p.page}` === currentKey}
+                    cursor={i === cursor}
+                    inboxColor={inboxes.length > 1 && !inboxId ? colors.get(p.inbox_id) : undefined}
+                  />
+                ))
+              )}
             </ul>
             {pages.hasNextPage && (
-              <div className="flex justify-center border-t p-3">
+              <div className="flex justify-center border-t border-hairline p-3">
                 <Button
-                  variant="outline"
-                  className={look.btnSm}
+                  variant="line"
+                  size="bar"
                   onClick={() => void pages.fetchNextPage()}
                   disabled={pages.isFetchingNextPage}
                 >
@@ -764,35 +666,20 @@ export function PagesTab({
                 </Button>
               </div>
             )}
-            <p className="border-t px-4 py-2.5 text-caption text-faint">
-              <Trans>
-                Pages live on your own site. Articles hosted by Yuva are in{" "}
-                <Link to="/knowledge" className="text-brand hover:underline">
-                  Help center
-                </Link>
-                .
-              </Trans>
-            </p>
-          </section>
-          {!phone && (
-            <div className="min-w-0">
-              {selected ? (
-                <PageDetail
-                  embedded
-                  inboxId={selected.inbox}
-                  page={selected.url}
-                  sheetHref={sheetHref}
-                  key={`${selected.inbox} ${selected.url}`}
-                />
-              ) : (
-                <p className="px-6 py-12 text-center text-body text-faint">
-                  <Trans>Pick a page to see its ratings, discussions and questions.</Trans>
-                </p>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+          </>
+        }
+        detail={
+          selected && (
+            <PageDetail
+              inboxId={selected.inbox}
+              page={selected.url}
+              sheetHref={sheetHref}
+              key={`${selected.inbox} ${selected.url}`}
+            />
+          )
+        }
+        empty={<EmptyView title={<Trans>Pick a page to see its ratings, discussions and questions.</Trans>} />}
+      />
     </div>
   )
 }

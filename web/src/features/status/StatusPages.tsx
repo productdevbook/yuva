@@ -1,29 +1,24 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ArrowRightIcon, ArrowUpRightIcon, PlusIcon } from "lucide-react"
+import { ActivityIcon, ArrowUpRightIcon, EyeIcon, GlobeIcon, TriangleAlertIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 
-import {
-  ErrorLine,
-  InboxMark,
-  InfoColumn,
-  InfoSection,
-  KV,
-  ListRow,
-  MoreLink,
-  PageLayout,
-  PageTop,
-  SectionHeading,
-  Segmented,
-  useConfirm,
-} from "@/components/common"
-import { boxRowClass, FilterRow, ListBox, ListBoxEmpty, ListBoxSkeleton, PageTitle } from "@/components/common/ListBox"
-import { keyLabel, STATUS_KEYS } from "@/components/common/ShortcutSheet"
+import { ErrorLine, Notice, useConfirm } from "@/components/common"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { ListRow } from "@/components/common/ListRow"
+import { MoreMenu } from "@/components/common/MoreMenu"
+import { PropertiesPanel, PropertyGroup, PropertyNote, PropertyRow } from "@/components/common/PropertiesPanel"
+import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
 import { formatShort } from "@/components/common/text"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { ToneChip, type Tone } from "@/components/common/ToneChip"
+import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { Overline } from "@/features/inbox/PageFrame"
+import { Overline } from "@/components/common/Overline"
 import { ComponentsTab } from "@/features/status/ComponentsTab"
 import { CreatePageForm } from "@/features/status/CreatePageForm"
 import { PreviewDialog } from "@/features/status/PreviewDialog"
@@ -40,11 +35,12 @@ import {
 } from "@/features/status/queries"
 import { useStatusScope } from "@/features/status/scope"
 import { SettingsTab } from "@/features/status/SettingsTab"
+import { StatusShell, useScopedLink } from "@/features/status/StatusFrame"
 import { SubscribersTab } from "@/features/status/SubscribersTab"
 import { isClosed, StateDot, useStatusText } from "@/features/status/text"
 import { UptimeBars, usePercent } from "@/features/status/UptimeBars"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import type { Inbox, StatusComponentStateValue, StatusIncident, StatusPage } from "@/lib/api"
+import type { StatusComponentStateValue, StatusIncident, StatusPage } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { isSupport } from "@/lib/workspace"
@@ -52,32 +48,25 @@ import { isSupport } from "@/lib/workspace"
 const TABS = ["overview", "components", "subscribers", "settings"] as const
 type Tab = (typeof TABS)[number]
 
-export function hostOf(url: string) {
+function hostOf(url: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 }
 
-const card = "overflow-hidden rounded-[14px] border bg-card"
-const stateWash: Record<StatusComponentStateValue, string> = {
-  operational: "bg-success/12 text-success",
-  degraded: "bg-warning/12 text-warning",
-  partial_outage: "bg-warning/12 text-warning",
-  major_outage: "bg-destructive/10 text-destructive",
-  maintenance: "bg-blue-600/10 text-blue-600 dark:bg-blue-400/12 dark:text-blue-400",
+const card = "overflow-hidden rounded-panel border border-hairline"
+const stateTone: Record<StatusComponentStateValue, Tone> = {
+  operational: "ok",
+  degraded: "warn",
+  partial_outage: "warn",
+  major_outage: "bad",
+  maintenance: "info",
 }
 
 function StatePill({ state, className }: { state: StatusComponentStateValue; className?: string }) {
   const text = useStatusText()
   return (
-    <span
-      className={cn(
-        "inline-flex h-[22px] w-fit max-w-full shrink-0 items-center gap-1.5 rounded-full px-2 text-caption font-medium whitespace-nowrap",
-        stateWash[state],
-        className
-      )}
-    >
-      <StateDot state={state} className="size-1.5 bg-current" />
-      <span className="truncate">{text.component[state]}</span>
-    </span>
+    <ToneChip tone={stateTone[state]} className={className}>
+      {text.component[state]}
+    </ToneChip>
   )
 }
 
@@ -98,7 +87,7 @@ function ComponentRow({
   return (
     <li
       className={cn(
-        "grid grid-cols-[minmax(150px,1fr)_minmax(0,2.2fr)_64px_132px] items-center gap-x-3.5 gap-y-1.5 border-t py-2.5 text-small @max-3xl:grid-cols-[minmax(0,1fr)_auto]",
+        "grid grid-cols-status-row items-center gap-x-3.5 gap-y-1.5 border-t py-2.5 text-small @max-3xl:grid-cols-fill-auto",
         flat ? "border-line-soft px-1" : "px-4 first:border-t-0"
       )}
     >
@@ -109,12 +98,12 @@ function ComponentRow({
         <UptimeBars
           days={uptime.days}
           count={p.history_days}
-          className="h-7 gap-0.5 @max-3xl:order-last @max-3xl:col-span-2 @max-3xl:h-[22px]"
+          className="h-7 gap-0.5 @max-3xl:order-last @max-3xl:col-span-2 @max-3xl:h-5.5"
         />
       ) : (
-        <span className="flex h-7 gap-0.5 @max-3xl:order-last @max-3xl:col-span-2 @max-3xl:h-[22px]" aria-hidden>
+        <span className="flex h-7 gap-0.5 @max-3xl:order-last @max-3xl:col-span-2 @max-3xl:h-5.5" aria-hidden>
           {Array.from({ length: 45 }, (_, n) => (
-            <span key={n} className="flex-1 rounded-[2px] bg-muted" />
+            <span key={n} className="flex-1 rounded-mark bg-muted" />
           ))}
         </span>
       )}
@@ -139,7 +128,6 @@ function ComponentsCard({ p, flat }: { p: StatusPage; flat?: boolean }) {
   const items = (components.data ?? [])
     .filter((c) => !c.hidden)
     .sort((a, b) => rank(a) - rank(b) || a.position - b.position)
-  const days = p.history_days
   const sections: { key: string; name?: string; rows: typeof items }[] = []
   for (const c of items) {
     const key = c.group_id && order.has(c.group_id) ? c.group_id : ""
@@ -152,23 +140,20 @@ function ComponentsCard({ p, flat }: { p: StatusPage; flat?: boolean }) {
   return (
     <section className={flat ? "flex flex-col" : card} data-testid="status-components-card">
       <div className={cn("flex flex-wrap items-start gap-x-3 gap-y-1 pt-3.5 pb-2", pad)}>
-        <div className="flex min-w-0 flex-1 flex-col leading-[1.35]">
+        <div className="flex min-w-0 flex-1 flex-col leading-snug">
           <Link
             to={statusLink(p.id, "components")}
             className="w-fit rounded-sm font-semibold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Trans>Components</Trans>
           </Link>
-          <span className="text-caption text-faint">
-            <Plural value={days} one="# day" other="# days" />
-          </span>
         </div>
       </div>
       {components.isPending ? (
         <div className="flex flex-col gap-2 p-4" aria-busy="true">
-          <Skeleton className="h-12 w-full rounded-[10px]" />
-          <Skeleton className="h-12 w-full rounded-[10px]" />
-          <Skeleton className="h-12 w-full rounded-[10px]" />
+          <Skeleton className="h-12 w-full rounded-panel" />
+          <Skeleton className="h-12 w-full rounded-panel" />
+          <Skeleton className="h-12 w-full rounded-panel" />
         </div>
       ) : items.length === 0 ? (
         <p className={cn("py-6 text-faint", flat ? "border-t border-line-soft px-1" : "px-4 text-center")}>
@@ -181,7 +166,7 @@ function ComponentsCard({ p, flat }: { p: StatusPage; flat?: boolean }) {
           <div className={cn("flex flex-wrap gap-x-3 gap-y-1 pb-3 text-caption text-faint", pad)} aria-hidden>
             {legend.map((s) => (
               <span key={s} className="inline-flex items-center gap-1.5">
-                <StateDot state={s} className="size-2.5 rounded-[2px]" />
+                <StateDot state={s} className="size-2.5 rounded-mark" />
                 {text.component[s]}
               </span>
             ))}
@@ -211,19 +196,22 @@ function OpenIncidentRow({ p, i }: { p: StatusPage; i: StatusIncident }) {
   const maintenance = i.kind === "maintenance"
   const since = formatShort(i.started_at ?? i.published_at ?? i.created_at, i18n.locale)
   const state = text.incident[i.state]
-  const latest = i.updates[0]
   return (
-    <ListRow to={incidentLink(p.id, i.id)} className="items-start" data-testid="status-incident-row">
-      <span
-        aria-hidden
-        className={cn(
-          "mt-1.5 size-[7px] shrink-0 rounded-full",
-          maintenance ? "bg-blue-600 dark:bg-blue-400" : i.impact === "minor" ? "bg-warn" : "bg-bad"
-        )}
-      />
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="font-medium break-words text-foreground">{i.title}</span>
-        <span className="text-small text-muted-foreground">
+    <ListRow
+      to={incidentLink(p.id, i.id)}
+      testId="status-incident-row"
+      icon={
+        <span
+          aria-hidden
+          className={cn(
+            "size-1.75 rounded-full",
+            maintenance ? "bg-info" : i.impact === "minor" ? "bg-warn" : "bg-bad"
+          )}
+        />
+      }
+      title={i.title}
+      secondary={
+        <>
           {maintenance ? text.kind.maintenance : text.impact[i.impact]}
           {" · "}
           <Trans>
@@ -235,19 +223,20 @@ function OpenIncidentRow({ p, i }: { p: StatusPage; i: StatusIncident }) {
               <Trans>not posted yet</Trans>
             </>
           )}
+        </>
+      }
+      meta={
+        <span className="font-medium text-brand">
+          {draft ? <Trans>Review and post</Trans> : maintenance ? <Trans>Open</Trans> : <Trans>Post update</Trans>}
         </span>
-        {latest?.body && <span className="line-clamp-2 text-small text-muted-foreground">{latest.body}</span>}
-      </span>
-      <span className="inline-flex shrink-0 items-center gap-1 text-small font-medium text-brand">
-        {draft ? <Trans>Review and post</Trans> : maintenance ? <Trans>Open</Trans> : <Trans>Post update</Trans>}
-        <ArrowRightIcon className="size-3.5 rtl:rotate-180" />
-      </span>
-    </ListRow>
+      }
+    />
   )
 }
 
 function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[] }) {
   const { t, i18n } = useLingui()
+  const link = useScopedLink()
   const fmt = new Intl.NumberFormat(i18n.locale)
   const subs = p.email_subscribers
   const past = incidents
@@ -255,20 +244,20 @@ function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[]
     .sort((a, b) => (b.started_at ?? b.created_at).localeCompare(a.started_at ?? a.created_at))
   const last = past[0]
   return (
-    <InfoSection title={<Trans>Page</Trans>} testId="status-facts">
-      <KV label={<Trans>Address</Trans>} value={<span dir="ltr">{hostOf(p.url)}</span>} />
-      <KV
-        label={<Trans>Visibility</Trans>}
-        value={p.published ? t`Published` : t`Unpublished`}
+    <PropertyGroup title={t`Page`} testId="status-facts">
+      <PropertyRow label={t`Address`} value={<span dir="ltr">{hostOf(p.url)}</span>} />
+      <PropertyRow
+        label={t`Visibility`}
+        value={<span data-testid="status-published">{p.published ? t`Published` : t`Unpublished`}</span>}
         tone={p.published ? "ok" : undefined}
       />
-      <KV
-        label={<Trans>Subscribers</Trans>}
+      <PropertyRow
+        label={t`Subscribers`}
         value={subs.enabled ? fmt.format(subs.counts.subscribed) : t`Off`}
         to={statusLink(p.id, "subscribers")}
       />
-      <KV
-        label={<Trans>Last incident</Trans>}
+      <PropertyRow
+        label={t`Last incident`}
         value={
           !last
             ? t`None yet`
@@ -277,35 +266,37 @@ function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[]
               : formatShort(last.started_at ?? last.created_at, i18n.locale)
         }
         tone={last && !last.resolved_at ? "warn" : undefined}
-        to="/incidents"
+        to={link("/incidents")}
       />
-    </InfoSection>
+    </PropertyGroup>
   )
 }
 
 function MonitorsInfo({ p }: { p: StatusPage }) {
+  const { t } = useLingui()
   const text = useStatusText()
+  const link = useScopedLink()
   const monitors = useStatusMonitors(p.id).data ?? []
   const shown = [...monitors]
     .sort((a, b) => Number(b.state === "down" && !b.paused) - Number(a.state === "down" && !a.paused))
     .slice(0, MONITOR_ROWS)
   return (
-    <InfoSection
-      title={<Trans>Monitors</Trans>}
+    <PropertyGroup
+      title={t`Monitors`}
       action={
-        <MoreLink to="/monitors">
+        <Button variant="plain" size="xs" render={<Link to={link("/monitors")} />}>
           <Trans>All</Trans>
-        </MoreLink>
+        </Button>
       }
       testId="status-monitors-card"
     >
       {shown.length === 0 ? (
-        <p className="m-0 text-small text-muted-foreground">
+        <PropertyNote>
           <Trans>No monitor watches this page yet</Trans>
-        </p>
+        </PropertyNote>
       ) : (
         shown.map((m) => (
-          <KV
+          <PropertyRow
             key={m.id}
             label={m.name}
             value={text.monitorState[m.paused ? "paused" : m.state]}
@@ -314,21 +305,21 @@ function MonitorsInfo({ p }: { p: StatusPage }) {
           />
         ))
       )}
-    </InfoSection>
+    </PropertyGroup>
   )
 }
 
 function ComingUpInfo({ p, planned }: { p: StatusPage; planned: StatusIncident[] }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   return (
-    <InfoSection title={<Trans>Coming up</Trans>} testId="status-coming-up">
+    <PropertyGroup title={t`Coming up`} testId="status-coming-up">
       {planned.length === 0 ? (
-        <p className="m-0 text-small text-muted-foreground">
+        <PropertyNote>
           <Trans>No maintenance is planned.</Trans>
-        </p>
+        </PropertyNote>
       ) : (
         planned.map((i) => (
-          <KV
+          <PropertyRow
             key={i.id}
             label={i.title}
             value={formatShort(i.scheduled_start ?? i.created_at, i18n.locale)}
@@ -336,13 +327,14 @@ function ComingUpInfo({ p, planned }: { p: StatusPage; planned: StatusIncident[]
           />
         ))
       )}
-    </InfoSection>
+    </PropertyGroup>
   )
 }
 
 function FlatOverview({ p }: { p: StatusPage }) {
   const { t } = useLingui()
   const text = useStatusText()
+  const link = useScopedLink()
   const incidents = usePagesIncidents([p.id], false)
   const monitors = useStatusMonitors(p.id).data
   const open = incidents.data.filter((i) => !isClosed(i) && i.state !== "scheduled")
@@ -353,117 +345,129 @@ function FlatOverview({ p }: { p: StatusPage }) {
         ? t`Partly degraded`
         : text.component[p.state]
   const watching = monitors?.length ?? 0
+  const unposted = open.some((i) => !i.published_at)
+  const monitorText =
+    watching > 0 ? (
+      <Plural value={watching} one="Watched by # monitor" other="Watched by # monitors" />
+    ) : (
+      <Trans>No monitor watches this page yet</Trans>
+    )
   return (
-    <div className="flex flex-col" data-testid="status-overview">
-      <div className="mt-6 flex items-center gap-3 border-y border-line-soft px-1 py-3.5" role="status">
-        <StateDot state={p.state} className="size-2.5" />
-        <span className="min-w-0 flex-1 text-body">
-          <b className="font-semibold text-foreground" data-testid="status-overall">
-            {headline}
-          </b>
-          <span className="text-muted-foreground">
-            {" · "}
-            {watching > 0 ? (
-              <Plural value={watching} one="Watched by # monitor" other="Watched by # monitors" />
-            ) : (
-              <Trans>No monitor watches this page yet</Trans>
-            )}
+    <div className="flex flex-col gap-6" data-testid="status-overview">
+      {open.length > 0 ? (
+        <Notice
+          size="sm"
+          tone={open.some((i) => i.kind === "incident" && i.impact !== "minor") ? "danger" : "warning"}
+          icon={TriangleAlertIcon}
+          role="status"
+        >
+          <span>
+            <b className="font-medium text-foreground" data-testid="status-overall">
+              {open.length === 1 ? t`Incident in progress` : t`Open incidents`}
+            </b>
+            <span className="text-muted-foreground">
+              {unposted && (
+                <>
+                  {" · "}
+                  <Trans>not posted yet</Trans>
+                </>
+              )}
+              {" · "}
+              {monitorText}
+            </span>
           </span>
-        </span>
-      </div>
+        </Notice>
+      ) : (
+        <div className="flex items-center gap-3 border-b border-hairline px-1 pb-3" role="status">
+          <StateDot state={p.state} className="size-2.5" />
+          <span className="min-w-0 flex-1 text-small">
+            <b className="font-medium text-foreground" data-testid="status-overall">
+              {headline}
+            </b>
+            <span className="text-muted-foreground">
+              {" · "}
+              {monitorText}
+            </span>
+          </span>
+        </div>
+      )}
       {open.length > 0 && (
-        <>
-          <SectionHeading
-            title={<Trans>Open incidents</Trans>}
-            more={
-              <MoreLink to="/incidents">
-                <Trans>All incidents</Trans>
-              </MoreLink>
-            }
-          />
-          <div>
+        <section className="flex flex-col">
+          <div className="flex items-center gap-2 pb-2">
+            <h2 className="m-0 min-w-0 flex-1 text-section font-medium">
+              <Trans>Open incidents</Trans>
+            </h2>
+            <Button variant="plain" size="bar" render={<Link to={link("/incidents")} />}>
+              <Trans>All incidents</Trans>
+            </Button>
+          </div>
+          <ul className="m-0 flex list-none flex-col border-t border-hairline p-0">
             {open.map((i) => (
               <OpenIncidentRow key={i.id} p={p} i={i} />
             ))}
-          </div>
-        </>
+          </ul>
+        </section>
       )}
-      <div className="mt-6">
-        <ComponentsCard p={p} flat />
-      </div>
+      <ComponentsCard p={p} flat />
     </div>
   )
 }
 
 function OverviewAside({ p }: { p: StatusPage }) {
+  const { t } = useLingui()
   const incidents = usePagesIncidents([p.id], false)
   const planned = incidents.data.filter((i) => !isClosed(i) && i.state === "scheduled")
   return (
-    <>
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
       <PageInfo p={p} incidents={incidents.data} />
       <MonitorsInfo p={p} />
       <ComingUpInfo p={p} planned={planned} />
-    </>
+    </PropertiesPanel>
   )
 }
 
 function PagesList({
   items,
-  inboxOf,
   active,
+  scroller,
 }: {
   items: StatusPage[]
-  inboxOf: (p?: StatusPage) => Inbox | undefined
   active: boolean
+  scroller: React.RefObject<HTMLDivElement | null>
 }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const text = useStatusText()
-  const listRef = useRef<HTMLDivElement>(null)
-  const { cursorId } = useListCursor(items, null, (id) => navigate(statusLink(id)), active, listRef, true, true)
+  const { cursorId } = useListCursor(items, null, (id) => navigate(statusLink(id)), active, scroller, true, true)
   return (
-    <div ref={listRef} className="@container/list">
-      <ListBox testId="list">
-        {items.map((p) => {
-          const inbox = inboxOf(p)
-          return (
-            <div key={p.id} data-row data-row-id={p.id} className={boxRowClass({ cursor: p.id === cursorId })}>
-              <button
-                type="button"
-                onClick={() => navigate(statusLink(p.id))}
-                className="flex min-w-0 flex-1 items-center gap-3 py-3 pe-3.5 text-start outline-none"
-                aria-label={t`Open ${p.name}`}
-                data-testid="status-home-page"
-              >
-                <InboxMark
-                  name={inbox?.name ?? p.name}
-                  color={inbox?.branding.color}
-                  className="size-[22px] rounded-[6px] text-caption"
-                />
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate text-body font-semibold">{p.name}</span>
-                  <span className="truncate text-small text-muted-foreground" dir="ltr">
-                    {hostOf(p.url)}
-                  </span>
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-2 text-small">
-                  <StateDot state={p.state} />
-                  <span className="hidden @md/list:inline">{text.component[p.state]}</span>
-                </span>
-                <span
-                  className={cn(
-                    "hidden w-24 shrink-0 text-end text-small @xl/list:block",
-                    p.published ? "text-ok" : "text-muted-foreground"
-                  )}
-                >
-                  {p.published ? <Trans>Published</Trans> : <Trans>Unpublished</Trans>}
-                </span>
-              </button>
-            </div>
-          )
-        })}
-      </ListBox>
-    </div>
+    <ul className="m-0 flex list-none flex-col p-0" aria-label={t`Status pages`} data-testid="list">
+      {items.map((p) => {
+        return (
+          <ListRow
+            key={p.id}
+            to={statusLink(p.id)}
+            rowId={p.id}
+            cursor={p.id === cursorId}
+            label={t`Open ${p.name}`}
+            testId="status-home-page"
+            icon={<ActivityIcon aria-hidden className="size-4 text-muted-foreground" />}
+            title={p.name}
+            secondary={<span dir="ltr">{hostOf(p.url)}</span>}
+            labels={
+              <span className="inline-flex items-center gap-1.5 text-caption text-muted-foreground">
+                <StateDot state={p.state} />
+                {text.component[p.state]}
+              </span>
+            }
+            meta={
+              <span className={p.published ? "text-ok" : undefined}>
+                {p.published ? <Trans>Published</Trans> : <Trans>Unpublished</Trans>}
+              </span>
+            }
+          />
+        )
+      })}
+    </ul>
   )
 }
 
@@ -472,22 +476,20 @@ export function StatusHome() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { canManage } = useSession()
-  const { items, pages, inboxOf, inboxes } = useStatusScope()
+  const link = useScopedLink()
+  const { items, pages, inboxes } = useStatusScope()
   const withPage = new Set(items.map((p) => p.inbox_id))
   const missing = canManage ? inboxes.filter((i) => isSupport(i) && !withPage.has(i.id)) : []
   const [creating, setCreating] = useState<string | null>(null)
   const [preview, setPreview] = useState(false)
   const [confirm, confirmDialog] = useConfirm()
+  const listRef = useRef<HTMLDivElement>(null)
   const pageId = params.get("page")
   const current = pageId ? items.find((p) => p.id === pageId) : undefined
   const raw = params.get("tab") as Tab | null
   const tab: Tab = raw && TABS.includes(raw) && (raw !== "settings" || canManage) ? raw : "overview"
   const at = current ? items.indexOf(current) : -1
   const patch = usePatchStatusPage(current?.id ?? "")
-  const newKey = keyLabel(STATUS_KEYS.newPage).join("")
-  const previewKey = keyLabel(STATUS_KEYS.preview).join("")
-  const publishKey = keyLabel(STATUS_KEYS.publishPage).join("")
-  const openKey = keyLabel(STATUS_KEYS.openPage).join("")
   const go = (id: string, t?: Tab) => navigate(statusLink(id, t && t !== "overview" ? t : undefined), { replace: true })
   const pick = (n: number) => items[n] && go(items[n].id, tab)
   const togglePublish = () => {
@@ -519,7 +521,7 @@ export function StatusHome() {
               ? { [STATUS_KEYS.openPage]: () => window.open(current.url, "_blank", "noopener,noreferrer") }
               : {}),
             ...(canManage ? { [STATUS_KEYS.publishPage]: togglePublish } : {}),
-            Escape: () => navigate("/status"),
+            Escape: () => navigate(link("/status")),
           }
         : {}),
     },
@@ -533,15 +535,17 @@ export function StatusHome() {
     settings: t`Settings`,
   }
   const createForm = creating !== null && (
-    <CreatePageForm
-      inboxes={missing}
-      inboxId={creating || undefined}
-      onClose={() => setCreating(null)}
-      onCreated={(p) => {
-        setCreating(null)
-        navigate(statusLink(p.id, "settings"))
-      }}
-    />
+    <div className="px-4 pt-3 phone:px-3">
+      <CreatePageForm
+        inboxes={missing}
+        inboxId={creating || undefined}
+        onClose={() => setCreating(null)}
+        onCreated={(p) => {
+          setCreating(null)
+          navigate(statusLink(p.id, "settings"))
+        }}
+      />
+    </div>
   )
   const dialogs = (
     <>
@@ -552,168 +556,139 @@ export function StatusHome() {
 
   if (current) {
     return (
-      <PageLayout
+      <DetailLayout
         testId="status-home"
-        label={current.name}
-        aside={
-          <InfoColumn label={t`Details`}>
-            <OverviewAside p={current} />
-          </InfoColumn>
+        wide={tab !== "overview"}
+        header={
+          <>
+            <PageHeader
+              crumbs={[
+                { label: t`Status`, to: link("/status"), testId: "top-back" },
+                { label: current.name, testId: "status-page-name" },
+              ]}
+              back={{ label: t`Status`, to: link("/status") }}
+              actions={
+                <MoreMenu
+                  actions={[
+                    {
+                      key: "preview",
+                      label: <Trans>Preview</Trans>,
+                      icon: <EyeIcon aria-hidden />,
+                      shortcut: STATUS_KEYS.preview,
+                      onClick: () => setPreview(true),
+                      testId: "status-preview",
+                    },
+                    current.published && {
+                      key: "open",
+                      label: <Trans>View page</Trans>,
+                      icon: <ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />,
+                      shortcut: STATUS_KEYS.openPage,
+                      href: current.url,
+                      testId: "status-open-public",
+                    },
+                    canManage &&
+                      current.published && {
+                        key: "publish",
+                        label: <Trans>Unpublish</Trans>,
+                        icon: <GlobeIcon aria-hidden />,
+                        shortcut: STATUS_KEYS.publishPage,
+                        disabled: patch.isPending,
+                        onClick: togglePublish,
+                        separated: true,
+                        testId: "status-publish",
+                      },
+                  ]}
+                />
+              }
+              primary={
+                canManage && !current.published
+                  ? { label: t`Publish`, icon: GlobeIcon, onClick: togglePublish, testId: "status-publish" }
+                  : undefined
+              }
+              testId="status-head"
+            />
+            <ViewTabs
+              current={tab}
+              label={t`Status page`}
+              tabs={TABS.filter((v) => v !== "settings" || canManage).map((v) => ({
+                key: v,
+                label: names[v],
+                to: statusLink(current.id, v === "overview" ? undefined : v),
+                testId: `status-tab-${v}`,
+              }))}
+            />
+          </>
         }
+        panel={tab === "overview" ? <OverviewAside p={current} /> : undefined}
       >
-        <PageTop back={{ label: t`Status pages`, to: "/status" }} />
-        <section className="@container flex min-w-0 flex-col" data-testid="status-page">
-          <PageTitle
-            title={<span data-testid="status-page-name">{current.name}</span>}
-            sub={
-              <span data-testid="status-published">
-                <span dir="ltr">{hostOf(current.url)}</span>
-                {" · "}
-                {current.published ? <Trans>Published</Trans> : <Trans>Unpublished</Trans>}
-              </span>
-            }
-            actions={
-              <>
-                <Button
-                  variant="outline"
-                  onClick={() => setPreview(true)}
-                  title={t`Preview (${previewKey})`}
-                  data-testid="status-preview"
-                >
-                  <Trans>Preview</Trans>
-                </Button>
-                {current.published && (
-                  <Button
-                    variant="outline"
-                    render={<a href={current.url} target="_blank" rel="noreferrer noopener" />}
-                    title={t`View page (${openKey})`}
-                    data-testid="status-open-public"
-                  >
-                    <Trans>View page</Trans>
-                    <ArrowUpRightIcon className="rtl:-scale-x-100" />
-                  </Button>
-                )}
-                {canManage && (
-                  <Button
-                    variant={current.published ? "outline" : "default"}
-                    disabled={patch.isPending}
-                    onClick={togglePublish}
-                    title={current.published ? t`Unpublish (${publishKey})` : t`Publish (${publishKey})`}
-                    data-testid="status-publish"
-                  >
-                    {current.published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>}
-                  </Button>
-                )}
-              </>
-            }
-            testId="status-head"
-          />
-          <FilterRow testId="status-sections">
-            <div className="-my-1 max-w-full overflow-x-auto py-1">
-              <Segmented
-                value={tab}
-                onChange={(v) => go(current.id, v)}
-                label={t`Status page`}
-                items={TABS.filter((v) => v !== "settings" || canManage).map((v) => ({
-                  value: v,
-                  label: names[v],
-                  testId: `status-tab-${v}`,
-                }))}
-              />
-            </div>
-          </FilterRow>
-          <ErrorLine error={patch.error} className="mt-3" />
-          <div key={current.id} className={tab === "overview" ? undefined : "mt-4 flex flex-col gap-4"}>
-            {tab === "overview" && <FlatOverview p={current} />}
-            {tab === "components" && <ComponentsTab page={current} />}
-            {tab === "subscribers" && <SubscribersTab page={current} />}
-            {tab === "settings" && canManage && <SettingsTab page={current} />}
-          </div>
+        <section key={current.id} className="@container flex min-w-0 flex-col gap-4" data-testid="status-page">
+          <ErrorLine error={patch.error} />
+          {tab === "overview" && <FlatOverview p={current} />}
+          {tab === "components" && <ComponentsTab page={current} />}
+          {tab === "subscribers" && <SubscribersTab page={current} />}
+          {tab === "settings" && canManage && <SettingsTab page={current} />}
         </section>
         {dialogs}
-      </PageLayout>
+      </DetailLayout>
     )
   }
 
-  const fmtCount = items.length
   return (
-    <PageLayout testId="status-home" label={t`Status pages`}>
-      <section className="flex min-w-0 flex-col">
-        <PageTitle
-          title={<Trans>Status pages</Trans>}
-          sub={
-            items.length > 0 ? (
-              <Plural value={fmtCount} one="# page" other="# pages" />
-            ) : (
-              <Trans>Public pages that say whether your products work</Trans>
-            )
+    <StatusShell
+      view="pages"
+      testId="status-home"
+      scrollRef={listRef}
+      primary={
+        missing.length > 0 && creating === null
+          ? { label: t`New status page`, onClick: () => setCreating(""), testId: "status-home-create" }
+          : undefined
+      }
+    >
+      {createForm}
+      {pageId && !pages.isPending && (
+        <p className="m-0 px-4 pt-3 text-small text-muted-foreground phone:px-3" data-testid="status-missing">
+          <Trans>This status page no longer exists or you cannot see it.</Trans>
+        </p>
+      )}
+      {pages.isPending ? (
+        <div aria-busy>
+          <ListSkeleton rows={3} />
+        </div>
+      ) : pages.error ? (
+        <EmptyView
+          testId="status-error"
+          title={<ErrorLine error={pages.error} />}
+          action={
+            <Button variant="line" size="bar" onClick={() => void pages.refetch()}>
+              <Trans>Try again</Trans>
+            </Button>
           }
-          actions={
-            missing.length > 0 && (
-              <Button
-                onClick={() => setCreating("")}
-                disabled={creating !== null}
-                title={t`Create status page (${newKey})`}
-                data-testid="status-home-create"
-              >
-                <PlusIcon />
-                <Trans>New status page</Trans>
-              </Button>
-            )
-          }
-          testId="status-head"
         />
-        {createForm}
-        {pageId && !pages.isPending && (
-          <p className="m-0 mt-3 text-small text-muted-foreground" data-testid="status-missing">
-            <Trans>This status page no longer exists or you cannot see it.</Trans>
-          </p>
-        )}
-        {pages.isPending ? (
-          <ListBox>
-            <ListBoxSkeleton rows={2} />
-          </ListBox>
-        ) : pages.error ? (
-          <ListBox testId="status-error">
-            <ListBoxEmpty
-              action={
-                <Button variant="outline" size="sm" onClick={() => void pages.refetch()}>
-                  <Trans>Try again</Trans>
-                </Button>
-              }
-            >
-              <ErrorLine error={pages.error} />
-            </ListBoxEmpty>
-          </ListBox>
-        ) : items.length === 0 ? (
-          <ListBox testId="status-home-empty">
-            <ListBoxEmpty
-              action={
-                missing.length > 0
-                  ? creating === null && (
-                      <Button variant="outline" size="sm" onClick={() => setCreating("")}>
-                        <PlusIcon />
-                        <Trans>New status page</Trans>
-                      </Button>
-                    )
-                  : !canManage && (
-                      <span className="text-small" data-testid="status-none">
-                        <Trans>No status page yet. Owners and admins create it.</Trans>
-                      </span>
-                    )
-              }
-            >
-              <Trans>
-                Tell your customers whether your product works. Each product gets one page, where you open incidents,
-                plan maintenance and set the state of each component.
-              </Trans>
-            </ListBoxEmpty>
-          </ListBox>
-        ) : (
-          <PagesList items={items} inboxOf={inboxOf} active={!busy} />
-        )}
-      </section>
+      ) : items.length === 0 ? (
+        <EmptyView
+          look="hero"
+          icon={<ActivityIcon aria-hidden className="size-6.5 text-faint" />}
+          testId="status-home-empty"
+          title={<Trans>No status page yet</Trans>}
+          text={
+            <Trans>
+              Tell your customers whether your product works. Each product gets one page, where you open incidents, plan
+              maintenance and set the state of each component.
+            </Trans>
+          }
+          action={
+            missing.length === 0 &&
+            !canManage && (
+              <span className="text-small text-muted-foreground" data-testid="status-none">
+                <Trans>No status page yet. Owners and admins create it.</Trans>
+              </span>
+            )
+          }
+        />
+      ) : (
+        <PagesList items={items} active={!busy} scroller={listRef} />
+      )}
       {dialogs}
-    </PageLayout>
+    </StatusShell>
   )
 }

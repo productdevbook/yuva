@@ -7,8 +7,8 @@ import { Link, Navigate, useLocation } from "react-router"
 import { ChannelIcon, ErrorLine, StepHeader } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { PropertyCard } from "@/features/home/PropertyCard"
-import { useHome } from "@/features/home/queries"
+import { PropertyCard } from "@/components/common/PropertyCard"
+import { useSetupState } from "@/features/setup/queries"
 import { useKindText } from "@/features/setup/ChannelStep"
 import { DEFAULT_COLOR, KindPreview, MailMock, PreviewCaption, SubscribeMock } from "@/features/setup/previews"
 import { orderByFocus, startPath, type HubId, type SetupState } from "@/features/setup/setup"
@@ -18,7 +18,7 @@ import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useChannelMap, useInboxes } from "@/lib/workspace"
 
-export function useHubText() {
+function useHubText() {
   const { t } = useLingui()
   const kinds = useKindText()
   return {
@@ -53,7 +53,7 @@ export function useHubText() {
   }
 }
 
-export function useHubPlaces(): Record<HubId, string> {
+function useHubPlaces(): Record<HubId, string> {
   const channels = [...useChannelMap().values()]
   const settingsOf = (kind: "chat" | "email" | "app") => {
     const ch = channels.find((c) => c.kind === kind)
@@ -70,7 +70,7 @@ export function useHubPlaces(): Record<HubId, string> {
   }
 }
 
-export function hubTarget(item: HomeSetupItem, places: Record<HubId, string>) {
+function hubTarget(item: HomeSetupItem, places: Record<HubId, string>) {
   return item.done ? places[item.id] : startPath(item.id)
 }
 
@@ -116,7 +116,7 @@ function HubPreview({ id }: { id: HubId }) {
 export function SetupHub() {
   const { canManage, membership } = useSession()
   const state = (useLocation().state ?? {}) as SetupState
-  const home = useHome(canManage)
+  const home = useSetupState(canManage)
   const text = useHubText()
   const places = useHubPlaces()
   const [focus, setFocus] = useState<HubId>("chat")
@@ -127,7 +127,7 @@ export function SetupHub() {
     <SetupLayout
       preview={<HubPreview id={focus} />}
       leave={
-        <Button variant="ghost" size="sm" render={<Link to={state.back ?? "/"} replace />} data-testid="setup-later">
+        <Button variant="plain" size="bar" render={<Link to={state.back ?? "/"} replace />} data-testid="setup-later">
           {left > 0 ? <Trans>Do this later</Trans> : <Trans>Close</Trans>}
         </Button>
       }
@@ -146,20 +146,20 @@ export function SetupHub() {
         !home.error && (
           <div className="flex flex-col gap-2">
             {Array.from({ length: 6 }, (_, i) => (
-              <Skeleton key={i} className="h-[60px] rounded-md" />
+              <Skeleton key={i} className="h-15 rounded-md" />
             ))}
           </div>
         )
       ) : (
-        <ul className="border-b border-line-soft" data-testid="setup-hub">
+        <ul className="border-b border-hairline" data-testid="setup-hub">
           {items.map((item) => (
             <li key={item.id}>
               <Link
                 to={hubTarget(item, places)}
                 state={item.done ? undefined : ({ back: "/setup" } satisfies SetupState)}
                 className={cn(
-                  "group flex w-full items-center gap-3.5 border-t border-line-soft px-1 py-3.5 text-start transition-colors outline-none hover:bg-subtle focus-visible:bg-subtle focus-visible:ring-2 focus-visible:ring-ring",
-                  focus === item.id && "bg-subtle"
+                  "group flex w-full items-center gap-3.5 border-t border-hairline px-1 py-3.5 text-start transition-colors outline-none hover:bg-row-hover focus-visible:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring",
+                  focus === item.id && "bg-row-hover"
                 )}
                 onMouseEnter={() => setFocus(item.id)}
                 onFocus={() => setFocus(item.id)}

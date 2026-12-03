@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { ArrowUpRightIcon, BuildingIcon, ClockIcon, RefreshCwIcon } from "lucide-react"
+import { ArrowUpRightIcon, BuildingIcon, RefreshCwIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router"
 
@@ -15,20 +15,25 @@ import { signInPath } from "@/lib/next"
 import { useMe, useSignOut } from "@/lib/session"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { EmptyView } from "@/components/common/EmptyView"
 
 function defaultScopes(req: OAuthRequest, offered: ApiKeyScope[]) {
   const asked = req.requested_scopes
   return new Set(asked ? offered.filter((s) => asked.includes(s)) : offered.filter((s) => !OPT_IN_SCOPES.includes(s)))
 }
 
-function Ended({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+function Ended({
+  title,
+  children,
+  action,
+}: {
+  title: React.ReactNode
+  children?: React.ReactNode
+  action?: React.ReactNode
+}) {
   return (
     <AuthLayout>
-      <AuthHeading icon={<ClockIcon />} tone="muted" title={title} className="mb-0">
-        <div className="flex flex-col items-start gap-3" data-testid="consent-ended">
-          {children}
-        </div>
-      </AuthHeading>
+      <EmptyView title={title} text={children} action={action} testId="consent-ended" />
     </AuthLayout>
   )
 }
@@ -93,8 +98,9 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
         <p>
           <Trans>You can disconnect it at any time in Settings, under Connected apps.</Trans>{" "}
           <Button
+            size="bar"
             variant="link"
-            className="text-small text-muted-foreground underline hover:text-foreground"
+            className="text-muted-foreground underline hover:text-foreground"
             onClick={async () => {
               await signOut()
               navigate(signInPath(location.pathname, location.search), { replace: true })
@@ -112,7 +118,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
         </Trans>
       </AuthHeading>
 
-      <dl className="divide-y divide-line-soft border-y border-line-soft">
+      <dl className="divide-y divide-line-soft border-y border-hairline">
         <Fact label={<Trans>App</Trans>} testId="consent-client">
           <span className="font-medium">{clientName}</span>
           <span className="block text-caption text-muted-foreground">
@@ -177,7 +183,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
                   )
                 )
               }}
-              className="gap-0 divide-y rounded-xl border"
+              className="gap-0 divide-y border-y border-hairline"
             >
               {req.workspaces.map((w) => (
                 <Label key={w.workspace_id} className="gap-3 px-3.5 py-2.5 font-normal" data-testid="consent-workspace">
@@ -200,7 +206,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
               hint={
                 <>
                   {chosen.length === 0 && (
-                    <p role="alert" className="text-caption text-destructive">
+                    <p role="alert" className="text-caption text-bad">
                       <Trans>Pick at least one.</Trans>
                     </p>
                   )}
@@ -239,6 +245,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
       <ErrorLine error={error} className="mt-5" />
       <div className="mt-6 flex flex-col gap-2.5">
         <Button
+          variant="ink"
           size="lg"
           disabled={busy || !workspace || chosen.length === 0}
           onClick={() => approve.mutate()}
@@ -246,7 +253,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
         >
           <Trans>Allow</Trans>
         </Button>
-        <Button variant="ghost" size="lg" disabled={busy} onClick={() => deny.mutate()} data-testid="consent-deny">
+        <Button variant="plain" size="lg" disabled={busy} onClick={() => deny.mutate()} data-testid="consent-deny">
           <Trans>Deny</Trans>
         </Button>
       </div>
@@ -285,12 +292,15 @@ export function ConsentPage() {
     return <Expired />
   if (me.error || request.error) {
     return (
-      <Ended title={<Trans>Could not reach the server</Trans>}>
-        <Button variant="outline" onClick={() => (me.error ? me.refetch() : request.refetch())}>
-          <RefreshCwIcon />
-          <Trans>Try again</Trans>
-        </Button>
-      </Ended>
+      <Ended
+        title={<Trans>Could not reach the server</Trans>}
+        action={
+          <Button variant="line" size="bar" onClick={() => (me.error ? me.refetch() : request.refetch())}>
+            <RefreshCwIcon />
+            <Trans>Try again</Trans>
+          </Button>
+        }
+      />
     )
   }
   if (!request.data || !me.data) return <div className="min-h-svh bg-background" />

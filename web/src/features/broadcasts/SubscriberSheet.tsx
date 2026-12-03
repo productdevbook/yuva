@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useRefreshList, useSubscription } from "@/features/broadcasts/queries"
-import { StatusTag } from "@/features/settings/ui"
+import { StatusTag } from "@/components/common/FormParts"
 import { api, unwrap, type ConsentEvent, type Subscription, type SubscriptionState } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useMemberMap } from "@/lib/workspace"
@@ -67,7 +67,7 @@ function useConsentRows() {
 
 function Facts({ rows }: { rows: Row[] }) {
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-xl border bg-surface px-3.5 py-3 text-small">
+    <dl className="grid grid-cols-kv gap-x-4 gap-y-2 rounded-xl border bg-surface px-3.5 py-3 text-small">
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-faint">{k}</dt>
@@ -86,7 +86,7 @@ function EventItem({ e, extra }: { e: ConsentEvent; extra: Row[] }) {
   const by = member ? member.name || member.email : e.api_key_id ? t`An API key` : ""
   return (
     <li className="relative flex flex-col gap-1 ps-5 pb-4 last:pb-0" data-testid="consent-event">
-      <span className="absolute -start-[4.5px] top-1.5 size-2 rounded-full bg-brand" aria-hidden />
+      <span className="absolute -start-1 top-1.5 size-2 rounded-full bg-brand" aria-hidden />
       <span className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-body font-medium">{text.consentEvent[e.kind]}</span>
         <time className="text-caption text-faint" dateTime={e.created_at}>
@@ -102,7 +102,7 @@ function EventItem({ e, extra }: { e: ConsentEvent; extra: Row[] }) {
           <summary className="w-fit cursor-pointer text-muted-foreground hover:text-foreground">
             <Trans>Details</Trans>
           </summary>
-          <dl className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+          <dl className="mt-1 grid grid-cols-kv gap-x-3 gap-y-1">
             {extra.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="text-faint">{k}</dt>
@@ -181,7 +181,7 @@ export function SubscriberSheet({
         }
       }}
     >
-      <SheetContent side="right" className="w-full sm:w-[30rem]" data-testid="subscriber-sheet">
+      <SheetContent side="right" className="w-full sm:w-120" data-testid="subscriber-sheet">
         <SheetHeader>
           <SheetTitle className="pe-8 break-all">{s?.email ?? "…"}</SheetTitle>
           <SheetDescription>
@@ -256,7 +256,7 @@ export function SubscriberSheet({
               </section>
             )}
             {!s.events && (
-              <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-body">
+              <dl className="grid grid-cols-kv gap-x-4 gap-y-1.5 text-body">
                 {[
                   [t`Added`, s.created_at],
                   [t`Agreed`, s.consent_at],
@@ -304,11 +304,11 @@ export function SubscriberSheet({
                   )}
                 </p>
                 <div className="flex flex-wrap justify-end gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => setAsking(null)}>
+                  <Button variant="plain" size="sm" onClick={() => setAsking(null)}>
                     <Trans>Cancel</Trans>
                   </Button>
                   <Button
-                    variant="destructive"
+                    variant="line-bad"
                     size="sm"
                     disabled={unsubscribe.isPending || remove.isPending}
                     onClick={() => (asking === "delete" ? remove.mutate() : unsubscribe.mutate())}
@@ -323,7 +323,7 @@ export function SubscriberSheet({
               <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-4">
                 {s.state === "pending" && (
                   <Button
-                    variant="outline"
+                    variant="line"
                     size="sm"
                     onClick={() => resend.mutate()}
                     disabled={resend.isPending}
@@ -333,19 +333,14 @@ export function SubscriberSheet({
                   </Button>
                 )}
                 {s.state !== "unsubscribed" && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setAsking("unsubscribe")}
-                    data-testid="unsubscribe"
-                  >
+                  <Button variant="line" size="sm" onClick={() => setAsking("unsubscribe")} data-testid="unsubscribe">
                     <Trans>Unsubscribe</Trans>
                   </Button>
                 )}
                 <Button
-                  variant="ghost"
+                  variant="plain-bad"
                   size="sm"
-                  className="ms-auto text-destructive hover:text-destructive"
+                  className="ms-auto"
                   onClick={() => setAsking("delete")}
                   data-testid="delete-subscription"
                 >

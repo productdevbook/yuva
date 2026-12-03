@@ -43,7 +43,7 @@ export function useOfferedDesigns(inboxId: string, q: string, enabled: boolean) 
   })
 }
 
-export function previewDesign(
+function previewDesign(
   conversationId: string,
   pick: DesignPick,
   body: string | undefined,

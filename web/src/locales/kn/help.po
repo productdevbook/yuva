@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kn\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} ಲೇಖನ} other {{shown} ಲೇಖನಗಳು}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "ಉಪ-ಸಂಗ್ರಹ ಸೇರಿಸಿ"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "ವಿಳಾಸ"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "ವಿಳಾಸ ಮತ್ತು ಹುಡುಕಾಟ"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "ಲೇಖನ ವೀಕ್ಷಣೆಗಳು"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "ಲೇಖನಗಳು"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "ಈ ಭಾಷೆಗಳಲ್ಲಿ ಲೇಖನಗಳನ್ನು ಬರೆದು ಪ್ರಕಟಿಸಬಹುದು. ಸಂದರ್ಶಕರಿಗೆ ಅವರ ಭಾಷೆ ಇದ್ದರೆ ಕಾಣಿಸುತ್ತದೆ."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "ಲೇಖನಗಳು ಸಂಗ್ರಹವಿಲ್ಲದೆಯೂ ಇರಬಹುದು."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "ಈ ಸಂಗ್ರಹದ ಲೇಖನಗಳು"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "ನಿಮಗೆ ಬರೆಯುವ ಮೊದಲು ಜನರು ಓದುವ ಲೇಖನಗಳು"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "ಬದಲಾಯಿಸಲಾಗಿದೆ"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
@@ -281,12 +275,9 @@ msgstr "ಕೋಡ್ ಬ್ಲಾಕ್"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "ಸಂಗ್ರಹ"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "ಸಂಗ್ರಹಗಳು"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "ಸಹಾಯ ಕೇಂದ್ರವನ್ನು ಅದರ ಸಂಗ್ರ
 msgid "Description"
 msgstr "ವಿವರಣೆ"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "ವಿವರಗಳು"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "ಕರಡು"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "ಕರಡು ಸಲ್ಲಿಸಲಾಗಿದೆ. ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಅದನ್ನು ಪ್ರಕಟಿಸಬಹುದು."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳು"
@@ -431,25 +425,17 @@ msgstr "ಎಲ್ಲಾ ಅನುವಾದಗಳು, ಅವುಗಳ ಪರಿ�
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "ಬರೆದದ್ದೆಲ್ಲ ಪ್ರಕಟವಾಗಿದೆ."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "ಸಂಗ್ರಹದ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "ಸ್ಥಿತಿಯ ಪ್ರಕಾರ ಫಿಲ್ಟರ್"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "ಫಾರ್ಮ್ಯಾಟಿಂಗ್"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "ಏನೂ ಸಿಗಲಿಲ್ಲ"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "ಸಂದರ್ಶಕರು ಬ್ರೌಸ್ ಮಾಡಲು ಅನು
 msgid "Heading"
 msgstr "ಶೀರ್ಷಿಕೆ"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ಸಹಾಯ ಕೇಂದ್ರ"
@@ -485,7 +469,6 @@ msgstr "ಸಹಾಯ ಕೇಂದ್ರ ಅಳಿಸಲಾಗಿದೆ"
 msgid "Help centers are turned off on this server."
 msgstr "ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಸಹಾಯ ಕೇಂದ್ರಗಳು ಆಫ್ ಆಗಿವೆ."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "ಉಪಯುಕ್ತ"
@@ -542,7 +525,6 @@ msgstr "ಅದರ ಕರಡು ಮತ್ತು ಪರಿಷ್ಕರಣೆಗಳ
 msgid "Keep mine"
 msgstr "ನನ್ನದನ್ನು ಇರಿಸಿ"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "ಭಾಷೆ"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "ಭಾಷೆಗಳು"
@@ -560,10 +543,6 @@ msgstr "ಭಾಷೆಗಳು"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "ಕಳೆದ {d} ದಿನಗಳು"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "ಕಳೆದ 7 ದಿನಗಳು"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "ಇನ್ನಷ್ಟು"
 msgid "More for {name}"
 msgstr "{name} ಗಾಗಿ ಇನ್ನಷ್ಟು"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "ಸರಿಸಿ"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} ಸರಿಸಿ. ಎಳೆಯಿರಿ, ಅಥವಾ ಬಾಣ ಕೀಗಳೊಂದಿಗೆ Alt ಒತ್ತಿರಿ."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "ಹೊಸ ಲೇಖನ"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "ಹೊಸ ಲೇಖನ"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "ಹೊಸ ಲೇಖನ ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "ಹೊಸ ಸಂಗ್ರಹ"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "ಹೊಸ ಸಂಗ್ರಹ ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಲೇಖನ ಓದಲ್ಪಟ್ಟಿಲ್ಲ."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "ಇನ್ನೂ ಲೇಖನಗಳಿಲ್ಲ. ನಿಮ್ಮ ಗ್ರಾಹಕರು ಪದೇ ಪದೇ ಕೇಳುವ ಮೊದಲ ಉತ್ತರವನ್ನು ಬರೆಯಿರಿ."
+msgid "No articles yet"
+msgstr "ಇನ್ನೂ ಲೇಖನಗಳಿಲ್ಲ"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "ಸಂಗ್ರಹವಿಲ್ಲ"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "ಇನ್ನೂ ಸಂಗ್ರಹಗಳಿಲ್ಲ. ಲೇಖನಗಳು ಸಂಗ್ರಹವಿಲ್ಲದೆ ಇರಬಹುದು."
+msgid "No collections yet"
+msgstr "ಇನ್ನೂ ಸಂಗ್ರಹಗಳಿಲ್ಲ"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳಿಲ್ಲ. ಬರೆದದ್ದೆಲ್ಲವೂ ಪ್ರಕಟವಾಗಿದೆ."
+msgid "No drafts."
+msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳಿಲ್ಲ."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "ಇದನ್ನು ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವ
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "ತೆರೆಯಿರಿ"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language} ನಲ್ಲಿ ಮೂಲ"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "ಮೂಲ ಪಠ್ಯ ({alt} C)"
+msgid "Original text"
+msgstr "ಮೂಲ ಪಠ್ಯ"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "ಪ್ಲಗ್"
 msgid "Preview"
 msgstr "ಮುನ್ನೋಟ"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "ಮುನ್ನೋಟ ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "ಮುನ್ನೋಟ ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "ಪ್ರಕಟಿಸಿ"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "ಪ್ರಕಟಿಸಿ ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "ತೆರೆದ ಫಲಿತಾಂಶಗಳು"
 msgid "Revisions"
 msgstr "ಪರಿಷ್ಕರಣೆಗಳು"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "ಪರಿಷ್ಕರಣೆಗಳು ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "ಉಳಿಸಲಾಗಿದೆ"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "ಉಳಿಸಲಾಗುತ್ತಿದೆ"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "ಉಳಿಸಲಾಗುತ್ತಿದೆ…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "ಹುಡುಕಿ"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "ಲೇಖನಗಳನ್ನು ಹುಡುಕಿ…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "ಹುಡುಕಾಟದ ಕೊರತೆಗಳು"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "ಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹುಡುಕಿ"
 msgid "Search words"
 msgstr "ಹುಡುಕಾಟ ಪದಗಳು"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "ಹುಡುಕಲಾಗಿದೆ, ಏನೂ ಸಿಗಲಿಲ್ಲ"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "ಹುಡುಕಾಟಗಳು"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "ಫಲಿತಾಂಶವಿಲ್ಲದ ಹುಡುಕಾಟಗಳು"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "ಆಯ್ಕೆ"
+msgid "Select all"
+msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "ಕಳುಹಿಸಿದ್ದು"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
@@ -1020,10 +950,6 @@ msgstr "ಮುಖಪುಟದಲ್ಲಿ ಹೆಸರಿನ ಕೆಳಗೆ ತ
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "ಲೇಖನಕ್ಕೆ ಸಂದರ್ಶಕರ ಭಾಷೆಯಲ್ಲಿ ಅನುವಾದ ಇಲ್ಲದಿದ್ದಾಗ ತೋರಿಸಲಾಗುತ್ತದೆ."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "ಸೈಟ್"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "ಸೈಟ್ ಲಿಂಕ್"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "ಶೀರ್ಷಿಕೆಯಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಪಠ್ಯವನ್ನು ನಂತರ ಬರೆಯುತ್ತೀರಿ, ಪ್ರಕಟವಾಗುವವರೆಗೆ ಅದು ಕರಡಾಗಿರುತ್ತದೆ."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "ಕರಡು ಸಲ್ಲಿಸಿ"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "ಸ್ಥಿತಿ"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "ಕರಡು ಸಲ್ಲಿಸಿ ({publishKey})"
+msgid "Submit draft"
+msgstr "ಕರಡು ಸಲ್ಲಿಸಿ"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "ಹುಡುಕಲು ಒಂದು ಪದವನ್ನು ಟೈಪ್ �
 msgid "Unpublish"
 msgstr "ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ಅನುವಾದಗಳ ಪ್ರಕಟಣೆಯನ್ನು ಹಿಂಪಡೆಯಬೇಕೆ?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "ಈ ಅನುವಾದದ ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಬೇಕೇ?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "ಪ್ರಕಟವಾಗಿಲ್ಲ"
 
@@ -1205,6 +1127,10 @@ msgstr "ಪ್ರಕಟವಾಗದ ಬದಲಾವಣೆಗಳು"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "ಉಳಿಸದ ಬದಲಾವಣೆಗಳು"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ ಲೇಖನ"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "ವೀಕ್ಷಿಸಿ"
 msgid "View site"
 msgstr "ಸೈಟ್ ನೋಡಿ"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "ಸೈಟ್ ನೋಡಿ ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "ವೀಕ್ಷಣೆಗಳು"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "ಗೋಚರತೆ"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "ಸಂದರ್ಶಕರು ಟೈಪ್ ಮಾಡಿ ಏನೂ ಸಿಗದ ಪದಗಳು. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಹೊಸ ಲೇಖನ ವೇಗದ ಪರಿಹಾರ."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "ಬರೆಯಿರಿ"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "ಉತ್ತರವನ್ನು Markdown ನಲ್ಲಿ ಬರೆಯಿರಿ…"
+msgid "Write the article in Markdown…"
+msgstr "ಲೇಖನವನ್ನು Markdown ನಲ್ಲಿ ಬರೆಯಿರಿ…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "ನಿಮ್ಮ ಗ್ರಾಹಕರು ಮತ್ತೆ ಮತ್ತೆ ಕೇಳುವ ಮೊದಲ ಉತ್ತರವನ್ನು ಬರೆಯಿರಿ."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "ಇಲ್ಲಿ ಬರೆಯಲಾಗುತ್ತದೆ, Yuva ಹೋಸ್ಟ್ ಮಾಡುವ ಪುಟಗಳಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಚಾಟ್ ವಿಜೆಟ್ ಹಾಗೂ ಉತ್ತರ ಪೆಟ್ಟಿಗೆಯಿಂದ ಹುಡುಕಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸ್ವಂತ ಸೈಟ್‌ನ ದಸ್ತಾವೇಜು ಪುಟಗಳು <0>Docs</0> ಅಡಿಯಲ್ಲಿವೆ."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

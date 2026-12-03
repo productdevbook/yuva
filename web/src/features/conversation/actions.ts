@@ -18,7 +18,7 @@ import { useSession } from "@/lib/session"
 import { newId } from "@/lib/utils"
 import { useLiveContext } from "@/lib/workspace"
 
-export type ReplyDraft = {
+type ReplyDraft = {
   body: string
   mode: "message" | "note"
   files: File[]
@@ -111,7 +111,7 @@ export function useDraftRevision(id: string) {
   return useSyncExternalStore(subscribeDrafts, () => revisions.get(id) ?? 0)
 }
 
-export const UNDO_MS = 6000
+const UNDO_MS = 6000
 
 export type PendingReply = {
   key: string
@@ -177,7 +177,7 @@ function cancel(key: string) {
   return true
 }
 
-export function flushOutbox() {
+function flushOutbox() {
   for (const [key, run] of runners) {
     cancel(key)
     run()

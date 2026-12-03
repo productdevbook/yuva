@@ -16,6 +16,7 @@ import { Fragment, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 
 import { ErrorLine, Notice, StepHeader } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -32,7 +33,7 @@ import {
 import type { ConnectState } from "@/features/migrations/SourceStep"
 import { guideUrl, TEST_STEPS, useGuides, useMigrationText, useTestCodeText } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import type {
   Migration,
   MigrationCredentialsInput,
@@ -132,7 +133,8 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
             <Trans>Connected to {storedHost}. Enter the password again only to change it.</Trans>
           </p>
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="self-start"
             render={<Link to={`/migrations/${m.id}/choose`} />}
             data-testid="migration-connect-skip"
@@ -143,7 +145,7 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
         </Notice>
       )}
 
-      <section className="mb-6 rounded-2xl border bg-card p-4" aria-labelledby="migration-guide">
+      <section className="mb-6 border-y border-hairline py-4" aria-labelledby="migration-guide">
         <h2 id="migration-guide" className="flex items-center gap-2 text-body font-medium">
           <KeyRoundIcon className="size-4 text-faint" />
           {preset.app_password ? <Trans>Use an app password</Trans> : <Trans>Before you connect</Trans>}
@@ -155,8 +157,8 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
         </ol>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             render={<a href={guide.link} target="_blank" rel="noreferrer" />}
             data-testid="migration-guide-link"
           >
@@ -165,8 +167,8 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
           </Button>
           {guide.link !== guideUrl(preset.guide) && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               render={<a href={guideUrl(preset.guide)} target="_blank" rel="noreferrer" />}
             >
               <Trans>Full guide</Trans>
@@ -176,20 +178,38 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
       </section>
 
       {canSet && (
-        <form
-          className="flex flex-col gap-5"
-          onSubmit={(e) => {
-            e.preventDefault()
+        <FormPage
+          submit={null}
+          onSubmit={() => {
             if (valid) run.mutate()
           }}
+          error={run.error}
+          footer={
+            ok ? (
+              <div className="basis-full">
+                <Connected m={m} result={result!} reconnected={reconnecting} />
+              </div>
+            ) : (
+              <Button
+                variant="ink"
+                type="submit"
+                size="bar"
+                disabled={!valid || run.isPending}
+                data-testid="migration-test"
+              >
+                {run.isPending && <LoaderIcon className="animate-spin" />}
+                {result ? <Trans>Test again</Trans> : <Trans>Test connection</Trans>}
+              </Button>
+            )
+          }
         >
           <Field label={<Trans>User name</Trans>} htmlFor="migration-username">
             <Input
+              size="lg"
               id="migration-username"
               autoComplete="off"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="h-10 rounded-xl"
               data-testid="migration-username"
             />
           </Field>
@@ -198,12 +218,13 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
             htmlFor="migration-password"
           >
             <Input
+              variant="mono"
+              size="lg"
               id="migration-password"
               type="password"
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-10 rounded-xl font-mono"
               data-testid="migration-password"
             />
           </Field>
@@ -221,7 +242,7 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
                 <Trans>Server settings</Trans>
               </button>
               {serverOpen && (
-                <div id="migration-server" className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_6rem_8rem]">
+                <div id="migration-server" className="grid gap-4 sm:grid-cols-field-pair">
                   {several ? (
                     <Field label={<Trans>Server</Trans>} htmlFor="migration-host" className="sm:col-span-3">
                       <ChoiceSelect
@@ -237,21 +258,21 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
                     <>
                       <Field label={<Trans>IMAP server</Trans>} htmlFor="migration-host">
                         <Input
+                          size="lg"
                           id="migration-host"
                           value={host}
                           onChange={(e) => setHost(e.target.value)}
                           placeholder="imap.example.com"
-                          className="h-10 rounded-xl"
                           data-testid="migration-host"
                         />
                       </Field>
                       <Field label={<Trans>Port</Trans>} htmlFor="migration-port">
                         <Input
+                          size="lg"
                           id="migration-port"
                           inputMode="numeric"
                           value={port}
                           onChange={(e) => setPort(e.target.value.replace(/\D/g, ""))}
-                          className="h-10 rounded-xl"
                         />
                       </Field>
                       <Field label={<Trans>Encryption</Trans>} htmlFor="migration-tls">
@@ -299,7 +320,7 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
           <TestSteps pending={run.isPending} result={result} provider={provider} host={host || start.host} />
 
           {pinned && !ok && (
-            <div className="flex flex-col gap-2 rounded-xl border p-3.5" data-testid="migration-certificate">
+            <div className="flex flex-col gap-2 border-y border-hairline py-3.5" data-testid="migration-certificate">
               <p className="text-small text-faint">
                 <Trans>SHA-256 fingerprint of the certificate the server sent</Trans>
               </p>
@@ -328,24 +349,7 @@ export function ConnectStep({ m, preset }: { m: Migration; preset: MigrationPres
               </Label>
             </div>
           )}
-
-          <ErrorLine error={run.error} />
-
-          {ok ? (
-            <Connected m={m} result={result!} reconnected={reconnecting} />
-          ) : (
-            <Button
-              type="submit"
-              size="lg"
-              className="self-start"
-              disabled={!valid || run.isPending}
-              data-testid="migration-test"
-            >
-              {run.isPending && <LoaderIcon className="animate-spin" />}
-              {result ? <Trans>Test again</Trans> : <Trans>Test connection</Trans>}
-            </Button>
-          )}
-        </form>
+        </FormPage>
       )}
     </WizardLayout>
   )
@@ -384,8 +388,8 @@ function TakeoutOffer({ m }: { m: Migration }) {
       </p>
       <ErrorLine error={replace.error} />
       <Button
-        variant="outline"
-        size="sm"
+        variant="line"
+        size="bar"
         className="self-start"
         onClick={start}
         disabled={replace.isPending}
@@ -426,16 +430,16 @@ function TestSteps({
           <Trans>The test stopped at a step.</Trans>
         )}
       </p>
-      <ol className="flex flex-col divide-y rounded-xl border">
+      <ol className="flex flex-col divide-y border-y border-hairline">
         {TEST_STEPS.map((step) => {
           const s = ran.get(step)
           const status = pending ? "running" : !s ? "skipped" : s.ok ? "ok" : "failed"
           return (
             <li key={step} className="flex items-center gap-3 px-3.5 py-2.5 text-body" data-state={status}>
               {status === "ok" ? (
-                <CheckIcon className="size-4 shrink-0 text-success" aria-hidden="true" />
+                <CheckIcon className="size-4 shrink-0 text-ok" aria-hidden="true" />
               ) : status === "failed" ? (
-                <XIcon className="size-4 shrink-0 text-destructive" aria-hidden="true" />
+                <XIcon className="size-4 shrink-0 text-bad" aria-hidden="true" />
               ) : status === "running" ? (
                 <LoaderIcon className="size-4 shrink-0 animate-spin text-faint" aria-hidden="true" />
               ) : (
@@ -489,7 +493,7 @@ function Connected({ m, result, reconnected }: { m: Migration; result: Migration
           <p>
             <Trans>The migration continues where it stopped.</Trans>
           </p>
-          <Button size="sm" className="self-start" render={<Link to="/settings/migrations" />}>
+          <Button variant="ink" size="bar" className="self-start" render={<Link to="/settings/migrations" />}>
             <Trans>Back to the migrations</Trans>
           </Button>
         </>
@@ -499,7 +503,8 @@ function Connected({ m, result, reconnected }: { m: Migration; result: Migration
             <Trans>If an assistant sent you here, you can go back to it now, or choose what to bring yourself.</Trans>
           </p>
           <Button
-            size="sm"
+            variant="ink"
+            size="bar"
             className="self-start"
             render={<Link to={`/migrations/${m.id}/choose`} />}
             data-testid="migration-connect-continue"

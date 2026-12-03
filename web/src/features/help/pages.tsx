@@ -1,28 +1,25 @@
 import "@/features/help/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowUpRightIcon, LoaderIcon, PlusIcon } from "lucide-react"
+import { ArrowUpRightIcon, EyeIcon, GlobeIcon, LoaderIcon, PlusIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router"
 
-import { InfoColumn, PageLayout } from "@/components/common"
-import {
-  FilterMenu,
-  FilterRow,
-  FilterSearch,
-  ListBox,
-  ListBoxEmpty,
-  ListBoxSkeleton,
-  PageTitle,
-} from "@/components/common/ListBox"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { MoreMenu } from "@/components/common/MoreMenu"
+import { PublishedChip } from "@/components/common/PublishedChip"
+import { HELP_KEYS } from "@/components/common/ShortcutSheet"
 import { toast } from "@/components/common/Toast"
-import { HELP_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { InlineSearch } from "@/components/shell/InlineSearch"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ArticlesTab, HelpAside, NewArticleForm, type ArticleState } from "@/features/help/ArticlesTab"
-import { DocsNote, usePublishToggle } from "@/features/help/CenterBar"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { ArticlesTab, NewArticleForm, type ArticleState } from "@/features/help/ArticlesTab"
+import { usePublishToggle } from "@/features/help/CenterBar"
 import { CollectionsTab, type CollectionFormState } from "@/features/help/CollectionsTab"
 import { CreateCenterDialog } from "@/features/help/CreateCenterDialog"
+import { HelpBody, HelpCenterCrumb, HelpShell, type HelpView } from "@/app/HelpShell"
 import { centerLink, useHelpCenter, useHelpCenters, useHelpCollections, useHelpPreview } from "@/features/help/queries"
 import { ReportTab } from "@/features/help/ReportTab"
 import { SettingsTab } from "@/features/help/SettingsTab"
@@ -42,7 +39,7 @@ function useCenterChoice() {
   const [inboxId] = useInboxFilter()
   const inboxes = useInboxes()
   const centers = useHelpCenters()
-  const all = (inboxes.data ?? []).map((inbox) => ({
+  const all = (inboxes.data ?? []).filter(isSupport).map((inbox) => ({
     inbox,
     center: centers.data?.find((c) => c.inbox_id === inbox.id),
   }))
@@ -73,14 +70,7 @@ function CreateCenterButtons({ inboxes, onCreate }: { inboxes: Inbox[]; onCreate
   return inboxes.map((i) => {
     const product = i.name
     return (
-      <Button
-        key={i.id}
-        variant="ghost"
-        size="sm"
-        className="h-8"
-        onClick={() => onCreate(i)}
-        data-testid="help-nav-create"
-      >
+      <Button key={i.id} variant="line" size="bar" onClick={() => onCreate(i)} data-testid="help-nav-create">
         <PlusIcon />
         <Trans>New help center for {product}</Trans>
       </Button>
@@ -89,64 +79,52 @@ function CreateCenterButtons({ inboxes, onCreate }: { inboxes: Inbox[]; onCreate
 }
 
 export function HelpHome() {
-  const { t } = useLingui()
   const { canManage } = useSession()
   const { all, groups, pending, error } = useCenterChoice()
   const [create, dialog] = useCreateCenter()
   const [params] = useSearchParams()
-  const first = groups.find((g) => g.center)?.center
+  const wanted = params.get("inbox")
+  const picked = wanted ? all.find((g) => g.inbox.id === wanted) : undefined
+  const first = picked ? picked.center : groups.find((g) => g.center)?.center
   if (first) return <Navigate to={centerLink(first.id, params.get("tab") ?? undefined)} replace />
-  const target = groups.find((g) => !g.center) ?? all.find((g) => !g.center)
+  const target = picked ?? groups.find((g) => !g.center) ?? all.find((g) => !g.center)
   return (
-    <PageLayout testId="help-home" label={t`Help center`}>
-      <section className="flex min-w-0 flex-col" data-testid="help-panel">
-        <PageTitle
-          title={<Trans>Help center</Trans>}
-          sub={<Trans>Articles people read before they write to you</Trans>}
-          testId="help-head"
-        />
-        <ListBox>
-          {pending ? (
-            <ListBoxSkeleton rows={3} />
-          ) : error ? (
-            <ListBoxEmpty>
-              <ErrorLine error={error} />
-            </ListBoxEmpty>
-          ) : target ? (
-            <ListBoxEmpty
-              action={
-                canManage ? (
-                  <Button onClick={() => create(target.inbox)} data-testid="create-help-center-open">
-                    <Trans>Create help center</Trans>
-                  </Button>
-                ) : (
-                  <span className="text-caption" data-testid="help-none">
-                    <Trans>No help center yet. Owners and admins create it.</Trans>
-                  </span>
-                )
-              }
-            >
-              <span className="block font-medium text-foreground">
-                <Trans>No help center for {target.inbox.name} yet</Trans>
-              </span>
+    <HelpShell view="articles" testId="help-home" scope={target && <HelpCenterCrumb inboxId={target.inbox.id} />}>
+      <section className="flex min-w-0 flex-1 flex-col" data-testid="help-panel">
+        {pending ? (
+          <div aria-busy="true">
+            <ListSkeleton rows={3} />
+          </div>
+        ) : error ? (
+          <EmptyView title={<ErrorLine error={error} />} />
+        ) : target ? (
+          <EmptyView
+            title={<Trans>No help center for {target.inbox.name} yet</Trans>}
+            text={
               <Trans>
                 Answer common questions once, in writing. Each product gets its own help center with articles,
                 collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to
                 install on your site.
               </Trans>
-            </ListBoxEmpty>
-          ) : (
-            <ListBoxEmpty testId="help-empty">
-              <Trans>No inbox to show a help center for.</Trans>
-            </ListBoxEmpty>
-          )}
-        </ListBox>
-        <div className="mt-6">
-          <DocsNote />
-        </div>
+            }
+            action={
+              canManage ? (
+                <Button size="bar" onClick={() => create(target.inbox)} data-testid="create-help-center-open">
+                  <Trans>Create help center</Trans>
+                </Button>
+              ) : (
+                <span className="text-caption text-muted-foreground" data-testid="help-none">
+                  <Trans>No help center yet. Owners and admins create it.</Trans>
+                </span>
+              )
+            }
+          />
+        ) : (
+          <EmptyView testId="help-empty" title={<Trans>No inbox to show a help center for.</Trans>} />
+        )}
       </section>
       {dialog}
-    </PageLayout>
+    </HelpShell>
   )
 }
 
@@ -156,10 +134,7 @@ function PreviewDialog({ center, onClose }: { center: HelpCenter; onClose: () =>
   const html = preview.data ? `<base target="_blank">${preview.data}` : undefined
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent
-        className="h-[calc(100svh-2rem)] grid-rows-[auto_1fr] sm:max-w-4xl"
-        data-testid="help-preview-dialog"
-      >
+      <DialogContent className="h-dialog grid-rows-head-body sm:max-w-4xl" data-testid="help-preview-dialog">
         <DialogHeader>
           <DialogTitle>
             <Trans>Preview</Trans>
@@ -172,7 +147,7 @@ function PreviewDialog({ center, onClose }: { center: HelpCenter; onClose: () =>
             )}
           </DialogDescription>
         </DialogHeader>
-        <div className="relative min-h-0 overflow-hidden rounded-xl border bg-background">
+        <div className="relative min-h-0 overflow-hidden rounded-panel border bg-background">
           {preview.isPending && (
             <div className="grid h-full place-items-center text-faint">
               <LoaderIcon className="animate-spin" />
@@ -207,9 +182,11 @@ export function CenterPane() {
   const inboxes = (useInboxes().data ?? []).filter(isSupport)
   const collections = useHelpCollections(centerId).data ?? []
   const [preview, setPreview] = useState(false)
+  const [filterOpen, setFilterOpen] = useState(false)
   const [creating, setCreating] = useState<{ title: string; collectionId: string } | null>(null)
   const [colForm, setColForm] = useState<CollectionFormState>(params.get("new") ? {} : null)
   const search = useRef<HTMLInputElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const raw = params.get("tab")
   const tab: Tab =
     raw === "drafts"
@@ -260,182 +237,189 @@ export function CenterPane() {
     !!c && !busy
   )
 
-  const previewKey = keyLabel(HELP_KEYS.preview).join("")
-  const newKey = keyLabel(HELP_KEYS.newArticle).join("")
-  const colKey = keyLabel(HELP_KEYS.newCollection).join("")
-  const openKey = keyLabel(HELP_KEYS.openPage).join("")
-  const publishKey = keyLabel(HELP_KEYS.publishCenter).join("")
   const switched = inboxFilter && c && c.inbox_id !== inboxFilter && centers?.find((x) => x.inbox_id === inboxFilter)
   if (switched) return <Navigate to={centerLink(switched.id)} replace />
 
-  const names: Record<Tab, string> = {
-    articles: t`Articles`,
-    collections: t`Collections`,
-    report: t`Search gaps`,
-    settings: t`Settings`,
-  }
+  const view: HelpView = tab
   if (!c)
     return (
-      <PageLayout testId={center.isPending ? undefined : "help-center-error"} label={t`Help center`}>
-        <PageTitle title={names[tab]} />
+      <HelpShell view={view} centerId={centerId} testId={center.isPending ? undefined : "help-center-error"}>
         {center.isPending ? (
-          <div className="mt-4 flex flex-col gap-4" aria-busy="true">
-            <Skeleton className="h-8 w-full" />
-            <Skeleton className="h-40 w-full" />
+          <div aria-busy="true">
+            <ListSkeleton rows={3} />
           </div>
         ) : (
-          <ListBox>
-            <ListBoxEmpty>
-              <ErrorLine error={center.error} />
-            </ListBoxEmpty>
-          </ListBox>
+          <EmptyView title={<ErrorLine error={center.error} />} />
         )}
-      </PageLayout>
+      </HelpShell>
     )
 
-  const others = (centers ?? []).filter((x) => x.id !== c.id && (!inboxFilter || x.inbox_id === inboxFilter))
   const missing = canManage && centers ? inboxes.filter((i) => !centers.some((x) => x.inbox_id === i.id)) : []
   const anyFilter = !!(q || state || picked)
   const clearFilters = () => setParams(new URLSearchParams(), { replace: true })
   const prefer = [i18n.locale, c.default_locale]
   const centerName = c.name
+  const stateNames = { published: t`Published`, draft: t`Drafts` }
+  const pickedCollection = collections.find((x) => x.id === picked)
+  const chips: ActiveFilter[] = listing
+    ? [
+        ...(state
+          ? [{ key: "state", label: t`Status`, value: stateNames[state], onRemove: () => set("state", "") }]
+          : []),
+        ...(pickedCollection
+          ? [
+              {
+                key: "collection",
+                label: t`Collection`,
+                value: collectionName(pickedCollection, ...prefer),
+                onRemove: () => set("collection", ""),
+              },
+            ]
+          : []),
+      ]
+    : []
   return (
-    <PageLayout
+    <HelpShell
+      view={view}
+      centerId={c.id}
       testId="help-center"
-      label={t`Help center`}
-      aside={
-        <InfoColumn label={t`Help center`}>
-          <HelpAside center={c} onWrite={(title) => setCreating({ title, collectionId: picked })} />
-        </InfoColumn>
+      scrollRef={scroller}
+      scope={
+        <>
+          <HelpCenterCrumb inboxId={c.inbox_id} tab={tab === "articles" ? undefined : tab} />
+          <PublishedChip published={c.published} title={centerName} testId="help-published">
+            <span className="sr-only" data-testid="help-center-name">
+              {centerName}
+            </span>
+          </PublishedChip>
+        </>
+      }
+      chips={chips}
+      onClearChips={clearFilters}
+      filter={
+        listing && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="help-filters">
+              <FilterField label={<Trans>Status</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={state}
+                    onChange={(e) => set("state", e.target.value)}
+                    className="w-36"
+                    data-testid="help-state"
+                  >
+                    <NativeSelectOption value="">{t`Every status`}</NativeSelectOption>
+                    <NativeSelectOption value="published">{stateNames.published}</NativeSelectOption>
+                    <NativeSelectOption value="draft">{stateNames.draft}</NativeSelectOption>
+                  </NativeSelect>
+                )}
+              </FilterField>
+              {collections.length > 0 && (
+                <FilterField label={<Trans>Collection</Trans>}>
+                  {(id) => (
+                    <NativeSelect
+                      id={id}
+                      size="sm"
+                      value={picked}
+                      onChange={(e) => set("collection", e.target.value)}
+                      className="w-36"
+                      data-testid="help-collection"
+                    >
+                      <NativeSelectOption value="">{t`Every collection`}</NativeSelectOption>
+                      {collections.map((x) => (
+                        <NativeSelectOption key={x.id} value={x.id}>
+                          {collectionName(x, ...prefer)}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  )}
+                </FilterField>
+              )}
+            </div>
+          </FilterButton>
+        )
+      }
+      actions={
+        <MoreMenu
+          actions={[
+            {
+              key: "preview",
+              label: <Trans>Preview</Trans>,
+              icon: <EyeIcon aria-hidden />,
+              shortcut: HELP_KEYS.preview,
+              onClick: () => setPreview(true),
+              testId: "help-preview",
+            },
+            c.published && {
+              key: "open",
+              label: <Trans>View site</Trans>,
+              icon: <ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />,
+              shortcut: HELP_KEYS.openPage,
+              href: c.url,
+              testId: "help-open-public",
+            },
+            canManage && {
+              key: "publish",
+              label: c.published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>,
+              icon: <GlobeIcon aria-hidden />,
+              shortcut: HELP_KEYS.publishCenter,
+              disabled: pub.pending,
+              onClick: togglePublish,
+              separated: true,
+              testId: "help-publish",
+            },
+          ]}
+        />
+      }
+      primary={
+        listing && !creating
+          ? {
+              label: t`New article`,
+              onClick: () => setCreating({ title: "", collectionId: picked }),
+              testId: "new-article",
+            }
+          : tab === "collections" && !colForm
+            ? { label: t`New collection`, onClick: () => setColForm({}), testId: "new-collection" }
+            : undefined
+      }
+      tools={
+        listing && (
+          <InlineSearch
+            value={q}
+            onChange={(v) => set("q", v)}
+            inputRef={search}
+            placeholder={t`Search articles…`}
+            label={t`Search titles`}
+            testId="help-article-search"
+          />
+        )
       }
     >
-      <section key={c.id} className="flex min-w-0 flex-col">
-        <PageTitle
-          title={names[tab]}
-          sub={
-            <span data-testid="help-published">
-              <span data-testid="help-center-name">{centerName}</span>
-              {" · "}
-              {c.published ? <Trans>Published</Trans> : <Trans>Unpublished</Trans>}
-            </span>
-          }
-          actions={
-            <>
-              <Button
-                variant="outline"
-                onClick={() => setPreview(true)}
-                title={t`Preview (${previewKey})`}
-                data-testid="help-preview"
-              >
-                <Trans>Preview</Trans>
-              </Button>
-              {c.published && (
-                <Button
-                  variant="outline"
-                  render={<a href={c.url} target="_blank" rel="noreferrer noopener" />}
-                  title={t`View site (${openKey})`}
-                  data-testid="help-open-public"
-                >
-                  <Trans>View site</Trans>
-                  <ArrowUpRightIcon className="rtl:-scale-x-100" />
-                </Button>
-              )}
-              {canManage && (
-                <Button
-                  variant="outline"
-                  disabled={pub.pending}
-                  onClick={togglePublish}
-                  title={c.published ? t`Unpublish (${publishKey})` : t`Publish (${publishKey})`}
-                  data-testid="help-publish"
-                >
-                  {c.published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>}
-                </Button>
-              )}
-              {listing && (
-                <Button
-                  onClick={() => setCreating({ title: "", collectionId: picked })}
-                  disabled={!!creating}
-                  title={t`New article (${newKey})`}
-                  data-testid="new-article"
-                >
-                  <PlusIcon />
-                  <Trans>New article</Trans>
-                </Button>
-              )}
-              {tab === "collections" && (
-                <Button
-                  onClick={() => setColForm({})}
-                  disabled={!!colForm}
-                  title={t`New collection (${colKey})`}
-                  data-testid="new-collection"
-                >
-                  <PlusIcon />
-                  <Trans>New collection</Trans>
-                </Button>
-              )}
-            </>
-          }
-          testId="help-head"
-        />
-        <ErrorLine error={pub.error} className="mt-3" />
-        {listing && (
-          <>
+      <ErrorLine error={pub.error} className="px-4 pt-3 phone:px-3" />
+      {listing && (
+        <div className="flex min-h-full min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 flex-col">
             {creating && (
-              <NewArticleForm
-                key={creating.title}
-                center={c}
-                collections={collections}
-                collectionId={creating.collectionId}
-                initialTitle={creating.title}
-                onClose={() => setCreating(null)}
-              />
+              <div className="px-4 pt-3 phone:px-3">
+                <NewArticleForm
+                  key={creating.title}
+                  center={c}
+                  collections={collections}
+                  collectionId={creating.collectionId}
+                  initialTitle={creating.title}
+                  onClose={() => setCreating(null)}
+                />
+              </div>
             )}
-            <FilterRow testId="help-filters">
-              <FilterSearch
-                inputRef={search}
-                value={q}
-                onChange={(v) => set("q", v)}
-                placeholder={t`Search articles…`}
-                label={t`Search titles`}
-                testId="help-article-search"
-              />
-              {others.length > 0 && (
-                <FilterMenu
-                  value=""
-                  onChange={(id) => id && navigate(centerLink(id))}
-                  options={others.map((x) => ({ value: x.id, label: x.name }))}
-                  anyLabel={c.name}
-                  label={t`Help center`}
-                  testId="help-center-picker"
-                />
-              )}
-              <FilterMenu
-                value={state}
-                onChange={(v) => set("state", v)}
-                options={[
-                  { value: "published", label: t`Published` },
-                  { value: "draft", label: t`Drafts` },
-                ]}
-                anyLabel={t`Every status`}
-                label={t`Filter by status`}
-                testId="help-state"
-              />
-              {collections.length > 0 && (
-                <FilterMenu
-                  value={picked}
-                  onChange={(v) => set("collection", v)}
-                  options={collections.map((x) => ({ value: x.id, label: collectionName(x, ...prefer) }))}
-                  anyLabel={t`Every collection`}
-                  label={t`Filter by collection`}
-                  testId="help-collection"
-                />
-              )}
-              {anyFilter && (
-                <Button variant="ghost" size="sm" className="h-8" onClick={clearFilters} data-testid="help-clear">
-                  <Trans>Clear filters</Trans>
-                </Button>
-              )}
-            </FilterRow>
             <ArticlesTab
               key={c.id}
               center={c}
@@ -443,33 +427,37 @@ export function CenterPane() {
               collection={picked}
               q={q}
               active={!busy}
+              scroller={scroller}
               onClear={anyFilter ? clearFilters : undefined}
             />
-          </>
-        )}
-        {tab === "collections" && <CollectionsTab center={c} form={colForm} onForm={setColForm} />}
-        {tab === "report" && (
-          <div className="mt-4">
-            <ReportTab center={c} />
           </div>
-        )}
-        {tab === "settings" && canManage && missing.length > 0 && (
-          <FilterRow testId="help-create-centers">
-            <CreateCenterButtons inboxes={missing} onCreate={create} />
-          </FilterRow>
-        )}
-        {tab === "settings" && canManage && (
-          <div className="mt-4 max-w-[1040px]">
-            <SettingsTab center={c} />
-          </div>
-        )}
-        <div className="mt-8">
-          <DocsNote />
         </div>
-      </section>
+      )}
+      {tab === "collections" && <CollectionsTab center={c} form={colForm} onForm={setColForm} />}
+      {tab === "report" && (
+        <HelpBody wide>
+          <ReportTab
+            center={c}
+            onWrite={(title) => {
+              setCreating({ title, collectionId: "" })
+              setTab("articles")
+            }}
+          />
+        </HelpBody>
+      )}
+      {tab === "settings" && canManage && (
+        <HelpBody wide>
+          {missing.length > 0 && (
+            <div className="flex flex-wrap gap-2" data-testid="help-create-centers">
+              <CreateCenterButtons inboxes={missing} onCreate={create} />
+            </div>
+          )}
+          <SettingsTab center={c} />
+        </HelpBody>
+      )}
       {createDialog}
       {pub.dialog}
       {preview && <PreviewDialog center={c} onClose={() => setPreview(false)} />}
-    </PageLayout>
+    </HelpShell>
   )
 }

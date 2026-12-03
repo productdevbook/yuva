@@ -12,7 +12,15 @@ import {
 import { useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 
-import { ErrorLine, listRowClass, Notice, useConfirm } from "@/components/common"
+import { ErrorLine, Notice, useConfirm } from "@/components/common"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useSelection } from "@/hooks/use-selection"
 import { formatDate } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -29,7 +37,7 @@ import {
   type FunnelRange,
 } from "@/features/analytics/queries"
 import { todayIso, useView } from "@/features/analytics/state"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import {
   ApiError,
   type AnalyticsFunnel,
@@ -40,7 +48,6 @@ import {
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useIsPhone } from "@/hooks/use-media-query"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 
 const FUNNEL_PERIODS = ["today", "yesterday", "7d", "28d", "30d", "90d", "month", "last_month"] as const
 
@@ -140,8 +147,8 @@ function FunnelDialog({
                     <span className="flex shrink-0 items-center">
                       <Button
                         type="button"
-                        variant="ghost"
-                        size="icon-sm"
+                        variant="plain"
+                        size="icon-bar"
                         aria-label={t`Move up`}
                         disabled={i === 0}
                         onClick={() => move(i, -1)}
@@ -150,8 +157,8 @@ function FunnelDialog({
                       </Button>
                       <Button
                         type="button"
-                        variant="ghost"
-                        size="icon-sm"
+                        variant="plain"
+                        size="icon-bar"
                         aria-label={t`Move down`}
                         disabled={i === steps.length - 1}
                         onClick={() => move(i, 1)}
@@ -160,8 +167,8 @@ function FunnelDialog({
                       </Button>
                       <Button
                         type="button"
-                        variant="ghost"
-                        size="icon-sm"
+                        variant="plain"
+                        size="icon-bar"
                         aria-label={t`Remove step`}
                         disabled={steps.length <= 2}
                         onClick={() => setSteps((s) => s.filter((_, j) => j !== i))}
@@ -176,8 +183,8 @@ function FunnelDialog({
             {steps.length < 8 && (
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 className="w-fit"
                 onClick={() => setSteps((s) => [...s, goals.find((g) => !s.includes(g.id))?.id ?? goals[0].id])}
                 data-testid="funnel-add-step"
@@ -189,10 +196,10 @@ function FunnelDialog({
           </Field>
           {!taken && <ErrorLine error={save.error} />}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid || save.isPending} data-testid="funnel-save">
+            <Button variant="ink" type="submit" disabled={!valid || save.isPending} data-testid="funnel-save">
               <Trans>Save</Trans>
             </Button>
           </DialogFooter>
@@ -214,7 +221,7 @@ function FunnelProblem({ error, tooLong }: { error: unknown; tooLong: boolean })
             with more than 10 million events a month. Pick a shorter range.
           </Trans>
         </p>
-        <Button variant="outline" size="sm" className="w-fit" onClick={() => setRange({ period: "30d" })}>
+        <Button variant="line" size="bar" className="w-fit" onClick={() => setRange({ period: "30d" })}>
           <Trans>Show the last 30 days</Trans>
         </Button>
       </Notice>
@@ -237,8 +244,8 @@ function FunnelProblem({ error, tooLong }: { error: unknown; tooLong: boolean })
         </p>
         {from && (
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             className="w-fit"
             onClick={() => setRange({ from, to: todayIso() })}
             data-testid="narrow-range"
@@ -352,13 +359,13 @@ function FunnelPanel({ funnel, goals }: { funnel: AnalyticsFunnel; goals: Analyt
       action={
         canManage && (
           <span className="flex items-center gap-1">
-            <Button variant="ghost" size="sm" onClick={() => setEditing(true)} data-testid="funnel-edit">
+            <Button variant="plain" size="bar" onClick={() => setEditing(true)} data-testid="funnel-edit">
               <PencilIcon />
               <Trans>Edit</Trans>
             </Button>
             <Button
-              variant="ghost"
-              size="icon-sm"
+              variant="plain"
+              size="icon-bar"
               aria-label={t`Delete funnel`}
               title={t`Delete funnel`}
               onClick={() =>
@@ -430,6 +437,9 @@ export function FunnelsView() {
       return next
     })
   const { cursorId } = useListCursor(list, null, open, listing && !creating, listRef, true, true)
+  const removeFunnel = useDeleteFunnel(property.id)
+  const selection = useSelection(canManage && listing ? list.map((f) => f.id) : [], property.id)
+  useHotkeys({ [SHORTCUTS.select]: () => cursorId && selection.toggle(cursorId) }, canManage && listing && !creating)
   const pick = (id: string) =>
     setParams(
       (prev) => {
@@ -439,12 +449,18 @@ export function FunnelsView() {
       },
       { replace: true }
     )
-  if (funnels.isPending || goals.isPending) return <Skeleton className="h-64 rounded-[10px]" />
+  if (funnels.isPending || goals.isPending)
+    return (
+      <div aria-busy>
+        <ListSkeleton rows={4} />
+      </div>
+    )
   if (funnels.error || goals.error) return <ErrorLine error={funnels.error ?? goals.error} />
   const canCreate = canManage && goalList.length >= 2
   const newButton = canManage && (
     <Button
-      size="sm"
+      variant="ink"
+      size="bar"
       onClick={() => setCreating(true)}
       disabled={!canCreate}
       title={canCreate ? undefined : t`Make at least two goals first.`}
@@ -457,16 +473,12 @@ export function FunnelsView() {
   return (
     <section className="flex flex-col gap-3" data-testid="analytics-funnels">
       {list.length === 0 ? (
-        <div
-          className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-10 text-center"
-          data-testid="funnels-empty"
-        >
-          <FilterIcon className="size-6 text-faint" />
-          <p className="font-medium">
-            <Trans>No funnels yet</Trans>
-          </p>
-          <p className="max-w-md text-body text-faint">
-            {!canManage ? (
+        <EmptyView
+          testId="funnels-empty"
+          icon={<FilterIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>No funnels yet</Trans>}
+          text={
+            !canManage ? (
               <Trans>Owners and admins make funnels from goals. They show up here with each step’s drop-off.</Trans>
             ) : goalList.length < 2 ? (
               <Trans>A funnel is made of two to eight goals in a row. Make at least two goals first.</Trans>
@@ -474,25 +486,27 @@ export function FunnelsView() {
               <Trans>
                 A funnel shows how many visitors go from one goal to the next within a visit, and where they leave.
               </Trans>
-            )}
-          </p>
-          {canManage &&
+            )
+          }
+          action={
+            canManage &&
             (goalList.length < 2 ? (
               <Button
-                className="mt-2"
-                variant="outline"
+                variant="line"
+                size="bar"
                 render={<Link to={`/analytics/${property.id}/goals`} />}
                 data-testid="funnel-to-goals"
               >
                 <Trans>Go to goals</Trans>
               </Button>
             ) : (
-              <Button className="mt-2" onClick={() => setCreating(true)} data-testid="funnel-new">
+              <Button variant="line" size="bar" onClick={() => setCreating(true)} data-testid="funnel-new">
                 <PlusIcon />
                 <Trans>New funnel</Trans>
               </Button>
-            ))}
-        </div>
+            ))
+          }
+        />
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -509,29 +523,56 @@ export function FunnelsView() {
             {newButton}
           </div>
           {listing ? (
-            <div ref={listRef} className="flex flex-col border-b border-line-soft" data-testid="funnels-list">
-              {list.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => open(f.id)}
-                  className={cn(
-                    listRowClass,
-                    "scroll-mt-[calc(var(--page-top-h,56px)+8px)]",
-                    cursorId === f.id && "bg-subtle shadow-[inset_2px_0_0_var(--brand)]"
-                  )}
-                  data-row-id={f.id}
-                  data-testid="funnel-row"
-                >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="truncate font-medium text-foreground">{f.name}</span>
-                    <span className="truncate text-caption text-muted-foreground" dir="auto">
-                      {f.steps.map((id) => goalName.get(id) ?? "–").join(" → ")}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-mono text-xs text-muted2 tabular-nums">{f.steps.length}</span>
-                </button>
-              ))}
+            <div ref={listRef}>
+              {canManage && <SelectAllRow selection={selection} total={list.length} />}
+              <ul className="m-0 flex list-none flex-col p-0" data-testid="funnels-list">
+                {list.map((f) => (
+                  <ListRow
+                    key={f.id}
+                    onClick={() => open(f.id)}
+                    check={
+                      canManage
+                        ? {
+                            checked: selection.has(f.id),
+                            selecting: selection.selecting || selection.count > 0,
+                            name: f.name,
+                            onToggle: (range) => selection.toggle(f.id, range),
+                          }
+                        : undefined
+                    }
+                    rowId={f.id}
+                    cursor={cursorId === f.id}
+                    className="scroll-mt-2"
+                    testId="funnel-row"
+                    title={f.name}
+                    secondary={<span dir="auto">{f.steps.map((id) => goalName.get(id) ?? "–").join(" → ")}</span>}
+                    meta={<span className="tabular-nums">{f.steps.length}</span>}
+                  />
+                ))}
+              </ul>
+              {canManage && (
+                <EachBulkBar
+                  selection={selection}
+                  name={(id) => list.find((f) => f.id === id)?.name ?? id}
+                  actions={[
+                    {
+                      key: "delete",
+                      label: <Trans>Delete</Trans>,
+                      title: t`Delete the selected funnels (Del)`,
+                      icon: <Trash2Icon aria-hidden />,
+                      bad: true,
+                      deletes: true,
+                      hotkey: "Delete",
+                      confirm: {
+                        title: <Trans>Delete the selected funnels ({selection.count})?</Trans>,
+                        description: <Trans>Their goals stay.</Trans>,
+                        confirm: <Trans>Delete funnels</Trans>,
+                      },
+                      run: (id) => removeFunnel.mutateAsync(id),
+                    },
+                  ]}
+                />
+              )}
             </div>
           ) : (
             current && <FunnelPanel key={current.id} funnel={current} goals={goalList} />

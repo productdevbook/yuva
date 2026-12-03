@@ -33,15 +33,7 @@ export function useTestSend(id: string) {
   return { members, setMembers, contact, setContact, locale, setLocale, send, run }
 }
 
-export function TestSend({
-  b,
-  state,
-  disabled,
-}: {
-  b: Broadcast
-  state: ReturnType<typeof useTestSend>
-  disabled: boolean
-}) {
+function TestSend({ b, state, disabled }: { b: Broadcast; state: ReturnType<typeof useTestSend>; disabled: boolean }) {
   const { t, i18n } = useLingui()
   const team = useMembers().data ?? []
   const [picking, setPicking] = useState(false)
@@ -104,7 +96,7 @@ export function TestSend({
               <Trans>Filled with the values of {who}</Trans>
             </span>
             {!disabled && (
-              <Button variant="ghost" size="icon-sm" onClick={() => setContact(null)} aria-label={t`Use sample values`}>
+              <Button variant="plain" size="icon-sm" onClick={() => setContact(null)} aria-label={t`Use sample values`}>
                 <XIcon />
               </Button>
             )}
@@ -115,7 +107,7 @@ export function TestSend({
               <Trans>Filled with sample values.</Trans>
             </span>
             {!disabled && (
-              <Button variant="outline" size="sm" onClick={() => setPicking(true)} data-testid="test-pick-contact">
+              <Button variant="line" size="sm" onClick={() => setPicking(true)} data-testid="test-pick-contact">
                 <Trans>Use a contact’s values</Trans>
               </Button>
             )}
@@ -148,7 +140,7 @@ export function TestSend({
       )}
       <div className="flex flex-wrap items-center gap-3">
         <Button
-          variant="outline"
+          variant="line"
           onClick={run}
           disabled={disabled || members.length === 0 || send.isPending}
           title={t`Send a test (${key})`}
@@ -159,7 +151,7 @@ export function TestSend({
         </Button>
         {send.isSuccess ? (
           <span className="inline-flex min-w-0 items-center gap-1.5 text-body text-muted-foreground" role="status">
-            <CheckIcon className="size-4 shrink-0 text-success" />
+            <CheckIcon className="size-4 shrink-0 text-ok" />
             <span className="min-w-0 truncate">
               <Trans>On its way to {sentTo}</Trans>
             </span>

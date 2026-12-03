@@ -50,7 +50,7 @@ export function EditorToolbar({
     <div
       role="toolbar"
       aria-label={t`Formatting`}
-      className="flex flex-wrap items-center gap-0.5 rounded-xl border bg-card p-1"
+      className="-ms-1.5 flex flex-wrap items-center gap-0.5 border-b border-hairline pb-1"
       data-testid="help-toolbar"
     >
       {tools.map((tool, i) =>
@@ -62,9 +62,9 @@ export function EditorToolbar({
               render={
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="plain"
                   size="icon-sm"
-                  className="shrink-0 text-muted-foreground"
+                  className="shrink-0"
                   aria-label={tool.label}
                   disabled={tool.id === "image" && uploading}
                   onMouseDown={(e) => e.preventDefault()}
@@ -91,3 +91,9 @@ export function EditorToolbar({
     </div>
   )
 }
+
+export const titleInputClass =
+  "h-auto w-full border-transparent bg-transparent px-0 py-0.5 text-detail shadow-none hover:border-input focus-visible:border-ring md:text-detail dark:bg-transparent"
+
+export const markdownAreaClass =
+  "min-h-vh-50 resize-y rounded-none border-0 bg-transparent px-0 text-reading shadow-none focus-visible:ring-0 md:text-reading dark:bg-transparent"

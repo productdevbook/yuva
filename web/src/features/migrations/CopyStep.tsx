@@ -49,7 +49,7 @@ export function CopyStep({ m, preset }: { m: Migration; preset: MigrationPreset 
       {announcement}
 
       <div className="flex flex-col gap-8">
-        <section className="flex flex-col gap-3 rounded-2xl border p-4" aria-label={t`Progress`}>
+        <section className="flex flex-col gap-3 border-y border-hairline py-4" aria-label={t`Progress`}>
           <div className="flex items-center justify-between gap-3">
             <MigrationStateTag m={m} />
             {m.state === "copying" && !waiting && (m.rate_per_minute ?? 0) > 0 && (
@@ -100,7 +100,8 @@ export function CopyStep({ m, preset }: { m: Migration; preset: MigrationPreset 
             </p>
             {reconnect && (
               <Button
-                size="sm"
+                variant="ink"
+                size="bar"
                 className="self-start"
                 render={<Link to={`/migrations/${m.id}/connect`} />}
                 data-testid="migration-reconnect"
@@ -127,7 +128,8 @@ export function CopyStep({ m, preset }: { m: Migration; preset: MigrationPreset 
         <div className="flex flex-wrap items-center gap-2">
           {can("pause") && (
             <Button
-              variant="outline"
+              size="bar"
+              variant="line"
               onClick={() => pause.mutate()}
               disabled={pause.isPending}
               data-testid="migration-pause"
@@ -137,15 +139,21 @@ export function CopyStep({ m, preset }: { m: Migration; preset: MigrationPreset 
             </Button>
           )}
           {can("resume") && !reconnect && (
-            <Button onClick={() => resume.mutate()} disabled={resume.isPending} data-testid="migration-resume">
+            <Button
+              size="bar"
+              variant="ink"
+              onClick={() => resume.mutate()}
+              disabled={resume.isPending}
+              data-testid="migration-resume"
+            >
               <PlayIcon />
               <Trans>Resume</Trans>
             </Button>
           )}
           {can("cancel") && (
             <Button
-              variant="ghost"
-              className="text-destructive"
+              size="bar"
+              variant="plain-bad"
               onClick={ask.cancel}
               disabled={ask.pending}
               data-testid="migration-cancel"
@@ -207,7 +215,7 @@ function Folders({ m }: { m: Migration }) {
           <Trans>Folders</Trans>
         )}
       </h2>
-      <ul className="flex flex-col divide-y rounded-xl border">
+      <ul className="flex flex-col divide-y border-y border-hairline">
         {rows.map((f) => (
           <FolderRow key={f.id} f={f} />
         ))}
@@ -236,7 +244,7 @@ function FolderRow({ f }: { f: MigrationFolder }) {
       </div>
       <ProgressBar thin value={percent} label={t`${name} copied`} text={t`${percent}%, ${doneText} of ${total}`} />
       {f.failed > 0 && (
-        <span className="text-caption text-destructive">
+        <span className="text-caption text-bad">
           <Plural value={f.failed} one="# failed" other="# failed" />
         </span>
       )}
@@ -265,7 +273,8 @@ function Problems({ m }: { m: Migration }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="migration-problems" className="text-title">
           <Button
-            variant="ghost"
+            size="bar"
+            variant="plain"
             className="-ms-3 text-title"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
@@ -278,8 +287,8 @@ function Problems({ m }: { m: Migration }) {
         </h2>
         {m.counts.failed > 0 && m.actions.includes("retry") && (
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             onClick={() => retry.mutate()}
             disabled={retry.isPending}
             data-testid="migration-retry"
@@ -294,7 +303,7 @@ function Problems({ m }: { m: Migration }) {
           {errors.isPending ? (
             <Skeleton className="h-24 rounded-xl" />
           ) : (
-            <ul className="flex flex-col divide-y rounded-xl border" data-testid="migration-errors">
+            <ul className="flex flex-col divide-y border-y border-hairline" data-testid="migration-errors">
               {items.map((e) => (
                 <li key={e.id} className="flex flex-col gap-0.5 px-3.5 py-2.5">
                   <span className="truncate text-body">{e.subject || <Trans>(no subject)</Trans>}</span>
@@ -310,8 +319,8 @@ function Problems({ m }: { m: Migration }) {
           <ErrorLine error={errors.error} />
           {errors.hasNextPage && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               className="self-start"
               onClick={() => errors.fetchNextPage()}
               disabled={errors.isFetchingNextPage}

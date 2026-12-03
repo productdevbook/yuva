@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} artikkeli} other {{shown} artikkelia}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Lisää alikokoelma"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Osoite"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Osoite ja haku"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Artikkelien katselut"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Artikkelit"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Artikkeleita voi kirjoittaa ja julkaista näillä kielillä. Kävijät näkevät oman kielensä, jos se on olemassa."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Artikkelit voivat olla ilmankin."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Tämän kokoelman artikkelit"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Artikkelit, joita ihmiset lukevat ennen kuin kirjoittavat sinulle"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Muutettu"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -281,12 +275,9 @@ msgstr "Koodilohko"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Kokoelma"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Kokoelmat"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Poistaa ohjekeskuksen kokoelmineen, artikkeleineen, versioineen ja lasku
 msgid "Description"
 msgstr "Kuvaus"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Tiedot"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Luonnos"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Luonnos lähetetty. Omistaja tai ylläpitäjä voi julkaista sen."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Luonnokset"
@@ -431,25 +425,17 @@ msgstr "Kaikki käännökset, niiden versiot ja laskurit poistetaan."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Kaikki kirjoitettu on julkaistu."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Suodata kokoelman mukaan"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Suodata tilan mukaan"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Muotoilu"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Ei löytynyt mitään"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Ryhmittele artikkelit, jotta kävijät voivat selata. Kokoelmassa voi ol
 msgid "Heading"
 msgstr "Otsikko"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Ohjekeskus"
@@ -485,7 +469,6 @@ msgstr "Ohjekeskus poistettu"
 msgid "Help centers are turned off on this server."
 msgstr "Ohjekeskukset on poistettu käytöstä tällä palvelimella."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Hyödyllinen"
@@ -542,7 +525,6 @@ msgstr "Sen luonnos ja versiot poistetaan. Muut kielet säilyvät."
 msgid "Keep mine"
 msgstr "Säilytä omani"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Kieli"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Kielet"
@@ -560,10 +543,6 @@ msgstr "Kielet"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Viimeiset {d} päivää"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Viimeiset 7 päivää"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Lisää"
 msgid "More for {name}"
 msgstr "Lisää kohteelle {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "liiku"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Siirrä {name}. Vedä tai paina Alt-näppäintä nuolinäppäimillä."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "uusi artikkeli"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Uusi artikkeli"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Uusi artikkeli ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Uusi kokoelma"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Uusi kokoelma ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Yhtään artikkelia ei luettu tänä aikana."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Ei vielä artikkeleita. Kirjoita ensimmäinen vastaus, jota asiakkaasi kysyvät yhä uudelleen."
+msgid "No articles yet"
+msgstr "Ei vielä artikkeleita"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Ei kokoelmaa"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Ei vielä kokoelmia. Artikkelit voivat olla ilman kokoelmaa."
+msgid "No collections yet"
+msgstr "Ei vielä kokoelmia"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Ei luonnoksia. Kaikki kirjoitettu on julkaistu."
+msgid "No drafts."
+msgstr "Ei luonnoksia."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Vain omistajat ja ylläpitäjät voivat tehdä tämän."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "avaa"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Alkuperäinen kielellä {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Alkuperäinen teksti ({alt} C)"
+msgid "Original text"
+msgstr "Alkuperäinen teksti"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Pistoke"
 msgid "Preview"
 msgstr "Esikatselu"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Esikatselu ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Esikatselu ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Julkaise"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Julkaise ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Avatut tulokset"
 msgid "Revisions"
 msgstr "Versiot"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Versiot ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Tallennettu"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Tallennetaan"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Tallennetaan…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "hae"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Hae artikkeleista…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Haun aukot"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Hae otsikoista"
 msgid "Search words"
 msgstr "Hakusanat"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Haettu, ei tuloksia"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Haut"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Haut ilman tulosta"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "valitse"
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Lähetetty"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Asetukset"
@@ -1020,10 +950,6 @@ msgstr "Näytetään nimen alla etusivulla."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Näytetään, kun artikkelilla ei ole käännöstä kävijän kielellä."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Sivusto"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Sivustolinkki"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Aloita otsikolla. Kirjoitat tekstin seuraavaksi, ja se pysyy luonnoksena, kunnes se julkaistaan."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Lähetä luonnos"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Tila"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Lähetä luonnos ({publishKey})"
+msgid "Submit draft"
+msgstr "Lähetä luonnos"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Kirjoita hakusana."
 msgid "Unpublish"
 msgstr "Poista julkaisu"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Poista julkaisu ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Perutaanko valittujen käännösten julkaisu?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Poistetaanko tämän käännöksen julkaisu?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Julkaisematon"
 
@@ -1205,6 +1127,10 @@ msgstr "Julkaisemattomat muutokset"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Tallentamattomat muutokset"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Nimetön artikkeli"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Näytä"
 msgid "View site"
 msgstr "Näytä sivusto"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Näytä sivusto ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Katselut"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Näkyvyys"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Sanat, joita kävijät kirjoittivat ja jotka eivät tuottaneet tulosta. Uusi artikkeli kutakin varten on nopein korjaus."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Kirjoita"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Kirjoita vastaus Markdownilla…"
+msgid "Write the article in Markdown…"
+msgstr "Kirjoita artikkeli Markdownilla…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Kirjoita ensimmäinen vastaus, jota asiakkaasi kysyvät yhä uudelleen."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Kirjoitetaan tässä, näytetään Yuvan isännöimillä sivuilla ja haetaan chat-widgetistä ja vastauskentästä. Oman sivustosi dokumentaatiosivut ovat kohdassa <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

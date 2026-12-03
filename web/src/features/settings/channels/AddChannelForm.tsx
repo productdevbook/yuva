@@ -3,10 +3,10 @@ import { useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 
 import { ChannelIcon, toast } from "@/components/common"
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { RadioChoices } from "@/components/common/RadioChoices"
 import { ApiChannelForm } from "@/features/settings/channels/ApiChannelForm"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import type { ChannelKind, Inbox } from "@/lib/api"
 
 type Kind = ChannelKind | "docs"
@@ -53,7 +53,8 @@ export function AddChannelForm({
       />
     )
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Add a channel</Trans>}
       description={<Trans>Pick the product and how customers reach it. The next steps set it up.</Trans>}
       submit={<Trans>Continue</Trans>}
@@ -91,6 +92,6 @@ export function AddChannelForm({
           }))}
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

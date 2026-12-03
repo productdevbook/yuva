@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { CopyButton, ErrorLine, useConfirm } from "@/components/common"
 import { Button } from "@/components/ui/button"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -38,7 +38,7 @@ export function PublicKeyField({
     <Field label={<Trans>Public key</Trans>} hint={hint}>
       <div className="flex min-w-0 items-center gap-2">
         <code
-          className="min-w-0 flex-1 truncate rounded-xl border bg-surface px-3 py-2 font-mono text-caption"
+          className="min-w-0 flex-1 truncate rounded-md bg-raise px-3 py-2 font-mono text-caption"
           data-testid="channel-public-key"
         >
           {value}
@@ -46,8 +46,8 @@ export function PublicKeyField({
         <CopyButton value={value} />
         <Button
           type="button"
-          variant="ghost"
-          size="sm"
+          variant="plain"
+          size="bar"
           disabled={rotate.isPending}
           data-testid="rotate-public-key"
           onClick={() =>

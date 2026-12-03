@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { RadioChoices } from "@/components/common/RadioChoices"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { InboxPurpose } from "@/lib/api"
 
 export function PurposeChoice({ value, onChange }: { value: InboxPurpose; onChange: (p: InboxPurpose) => void }) {

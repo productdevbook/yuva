@@ -22,8 +22,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { EmptyView } from "@/components/common/EmptyView"
+import { GroupHeader } from "@/components/common/GroupHeader"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { ToneChip } from "@/components/common/ToneChip"
 import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
-import { Skeleton } from "@/components/ui/skeleton"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { ComponentForm, GroupForm } from "@/features/status/ComponentForms"
 import {
@@ -34,8 +38,8 @@ import {
   useStatusGroups,
 } from "@/features/status/queries"
 import { StatePill } from "@/features/status/StateSelect"
+import { StateDot } from "@/features/status/text"
 import { UptimeBars, usePercent } from "@/features/status/UptimeBars"
-import { Card, EmptyRow, Rows } from "@/features/settings/ui"
 import { useSession } from "@/lib/session"
 import type { StatusComponent, StatusComponentGroup, StatusPage } from "@/lib/api"
 import type { components } from "@/lib/schema.gen"
@@ -69,91 +73,111 @@ function Row({
   const percent = usePercent()
   const share = uptime?.uptime === undefined ? "" : percent(uptime.uptime)
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3" data-testid="status-component">
-      <div className="min-w-0 flex-1 basis-48">
-        <p className="flex items-center gap-2 text-body font-medium">
-          <span className="min-w-0 truncate">{c.name}</span>
-          {c.hidden && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-caption font-normal text-muted-foreground">
-              <EyeOffIcon className="size-3" />
-              <Trans>Hidden</Trans>
-            </span>
-          )}
-        </p>
-        <p className="mt-px truncate text-small text-faint">
-          {c.state_source === "incident" && c.state !== "operational" ? (
-            <Trans>Held by an incident, {since}</Trans>
-          ) : c.state_source === "monitor" && c.state !== "operational" ? (
-            <Trans>Set by a monitor, {since}</Trans>
-          ) : (
-            <Trans>Since {since}</Trans>
-          )}
-          {c.description ? ` · ${c.description}` : ""}
-        </p>
-      </div>
-      <div className="flex items-center gap-1 phone:w-full">
-        {share && (
-          <span className="me-2 shrink-0 text-small text-faint tabular-nums" data-testid="status-component-uptime">
-            <Trans>{share} uptime</Trans>
+    <>
+      <ListRow
+        rowId={c.id}
+        testId="status-component"
+        icon={<StateDot state={c.state} />}
+        title={
+          <span className="inline-flex min-w-0 items-center gap-2">
+            <span className="truncate">{c.name}</span>
+            {c.hidden && (
+              <ToneChip tone="quiet">
+                <span className="inline-flex items-center gap-1">
+                  <EyeOffIcon aria-hidden className="size-3" />
+                  <Trans>Hidden</Trans>
+                </span>
+              </ToneChip>
+            )}
           </span>
-        )}
-        <StatePill
-          value={c.state}
-          label={t`State of ${c.name}`}
-          disabled={m.setState.isPending}
-          onChange={(state) => m.setState.mutate({ id: c.id, state })}
-          testId="status-component-state"
-        />
-        {canManage && (
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button variant="ghost" size="icon-sm" aria-label={t`More for ${c.name}`} />}
-              data-testid="status-component-menu"
-            >
-              <MoreHorizontalIcon />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={onEdit}>
-                <PencilIcon />
-                <Trans>Edit</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuItem disabled={index === 0} onClick={() => onMove(-1)}>
-                <ArrowUpIcon />
-                <Trans>Move up</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuItem disabled={index === count - 1} onClick={() => onMove(1)}>
-                <ArrowDownIcon />
-                <Trans>Move down</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => m.update.mutate({ id: c.id, hidden: !c.hidden })}>
-                {c.hidden ? <EyeIcon /> : <EyeOffIcon />}
-                {c.hidden ? <Trans>Show on the page</Trans> : <Trans>Hide from the page</Trans>}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={() =>
-                  confirm({
-                    title: <Trans>Delete {c.name}?</Trans>,
-                    description: <Trans>Its history is deleted. Incidents that named it no longer do.</Trans>,
-                    confirm: <Trans>Delete component</Trans>,
-                    run: () => m.remove.mutate(c.id, { onSuccess: () => toast(t`Component deleted`) }),
-                  })
-                }
+        }
+        secondary={
+          <>
+            {c.state_source === "incident" && c.state !== "operational" ? (
+              <Trans>Held by an incident, {since}</Trans>
+            ) : c.state_source === "monitor" && c.state !== "operational" ? (
+              <Trans>Set by a monitor, {since}</Trans>
+            ) : (
+              <Trans>Since {since}</Trans>
+            )}
+            {c.description ? ` · ${c.description}` : ""}
+          </>
+        }
+        labels={
+          <>
+            {uptime?.days && uptime.days.length > 0 && (
+              <UptimeBars days={uptime.days} count={page.history_days} className="h-5 w-40 gap-px" />
+            )}
+            {share && (
+              <span
+                className="w-14 text-end text-caption text-muted-foreground tabular-nums"
+                data-testid="status-component-uptime"
               >
-                <Trash2Icon />
-                <Trans>Delete</Trans>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </div>
-      {uptime?.days && uptime.days.length > 0 && (
-        <UptimeBars days={uptime.days} count={page.history_days} className="basis-full" />
+                <Trans>{share} uptime</Trans>
+              </span>
+            )}
+            <StatePill
+              value={c.state}
+              label={t`State of ${c.name}`}
+              disabled={m.setState.isPending}
+              onChange={(state) => m.setState.mutate({ id: c.id, state })}
+              testId="status-component-state"
+            />
+          </>
+        }
+        action={
+          canManage && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="plain" size="icon-bar" aria-label={t`More for ${c.name}`} />}
+                data-testid="status-component-menu"
+              >
+                <MoreHorizontalIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={onEdit}>
+                  <PencilIcon />
+                  <Trans>Edit</Trans>
+                </DropdownMenuItem>
+                <DropdownMenuItem disabled={index === 0} onClick={() => onMove(-1)}>
+                  <ArrowUpIcon />
+                  <Trans>Move up</Trans>
+                </DropdownMenuItem>
+                <DropdownMenuItem disabled={index === count - 1} onClick={() => onMove(1)}>
+                  <ArrowDownIcon />
+                  <Trans>Move down</Trans>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => m.update.mutate({ id: c.id, hidden: !c.hidden })}>
+                  {c.hidden ? <EyeIcon /> : <EyeOffIcon />}
+                  {c.hidden ? <Trans>Show on the page</Trans> : <Trans>Hide from the page</Trans>}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() =>
+                    confirm({
+                      title: <Trans>Delete {c.name}?</Trans>,
+                      description: <Trans>Its history is deleted. Incidents that named it no longer do.</Trans>,
+                      confirm: <Trans>Delete component</Trans>,
+                      run: () => m.remove.mutate(c.id, { onSuccess: () => toast(t`Component deleted`) }),
+                    })
+                  }
+                >
+                  <Trash2Icon />
+                  <Trans>Delete</Trans>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )
+        }
+      />
+      {(m.setState.error ?? m.update.error ?? m.remove.error) && (
+        <li className="border-b border-hairline px-4 py-2">
+          <ErrorLine error={m.setState.error ?? m.update.error ?? m.remove.error} className="text-caption" />
+        </li>
       )}
-      <ErrorLine error={m.setState.error ?? m.update.error ?? m.remove.error} className="basis-full text-caption" />
       {dialog}
-    </li>
+    </>
   )
 }
 
@@ -195,7 +219,12 @@ export function ComponentsTab({ page }: { page: StatusPage }) {
 
   useHotkeys(canManage ? { [STATUS_KEYS.addComponent]: () => setDialog({ kind: "component" }) } : {}, !dialogState)
 
-  if (components.isPending || groups.isPending) return <Skeleton className="h-40 w-full rounded-2xl" />
+  if (components.isPending || groups.isPending)
+    return (
+      <div aria-busy>
+        <ListSkeleton rows={4} />
+      </div>
+    )
   return (
     <div className="flex flex-col gap-4" data-testid="status-components">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -216,15 +245,20 @@ export function ComponentsTab({ page }: { page: StatusPage }) {
         {canManage && (
           <div className="flex gap-2">
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               onClick={() => setDialog({ kind: "group" })}
               data-testid="status-add-group"
             >
               <FolderPlusIcon />
               <Trans>Add group</Trans>
             </Button>
-            <Button size="sm" onClick={() => setDialog({ kind: "component" })} data-testid="status-add-component">
+            <Button
+              variant="ink"
+              size="bar"
+              onClick={() => setDialog({ kind: "component" })}
+              data-testid="status-add-component"
+            >
               <PlusIcon />
               <Trans>Add component</Trans>
             </Button>
@@ -254,26 +288,26 @@ export function ComponentsTab({ page }: { page: StatusPage }) {
       )}
       <ErrorLine error={components.error ?? groups.error ?? gm.update.error ?? cm.update.error} />
       {sections.length === 0 && (
-        <Card flush>
-          <EmptyRow>
-            <Trans>No components yet. Add the parts of your product that customers depend on.</Trans>
-          </EmptyRow>
-        </Card>
+        <EmptyView title={<Trans>No components yet. Add the parts of your product that customers depend on.</Trans>} />
       )}
       {sections.map((s) => {
         const gi = s.group ? gs.findIndex((g) => g.id === s.group!.id) : -1
         return (
-          <section key={s.group?.id ?? "none"} className="flex flex-col gap-2" data-testid="status-group">
-            <Card flush>
-              {(s.group || gs.length > 0) && (
-                <div className="flex items-center gap-2 border-b bg-surface px-4 py-2">
-                  <h2 className="min-w-0 flex-1 truncate text-small font-medium text-muted-foreground">
-                    {s.group ? s.group.name : <Trans>No group</Trans>}
-                  </h2>
-                  {s.group && canManage && (
+          <section
+            key={s.group?.id ?? "none"}
+            className="overflow-hidden rounded-panel border border-hairline"
+            data-testid="status-group"
+          >
+            {(s.group || gs.length > 0) && (
+              <GroupHeader
+                name={s.group ? s.group.name : <Trans>No group</Trans>}
+                count={s.items.length}
+                action={
+                  s.group &&
+                  canManage && (
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        render={<Button variant="ghost" size="icon-xs" aria-label={t`More for ${s.group.name}`} />}
+                        render={<Button variant="plain" size="icon-bar" aria-label={t`More for ${s.group.name}`} />}
                       >
                         <MoreHorizontalIcon />
                       </DropdownMenuTrigger>
@@ -311,30 +345,28 @@ export function ComponentsTab({ page }: { page: StatusPage }) {
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
-                  )}
-                </div>
-              )}
-              {s.items.length === 0 ? (
-                <EmptyRow>
-                  <Trans>No components in this group.</Trans>
-                </EmptyRow>
-              ) : (
-                <Rows>
-                  {s.items.map((c, i) => (
-                    <Row
-                      key={c.id}
-                      page={page}
-                      c={c}
-                      index={i}
-                      count={s.items.length}
-                      onEdit={() => setDialog({ kind: "component", edit: c })}
-                      onMove={(dir) => moveComponent(s.items, i, dir)}
-                      uptime={uptime.get(c.id)}
-                    />
-                  ))}
-                </Rows>
-              )}
-            </Card>
+                  )
+                }
+              />
+            )}
+            {s.items.length === 0 ? (
+              <EmptyView title={<Trans>No components in this group.</Trans>} className="p-6" />
+            ) : (
+              <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
+                {s.items.map((c, i) => (
+                  <Row
+                    key={c.id}
+                    page={page}
+                    c={c}
+                    index={i}
+                    count={s.items.length}
+                    onEdit={() => setDialog({ kind: "component", edit: c })}
+                    onMove={(dir) => moveComponent(s.items, i, dir)}
+                    uptime={uptime.get(c.id)}
+                  />
+                ))}
+              </ul>
+            )}
           </section>
         )
       })}

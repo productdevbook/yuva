@@ -1,18 +1,20 @@
 import { Trans } from "@lingui/react/macro"
-import { BuildingIcon, ChevronRightIcon, LogOutIcon, RefreshCwIcon, UserRoundIcon } from "lucide-react"
+import { BuildingIcon, ChevronRightIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
 import { useCallback, useEffect } from "react"
 import { Link, Navigate, useLocation, useNavigate } from "react-router"
 
 import { AppShell } from "@/app/AppShell"
-import { EmptyState, ListRow } from "@/components/common"
+import { ListRow } from "@/components/common/ListRow"
 import { Button } from "@/components/ui/button"
 import { AuthHeading, AuthLayout } from "@/features/auth/AuthLayout"
 import { DeleteAccountButton } from "@/features/auth/DeleteAccountButton"
 import { CreateWorkspace } from "@/features/auth/CreateWorkspace"
+import { rememberChip, rememberInbox } from "@/features/inbox/ChatList"
 import { activate, i18n } from "@/i18n"
 import { useVersion, type Me } from "@/lib/api"
 import { signInPath } from "@/lib/next"
 import { pickMembership, SessionProvider, useMe, useSignOut, useWorkspaceChoice } from "@/lib/session"
+import { EmptyView } from "@/components/common/EmptyView"
 
 const LINK_PARAMS = ["workspace", "workspace_id"]
 
@@ -57,14 +59,16 @@ function WorkspacePicker({ me, onChoose }: { me: Me; onChoose: (id: string) => v
   return (
     <AuthLayout>
       <AuthHeading title={<Trans>Choose a workspace</Trans>} />
-      <div className="border-b border-line-soft">
+      <ul className="m-0 flex list-none flex-col border-t border-hairline p-0">
         {me.memberships.map((m) => (
-          <ListRow key={m.workspace.id} onClick={() => onChoose(m.workspace.id)}>
-            <span className="min-w-0 flex-1 truncate font-medium text-foreground">{m.workspace.name}</span>
-            <ChevronRightIcon className="size-4 shrink-0 text-muted2 rtl:rotate-180" />
-          </ListRow>
+          <ListRow
+            key={m.workspace.id}
+            onClick={() => onChoose(m.workspace.id)}
+            title={m.workspace.name}
+            meta={<ChevronRightIcon aria-hidden className="size-4 rtl:rotate-180" />}
+          />
         ))}
-      </div>
+      </ul>
     </AuthLayout>
   )
 }
@@ -97,6 +101,8 @@ export function Gate() {
   const onSwitch = useCallback(
     (id: string, to = "/") => {
       choose(id)
+      rememberChip("unassigned")
+      rememberInbox("")
       navigate(to)
     },
     [choose, navigate]
@@ -106,11 +112,15 @@ export function Gate() {
   if (me.error && !me.data) {
     return (
       <div className="flex min-h-svh flex-col bg-background">
-        <EmptyState icon={RefreshCwIcon} title={<Trans>Could not reach the server</Trans>}>
-          <Button className="mt-3" onClick={() => me.refetch()}>
-            <Trans>Try again</Trans>
-          </Button>
-        </EmptyState>
+        <EmptyView
+          className="flex-1"
+          title={<Trans>Could not reach the server</Trans>}
+          action={
+            <Button size="bar" onClick={() => me.refetch()}>
+              <Trans>Try again</Trans>
+            </Button>
+          }
+        />
       </div>
     )
   }

@@ -245,6 +245,7 @@ msgstr "규칙 추가"
 msgid "Add a step"
 msgstr "단계 추가"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "웹사이트 추가"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "모든 목표"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "모든 사이트와 앱"
 
@@ -586,11 +588,6 @@ msgstr "시간별 전환"
 msgid "Conversions per 100 visitors."
 msgstr "방문자 100명당 전환."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "사이트와 앱의 쿠키 없는 방문자"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "지금 복사하세요. 다시 표시되지 않습니다. 잃어버린 링크는 폐기하고 다시 만드는 수밖에 없습니다."
@@ -619,10 +616,6 @@ msgstr "집계 방식"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "국가"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "국가와 도시. 주소는 저장하지 않습니다."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "날짜는 속성의 시간대입니다. 합계는 그 날짜를 빼고 �
 msgid "Days waiting to be summed up"
 msgstr "합산 대기 중인 날"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "삭제"
@@ -726,8 +722,16 @@ msgstr "내보내기 삭제"
 msgid "Delete funnel"
 msgstr "퍼널 삭제"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "퍼널 삭제"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "목표 삭제"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "목표 삭제"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "속성 삭제"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "세그먼트 \"{0}\"을(를) 삭제할까요?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "선택한 내보내기 삭제 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "선택한 퍼널({0})을 삭제할까요?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "선택한 퍼널 삭제 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "선택한 목표({0})를 삭제할까요?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "선택한 목표 삭제 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "선택한 링크({0})를 삭제할까요?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "선택한 링크 삭제 (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "공유 링크 편집"
 msgid "Embed"
 msgstr "임베드"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "임베드"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "링크와 함께 받은 비밀번호를 입력하세요."
@@ -999,6 +1030,10 @@ msgstr "만료됨"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "만료"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "{expires}에 만료"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "호스트"
 msgid "Host or app"
 msgstr "호스트 또는 앱"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "첫 방문 이후 몇 주 동안 얼마나 다시 오는지."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "설치 방법"
@@ -1305,7 +1336,6 @@ msgstr "최근 7일"
 msgid "Last 90 days"
 msgstr "최근 90일"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "마지막 이벤트"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "실시간"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "더 보기"
 
@@ -1432,10 +1460,6 @@ msgstr "월 한도"
 msgid "Months"
 msgstr "월"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "이동"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "아래로 이동"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "영구 ID가 필요합니다. 방문자는 그것으로 연결됩니다."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "안 함"
+msgid "Never expires"
+msgstr "만료 없음"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "동의가 있을 때만"
 msgid "Only with prop"
 msgstr "속성이 있을 때만"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "열기"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "스니펫을 넣은 사이트의 페이지를 여세요. 서버가 첫 페이지뷰를 저장하면 바로 초록색이 됩니다. Do Not Track 또는 Global Privacy Control이 있는 브라우저는 아무것도 보내지 않으므로 테스트에는 다른 브라우저를 쓰세요."
@@ -1927,10 +1946,6 @@ msgstr "영구 ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "휴대폰"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "휴대폰, 컴퓨터, 시스템, 브라우저."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "{name}을(를) 폐기할까요?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "선택한 링크 폐기"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "선택한 링크({0})를 폐기할까요?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "폐기됨"
 
@@ -2223,10 +2247,6 @@ msgstr "{path}에서 {pct}까지 스크롤"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "스크롤"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "검색, 링크, 캠페인, 앱 스토어."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "가입함"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "사이트와 앱"
 
@@ -2437,6 +2458,14 @@ msgstr "링크가 즉시 작동을 멈추고 목록에는 남습니다."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "링크는 {timezone}의 이날이 끝나면 작동을 멈춥니다. 폐기할 때까지 유지하려면 비워 두세요."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "링크가 즉시 작동을 멈추고 목록에서 사라집니다."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "링크가 즉시 작동을 멈추고 목록에는 남습니다."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "이 모듈은 클라이언트 플러그인과 useYuvaAnalytics() 컴포저블을 추가합니다. NUXT_PUBLIC_YUVA_ANALYTICS_KEY로 실행 시 키를 덮어쓸 수 있습니다."
@@ -2465,13 +2494,17 @@ msgstr "이 범위는 상세 기록 밖입니다."
 msgid "The report could not be loaded"
 msgstr "보고서를 불러올 수 없습니다"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "스크립트, 알림, 공유, 보관되는 항목."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "서버 자체의 데이터베이스"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "목표는 유지됩니다."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "그 수치도 함께 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM 소스"
 msgid "UTM term"
 msgstr "UTM 용어"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Do Not Track 또는 Global Privacy Control이 있는 방문자는 아무
 msgid "Visits"
 msgstr "방문"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "성공으로 집계되는 방문과 이벤트"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "페이지 또는 화면을 한 번 조회하고 다른 것은 없는 방문."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "웹사이트"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "웹사이트 또는 앱"
@@ -2820,10 +2849,6 @@ msgstr "주"
 msgid "What changed"
 msgstr "변경된 점"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "사람들이 사이트와 앱에서 한 일."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "눈에 띄는 점"
@@ -2840,25 +2865,9 @@ msgstr "내보낼 항목"
 msgid "Where conversions come from"
 msgstr "전환이 오는 곳"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "목표로 가는 길에 사람들이 이탈하는 곳."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "속성의 하루가 시작하고 끝나는 시각."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "사람들이 어떤 페이지를 방문하고 어떤 페이지가 질문으로 이어지는지"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "어떤 방문이 팀에 대한 질문으로 끝나는지."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "최근 30분 동안 여기 있는 사람."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

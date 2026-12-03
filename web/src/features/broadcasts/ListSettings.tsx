@@ -17,7 +17,8 @@ import {
 } from "@/features/broadcasts/ListForm"
 import { useArchiveList, useDeleteList, useInboxChannels, useSetList } from "@/features/broadcasts/queries"
 import { PageSection } from "@/features/settings/channels/sections"
-import { Card, FormActions, FormCard, Section } from "@/features/settings/ui"
+import { Card, FormActions, Section } from "@/components/common/FormParts"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { api, unwrap, type MailingList, type MailingListUpdate } from "@/lib/api"
 import { saveDownload } from "@/lib/download"
 import { useSession } from "@/lib/session"
@@ -38,7 +39,7 @@ function NameSection({ list }: { list: MailingList }) {
   const dirty = name.trim() !== list.name || description.trim() !== list.description
   return (
     <PageSection id="general" title={<Trans>Name</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           name.trim() &&
           patch.mutate(
@@ -70,7 +71,7 @@ function NameSection({ list }: { list: MailingList }) {
             if (p.description !== undefined) setDescription(p.description)
           }}
         />
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -148,7 +149,7 @@ export function ListSettings({ list }: { list: MailingList }) {
                 )}
               </p>
               <Button
-                variant="outline"
+                variant="line"
                 size="sm"
                 disabled={archive.isPending}
                 onClick={() =>
@@ -177,7 +178,7 @@ export function ListSettings({ list }: { list: MailingList }) {
                 <Trans>Archive the list instead to keep the records.</Trans>
               </p>
               <Button
-                variant="destructive"
+                variant="line-bad"
                 size="sm"
                 disabled={remove.isPending}
                 onClick={() =>

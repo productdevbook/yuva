@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} άρθρο} other {{shown} άρθρα}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Προσθήκη υποσυλλογής"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Διεύθυνση"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Διεύθυνση και αναζήτηση"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Προβολές άρθρων"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Άρθρα"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Τα άρθρα μπορούν να γραφτούν και να δημοσιευτούν σε αυτές τις γλώσσες. Οι επισκέπτες βλέπουν τη δική τους όταν υπάρχει."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Τα άρθρα μπορούν να μείνουν και χωρίς."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Άρθρα σε αυτή τη συλλογή"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Άρθρα που διαβάζουν οι άνθρωποι πριν σας γράψουν"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Άλλαξε"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Εκκαθάριση φίλτρων"
 
@@ -281,12 +275,9 @@ msgstr "Μπλοκ κώδικα"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Συλλογή"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Συλλογές"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Διαγράφει το κέντρο βοήθειας με τις συλ
 msgid "Description"
 msgstr "Περιγραφή"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Πρόχειρο"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτης ή διαχειριστής μπορεί να το δημοσιεύσει."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Πρόχειρα"
@@ -431,25 +425,17 @@ msgstr "Όλες οι μεταφράσεις, οι αναθεωρήσεις κα
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Ό,τι γράφτηκε έχει δημοσιευτεί."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Φιλτράρισμα κατά συλλογή"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Φιλτράρισμα κατά κατάσταση"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Μορφοποίηση"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Δεν βρέθηκε τίποτα"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Ομαδοποιήστε τα άρθρα ώστε οι επισκέπτ�
 msgid "Heading"
 msgstr "Επικεφαλίδα"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Κέντρο βοήθειας"
@@ -485,7 +469,6 @@ msgstr "Το κέντρο βοήθειας διαγράφηκε"
 msgid "Help centers are turned off on this server."
 msgstr "Τα κέντρα βοήθειας είναι απενεργοποιημένα σε αυτόν τον διακομιστή."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Χρήσιμο"
@@ -542,7 +525,6 @@ msgstr "Το πρόχειρο και οι αναθεωρήσεις της δια
 msgid "Keep mine"
 msgstr "Κράτηση της δικής μου"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Γλώσσα"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Γλώσσες"
@@ -560,10 +543,6 @@ msgstr "Γλώσσες"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Τελευταίες {d} ημέρες"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Τελευταίες 7 ημέρες"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Περισσότερα"
 msgid "More for {name}"
 msgstr "Περισσότερα για {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "μετακίνηση"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Μετακίνηση του {name}. Σύρετε ή πατήστε Alt με τα βέλη."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "νέο άρθρο"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Νέο άρθρο"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Νέο άρθρο ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Νέα συλλογή"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Νέα συλλογή ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Κανένα άρθρο δεν διαβάστηκε σε αυτή την περίοδο."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Δεν υπάρχουν άρθρα ακόμη. Γράψτε την πρώτη απάντηση που ρωτούν συνεχώς οι πελάτες σας."
+msgid "No articles yet"
+msgstr "Δεν υπάρχουν ακόμη άρθρα"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Χωρίς συλλογή"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Δεν υπάρχουν συλλογές ακόμη. Τα άρθρα μπορούν να μένουν χωρίς συλλογή."
+msgid "No collections yet"
+msgstr "Δεν υπάρχουν ακόμη συλλογές"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Δεν υπάρχουν πρόχειρα. Ό,τι έχει γραφτεί έχει δημοσιευτεί."
+msgid "No drafts."
+msgstr "Κανένα προσχέδιο."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Μόνο οι ιδιοκτήτες και οι διαχειριστές 
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "άνοιγμα"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Πρωτότυπο στα {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Αρχικό κείμενο ({alt} C)"
+msgid "Original text"
+msgstr "Αρχικό κείμενο"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Βύσμα"
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Προεπισκόπηση ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Προεπισκόπηση ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Δημοσίευση"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Δημοσίευση ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Ανοιγμένα αποτελέσματα"
 msgid "Revisions"
 msgstr "Αναθεωρήσεις"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Αναθεωρήσεις ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Αποθήκευση"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Αποθήκευση…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "αναζήτηση"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Αναζήτηση άρθρων…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Κενά αναζήτησης"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Αναζήτηση στους τίτλους"
 msgid "Search words"
 msgstr "Λέξεις αναζήτησης"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Αναζητήθηκε, δεν βρέθηκε τίποτα"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Αναζητήσεις"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Αναζητήσεις χωρίς αποτέλεσμα"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "επιλογή"
+msgid "Select all"
+msgstr "Επιλογή όλων"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Απεστάλη"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Ρυθμίσεις"
@@ -1020,10 +950,6 @@ msgstr "Εμφανίζεται κάτω από το όνομα στην αρχι
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Εμφανίζεται όταν ένα άρθρο δεν έχει μετάφραση στη γλώσσα του επισκέπτη."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Ιστότοπος"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Σύνδεσμος ιστότοπου"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Ξεκινήστε με έναν τίτλο. Το κείμενο το γράφετε μετά και μένει πρόχειρο μέχρι να δημοσιευτεί."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Υποβολή προχείρου"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Κατάσταση"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Υποβολή προχείρου ({publishKey})"
+msgid "Submit draft"
+msgstr "Υποβολή προχείρου"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Πληκτρολογήστε μια λέξη για αναζήτηση."
 msgid "Unpublish"
 msgstr "Αποδημοσίευση"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Αποδημοσίευση ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Αναίρεση δημοσίευσης των επιλεγμένων μεταφράσεων;"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Αποδημοσίευση αυτής της μετάφρασης;"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Αδημοσίευτο"
 
@@ -1205,6 +1127,10 @@ msgstr "Αδημοσίευτες αλλαγές"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Μη αποθηκευμένες αλλαγές"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Άρθρο χωρίς τίτλο"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Προβολή"
 msgid "View site"
 msgstr "Προβολή ιστότοπου"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Προβολή ιστότοπου ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Προβολές"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Ορατότητα"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Λέξεις που πληκτρολόγησαν οι επισκέπτες και δεν βρήκαν τίποτα. Ένα νέο άρθρο για καθεμία είναι η ταχύτερη λύση."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Γραφή"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Γράψτε την απάντηση σε Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "Γράψτε το άρθρο σε Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Γράψτε την πρώτη απάντηση που ζητούν συνέχεια οι πελάτες σας."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Γράφεται εδώ, εμφανίζεται σε σελίδες που φιλοξενεί η Yuva και αναζητείται από το widget συνομιλίας και το πλαίσιο απάντησης. Οι σελίδες τεκμηρίωσης στον δικό σας ιστότοπο βρίσκονται στο <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

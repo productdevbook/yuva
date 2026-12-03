@@ -107,7 +107,7 @@ export function useWaitForFirstEvent(id: string, waiting: boolean) {
   })
 }
 
-export type Query = Omit<AnalyticsQuery, "limit"> & { limit?: number }
+type Query = Omit<AnalyticsQuery, "limit"> & { limit?: number }
 
 export function useAnalytics(id: string, query: Query, enabled = true) {
   const body: AnalyticsQuery = { limit: 100, ...query }
@@ -323,10 +323,11 @@ function useMeta(id: string) {
 
 const path = (id: string) => ({ params: { path: { propertyId: id } } })
 
-export function useGoals(id: string) {
+export function useGoals(id: string, enabled = true) {
   const m = useMeta(id)
   const share = useShare()
   return useQuery({
+    enabled,
     queryKey: m.goals,
     queryFn: () =>
       share
@@ -395,9 +396,10 @@ export function useGoalTotals(id: string, goals: AnalyticsGoal[], query: Omit<Qu
   })
 }
 
-export function useFunnels(id: string) {
+export function useFunnels(id: string, enabled = true) {
   const m = useMeta(id)
   return useQuery({
+    enabled,
     queryKey: m.funnels,
     queryFn: () => unwrap(api.GET("/v1/analytics/properties/{propertyId}/funnels", path(id))),
     select: (d) => d.items,

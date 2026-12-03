@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sl\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} članek} two {{shown} članka} few {{shown} članki} other {{shown} člankov}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Dodaj podzbirko"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Naslov"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Naslov in iskanje"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Ogledi člankov"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Članki"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Članke je mogoče pisati in objavljati v teh jezikih. Obiskovalci vidijo svoj jezik, če obstaja."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Članki so lahko tudi brez nje."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Članki v tej zbirki"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Članki, ki jih ljudje preberejo, preden vam pišejo"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Spremenjeno"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Počisti filtre"
 
@@ -281,12 +275,9 @@ msgstr "Blok kode"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Zbirka"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Zbirke"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Izbriše center za pomoč z zbirkami, članki, revizijami in števci. Ja
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Podrobnosti"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Osnutek"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Osnutek oddan. Objavi ga lahko lastnik ali skrbnik."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Osnutki"
@@ -431,25 +425,17 @@ msgstr "Vsi prevodi, njihove revizije in števci se izbrišejo."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Vse napisano je objavljeno."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Filtriraj po zbirki"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Filtriraj po stanju"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Oblikovanje"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Nič ni najdeno"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Združite članke, da jih lahko obiskovalci brskajo. Zbirka lahko vsebuj
 msgid "Heading"
 msgstr "Naslov"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Center za pomoč"
@@ -485,7 +469,6 @@ msgstr "Center za pomoč izbrisan"
 msgid "Help centers are turned off on this server."
 msgstr "Centri za pomoč so na tem strežniku izklopljeni."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Koristno"
@@ -542,7 +525,6 @@ msgstr "Njegov osnutek in revizije se izbrišejo. Drugi jeziki ostanejo."
 msgid "Keep mine"
 msgstr "Obdrži mojo"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Jezik"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Jeziki"
@@ -560,10 +543,6 @@ msgstr "Jeziki"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Zadnjih {d} dni"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Zadnjih 7 dni"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Več"
 msgid "More for {name}"
 msgstr "Več za {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "premikanje"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Premakni {name}. Povlecite ali pritisnite Alt s puščicami."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "nov članek"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Nov članek"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Nov članek ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Nova zbirka"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Nova zbirka ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "V tem obdobju ni bil prebran noben članek."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Še ni člankov. Napišite prvi odgovor, o katerem vas stranke venomer sprašujejo."
+msgid "No articles yet"
+msgstr "Še ni člankov"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Brez zbirke"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Še ni zbirk. Članki lahko ostanejo brez zbirke."
+msgid "No collections yet"
+msgstr "Še ni zbirk"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Ni osnutkov. Vse napisano je objavljeno."
+msgid "No drafts."
+msgstr "Ni osnutkov."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "To lahko storijo samo lastniki in skrbniki."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "odpri"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Izvirnik v jeziku {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Izvirno besedilo ({alt} C)"
+msgid "Original text"
+msgstr "Izvirno besedilo"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Vtič"
 msgid "Preview"
 msgstr "Predogled"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Predogled ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Predogled ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Objavi"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Objavi ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Odprti rezultati"
 msgid "Revisions"
 msgstr "Revizije"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Revizije ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Shranjeno"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Shranjevanje"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Shranjevanje …"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "iskanje"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Išči po člankih…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Vrzeli v iskanju"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Išči po naslovih"
 msgid "Search words"
 msgstr "Iskalne besede"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Iskano, nič najdeno"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Iskanja"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Iskanja brez rezultata"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "izberi"
+msgid "Select all"
+msgstr "Izberi vse"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Poslano"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Nastavitve"
@@ -1020,10 +950,6 @@ msgstr "Prikazano pod imenom na domači strani."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Prikazano, kadar članek nima prevoda v jeziku obiskovalca."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Spletno mesto"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Povezava do spletnega mesta"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Začnite z naslovom. Besedilo napišete nato in ostane osnutek, dokler ni objavljeno."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Oddaj osnutek"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Stanje"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Oddaj osnutek ({publishKey})"
+msgid "Submit draft"
+msgstr "Oddaj osnutek"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Vtipkajte besedo za iskanje."
 msgid "Unpublish"
 msgstr "Prekliči objavo"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Prekliči objavo ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Umakniti objavo izbranih prevodov?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Preklicati objavo tega prevoda?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Neobjavljeno"
 
@@ -1205,6 +1127,10 @@ msgstr "Neobjavljene spremembe"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Neshranjene spremembe"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Članek brez naslova"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Ogled"
 msgid "View site"
 msgstr "Ogled spletnega mesta"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Ogled spletnega mesta ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Ogledi"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Vidnost"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Besede, ki so jih obiskovalci vtipkali in niso našle ničesar. Nov članek za vsako je najhitrejša rešitev."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Piši"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Napišite odgovor v Markdownu …"
+msgid "Write the article in Markdown…"
+msgstr "Napišite članek v Markdownu…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Napišite prvi odgovor, po katerem stranke vedno sprašujejo."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Piše se tukaj, prikazuje se na straneh, ki jih gosti Yuva, in išče se iz pogovornega gradnika in polja za odgovor. Strani z dokumentacijo na vašem spletnem mestu so v <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

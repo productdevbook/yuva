@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, other {الإدخالات: {shownCount}}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "نُشر {published} من {total} إدخالاً"
@@ -41,7 +36,6 @@ msgstr "نهاية العنوان"
 msgid "Agents may publish"
 msgstr "يمكن للوكلاء النشر"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "كل الوسوم"
@@ -58,7 +52,7 @@ msgstr "خاصية التحليلات"
 msgid "Another changelog already uses this address, now or before."
 msgstr "سجل تغييرات آخر يستخدم هذا العنوان الآن أو سابقاً."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "أي حالة"
 
@@ -90,16 +84,11 @@ msgstr "سجل التغييرات"
 msgid "Changelogs"
 msgstr "سجلات التغييرات"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "سجلات التغييرات ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "اختيار صورة"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "مسح عوامل التصفية"
 
@@ -112,11 +101,6 @@ msgstr "يحسب مشاهدات صفحات سجل التغييرات دون مل
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "إنشاء سجل تغييرات"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "إنشاء سجل التغييرات ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "يحذف سجل التغييرات مع إدخالاته وترجمات�
 msgid "Description"
 msgstr "الوصف"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "التفاصيل"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "مسودة"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "المسودات"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "لكل منتج سجل تغييرات واحد. ينشئه المالكون والمشرفون وينشرونه."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "الإدخالات"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "الإدخالات ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "تم الإصلاح"
 msgid "How it looks"
 msgstr "كيف يبدو"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "كيف يبدو في {0}"
+msgid "How it looks in {name}"
+msgstr "كيف يبدو في {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "تُحذف مسودته. تبقى اللغات الأخرى."
 msgid "Keep mine"
 msgstr "الإبقاء على نسختي"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "الوسم"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "الوسوم"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "اللغة"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "اللغات"
@@ -293,9 +270,9 @@ msgstr "وضع علامة محدّث"
 msgid "More"
 msgstr "المزيد"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "تنقل"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "المزيد لـ {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "جديد"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "منشور جديد"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "منشور جديد"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "منشور جديد ({newKey})"
+msgid "No changelog yet"
+msgstr "لا يوجد سجل تغييرات بعد"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "معطّل: يكتب الوكلاء مسودات ويرسلونها، و
 msgid "Only owners and admins can do this."
 msgstr "المالكون والمسؤولون فقط يمكنهم فعل ذلك."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "فتح"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "الأصلي"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "صورة"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "معاينة"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "معاينة ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "معاينة ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "نشر"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "نشر ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "منشورة"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "فشل النشر المجدول."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "ملاحظات الإصدار المعروضة في منتجاتك وعلى الويب"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "ابحث في الإدخالات…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "تحديد"
+msgid "Select all"
+msgstr "تحديد الكل"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "الإرسال عبر"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "الإعدادات"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "الإعدادات ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "حفظ شخص ما هذه الترجمة أثناء تعديلك لها.
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "ابدأ بعنوان. تكتب النص بعد ذلك، ويبقى مسودة حتى يُنشر."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "الحالة"
@@ -680,10 +636,6 @@ msgstr "حاول مجددًا"
 msgid "Unpublish"
 msgstr "إلغاء النشر"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "إلغاء النشر ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "هل تريد إلغاء نشر هذا الإدخال؟"
@@ -709,7 +661,10 @@ msgstr "تغييرات غير محفوظة"
 msgid "Unschedule"
 msgstr "إلغاء الجدولة"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "إدخال بلا عنوان"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "عرض"
 msgid "View changelog"
 msgstr "عرض سجل التغييرات"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "ما الجديد"
 

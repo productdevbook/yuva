@@ -1,19 +1,20 @@
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 
 import { YuvaMark } from "@/components/common/Logo"
 import { LanguageMenu } from "@/components/common/LanguageMenu"
-import { ThemeToggle } from "@/components/common/PageLayout"
+import { ThemeToggle } from "@/components/common/PageParts"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { RadioGroup } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 
-export type WizardStep = { key: string; label: string }
+type WizardStep = { key: string; label: string }
 
 export function StepBar({
   steps,
@@ -35,7 +36,7 @@ export function StepBar({
   return (
     <ol
       aria-label={label}
-      className={cn("m-0 flex list-none flex-wrap gap-x-5 gap-y-1 border-b border-line p-0", className)}
+      className={cn("m-0 flex list-none flex-wrap gap-x-5 gap-y-1 border-b border-hairline p-0", className)}
     >
       {steps.map((s, i) => {
         const link = i < index ? stepHref?.(s.key) : undefined
@@ -48,7 +49,7 @@ export function StepBar({
         const body = (
           <>
             <span
-              className={cn("font-mono text-[11px] text-muted2", i === index && "text-brand", i < index && "text-ok")}
+              className={cn("font-mono text-tiny text-muted2", i === index && "text-brand", i < index && "text-ok")}
             >
               {i < index ? <CheckIcon aria-hidden className="size-3" /> : i + 1}
             </span>
@@ -116,15 +117,9 @@ export function StepHeader({
   return (
     <div className="mb-6">
       {icon && (
-        <span className="mb-3 grid size-9 place-items-center rounded-lg border bg-surface text-muted-foreground [&_svg]:size-4">
-          {icon}
-        </span>
+        <span className="mb-3 grid size-9 place-items-center rounded-md bg-raise text-muted-foreground">{icon}</span>
       )}
-      <h1
-        className="text-[22px] leading-7 font-semibold tracking-[-0.01em] text-balance outline-none"
-        tabIndex={-1}
-        data-wizard-heading=""
-      >
+      <h1 className="text-detail text-balance outline-none" tabIndex={-1} data-wizard-heading="">
         {title}
       </h1>
       {children && <p className="mt-1.5 text-body text-pretty text-muted-foreground">{children}</p>}
@@ -180,38 +175,31 @@ export function WizardFrame({
 
   return (
     <div className="flex min-h-svh flex-col bg-background" data-testid="setup">
-      <header className="sticky top-0 z-10 flex h-13 shrink-0 items-center justify-between gap-3 border-b border-b-line-soft bg-background px-4 sm:px-6">
-        <span className="flex min-w-0 items-center gap-2.5 px-1 sm:px-2.5">
-          <YuvaMark className="size-6 shrink-0" />
-          <span className="truncate text-[16px] font-semibold tracking-[-0.01em]">{membership.workspace.name}</span>
-        </span>
-        <span className="flex shrink-0 items-center gap-1">
-          <LanguageMenu />
-          <ThemeToggle />
-          {leave !== undefined
-            ? leave
-            : steps &&
-              index >= 0 &&
-              index < steps.length - 1 && (
-                <Button variant="ghost" size="sm" onClick={later} data-testid="setup-later">
-                  {state.back ? <Trans>Cancel</Trans> : <Trans>Do this later</Trans>}
-                </Button>
-              )}
-        </span>
-      </header>
-      <main ref={main} className="flex min-w-0 flex-1 justify-center px-4 pt-8 pb-12 sm:px-8 lg:pt-12 lg:pb-16">
-        <div className="w-full max-w-[640px]">
-          {back && (
-            <Link
-              to={back}
-              state={state}
-              className="mb-5 inline-flex w-fit items-center gap-1.5 text-small text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-              data-testid="setup-back"
-            >
-              <ArrowLeftIcon className="size-3.5 rtl:rotate-180" />
-              <Trans>Back</Trans>
-            </Link>
-          )}
+      <div className="sticky top-0 z-10">
+        <PageHeader
+          back={back ? { label: t`Back`, to: back, state, standalone: true, testId: "setup-back" } : undefined}
+          lead={<YuvaMark className="size-5 shrink-0" />}
+          title={membership.workspace.name}
+          actions={
+            <>
+              <LanguageMenu />
+              <ThemeToggle />
+              {leave !== undefined
+                ? leave
+                : steps &&
+                  index >= 0 &&
+                  index < steps.length - 1 && (
+                    <Button variant="plain" size="bar" onClick={later} data-testid="setup-later">
+                      {state.back ? <Trans>Cancel</Trans> : <Trans>Do this later</Trans>}
+                    </Button>
+                  )}
+            </>
+          }
+          testId="setup-header"
+        />
+      </div>
+      <main ref={main} className="pb-page flex min-w-0 flex-1 justify-center px-4 pt-8 sm:px-8 lg:pt-12">
+        <div className="w-full max-w-form">
           {steps && current && (
             <Stepper
               steps={steps}
@@ -223,11 +211,11 @@ export function WizardFrame({
             />
           )}
           {children}
-          <section className="mt-10 border-t pt-4" aria-label={t`Preview`}>
+          <section className="mt-10 border-t border-hairline pt-4" aria-label={t`Preview`}>
             {!previewOpen && (
               <Button
-                variant="ghost"
-                size="sm"
+                variant="plain"
+                size="bar"
                 className="-ms-3"
                 onClick={() => setShown((s) => !s)}
                 aria-expanded={shown}
@@ -238,7 +226,7 @@ export function WizardFrame({
               </Button>
             )}
             {(previewOpen || shown) && (
-              <div className="mt-3 flex flex-col items-center overflow-hidden rounded-xl border bg-surface p-4 sm:p-6">
+              <div className="mt-3 flex flex-col items-center overflow-hidden rounded-panel border border-hairline bg-raise p-4 sm:p-6">
                 {preview}
               </div>
             )}
@@ -267,8 +255,15 @@ export function StepActions({
   testId?: string
 }) {
   return (
-    <div className="sticky bottom-0 -mx-5 flex flex-wrap items-center gap-3 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:pb-0">
-      <Button type={type} disabled={disabled || pending} onClick={onClick} data-testid={testId}>
+    <div className="sticky bottom-0 -mx-5 flex flex-wrap items-center gap-3 border-t bg-background px-5 pt-3 pb-safe-3 sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:pb-0">
+      <Button
+        size="bar"
+        variant="ink"
+        type={type}
+        disabled={disabled || pending}
+        onClick={onClick}
+        data-testid={testId}
+      >
         {pending && <Spinner />}
         {children}
         <ArrowRightIcon className="rtl:rotate-180" />
@@ -279,7 +274,7 @@ export function StepActions({
 }
 
 const rowClass =
-  "group flex w-full items-center gap-3.5 rounded-2xl border bg-card px-4 py-3.5 text-start transition-colors outline-none hover:border-faint focus-visible:ring-3 focus-visible:ring-ring/30"
+  "group flex w-full items-center gap-3.5 px-1 py-3 text-start transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
 
 export type Choice = {
   value: string
@@ -298,7 +293,7 @@ export type Choice = {
 function ChoiceBody({ choice, chevron }: { choice: Choice; chevron: boolean }) {
   return (
     <>
-      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] border bg-surface text-muted-foreground [&_svg]:size-4">
+      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-raise text-muted-foreground [&_svg]:size-4">
         {choice.icon}
       </span>
       <span className="min-w-0 flex-1">
@@ -334,7 +329,7 @@ export function ChoiceCards({
         value={value}
         onValueChange={(v) => onValueChange(v as string)}
         aria-label={label}
-        className={cn("flex flex-col gap-2.5", className)}
+        className={cn("flex flex-col divide-y divide-hairline border-y border-hairline", className)}
         data-testid={testId}
       >
         {items.map((c) => (
@@ -342,7 +337,7 @@ export function ChoiceCards({
             key={c.value}
             value={c.value}
             disabled={!!c.disabled}
-            className={cn(rowClass, "data-checked:border-brand disabled:cursor-not-allowed disabled:opacity-60")}
+            className={cn(rowClass, "data-checked:bg-row-selected disabled:cursor-not-allowed disabled:opacity-60")}
             onMouseEnter={c.onActive}
             onFocus={c.onActive}
             data-testid={c.testId}
@@ -354,9 +349,13 @@ export function ChoiceCards({
     )
   }
   return (
-    <ul className={cn("flex flex-col gap-2.5", className)} aria-label={label} data-testid={testId}>
+    <ul
+      className={cn("m-0 flex list-none flex-col divide-y divide-hairline border-y border-hairline p-0", className)}
+      aria-label={label}
+      data-testid={testId}
+    >
       {items.map((c) => {
-        const cls = cn(rowClass, c.active && "border-faint")
+        const cls = cn(rowClass, c.active && "bg-row-hover")
         return (
           <li key={c.value}>
             {c.to ? (
@@ -384,7 +383,7 @@ export function ChoiceCards({
 
 export function SummaryList({ items, className }: { items: [React.ReactNode, React.ReactNode][]; className?: string }) {
   return (
-    <dl className={cn("grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-small", className)}>
+    <dl className={cn("grid grid-cols-kv gap-x-4 gap-y-1.5 text-small", className)}>
       {items.map(([k, v], i) => (
         <div key={i} className="contents">
           <dt className="text-faint">{k}</dt>

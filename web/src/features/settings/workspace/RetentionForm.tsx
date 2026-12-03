@@ -1,12 +1,13 @@
-import { Plural, Trans } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
+import { ErrorLine } from "@/components/common"
+import { RadioChoices } from "@/components/common/RadioChoices"
+import { useSaveBarEntry } from "@/components/common/SaveBar"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { look } from "@/features/inbox/PageFrame"
-import { Pill } from "@/features/settings/ui"
-import { RadioRow, Sec, SecBody, SecFoot, secCard } from "@/features/settings/workspace/parts"
+import { ChipGroup } from "@/components/common/ChipGroup"
 import { api, unwrap } from "@/lib/api"
 import { meKey, useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
@@ -18,6 +19,7 @@ function Days({ d }: { d: number }) {
 }
 
 export function RetentionForm() {
+  const { t } = useLingui()
   const qc = useQueryClient()
   const { membership } = useSession()
   const current = membership.workspace.retention_days?.toString() ?? ""
@@ -33,143 +35,94 @@ export function RetentionForm() {
   const dirty = value !== current
   const n = Number(days)
   const invalid = mode === "del" && (days === "" || !Number.isInteger(n) || n < 1 || n > 36500)
-  const saved = membership.workspace.retention_days
+  const submit = useSaveBarEntry({ enabled: dirty, pending: save.isPending })
   const pick = (next: "keep" | "del") => {
     if (!isOwner) return
     setMode(next)
     if (next === "del" && days === "") setDays("365")
   }
   return (
-    <Sec
+    <SettingsGroup
       id="w-ws"
+      flush
       title={<Trans>Workspace</Trans>}
       description={<Trans>Shown to your team and in e-mails from Yuva</Trans>}
-      pill={
-        <Pill tone="muted" data-testid="workspace-retention">
-          {saved ? <Days d={saved} /> : <Trans>Keeps everything</Trans>}
-        </Pill>
-      }
+      onSubmit={() => !invalid && save.mutate()}
+      className="scroll-mt-4"
+      testId="workspace-general"
     >
-      <form
-        className={secCard}
-        data-testid="workspace-general"
-        onSubmit={(e) => {
-          e.preventDefault()
-          save.mutate()
-        }}
-      >
-        <SecBody>
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <Label>
-              <Trans>Name</Trans>
-            </Label>
-            <div className="flex min-h-[38px] flex-wrap items-center gap-x-3 rounded-[9px] border bg-surface ps-3 pe-1.5">
-              <span className="min-w-0 flex-1 py-2 [overflow-wrap:anywhere]">{membership.workspace.name}</span>
-              <span className="my-1 inline-flex h-[22px] items-center rounded-full bg-muted px-2 text-caption font-medium text-muted-foreground @max-[759px]:hidden">
-                <Trans>Set when the workspace was made</Trans>
-              </span>
-            </div>
-            <p className="hidden text-caption text-muted-foreground @max-[759px]:block">
-              <Trans>Set when the workspace was made</Trans>
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <span id="w-ret-l" className="text-body font-medium">
-              <Trans>Closed conversations</Trans>
-            </span>
-            <div
-              role="radiogroup"
-              aria-labelledby="w-ret-l"
-              className="flex flex-col divide-y overflow-hidden rounded-xl border"
-            >
-              <RadioRow
-                on={mode === "keep"}
-                disabled={!isOwner}
-                onPick={() => pick("keep")}
-                title={<Trans>Keep everything</Trans>}
-                hint={<Trans>Conversations, attachments and raw e-mails stay until someone deletes them.</Trans>}
-                testId="retention-keep"
-              />
-              <RadioRow
-                on={mode === "del"}
-                disabled={!isOwner}
-                onPick={() => pick("del")}
-                title={<Trans>Delete after a set time</Trans>}
-                hint={<Trans>A daily run deletes what nobody touched for that long.</Trans>}
-                testId="retention-delete"
-              />
-              {mode === "del" && (
-                <div className="grid grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-start gap-3 bg-brand-wash px-4 pt-1 pb-4 ps-11 @max-[760px]:grid-cols-1 @max-[760px]:ps-4">
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <Label htmlFor="retention-days">
-                      <Trans>Delete after (days)</Trans>
-                    </Label>
-                    <Input
-                      id="retention-days"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={36500}
-                      value={days}
-                      disabled={!isOwner}
-                      aria-invalid={invalid || undefined}
-                      aria-describedby="retention-days-msg"
-                      onChange={(e) => setDays(e.target.value)}
-                      className="h-[38px] rounded-[9px] border-input bg-card"
-                    />
-                    <p
-                      id="retention-days-msg"
-                      className={cn("text-small", invalid ? "text-destructive" : "text-faint")}
-                      role={invalid ? "alert" : undefined}
-                    >
-                      {invalid ? (
-                        <Trans>Enter whole days from 1 to 36,500.</Trans>
-                      ) : (
-                        <Days d={Number.isFinite(n) ? n : 0} />
-                      )}
-                    </p>
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <span className="text-body font-medium">
-                      <Trans>Common choices</Trans>
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {PRESETS.map((d) => (
-                        <button
-                          key={d}
-                          type="button"
-                          aria-pressed={days === String(d)}
-                          disabled={!isOwner}
-                          onClick={() => setDays(String(d))}
-                          className={cn(
-                            days === String(d) ? look.listChipOn : look.listChip,
-                            "disabled:cursor-not-allowed disabled:opacity-60"
-                          )}
-                        >
-                          <Days d={d} />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </SecBody>
-        <SecFoot
-          dirty={dirty}
-          pending={save.isPending}
-          saved={save.isSuccess}
-          error={save.error}
-          invalid={invalid}
-          readOnly={isOwner ? undefined : <Trans>Only owners can change this.</Trans>}
-          onDiscard={() => {
-            setMode(current === "" ? "keep" : "del")
-            setDays(current)
-            save.reset()
-          }}
+      <SettingsRow title={<Trans>Name</Trans>} description={<Trans>Set when the workspace was made</Trans>}>
+        <span className="min-w-0 text-small [overflow-wrap:anywhere] text-muted-foreground">
+          {membership.workspace.name}
+        </span>
+      </SettingsRow>
+      <div className="flex min-w-0 flex-col pt-3">
+        <span className="pb-2 text-small font-medium">
+          <Trans>Closed conversations</Trans>
+        </span>
+        <RadioChoices
+          id="retention"
+          look="ruled"
+          label={t`Closed conversations`}
+          value={mode}
+          onChange={pick}
+          className="border-b-0"
+          items={[
+            {
+              value: "keep",
+              title: <Trans>Keep everything</Trans>,
+              hint: <Trans>Conversations, attachments and raw e-mails stay until someone deletes them.</Trans>,
+              disabled: !isOwner,
+              testId: "retention-keep",
+            },
+            {
+              value: "del",
+              title: <Trans>Delete after a set time</Trans>,
+              hint: <Trans>A daily run deletes what nobody touched for that long.</Trans>,
+              disabled: !isOwner,
+              testId: "retention-delete",
+            },
+          ]}
         />
-      </form>
-    </Sec>
+      </div>
+      {mode === "del" && (
+        <SettingsRow title={<Trans>Delete after (days)</Trans>} htmlFor="retention-days" fill>
+          <Input
+            id="retention-days"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={36500}
+            value={days}
+            disabled={!isOwner}
+            aria-invalid={invalid || undefined}
+            aria-describedby="retention-days-msg"
+            onChange={(e) => setDays(e.target.value)}
+            className="w-32"
+          />
+          <p
+            id="retention-days-msg"
+            className={cn("m-0 text-caption", invalid ? "text-bad" : "text-muted-foreground")}
+            role={invalid ? "alert" : undefined}
+          >
+            {invalid ? <Trans>Enter whole days from 1 to 36,500.</Trans> : <Days d={Number.isFinite(n) ? n : 0} />}
+          </p>
+          <ChipGroup
+            value={days}
+            onChange={setDays}
+            options={PRESETS.map((d) => [String(d), <Days key={d} d={d} />] as const)}
+            label={t`Days`}
+            disabled={!isOwner}
+          />
+        </SettingsRow>
+      )}
+      {!isOwner && (
+        <p className="m-0 py-3 text-caption text-muted-foreground">
+          <Trans>Only owners can change this.</Trans>
+        </p>
+      )}
+      {save.error ? <ErrorLine error={save.error} className="py-3" /> : null}
+      <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden />
+    </SettingsGroup>
   )
 }

@@ -28,12 +28,6 @@ export function mergeToken(field: string, fallback?: string) {
   return f ? `{{ ${field} | "${f}" }}` : `{{ ${field} }}`
 }
 
-export type MergeUse = { field: string; fallback?: string }
-
-export function mergeFields(text: string): MergeUse[] {
-  return mergeMatches(text).map((m) => ({ field: m[1], fallback: m[2] || undefined }))
-}
-
 const BLOCK_TAGS = new Set(["p", "ul", "ol", "li"])
 const INLINE_TAGS = new Set(["strong", "em", "u", "s", "a", "code"])
 const RENAME: Record<string, string> = { b: "strong", i: "em", strike: "s", del: "s" }
@@ -134,8 +128,4 @@ export function textWithChips(text: string) {
   }
   if (last < text.length) p.append(text.slice(last))
   return p.outerHTML
-}
-
-export function textOf(html: string) {
-  return (parse(canonical(html)).textContent ?? "").replace(/\s+/g, " ").trim()
 }

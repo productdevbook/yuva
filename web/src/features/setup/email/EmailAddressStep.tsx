@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { useEmailFieldErrors } from "@/features/settings/channels/email/form"
 import { FieldError } from "@/features/settings/channels/parts"
 import { useInbox } from "@/features/settings/inboxes/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { useInboxDraft, useLeaveSetup } from "@/features/setup/draft"
 import { emailPaths, useEmailDraft } from "@/features/setup/email/draft"
 import { EmailLayout } from "@/features/setup/email/EmailLayout"
@@ -68,12 +68,12 @@ export function EmailAddressStep({ inboxId }: { inboxId: string }) {
           }
         >
           <Input
+            size="lg"
             id="setup-address"
             type="email"
             autoFocus
             required
             maxLength={320}
-            className="h-10 rounded-xl"
             value={draft.address}
             placeholder="support@example.com"
             onChange={(e) => {

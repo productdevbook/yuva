@@ -6,7 +6,7 @@ import { useLocation } from "react-router"
 import { ROADMAP_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
 import { formatDateTime, IDEA_STAGES, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Thread } from "@/features/docs/discussions/ThreadPane"
 import { useDiscussion } from "@/features/docs/discussions/queries"
 import { IdeaIssues } from "@/features/issues/IdeaIssues"
@@ -14,7 +14,8 @@ import { IdeaFeedback } from "@/features/roadmap/IdeaFeedback"
 import { MoveDialog } from "@/features/roadmap/MoveDialog"
 import { boardLink, useStageChanges } from "@/features/roadmap/queries"
 import { STAGE_DOT } from "@/features/roadmap/stages"
-import { Card, EmptyRow, Section } from "@/features/settings/ui"
+import { Card, Section } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Discussion, IdeaStage, RoadmapBoard } from "@/lib/api"
 import { cn } from "@/lib/utils"
@@ -30,7 +31,7 @@ function History({ idea }: { idea: Discussion }) {
     <Section title={<Trans>Stage history</Trans>}>
       <Card flush data-testid="stage-history">
         {changes.isPending ? (
-          <Skeleton className="m-4 h-10" />
+          <ListSkeleton rows={1} />
         ) : items.length === 0 ? (
           <EmptyRow>
             <Trans>The idea has not been moved yet.</Trans>
@@ -112,20 +113,20 @@ export function IdeaPane({
         actions={(d) => (
           <>
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               onClick={() => d.stage && setMoving(d.stage)}
               title={`${t`Move to a stage`} (${keyLabel(ROADMAP_KEYS.move).join("")})`}
               data-testid="idea-stage"
             >
-              {d.stage && <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full", STAGE_DOT[d.stage])} />}
+              {d.stage && <span aria-hidden className={cn("size-1.75 shrink-0 rounded-full", STAGE_DOT[d.stage])} />}
               {d.stage ? text.stage[d.stage] : null}
               <ArrowRightIcon className="rtl:rotate-180" />
             </Button>
             {board.public && d.state === "published" && (
               <Button
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 render={<a href={`${board.url}/ideas/${d.id}`} target="_blank" rel="noreferrer noopener" />}
                 title={`${t`Open on the public board`} (${keyLabel(ROADMAP_KEYS.openPage).join("")})`}
                 data-testid="idea-public"

@@ -6,7 +6,7 @@ import { api, ApiError, unwrap, type Migration, type MigrationMboxFormat, type M
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
-export const PARALLEL = 4
+const PARALLEL = 4
 
 const RETRIES = 6
 
@@ -55,12 +55,12 @@ function remember(id: string, f: File | null) {
   }
 }
 
-export async function sha256Hex(blob: Blob) {
+async function sha256Hex(blob: Blob) {
   const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer())
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("")
 }
 
-export function isArchive(name: string) {
+function isArchive(name: string) {
   return /\.(tgz|tar\.gz|tar|gz|bz2|7z|rar)$/i.test(name)
 }
 

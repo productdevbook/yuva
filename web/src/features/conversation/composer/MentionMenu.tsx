@@ -27,10 +27,7 @@ export function MentionMenu({
       value={items[active]?.id ?? ""}
       shouldFilter={false}
       label={t`Mention a teammate`}
-      className={cn(
-        popupClass,
-        "absolute start-2.5 bottom-full z-20 mb-2 h-auto w-72 max-w-[calc(100%-20px)] rounded-xl! p-1.5"
-      )}
+      className={cn(popupClass, "absolute start-2.5 bottom-full z-20 mb-2 h-auto w-72 max-w-inset rounded-xl! p-1.5")}
       data-testid="mention-menu"
     >
       <CommandList>

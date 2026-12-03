@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ms\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, other {{shownCount} entri}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} daripada {total} entri diterbitkan"
@@ -41,7 +36,6 @@ msgstr "Hujung alamat"
 msgid "Agents may publish"
 msgstr "Ejen boleh menerbitkan"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Semua label"
@@ -58,7 +52,7 @@ msgstr "Sifat analitik"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Changelog lain menggunakan alamat ini, sekarang atau sebelum ini."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Mana-mana status"
 
@@ -90,16 +84,11 @@ msgstr "Changelog"
 msgid "Changelogs"
 msgstr "Log perubahan"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Log perubahan ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Pilih imej"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Kosongkan penapis"
 
@@ -112,11 +101,6 @@ msgstr "Mengira paparan halaman changelog tanpa kuki."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Cipta changelog"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Cipta log perubahan ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Memadam changelog beserta entri dan terjemahannya. Alamat awam berhenti 
 msgid "Description"
 msgstr "Penerangan"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Butiran"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Draf"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Draf"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Setiap produk mempunyai log perubahan. Pemilik dan pentadbir mencipta dan menerbitkannya."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Entri"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Entri ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Dibetulkan"
 msgid "How it looks"
 msgstr "Rupanya"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Rupanya dalam {0}"
+msgid "How it looks in {name}"
+msgstr "Rupanya dalam {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Drafnya dipadam. Bahasa lain kekal."
 msgid "Keep mine"
 msgstr "Kekalkan saya"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Label"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Label"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Bahasa"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Bahasa"
@@ -293,9 +270,9 @@ msgstr "Tandakan sebagai terkini"
 msgid "More"
 msgstr "Lagi"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "gerak"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Lagi untuk {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Baharu"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "catatan baharu"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Catatan baharu"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Catatan baharu ({newKey})"
+msgid "No changelog yet"
+msgstr "Belum ada log perubahan"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Mati: ejen menulis draf dan menghantarnya, manakala pemilik dan pentadbi
 msgid "Only owners and admins can do this."
 msgstr "Hanya pemilik dan pentadbir boleh melakukannya."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "buka"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Asal"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Imej"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Pratonton"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Pratonton ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Pratonton ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Terbitkan"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Terbitkan ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Diterbitkan"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Penerbitan berjadual gagal."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Nota keluaran yang dipaparkan dalam produk anda dan di web"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Cari entri…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "pilih"
+msgid "Select all"
+msgstr "Pilih semua"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Hantar melalui"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Tetapan"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Tetapan ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Seseorang menyimpan terjemahan ini semasa anda menyuntingnya."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Mulakan dengan tajuk. Anda menulis teksnya selepas itu, dan ia kekal sebagai draf sehingga diterbitkan."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Keadaan"
@@ -680,10 +636,6 @@ msgstr "Cuba lagi"
 msgid "Unpublish"
 msgstr "Tarik balik"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Tarik balik ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Tarik balik entri ini?"
@@ -709,7 +661,10 @@ msgstr "Perubahan belum disimpan"
 msgid "Unschedule"
 msgstr "Batalkan jadual"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Entri tanpa tajuk"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Lihat"
 msgid "View changelog"
 msgstr "Lihat changelog"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Yang baharu"
 

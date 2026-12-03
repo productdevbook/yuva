@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useRuleRuns } from "@/features/settings/automation/queries"
 import { OUTCOMES, useAutomationText } from "@/features/settings/automation/text"
-import { Pill } from "@/features/settings/ui"
+import { Pill } from "@/components/common/ToneChip"
 import type { AutomationRule, AutomationRun, AutomationRunOutcome } from "@/lib/api"
 import { useState } from "react"
 
@@ -87,7 +87,8 @@ function Log({ rule }: { rule: AutomationRule }) {
       )}
       {runs.hasNextPage && (
         <Button
-          variant="outline"
+          size="bar"
+          variant="line"
           className="self-center"
           disabled={runs.isFetchingNextPage}
           onClick={() => void runs.fetchNextPage()}
@@ -103,7 +104,7 @@ export function RunLog({ rule, onClose }: { rule: AutomationRule; onClose: () =>
   const name = rule.name
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>
             <Trans>Log of {name}</Trans>

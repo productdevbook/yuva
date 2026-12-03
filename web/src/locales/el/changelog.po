@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} καταχώριση} other {{shownCount} καταχωρίσεις}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} από {total} καταχωρίσεις δημοσιεύτηκαν"
@@ -41,7 +36,6 @@ msgstr "Τέλος διεύθυνσης"
 msgid "Agents may publish"
 msgstr "Οι πράκτορες μπορούν να δημοσιεύουν"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Όλες οι ετικέτες"
@@ -58,7 +52,7 @@ msgstr "Ιδιότητα analytics"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Άλλο αρχείο αλλαγών χρησιμοποιεί αυτή τη διεύθυνση, τώρα ή παλαιότερα."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Οποιαδήποτε κατάσταση"
 
@@ -90,16 +84,11 @@ msgstr "Αρχείο αλλαγών"
 msgid "Changelogs"
 msgstr "Αρχεία αλλαγών"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Αρχεία αλλαγών ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Επιλογή εικόνας"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Εκκαθάριση φίλτρων"
 
@@ -112,11 +101,6 @@ msgstr "Μετρά τις προβολές σελίδων του αρχείου 
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Δημιουργία αρχείου αλλαγών"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Δημιουργία αρχείου αλλαγών ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Διαγράφει το αρχείο αλλαγών μαζί με τις
 msgid "Description"
 msgstr "Περιγραφή"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Πρόχειρο"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Πρόχειρα"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Κάθε προϊόν έχει ένα ημερολόγιο αλλαγών. Οι ιδιοκτήτες και οι διαχειριστές το δημιουργούν και το δημοσιεύουν."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Καταχωρίσεις"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Καταχωρίσεις ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Διορθώθηκε"
 msgid "How it looks"
 msgstr "Πώς φαίνεται"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Πώς φαίνεται στο {0}"
+msgid "How it looks in {name}"
+msgstr "Πώς φαίνεται στο {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Το πρόχειρό της διαγράφεται. Οι άλλες γ�
 msgid "Keep mine"
 msgstr "Κράτηση της δικής μου"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Ετικέτα"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Ετικέτες"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Γλώσσες"
@@ -293,9 +270,9 @@ msgstr "Σήμανση ως ενημερωμένη"
 msgid "More"
 msgstr "Περισσότερα"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "μετακίνηση"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Περισσότερα για το «{name}»"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Νέο"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "νέα ανάρτηση"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Νέα ανάρτηση"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Νέα ανάρτηση ({newKey})"
+msgid "No changelog yet"
+msgstr "Δεν υπάρχει ακόμη αρχείο αλλαγών"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Ανενεργό: οι πράκτορες γράφουν πρόχειρ�
 msgid "Only owners and admins can do this."
 msgstr "Μόνο οι ιδιοκτήτες και οι διαχειριστές μπορούν να το κάνουν."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "άνοιγμα"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Πρωτότυπο"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Εικόνα"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Προεπισκόπηση"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Προεπισκόπηση ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Προεπισκόπηση ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Δημοσίευση"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Δημοσίευση ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Δημοσιευμένη"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Η προγραμματισμένη δημοσίευση απέτυχε."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Σημειώσεις έκδοσης που εμφανίζονται στα προϊόντα σας και στον ιστό"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Αναζήτηση καταχωρίσεων…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "επιλογή"
+msgid "Select all"
+msgstr "Επιλογή όλων"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Αποστολή μέσω"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Ρυθμίσεις"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Ρυθμίσεις ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Κάποιος αποθήκευσε αυτή τη μετάφραση ε�
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Ξεκινήστε με έναν τίτλο. Το κείμενο το γράφετε μετά και μένει πρόχειρο μέχρι να δημοσιευτεί."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Κατάσταση"
@@ -680,10 +636,6 @@ msgstr "Δοκιμή ξανά"
 msgid "Unpublish"
 msgstr "Απόσυρση"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Απόσυρση ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Απόσυρση αυτής της καταχώρισης;"
@@ -709,7 +661,10 @@ msgstr "Μη αποθηκευμένες αλλαγές"
 msgid "Unschedule"
 msgstr "Ακύρωση προγραμματισμού"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Καταχώριση χωρίς τίτλο"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Προβολή"
 msgid "View changelog"
 msgstr "Προβολή του αρχείου αλλαγών"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Τι νέο υπάρχει"
 

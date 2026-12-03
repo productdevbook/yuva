@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hr\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} unos} few {{shownCount} unosa} other {{shownCount} unosa}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "Objavljeno zapisa: {published} od {total}"
@@ -41,7 +36,6 @@ msgstr "Kraj adrese"
 msgid "Agents may publish"
 msgstr "Agenti smiju objavljivati"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Sve oznake"
@@ -58,7 +52,7 @@ msgstr "Analitičko svojstvo"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Drugi dnevnik promjena koristi ovu adresu sada ili ju je koristio prije."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Bilo koje stanje"
 
@@ -90,16 +84,11 @@ msgstr "Dnevnik promjena"
 msgid "Changelogs"
 msgstr "Dnevnici promjena"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Dnevnici promjena ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Odaberi sliku"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Očisti filtre"
 
@@ -112,11 +101,6 @@ msgstr "Broji prikaze stranica dnevnika promjena bez kolačića."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Izradi dnevnik promjena"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Izradi dnevnik promjena ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Briše dnevnik promjena sa zapisima i prijevodima. Javna adresa prestaje
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Pojedinosti"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Skica"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Skice"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Svaki proizvod ima zapisnik promjena. Vlasnici i administratori ga izrađuju i objavljuju."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Zapisi"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Zapisi ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Ispravljeno"
 msgid "How it looks"
 msgstr "Kako izgleda"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Kako izgleda u {0}"
+msgid "How it looks in {name}"
+msgstr "Kako izgleda u {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Njegova skica se briše. Ostali jezici ostaju."
 msgid "Keep mine"
 msgstr "Zadrži moju"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Oznaka"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Oznake"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Jezik"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Jezici"
@@ -293,9 +270,9 @@ msgstr "Označi kao ažurno"
 msgid "More"
 msgstr "Više"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "kretanje"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Više za „{name}”"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Novo"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nova objava"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nova objava"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nova objava ({newKey})"
+msgid "No changelog yet"
+msgstr "Još nema dnevnika promjena"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Isključeno: agenti pišu skice i predaju ih, vlasnici i administratori 
 msgid "Only owners and admins can do this."
 msgstr "To mogu samo vlasnici i administratori."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "otvori"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Original"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Slika"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Pregled"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Pregled ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Pregled ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Objavi"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Objavi ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Objavljena"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Zakazana objava nije uspjela."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Bilješke o izdanju prikazane u tvojim proizvodima i na webu"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Pretraži unose…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "odaberi"
+msgid "Select all"
+msgstr "Odaberi sve"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Pošalji putem"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Postavke"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Postavke ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Netko je spremio ovaj prijevod dok ste ga uređivali."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Počnite naslovom. Tekst pišete poslije i ostaje skica dok se ne objavi."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Stanje"
@@ -680,10 +636,6 @@ msgstr "Pokušaj ponovno"
 msgid "Unpublish"
 msgstr "Povuci"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Povuci ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Povući ovaj zapis?"
@@ -709,7 +661,10 @@ msgstr "Nespremljene promjene"
 msgid "Unschedule"
 msgstr "Poništi zakazivanje"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Unos bez naslova"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Pogledaj"
 msgid "View changelog"
 msgstr "Prikaži dnevnik promjena"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Novosti"
 

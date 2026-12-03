@@ -104,8 +104,8 @@ export function ResponseChart({
                     key={n}
                     title={b ? `${long.format(new Date(b.start))} · ${b.checks}` : undefined}
                     className={cn(
-                      "min-w-px flex-1 rounded-[2px]",
-                      !b || b.checks === 0 ? "bg-muted" : b.failures > 0 ? "bg-destructive" : "bg-success/60"
+                      "min-w-px flex-1 rounded-mark",
+                      !b || b.checks === 0 ? "bg-muted" : b.failures > 0 ? "bg-bad" : "bg-ok/60"
                     )}
                     style={{ height: !b || b.checks === 0 ? 3 : "100%" }}
                   />
@@ -113,11 +113,11 @@ export function ResponseChart({
               </span>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-foreground" aria-hidden>
                 <li className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-[2px] bg-success/60" />
+                  <span className="size-2.5 rounded-mark bg-ok/60" />
                   <Trans>OK</Trans>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-[2px] bg-destructive" />
+                  <span className="size-2.5 rounded-mark bg-bad" />
                   <Trans>Failed</Trans>
                 </li>
               </ul>
@@ -152,7 +152,7 @@ export function ResponseChart({
                             className={
                               name === "p95"
                                 ? "h-0 w-2.5 shrink-0 border-t-2 border-dashed border-muted-foreground"
-                                : "size-2.5 shrink-0 rounded-[2px] bg-brand"
+                                : "size-2.5 shrink-0 rounded-mark bg-brand"
                             }
                           />
                           <span className="flex-1 text-muted-foreground">{config[String(name)]?.label}</span>
@@ -167,13 +167,7 @@ export function ResponseChart({
                 {data
                   .filter((d) => d.failures > 0)
                   .map((d) => (
-                    <ReferenceLine
-                      key={d.at}
-                      x={d.at}
-                      stroke="var(--destructive)"
-                      strokeOpacity={0.45}
-                      strokeWidth={4}
-                    />
+                    <ReferenceLine key={d.at} x={d.at} stroke="var(--bad)" strokeOpacity={0.45} strokeWidth={4} />
                   ))}
                 <Line
                   dataKey="p95"
@@ -203,7 +197,7 @@ export function ResponseChart({
           {timed && (
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-foreground" aria-hidden>
               <li className="flex items-center gap-1.5">
-                <span className="size-2.5 rounded-[2px] bg-brand" />
+                <span className="size-2.5 rounded-mark bg-brand" />
                 <Trans>Median</Trans>
               </li>
               <li className="flex items-center gap-1.5">
@@ -211,7 +205,7 @@ export function ResponseChart({
                 <Trans>95th percentile</Trans>
               </li>
               <li className="flex items-center gap-1.5">
-                <span className="h-3 w-1 rounded-[1px] bg-destructive/45" />
+                <span className="h-3 w-1 rounded-mark bg-bad/45" />
                 <Trans>Failed checks</Trans>
               </li>
             </ul>

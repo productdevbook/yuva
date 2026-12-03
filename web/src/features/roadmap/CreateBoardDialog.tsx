@@ -16,7 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { useInboxChannels } from "@/features/broadcasts/queries"
 import { useCreateBoard } from "@/features/roadmap/queries"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { slugify, validSlug } from "@/features/status/CreatePageForm"
 import type { RoadmapBoard } from "@/lib/api"
 
@@ -107,7 +107,7 @@ export function CreateBoardDialog({
                 <Trans>Chat channel</Trans>
               </span>
               <div
-                className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-warning/60 bg-warning/10 px-3 py-2.5"
+                className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-warn/60 bg-warn/10 px-3 py-2.5"
                 data-testid="new-board-blocked"
               >
                 <p className="min-w-0 flex-1 text-body">
@@ -115,8 +115,8 @@ export function CreateBoardDialog({
                 </p>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   render={<Link to={`/setup/${inboxId}/add/chat`} state={{ back: pathname, existing: true }} />}
                   data-testid="new-board-add-chat"
                 >
@@ -142,10 +142,10 @@ export function CreateBoardDialog({
           )}
           <ErrorLine error={create.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ok || create.isPending} data-testid="create-board">
+            <Button variant="ink" type="submit" disabled={!ok || create.isPending} data-testid="create-board">
               {create.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Create board</Trans>
             </Button>

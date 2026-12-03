@@ -2,13 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { MailboxOwnerChoice } from "@/components/common/MailboxOwnerChoice"
 import { PurposeChoice } from "@/components/common/PurposeChoice"
 import { RadioChoices } from "@/components/common/RadioChoices"
 import { Input } from "@/components/ui/input"
 import { ColorPicker, PRODUCT_COLORS } from "@/features/settings/inboxes/colors"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { useInboxDraft } from "@/features/setup/draft"
 import type { InboxPurpose } from "@/lib/api"
 
@@ -23,7 +23,8 @@ export function AddProductForm({ onClose }: { onClose: () => void }) {
   const [owner, setOwner] = useState<string | undefined>(undefined)
   const ready = !!name.trim() && !(purpose === "mail" && owner === "")
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Add a product</Trans>}
       description={<Trans>The next step adds its first channel: website chat, e-mail or a mobile app.</Trans>}
       submit={<Trans>Create and add a channel</Trans>}
@@ -80,6 +81,6 @@ export function AddProductForm({ onClose }: { onClose: () => void }) {
           />
         </Field>
       )}
-    </FormCard>
+    </FormPage>
   )
 }

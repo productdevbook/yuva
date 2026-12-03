@@ -141,7 +141,7 @@ export function EventLine({ m, ctx }: { m: Message; ctx: ThreadContext }) {
     }
   }
   return (
-    <Marker className="justify-start py-1.5 ps-[46px]" data-testid="event-line">
+    <Marker className="justify-start py-1.5 ps-11.5" data-testid="event-line">
       <MarkerContent className="max-w-full px-0 text-start text-caption text-faint">
         {body}
         <span aria-hidden> · </span>

@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} cikk} other {{shown} cikk}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Almappa hozzáadása"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Cím"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Cím és keresés"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Cikkmegtekintések"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Cikkek"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "A cikkek ezeken a nyelveken írhatók és tehetők közzé. A látogatók a saját nyelvüket látják, ha van."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "A cikkek gyűjtemény nélkül is maradhatnak."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Cikkek ebben a gyűjteményben"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Cikkek, amelyeket az emberek elolvasnak, mielőtt írnának neked"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Módosítva"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Szűrők törlése"
 
@@ -281,12 +275,9 @@ msgstr "Kódblokk"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Gyűjtemény"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Gyűjtemények"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Törli a súgóközpontot a gyűjteményeivel, cikkeivel, változataival
 msgid "Description"
 msgstr "Leírás"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Részletek"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Piszkozat"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "A piszkozat beküldve. Tulajdonos vagy adminisztrátor közzéteheti."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Piszkozatok"
@@ -431,25 +425,17 @@ msgstr "Minden fordítás, a változataik és a számlálóik törlődnek."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Minden megírt szöveg közzétéve."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Szűrés gyűjtemény szerint"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Szűrés állapot szerint"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Formázás"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Nem talált semmit"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Csoportosítsa a cikkeket, hogy a látogatók böngészhessenek. Egy gy�
 msgid "Heading"
 msgstr "Címsor"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Súgóközpont"
@@ -485,7 +469,6 @@ msgstr "Súgóközpont törölve"
 msgid "Help centers are turned off on this server."
 msgstr "A súgóközpontok ki vannak kapcsolva ezen a szerveren."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Hasznos"
@@ -542,7 +525,6 @@ msgstr "A piszkozata és változatai törlődnek. A többi nyelv megmarad."
 msgid "Keep mine"
 msgstr "Az enyém megtartása"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Nyelv"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Nyelvek"
@@ -560,10 +543,6 @@ msgstr "Nyelvek"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Az elmúlt {d} nap"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Elmúlt 7 nap"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Továbbiak"
 msgid "More for {name}"
 msgstr "Továbbiak: {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "mozgás"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} áthelyezése. Húzza, vagy nyomja le az Alt billentyűt a nyilakkal."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "új cikk"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Új cikk"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Új cikk ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Új gyűjtemény"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Új gyűjtemény ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Ebben az időszakban egyetlen cikket sem olvastak."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Még nincs cikk. Írja meg az első választ, amit az ügyfelei újra és újra kérdeznek."
+msgid "No articles yet"
+msgstr "Még nincs cikk"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Nincs gyűjtemény"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Még nincs gyűjtemény. A cikkek gyűjtemény nélkül is maradhatnak."
+msgid "No collections yet"
+msgstr "Még nincs gyűjtemény"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Nincs piszkozat. Minden megírt tartalom közzé van téve."
+msgid "No drafts."
+msgstr "Nincs vázlat."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Ezt csak tulajdonosok és adminisztrátorok tehetik meg."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "megnyitás"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Eredeti ezen a nyelven: {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Eredeti szöveg ({alt} C)"
+msgid "Original text"
+msgstr "Eredeti szöveg"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Dugó"
 msgid "Preview"
 msgstr "Előnézet"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Előnézet ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Előnézet ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Közzététel"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Közzététel ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Megnyitott találatok"
 msgid "Revisions"
 msgstr "Változatok"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Változatok ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Mentve"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Mentés"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Mentés…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "keresés"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Keresés a cikkekben…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Keresési hiányok"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Keresés a címekben"
 msgid "Search words"
 msgstr "Keresőszavak"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Keresték, nincs találat"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Keresések"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Találat nélküli keresések"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "kijelölés"
+msgid "Select all"
+msgstr "Összes kijelölése"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Elküldve"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Beállítások"
@@ -1020,10 +950,6 @@ msgstr "A kezdőlapon a név alatt jelenik meg."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Akkor jelenik meg, ha a cikknek nincs fordítása a látogató nyelvén."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Webhely"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Webhelyhivatkozás"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Kezdje egy címmel. A szöveget utána írja meg, és piszkozat marad, amíg közzé nem teszik."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Piszkozat beküldése"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Állapot"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Piszkozat beküldése ({publishKey})"
+msgid "Submit draft"
+msgstr "Piszkozat beküldése"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Írjon be egy keresendő szót."
 msgid "Unpublish"
 msgstr "Közzététel visszavonása"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Közzététel visszavonása ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Visszavonod a kijelölt fordítások közzétételét?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Visszavonja ennek a fordításnak a közzétételét?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Nincs közzétéve"
 
@@ -1205,6 +1127,10 @@ msgstr "Közzé nem tett módosítások"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Nem mentett módosítások"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Cím nélküli cikk"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Megtekintés"
 msgid "View site"
 msgstr "Webhely megtekintése"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Webhely megtekintése ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Megtekintések"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Láthatóság"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Szavak, amelyeket a látogatók beírtak, és nem találtak semmit. Mindegyikre új cikket írni a leggyorsabb megoldás."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Írás"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Írja meg a választ Markdownban…"
+msgid "Write the article in Markdown…"
+msgstr "Írja meg a cikket Markdownban…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Írja meg az első választ arra, amit az ügyfelei folyton kérdeznek."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Itt íródik, a Yuva által üzemeltetett oldalakon jelenik meg, és a csevegőmodulból és a válaszmezőből kereshető. A saját webhelyén lévő dokumentációs oldalak a <0>Docs</0> alatt vannak."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

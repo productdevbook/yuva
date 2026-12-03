@@ -5,7 +5,7 @@ import type { EmailDesignIssue, EmailImage, EmailThemeColors } from "@/lib/api"
 
 export type DropTarget = { container: string; index: number }
 
-export type View = { phone: boolean; dark: boolean; colors: EmailThemeColors }
+type View = { phone: boolean; dark: boolean; colors: EmailThemeColors }
 
 export type Designer = {
   doc: Doc

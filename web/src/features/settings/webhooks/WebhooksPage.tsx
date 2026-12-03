@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
@@ -17,7 +18,17 @@ export function WebhooksPage() {
   }
   return (
     <>
-      <DeveloperHeader current="webhooks" onCreate={add} creating={adding} />
+      <DeveloperHeader
+        current="webhooks"
+        onCreate={add}
+        creating={adding}
+        description={
+          <Trans>
+            Signed HTTP calls to your backend for conversations, messages and feedback. Each endpoint can listen to one
+            product or to all.
+          </Trans>
+        }
+      />
       {adding && (
         <WebhookForm
           onClose={() => setAdding(false)}
@@ -28,7 +39,7 @@ export function WebhooksPage() {
         />
       )}
       {created && <WebhookSecret created={created} onDone={() => setCreated(null)} />}
-      <WebhookTable onAdd={adding ? undefined : add} />
+      <WebhookTable />
     </>
   )
 }

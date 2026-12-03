@@ -15,10 +15,14 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
-import { Notice, PageTop as FlatTop, Segmented, toast, useConfirm } from "@/components/common"
-import { Pane, PaneBack } from "@/components/common/Column"
+import { Notice, Segmented, toast, useConfirm } from "@/components/common"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { PropertiesPanel, PropertyBody, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
+import { EmptyView } from "@/components/common/EmptyView"
 import { alt, ENTRY_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
 import { formatDateTime } from "@/components/common/text"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -28,11 +32,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { broadcastLink, useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { StateBadge } from "@/features/broadcasts/BroadcastParts"
-import { ChangelogLayout } from "@/features/changelog/ChangelogFrame"
 import { MailDialog } from "@/features/changelog/MailDialog"
 import {
   changelogLink,
@@ -54,14 +56,13 @@ import {
   useTranslationStateText,
 } from "@/features/changelog/text"
 import { ImageLibrary } from "@/features/designs/designer/ImageLibrary"
-import { EditorToolbar } from "@/features/help/EditorToolbar"
+import { EditorToolbar, markdownAreaClass, titleInputClass } from "@/features/help/EditorToolbar"
 import { format, insertBlock, type Format } from "@/features/help/markdown"
 import { OriginalText, PreviewPane } from "@/features/help/Preview"
 import { useLocaleName } from "@/features/help/text"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import { useIsPhone } from "@/hooks/use-media-query"
 import { useLatest } from "@/hooks/use-latest"
 import {
   ApiError,
@@ -94,8 +95,8 @@ function StateDot({ state }: { state?: ChangelogEntryTranslation["state"] }) {
     <span
       className={cn(
         "size-1.5 rounded-full",
-        state === "published" && "bg-success",
-        state === "changed" && "bg-warning",
+        state === "published" && "bg-ok",
+        state === "changed" && "bg-warn",
         state === "draft" && "bg-muted-foreground/60",
         !state && "border border-dashed border-faint"
       )}
@@ -110,7 +111,7 @@ function Sent({ changelog, entry }: { changelog: Changelog; entry: ChangelogEntr
   if (mine.length === 0) return null
   return (
     <Field label={<Trans>Mailed to subscribers</Trans>}>
-      <ul className="flex flex-col divide-y rounded-xl border" data-testid="entry-broadcasts">
+      <ul className="flex flex-col divide-y rounded-panel border" data-testid="entry-broadcasts">
         {mine.map((b) => (
           <li key={b.id} className="flex items-center gap-3 px-3 py-2">
             <Link
@@ -139,7 +140,6 @@ function Editor({
   onLocale: (l: string) => void
 }) {
   const { t, i18n } = useLingui()
-  const flat = !useIsPhone()
   const navigate = useNavigate()
   const { canManage } = useSession()
   const localeName = useLocaleName()
@@ -458,183 +458,213 @@ function Editor({
   }
 
   return (
-    <EditorFrame changelog={changelog}>
-      <div
-        className={cn(
-          "flex w-full flex-col gap-4",
-          flat ? "pb-16" : "mx-auto max-w-[1400px] px-6 pt-6 pb-24 phone:px-4 phone:pt-3"
-        )}
-      >
-        {!flat && <PaneBack to={changelogLink(changelog.id)} label={t`What’s new`} always />}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="-my-1 max-w-full overflow-x-auto py-1">
-            <Segmented
-              value={locale}
-              onChange={(l) => void switchTo(l)}
-              label={t`Language`}
-              items={localeItems.map((l) => ({
-                value: l,
-                label: (
-                  <span className="inline-flex items-center gap-1.5">
-                    <StateDot state={localeState(l)} />
-                    {localeName(l)}
-                  </span>
-                ),
-                testId: `entry-editor-locale-${l}`,
-              }))}
-            />
-          </div>
-          <span className="text-small text-muted-foreground" data-testid="entry-editor-state">
-            {entryState[entry.state]}
-            {entry.state === "scheduled" && entry.publish_at && ` · ${formatDateTime(entry.publish_at, i18n.locale)}`}
-            {isPublic && tr && effective !== "published" && ` · ${translationState[effective]}`}
-            {tr?.outdated && (
-              <span className="ms-2 inline-flex items-center gap-1 text-warning">
-                <TriangleAlertIcon className="size-3.5" />
-                <Trans>Out of date</Trans>
-              </span>
-            )}
-          </span>
-          <span className="text-small text-faint" role="status" data-testid="entry-editor-saving">
-            {status}
-          </span>
-          <span className="flex-1 phone:hidden" />
-          <div className="flex flex-wrap items-center gap-2 phone:w-full">
-            <Button
-              variant={showPreview ? "secondary" : "outline"}
-              size="sm"
-              aria-pressed={showPreview}
-              onClick={() => {
-                setShowPreview((v) => !v)
-                setPane("preview")
-              }}
-              title={t`Preview (${alt} P)`}
-              data-testid="entry-toggle-preview"
-            >
-              <EyeIcon />
-              <span className="phone:sr-only">
-                <Trans>Preview</Trans>
-              </span>
-            </Button>
-            {sourceVisible && (
+    <DetailLayout
+      testId="entry-editor"
+      wide
+      header={
+        <PageHeader
+          crumbs={[
+            { label: t`Updates`, to: "/updates" },
+            { label: changelog.name, to: changelogLink(changelog.id), testId: "top-back" },
+            { label: fields.title.trim() || t`Untitled entry` },
+          ]}
+          actions={
+            <>
               <Button
-                variant={showSource ? "secondary" : "outline"}
-                size="sm"
-                aria-pressed={showSource}
+                variant="plain"
+                size="bar"
+                aria-pressed={showPreview}
                 onClick={() => {
-                  setShowSource((v) => !v)
-                  setPane("original")
+                  setShowPreview((v) => !v)
+                  setPane("preview")
                 }}
-                title={t`Original text (${alt} C)`}
-                data-testid="entry-toggle-original"
+                title={t`Preview (${alt} P)`}
+                data-testid="entry-toggle-preview"
               >
-                <ColumnsIcon />
-                <span className="phone:sr-only">
-                  <Trans>Original</Trans>
-                </span>
-              </Button>
-            )}
-            {tr?.url && (
-              <Button
-                variant="outline"
-                size="sm"
-                render={<a href={tr.url} target="_blank" rel="noreferrer noopener" />}
-                data-testid="entry-view"
-              >
-                <ExternalLinkIcon />
-                <span className="phone:sr-only">
-                  <Trans>View</Trans>
-                </span>
-              </Button>
-            )}
-            {canMail && (
-              <Button variant="outline" size="sm" onClick={() => setMailing(true)} data-testid="entry-mail">
-                <MailIcon />
-                <span className="phone:sr-only">
-                  <Trans>Mail this to subscribers</Trans>
-                </span>
-              </Button>
-            )}
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="ghost" size="icon-sm" aria-label={t`More`} />}
-                data-testid="entry-editor-menu"
-              >
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {!readOnly && (
-                  <DropdownMenuItem onClick={() => void keys.current.save()}>
-                    <Trans>Save now</Trans>
-                    <span className="ms-auto text-caption text-faint">{saveKey}</span>
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuItem onClick={() => setPagePreview(true)}>
+                <EyeIcon />
+                <span data-label>
                   <Trans>Preview</Trans>
-                </DropdownMenuItem>
-                {canPublish && entry.state !== "published" && (
-                  <DropdownMenuItem onClick={() => setScheduling(true)}>
-                    {entry.state === "scheduled" ? <Trans>Change the time</Trans> : <Trans>Schedule</Trans>}
-                    <span className="ms-auto text-caption text-faint">{keyLabel(ENTRY_KEYS.schedule).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-                {canPublish && entry.state === "scheduled" && (
-                  <DropdownMenuItem onClick={unschedule}>
-                    <Trans>Unschedule</Trans>
-                    <span className="ms-auto text-caption text-faint">{keyLabel(ENTRY_KEYS.unpublish).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-                {canPublish && isPublic && (
-                  <DropdownMenuItem onClick={unpublish}>
-                    <Trans>Unpublish</Trans>
-                    <span className="ms-auto text-caption text-faint">{keyLabel(ENTRY_KEYS.unpublish).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                {canDeleteTranslation && (
-                  <DropdownMenuItem variant="destructive" onClick={removeTranslation}>
-                    <Trans>Delete this translation</Trans>
-                  </DropdownMenuItem>
-                )}
-                {canDeleteEntry && (
-                  <DropdownMenuItem variant="destructive" onClick={removeEntry}>
-                    <Trans>Delete entry</Trans>
-                    <span className="ms-auto text-caption text-faint">{keyLabel(ENTRY_KEYS.remove).join("")}</span>
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {canPublish && entry.state !== "published" && (
-              <Button variant="outline" size="sm" onClick={() => setScheduling(true)} data-testid="entry-schedule">
-                <CalendarClockIcon />
-                <Trans>Schedule</Trans>
+                </span>
               </Button>
-            )}
-            {!readOnly && (
-              <Button
-                size="sm"
-                className="phone:flex-1"
-                disabled={
-                  !titleOk || m.publish.isPending || (canPublish && isPublic && tr?.state === "published" && !dirty)
-                }
-                onClick={() => void publish()}
-                title={canPublish ? t`Publish (${publishKey})` : t`Submit draft (${publishKey})`}
-                data-testid="entry-publish"
-              >
-                {m.publish.isPending ? <LoaderIcon className="animate-spin" /> : !canPublish && <SendIcon />}
-                {canPublish ? (
-                  isPublic && tr?.state === "published" && !dirty ? (
-                    <Trans>Published</Trans>
+              {sourceVisible && (
+                <Button
+                  variant="plain"
+                  size="bar"
+                  aria-pressed={showSource}
+                  onClick={() => {
+                    setShowSource((v) => !v)
+                    setPane("original")
+                  }}
+                  title={t`Original text (${alt} C)`}
+                  data-testid="entry-toggle-original"
+                >
+                  <ColumnsIcon />
+                  <span data-label>
+                    <Trans>Original</Trans>
+                  </span>
+                </Button>
+              )}
+              {tr?.url && (
+                <Button
+                  variant="plain"
+                  size="bar"
+                  render={<a href={tr.url} target="_blank" rel="noreferrer noopener" />}
+                  data-testid="entry-view"
+                >
+                  <ExternalLinkIcon />
+                  <span data-label>
+                    <Trans>View</Trans>
+                  </span>
+                </Button>
+              )}
+              {canMail && (
+                <Button variant="plain" size="bar" onClick={() => setMailing(true)} data-testid="entry-mail">
+                  <MailIcon />
+                  <span data-label>
+                    <Trans>Mail this to subscribers</Trans>
+                  </span>
+                </Button>
+              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="plain" size="icon-bar" aria-label={t`More`} />}
+                  data-testid="entry-editor-menu"
+                >
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {!readOnly && (
+                    <DropdownMenuItem onClick={() => void keys.current.save()}>
+                      <Trans>Save now</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">{saveKey}</span>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={() => setPagePreview(true)}>
+                    <Trans>Preview</Trans>
+                  </DropdownMenuItem>
+                  {canPublish && entry.state !== "published" && (
+                    <DropdownMenuItem onClick={() => setScheduling(true)}>
+                      {entry.state === "scheduled" ? <Trans>Change the time</Trans> : <Trans>Schedule</Trans>}
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(ENTRY_KEYS.schedule).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                  {canPublish && entry.state === "scheduled" && (
+                    <DropdownMenuItem onClick={unschedule}>
+                      <Trans>Unschedule</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(ENTRY_KEYS.unpublish).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                  {canPublish && isPublic && (
+                    <DropdownMenuItem onClick={unpublish}>
+                      <Trans>Unpublish</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(ENTRY_KEYS.unpublish).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  {canDeleteTranslation && (
+                    <DropdownMenuItem variant="destructive" onClick={removeTranslation}>
+                      <Trans>Delete this translation</Trans>
+                    </DropdownMenuItem>
+                  )}
+                  {canDeleteEntry && (
+                    <DropdownMenuItem variant="destructive" onClick={removeEntry}>
+                      <Trans>Delete entry</Trans>
+                      <span className="ms-auto text-caption text-muted-foreground">
+                        {keyLabel(ENTRY_KEYS.remove).join("")}
+                      </span>
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              {canPublish && entry.state !== "published" && (
+                <Button variant="plain" size="bar" onClick={() => setScheduling(true)} data-testid="entry-schedule">
+                  <CalendarClockIcon />
+                  <Trans>Schedule</Trans>
+                </Button>
+              )}
+              {!readOnly && (
+                <Button
+                  size="bar"
+                  disabled={
+                    !titleOk || m.publish.isPending || (canPublish && isPublic && tr?.state === "published" && !dirty)
+                  }
+                  onClick={() => void publish()}
+                  title={canPublish ? t`Publish (${publishKey})` : t`Submit draft (${publishKey})`}
+                  data-testid="entry-publish"
+                >
+                  {m.publish.isPending ? <LoaderIcon className="animate-spin" /> : !canPublish && <SendIcon />}
+                  {canPublish ? (
+                    isPublic && tr?.state === "published" && !dirty ? (
+                      <Trans>Published</Trans>
+                    ) : (
+                      <Trans>Publish</Trans>
+                    )
                   ) : (
-                    <Trans>Publish</Trans>
-                  )
-                ) : (
-                  <Trans>Submit draft</Trans>
+                    <Trans>Submit draft</Trans>
+                  )}
+                </Button>
+              )}
+            </>
+          }
+          testId="detail-header"
+        />
+      }
+      panel={
+        <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+          <PropertyGroup title={t`State`}>
+            <PropertyBody>
+              <p
+                className="m-0 flex min-h-8 flex-wrap items-center gap-x-2 text-small"
+                data-testid="entry-editor-state"
+              >
+                {entryState[entry.state]}
+                {entry.state === "scheduled" &&
+                  entry.publish_at &&
+                  ` · ${formatDateTime(entry.publish_at, i18n.locale)}`}
+                {isPublic && tr && effective !== "published" && ` · ${translationState[effective]}`}
+                {tr?.outdated && (
+                  <span className="inline-flex items-center gap-1 text-warn">
+                    <TriangleAlertIcon className="size-3.5" />
+                    <Trans>Out of date</Trans>
+                  </span>
                 )}
-              </Button>
-            )}
-          </div>
-        </div>
+              </p>
+              <p
+                className="m-0 text-caption text-muted-foreground empty:hidden"
+                role="status"
+                data-testid="entry-editor-saving"
+              >
+                {status}
+              </p>
+            </PropertyBody>
+          </PropertyGroup>
+          <PropertyGroup title={t`Languages`}>
+            {localeItems.map((l) => {
+              const state = localeState(l)
+              return (
+                <PropertyRow
+                  key={l}
+                  label={localeName(l)}
+                  icon={<StateDot state={state} />}
+                  value={
+                    <span className={cn(l === locale && "font-medium")}>{state ? translationState[state] : "–"}</span>
+                  }
+                  onClick={l === locale ? undefined : () => void switchTo(l)}
+                  testId={`entry-editor-locale-${l}`}
+                />
+              )
+            })}
+          </PropertyGroup>
+        </PropertiesPanel>
+      }
+    >
+      <div className="flex w-full flex-col gap-4">
         {readOnly && (
           <Notice tone="warning" icon={CalendarClockIcon} data-testid="entry-readonly">
             <p className="font-medium">
@@ -651,15 +681,15 @@ function Editor({
             {canPublish && (
               <div className="flex flex-wrap gap-2">
                 <Button
-                  size="sm"
-                  variant="outline"
+                  size="bar"
+                  variant="line"
                   disabled={!titleOk || m.publish.isPending}
                   onClick={() => void publish()}
                   data-testid="entry-failed-publish"
                 >
                   <Trans>Publish now</Trans>
                 </Button>
-                <Button size="sm" variant="outline" onClick={() => setScheduling(true)}>
+                <Button size="bar" variant="line" onClick={() => setScheduling(true)}>
                   <Trans>Schedule again</Trans>
                 </Button>
               </div>
@@ -672,10 +702,10 @@ function Editor({
               <Trans>This entry is scheduled for {formatDateTime(entry.publish_at, i18n.locale)}.</Trans>
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={() => setScheduling(true)}>
+              <Button size="bar" variant="line" onClick={() => setScheduling(true)}>
                 <Trans>Change the time</Trans>
               </Button>
-              <Button size="sm" variant="outline" disabled={m.unschedule.isPending} onClick={unschedule}>
+              <Button size="bar" variant="line" disabled={m.unschedule.isPending} onClick={unschedule}>
                 <Trans>Unschedule</Trans>
               </Button>
             </div>
@@ -688,8 +718,8 @@ function Editor({
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
-                size="sm"
-                variant="outline"
+                size="bar"
+                variant="line"
                 onClick={() => {
                   setShowSource(true)
                   setPane("original")
@@ -698,8 +728,8 @@ function Editor({
                 <Trans>Show the original</Trans>
               </Button>
               <Button
-                size="sm"
-                variant="outline"
+                size="bar"
+                variant="line"
                 disabled={m.save.isPending || !!conflict}
                 onClick={() => void markCurrent()}
               >
@@ -714,12 +744,12 @@ function Editor({
               <Trans>Someone saved this translation while you were editing.</Trans>
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" onClick={() => adopt(conflict)}>
+              <Button size="bar" variant="line" onClick={() => adopt(conflict)}>
                 <Trans>Use their version</Trans>
               </Button>
               <Button
-                size="sm"
-                variant="outline"
+                size="bar"
+                variant="line"
                 onClick={() => {
                   setBase(conflict.version)
                   setConflict(null)
@@ -741,7 +771,7 @@ function Editor({
             m.removeTranslation.error
           }
         />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid gap-6 lg:grid-cols-with-panel">
           <div className="flex min-w-0 flex-col gap-4">
             <Input
               value={fields.title}
@@ -751,7 +781,7 @@ function Editor({
               placeholder={t`Title`}
               aria-label={t`Title`}
               dir="auto"
-              className="h-12 text-title font-semibold"
+              className={titleInputClass}
               data-testid="entry-editor-title"
             />
             <div className="flex flex-col gap-4">
@@ -805,7 +835,7 @@ function Editor({
                     aria-label={t`Text`}
                     spellCheck
                     dir="auto"
-                    className="min-h-[55vh] resize-y bg-card font-mono text-[13.5px] leading-relaxed"
+                    className={markdownAreaClass}
                     onPaste={(e) => {
                       const image = Array.from(e.clipboardData.files).find((f) => f.type.startsWith("image/"))
                       if (!image) return
@@ -836,7 +866,7 @@ function Editor({
             </div>
           </div>
           <aside
-            className="flex flex-col gap-5 rounded-2xl border bg-card p-4 lg:self-start"
+            className="flex flex-col gap-5 rounded-panel border bg-card p-4 lg:self-start"
             data-testid="entry-editor-details"
           >
             <Field
@@ -901,8 +931,8 @@ function Editor({
                 )}
                 <div className="flex flex-wrap gap-2">
                   <Button
-                    variant="outline"
-                    size="sm"
+                    variant="line"
+                    size="bar"
                     disabled={labelsLocked}
                     onClick={() => setPicking(true)}
                     data-testid="entry-pick-image"
@@ -911,8 +941,8 @@ function Editor({
                   </Button>
                   {entry.image && (
                     <Button
-                      variant="ghost"
-                      size="sm"
+                      variant="plain"
+                      size="bar"
                       disabled={labelsLocked}
                       onClick={() => m.update.mutate({ image_id: null })}
                     >
@@ -952,65 +982,38 @@ function Editor({
       )}
       {mailing && <MailDialog changelog={changelog} entry={entry} locale={locale} onClose={() => setMailing(false)} />}
       {confirmDialog}
-    </EditorFrame>
-  )
-}
-
-function EditorFrame({ changelog, children }: { changelog: Changelog; children: React.ReactNode }) {
-  const flat = !useIsPhone()
-  if (!flat)
-    return (
-      <main className="min-h-0 flex-1 overflow-y-auto bg-background" data-testid="entry-editor">
-        {children}
-      </main>
-    )
-  return (
-    <ChangelogLayout testId="entry-editor">
-      <FlatTop back={{ label: changelog.name, to: changelogLink(changelog.id) }} />
-      {children}
-    </ChangelogLayout>
+    </DetailLayout>
   )
 }
 
 export function EntryEditorPage() {
   const { t } = useLingui()
-  const flat = !useIsPhone()
   const { changelogId = "", entryId = "" } = useParams()
   const [params, setParams] = useSearchParams()
   const changelog = useChangelog(changelogId)
   const entry = useEntry(changelogId, entryId)
   const c = changelog.data
   const e = entry.data
-  if (flat && (!c || !e))
+  if (!c || !e)
     return (
-      <ChangelogLayout testId="entry-editor">
-        <FlatTop back={{ label: t`Updates`, to: changelogLink(changelogId) }} />
+      <DetailLayout
+        testId="entry-editor"
+        header={
+          <PageHeader
+            crumbs={[{ label: t`Updates`, to: changelogLink(changelogId), testId: "top-back" }]}
+            testId="detail-header"
+          />
+        }
+      >
         {changelog.isPending || entry.isPending ? (
-          <div className="mt-3 flex max-w-[760px] flex-col gap-4" aria-busy="true">
-            <Skeleton className="h-8 w-60" />
-            <Skeleton className="h-64 w-full" />
+          <div className="flex flex-col gap-4" aria-busy="true">
+            <ListSkeleton rows={4} />
           </div>
         ) : (
-          <ErrorLine error={changelog.error ?? entry.error} className="mt-3" />
+          <EmptyView title={<ErrorLine error={changelog.error ?? entry.error} />} />
         )}
-      </ChangelogLayout>
+      </DetailLayout>
     )
-  if (changelog.isPending || entry.isPending) {
-    return (
-      <Pane wide className="gap-4">
-        <Skeleton className="h-8 w-60" />
-        <Skeleton className="h-64 w-full rounded-2xl" />
-      </Pane>
-    )
-  }
-  if (!c || !e) {
-    return (
-      <Pane wide>
-        <PaneBack to={changelogLink(changelogId)} label={t`What’s new`} always />
-        <ErrorLine error={changelog.error ?? entry.error} />
-      </Pane>
-    )
-  }
   const wanted = params.get("locale")
   const known = (l: string | null): l is string =>
     !!l && (c.locales.includes(l) || e.translations.some((x) => x.locale === l))

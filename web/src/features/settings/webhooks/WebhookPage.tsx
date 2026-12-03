@@ -3,7 +3,9 @@ import { Navigate, useParams } from "react-router"
 
 import { ErrorLine } from "@/components/common"
 import { Skeleton } from "@/components/ui/skeleton"
-import { PageHeader, PageTabs, ProductTag } from "@/features/settings/ui"
+import { PageTabs } from "@/components/common/FormParts"
+import { ProductTag } from "@/components/common/ProductTag"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { useTab } from "@/features/settings/useTab"
 import { AttemptLog } from "@/features/settings/webhooks/AttemptLog"
 import { Deliveries } from "@/features/settings/webhooks/Deliveries"
@@ -32,11 +34,11 @@ export function WebhookPage() {
   const inbox = e?.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
   return (
     <>
-      <PageHeader
+      <SettingsHeader
         back={{ to: "/settings/webhooks", label: t`Webhooks` }}
         title={
           e ? (
-            <span className="font-mono text-title break-all" data-testid="webhook-url">
+            <span className="truncate font-mono" data-testid="webhook-url">
               {e.url}
             </span>
           ) : (
@@ -57,7 +59,7 @@ export function WebhookPage() {
             </span>
           )
         }
-        action={e && <EndpointStatus e={e} />}
+        actions={e && <EndpointStatus e={e} />}
         tabs={
           e && (
             <PageTabs

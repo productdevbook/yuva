@@ -13,18 +13,18 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
 
 import { ErrorLine, toast } from "@/components/common"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
 import { IDEA_STAGES, useEnumText, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Skeleton } from "@/components/ui/skeleton"
 import { AuthorName } from "@/features/docs/discussions/parts"
 import { useModerate } from "@/features/docs/discussions/queries"
-import { Ago, look } from "@/features/inbox/PageFrame"
+import { Ago } from "@/components/common/Ago"
 import { MoveDialog } from "@/features/roadmap/MoveDialog"
 import { ideaLink, useScopeIdeas } from "@/features/roadmap/queries"
 import { STAGE_DOT } from "@/features/roadmap/stages"
-import { ProductTag } from "@/features/status/PageFrame"
+import { ProductTag } from "@/components/common/ProductTag"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsPhone } from "@/hooks/use-media-query"
 import type { Discussion, Inbox, IdeaStage, RoadmapBoard } from "@/lib/api"
@@ -73,10 +73,9 @@ function Card({
       ref={setNodeRef}
       {...listeners}
       className={cn(
-        "group relative flex cursor-grab flex-col gap-2 rounded-[11px] border bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:border-faint active:cursor-grabbing",
-        current &&
-          "border-brand shadow-[0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)] before:absolute before:inset-y-3 before:start-1 before:w-[3px] before:rounded-[3px] before:bg-brand",
-        cursor && "ring-2 ring-ring",
+        "group relative flex cursor-grab flex-col gap-2 rounded-lg border border-hairline bg-background p-3 transition-colors hover:border-faint active:cursor-grabbing",
+        current && "border-brand bg-row-selected",
+        cursor && "shadow-cursor",
         isDragging && "opacity-40"
       )}
       data-testid="idea-card"
@@ -84,18 +83,18 @@ function Card({
     >
       <Link
         to={ideaLink(idea.board_id ?? "", idea.id, all)}
-        className="line-clamp-3 pe-6 text-[13.5px] leading-[19px] font-semibold break-words outline-none hover:underline focus-visible:underline"
+        className="line-clamp-3 pe-6 text-body font-medium break-words outline-none hover:underline focus-visible:underline"
         data-testid="idea-card-link"
       >
         {idea.title}
       </Link>
       <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-caption text-faint tabular-nums">
         <span
-          className="inline-flex h-[22px] items-center gap-1 rounded-[7px] bg-muted px-[7px] font-semibold text-foreground"
+          className="inline-flex h-5 items-center gap-1 rounded-md bg-raise px-1.5 font-medium text-foreground"
           title={t`${votes} votes`}
           data-testid="idea-card-votes"
         >
-          <span className="text-[8px]" aria-hidden>
+          <span className="text-nano" aria-hidden>
             ▲
           </span>
           <span className="sr-only">{t`${votes} votes`}</span>
@@ -110,7 +109,7 @@ function Card({
         </span>
         {pending > 0 && (
           <span
-            className="inline-flex items-center gap-1 font-medium text-warning"
+            className="inline-flex items-center gap-1 font-medium text-warn"
             title={t`${pending} waiting for approval`}
             data-testid="idea-card-pending"
           >
@@ -118,7 +117,7 @@ function Card({
             {pending}
           </span>
         )}
-        {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+        {inbox && <ProductTag id={inbox.id} always />}
       </span>
       <DropdownMenu
         onOpenChangeComplete={(open) => {
@@ -131,9 +130,9 @@ function Card({
           onPointerDown={(e) => e.stopPropagation()}
           render={
             <Button
-              variant="ghost"
+              variant="faint"
               size="icon-xs"
-              className="absolute end-1.5 top-1.5 text-faint opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 [@media(hover:none)]:opacity-100"
+              className="absolute end-1.5 top-1.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 [@media(hover:none)]:opacity-100"
             />
           }
           aria-label={t`Move ${title} to a stage`}
@@ -192,8 +191,10 @@ function StageColumn({
     <section
       ref={setNodeRef}
       className={cn(
-        "flex min-w-64 flex-1 basis-0 snap-start flex-col gap-2 border p-2.5 transition-colors max-md:min-w-[82%] max-md:flex-none",
-        flat ? "min-w-0 rounded-[10px] border-line-soft bg-subtle max-md:min-w-0" : "rounded-[14px] bg-surface",
+        "flex min-w-64 flex-1 basis-0 snap-start flex-col gap-2 border p-2.5 transition-colors max-md:min-w-41/50 max-md:flex-none",
+        flat
+          ? "min-w-0 rounded-panel border-hairline bg-raise max-md:min-w-0"
+          : "rounded-panel border-hairline bg-raise",
         stage === "closed" && "opacity-80",
         isOver && "bg-brand-wash"
       )}
@@ -202,16 +203,15 @@ function StageColumn({
       data-stage={stage}
     >
       <h2 className="flex items-center gap-2 px-1 pt-0.5 pb-1 text-body font-semibold">
-        <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full", STAGE_DOT[stage])} />
+        <span aria-hidden className={cn("size-1.75 shrink-0 rounded-full", STAGE_DOT[stage])} />
         <span className="min-w-0 flex-1 truncate">{text.stage[stage]}</span>
         <span className="text-caption font-normal text-faint tabular-nums" data-testid="stage-count">
           {count}
         </span>
       </h2>
       {list.isPending ? (
-        <div className="flex flex-col gap-2" aria-busy>
-          <Skeleton className="h-[86px] rounded-[11px]" />
-          <Skeleton className="h-16 rounded-[11px]" />
+        <div aria-busy>
+          <ListSkeleton rows={2} />
         </div>
       ) : (
         <ul className="flex min-h-12 flex-col gap-2">
@@ -234,7 +234,7 @@ function StageColumn({
         </ul>
       )}
       {list.hasNextPage && (
-        <Button variant="ghost" size="sm" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
+        <Button variant="plain" size="bar" onClick={() => void list.fetchNextPage()} disabled={list.isFetchingNextPage}>
           <Trans>Load more</Trans>
         </Button>
       )}
@@ -265,20 +265,20 @@ function Pending({
   if (items.length === 0) return null
   return (
     <section
-      className="flex shrink-0 flex-col gap-3 rounded-[14px] border bg-card px-4 py-3"
+      className="flex shrink-0 flex-col gap-3 rounded-panel border border-hairline bg-background px-4 py-3"
       aria-label={t`Waiting for approval`}
       data-testid="pending-strip"
     >
       <h2 className="flex flex-wrap items-center gap-3 text-body">
-        <span className="grid h-5.5 min-w-8 place-items-center rounded-full bg-brand px-1.5 text-caption font-semibold text-white tabular-nums">
+        <span className="grid h-5 min-w-6 place-items-center rounded-full bg-brand-wash px-1.5 text-caption font-medium text-brand tabular-nums">
           {items.length}
         </span>
         <span className="min-w-0 flex-1 basis-64">
           <Trans>Readers suggested new ideas. Review them before they show on the public board.</Trans>
         </span>
         <Button
-          variant="outline"
-          className={look.btnSm}
+          variant="line"
+          size="bar"
           aria-expanded={open}
           onClick={() => setFolded(open)}
           data-testid="pending-review"
@@ -293,11 +293,11 @@ function Pending({
             return (
               <li
                 key={idea.id}
-                className="flex w-72 shrink-0 flex-col gap-1.5 rounded-[10px] border bg-background p-3"
+                className="flex w-72 shrink-0 flex-col gap-1.5 rounded-lg border border-hairline bg-background p-3"
                 data-testid="pending-idea"
               >
                 <span className="flex min-w-0 items-center gap-1.5 text-caption text-faint">
-                  {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+                  {inbox && <ProductTag id={inbox.id} always />}
                   <span className="min-w-0 truncate">
                     <AuthorName author={idea.author} className="font-normal" />
                   </span>
@@ -306,17 +306,17 @@ function Pending({
                 </span>
                 <Link
                   to={ideaLink(idea.board_id ?? "", idea.id, all)}
-                  className="line-clamp-2 leading-[1.35] font-medium break-words hover:underline"
+                  className="line-clamp-2 leading-snug font-medium break-words hover:underline"
                 >
                   {idea.title}
                 </Link>
                 {idea.body && (
-                  <p className="line-clamp-3 text-small leading-[1.4] break-words text-muted-foreground">{idea.body}</p>
+                  <p className="line-clamp-3 text-small leading-snug break-words text-muted-foreground">{idea.body}</p>
                 )}
                 <span className="-mx-1 mt-auto flex gap-1.5 pt-1">
                   <Button
-                    size="sm"
-                    className="h-[30px] rounded-lg px-3"
+                    variant="ink"
+                    size="bar"
                     disabled={moderate.isPending}
                     onClick={() =>
                       moderate.mutate(
@@ -329,9 +329,8 @@ function Pending({
                     <Trans>Approve</Trans>
                   </Button>
                   <Button
-                    variant="outline"
-                    size="sm"
-                    className="h-[30px] rounded-lg px-2.5 font-normal"
+                    variant="line"
+                    size="bar"
                     disabled={moderate.isPending}
                     onClick={() =>
                       moderate.mutate(
@@ -449,7 +448,7 @@ export function Board({
               className={cn(
                 "min-h-0 flex-1 items-stretch gap-3 overflow-x-auto",
                 flat
-                  ? "grid auto-cols-[minmax(10rem,1fr)] grid-flow-col pb-2 max-md:snap-x max-md:auto-cols-[80%]"
+                  ? "grid auto-cols-column grid-flow-col pb-2 max-md:snap-x max-md:auto-cols-column-phone"
                   : "flex snap-x"
               )}
               data-testid="board-columns"

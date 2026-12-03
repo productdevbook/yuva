@@ -5,7 +5,7 @@ import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 
-export type Shot = { id: string; url: string; name: string }
+type Shot = { id: string; url: string; name: string }
 
 export function Lightbox({
   shots,
@@ -35,13 +35,13 @@ export function Lightbox({
   if (!shot) return null
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="flex max-h-[90svh] flex-col items-center gap-3 sm:max-w-3xl" data-testid="lightbox">
+      <DialogContent className="flex max-h-vh-90 flex-col items-center gap-3 sm:max-w-3xl" data-testid="lightbox">
         <DialogTitle className="sr-only">{t`Screenshot`}</DialogTitle>
         <DialogDescription className="sr-only">{shot.name}</DialogDescription>
-        <img src={shot.url} alt={shot.name} className="max-h-[72svh] max-w-full rounded-lg object-contain" />
+        <img src={shot.url} alt={shot.name} className="max-h-vh-70 max-w-full rounded-lg object-contain" />
         <div className="flex items-center gap-3 text-small text-muted-foreground">
           <Button
-            variant="outline"
+            variant="line"
             size="icon-sm"
             onClick={() => step(-1)}
             disabled={shots.length < 2}
@@ -54,7 +54,7 @@ export function Lightbox({
             {index + 1} / {shots.length}
           </span>
           <Button
-            variant="outline"
+            variant="line"
             size="icon-sm"
             onClick={() => step(1)}
             disabled={shots.length < 2}

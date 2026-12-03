@@ -22,10 +22,7 @@ export function PreviewDialog({
   const html = preview.data ? `<base target="_blank">${preview.data}` : undefined
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent
-        className="h-[calc(100svh-2rem)] grid-rows-[auto_1fr] sm:max-w-4xl"
-        data-testid="changelog-preview-dialog"
-      >
+      <DialogContent className="h-dialog grid-rows-head-body sm:max-w-4xl" data-testid="changelog-preview-dialog">
         <DialogHeader>
           <DialogTitle>
             <Trans>Preview</Trans>

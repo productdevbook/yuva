@@ -16,10 +16,6 @@ msgstr "{inboxName} nemá kanál webového chatu. Nejdřív nějaký přidejte, 
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# zpětná vazba} few {# zpětné vazby} many {# zpětné vazby} other {# zpětných vazeb}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# nápad} few {# nápady} many {# nápadu} other {# nápadů}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "Čeká na schválení: {pending}"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Počítá zobrazení stránek veřejné nástěnky bez cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Vytvořit nástěnku"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Vytvořit nástěnku ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Příspěvky všech se publikují hned, kromě příspěvků autorů, kt
 msgid "Feedback"
 msgstr "Zpětná vazba"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Od"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Dobrá zpráva: „{title}“ bylo dodáno. Děkujeme, že jste o to stáli."
@@ -203,10 +197,6 @@ msgstr "Nápad"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Nápad vytvořen"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Nápady, pro které hlasují vaši zákazníci, se zpětnou vazbou, která za nimi stojí"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Nastavit jako soukromou"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Nastavit jako soukromou ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Nastavit jako veřejnou"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Nastavit jako veřejnou ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Název"
 msgid "New idea"
 msgstr "Nový nápad"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Nový nápad ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Nový nápad z této zpětné vazby"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Zatím není veřejná žádná nástěnka. Jednu zveřejněte v Nastavení."
+msgid "No board yet"
+msgstr "Zatím žádná nástěnka"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Použijte 3 až 48 písmen, číslic a vnitřních spojovníků."
 msgid "View board"
 msgstr "Zobrazit nástěnku"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Viditelnost"

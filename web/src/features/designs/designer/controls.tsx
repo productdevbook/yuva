@@ -52,7 +52,7 @@ export function Row({
       </Label>
       {children}
       {error ? (
-        <p role="alert" className="text-caption text-destructive">
+        <p role="alert" className="text-caption text-bad">
           {error}
         </p>
       ) : (
@@ -70,8 +70,8 @@ export function ContrastBadge({ fg, bg }: { fg: string; bg: string }) {
   return (
     <span
       className={cn(
-        "shrink-0 rounded-full px-1.5 py-px text-[11px] font-medium tabular-nums",
-        ok ? "bg-success/12 text-success" : "bg-warning/15 text-warning"
+        "shrink-0 rounded-full px-1.5 py-px text-tiny font-medium tabular-nums",
+        ok ? "bg-ok/12 text-ok" : "bg-warn-wash text-warn"
       )}
       title={ok ? t`Easy to read: ${value}:1` : t`Hard to read: ${value}:1, aim for 4.5:1`}
     >
@@ -106,7 +106,7 @@ export function ColorInput({
   return (
     <div className="flex items-center gap-2">
       <label
-        className="relative size-8 shrink-0 cursor-pointer overflow-hidden rounded-lg border shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]"
+        className="relative size-8 shrink-0 cursor-pointer overflow-hidden rounded-lg border inset-ring inset-ring-border"
         style={{ background: swatch ?? "transparent" }}
         title={t`Pick a colour`}
       >
@@ -120,24 +120,22 @@ export function ColorInput({
           }}
           aria-label={t`Pick a colour`}
         />
-        {!value && placeholder && (
-          <span className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.5)_0_3px,transparent_3px_6px)]" />
-        )}
-        {!swatch && (
-          <span className="absolute inset-0 bg-[linear-gradient(135deg,transparent_46%,var(--destructive)_46%,var(--destructive)_54%,transparent_54%)] opacity-60" />
-        )}
+        {!value && placeholder && <span className="absolute inset-0 bg-hatch-light" />}
+        {!swatch && <span className="absolute inset-0 bg-strike opacity-60" />}
       </label>
       <Label htmlFor={id} className="min-w-0 flex-1 truncate text-small font-normal">
         {label}
       </Label>
       {contrastWith && (value ?? placeholder) && <ContrastBadge fg={(value ?? placeholder)!} bg={contrastWith} />}
       <Input
+        variant="mono"
+        size="sm"
         id={id}
         value={shown}
         placeholder={placeholder}
         maxLength={7}
         spellCheck={false}
-        className="h-8 w-[5.75rem] shrink-0 px-2 font-mono text-small uppercase"
+        className="w-23 shrink-0 uppercase"
         aria-invalid={invalid || undefined}
         onChange={(e) => {
           let v = e.target.value.trim()
@@ -151,7 +149,7 @@ export function ColorInput({
       />
       {clearable && (
         <Button
-          variant="ghost"
+          variant="plain"
           size="icon-xs"
           aria-label={t`Use the default`}
           className={cn(!value && "invisible")}
@@ -227,13 +225,14 @@ export function NumberBox({
     <label className="flex min-w-0 flex-col gap-1">
       <span className="text-caption text-faint">{label}</span>
       <Input
+        size="sm"
         type="number"
         inputMode="numeric"
         min={min}
         max={max}
         value={value ?? ""}
         placeholder={placeholder === undefined ? undefined : String(placeholder)}
-        className="h-8 px-2 text-small tabular-nums"
+        className="tabular-nums"
         onChange={(e) => {
           const n = Math.round(Number(e.target.value))
           if (e.target.value !== "" && Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)))

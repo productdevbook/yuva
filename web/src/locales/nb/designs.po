@@ -41,10 +41,6 @@ msgstr "Et design kan ha høyst 200 blokker."
 msgid "A design can hold one message block."
 msgstr "Et design kan ha én meldingsblokk."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Et design er utseendet til en e-post: start fra en mal, og bruk den deretter til utsendelsene dine."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Et felt uten reserveverdi kan gi et hull, som «Hei ,»."
@@ -89,14 +85,9 @@ msgstr "Det ligger igjen en oversettelse for en blokk som ikke lenger har tekst.
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "En versjon lagres høyst hvert tiende minutt mens du redigerer, når du lagrer for hånd, når du gjenoppretter en og når noen andres lagring vinner en konflikt. De nyeste 50 blir værende."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Legg til"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Legg til en blokk"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Legg til egne linjer over den påkrevde bunnteksten"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Legges til i hver e-post: det juridiske navnet og postadressen din, hvorfor personen får e-posten, og lenkene for avmelding og innstillinger."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Blokker legges til og oppsettet endres på en datamaskin."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arkiver"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Arkivere de valgte designene ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Arkiver de valgte designene (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Beskriv dette bildet for folk som ikke kan se det, eller marker det som 
 msgid "Description for screen readers"
 msgstr "Beskrivelse for skjermlesere"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Design"
@@ -487,10 +485,6 @@ msgstr "E-postadresse"
 msgid "E-mail designs"
 msgstr "E-postdesign"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "E-postoppsett du gjenbruker i utsendelser"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Lett å lese: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Hendelse"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Alle typer"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Alle produkter"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Original ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Eiere og admins lager e-postdesign og sender utsendelser."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Eiere og admins lager e-postdesign og sender utsendelser. Arkivering beholder versjonene."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Sidebakgrunn"
@@ -1011,10 +1005,6 @@ msgstr "Innstillingslenke"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Forhåndsvisning"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Forhåndsvisning av {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Sekundær tekst"
 msgid "Section"
 msgstr "Seksjon"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Velg {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Velg en blokk for å endre den. Designinnstillingene gjelder hele e-posten."
@@ -1160,6 +1154,10 @@ msgstr "Velg en blokk for å endre den. Designinnstillingene gjelder hele e-post
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Velg en blokk for å endre den. Disse innstillingene gjelder hele e-posten."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Velg alle"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Form"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Vis"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Vis arkiverte"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Vis arkiverte design"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

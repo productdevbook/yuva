@@ -41,10 +41,6 @@ msgstr "ஒரு வடிவமைப்பில் அதிகபட்ச�
 msgid "A design can hold one message block."
 msgstr "ஒரு வடிவமைப்பில் ஒரு செய்தித் தொகுதி இருக்கலாம்."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "வடிவமைப்பு என்பது அஞ்சலின் தோற்றம்: வார்ப்புருவிலிருந்து தொடங்கி, உங்கள் ஒளிபரப்புகளுக்குப் பயன்படுத்துங்கள்."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "மாற்று மதிப்பு இல்லாத புலம் “வணக்கம் ,” போல இடைவெளி விடலாம்."
@@ -89,14 +85,9 @@ msgstr "இனி உரை இல்லாத ஒரு தொகுதிக�
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "நீங்கள் திருத்தும்போது அதிகபட்சம் ஒவ்வொரு பத்து நிமிடமும், கைமுறையாகச் சேமிக்கும்போது, ஒன்றை மீட்டெடுக்கும்போது, வேறொருவரின் சேமிப்பு முரண்பாட்டில் வெல்லும்போது பதிப்பு வைக்கப்படும். புதிய 50 இருக்கும்."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "சேர்"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "தொகுதியைச் சேர்"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "தேவையான அடிக்குறிப்புக்க�
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "ஒவ்வோர் அஞ்சலிலும் சேர்க்கப்படும்: உங்கள் சட்டப்பூர்வப் பெயர், அஞ்சல் முகவரி, அந்த நபருக்கு ஏன் அஞ்சல் வருகிறது, சந்தா விலகல் மற்றும் விருப்ப இணைப்புகள்."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "தொகுதிகளைச் சேர்ப்பதும் அமைப்பை மாற்றுவதும் கணினியில் செய்யப்படும்."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "காப்பகப்படுத்து"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "தேர்ந்தெடுத்த வடிவமைப்புகளை ({n}) காப்பகப்படுத்தவா?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "தேர்ந்தெடுத்த வடிவமைப்புகளைக் காப்பகப்படுத்து (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "பார்க்க முடியாதவர்களுக்க�
 msgid "Description for screen readers"
 msgstr "திரை வாசிப்பான்களுக்கான விளக்கம்"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "வடிவமைப்பு"
@@ -487,10 +485,6 @@ msgstr "மின்னஞ்சல் முகவரி"
 msgid "E-mail designs"
 msgstr "மின்னஞ்சல் வடிவமைப்புகள்"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "ஒளிபரப்புகளில் மீண்டும் பயன்படுத்தும் மின்னஞ்சல் அமைப்புகள்"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "படிக்க எளிது: {value}:1"
@@ -526,6 +520,10 @@ msgstr "நிகழ்வு"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "எல்லா வகையும்"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "ஒவ்வொரு தயாரிப்பு"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "மூலம் ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "உரிமையாளர்களும் நிர்வாகிகளும் மின்னஞ்சல் வடிவமைப்புகளை உருவாக்கி ஒளிபரப்புகளை அனுப்புவர்."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "உரிமையாளர்களும் நிர்வாகிகளும் மின்னஞ்சல் வடிவமைப்புகளை உருவாக்கி ஒளிபரப்புகளை அனுப்புவர். காப்பகப்படுத்தினாலும் பதிப்புகள் வைக்கப்படும்."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "பக்கப் பின்னணி"
@@ -1011,10 +1005,6 @@ msgstr "விருப்ப இணைப்பு"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "முன்னோட்டம்"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} முன்னோட்டம்"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "இரண்டாம் நிலை உரை"
 msgid "Section"
 msgstr "பிரிவு"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} ஐத் தேர்ந்தெடு"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "மாற்ற ஒரு தொகுதியைத் தேர்ந்தெடுங்கள். வடிவமைப்பு அமைப்புகள் முழு அஞ்சலுக்கும் பொருந்தும்."
@@ -1160,6 +1154,10 @@ msgstr "மாற்ற ஒரு தொகுதியைத் தேர்ந
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "மாற்ற ஒரு தொகுதியைத் தேர்ந்தெடுங்கள். இந்த அமைப்புகள் முழு அஞ்சலுக்கும் பொருந்தும்."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "அனைத்தையும் தேர்ந்தெடு"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "வடிவம்"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "காட்டு"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "காப்பகப்படுத்தியவற்றைக் காட்டு"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "காப்பகப்படுத்தப்பட்ட வடிவமைப்புகளைக் காட்டு"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

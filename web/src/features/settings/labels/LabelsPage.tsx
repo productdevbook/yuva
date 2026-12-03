@@ -4,14 +4,20 @@ import { PencilIcon, PlusIcon, TagIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
 import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
 import { LabelForm } from "@/features/settings/labels/LabelForm"
-import { Card, mix, Row, Rows } from "@/features/settings/ui"
+import { SettingsList } from "@/components/common/SettingsGroup"
+import { mix } from "@/components/common/FormParts"
 import { api, unwrap, type Label } from "@/lib/api"
 import { keys } from "@/lib/keys"
+import { useSelection } from "@/hooks/use-selection"
 import { useSession } from "@/lib/session"
 import { useLabels } from "@/lib/workspace"
 
@@ -28,8 +34,16 @@ export function LabelsPage() {
     mutationFn: (id: string) => unwrap(api.DELETE("/v1/labels/{labelId}", { params: { path: { labelId: id } } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.labels(ws) }),
   })
+  const rows = labels.data ?? []
+  const selection = useSelection(canManage ? rows.map((l) => l.id) : [])
+  const check = (l: Label): RowCheck => ({
+    checked: selection.has(l.id),
+    selecting: selection.selecting,
+    name: l.name,
+    onToggle: (range) => selection.toggle(l.id, range),
+  })
   const add = canManage && (
-    <Button onClick={() => setEditing("new")} disabled={!!editing} data-testid="label-new">
+    <Button size="bar" variant="ink" onClick={() => setEditing("new")} disabled={!!editing} data-testid="label-new">
       <PlusIcon />
       <Trans>New label</Trans>
     </Button>
@@ -37,7 +51,7 @@ export function LabelsPage() {
   return (
     <>
       <GeneralHeader current="labels" plain />
-      <Intro action={labels.data && labels.data.length > 0 ? add : undefined}>
+      <Intro action={add}>
         <Trans>Sort conversations by topic. Each label also gets its own view in the sidebar.</Trans>
       </Intro>
       {editing && (
@@ -47,56 +61,100 @@ export function LabelsPage() {
           onClose={() => setEditing(null)}
         />
       )}
-      {labels.data && labels.data.length === 0 ? (
-        <EmptyBox icon={TagIcon} title={<Trans>No labels yet</Trans>} actions={!editing && add} testId="labels-empty">
-          <Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>
-        </EmptyBox>
+      {labels.isPending ? (
+        <SettingsList>
+          <ListSkeleton rows={3} />
+        </SettingsList>
+      ) : rows.length === 0 ? (
+        <EmptyView
+          icon={<TagIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>No labels yet</Trans>}
+          text={<Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>}
+          testId="labels-empty"
+        />
       ) : (
-        <Card flush>
-          <Rows>
-            {(labels.data ?? []).map((l) => {
+        <>
+          {canManage && <SelectAllRow selection={selection} total={rows.length} />}
+          <SettingsList label={t`Labels`} testId="labels-list">
+            {rows.map((l) => {
               const n = open.get(l.id) ?? 0
               return (
-                <Row key={l.id} data-testid="label-row">
-                  <span
-                    className="inline-flex max-w-48 min-w-0 items-center rounded-md border px-2 py-0.5 text-body font-medium"
-                    style={{ color: l.color, borderColor: mix(l.color, 35), backgroundColor: mix(l.color, 8) }}
-                  >
-                    <span className="truncate">{l.name}</span>
-                  </span>
-                  <span className="min-w-0 flex-1 text-caption text-faint" data-testid="label-count">
-                    {counts.data && <Plural value={n} one="# open conversation" other="# open conversations" />}
-                  </span>
-                  <span className="font-mono text-caption text-faint phone:hidden">{l.color}</span>
-                  {canManage && (
-                    <>
-                      <Button variant="ghost" size="icon-sm" aria-label={t`Edit`} onClick={() => setEditing(l)}>
-                        <PencilIcon />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t`Delete`}
-                        onClick={() => {
-                          const name = l.name
-                          confirm({
-                            title: <Trans>Delete the label {name}?</Trans>,
-                            description: <Trans>It is removed from every conversation.</Trans>,
-                            confirm: <Trans>Delete</Trans>,
-                            run: () => remove.mutate(l.id),
-                          })
-                        }}
-                      >
-                        <Trash2Icon />
-                      </Button>
-                    </>
-                  )}
-                </Row>
+                <ListRow
+                  key={l.id}
+                  rowId={l.id}
+                  testId="label-row"
+                  check={canManage ? check(l) : undefined}
+                  title={
+                    <span
+                      className="inline-flex max-w-48 min-w-0 items-center rounded-sm px-1.5 text-caption font-medium"
+                      style={{ color: l.color, backgroundColor: mix(l.color, 12) }}
+                    >
+                      <span className="truncate">{l.name}</span>
+                    </span>
+                  }
+                  secondary={
+                    counts.data && (
+                      <span data-testid="label-count">
+                        <Plural value={n} one="# open conversation" other="# open conversations" />
+                      </span>
+                    )
+                  }
+                  meta={<span className="font-mono phone:hidden">{l.color}</span>}
+                  action={
+                    canManage && (
+                      <>
+                        <Button variant="plain" size="icon-bar" aria-label={t`Edit`} onClick={() => setEditing(l)}>
+                          <PencilIcon />
+                        </Button>
+                        <Button
+                          variant="plain"
+                          size="icon-bar"
+                          aria-label={t`Delete`}
+                          onClick={() => {
+                            const name = l.name
+                            confirm({
+                              title: <Trans>Delete the label {name}?</Trans>,
+                              description: <Trans>It is removed from every conversation.</Trans>,
+                              confirm: <Trans>Delete</Trans>,
+                              run: () => remove.mutate(l.id),
+                            })
+                          }}
+                        >
+                          <Trash2Icon />
+                        </Button>
+                      </>
+                    )
+                  }
+                />
               )
             })}
-          </Rows>
-          <ErrorLine error={labels.error ?? remove.error} className="px-5 pb-4" />
-        </Card>
+          </SettingsList>
+        </>
+      )}
+      <ErrorLine error={labels.error ?? remove.error} />
+      {canManage && (
+        <EachBulkBar
+          selection={selection}
+          name={(id) => rows.find((l) => l.id === id)?.name ?? id}
+          placement="sticky"
+          actions={[
+            {
+              key: "delete",
+              label: <Trans>Delete</Trans>,
+              title: t`Delete the selected labels`,
+              icon: <Trash2Icon aria-hidden />,
+              bad: true,
+              deletes: true,
+              confirm: {
+                title: <Trans>Delete the selected labels?</Trans>,
+                description: <Trans>They are removed from every conversation.</Trans>,
+                confirm: <Trans>Delete</Trans>,
+              },
+              run: (id) => unwrap(api.DELETE("/v1/labels/{labelId}", { params: { path: { labelId: id } } })),
+              after: () => void qc.invalidateQueries({ queryKey: keys.labels(ws) }),
+            },
+          ]}
+        />
       )}
       {confirmDialog}
     </>

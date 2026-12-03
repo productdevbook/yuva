@@ -1,12 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowDownIcon, ArrowUpIcon } from "lucide-react"
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 
 import { Segmented } from "@/components/common"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Attribution, CsvButton, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
+import { DataTable, type DataColumn } from "@/components/common/DataTable"
+import { Attribution, CsvButton, LoadMore, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
 import { downloadCsv, useAnalyticsTable, useShare } from "@/features/analytics/queries"
 import { scopeOf, useView } from "@/features/analytics/state"
 import {
@@ -23,7 +21,6 @@ import {
   type Wording,
 } from "@/features/analytics/text"
 import type { AnalyticsFilterDimension, AnalyticsProperty, AnalyticsQuery, AnalyticsRow } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 export type Group = "pages" | "sources" | "locations" | "devices"
 
@@ -128,7 +125,7 @@ export function BreakdownView({ group }: { group: Group }) {
   return (
     <section className="flex flex-col gap-3" data-testid={`analytics-${group}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+        <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
           {dims.length > 1 && (
             <Segmented
               value={dim}
@@ -151,97 +148,48 @@ export function BreakdownView({ group }: { group: Group }) {
         <CsvButton testId="analytics-csv" run={() => downloadCsv(property.id, body, `${property.name}-${dim}`)} />
       </div>
       <QueryProblem error={table.error} />
-      <div className="overflow-hidden rounded-[10px] border bg-background">
-        <table className="w-full table-fixed text-body" data-testid="analytics-table">
-          <thead>
-            <tr className="border-b text-caption text-muted2">
-              <th className="px-4 py-2.5 text-start font-medium">{text.dimension[dim]}</th>
-              {metrics.map((m, i) => (
-                <th key={m} className={cn("w-28 px-2 py-2.5 text-end font-medium", i > 0 && "@max-2xl:hidden")}>
-                  <button
-                    type="button"
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                      sort.metric === m && "text-foreground"
-                    )}
-                    onClick={() =>
-                      setOrder({ metric: m, dir: sort.metric === m && sort.dir === "desc" ? "asc" : "desc" })
-                    }
-                    aria-sort={sort.metric === m ? (sort.dir === "desc" ? "descending" : "ascending") : undefined}
-                    title={text.metricHelp[m]}
-                  >
-                    {text.metric[m]}
-                    {sort.metric === m &&
-                      (sort.dir === "desc" ? <ArrowDownIcon className="size-3" /> : <ArrowUpIcon className="size-3" />)}
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line-soft">
-            {table.isPending ? (
-              <tr>
-                <td colSpan={metrics.length + 1} className="p-4">
-                  <Skeleton className="h-24 w-full" />
-                </td>
-              </tr>
-            ) : rows.length === 0 ? (
-              <tr>
-                <td colSpan={metrics.length + 1} className="px-4 py-6 text-faint">
-                  <Trans>Nothing counted in this range.</Trans>
-                </td>
-              </tr>
-            ) : (
-              rows.map((r, i) => {
-                const value = r.dimensions[0] ?? ""
-                const filterable = value !== OTHER && !share
-                return (
-                  <tr key={`${value}${i}`} className="hover:bg-subtle">
-                    <td className="truncate px-4 py-2.5">
-                      {filterable ? (
-                        <button
-                          type="button"
-                          className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
-                          onClick={() => addFilter(dim, value)}
-                          title={t`Filter by this`}
-                          data-testid="analytics-row"
-                        >
-                          <RowLabel dim={dim} row={r} value={value} text={text} />
-                        </button>
-                      ) : (
-                        <RowLabel dim={dim} row={r} value={value} text={text} />
-                      )}
-                    </td>
-                    {metrics.map((m, j) => (
-                      <td
-                        key={m}
-                        className={cn(
-                          "px-2 py-2.5 text-end font-mono text-xs tabular-nums",
-                          j > 0 && "@max-2xl:hidden"
-                        )}
-                      >
-                        {formatMetric(m, num(r.metrics, m), i18n.locale)}
-                      </td>
-                    ))}
-                  </tr>
-                )
-              })
-            )}
-          </tbody>
-        </table>
-        {table.hasNextPage && (
-          <div className="flex justify-center border-t p-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => void table.fetchNextPage()}
-              disabled={table.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
+      <DataTable
+        tableTestId="analytics-table"
+        label={titles[group]}
+        rows={rows}
+        rowKey={(r, i) => `${r.dimensions[0] ?? ""}${i}`}
+        loading={table.isPending}
+        empty={<Trans>Nothing counted in this range.</Trans>}
+        footer={table.hasNextPage && <LoadMore table={table} />}
+        columns={[
+          {
+            key: "dimension",
+            header: text.dimension[dim],
+            cell: (r) => {
+              const value = r.dimensions[0] ?? ""
+              return value !== OTHER && !share ? (
+                <button
+                  type="button"
+                  className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={() => addFilter(dim, value)}
+                  title={t`Filter by this`}
+                  data-testid="analytics-row"
+                >
+                  <RowLabel dim={dim} row={r} value={value} text={text} />
+                </button>
+              ) : (
+                <RowLabel dim={dim} row={r} value={value} text={text} />
+              )
+            },
+          },
+          ...metrics.map((m): DataColumn<AnalyticsRow> => ({
+            key: m,
+            header: text.metric[m],
+            title: text.metricHelp[m],
+            sort: {
+              active: sort.metric === m,
+              desc: sort.dir === "desc",
+              onSort: () => setOrder({ metric: m, dir: sort.metric === m && sort.dir === "desc" ? "asc" : "desc" }),
+            },
+            cell: (r) => formatMetric(m, num(r.metrics, m), i18n.locale),
+          })),
+        ]}
+      />
       {group === "locations" && <Attribution propertyId={property.id} className="mx-1" />}
     </section>
   )

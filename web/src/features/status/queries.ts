@@ -160,7 +160,7 @@ export function useGroupMutations(pageId: string) {
   }
 }
 
-export type ComponentInput = {
+type ComponentInput = {
   name?: string
   description?: string
   group_id?: string | null
@@ -214,21 +214,6 @@ export function useComponentMutations(pageId: string) {
   }
 }
 
-export function useStatusIncidents(pageId: string, open: boolean) {
-  const { workspaceId: ws } = useSession()
-  return useInfiniteQuery({
-    queryKey: keys.statusIncidents(ws, pageId, open),
-    queryFn: ({ pageParam }) =>
-      unwrap(
-        api.GET("/v1/status-pages/{pageId}/incidents", {
-          params: { path: { pageId }, query: { open: open || undefined, cursor: pageParam, limit: 50 } },
-        })
-      ),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.next_cursor,
-  })
-}
-
 export function usePagesIncidents(pageIds: string[], open: boolean) {
   const { workspaceId: ws } = useSession()
   return useQueries({
@@ -274,20 +259,6 @@ export function usePagesComponents(pageIds: string[]) {
         unwrap(api.GET("/v1/status-pages/{pageId}/components", { params: { path: { pageId } } })).then((r) => r.items),
     })),
     combine: (results) => results.flatMap((r) => r.data ?? []),
-  })
-}
-
-export function useStatusIncident(pageId: string, id: string) {
-  const { workspaceId: ws } = useSession()
-  return useQuery({
-    queryKey: keys.statusIncident(ws, pageId, id),
-    queryFn: () =>
-      unwrap(
-        api.GET("/v1/status-pages/{pageId}/incidents/{incidentId}", {
-          params: { path: { pageId, incidentId: id } },
-        })
-      ),
-    enabled: !!id,
   })
 }
 
@@ -373,20 +344,6 @@ export function useMonitorChecks(pageId: string, monitorId: string) {
       ),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor,
-  })
-}
-
-export function useLastCheck(pageId: string, monitorId: string, enabled: boolean) {
-  const { workspaceId: ws } = useSession()
-  return useQuery({
-    queryKey: [...keys.statusChecks(ws, pageId, monitorId), "last"],
-    queryFn: () =>
-      unwrap(
-        api.GET("/v1/status-pages/{pageId}/monitors/{monitorId}/checks", {
-          params: { path: { pageId, monitorId }, query: { limit: 1 } },
-        })
-      ).then((r) => r.items[0]),
-    enabled,
   })
 }
 
@@ -485,4 +442,30 @@ export function useCancelNotice(pageId: string) {
       ),
     onSuccess: (n: StatusNotice) => qc.invalidateQueries({ queryKey: keys.statusNotices(ws, pageId, n.incident_id) }),
   })
+}
+
+export function useStatusEach() {
+  const refresh = useRefresh()
+  return {
+    refresh,
+    setPaused: (pageId: string, id: string, paused: boolean) =>
+      unwrap(
+        api.PATCH("/v1/status-pages/{pageId}/monitors/{monitorId}", {
+          params: { path: { pageId, monitorId: id } },
+          body: { paused },
+        })
+      ),
+    removeMonitor: (pageId: string, id: string) =>
+      unwrap(
+        api.DELETE("/v1/status-pages/{pageId}/monitors/{monitorId}", {
+          params: { path: { pageId, monitorId: id } },
+        })
+      ),
+    removeIncident: (pageId: string, id: string) =>
+      unwrap(
+        api.DELETE("/v1/status-pages/{pageId}/incidents/{incidentId}", {
+          params: { path: { pageId, incidentId: id } },
+        })
+      ),
+  }
 }

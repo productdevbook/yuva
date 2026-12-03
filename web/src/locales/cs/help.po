@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} článek} few {{shown} články} many {{shown} článku} other {{shown} článků}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Přidat podkolekci"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Adresa"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Adresa a hledání"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Zobrazení článků"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Články"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Články lze psát a publikovat v těchto jazycích. Návštěvníci uvidí svůj jazyk, pokud existuje."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Články mohou zůstat i bez ní."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Články v této kolekci"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Články, které lidé čtou, než vám napíšou"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Změněno"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Zrušit filtry"
 
@@ -281,11 +275,8 @@ msgstr "Blok kódu"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "Kolekce"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "Kolekce"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "Smaže centrum nápovědy s jeho kolekcemi, články, revizemi a počít
 msgid "Description"
 msgstr "Popis"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Podrobnosti"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Koncept"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Koncept odeslán. Publikovat ho může vlastník nebo správce."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Koncepty"
@@ -431,25 +425,17 @@ msgstr "Všechny překlady, jejich revize a počítadla se smažou."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Vše napsané je zveřejněno."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Filtrovat podle kolekce"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Filtrovat podle stavu"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Formátování"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Nic nenalezeno"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Seskupte články, aby je návštěvníci mohli procházet. Kolekce mů�
 msgid "Heading"
 msgstr "Nadpis"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Centrum nápovědy"
@@ -485,7 +469,6 @@ msgstr "Centrum nápovědy smazáno"
 msgid "Help centers are turned off on this server."
 msgstr "Centra nápovědy jsou na tomto serveru vypnutá."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Užitečné"
@@ -542,7 +525,6 @@ msgstr "Jeho koncept a revize se smažou. Ostatní jazyky zůstanou."
 msgid "Keep mine"
 msgstr "Ponechat moji"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Jazyk"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Jazyky"
@@ -560,10 +543,6 @@ msgstr "Jazyky"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Posledních {d} dní"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Posledních 7 dní"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Více"
 msgid "More for {name}"
 msgstr "Více pro {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "pohyb"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Přesunout {name}. Přetáhněte, nebo stiskněte Alt se šipkami."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "nový článek"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Nový článek"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Nový článek ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Nová kolekce"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Nová kolekce ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "V tomto období nebyl přečten žádný článek."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Zatím žádné články. Napište první odpověď, na kterou se zákazníci stále ptají."
+msgid "No articles yet"
+msgstr "Zatím žádné články"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Bez kolekce"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Zatím žádné kolekce. Články mohou zůstat bez kolekce."
+msgid "No collections yet"
+msgstr "Zatím žádné kolekce"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Žádné koncepty. Vše napsané je zveřejněno."
+msgid "No drafts."
+msgstr "Žádné koncepty."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "To mohou udělat jen vlastníci a správci."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "otevřít"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Originál v jazyce {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Původní text ({alt} C)"
+msgid "Original text"
+msgstr "Původní text"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Zástrčka"
 msgid "Preview"
 msgstr "Náhled"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Náhled ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Náhled ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Publikovat"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Publikovat ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Otevřené výsledky"
 msgid "Revisions"
 msgstr "Revize"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Revize ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Uloženo"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Ukládání"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Ukládání…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "hledat"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Hledat v článcích…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Mezery ve vyhledávání"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Hledat v názvech"
 msgid "Search words"
 msgstr "Hledaná slova"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Hledáno, nic nenalezeno"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Hledání"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Hledání bez výsledku"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "vybrat"
+msgid "Select all"
+msgstr "Vybrat vše"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Odesláno"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Nastavení"
@@ -1020,10 +950,6 @@ msgstr "Zobrazí se pod názvem na domovské stránce."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Zobrazí se, když článek nemá překlad v jazyce návštěvníka."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Web"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Odkaz na web"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Začněte názvem. Text napíšete potom a zůstane konceptem, dokud nebude publikován."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Odeslat koncept"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Stav"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Odeslat koncept ({publishKey})"
+msgid "Submit draft"
+msgstr "Odeslat koncept"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Zadejte slovo k vyhledání."
 msgid "Unpublish"
 msgstr "Zrušit publikaci"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Zrušit publikaci ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Zrušit zveřejnění vybraných překladů?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Zrušit publikaci tohoto překladu?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Nepublikováno"
 
@@ -1205,6 +1127,10 @@ msgstr "Nepublikované změny"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Neuložené změny"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Článek bez názvu"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Zobrazit"
 msgid "View site"
 msgstr "Zobrazit web"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Zobrazit web ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Zobrazení"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Viditelnost"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Slova, která návštěvníci zadali a nic nenašla. Nový článek pro každé je nejrychlejší oprava."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Psát"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Napište odpověď v Markdownu…"
+msgid "Write the article in Markdown…"
+msgstr "Napište článek v Markdownu…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Napište první odpověď, na kterou se zákazníci stále ptají."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Píše se zde, zobrazuje se na stránkách hostovaných Yuvou a hledá se z chatového widgetu a pole odpovědi. Stránky dokumentace na vašem vlastním webu najdete v <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

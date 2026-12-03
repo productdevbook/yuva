@@ -1,14 +1,15 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
 import { DISCUSSION_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { ListBox, ListBoxEmpty, ListBoxSkeleton } from "@/components/common/ListBox"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { DiscussionBulkBar } from "@/features/docs/discussions/Bulk"
 import { LoadMore, ThreadRow } from "@/features/docs/discussions/parts"
 import { threadLink, useDiscussions, type ThreadView } from "@/features/docs/discussions/queries"
-import { look } from "@/features/inbox/PageFrame"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useResetState } from "@/hooks/use-reset-state"
 import { useSelection } from "@/hooks/use-selection"
@@ -34,6 +35,7 @@ export function ThreadList({
   currentId?: string
   selectable?: boolean
 }) {
+  const { t } = useLingui()
   const navigate = useNavigate()
   const list = useDiscussions(filters)
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
@@ -66,78 +68,51 @@ export function ThreadList({
     !!keyboard
   )
   useEffect(() => {
-    if (cursor >= 0) ref.current?.querySelectorAll("[data-row]")[cursor]?.scrollIntoView({ block: "nearest" })
+    if (cursor >= 0) ref.current?.querySelectorAll("[data-row-id]")[cursor]?.scrollIntoView({ block: "nearest" })
   }, [cursor])
   return (
-    <div ref={ref} data-testid="thread-list">
-      <ListBox
-        testId="list"
-        bar={selectable && selection.selecting && <DiscussionBulkBar items={items} selection={selection} />}
-      >
-        {list.isPending ? (
-          <ListBoxSkeleton rows={3} />
-        ) : list.error && items.length === 0 ? (
-          <ListBoxEmpty>
-            <ErrorLine error={list.error} />
-          </ListBoxEmpty>
-        ) : items.length === 0 ? (
-          <ListBoxEmpty testId="list-empty">{empty}</ListBoxEmpty>
-        ) : (
-          items.map((d, i) => (
-            <ThreadRow
-              key={d.id}
-              d={d}
-              cursor={i === cursor}
-              showPage={showPage}
-              from={from}
-              to={hrefOf(d)}
-              current={d.id === currentId}
-              check={
-                selectable
-                  ? {
-                      checked: selection.has(d.id),
-                      selecting: selection.selecting,
-                      onToggle: (range) => selection.toggle(d.id, range),
-                    }
-                  : undefined
-              }
-            />
-          ))
-        )}
-      </ListBox>
+    <div ref={ref} className="flex min-w-0 flex-1 flex-col" data-testid="thread-list">
+      {list.isPending ? (
+        <div aria-busy>
+          <ListSkeleton />
+        </div>
+      ) : list.error && items.length === 0 ? (
+        <EmptyView title={<ErrorLine error={list.error} />} />
+      ) : items.length === 0 ? (
+        <EmptyView testId="list-empty" title={empty} />
+      ) : (
+        <>
+          {selectable && (
+            <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
+              <Trans>Select all</Trans>
+            </SelectAllRow>
+          )}
+          <ul className="m-0 flex list-none flex-col p-0" data-testid="list">
+            {items.map((d, i) => (
+              <ThreadRow
+                key={d.id}
+                d={d}
+                cursor={i === cursor}
+                showPage={showPage}
+                from={from}
+                to={hrefOf(d)}
+                current={d.id === currentId}
+                check={
+                  selectable
+                    ? {
+                        checked: selection.has(d.id),
+                        selecting: selection.selecting || selection.count > 0,
+                        onToggle: (range) => selection.toggle(d.id, range),
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </ul>
+        </>
+      )}
       <LoadMore list={list} />
-    </div>
-  )
-}
-
-export function Chips<T extends string>({
-  value,
-  onChange,
-  items,
-  label,
-  testId,
-}: {
-  value: T
-  onChange: (v: T) => void
-  items: { value: T; label: React.ReactNode; title?: string }[]
-  label: string
-  testId: string
-}) {
-  return (
-    <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label={label}>
-      {items.map((it) => (
-        <button
-          key={it.value}
-          type="button"
-          aria-pressed={value === it.value}
-          title={it.title}
-          onClick={() => onChange(it.value)}
-          className={value === it.value ? look.listChipOn : look.listChip}
-          data-testid={`${testId}-${it.value}`}
-        >
-          {it.label}
-        </button>
-      ))}
+      {selectable && <DiscussionBulkBar items={items} selection={selection} />}
     </div>
   )
 }

@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, other {{shownCount} รายการ}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "เผยแพร่แล้ว {published} จาก {total} รายการ"
@@ -41,7 +36,6 @@ msgstr "ส่วนท้ายของที่อยู่"
 msgid "Agents may publish"
 msgstr "เจ้าหน้าที่เผยแพร่ได้"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "ป้ายกำกับทั้งหมด"
@@ -58,7 +52,7 @@ msgstr "พร็อพเพอร์ตี้การวิเคราะห
 msgid "Another changelog already uses this address, now or before."
 msgstr "บันทึกการเปลี่ยนแปลงอื่นใช้ที่อยู่นี้อยู่ หรือเคยใช้มาก่อน"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "สถานะใดก็ได้"
 
@@ -90,16 +84,11 @@ msgstr "บันทึกการเปลี่ยนแปลง"
 msgid "Changelogs"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "บันทึกการเปลี่ยนแปลง ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "เลือกรูปภาพ"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "ล้างตัวกรอง"
 
@@ -112,11 +101,6 @@ msgstr "นับการเข้าชมหน้าของบันทึ
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "สร้างบันทึกการเปลี่ยนแปลง"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "สร้างบันทึกการเปลี่ยนแปลง ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "ลบบันทึกการเปลี่ยนแปลงพร
 msgid "Description"
 msgstr "คำอธิบาย"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "รายละเอียด"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "ฉบับร่าง"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "ฉบับร่าง"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "ผลิตภัณฑ์แต่ละรายการมีบันทึกการเปลี่ยนแปลงหนึ่งรายการ เจ้าของและผู้ดูแลเป็นผู้สร้างและเผยแพร่"
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "รายการ"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "รายการ ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "แก้ไขแล้ว"
 msgid "How it looks"
 msgstr "หน้าตาที่แสดง"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "หน้าตาที่แสดงใน {0}"
+msgid "How it looks in {name}"
+msgstr "หน้าตาที่แสดงใน {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "ฉบับร่างจะถูกลบ ภาษาอื่น�
 msgid "Keep mine"
 msgstr "เก็บของฉัน"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "ป้ายกำกับ"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "ป้ายกำกับ"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "ภาษา"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "ภาษา"
@@ -293,9 +270,9 @@ msgstr "ทำเครื่องหมายว่าเป็นปัจจ
 msgid "More"
 msgstr "เพิ่มเติม"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "เลื่อน"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "เพิ่มเติมสำหรับ {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "ใหม่"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "โพสต์ใหม่"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "โพสต์ใหม่"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "โพสต์ใหม่ ({newKey})"
+msgid "No changelog yet"
+msgstr "ยังไม่มีบันทึกการเปลี่ยนแปลง"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "ปิด: เอเจนต์เขียนฉบับร่าง�
 msgid "Only owners and admins can do this."
 msgstr "เฉพาะเจ้าของและผู้ดูแลระบบเท่านั้นที่ทำได้"
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "เปิด"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "ต้นฉบับ"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "รูปภาพ"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "ตัวอย่าง"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "ตัวอย่าง ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "ดูตัวอย่าง ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "เผยแพร่"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "เผยแพร่ ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "เผยแพร่แล้ว"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "การเผยแพร่ตามเวลาที่ตั้งไว้ไม่สำเร็จ"
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "บันทึกการออกรุ่นที่แสดงในผลิตภัณฑ์ของคุณและบนเว็บ"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "ค้นหารายการ…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "เลือก"
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "ส่งผ่าน"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "การตั้งค่า"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "การตั้งค่า ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "มีคนบันทึกคำแปลนี้ขณะที่
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "เริ่มจากชื่อ แล้วเขียนเนื้อหาต่อไป จะเป็นฉบับร่างจนกว่าจะเผยแพร่"
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "สถานะ"
@@ -680,10 +636,6 @@ msgstr "ลองอีกครั้ง"
 msgid "Unpublish"
 msgstr "ยกเลิกการเผยแพร่"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ยกเลิกการเผยแพร่ ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "ยกเลิกการเผยแพร่รายการนี้หรือไม่"
@@ -709,7 +661,10 @@ msgstr "การเปลี่ยนแปลงที่ยังไม่บ
 msgid "Unschedule"
 msgstr "ยกเลิกการตั้งเวลา"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "รายการไม่มีชื่อ"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "ดู"
 msgid "View changelog"
 msgstr "ดูบันทึกการเปลี่ยนแปลง"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "มีอะไรใหม่"
 

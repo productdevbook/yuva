@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: da\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} indlæg} other {{shownCount} indlæg}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} af {total} indlæg udgivet"
@@ -41,7 +36,6 @@ msgstr "Adressens slutning"
 msgid "Agents may publish"
 msgstr "Agenter må udgive"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Alle etiketter"
@@ -58,7 +52,7 @@ msgstr "Analyse-property"
 msgid "Another changelog already uses this address, now or before."
 msgstr "En anden ændringslog bruger denne adresse, nu eller tidligere."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Enhver status"
 
@@ -90,16 +84,11 @@ msgstr "Ændringslog"
 msgid "Changelogs"
 msgstr "Ændringslogs"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Ændringslogs ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Vælg et billede"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Ryd filtre"
 
@@ -112,11 +101,6 @@ msgstr "Tæller sidevisninger af ændringsloggen uden cookies."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Opret ændringslog"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Opret ændringslog ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Sletter ændringsloggen med dens indlæg og oversættelser. Den offentli
 msgid "Description"
 msgstr "Beskrivelse"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Detaljer"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Kladde"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Kladder"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Hvert produkt har en ændringslog. Ejere og administratorer opretter og udgiver den."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Indlæg"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Indlæg ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Rettet"
 msgid "How it looks"
 msgstr "Sådan ser det ud"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Sådan ser det ud i {0}"
+msgid "How it looks in {name}"
+msgstr "Sådan ser det ud i {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Kladden slettes. De andre sprog bliver."
 msgid "Keep mine"
 msgstr "Behold min"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etiket"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etiketter"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Sprog"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Sprog"
@@ -293,9 +270,9 @@ msgstr "Marker som opdateret"
 msgid "More"
 msgstr "Mere"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "flyt"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Mere til {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Ny"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nyt opslag"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nyt opslag"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nyt opslag ({newKey})"
+msgid "No changelog yet"
+msgstr "Ingen changelog endnu"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Fra: agenter skriver kladder og indsender dem, ejere og administratorer 
 msgid "Only owners and admins can do this."
 msgstr "Kun ejere og administratorer kan gøre dette."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "åbn"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Original"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Billede"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Eksempel"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Forhåndsvisning ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Vis eksempel ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Udgiv"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Udgiv ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Udgivet"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Den planlagte udgivelse mislykkedes."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Udgivelsesnoter vist i dine produkter og på nettet"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Søg i indlæg…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "vælg"
+msgid "Select all"
+msgstr "Vælg alle"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Send via"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Indstillinger"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Indstillinger ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Nogen gemte denne oversættelse, mens du redigerede."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Start med en titel. Teksten skriver du bagefter, og den forbliver en kladde, indtil den udgives."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Tilstand"
@@ -680,10 +636,6 @@ msgstr "Prøv igen"
 msgid "Unpublish"
 msgstr "Træk tilbage"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Træk tilbage ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Træk dette indlæg tilbage?"
@@ -709,7 +661,10 @@ msgstr "Ikke gemte ændringer"
 msgid "Unschedule"
 msgstr "Fjern planlægning"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Indlæg uden titel"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Visning"
 msgid "View changelog"
 msgstr "Se ændringsloggen"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Nyheder"
 

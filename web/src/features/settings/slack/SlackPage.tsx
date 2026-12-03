@@ -16,7 +16,10 @@ import {
   useSlackChannels,
   useSlackMutations,
 } from "@/features/settings/slack/queries"
-import { Card, ChoiceSelect, Field, PageHeader, Pill, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field, Section } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import type { InboxSlackUpdate, SlackChannel, SlackConnectResult } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
@@ -169,7 +172,7 @@ function Inboxes() {
         </Trans>
       }
     >
-      <Card flush>
+      <SettingsGroup flush>
         {inboxes.isPending || channels.isPending ? (
           <Skeleton className="h-32 w-full" />
         ) : (
@@ -179,7 +182,7 @@ function Inboxes() {
             ))}
           </ul>
         )}
-      </Card>
+      </SettingsGroup>
       <ErrorLine error={channels.error ?? inboxes.error} />
     </Section>
   )
@@ -205,7 +208,7 @@ export function SlackPage() {
   const teamName = data?.team_name ?? ""
   return (
     <>
-      <PageHeader
+      <SettingsHeader
         title={<Trans>Slack</Trans>}
         description={
           <Trans>
@@ -220,7 +223,7 @@ export function SlackPage() {
       {result && (
         <div className="flex flex-col gap-2">
           <ResultBanner result={result} />
-          <Button variant="ghost" size="sm" className="self-start" onClick={() => setParams({}, { replace: true })}>
+          <Button variant="plain" size="bar" className="self-start" onClick={() => setParams({}, { replace: true })}>
             <Trans>Dismiss</Trans>
           </Button>
         </div>
@@ -243,7 +246,7 @@ export function SlackPage() {
             </p>
           </Notice>
         ) : data && !data.connected ? (
-          <Card data-testid="slack-disconnected">
+          <SettingsGroup data-testid="slack-disconnected">
             <p className="text-body text-muted-foreground">
               <Trans>
                 Connect your Slack workspace. Yuva asks Slack for the permissions it needs, and the bot token is stored
@@ -251,16 +254,16 @@ export function SlackPage() {
               </Trans>
             </p>
             <div>
-              <Button onClick={start} disabled={connect.isPending} data-testid="slack-connect">
+              <Button size="bar" variant="ink" onClick={start} disabled={connect.isPending} data-testid="slack-connect">
                 <Trans>Connect Slack</Trans>
               </Button>
             </div>
             <ErrorLine error={connect.error} className="text-small" />
-          </Card>
+          </SettingsGroup>
         ) : data ? (
-          <Card data-testid="slack-connected">
+          <SettingsGroup data-testid="slack-connected">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-surface text-muted-foreground">
+              <span className="grid size-9 shrink-0 place-items-center rounded-md bg-raise text-muted-foreground">
                 <MessageSquareIcon className="size-4" />
               </span>
               <div className="flex min-w-0 flex-1 basis-48 flex-col">
@@ -281,9 +284,8 @@ export function SlackPage() {
                 </Pill>
               )}
               <Button
-                variant="outline"
-                size="sm"
-                className="text-destructive"
+                variant="line-bad"
+                size="bar"
                 disabled={disconnect.isPending}
                 data-testid="slack-disconnect"
                 onClick={() =>
@@ -304,7 +306,7 @@ export function SlackPage() {
               </Button>
             </div>
             {data.last_error && (
-              <p className="text-small text-destructive" role="alert">
+              <p className="text-small text-bad" role="alert">
                 {data.last_error}
                 {failedAt && ` · ${failedAt}`}
               </p>
@@ -348,7 +350,7 @@ export function SlackPage() {
               </Field>
               <ErrorLine error={update.error} className="text-small" />
             </form>
-          </Card>
+          </SettingsGroup>
         ) : null}
         <ErrorLine error={q.error} />
       </Section>

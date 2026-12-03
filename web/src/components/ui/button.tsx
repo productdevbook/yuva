@@ -7,14 +7,22 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100",
+        default: "bg-foreground text-background hover:bg-fg-strong aria-expanded:bg-fg-strong",
         outline: "border-border bg-card text-foreground hover:border-faint aria-expanded:border-faint",
         secondary: "bg-muted text-foreground hover:bg-muted/80 aria-expanded:bg-muted/80",
         ghost:
           "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive: "bg-destructive/10 text-destructive hover:bg-destructive/15",
         link: "h-auto! rounded-none px-0! text-brand underline-offset-4 hover:underline",
+        ink: "bg-foreground text-background hover:bg-fg-strong aria-expanded:bg-fg-strong",
+        line: "border-input bg-popover font-normal text-fg2 hover:bg-control-hover aria-expanded:bg-control-hover aria-pressed:bg-muted",
+        "line-bad":
+          "border-input bg-popover font-normal text-bad hover:bg-control-hover aria-expanded:bg-control-hover",
+        plain:
+          "font-normal text-muted-foreground hover:bg-control-hover hover:text-foreground aria-expanded:bg-control-hover aria-expanded:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground",
+        faint:
+          "font-normal text-faint hover:bg-control-hover hover:text-foreground aria-expanded:bg-control-hover aria-expanded:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground",
+        "plain-bad": "font-normal text-bad hover:bg-control-hover",
       },
       size: {
         default: "h-9 gap-1.5 px-4",
@@ -23,6 +31,12 @@ const buttonVariants = cva(
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-xs": "size-6 [&_svg]:size-3.5",
+        bar: "h-7 gap-1.5 rounded-md px-2.5 text-small",
+        "icon-bar": "size-7 rounded-md",
+        action: "h-7.5 gap-2 rounded-md px-3.5 text-small",
+        "bar-tall": "h-7.5 gap-1.5 rounded-md px-2.5 text-small",
+        "icon-bar-tall": "size-7.5 rounded-md",
+        xs: "h-6 gap-1 rounded-md px-1.5 text-caption",
       },
     },
     defaultVariants: {

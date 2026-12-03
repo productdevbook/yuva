@@ -2,11 +2,11 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { ideaLink, useCreateIdea } from "@/features/roadmap/queries"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import type { RoadmapBoard } from "@/lib/api"
 
 export function NewIdeaForm({
@@ -27,7 +27,8 @@ export function NewIdeaForm({
   const priv = boards.find((b) => b.id === boardId)?.public === false
   const ok = !!boardId && title.trim().length >= 3 && body.trim().length > 0
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>New idea</Trans>}
       description={
         priv ? (
@@ -87,6 +88,6 @@ export function NewIdeaForm({
           data-testid="new-idea-body"
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

@@ -11,7 +11,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { useAnalyticsProperties } from "@/features/analytics/properties"
 import { useInboxChannels } from "@/features/broadcasts/queries"
 import { useDeleteBoard, useUpdateBoard } from "@/features/roadmap/queries"
-import { Card, ChoiceSelect, Field, FormCard, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, Section, ToggleRow } from "@/components/common/FormParts"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { validSlug } from "@/features/status/CreatePageForm"
 import type { RoadmapBoard, RoadmapBoardUpdate, RoadmapSuggestions } from "@/lib/api"
 
@@ -106,7 +107,7 @@ function General({ board }: { board: RoadmapBoard }) {
 
   return (
     <Section title={<Trans>Board</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           ok &&
           patch.mutate(body, {
@@ -125,7 +126,13 @@ function General({ board }: { board: RoadmapBoard }) {
                 {dirty ? <Trans>You have unsaved changes.</Trans> : <Trans>All changes saved.</Trans>}
               </span>
             )}
-            <Button type="submit" size="sm" className="ms-auto" disabled={patch.isPending || !dirty || !ok}>
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              className="ms-auto"
+              disabled={patch.isPending || !dirty || !ok}
+            >
               <Trans>Save</Trans>
             </Button>
           </>
@@ -228,7 +235,7 @@ function General({ board }: { board: RoadmapBoard }) {
             </Field>
           )}
         </div>
-      </FormCard>
+      </SettingsGroup>
     </Section>
   )
 }
@@ -251,8 +258,8 @@ function Danger({ board }: { board: RoadmapBoard }) {
               </Trans>
             </p>
             <Button
-              variant="destructive"
-              size="sm"
+              variant="line-bad"
+              size="bar"
               disabled={remove.isPending}
               onClick={() =>
                 confirm({
@@ -284,7 +291,7 @@ function Danger({ board }: { board: RoadmapBoard }) {
 export function Settings({ board }: { board: RoadmapBoard }) {
   const domainSave = useUpdateBoard(board.id)
   return (
-    <div className="flex max-w-[640px] flex-col gap-8 px-6 pb-24 phone:px-4" data-testid="board-settings">
+    <div className="flex max-w-160 flex-col gap-8 px-6 phone:px-4" data-testid="board-settings">
       <Visibility board={board} />
       <General board={board} />
       <OwnDomainCard

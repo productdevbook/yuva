@@ -4,7 +4,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ErrorLine, toast, useConfirm } from "@/components/common"
 import { formatDateTime, formatRelative } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Card, Pill, Row, Rows, RowText, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows, RowText, Section } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
 import { api, unwrap, type Session } from "@/lib/api"
 import { keys } from "@/lib/keys"
 
@@ -36,12 +38,13 @@ export function Sessions() {
         <Trans>The browsers and devices you are signed in on. Sign out of the rest if you do not know one.</Trans>
       }
     >
-      <Card
+      <SettingsGroup
         flush
         footer={
           <Button
+            size="bar"
             type="button"
-            variant="outline"
+            variant="line"
             disabled={others === 0 || signOut.isPending}
             data-testid="sessions-sign-out-others"
             onClick={() =>
@@ -87,8 +90,8 @@ export function Sessions() {
             })}
           </Rows>
         )}
-        <ErrorLine error={list.error ?? signOut.error} className="px-5 pb-4" />
-      </Card>
+        <ErrorLine error={list.error ?? signOut.error} className="pb-4" />
+      </SettingsGroup>
       {confirmDialog}
     </Section>
   )

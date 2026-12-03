@@ -8,7 +8,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { newId } from "@/lib/utils"
 
-export const AUTOSAVE_MS = 1500
+const AUTOSAVE_MS = 1500
 
 export function isOwnDraft(m: Message, memberId: string) {
   return (
@@ -53,7 +53,7 @@ export function useOwnDrafts(conversationId: string, enabled: boolean) {
   })
 }
 
-export type SaveState = "idle" | "saving" | "saved" | "failed"
+type SaveState = "idle" | "saving" | "saved" | "failed"
 
 const waiting = new Map<string, { timer: ReturnType<typeof setTimeout>; fire: () => void }>()
 

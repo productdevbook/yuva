@@ -245,6 +245,7 @@ msgstr "Añadir una regla"
 msgid "Add a step"
 msgstr "Añadir un paso"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Añadir un sitio web"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Todos los objetivos"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Todos los sitios y apps"
 
@@ -586,11 +588,6 @@ msgstr "Conversiones a lo largo del tiempo"
 msgid "Conversions per 100 visitors."
 msgstr "Conversiones por 100 visitantes."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Visitantes sin cookies en tus sitios y apps"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Cópialo ahora; no se vuelve a mostrar. Los enlaces perdidos solo se pueden revocar y volver a crear."
@@ -619,10 +616,6 @@ msgstr "Contado como"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Países"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Países y ciudades, sin guardar ninguna dirección."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Los días están en la zona horaria de la propiedad. Sus totales se vuel
 msgid "Days waiting to be summed up"
 msgstr "Días pendientes de sumar"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Eliminar"
@@ -726,9 +722,17 @@ msgstr "Eliminar exportación"
 msgid "Delete funnel"
 msgstr "Eliminar embudo"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Eliminar embudos"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Eliminar objetivo"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Eliminar objetivos"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Eliminar la propiedad"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "¿Eliminar el segmento «{0}»?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Eliminar las exportaciones seleccionadas (Supr)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "¿Eliminar los embudos seleccionados ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Eliminar los embudos seleccionados (Supr)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "¿Eliminar los objetivos seleccionados ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Eliminar los objetivos seleccionados (Supr)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "¿Eliminar los enlaces seleccionados ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Eliminar los enlaces seleccionados (Supr)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Editar enlace para compartir"
 msgid "Embed"
 msgstr "Insertar"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Inserciones"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Introduce la contraseña que te dieron con el enlace."
@@ -999,6 +1030,10 @@ msgstr "Caducado"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Caduca"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Caduca el {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host o app"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Cuántos vuelven en las semanas posteriores a su primera visita."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Cómo instalar"
@@ -1305,7 +1336,6 @@ msgstr "Últimos 7 días"
 msgid "Last 90 days"
 msgstr "Últimos 90 días"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Último evento"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "en vivo"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Cargar más"
 
@@ -1432,10 +1460,6 @@ msgstr "Límite mensual"
 msgid "Months"
 msgstr "Meses"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "moverse"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Mover abajo"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Necesita el identificador persistente: un visitante se vincula a través de él."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Nunca"
+msgid "Never expires"
+msgstr "No caduca nunca"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Solo con consentimiento"
 msgid "Only with prop"
 msgstr "Solo con prop"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "abrir"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Abre una página de tu sitio con el fragmento puesto. Esto se pone verde en cuanto el servidor guarda la primera vista de página. Los navegadores con Do Not Track o Global Privacy Control no envían nada, así que usa otro para probar."
@@ -1927,10 +1946,6 @@ msgstr "Identificador persistente"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Móvil"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Móviles, ordenadores, sistemas y navegadores."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "¿Revocar {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Revocar los enlaces seleccionados"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "¿Revocar los enlaces seleccionados ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Revocada"
 
@@ -2223,10 +2247,6 @@ msgstr "Se desplazó hasta {pct} en {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Desplazamientos"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Búsqueda, enlaces, campañas y las tiendas de aplicaciones."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Registrado"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Sitios y aplicaciones"
 
@@ -2437,6 +2458,14 @@ msgstr "El enlace deja de funcionar al instante y se queda en la lista."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "El enlace deja de funcionar al final de este día en {timezone}. Déjalo vacío para mantenerlo hasta que se revoque."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Los enlaces dejan de funcionar al instante y salen de la lista."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Los enlaces dejan de funcionar al instante y se quedan en la lista."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "El módulo añade un plugin de cliente y el composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY sustituye la clave en tiempo de ejecución."
@@ -2465,13 +2494,17 @@ msgstr "El periodo está fuera de los registros detallados."
 msgid "The report could not be loaded"
 msgstr "No se pudo cargar el informe"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "El script, las alertas, el uso compartido y lo que se conserva."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "La base de datos propia del servidor"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Sus objetivos se quedan."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "También se eliminan sus cifras. No se puede deshacer."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Fuente UTM"
 msgid "UTM term"
 msgstr "Término UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Los visitantes con Do Not Track o Global Privacy Control no envían nada
 msgid "Visits"
 msgstr "Visitas"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Visitas y eventos que cuentan como éxito"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Visitas con una sola vista de página o pantalla y nada más."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Sitio web"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Sitio web o app"
@@ -2820,10 +2849,6 @@ msgstr "Semanas"
 msgid "What changed"
 msgstr "Qué cambió"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Lo que hizo la gente en tu sitio y en tus aplicaciones."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Qué destaca"
@@ -2840,25 +2865,9 @@ msgstr "Qué exportar"
 msgid "Where conversions come from"
 msgstr "De dónde vienen las conversiones"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Dónde abandona la gente el camino hacia un objetivo."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Dónde empieza y termina el día de la propiedad."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Qué páginas visita la gente y cuáles generan preguntas"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Qué visitas terminan en una pregunta a tu equipo."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Quién está aquí en los últimos 30 minutos."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

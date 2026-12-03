@@ -3,7 +3,7 @@ import { PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useSettingsAbout, useSettingsNames } from "@/features/settings/SettingsFrame"
-import { PageHeader } from "@/features/settings/ui"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { useSession } from "@/lib/session"
 
 type Tab = "api-keys" | "webhooks" | "connected-apps"
@@ -22,11 +22,10 @@ export function DeveloperHeader({
   const names = useSettingsNames()
   const about = useSettingsAbout()
   return (
-    <PageHeader
-      back={false}
+    <SettingsHeader
       title={names.place[current]}
       description={description ?? about[current]}
-      action={<CreateButton current={current} onCreate={onCreate} creating={creating} />}
+      actions={<CreateButton current={current} onCreate={onCreate} creating={creating} />}
     />
   )
 }
@@ -35,12 +34,12 @@ function CreateButton({ current, onCreate, creating }: { current: Tab; onCreate?
   const { canManage } = useSession()
   if (!canManage || !onCreate || current === "connected-apps") return null
   return current === "api-keys" ? (
-    <Button onClick={onCreate} disabled={creating} data-testid="api-key-new">
+    <Button size="bar" variant="ink" onClick={onCreate} disabled={creating} data-testid="api-key-new">
       <PlusIcon />
       <Trans>New API key</Trans>
     </Button>
   ) : (
-    <Button onClick={onCreate} disabled={creating} data-testid="webhook-add">
+    <Button size="bar" variant="ink" onClick={onCreate} disabled={creating} data-testid="webhook-add">
       <PlusIcon />
       <Trans>New webhook endpoint</Trans>
     </Button>

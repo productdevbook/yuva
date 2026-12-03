@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { providerName } from "@/features/issues/providers"
 import { useIssueIntegrations, useIssueLinkMutations, type IssueSubject } from "@/features/issues/queries"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { useSession } from "@/lib/session"
 
 export type IssueDraft = { title: string; body: string }
@@ -72,7 +72,7 @@ export default function IssueDialog({
   )
   return (
     <Dialog open onOpenChange={(o) => !o && !add.isPending && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid={`issue-dialog-${mode}`}>
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid={`issue-dialog-${mode}`}>
         <form
           className="flex flex-col gap-5"
           onSubmit={(e) => {
@@ -193,10 +193,10 @@ export default function IssueDialog({
           )}
           <ErrorLine error={add.error ?? integrations.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ready} data-testid="issue-submit">
+            <Button variant="ink" type="submit" disabled={!ready} data-testid="issue-submit">
               {create ? <Trans>Create issue</Trans> : <Trans>Link issue</Trans>}
             </Button>
           </DialogFooter>

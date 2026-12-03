@@ -12,6 +12,10 @@ function isTyping(target: EventTarget | null) {
   return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
 }
 
+function isControl(target: EventTarget | null) {
+  return target instanceof Element && !!target.closest('button, a[href], [role="button"], [role="link"], summary')
+}
+
 function hasOpenLayer() {
   return !!document.querySelector(
     ':is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]):not([data-closed])'
@@ -45,6 +49,7 @@ export function useHotkeys(map: HotkeyMap, enabled = true) {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
       if (isTyping(e.target) || hasOpenLayer()) return
+      if ((e.key === "Enter" || e.key === " ") && isControl(e.target)) return
       const fn = ref.current[sequences.get(e) ?? e.key]
       if (!fn) return
       e.preventDefault()

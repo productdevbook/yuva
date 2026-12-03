@@ -121,7 +121,7 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
               <Trans>Access to {provider}</Trans>
             </h2>
             <p className="flex items-start gap-2 text-body" data-testid="migration-credentials">
-              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />
               <span>
                 {deletedAt ? (
                   <Trans>
@@ -175,8 +175,8 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
                 )}
               </p>
               <Button
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 className="self-start"
                 render={<a href={guide.link} target="_blank" rel="noreferrer" />}
                 data-testid="migration-revoke"
@@ -202,7 +202,7 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
               <Trans>The export file</Trans>
             </h2>
             <p className="flex items-start gap-2 text-body" data-testid="migration-file-deleted">
-              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />
               <span>
                 {fileDeletedAt ? (
                   <Trans>The uploaded file was deleted {fileDeletedAt}. Yuva keeps only what it imported.</Trans>
@@ -218,7 +218,7 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
               <Trans>Access to the mailbox</Trans>
             </h2>
             <p className="flex items-start gap-2 text-body" data-testid="migration-credentials">
-              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+              <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />
               <span>
                 {deletedAt ? (
                   <Trans>
@@ -241,8 +241,8 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
                   )}
                 </p>
                 <Button
-                  variant="outline"
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   className="self-start"
                   render={<a href={guide.link} target="_blank" rel="noreferrer" />}
                   data-testid="migration-revoke"
@@ -268,15 +268,15 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
         <ErrorLine error={ask.error} />
         <div className="flex flex-wrap items-center gap-2">
           {m.inbox_id && (
-            <Button onClick={openInbox} data-testid="migration-open-inbox">
+            <Button size="bar" variant="ink" onClick={openInbox} data-testid="migration-open-inbox">
               <InboxIcon />
               <Trans>Open the inbox</Trans>
             </Button>
           )}
           {m.actions.includes("remove_history") && (
             <Button
-              variant="ghost"
-              className="text-destructive"
+              size="bar"
+              variant="plain-bad"
               onClick={ask.removeHistory}
               disabled={ask.pending}
               data-testid="migration-remove-history"
@@ -303,12 +303,7 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
 function MicrosoftAccess({ address, team }: { address: string; team: boolean }) {
   const personal = isPersonalMicrosoft(address)
   const link = (href: string, label: React.ReactNode, testId?: string) => (
-    <Button
-      variant="outline"
-      size="sm"
-      render={<a href={href} target="_blank" rel="noreferrer" />}
-      data-testid={testId}
-    >
+    <Button variant="line" size="bar" render={<a href={href} target="_blank" rel="noreferrer" />} data-testid={testId}>
       {label}
       <ArrowUpRightIcon className="rtl:-scale-x-100" />
     </Button>
@@ -382,7 +377,7 @@ function NewerMail({ m }: { m: Migration }) {
     )
   return (
     <section
-      className="flex flex-col gap-3 rounded-2xl border bg-card p-4"
+      className="flex flex-col gap-3 border-y border-hairline py-4"
       aria-labelledby="migration-newer"
       data-testid="migration-newer-mail"
     >
@@ -398,6 +393,8 @@ function NewerMail({ m }: { m: Migration }) {
       <ErrorLine error={create.error} />
       {next ? (
         <Button
+          size="bar"
+          variant="ink"
           className="self-start"
           render={<Link to={`/migrations/${next.id}`} />}
           data-testid="migration-newer-open"
@@ -407,6 +404,8 @@ function NewerMail({ m }: { m: Migration }) {
         </Button>
       ) : (
         <Button
+          size="bar"
+          variant="ink"
           className="self-start"
           onClick={start}
           disabled={create.isPending || list.isPending}

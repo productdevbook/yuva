@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 const FRAME_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src data: https: http:; font-src data:; form-action 'none'"
 
-export function frameDoc(html: string) {
+function frameDoc(html: string) {
   const head = `<meta http-equiv="Content-Security-Policy" content="${FRAME_CSP}"><base target="_blank"><style>html,body{overflow:hidden}</style>`
   if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => `${m}${head}`)
   return `<!doctype html><html><head><meta charset="utf-8">${head}</head><body>${html}</body></html>`

@@ -1,11 +1,7 @@
-import type { Inbox, MailboxAccess } from "@/lib/api"
+import type { Inbox } from "@/lib/api"
 
 export function readsMailbox(inbox: Inbox) {
   return !inbox.mailbox || inbox.mailbox.access !== undefined
-}
-
-export function mailboxAccess(inbox: Inbox): MailboxAccess | undefined {
-  return inbox.mailbox?.access
 }
 
 export function writesMailbox(inbox: Inbox | undefined) {

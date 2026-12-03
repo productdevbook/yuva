@@ -21,7 +21,8 @@ import {
   type EmailForm,
 } from "@/features/settings/channels/email/form"
 import { PageSection, useLatestChannel, usePatchChannel } from "@/features/settings/channels/sections"
-import { FormActions, FormCard } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { FormActions } from "@/components/common/FormParts"
 import { ApiError, type Channel } from "@/lib/api"
 
 function domainOf(address: string) {
@@ -66,7 +67,7 @@ function EmailSection({
   const error = (field: EmailField) => (bad === field && !taken ? fieldErrors[field] : undefined)
   const dkimWarning =
     channel.email?.dkim?.enabled && sendingDomain(f) !== sendingDomain(base) ? (
-      <Notice tone="warning" icon={TriangleAlertIcon} className="text-caption" data-testid="dkim-domain-warning">
+      <Notice size="xs" tone="warning" icon={TriangleAlertIcon} data-testid="dkim-domain-warning">
         <Trans>Changing the sending domain turns DKIM signing off until you enable it again for the new domain.</Trans>
       </Notice>
     ) : null
@@ -80,9 +81,9 @@ function EmailSection({
   return (
     <PageSection id={id} title={title} description={description}>
       {noSave ? (
-        <div className="flex flex-col gap-5 rounded-2xl border bg-card p-4">{body}</div>
+        <div className="flex flex-col gap-5 border-y border-hairline py-4">{body}</div>
       ) : (
-        <FormCard
+        <SettingsGroup
           onSubmit={submit}
           footer={
             <FormActions
@@ -94,7 +95,7 @@ function EmailSection({
           }
         >
           {body}
-        </FormCard>
+        </SettingsGroup>
       )}
     </PageSection>
   )

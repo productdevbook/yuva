@@ -36,8 +36,8 @@ export function RedactedLine({ m, ctx }: { m: Message; ctx: ThreadContext }) {
   const at = m.redacted_at ?? m.created_at
   return (
     <Marker className="justify-center py-2" data-testid="redacted-line" data-message-id={m.id}>
-      <MarkerContent className="max-w-full rounded-full border border-dashed bg-card px-2.5 py-[3px] text-center text-caption text-faint">
-        <TrashIcon aria-hidden className="me-1 inline size-3 align-[-1px]" />
+      <MarkerContent className="max-w-full rounded-full border border-dashed bg-card px-2.5 py-0.75 text-center text-caption text-faint">
+        <TrashIcon aria-hidden className="me-1 inline size-3 translate-y-px" />
         <Trans>Removed by {who}</Trans>
         <span aria-hidden> · </span>
         <time dateTime={at} title={formatDateTime(at, i18n.locale)}>

@@ -94,7 +94,7 @@ export const SUGGESTED_SCOPES: ApiKeyScope[] = [
   "conversations:write",
 ]
 
-export const SERVER_NAME = "yuva"
+const SERVER_NAME = "yuva"
 
 export function mcpUrl() {
   return `${window.location.origin}/mcp`

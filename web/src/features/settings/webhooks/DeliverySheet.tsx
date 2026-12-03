@@ -49,7 +49,7 @@ export function DeliverySheet({
         }
       }}
     >
-      <SheetContent side="right" className="w-full sm:w-[36rem]" data-testid="delivery-sheet">
+      <SheetContent side="right" className="w-full sm:w-144" data-testid="delivery-sheet">
         <SheetHeader>
           <SheetTitle className="font-mono text-body">{d?.event_type ?? "…"}</SheetTitle>
           <SheetDescription>
@@ -71,7 +71,8 @@ export function DeliverySheet({
                 <Attempts n={d.attempts} />
               </span>
               <Button
-                size="sm"
+                variant="ink"
+                size="bar"
                 className="ms-auto"
                 onClick={() => redeliver.mutate()}
                 disabled={redeliver.isPending}
@@ -81,12 +82,12 @@ export function DeliverySheet({
               </Button>
             </div>
             {redeliver.isSuccess && (
-              <p role="status" className="text-caption text-success" data-testid="redeliver-queued">
+              <p role="status" className="text-caption text-ok" data-testid="redeliver-queued">
                 <Trans>Queued. The new attempt shows up below in a moment.</Trans>
               </p>
             )}
             <ErrorLine error={redeliver.error} className="text-caption" />
-            <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-body">
+            <dl className="grid grid-cols-kv items-center gap-x-4 gap-y-2 text-body">
               <dt className="text-muted-foreground">webhook-id</dt>
               <dd className="flex min-w-0 items-center gap-2">
                 <code className="min-w-0 truncate font-mono text-caption">{d.message_id}</code>
@@ -113,7 +114,7 @@ export function DeliverySheet({
                 <CopyButton value={payload} />
               </div>
               <pre
-                className="max-h-80 overflow-auto rounded-xl bg-surface px-3.5 py-3 font-mono text-caption"
+                className="max-h-80 overflow-auto rounded-md bg-raise px-3.5 py-3 font-mono text-caption"
                 data-testid="delivery-payload"
               >
                 {payload}
@@ -128,7 +129,7 @@ export function DeliverySheet({
                   <Trans>No attempt yet.</Trans>
                 </p>
               ) : (
-                <ol className="divide-y rounded-xl border" data-testid="attempt-log">
+                <ol className="divide-y border-y border-hairline" data-testid="attempt-log">
                   {d.attempt_log.map((a) => (
                     <li key={a.id} className="flex flex-col gap-1 px-3.5 py-2.5">
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption">
@@ -139,9 +140,9 @@ export function DeliverySheet({
                         </time>
                         {a.manual && <ManualTag />}
                       </span>
-                      {a.error && <span className="text-caption break-words text-destructive">{a.error}</span>}
+                      {a.error && <span className="text-caption break-words text-bad">{a.error}</span>}
                       {a.response_body && (
-                        <pre className="max-h-24 overflow-auto rounded-lg bg-surface px-2 py-1 font-mono text-caption break-all whitespace-pre-wrap text-muted-foreground">
+                        <pre className="max-h-24 overflow-auto rounded-lg bg-raise px-2 py-1 font-mono text-caption break-all whitespace-pre-wrap text-muted-foreground">
                           {a.response_body}
                         </pre>
                       )}

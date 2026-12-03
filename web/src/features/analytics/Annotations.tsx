@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input"
 import { useAlertText } from "@/features/analytics/Alerts"
 import { useAlerts, useDeleteAnnotation, useSaveAnnotation } from "@/features/analytics/queries"
 import { todayIso } from "@/features/analytics/state"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { AnalyticsAnnotation, AnalyticsDimension } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
@@ -51,7 +51,7 @@ export function annotationMarks(items: AnalyticsAnnotation[], buckets: string[],
   })
 }
 
-export function useAnnotationText(propertyId: string, withAlerts: boolean) {
+function useAnnotationText(propertyId: string, withAlerts: boolean) {
   const { t } = useLingui()
   const alertText = useAlertText()
   const alerts = useAlerts(propertyId, withAlerts)
@@ -143,10 +143,10 @@ function AnnotationDialog({
           </div>
           <ErrorLine error={save.error} />
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid || save.isPending} data-testid="annotation-save">
+            <Button variant="ink" type="submit" disabled={!valid || save.isPending} data-testid="annotation-save">
               <Trans>Save</Trans>
             </Button>
           </DialogFooter>
@@ -160,7 +160,7 @@ export function AddNoteButton({ propertyId }: { propertyId: string }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button variant="ghost" size="sm" onClick={() => setOpen(true)} data-testid="annotation-add">
+      <Button variant="plain" size="bar" onClick={() => setOpen(true)} data-testid="annotation-add">
         <StickyNoteIcon />
         <Trans>Add note</Trans>
       </Button>
@@ -202,7 +202,7 @@ export function AnnotationList({ propertyId, items }: { propertyId: string; item
               <Icon
                 className={cn(
                   "size-3.5 shrink-0",
-                  a.kind === "note" ? "text-brand" : a.kind === "alert" ? "text-warning" : "text-faint"
+                  a.kind === "note" ? "text-brand" : a.kind === "alert" ? "text-warn" : "text-faint"
                 )}
               />
               <span className="shrink-0 text-faint tabular-nums">{dayRange(a, i18n.locale)}</span>
@@ -212,8 +212,8 @@ export function AnnotationList({ propertyId, items }: { propertyId: string; item
               {mine && (
                 <span className="flex shrink-0 items-center">
                   <Button
-                    variant="ghost"
-                    size="icon-sm"
+                    variant="plain"
+                    size="icon-bar"
                     aria-label={t`Edit note`}
                     title={t`Edit note`}
                     onClick={() => setEditing(a)}
@@ -221,8 +221,8 @@ export function AnnotationList({ propertyId, items }: { propertyId: string; item
                     <PencilIcon />
                   </Button>
                   <Button
-                    variant="ghost"
-                    size="icon-sm"
+                    variant="plain"
+                    size="icon-bar"
                     aria-label={t`Delete note`}
                     title={t`Delete note`}
                     onClick={() =>

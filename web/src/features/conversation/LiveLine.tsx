@@ -9,7 +9,7 @@ import type { Channel, Contact, Conversation, Message } from "@/lib/api"
 import { useChannelMap } from "@/lib/workspace"
 import { cn } from "@/lib/utils"
 
-export type ChatFallback = { to?: string; left: string; reason: "email" | "none" | "held" }
+type ChatFallback = { to?: string; left: string; reason: "email" | "none" | "held" }
 
 export function useChatFallback(
   c: Conversation,
@@ -40,7 +40,7 @@ export function FallbackLine({ name, fallback }: { name: string; fallback: ChatF
   return (
     <p
       role="status"
-      className="mx-auto max-w-[560px] py-2 text-center text-caption text-muted-foreground"
+      className="mx-auto max-w-140 py-2 text-center text-caption text-muted-foreground"
       data-testid="chat-fallback"
       data-reason={fallback.reason}
     >

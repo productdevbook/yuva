@@ -7,9 +7,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { cn } from "@/lib/utils"
 
 export const pageTabClass =
-  "flex shrink-0 items-center gap-1.5 pt-1.5 pb-2.5 text-body whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:underline data-popup-open:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:shadow-[inset_0_-2px_0_currentColor]"
+  "flex shrink-0 items-center gap-1.5 pt-1.5 pb-2.5 text-body whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:underline data-popup-open:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:shadow-underline"
 
-export type OverflowTab = {
+type OverflowTab = {
   key: string
   label: React.ReactNode
   count?: number | string
@@ -33,7 +33,7 @@ function sameSizes(a: Sizes | null, b: Sizes) {
 
 // The tabs that stay in the row, as indexes into items; null when everything fits.
 // An active tab that would not fit takes the last slot before More.
-export function visibleTabs(sizes: Sizes, active: number, count: number): number[] | null {
+function visibleTabs(sizes: Sizes, active: number, count: number): number[] | null {
   const { avail, gap, widths } = sizes
   const tabs = widths.slice(0, count)
   const more = widths[count]

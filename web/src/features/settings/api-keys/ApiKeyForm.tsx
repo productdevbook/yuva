@@ -5,7 +5,7 @@ import { useState } from "react"
 
 import { CheckItem, CheckList, Dot } from "@/components/common"
 import { CodeLine } from "@/components/common/CopyButton"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { RadioChoices } from "@/components/common/RadioChoices"
 import { SecretCard } from "@/components/common/SecretCard"
 import {
@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { chosenScopes, type ApiKeyDraft } from "@/features/settings/api-keys/draft"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { idempotencyKey } from "@/features/setup/draft"
 import { api, unwrap, type ApiKeyCreate, type ApiKeyScope } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -77,7 +77,8 @@ export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCrea
     },
   })
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>New API key</Trans>}
       description={<Trans>Scopes and inboxes cannot be changed later. For different ones, create a new key.</Trans>}
       submit={<Trans>Create key</Trans>}
@@ -103,7 +104,7 @@ export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCrea
           onChange={(e) => patch({ name: e.target.value })}
         />
       </Field>
-      <FormGrid>
+      <>
         <Field
           label={<Trans>Bot name (optional)</Trans>}
           htmlFor="key-bot-name"
@@ -123,17 +124,17 @@ export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCrea
           hint={<Trans>An https image URL.</Trans>}
         >
           <Input
+            variant="code"
             id="key-bot-avatar"
             type="url"
             pattern="https://.*"
             maxLength={2000}
-            className="font-mono text-caption"
             value={draft.avatar}
             placeholder="https://"
             onChange={(e) => patch({ avatar: e.target.value })}
           />
         </Field>
-      </FormGrid>
+      </>
       {inboxes.length > 0 && (
         <CheckList
           labelId="key-inboxes"
@@ -215,7 +216,7 @@ export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCrea
           label={<Trans>Scopes</Trans>}
           hint={
             scopes.length === 0 && (
-              <p role="alert" className="text-small text-destructive">
+              <p role="alert" className="text-small text-bad">
                 <Trans>Pick at least one scope.</Trans>
               </p>
             )
@@ -249,7 +250,7 @@ export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCrea
           className="sm:max-w-48"
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -264,7 +265,7 @@ export function ApiKeySecret({ secret, onDone }: { secret: string; onDone: () =>
       hint={<Trans>Shown only now. Copy it and store it safely.</Trans>}
       testId="api-key-created"
       actions={
-        <Button onClick={onDone} data-testid="api-key-created-done">
+        <Button size="bar" variant="ink" onClick={onDone} data-testid="api-key-created-done">
           <Trans>Done</Trans>
         </Button>
       }

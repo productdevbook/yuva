@@ -48,7 +48,7 @@ function examplePage(p: AnalyticsProperty) {
   return "app://com.example.app/Signup"
 }
 
-export function snippet(tab: Tab, v: Values) {
+function snippet(tab: Tab, v: Values) {
   const { server, key, optOut, optIn } = v
   switch (tab) {
     case "html":
@@ -395,7 +395,7 @@ export function InstallSnippets({ property }: { property: AnalyticsProperty }) {
   }
   return (
     <div className="flex min-w-0 flex-col gap-3" data-testid="analytics-install">
-      <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+      <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
         <Segmented
           value={tab}
           onChange={setTab}

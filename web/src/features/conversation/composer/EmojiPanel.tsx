@@ -11,7 +11,7 @@ export default function EmojiPanel({ onPick }: { onPick: (emoji: string) => void
       emojibaseUrl="/emojibase"
       columns={9}
       onEmojiSelect={({ emoji }) => onPick(emoji)}
-      className="isolate flex h-[340px] w-full flex-col"
+      className="isolate flex h-85 w-full flex-col"
       data-testid="emoji-picker"
     >
       <EmojiPicker.Search

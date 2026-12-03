@@ -25,7 +25,7 @@ export function ChipGroup<T extends string>({
           aria-pressed={value === v}
           onClick={() => onChange(v)}
           className={cn(
-            "inline-flex h-[30px] shrink-0 items-center rounded-lg border px-2.5 text-body outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
+            "inline-flex h-7.5 shrink-0 items-center rounded-lg border px-2.5 text-body outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
             value === v
               ? "border-foreground bg-surface font-medium text-foreground"
               : "border-input bg-background text-muted-foreground hover:border-faint hover:text-foreground"

@@ -14,6 +14,7 @@ import { useEffect, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router"
 
 import { CodeLine, ErrorLine, Notice, Segmented, TypeToConfirmDialog, useConfirm } from "@/components/common"
+import { DataTable } from "@/components/common/DataTable"
 import { formatDate, formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -37,7 +38,8 @@ import {
 } from "@/features/analytics/queries"
 import { Sharing } from "@/features/analytics/Sharing"
 import { todayIso } from "@/features/analytics/state"
-import { ChoiceSelect, Field, FormActions, FormCard, Card, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field, FormActions, Section } from "@/components/common/FormParts"
 import { useAnalyticsText } from "@/features/analytics/text"
 import {
   ApiError,
@@ -96,7 +98,7 @@ function General({ p }: { p: AnalyticsProperty }) {
       ...(audience === "children" ? { consent_features: [], tracked_props: [] } : {}),
     })
   return (
-    <FormCard
+    <SettingsGroup
       onSubmit={save}
       footer={
         <FormActions
@@ -140,7 +142,7 @@ function General({ p }: { p: AnalyticsProperty }) {
           ))}
         </div>
         {platforms.length === 0 ? (
-          <p role="alert" className="text-small text-destructive">
+          <p role="alert" className="text-small text-bad">
             <Trans>Pick at least one platform.</Trans>
           </p>
         ) : (
@@ -244,7 +246,7 @@ function General({ p }: { p: AnalyticsProperty }) {
           className="w-full sm:max-w-80"
         />
       </Field>
-    </FormCard>
+    </SettingsGroup>
   )
 }
 
@@ -269,8 +271,8 @@ function RuleRows({ rules, onChange }: { rules: AnalyticsPathRule[]; onChange: (
           />
           <Button
             type="button"
-            variant="ghost"
-            size="icon-sm"
+            variant="plain"
+            size="icon-bar"
             aria-label={t`Remove rule`}
             onClick={() => onChange(rules.filter((_, j) => j !== i))}
           >
@@ -281,8 +283,8 @@ function RuleRows({ rules, onChange }: { rules: AnalyticsPathRule[]; onChange: (
       {rules.length < 50 && (
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           className="w-fit"
           onClick={() => onChange([...rules, { pattern: "", replacement: "" }])}
           data-testid="add-path-rule"
@@ -302,7 +304,7 @@ function Tracking({ p }: { p: AnalyticsProperty }) {
   const [rules, setRules] = useState<AnalyticsPathRule[]>(p.path_rules)
   const complete = rules.filter((r) => r.pattern.trim() && r.replacement.trim())
   return (
-    <FormCard
+    <SettingsGroup
       onSubmit={() =>
         update.mutate({
           excluded_paths: lines(paths),
@@ -351,7 +353,7 @@ function Tracking({ p }: { p: AnalyticsProperty }) {
       >
         <RuleRows rules={rules} onChange={setRules} />
       </Field>
-    </FormCard>
+    </SettingsGroup>
   )
 }
 
@@ -375,13 +377,13 @@ function TrackedProps({ p }: { p: AnalyticsProperty }) {
   return (
     <Section title={<Trans>Tracked props</Trans>} description={explain}>
       {p.audience === "children" ? (
-        <Card data-testid="tracked-props-children">
+        <SettingsGroup data-testid="tracked-props-children">
           <p className="text-body text-muted-foreground">
             <Trans>Properties for children keep no props, so none can be tracked.</Trans>
           </p>
-        </Card>
+        </SettingsGroup>
       ) : canManage ? (
-        <FormCard
+        <SettingsGroup
           onSubmit={() => update.mutate({ tracked_props: keys })}
           footer={
             <FormActions
@@ -414,9 +416,9 @@ function TrackedProps({ p }: { p: AnalyticsProperty }) {
               data-testid="tracked-props"
             />
           </Field>
-        </FormCard>
+        </SettingsGroup>
       ) : (
-        <Card data-testid="tracked-props-read">
+        <SettingsGroup data-testid="tracked-props-read">
           {p.tracked_props.length === 0 ? (
             <p className="text-body text-faint">
               <Trans>No props are tracked.</Trans>
@@ -430,7 +432,7 @@ function TrackedProps({ p }: { p: AnalyticsProperty }) {
               ))}
             </ul>
           )}
-        </Card>
+        </SettingsGroup>
       )}
     </Section>
   )
@@ -456,18 +458,18 @@ function ConsentFeatures({ p }: { p: AnalyticsProperty }) {
   if (p.audience === "children") {
     return (
       <Section title={<Trans>Consent features</Trans>} description={explain}>
-        <Card data-testid="consent-features-children">
+        <SettingsGroup data-testid="consent-features-children">
           <p className="text-body text-muted-foreground">
             <Trans>Properties for children never keep an id on the device or link visits to a contact.</Trans>
           </p>
-        </Card>
+        </SettingsGroup>
       </Section>
     )
   }
   if (!canManage) {
     return (
       <Section title={<Trans>Consent features</Trans>} description={explain}>
-        <Card data-testid="consent-features-read">
+        <SettingsGroup data-testid="consent-features-read">
           <p className="text-body text-muted-foreground">
             {p.consent_features.includes("identify") ? (
               <Trans>Consented visitors keep a persistent id, and signed-in users are linked to their contact.</Trans>
@@ -477,13 +479,13 @@ function ConsentFeatures({ p }: { p: AnalyticsProperty }) {
               <Trans>No consent features are offered.</Trans>
             )}
           </p>
-        </Card>
+        </SettingsGroup>
       </Section>
     )
   }
   return (
     <Section title={<Trans>Consent features</Trans>} description={explain}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() => update.mutate({ consent_features: features })}
         footer={<FormActions pending={update.isPending} saved={update.isSuccess} error={update.error} />}
       >
@@ -528,7 +530,7 @@ function ConsentFeatures({ p }: { p: AnalyticsProperty }) {
             )}
           </p>
         </div>
-      </FormCard>
+      </SettingsGroup>
     </Section>
   )
 }
@@ -544,7 +546,7 @@ function Install({ p }: { p: AnalyticsProperty }) {
   return (
     <>
       <Section title={<Trans>Key</Trans>}>
-        <Card>
+        <SettingsGroup>
           <CodeLine value={p.public_key} testId="analytics-key" />
           <p className="text-small text-faint">
             <Trans>
@@ -559,8 +561,8 @@ function Install({ p }: { p: AnalyticsProperty }) {
           {canManage && (
             <div className="flex flex-col gap-2">
               <Button
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 className="w-fit"
                 disabled={rotate.isPending}
                 onClick={() =>
@@ -584,12 +586,12 @@ function Install({ p }: { p: AnalyticsProperty }) {
               <ErrorLine error={rotate.error} />
             </div>
           )}
-        </Card>
+        </SettingsGroup>
       </Section>
       <Section title={<Trans>Install</Trans>}>
-        <Card>
+        <SettingsGroup>
           <InstallSnippets property={p} />
-        </Card>
+        </SettingsGroup>
       </Section>
       {dialog}
     </>
@@ -634,7 +636,7 @@ function Health({ p }: { p: AnalyticsProperty }) {
             </div>
           ))}
         </div>
-        <Card>
+        <SettingsGroup>
           <dl className="grid gap-x-6 gap-y-3 text-body sm:grid-cols-2">
             <div>
               <dt className="text-small text-faint">
@@ -662,7 +664,7 @@ function Health({ p }: { p: AnalyticsProperty }) {
                 {sources[geo.source]}
                 {geo.built_at && <span className="text-faint"> · {formatDate(geo.built_at, i18n.locale)}</span>}
               </dd>
-              {geo.error && <dd className="text-small text-destructive">{geo.error}</dd>}
+              {geo.error && <dd className="text-small text-bad">{geo.error}</dd>}
               {geo.attribution && (
                 <dd className="text-small">
                   {geo.attribution_url ? (
@@ -681,7 +683,7 @@ function Health({ p }: { p: AnalyticsProperty }) {
               )}
             </div>
           </dl>
-        </Card>
+        </SettingsGroup>
       </Section>
       <Section
         title={<Trans>Per day</Trans>}
@@ -692,47 +694,37 @@ function Health({ p }: { p: AnalyticsProperty }) {
           </Trans>
         }
       >
-        <div className="overflow-x-auto rounded-2xl border bg-card">
-          <table className="w-full text-body tabular-nums" data-testid="health-days">
-            <thead>
-              <tr className="border-b text-caption text-faint">
-                <th className="px-4 py-2.5 text-start font-medium">
-                  <Trans>Day</Trans>
-                </th>
-                <th className="px-2 py-2.5 text-end font-medium">
-                  <Trans>Counted</Trans>
-                </th>
-                <th className="px-2 py-2.5 text-end font-medium">
-                  <Trans>Dropped</Trans>
-                </th>
-                {reasons.map(([k, label]) => (
-                  <th key={k} className="px-2 py-2.5 text-end font-medium whitespace-nowrap phone:hidden">
-                    {label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {h.days.map((d) => {
+        <DataTable
+          tableTestId="health-days"
+          firstWidth={144}
+          rows={h.days}
+          rowKey={(d) => d.day}
+          columns={[
+            {
+              key: "day",
+              header: <Trans>Day</Trans>,
+              cell: (d) => formatDate(`${d.day}T12:00:00Z`, i18n.locale),
+            },
+            { key: "accepted", header: <Trans>Counted</Trans>, width: 96, cell: (d) => fmt.format(d.accepted) },
+            {
+              key: "dropped",
+              header: <Trans>Dropped</Trans>,
+              width: 96,
+              cellClassName: (d) => {
                 const n = dropped(d.dropped)
-                return (
-                  <tr key={d.day}>
-                    <td className="px-4 py-2 whitespace-nowrap">{formatDate(`${d.day}T12:00:00Z`, i18n.locale)}</td>
-                    <td className="px-2 py-2 text-end">{fmt.format(d.accepted)}</td>
-                    <td className={cn("px-2 py-2 text-end", n > d.accepted && n > 0 && "text-warning")}>
-                      {fmt.format(n)}
-                    </td>
-                    {reasons.map(([k]) => (
-                      <td key={k} className={cn("px-2 py-2 text-end phone:hidden", d.dropped[k] === 0 && "text-faint")}>
-                        {fmt.format(d.dropped[k])}
-                      </td>
-                    ))}
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+                return n > d.accepted && n > 0 ? "text-warn" : undefined
+              },
+              cell: (d) => fmt.format(dropped(d.dropped)),
+            },
+            ...reasons.map(([k, label]) => ({
+              key: k,
+              header: label,
+              width: 128,
+              cellClassName: (d: (typeof h.days)[number]) => (d.dropped[k] === 0 ? "text-muted-foreground" : undefined),
+              cell: (d: (typeof h.days)[number]) => fmt.format(d.dropped[k]),
+            })),
+          ]}
+        />
       </Section>
     </div>
   )
@@ -855,7 +847,7 @@ function TestEvents({ p }: { p: AnalyticsProperty }) {
         }
       >
         {c.accepted > 0 && drops === 0 ? (
-          <Notice icon={CheckCircle2Icon} className="bg-success/8 [&>svg]:text-success" data-testid="test-events-ok">
+          <Notice tone="ok" icon={CheckCircle2Icon} data-testid="test-events-ok">
             <Trans>Events are arriving.</Trans>
           </Notice>
         ) : drops > 0 ? (
@@ -884,7 +876,7 @@ function TestEvents({ p }: { p: AnalyticsProperty }) {
               <b
                 className={cn(
                   "block text-page tabular-nums",
-                  x.value === 0 ? "text-faint" : x.bad ? "text-warning" : "text-success"
+                  x.value === 0 ? "text-faint" : x.bad ? "text-warn" : "text-ok"
                 )}
               >
                 {fmt.format(x.value)}
@@ -893,7 +885,7 @@ function TestEvents({ p }: { p: AnalyticsProperty }) {
             </li>
           ))}
         </ul>
-        <Card>
+        <SettingsGroup>
           <dl className="grid gap-x-6 gap-y-3 text-body sm:grid-cols-2">
             {tiles.slice(1).map((x) => (
               <div key={x.key}>
@@ -902,7 +894,7 @@ function TestEvents({ p }: { p: AnalyticsProperty }) {
               </div>
             ))}
           </dl>
-        </Card>
+        </SettingsGroup>
         <div className="mx-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-faint">
           <span data-testid="test-events-last">
             {last ? <Trans>Last event: {last}</Trans> : <Trans>No event yet.</Trans>}
@@ -916,8 +908,8 @@ function TestEvents({ p }: { p: AnalyticsProperty }) {
           )}
           <span className="flex-1" />
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             onClick={() => setBase({ at: watch.dataUpdatedAt, days: h.days })}
             data-testid="test-events-reset"
           >
@@ -954,7 +946,7 @@ function Data({ p }: { p: AnalyticsProperty }) {
         title={<Trans>Delete days</Trans>}
         description={<Trans>Days are in the property’s time zone. Their totals are counted again without them.</Trans>}
       >
-        <Card tone="danger">
+        <SettingsGroup tone="danger">
           <div className="grid grid-cols-2 gap-3 sm:max-w-md">
             <Field label={<Trans>From</Trans>} htmlFor="del-from">
               <Input id="del-from" type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
@@ -965,8 +957,8 @@ function Data({ p }: { p: AnalyticsProperty }) {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               disabled={!from || !to || from > to || deleteData.isPending}
               onClick={() =>
                 ask({
@@ -982,8 +974,8 @@ function Data({ p }: { p: AnalyticsProperty }) {
               <Trans>Delete these days</Trans>
             </Button>
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               disabled={deleteData.isPending}
               onClick={() =>
                 ask({
@@ -1008,25 +1000,25 @@ function Data({ p }: { p: AnalyticsProperty }) {
             </p>
           )}
           <ErrorLine error={deleteData.error} />
-        </Card>
+        </SettingsGroup>
       </Section>
       <Section title={<Trans>Delete the property</Trans>}>
-        <Card tone="danger">
+        <SettingsGroup tone="danger">
           <p className="text-body text-muted-foreground">
             <Trans>
               The key stops working at once, and all visits, events and totals are deleted. This cannot be undone.
             </Trans>
           </p>
           <Button
-            variant="destructive"
-            size="sm"
+            variant="line-bad"
+            size="bar"
             className="w-fit"
             onClick={() => setRemoving(true)}
             data-testid="delete-property"
           >
             <Trans>Delete the property</Trans>
           </Button>
-        </Card>
+        </SettingsGroup>
       </Section>
       <TypeToConfirmDialog
         open={removing}
@@ -1039,7 +1031,7 @@ function Data({ p }: { p: AnalyticsProperty }) {
         pending={deleteProperty.isPending}
         error={
           mismatch ? (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               <Trans>The name does not match. Type it exactly as shown.</Trans>
             </p>
           ) : (
@@ -1082,7 +1074,7 @@ export function SettingsView() {
   }
   return (
     <div className="flex flex-col gap-5" data-testid="analytics-settings">
-      <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+      <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
         <Segmented
           value={tab}
           onChange={(v) =>

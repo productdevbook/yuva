@@ -24,16 +24,17 @@ import {
   useSetDkim,
 } from "@/features/settings/channels/email/deliverability"
 import { PageSection } from "@/features/settings/channels/sections"
-import { Card, Field, StatusTag } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, StatusTag } from "@/components/common/FormParts"
 import { ApiError, type Channel, type DeliverabilityCheck } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
 type Tone = "ok" | "warn" | "bad" | "unknown"
 
 export const icons: Record<Tone, React.ReactNode> = {
-  ok: <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />,
-  warn: <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-warning" />,
-  bad: <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-destructive" />,
+  ok: <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />,
+  warn: <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-warn" />,
+  bad: <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-bad" />,
   unknown: <CircleDashedIcon className="mt-0.5 size-4 shrink-0 text-faint" />,
 }
 
@@ -222,8 +223,9 @@ export function StateNotice({ check, address }: { check: DeliverabilityCheck; ad
     case "sent":
       return (
         <Notice
+          size="sm"
           icon={LoaderIcon}
-          className="text-small [&>svg]:animate-spin"
+          className="[&>svg]:animate-spin"
           role="status"
           data-testid="deliverability-checking"
         >
@@ -296,9 +298,8 @@ export function DeliverabilityCard({ channel }: { channel: Channel }) {
       action={
         canManage && (
           <Button
-            size="sm"
-            variant="outline"
-            className="bg-card"
+            size="bar"
+            variant="line"
             onClick={() => run.mutate()}
             disabled={run.isPending || checking || !sends}
             data-testid="deliverability-run"
@@ -316,7 +317,7 @@ export function DeliverabilityCard({ channel }: { channel: Channel }) {
       }
     >
       <div id="deliverability" className="scroll-mt-4" />
-      <Card data-testid="deliverability-card">
+      <SettingsGroup data-testid="deliverability-card">
         {check.isPending ? (
           <div className="flex flex-col gap-2">
             <Skeleton className="h-8 w-full" />
@@ -347,13 +348,13 @@ export function DeliverabilityCard({ channel }: { channel: Channel }) {
           <ErrorLine error={check.error} />
         )}
         {limited ? (
-          <p role="alert" className="text-body text-destructive" data-testid="deliverability-limited">
+          <p role="alert" className="text-body text-bad" data-testid="deliverability-limited">
             <Trans>That was the sixth check this hour. You can check again at {retry}.</Trans>
           </p>
         ) : (
           <ErrorLine error={run.error} />
         )}
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -385,7 +386,7 @@ export function DkimSection({ channel }: { channel: Channel }) {
       }
     >
       <div id="dkim" className="scroll-mt-4" />
-      <Card data-testid="dkim-card">
+      <SettingsGroup data-testid="dkim-card">
         {!dkim ? (
           canManage ? (
             <form
@@ -419,11 +420,16 @@ export function DkimSection({ channel }: { channel: Channel }) {
                     onChange={(e) => setSelector(e.target.value)}
                     aria-invalid={!validSelector || undefined}
                     dir="ltr"
-                    className="bg-background"
                     data-testid="dkim-selector"
                   />
                 </Field>
-                <Button type="submit" disabled={create.isPending || !validSelector} data-testid="dkim-create">
+                <Button
+                  size="bar"
+                  variant="ink"
+                  type="submit"
+                  disabled={create.isPending || !validSelector}
+                  data-testid="dkim-create"
+                >
                   {create.isPending && <LoaderIcon className="animate-spin" />}
                   <Trans>Create key</Trans>
                 </Button>
@@ -500,8 +506,8 @@ export function DkimSection({ channel }: { channel: Channel }) {
               <div className="flex flex-wrap items-center gap-2 border-t pt-4">
                 {relay ? null : dkim.enabled ? (
                   <Button
-                    variant="outline"
-                    size="sm"
+                    variant="line"
+                    size="bar"
                     onClick={() => toggle.mutate(false)}
                     disabled={toggle.isPending}
                     data-testid="dkim-disable"
@@ -510,7 +516,8 @@ export function DkimSection({ channel }: { channel: Channel }) {
                   </Button>
                 ) : (
                   <Button
-                    size="sm"
+                    variant="ink"
+                    size="bar"
                     onClick={() => toggle.mutate(true)}
                     disabled={toggle.isPending}
                     data-testid="dkim-enable"
@@ -520,9 +527,9 @@ export function DkimSection({ channel }: { channel: Channel }) {
                   </Button>
                 )}
                 <Button
-                  variant="ghost"
-                  size="sm"
-                  className="ms-auto text-destructive hover:text-destructive"
+                  variant="plain-bad"
+                  size="bar"
+                  className="ms-auto"
                   disabled={remove.isPending}
                   onClick={() =>
                     confirm({
@@ -548,7 +555,7 @@ export function DkimSection({ channel }: { channel: Channel }) {
             )}
           </>
         )}
-      </Card>
+      </SettingsGroup>
       {confirmDialog}
     </PageSection>
   )

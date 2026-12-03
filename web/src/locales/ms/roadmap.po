@@ -16,10 +16,6 @@ msgstr "{inboxName} tiada saluran sembang web. Tambah satu dahulu, kerana papan 
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, other {# maklum balas}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, other {# idea}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} menunggu kelulusan"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Mengira paparan halaman papan awam tanpa kuki."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Cipta papan"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Cipta papan ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Siaran semua orang diterbitkan serta-merta, kecuali siaran penulis yang 
 msgid "Feedback"
 msgstr "Maklum balas"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Daripada"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Berita baik: “{title}” telah dilancarkan. Terima kasih kerana memintanya."
@@ -203,10 +197,6 @@ msgstr "Idea"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Idea dicipta"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Idea yang diundi pelanggan anda, dengan maklum balas di sebaliknya"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Jadikan persendirian"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Jadikan persendirian ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Jadikan awam"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Jadikan awam ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nama"
 msgid "New idea"
 msgstr "Idea baharu"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Idea baharu ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Idea baharu daripada maklum balas ini"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Belum ada papan yang awam. Jadikan satu awam di Tetapan."
+msgid "No board yet"
+msgstr "Belum ada papan"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Gunakan 3 hingga 48 huruf, nombor dan tanda sempang di dalam."
 msgid "View board"
 msgstr "Lihat papan"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Keterlihatan"

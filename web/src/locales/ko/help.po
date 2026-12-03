@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, other {문서 {shown}개}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "하위 컬렉션 추가"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "주소"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "주소 및 검색"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "문서 조회수"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "문서"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "이 언어로 문서를 작성하고 게시할 수 있습니다. 방문자는 해당 언어가 있으면 자신의 언어를 봅니다."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "문서는 컬렉션 없이도 둘 수 있습니다."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "이 컬렉션의 문서"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "문의하기 전에 사람들이 읽는 글"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "변경됨"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "필터 지우기"
 
@@ -281,11 +275,8 @@ msgstr "코드 블록"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "컬렉션"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "컬렉션"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "도움말 센터를 컬렉션, 문서, 수정 이력, 카운터와 함�
 msgid "Description"
 msgstr "설명"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "상세"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "초안"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "초안을 제출했습니다. 소유자 또는 관리자가 게시할 수 있습니다."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "초안"
@@ -431,25 +425,17 @@ msgstr "모든 번역과 수정 이력, 카운터가 삭제됩니다."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "작성된 내용이 모두 게시되었습니다."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "컬렉션으로 필터"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "상태로 필터"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "서식"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "찾지 못함"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "방문자가 둘러볼 수 있도록 문서를 묶으세요. 컬렉션�
 msgid "Heading"
 msgstr "제목"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "도움말 센터"
@@ -485,7 +469,6 @@ msgstr "도움말 센터를 삭제했습니다"
 msgid "Help centers are turned off on this server."
 msgstr "이 서버에서는 도움말 센터가 꺼져 있습니다."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "도움이 됨"
@@ -542,7 +525,6 @@ msgstr "초안과 수정 이력이 삭제됩니다. 다른 언어는 유지됩�
 msgid "Keep mine"
 msgstr "내 버전 유지"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "언어"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "언어"
@@ -560,10 +543,6 @@ msgstr "언어"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "최근 {d}일"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "최근 7일"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "더 보기"
 msgid "More for {name}"
 msgstr "{name} 추가 작업"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "이동"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} 이동. 끌거나 Alt와 방향키를 누르세요."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "새 문서"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "새 문서"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "새 문서 ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "새 컬렉션"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "새 컬렉션 ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "이 기간에 읽힌 문서가 없습니다."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "아직 문서가 없습니다. 고객이 계속 묻는 첫 번째 답변을 작성해 보세요."
+msgid "No articles yet"
+msgstr "아직 문서가 없습니다"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "컬렉션 없음"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "아직 컬렉션이 없습니다. 문서는 컬렉션 없이 둘 수 있습니다."
+msgid "No collections yet"
+msgstr "아직 컬렉션이 없습니다"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "초안이 없습니다. 작성한 모든 것이 게시되었습니다."
+msgid "No drafts."
+msgstr "임시 저장본이 없습니다."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "소유자와 관리자만 할 수 있습니다."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "열기"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language} 원문"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "원문 텍스트 ({alt} C)"
+msgid "Original text"
+msgstr "원문"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "플러그"
 msgid "Preview"
 msgstr "미리보기"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "미리보기 ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "미리보기 ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "게시"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "게시 ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "열어 본 결과"
 msgid "Revisions"
 msgstr "수정 이력"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "수정 이력 ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "저장됨"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "저장 중"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "저장 중…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "검색"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "문서 검색…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "검색 공백"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "제목 검색"
 msgid "Search words"
 msgstr "검색어"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "검색했지만 결과 없음"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "검색"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "결과 없는 검색"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "선택"
+msgid "Select all"
+msgstr "모두 선택"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "전송됨"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "설정"
@@ -1020,10 +950,6 @@ msgstr "홈페이지의 이름 아래에 표시됩니다."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "문서에 방문자 언어의 번역이 없을 때 표시됩니다."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "사이트"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "사이트 링크"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "제목으로 시작하세요. 본문은 그다음에 쓰며, 게시되기 전까지 초안으로 유지됩니다."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "초안 제출"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "상태"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "초안 제출 ({publishKey})"
+msgid "Submit draft"
+msgstr "초안 제출"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "검색할 단어를 입력하세요."
 msgid "Unpublish"
 msgstr "게시 취소"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "게시 취소 ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "선택한 번역의 게시를 취소할까요?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "이 번역의 게시를 취소할까요?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "게시 안 됨"
 
@@ -1205,6 +1127,10 @@ msgstr "게시되지 않은 변경 사항"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "저장하지 않은 변경 사항"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "제목 없는 문서"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "보기"
 msgid "View site"
 msgstr "사이트 보기"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "사이트 보기 ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "조회수"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "공개 범위"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "방문자가 입력했지만 아무것도 찾지 못한 단어입니다. 각각에 대해 새 문서를 쓰는 것이 가장 빠른 해결책입니다."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "작성"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Markdown으로 답변을 작성하세요…"
+msgid "Write the article in Markdown…"
+msgstr "Markdown으로 글을 작성하세요…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "고객이 계속 묻는 질문에 대한 첫 답변을 작성하세요."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "여기에서 작성하고, Yuva가 호스팅하는 페이지에 표시되며, 채팅 위젯과 답장 상자에서 검색됩니다. 자체 사이트의 문서 페이지는 <0>Docs</0>에 있습니다."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

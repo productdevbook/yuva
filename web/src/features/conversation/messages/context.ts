@@ -51,14 +51,6 @@ export function useAuthorName(m: Message, ctx: ThreadContext) {
   return via ? t`${name} via ${via}` : name
 }
 
-export function useSenderName(m: Message, ctx: ThreadContext) {
-  const { t } = useLingui()
-  if (!m.sent_by) return null
-  const name = nameOf(m.sent_by, ctx, t)
-  const via = m.sent_by.via
-  return via ? t`${name} via ${via}` : name
-}
-
 export function timeOf(iso: string, locale: string) {
   return new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(new Date(iso))
 }

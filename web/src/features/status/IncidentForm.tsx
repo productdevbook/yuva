@@ -2,14 +2,14 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { LoaderIcon } from "lucide-react"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Field } from "@/features/settings/ui"
-import { ChoiceChips } from "@/features/status/Choice"
+import { Field } from "@/components/common/FormParts"
+import { ChipGroup } from "@/components/common/ChipGroup"
 import { NotifyCheck } from "@/features/status/NotifyCheck"
 import { useIncidentMutations, useStatusComponents } from "@/features/status/queries"
 import { COMPONENT_STATES, IMPACTS, INCIDENT_STATES, useStatusText } from "@/features/status/text"
@@ -128,7 +128,8 @@ export function IncidentForm({
   const impacts = IMPACTS.map((s) => [s, text.impact[s]] as const)
   const touchStates = COMPONENT_STATES.filter((s) => s !== "operational").map((s) => [s, text.component[s]] as const)
   return (
-    <FormCard
+    <FormPage
+      inline
       title={
         edit ? (
           <Trans>Edit details</Trans>
@@ -152,13 +153,14 @@ export function IncidentForm({
       footer={
         <>
           {edit ? (
-            <Button type="submit" disabled={!ok || pending} data-testid="status-incident-save">
+            <Button variant="ink" type="submit" disabled={!ok || pending} data-testid="status-incident-save">
               {pending && <LoaderIcon className="animate-spin" />}
               <Trans>Save</Trans>
             </Button>
           ) : (
             <>
               <Button
+                variant="ink"
                 type="button"
                 disabled={!ok || pending}
                 onClick={() => save(true)}
@@ -167,12 +169,12 @@ export function IncidentForm({
                 {pending && <LoaderIcon className="animate-spin" />}
                 <Trans>Publish now</Trans>
               </Button>
-              <Button type="submit" variant="outline" disabled={!ok || pending} data-testid="status-incident-draft">
+              <Button type="submit" variant="line" disabled={!ok || pending} data-testid="status-incident-draft">
                 <Trans>Save as draft</Trans>
               </Button>
             </>
           )}
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="line" onClick={onClose}>
             <Trans>Cancel</Trans>
           </Button>
           {askNotify && page && (
@@ -191,7 +193,7 @@ export function IncidentForm({
     >
       {showProducts && (
         <Field label={<Trans>Product</Trans>}>
-          <ChoiceChips
+          <ChipGroup
             value={chosen}
             onChange={(id) => {
               setChosen(id)
@@ -216,11 +218,11 @@ export function IncidentForm({
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={<Trans>Impact</Trans>}>
-          <ChoiceChips value={impact} onChange={setImpact} options={impacts} label={t`Impact`} />
+          <ChipGroup value={impact} onChange={setImpact} options={impacts} label={t`Impact`} />
         </Field>
         {!edit && !maintenance && (
           <Field label={<Trans>State</Trans>}>
-            <ChoiceChips value={state} onChange={setState} options={states} label={t`State`} />
+            <ChipGroup value={state} onChange={setState} options={states} label={t`State`} />
           </Field>
         )}
       </div>
@@ -278,7 +280,7 @@ export function IncidentForm({
                     <span className="truncate">{c.name}</span>
                   </Label>
                   {on && (
-                    <ChoiceChips
+                    <ChipGroup
                       value={touched[c.id]}
                       onChange={(s) => setTouched((cur) => ({ ...cur, [c.id]: s }))}
                       options={touchStates}
@@ -320,6 +322,6 @@ export function IncidentForm({
           <Trans>This page is not public yet, so visitors see nothing until you publish the page.</Trans>
         </p>
       )}
-    </FormCard>
+    </FormPage>
   )
 }

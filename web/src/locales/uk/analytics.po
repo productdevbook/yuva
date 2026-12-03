@@ -245,6 +245,7 @@ msgstr "Додати правило"
 msgid "Add a step"
 msgstr "Додати крок"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Додати сайт"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Усі цілі"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Усі сайти й застосунки"
 
@@ -586,11 +588,6 @@ msgstr "Конверсії в часі"
 msgid "Conversions per 100 visitors."
 msgstr "Конверсій на 100 відвідувачів."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Відвідувачі без cookie на ваших сайтах і в застосунках"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Скопіюйте зараз; удруге не показується. Загублені посилання можна лише відкликати й створити заново."
@@ -619,10 +616,6 @@ msgstr "Враховується як"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Країни"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Країни та міста, без зберігання жодної адреси."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Дні — у часовому поясі ресурсу. Їхні пі�
 msgid "Days waiting to be summed up"
 msgstr "Днів чекають підсумовування"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Видалити"
@@ -726,9 +722,17 @@ msgstr "Видалити експорт"
 msgid "Delete funnel"
 msgstr "Видалити воронку"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Видалити воронки"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Видалити ціль"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Видалити цілі"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Видалити ресурс"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Видалити сегмент «{0}»?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Видалити вибрані експорти (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Видалити вибрані воронки ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Видалити вибрані воронки (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Видалити вибрані цілі ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Видалити вибрані цілі (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Видалити вибрані посилання ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Видалити вибрані посилання (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Змінити посилання для спільного доступ
 msgid "Embed"
 msgstr "Вбудувати"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Вбудовування"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Введіть пароль, який вам дали разом із посиланням."
@@ -999,6 +1030,10 @@ msgstr "Сплив"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Спливає"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Спливає {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Хост"
 msgid "Host or app"
 msgstr "Хост або застосунок"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Скільки повертаються в тижні після першого візиту."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Як установити"
@@ -1305,7 +1336,6 @@ msgstr "Останні 7 днів"
 msgid "Last 90 days"
 msgstr "Останні 90 днів"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Остання подія"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "наживо"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Завантажити ще"
 
@@ -1432,10 +1460,6 @@ msgstr "Місячний ліміт"
 msgid "Months"
 msgstr "Місяці"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "переміщення"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Перемістити вниз"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Потрібен постійний ID: через нього зв'язується відвідувач."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Ніколи"
+msgid "Never expires"
+msgstr "Безстроково"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Лише зі згодою"
 msgid "Only with prop"
 msgstr "Лише з параметром"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "відкрити"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Відкрийте сторінку вашого сайту з установленим фрагментом. Індикатор стане зеленим, щойно сервер збереже перший перегляд сторінки. Браузери з Do Not Track чи Global Privacy Control нічого не надсилають, тож для перевірки скористайтеся іншим."
@@ -1927,10 +1946,6 @@ msgstr "Постійний ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Телефон"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Телефони, комп’ютери, системи та браузери."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Відкликати {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Відкликати вибрані посилання"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Відкликати вибрані посилання ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Відкликано"
 
@@ -2223,10 +2247,6 @@ msgstr "Прокручування до {pct} на {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Прокручування"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Пошук, посилання, кампанії та магазини застосунків."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Зареєструвався"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Сайти й застосунки"
 
@@ -2437,6 +2458,14 @@ msgstr "Посилання перестає працювати одразу й �
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Посилання перестає працювати наприкінці цього дня ({timezone}). Залиште порожнім, щоб воно діяло до відкликання."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Посилання одразу перестають працювати й зникають зі списку."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Посилання одразу перестають працювати й залишаються у списку."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Модуль додає клієнтський плагін і composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY перевизначає ключ під час виконання."
@@ -2465,13 +2494,17 @@ msgstr "Період поза докладними записами."
 msgid "The report could not be loaded"
 msgstr "Не вдалося завантажити звіт"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Скрипт, сповіщення, доступ і що зберігається."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Власна база сервера"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Їхні цілі залишаються."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Їхні показники теж видаляються. Це неможливо скасувати."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Джерело UTM"
 msgid "UTM term"
 msgstr "Ключове слово UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Відвідувачі з Do Not Track чи Global Privacy Control ні�
 msgid "Visits"
 msgstr "Візити"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Візити й події, що вважаються успіхом"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Візити з одним переглядом сторінки чи екрана й нічим іншим."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Сайт"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Сайт або застосунок"
@@ -2820,10 +2849,6 @@ msgstr "Тижні"
 msgid "What changed"
 msgstr "Що змінилося"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Що люди робили на вашому сайті та в застосунках."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Що впадає в око"
@@ -2840,25 +2865,9 @@ msgstr "Що експортувати"
 msgid "Where conversions come from"
 msgstr "Звідки приходять конверсії"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Де люди відпадають на шляху до мети."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Де починається й закінчується день ресурсу."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Які сторінки відвідують люди і які призводять до запитань"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Які візити закінчуються запитанням до вашої команди."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Хто тут за останні 30 хвилин."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

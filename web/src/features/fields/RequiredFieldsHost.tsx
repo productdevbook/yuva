@@ -91,7 +91,7 @@ function Missing({ request, onDone }: { request: Request; onDone: (done: boolean
               invalid={!!errors[f.key]}
             />
             {errors[f.key] && (
-              <p role="alert" className="text-small text-destructive">
+              <p role="alert" className="text-small text-bad">
                 {errors[f.key]}
               </p>
             )}
@@ -100,10 +100,16 @@ function Missing({ request, onDone }: { request: Request; onDone: (done: boolean
       })}
       <ErrorLine error={other} />
       <DialogFooter>
-        <Button type="button" variant="ghost" onClick={() => onDone(false)}>
+        <Button size="bar" type="button" variant="plain" onClick={() => onDone(false)}>
           <Trans>Cancel</Trans>
         </Button>
-        <Button type="submit" disabled={!complete || update.isPending} data-testid="required-save">
+        <Button
+          size="bar"
+          variant="ink"
+          type="submit"
+          disabled={!complete || update.isPending}
+          data-testid="required-save"
+        >
           <Trans>Save and close</Trans>
         </Button>
       </DialogFooter>
@@ -131,7 +137,7 @@ export function RequiredFieldsHost() {
   }
   return (
     <Dialog open={!!request} onOpenChange={(o) => !o && finish(false)}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-md" data-testid="required-fields">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-md" data-testid="required-fields">
         <DialogHeader>
           <DialogTitle>
             <Trans>Fill in before closing</Trans>

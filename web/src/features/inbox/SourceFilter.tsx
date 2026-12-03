@@ -21,7 +21,7 @@ import { useChannelMap } from "@/lib/workspace"
 
 export type FieldFilterValue = { key: string; value: string }
 
-export type SourceFilterValue = {
+type SourceFilterValue = {
   source?: ChannelKind
   site?: string
   broadcast?: { id: string; name: string }
@@ -90,9 +90,9 @@ export function sourceFilters(v: SourceFilterValue): ConversationFilters {
   return f
 }
 
-export type Site = { origin: string; name?: string }
+type Site = { origin: string; name?: string }
 
-export function useSites(inboxId: string): Site[] {
+function useSites(inboxId: string): Site[] {
   const docs = useDocsSites(inboxId, 90).data?.items
   const channels = useChannelMap()
   return useMemo(() => {
@@ -287,7 +287,7 @@ export function SourceFilter({
         sideOffset={6}
         className={cn(
           popupClass,
-          "max-h-[70svh] w-[280px] max-w-[calc(100vw-32px)] gap-0 overflow-y-auto rounded-xl p-1.5 ring-0 [&>[data-slot=separator]:first-child]:hidden"
+          "max-h-vh-70 w-70 max-w-viewport gap-0 overflow-y-auto rounded-xl p-1.5 ring-0 [&>[data-slot=separator]:first-child]:hidden"
         )}
         data-testid="source-filter-popup"
       >

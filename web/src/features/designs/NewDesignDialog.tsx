@@ -55,7 +55,7 @@ function Tile({
         )}
         data-testid={tpl ? "new-design-tile" : "new-design-blank"}
       >
-        <span className="relative block h-[84px] overflow-hidden rounded-md border bg-white">
+        <span className="relative block h-21 overflow-hidden rounded-md border bg-white">
           {tpl ? (
             <img
               src={tpl.preview_url}
@@ -160,7 +160,7 @@ export function NewDesignDialog({
           </DialogHeader>
           {choosing && (
             <ul
-              className="grid max-h-[min(22rem,40svh)] grid-cols-2 gap-2.5 overflow-y-auto p-0.5 sm:grid-cols-4"
+              className="grid max-h-vh-40 grid-cols-2 gap-2.5 overflow-y-auto p-0.5 sm:grid-cols-4"
               aria-label={t`Gallery`}
               data-testid="new-design-tiles"
             >
@@ -168,7 +168,7 @@ export function NewDesignDialog({
               {templates.isPending
                 ? Array.from({ length: 3 }, (_, i) => (
                     <li key={i}>
-                      <Skeleton className="h-[132px] w-full rounded-xl" />
+                      <Skeleton className="h-33 w-full rounded-xl" />
                     </li>
                   ))
                 : (templates.data ?? []).map((x) => (
@@ -238,7 +238,7 @@ export function NewDesignDialog({
                   <SelectItem value={WORKSPACE}>{t`Whole workspace`}</SelectItem>
                   {inboxes.map((i) => (
                     <SelectItem key={i.id} value={i.id}>
-                      <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-[3px]" />
+                      <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-mark" />
                       {i.name}
                     </SelectItem>
                   ))}
@@ -251,10 +251,10 @@ export function NewDesignDialog({
           )}
           <ErrorLine error={create.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!name.trim() || create.isPending} data-testid="create-design">
+            <Button variant="ink" type="submit" disabled={!name.trim() || create.isPending} data-testid="create-design">
               {create.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Create and edit</Trans>
             </Button>

@@ -32,19 +32,11 @@ export const INCIDENT_STATES: StatusIncidentState[] = ["investigating", "identif
 export const MAINTENANCE_STATES: StatusIncidentState[] = ["scheduled", "in_progress", "completed"]
 
 const stateColor: Record<StatusComponentStateValue, string> = {
-  operational: "bg-success",
-  degraded: "bg-warning",
-  partial_outage: "bg-warning",
-  major_outage: "bg-destructive",
-  maintenance: "bg-blue-600 dark:bg-blue-400",
-}
-
-export const STATE_TONE: Record<StatusComponentStateValue, string> = {
-  operational: "text-success",
-  degraded: "text-warning",
-  partial_outage: "text-warning",
-  major_outage: "text-destructive",
-  maintenance: "text-blue-600 dark:text-blue-400",
+  operational: "bg-ok",
+  degraded: "bg-warn",
+  partial_outage: "bg-warn",
+  major_outage: "bg-bad",
+  maintenance: "bg-info",
 }
 
 export function StateDot({ state, className }: { state: StatusComponentStateValue; className?: string }) {

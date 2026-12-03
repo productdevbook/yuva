@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { MemberSelect } from "@/components/common/MemberSelect"
 import { RadioChoices } from "@/components/common/RadioChoices"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { useSession } from "@/lib/session"
 import { useMembers } from "@/lib/workspace"
 

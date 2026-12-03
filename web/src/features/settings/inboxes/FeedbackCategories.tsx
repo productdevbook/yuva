@@ -7,12 +7,12 @@ import { CATEGORY_ICONS, CategoryIcon, categoryTone } from "@/components/common/
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Block, ChoiceSelect } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect } from "@/components/common/FormParts"
 import type { InboxFeedbackCategory } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
-export const MAX_CATEGORIES = 20
-export const CATEGORY_KEY = /^[a-z][a-z0-9_]{0,31}$/
+const MAX_CATEGORIES = 20
 const NAME_MAX = 60
 
 function languageName(tag: string, locale: string) {
@@ -74,7 +74,7 @@ function IconPicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Button type="button" variant="outline" size="icon-sm" className="rounded-lg" />}
+        render={<Button type="button" variant="line" size="icon-bar" />}
         disabled={disabled}
         aria-label={label}
         title={label}
@@ -88,8 +88,7 @@ function IconPicker({
               key={name}
               type="button"
               variant={name === value ? "secondary" : "ghost"}
-              size="icon-sm"
-              className="rounded-lg"
+              size="icon-bar"
               aria-pressed={name === value}
               title={name}
               aria-label={name}
@@ -168,7 +167,7 @@ export function FeedbackCategoriesBlock({
   }
 
   return (
-    <Block
+    <SettingsGroup
       title={<Trans>Feedback categories</Trans>}
       description={<Trans>What people can pick when they send feedback from your apps and pages</Trans>}
       testId="feedback-categories-block"
@@ -187,8 +186,8 @@ export function FeedbackCategoriesBlock({
             )}
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               disabled={list.length >= MAX_CATEGORIES}
               onClick={add}
               data-testid="category-add"
@@ -206,7 +205,7 @@ export function FeedbackCategoriesBlock({
           return (
             <li
               key={i}
-              className="flex items-start gap-3 border-b px-[18px] py-3 phone:flex-wrap"
+              className="flex items-start gap-3 border-b px-4.5 py-3 phone:flex-wrap"
               data-testid="category-row"
               data-category={c.key}
             >
@@ -218,13 +217,14 @@ export function FeedbackCategoriesBlock({
                       {languageName(lang, i18n.locale)}
                     </span>
                     <Input
+                      size="sm"
                       value={c.names[lang] ?? ""}
                       maxLength={NAME_MAX}
                       disabled={locked}
                       aria-label={`${languageName(lang, i18n.locale)}: ${c.key}`}
                       aria-invalid={(lang === locale && !c.names[lang]?.trim()) || undefined}
                       onChange={(e) => rename(i, lang, e.target.value)}
-                      className="h-8 max-w-64 rounded-lg bg-background"
+                      className="max-w-64"
                       data-testid={`category-name-${lang}`}
                     />
                   </div>
@@ -235,7 +235,7 @@ export function FeedbackCategoriesBlock({
                 <div className="flex shrink-0 items-center gap-0.5">
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="plain"
                     size="icon-xs"
                     disabled={i === 0}
                     onClick={() => move(i, -1)}
@@ -245,7 +245,7 @@ export function FeedbackCategoriesBlock({
                   </Button>
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="plain"
                     size="icon-xs"
                     disabled={i === list.length - 1}
                     onClick={() => move(i, 1)}
@@ -255,7 +255,7 @@ export function FeedbackCategoriesBlock({
                   </Button>
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="plain"
                     size="icon-xs"
                     disabled={isOther}
                     title={isOther ? t`Other stays: removed categories move here` : undefined}
@@ -272,6 +272,6 @@ export function FeedbackCategoriesBlock({
         })}
       </ul>
       {dialog}
-    </Block>
+    </SettingsGroup>
   )
 }

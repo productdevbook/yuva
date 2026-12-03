@@ -20,19 +20,21 @@ import {
   useAssistantName,
 } from "@/features/settings/connected-apps/assistants"
 import { useGrants } from "@/features/settings/connected-apps/queries"
-import { Card, PageHeader, Row, Rows, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows, Section } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { api, unwrap, type OAuthGrant } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
-const code = "rounded-md bg-surface px-1 py-px font-mono text-[0.92em] whitespace-nowrap"
+const code = "rounded-md bg-raise px-1 py-px font-mono text-caption whitespace-nowrap"
 
 function ExternalButton({ href, children, testId }: { href: string; children: React.ReactNode; testId?: string }) {
   const external = href.startsWith("http")
   return (
     <Button
-      variant="outline"
-      size="sm"
+      variant="line"
+      size="bar"
       className="self-start"
       render={<a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} />}
       data-testid={testId}
@@ -49,12 +51,12 @@ function Steps({ children }: { children: React.ReactNode[] }) {
       {children.map((step, i) => (
         <li key={i} className="relative flex gap-3.5 pb-6 last:pb-0">
           {i < children.length - 1 && (
-            <span aria-hidden className="absolute start-[13px] top-8 bottom-1.5 w-px bg-border" />
+            <span aria-hidden className="absolute start-3.25 top-8 bottom-1.5 w-px bg-border" />
           )}
-          <span className="grid size-[27px] shrink-0 place-items-center rounded-full border bg-card text-caption font-medium text-muted-foreground tabular-nums">
+          <span className="grid size-6.75 shrink-0 place-items-center rounded-full border bg-card text-caption font-medium text-muted-foreground tabular-nums">
             {i + 1}
           </span>
-          <div className="flex min-w-0 flex-1 flex-col gap-3 pt-[3px] text-body text-foreground">{step}</div>
+          <div className="flex min-w-0 flex-1 flex-col gap-3 pt-0.75 text-body text-foreground">{step}</div>
         </li>
       ))}
     </ol>
@@ -299,7 +301,7 @@ function Status({ grants, clientName }: { grants: OAuthGrant[]; clientName: stri
   if (!latest) {
     return (
       <div
-        className="flex items-center gap-3 rounded-2xl border border-dashed px-4 py-3.5"
+        className="flex items-center gap-3 border-y border-hairline border-dashed px-4 py-3.5"
         data-testid="assistant-status"
         data-connected="false"
       >
@@ -317,11 +319,11 @@ function Status({ grants, clientName }: { grants: OAuthGrant[]; clientName: stri
   const name = latest.client.name
   return (
     <div
-      className="flex items-center gap-3 rounded-2xl border border-success/30 bg-success/6 px-4 py-3.5"
+      className="flex items-center gap-3 border-y border-hairline border-ok/30 bg-ok/6 px-4 py-3.5"
       data-testid="assistant-status"
       data-connected="true"
     >
-      <CircleCheckIcon className="size-5 shrink-0 text-success" />
+      <CircleCheckIcon className="size-5 shrink-0 text-ok" />
       <div className="min-w-0 flex-1">
         <p className="text-body font-medium">
           <Trans>{clientName} is connected</Trans>
@@ -332,7 +334,7 @@ function Status({ grants, clientName }: { grants: OAuthGrant[]; clientName: stri
           </Trans>
         </p>
       </div>
-      <Button variant="ghost" size="sm" render={<Link to="/settings/connected-apps" />}>
+      <Button variant="plain" size="bar" render={<Link to="/settings/connected-apps" />}>
         <Trans>Manage</Trans>
       </Button>
     </div>
@@ -427,14 +429,12 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
   }
   return (
     <div className="flex flex-col gap-6" data-testid="assistant-page" data-assistant={a.id}>
-      <PageHeader
+      <SettingsHeader
         back={{ to: "/settings/connected-apps", label: t`Connected apps` }}
         title={
-          <span className="flex items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-surface text-muted-foreground">
-              <Icon className="size-5" />
-            </span>
-            {name}
+          <span className="flex min-w-0 items-center gap-1.5">
+            <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+            <span className="truncate">{name}</span>
           </span>
         }
         description={descriptions[a.id]}
@@ -452,9 +452,9 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
         </Notice>
       )}
       <Section title={<Trans>Server URL</Trans>}>
-        <Card>
+        <SettingsGroup>
           <CodeLine value={url} testId="assistant-url" />
-        </Card>
+        </SettingsGroup>
       </Section>
       <Section
         title={<Trans>Steps</Trans>}
@@ -471,9 +471,9 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
           </a>
         }
       >
-        <Card>
+        <SettingsGroup>
           <Steps>{[...steps, ...consent]}</Steps>
-        </Card>
+        </SettingsGroup>
       </Section>
       <Section
         title={<Trans>Suggested scopes</Trans>}
@@ -484,7 +484,7 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
           </Trans>
         }
       >
-        <Card flush>
+        <SettingsGroup flush>
           <Rows>
             {SUGGESTED_SCOPES.map((s) => (
               <Row key={s} className="min-h-0 py-2.5" data-testid="assistant-scope">
@@ -493,7 +493,7 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
               </Row>
             ))}
           </Rows>
-        </Card>
+        </SettingsGroup>
       </Section>
       <SendingNote />
     </div>

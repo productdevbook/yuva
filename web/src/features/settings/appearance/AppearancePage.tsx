@@ -1,6 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { Card, ChoiceSelect, PageHeader, Rows, Section, SettingRow } from "@/features/settings/ui"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Rows, Section } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { setEmailView, useEmailView, type EmailView } from "@/lib/emailView"
 import { setTheme, useTheme, type Theme } from "@/lib/theme"
 
@@ -10,11 +12,15 @@ export function AppearancePage() {
   const emailView = useEmailView()
   return (
     <>
-      <PageHeader title={<Trans>Appearance</Trans>} />
+      <SettingsHeader title={<Trans>Appearance</Trans>} />
       <Section description={<Trans>These choices are kept on this device only.</Trans>}>
-        <Card flush>
+        <SettingsGroup flush>
           <Rows>
-            <SettingRow title={<Trans>Theme</Trans>} hint={<Trans>System follows your device</Trans>} htmlFor="theme">
+            <SettingsRow
+              title={<Trans>Theme</Trans>}
+              description={<Trans>System follows your device</Trans>}
+              htmlFor="theme"
+            >
               <ChoiceSelect<Theme>
                 id="theme"
                 label={t`Theme`}
@@ -26,10 +32,10 @@ export function AppearancePage() {
                   ["dark", t`Dark`],
                 ]}
               />
-            </SettingRow>
-            <SettingRow
+            </SettingsRow>
+            <SettingsRow
               title={<Trans>E-mail view</Trans>}
-              hint={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
+              description={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
               htmlFor="email-view"
             >
               <ChoiceSelect<EmailView>
@@ -42,9 +48,9 @@ export function AppearancePage() {
                   ["reading", t`Reading`],
                 ]}
               />
-            </SettingRow>
+            </SettingsRow>
           </Rows>
-        </Card>
+        </SettingsGroup>
       </Section>
     </>
   )

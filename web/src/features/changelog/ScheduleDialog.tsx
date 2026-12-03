@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { utcLine } from "@/lib/zones"
 import { ErrorLine, toLocalInput } from "@/features/changelog/text"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 
 const MAX_AHEAD_MS = 365 * 86400_000
 
@@ -85,10 +85,10 @@ export function ScheduleDialog({
           </Field>
           <ErrorLine error={error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid || pending} data-testid="schedule-entry-confirm">
+            <Button variant="ink" type="submit" disabled={!valid || pending} data-testid="schedule-entry-confirm">
               {pending && <LoaderIcon className="animate-spin" />}
               <Trans>Schedule</Trans>
             </Button>

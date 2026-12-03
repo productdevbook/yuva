@@ -245,6 +245,7 @@ msgstr "Dodaj pravilo"
 msgid "Add a step"
 msgstr "Dodaj korak"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Dodaj spletno mesto"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Vsi cilji"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Vsa spletna mesta in aplikacije"
 
@@ -586,11 +588,6 @@ msgstr "Konverzije skozi čas"
 msgid "Conversions per 100 visitors."
 msgstr "Konverzije na 100 obiskovalcev."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Obiskovalci brez piškotkov na tvojih spletnih mestih in v aplikacijah"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Kopirajte ga zdaj; ne bo več prikazan. Izgubljene povezave je mogoče samo preklicati in narediti znova."
@@ -619,10 +616,6 @@ msgstr "Prešteto kot"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Države"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Države in mesta, brez shranjevanja kakršnega koli naslova."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Dnevi so v časovnem pasu lastnosti. Njihove vsote se znova preštejejo 
 msgid "Days waiting to be summed up"
 msgstr "Dnevi, ki čakajo na seštevanje"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Izbriši"
@@ -726,9 +722,17 @@ msgstr "Izbriši izvoz"
 msgid "Delete funnel"
 msgstr "Izbriši lijak"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Izbriši lijake"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Izbriši cilj"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Izbriši cilje"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Izbriši lastnost"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Izbrisati segment »{0}«?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Izbriši izbrane izvoze (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Želite izbrisati izbrane lijake ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Izbriši izbrane lijake (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Želite izbrisati izbrane cilje ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Izbriši izbrane cilje (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Želite izbrisati izbrane povezave ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Izbriši izbrane povezave (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Uredi povezavo za skupno rabo"
 msgid "Embed"
 msgstr "Vdelaj"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Vdelave"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Vnesite geslo, ki ste ga dobili s povezavo."
@@ -999,6 +1030,10 @@ msgstr "Poteklo"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Poteče"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Poteče {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Gostitelj"
 msgid "Host or app"
 msgstr "Gostitelj ali aplikacija"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Koliko se jih vrne v tednih po prvem obisku."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Kako namestiti"
@@ -1305,7 +1336,6 @@ msgstr "Zadnjih 7 dni"
 msgid "Last 90 days"
 msgstr "Zadnjih 90 dni"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Zadnji dogodek"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "v živo"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Naloži več"
 
@@ -1432,10 +1460,6 @@ msgstr "Mesečna omejitev"
 msgid "Months"
 msgstr "Meseci"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "premikanje"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Premakni navzdol"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Potrebuje trajni ID: obiskovalec se poveže prek njega."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Nikoli"
+msgid "Never expires"
+msgstr "Nikoli ne poteče"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Samo s soglasjem"
 msgid "Only with prop"
 msgstr "Samo s propom"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "odpri"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Odprite stran svojega spletnega mesta z delčkom kode na mestu. To postane zeleno, takoj ko strežnik shrani prvi ogled strani. Brskalniki z Do Not Track ali Global Privacy Control ne pošljejo ničesar, zato za preizkus uporabite drugega."
@@ -1927,10 +1946,6 @@ msgstr "Trajni ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Telefon"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Telefoni, računalniki, sistemi in brskalniki."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Preklicati {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Prekliči izbrane povezave"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Želite preklicati izbrane povezave ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Preklicano"
 
@@ -2223,10 +2247,6 @@ msgstr "Pomaknjeno do {pct} na {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Pomiki"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Iskanje, povezave, kampanje in trgovine z aplikacijami."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Registriral(a) se je"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Spletna mesta in aplikacije"
 
@@ -2437,6 +2458,14 @@ msgstr "Povezava takoj preneha delovati in ostane na seznamu."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Povezava preneha delovati ob koncu tega dne v {timezone}. Pustite prazno, da velja do preklica."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Povezave takoj prenehajo delovati in izginejo s seznama."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Povezave takoj prenehajo delovati in ostanejo na seznamu."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Modul doda vtičnik odjemalca in composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY med izvajanjem preglasi ključ."
@@ -2465,13 +2494,17 @@ msgstr "Obdobje je zunaj podrobnih zapisov."
 msgid "The report could not be loaded"
 msgstr "Poročila ni bilo mogoče naložiti"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Skripta, opozorila, deljenje in kaj se hrani."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Lastna zbirka podatkov strežnika"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Njihovi cilji ostanejo."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Izbrišejo se tudi njihove številke. Tega ni mogoče razveljaviti."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Vir UTM"
 msgid "UTM term"
 msgstr "Izraz UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Obiskovalci z Do Not Track ali Global Privacy Control ne pošljejo niče
 msgid "Visits"
 msgstr "Obiski"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Obiski in dogodki, ki štejejo za uspeh"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Obiski z enim ogledom strani ali zaslona in ničemer drugim."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Spletno mesto"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Spletno mesto ali aplikacija"
@@ -2820,10 +2849,6 @@ msgstr "Tedni"
 msgid "What changed"
 msgstr "Kaj se je spremenilo"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Kaj so ljudje počeli na vašem spletnem mestu in v aplikacijah."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Kaj izstopa"
@@ -2840,25 +2865,9 @@ msgstr "Kaj izvoziti"
 msgid "Where conversions come from"
 msgstr "Od kod prihajajo konverzije"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Kje ljudje odpadejo na poti do cilja."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Kje se dan lastnosti začne in konča."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Katere strani ljudje obiščejo in katere vodijo do vprašanj"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Kateri obiski se končajo z vprašanjem vaši ekipi."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Kdo je tukaj v zadnjih 30 minutah."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

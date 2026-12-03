@@ -165,7 +165,7 @@ export function OperatorList({ s }: { s: ReturnType<typeof useOperatorSuggest> }
     <ul
       id={s.listId}
       role="listbox"
-      className="absolute inset-x-3 top-full z-30 mt-0.5 overflow-hidden rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-[0_16px_40px_rgb(0_0_0/0.14)]"
+      className="absolute inset-x-3 top-full z-30 mt-0.5 overflow-hidden rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-menu"
       data-testid="operator-suggestions"
     >
       {s.items.map((it, i) => (
@@ -225,7 +225,7 @@ export function OperatorHelp() {
         <CircleHelpIcon />
       </InputGroupButton>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-xl" data-testid="operator-help-sheet">
+        <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="operator-help-sheet">
           <DialogHeader>
             <DialogTitle>
               <Trans>Search operators</Trans>

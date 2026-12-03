@@ -4,15 +4,18 @@ import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { CodeLine, ErrorLine, SecretDialog, toast, useConfirm } from "@/components/common"
-import { FormCard } from "@/components/common/FormCard"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { FormPage } from "@/components/common/FormPage"
+import { EmptyView } from "@/components/common/EmptyView"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { PROVIDERS, providerName } from "@/features/issues/providers"
 import { useIssueIntegrationMutations, useIssueIntegrations } from "@/features/issues/queries"
-import { Card, ChoiceSelect, Field, PageHeader, Pill, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { ChoiceSelect, Field, Section } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import type { IssueIntegration, IssueProvider } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
@@ -45,7 +48,8 @@ function ConnectForm({ onClose, onSecret }: { onClose: () => void; onSecret: (r:
       }
     )
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Connect a tracker</Trans>}
       description={
         <Trans>
@@ -135,7 +139,7 @@ function ConnectForm({ onClose, onSecret }: { onClose: () => void; onSecret: (r:
       <Field label={<Trans>Name</Trans>} htmlFor="tracker-name" hint={<Trans>Shown to your team. Optional.</Trans>}>
         <Input id="tracker-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }
 
@@ -191,7 +195,7 @@ function SaveField({
             placeholder={placeholder}
             data-testid={testId}
           />
-          <Button type="submit" variant="outline" disabled={disabled || pending}>
+          <Button size="bar" type="submit" variant="line" disabled={disabled || pending}>
             {action}
           </Button>
         </div>
@@ -217,9 +221,9 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
   const name = i.name
   const failedAt = i.last_error_at ? formatDateTime(i.last_error_at, i18n.locale) : ""
   return (
-    <Card data-testid="tracker-card" data-provider={i.provider}>
+    <SettingsGroup data-testid="tracker-card" data-provider={i.provider}>
       <div className="flex flex-wrap items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-surface text-muted-foreground">
+        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-raise text-muted-foreground">
           <CircleDotIcon className="size-4" />
         </span>
         <div className="flex min-w-0 flex-1 basis-48 flex-col">
@@ -239,9 +243,8 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
           </Pill>
         )}
         <Button
-          variant="outline"
-          size="sm"
-          className="text-destructive"
+          variant="line-bad"
+          size="bar"
           disabled={disconnect.isPending}
           data-testid="tracker-disconnect"
           onClick={() =>
@@ -261,7 +264,7 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
         </Button>
       </div>
       {i.last_error && (
-        <p className="text-small text-destructive" role="alert">
+        <p className="text-small text-bad" role="alert">
           {i.last_error}
           {failedAt && ` · ${failedAt}`}
         </p>
@@ -301,7 +304,7 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
         testId="tracker-new-token"
         action={<Trans>Replace</Trans>}
       />
-      <div className="flex flex-col gap-2 rounded-xl border bg-surface p-3.5">
+      <div className="flex flex-col gap-2 border-y border-hairline py-3.5">
         <h3 className="text-body font-medium">
           <Trans>Webhook</Trans>
         </h3>
@@ -331,8 +334,8 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
               )}
             </p>
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               disabled={rotate.isPending}
               data-testid="tracker-rotate"
               onClick={() =>
@@ -383,7 +386,7 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
         <ErrorLine error={rotate.error} className="text-small" />
       </div>
       {confirmDialog}
-    </Card>
+    </SettingsGroup>
   )
 }
 
@@ -397,8 +400,7 @@ export function IssueTrackersPage() {
   const revealName = reveal?.integration.name
   return (
     <>
-      <PageHeader
-        back={false}
+      <SettingsHeader
         title={<Trans>Issue trackers</Trans>}
         description={
           <Trans>
@@ -406,8 +408,14 @@ export function IssueTrackersPage() {
             where their feedback stands.
           </Trans>
         }
-        action={
-          <Button onClick={() => setConnecting(true)} disabled={connecting} data-testid="tracker-connect-open">
+        actions={
+          <Button
+            size="bar"
+            variant="ink"
+            onClick={() => setConnecting(true)}
+            disabled={connecting}
+            data-testid="tracker-connect-open"
+          >
             <PlusIcon />
             <Trans>Connect a tracker</Trans>
           </Button>
@@ -418,9 +426,12 @@ export function IssueTrackersPage() {
         {list.isPending ? (
           <Skeleton className="h-40 w-full rounded-xl" />
         ) : items.length === 0 ? (
-          <EmptyBox icon={CircleDotIcon} title={<Trans>No tracker connected</Trans>} testId="tracker-empty">
-            <Trans>Connect GitHub or Linear to create and link issues from feedback and ideas.</Trans>
-          </EmptyBox>
+          <EmptyView
+            icon={<CircleDotIcon aria-hidden className="size-6 text-faint" />}
+            title={<Trans>No tracker connected</Trans>}
+            text={<Trans>Connect GitHub or Linear to create and link issues from feedback and ideas.</Trans>}
+            testId="tracker-empty"
+          />
         ) : (
           <div className="flex flex-col gap-4">
             {items.map((i) => (

@@ -14,6 +14,7 @@ import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { formatDate } from "@/components/common/text"
+import type { ActiveFilter } from "@/components/shell/FilterChips"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import {
@@ -33,7 +34,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useDeleteSegment, useSaveSegment, useSegments } from "@/features/analytics/queries"
 import { OPS, PERIODS, sameFilters, todayIso, useView, type FilterOp, type Period } from "@/features/analytics/state"
 import { flag, useAnalyticsText, valueText, type AnalyticsText } from "@/features/analytics/text"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { ApiError, type AnalyticsFilter, type AnalyticsSegment } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
@@ -86,10 +87,10 @@ function RangeDialog({
             </div>
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="line" onClick={() => onOpenChange(false)}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid}>
+            <Button variant="ink" type="submit" disabled={!valid}>
               <Trans>Show</Trans>
             </Button>
           </DialogFooter>
@@ -214,7 +215,7 @@ function filterName(text: AnalyticsText, f: AnalyticsFilter) {
   return f.dimension === "prop" && f.prop ? f.prop : text.dimension[f.dimension]
 }
 
-export function filterLabel(text: AnalyticsText, f: AnalyticsFilter, locale: string) {
+function filterLabel(text: AnalyticsText, f: AnalyticsFilter, locale: string) {
   return `${filterName(text, f)} ${text.op[f.op]} ${valueText(text, f.dimension, f.values[0] ?? "", locale)}`
 }
 
@@ -227,7 +228,7 @@ function FilterChip({ f, i }: { f: AnalyticsFilter; i: number }) {
   const label = filterLabel(text, f, i18n.locale)
   return (
     <li
-      className="flex h-[30px] shrink-0 items-center rounded-lg border border-brand/30 bg-brand-wash ps-1 text-small"
+      className="flex h-7.5 shrink-0 items-center rounded-lg border border-brand/30 bg-brand-wash ps-1 text-small"
       data-testid="analytics-filter"
     >
       <DropdownMenu>
@@ -262,13 +263,36 @@ function FilterChip({ f, i }: { f: AnalyticsFilter; i: number }) {
       <button
         type="button"
         onClick={() => removeFilter(i)}
-        className="grid size-[22px] place-items-center rounded-md text-faint outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="grid size-5.5 place-items-center rounded-md text-faint outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={t`Remove filter: ${label}`}
       >
         <XIcon className="size-3.5" />
       </button>
     </li>
   )
+}
+
+export function useFilterChips(): ActiveFilter[] {
+  const { i18n } = useLingui()
+  const text = useAnalyticsText()
+  const { view, setFilter, removeFilter } = useView()
+  return view.filters.map((f, i) => {
+    const value = f.values[0] ?? ""
+    const shown = valueText(text, f.dimension, value, i18n.locale)
+    return {
+      key: `${f.dimension}${i}`,
+      label: filterName(text, f),
+      value: f.dimension === "country" ? `${flag(value)} ${shown}` : shown,
+      op: {
+        value: f.op,
+        label: text.op[f.op],
+        options: OPS.map((op) => ({ value: op, label: text.op[op] })),
+        onChange: (op) => setFilter(i, { ...f, op: op as FilterOp }),
+      },
+      testId: "analytics-filter",
+      onRemove: () => removeFilter(i),
+    }
+  })
 }
 
 export function FilterBar() {
@@ -284,8 +308,8 @@ export function FilterBar() {
       </ul>
       {view.filters.length > 1 && (
         <Button
-          variant="ghost"
-          size="sm"
+          variant="plain"
+          size="bar"
           className="shrink-0"
           onClick={clearFilters}
           data-testid="analytics-clear-filters"
@@ -364,10 +388,10 @@ function SegmentDialog({
           )}
           {!taken && <ErrorLine error={save.error} />}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!name.trim() || save.isPending} data-testid="segment-save">
+            <Button variant="ink" type="submit" disabled={!name.trim() || save.isPending} data-testid="segment-save">
               <Trans>Save</Trans>
             </Button>
           </DialogFooter>
@@ -398,7 +422,7 @@ export function SegmentPicker({ propertyId, className }: { propertyId: string; c
       <DropdownMenu>
         <DropdownMenuTrigger
           className={cn(
-            "flex h-[30px] max-w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-background ps-3 pe-2.5 text-body whitespace-nowrap transition-colors outline-none hover:border-faint focus-visible:ring-2 focus-visible:ring-ring",
+            "flex h-7.5 max-w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-background ps-3 pe-2.5 text-body whitespace-nowrap transition-colors outline-none hover:border-faint focus-visible:ring-2 focus-visible:ring-ring",
             className
           )}
           aria-label={t`Segment`}
@@ -409,7 +433,7 @@ export function SegmentPicker({ propertyId, className }: { propertyId: string; c
           {changed && <span className="shrink-0 text-caption text-faint">{t`changed`}</span>}
           <ChevronsUpDownIcon className="size-3.5 shrink-0 text-faint" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-72 max-w-[calc(100vw-32px)]">
+        <DropdownMenuContent className="w-72 max-w-viewport">
           {items.length > 0 && (
             <DropdownMenuGroup>
               <DropdownMenuLabel>

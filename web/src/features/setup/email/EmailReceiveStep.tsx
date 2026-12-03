@@ -27,14 +27,14 @@ function Forward({ channel }: { channel: Channel }) {
       </p>
       <div className="flex min-w-0 items-center gap-2">
         <code
-          className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption [overflow-wrap:anywhere]"
+          className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption [overflow-wrap:anywhere]"
           data-testid="setup-forwarding-address"
         >
           {softBreaks(channel.forwarding_address ?? "")}
         </code>
         <CopyButton value={channel.forwarding_address ?? ""} />
       </div>
-      <Notice tone="warning" className="text-small">
+      <Notice size="sm" tone="warning">
         <Trans>Never forward to {own} itself: the mail would loop.</Trans>
       </Notice>
     </div>

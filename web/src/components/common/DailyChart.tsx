@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/chart"
 import { cn } from "@/lib/utils"
 
-export type DayRow = { day: string } & Record<string, number | string>
+type DayRow = { day: string } & Record<string, number | string>
 
 export function zeroFill<T extends { day: string }>(rows: T[], days: number, empty: Omit<T, "day">): T[] {
   const byDay = new Map(rows.map((r) => [r.day, r]))

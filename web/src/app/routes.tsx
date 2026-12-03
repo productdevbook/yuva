@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router"
 
 import { Gate } from "@/app/Gate"
-import { Layout } from "@/app/Layout"
+import { AppFrame } from "@/components/shell/AppFrame"
 import { AccountPage } from "@/features/account/AccountPage"
 import { ConnectPage } from "@/features/account/ConnectPage"
 import { NewWorkspacePage } from "@/features/auth/CreateWorkspace"
@@ -12,9 +12,7 @@ import { BroadcastRoute } from "@/features/broadcasts/BroadcastRoute"
 import { TriggeredHome } from "@/features/broadcasts/TriggeredHome"
 import { ListPage, ListsHome } from "@/features/broadcasts/ListPage"
 import { ContactPage } from "@/features/contact/ContactPage"
-import { ContactsPage } from "@/features/contact/ContactsPage"
 import { DocsPage } from "@/features/docs/DocsPage"
-import { HomePage } from "@/features/home/HomePage"
 import { ChatsPage } from "@/features/inbox/ChatsPage"
 import { MailFiltersPage } from "@/features/mail/MailFiltersPage"
 import { MailPage } from "@/features/mail/MailPage"
@@ -42,7 +40,6 @@ import { MacrosPage } from "@/features/settings/macros/MacrosPage"
 import { FieldsPage } from "@/features/settings/fields/FieldsPage"
 import { AutomationPage } from "@/features/settings/automation/AutomationPage"
 import { SlaPage } from "@/features/settings/sla/SlaPage"
-import { TeamsPage } from "@/features/settings/teams/TeamsPage"
 import { NotificationsPage } from "@/features/settings/notifications/NotificationsPage"
 import { ProfilePage } from "@/features/settings/profile/ProfilePage"
 import { AddressesPage } from "@/features/settings/addresses/AddressesPage"
@@ -88,9 +85,9 @@ function Loading() {
 }
 
 function IndexPage() {
-  const { canManage, mailFirst } = useSession()
+  const { apart, mailFirst } = useSession()
   if (mailFirst) return <Navigate to="/mail" replace />
-  return canManage ? <HomePage /> : <ChatsPage />
+  return apart ? <Navigate to="/conversations" replace /> : <ChatsPage />
 }
 
 export function AppRoutes() {
@@ -155,9 +152,8 @@ export function AppRoutes() {
             </Suspense>
           }
         />
-        <Route element={<Layout />}>
+        <Route element={<AppFrame />}>
           <Route index element={<IndexPage />} />
-          <Route path="home" element={<HomePage />} />
           <Route path="migrations/new" element={<NewMigrationPage />} />
           <Route path="migrations/:migrationId" element={<MigrationPage />} />
           <Route path="migrations/:migrationId/:step" element={<MigrationPage />} />
@@ -172,10 +168,11 @@ export function AppRoutes() {
           <Route path="assistants" element={<ChatsPage />} />
           <Route path="feedback" element={<ChatsPage section="feedback" />} />
           <Route path="feedback/:conversationId" element={<ChatsPage section="feedback" />} />
-          <Route path="contacts" element={<ContactsPage />} />
+          <Route path="contacts" element={<ContactPage />} />
           <Route path="contacts/:contactId" element={<ContactPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="team/invites" element={<TeamPage tab="invites" />} />
+          <Route path="team/teams" element={<TeamPage tab="teams" />} />
           <Route path="team/:memberId" element={<TeamPage />} />
           <Route path="reports" element={<ReportsPane />}>
             <Route index element={<Navigate to="today" replace />} />
@@ -295,7 +292,7 @@ export function AppRoutes() {
               </Suspense>
             }
           />
-          <Route path="settings/teams" element={<TeamsPage />} />
+          <Route path="settings/teams" element={<Navigate to="/team/teams" replace />} />
           <Route path="settings">
             <Route index element={<SettingsHome />} />
             <Route element={<SettingsPane />}>

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { blankCondition, type CondDraft } from "@/features/settings/automation/draft"
 import { MAIL_FIELDS, OPERATORS, operatorShape, useAutomationText } from "@/features/settings/automation/text"
-import { ChoiceSelect } from "@/features/settings/ui"
+import { ChoiceSelect } from "@/components/common/FormParts"
 import type { AutomationConditionField, ChannelKind, ConversationStatus, Priority } from "@/lib/api"
 import { useCustomFields, useLabels, useTeams } from "@/lib/workspace"
 
@@ -66,7 +66,7 @@ export function ConditionRow({
   const keyOptions = fields.map((f) => [f.key, f.name] as const)
   if (c.field === "custom_field" && c.key && !fields.some((f) => f.key === c.key)) keyOptions.push([c.key, c.key])
   return (
-    <li className="flex flex-col gap-2.5 rounded-xl border p-3" data-testid="automation-condition">
+    <li className="flex flex-col gap-2.5 border-y border-hairline py-3" data-testid="automation-condition">
       <div className="flex flex-wrap items-center gap-2">
         <ChoiceSelect<AutomationConditionField>
           value={c.field}
@@ -104,7 +104,7 @@ export function ConditionRow({
             className="w-40"
           />
         )}
-        <Button variant="ghost" size="icon-sm" className="ms-auto" aria-label={t`Remove condition`} onClick={onRemove}>
+        <Button variant="plain" size="icon-bar" className="ms-auto" aria-label={t`Remove condition`} onClick={onRemove}>
           <XIcon />
         </Button>
       </div>

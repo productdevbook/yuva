@@ -20,7 +20,14 @@ import { Textarea } from "@/components/ui/textarea"
 import { splitLines } from "@/features/analytics/NewProperty"
 import { useCreateShare, useShareActions, useShares } from "@/features/analytics/queries"
 import { useAnalyticsText } from "@/features/analytics/text"
-import { Card, EmptyRow, Field, Row, Rows, Section, StatusTag } from "@/features/settings/ui"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { ToneChip } from "@/components/common/ToneChip"
+import { useSelection } from "@/hooks/use-selection"
+import { Field, Section } from "@/components/common/FormParts"
 import { useNow } from "@/hooks/use-now"
 import {
   ApiError,
@@ -74,7 +81,7 @@ function zoneParts(ms: number, tz: string) {
   return { y: get("year"), m: get("month"), d: get("day"), h: +get("hour"), min: +get("minute"), s: +get("second") }
 }
 
-export function dayIn(ms: number, tz: string) {
+function dayIn(ms: number, tz: string) {
   const p = zoneParts(ms, tz)
   return `${p.y}-${p.m}-${p.d}`
 }
@@ -84,7 +91,7 @@ function offsetAt(ms: number, tz: string) {
   return Date.UTC(+p.y, +p.m - 1, +p.d, p.h, p.min, p.s) - Math.floor(ms / 1000) * 1000
 }
 
-export function endOfDayIn(day: string, tz: string) {
+function endOfDayIn(day: string, tz: string) {
   const wall = Date.parse(`${day}T23:59:59Z`)
   const first = wall - offsetAt(wall, tz)
   return new Date(wall - offsetAt(first, tz)).toISOString()
@@ -203,7 +210,7 @@ function ShareDialog({
               ))}
             </div>
             {views.length === 0 && (
-              <p role="alert" className="text-small text-destructive">
+              <p role="alert" className="text-small text-bad">
                 <Trans>Pick at least one view.</Trans>
               </p>
             )}
@@ -272,24 +279,24 @@ function ShareDialog({
                 data-testid="share-expires"
               />
               {expires && (
-                <Button type="button" variant="ghost" size="sm" onClick={() => setExpires("")}>
+                <Button type="button" variant="plain" size="bar" onClick={() => setExpires("")}>
                   <Trans>Clear</Trans>
                 </Button>
               )}
             </div>
           </Field>
           {limit ? (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               <Trans>A property can have at most 50 share links. Delete one first.</Trans>
             </p>
           ) : (
             <ErrorLine error={save.error} />
           )}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid || save.isPending} data-testid="share-save">
+            <Button variant="ink" type="submit" disabled={!valid || save.isPending} data-testid="share-save">
               {share ? <Trans>Save</Trans> : <Trans>Make link</Trans>}
             </Button>
           </DialogFooter>
@@ -334,7 +341,7 @@ function CreatedDialog({ created, onClose }: { created: AnalyticsShareCreated; o
           </div>
         )}
         <DialogFooter>
-          <Button onClick={onClose}>
+          <Button variant="ink" onClick={onClose}>
             <Trans>I saved it</Trans>
           </Button>
         </DialogFooter>
@@ -347,6 +354,7 @@ function ShareRow({
   s,
   timezone,
   now,
+  check,
   onEdit,
   onRevoke,
   onDelete,
@@ -354,6 +362,7 @@ function ShareRow({
   s: AnalyticsShare
   timezone: string
   now: number
+  check?: RowCheck
   onEdit?: () => void
   onRevoke?: () => void
   onDelete?: () => void
@@ -368,51 +377,52 @@ function ShareRow({
   const expires = s.expires_at ? formatInZone(s.expires_at, i18n.locale, timezone) : null
   const expired = !s.revoked_at && !!s.expires_at && Date.parse(s.expires_at) <= now
   const status = s.revoked_at ? (
-    <StatusTag data-testid="share-status">
+    <ToneChip testId="share-status">
       <Trans>Revoked</Trans>
-    </StatusTag>
+    </ToneChip>
   ) : s.active && !expired ? (
-    <StatusTag tone="success" data-testid="share-status">
+    <ToneChip tone="ok" testId="share-status">
       <Trans>Active</Trans>
-    </StatusTag>
+    </ToneChip>
   ) : (
-    <StatusTag tone="warning" data-testid="share-status">
+    <ToneChip tone="warn" testId="share-status">
       <Trans>Expired</Trans>
-    </StatusTag>
+    </ToneChip>
   )
   return (
-    <Row className={cn("items-start", !s.active && "opacity-70")} data-testid="share-row">
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-          <p className="min-w-0 text-body font-medium break-words">
-            {s.name} <code className="font-mono text-caption font-normal text-faint">{s.token_prefix}…</code>
-          </p>
-          {status}
+    <ListRow
+      variant="two-line"
+      testId="share-row"
+      check={check}
+      dim={!s.active}
+      className={cn(!s.active && "opacity-70")}
+      sender={
+        <>
+          {s.name} <code className="font-mono text-caption font-normal text-faint">{s.token_prefix}…</code>
+        </>
+      }
+      labels={
+        <>
           {s.has_password && (
             <LockIcon className="size-3.5 text-faint" aria-label={t`Password`} data-testid="share-has-password" />
           )}
-        </div>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-caption text-muted-foreground">
-          <dt className="text-faint">
-            <Trans>Views</Trans>
-          </dt>
-          <dd className="break-words">{s.views.map((v) => names[v]).join(", ")}</dd>
+          {status}
+        </>
+      }
+      meta={
+        <span className={cn(expired && "text-bad")}>
+          {expires ? <Trans>Expires {expires}</Trans> : <Trans>Never expires</Trans>}
+        </span>
+      }
+      title={s.views.map((v) => names[v]).join(", ")}
+      secondary={
+        <>
           {s.embed_origins.length > 0 && (
-            <>
-              <dt className="text-faint">
-                <Trans>Embeds</Trans>
-              </dt>
-              <dd className="break-all" dir="ltr">
-                {s.embed_origins.join(", ")}
-              </dd>
-            </>
+            <span dir="ltr">
+              {s.embed_origins.join(", ")}
+              {" · "}
+            </span>
           )}
-          <dt className="text-faint">
-            <Trans>Expires</Trans>
-          </dt>
-          <dd className={cn("truncate", expired && "text-destructive")}>{expires ?? <Trans>Never</Trans>}</dd>
-        </dl>
-        <p className="text-caption text-faint">
           {by ? (
             <Trans>
               Made {created} by {by}
@@ -422,35 +432,37 @@ function ShareRow({
           )}
           {" · "}
           {viewed ? <Trans>last opened {viewed}</Trans> : <Trans>never opened</Trans>}
-        </p>
-      </div>
-      {(onEdit || onRevoke || onDelete) && (
-        <div className="-my-1 flex shrink-0 items-center gap-1">
-          {onEdit && !s.revoked_at && (
-            <Button variant="ghost" size="icon-sm" aria-label={t`Edit`} title={t`Edit`} onClick={onEdit}>
-              <PencilIcon />
-            </Button>
-          )}
-          {onRevoke && !s.revoked_at && (
-            <Button variant="ghost" size="sm" onClick={onRevoke} data-testid="share-revoke">
-              <Trans>Revoke</Trans>
-            </Button>
-          )}
-          {onDelete && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t`Delete`}
-              title={t`Delete`}
-              onClick={onDelete}
-              data-testid="share-delete"
-            >
-              <Trash2Icon />
-            </Button>
-          )}
-        </div>
-      )}
-    </Row>
+        </>
+      }
+      action={
+        (onEdit || onRevoke || onDelete) && (
+          <span className="flex items-center gap-1">
+            {onEdit && !s.revoked_at && (
+              <Button variant="plain" size="icon-bar" aria-label={t`Edit`} title={t`Edit`} onClick={onEdit}>
+                <PencilIcon />
+              </Button>
+            )}
+            {onRevoke && !s.revoked_at && (
+              <Button variant="plain" size="bar" onClick={onRevoke} data-testid="share-revoke">
+                <Trans>Revoke</Trans>
+              </Button>
+            )}
+            {onDelete && (
+              <Button
+                variant="plain"
+                size="icon-bar"
+                aria-label={t`Delete`}
+                title={t`Delete`}
+                onClick={onDelete}
+                data-testid="share-delete"
+              >
+                <Trash2Icon />
+              </Button>
+            )}
+          </span>
+        )
+      }
+    />
   )
 }
 
@@ -463,13 +475,16 @@ export function Sharing({ p }: { p: AnalyticsProperty }) {
   const [ask, dialog] = useConfirm()
   const now = useNow(60_000)
   const items = list.data ?? []
+  const { t } = useLingui()
+  const selection = useSelection(canManage ? items.map((x) => x.id) : [], p.id)
+  const byId = (id: string) => items.find((x) => x.id === id)
   return (
     <div className="flex flex-col gap-6" data-testid="analytics-sharing">
       <Section
         title={<Trans>Share links</Trans>}
         action={
           canManage && (
-            <Button size="sm" onClick={() => setEditing("new")} data-testid="share-new">
+            <Button variant="ink" size="bar" onClick={() => setEditing("new")} data-testid="share-new">
               <PlusIcon />
               <Trans>New link</Trans>
             </Button>
@@ -482,60 +497,117 @@ export function Sharing({ p }: { p: AnalyticsProperty }) {
           </Trans>
         }
       >
-        <Card flush>
-          {list.isPending ? null : items.length === 0 ? (
-            <EmptyRow>
-              <span className="flex items-center gap-2">
-                <Share2Icon className="size-4 shrink-0" />
-                {canManage ? (
+        <div className="overflow-hidden rounded-panel border border-hairline">
+          {list.isPending ? (
+            <div aria-busy>
+              <ListSkeleton rows={3} />
+            </div>
+          ) : items.length === 0 ? (
+            <EmptyView
+              icon={<Share2Icon aria-hidden className="size-5 text-faint" />}
+              title={
+                canManage ? (
                   <Trans>No share links yet. Make one to show these numbers to people outside the workspace.</Trans>
                 ) : (
                   <Trans>No share links yet. Owners and admins make them.</Trans>
-                )}
-              </span>
-            </EmptyRow>
+                )
+              }
+            />
           ) : (
-            <Rows>
-              {items.map((s) => (
-                <ShareRow
-                  timezone={p.timezone}
-                  key={s.id}
-                  s={s}
-                  now={now}
-                  onEdit={canManage ? () => setEditing(s) : undefined}
-                  onRevoke={
-                    canManage
-                      ? () => {
-                          const name = s.name
-                          ask({
-                            title: <Trans>Revoke {name}?</Trans>,
-                            description: <Trans>The link stops working at once and stays in the list.</Trans>,
-                            confirm: <Trans>Revoke</Trans>,
-                            run: () => revoke.mutate(s),
-                          })
-                        }
-                      : undefined
-                  }
-                  onDelete={
-                    canManage
-                      ? () => {
-                          const name = s.name
-                          ask({
-                            title: <Trans>Delete {name}?</Trans>,
-                            description: <Trans>The link stops working at once and leaves the list.</Trans>,
-                            confirm: <Trans>Delete</Trans>,
-                            run: () => remove.mutate(s),
-                          })
-                        }
-                      : undefined
-                  }
-                />
-              ))}
-            </Rows>
+            <>
+              {canManage && <SelectAllRow selection={selection} total={items.length} />}
+              <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
+                {items.map((s) => (
+                  <ShareRow
+                    timezone={p.timezone}
+                    key={s.id}
+                    s={s}
+                    now={now}
+                    check={
+                      canManage
+                        ? {
+                            checked: selection.has(s.id),
+                            selecting: selection.selecting || selection.count > 0,
+                            name: s.name,
+                            onToggle: (range) => selection.toggle(s.id, range),
+                          }
+                        : undefined
+                    }
+                    onEdit={canManage ? () => setEditing(s) : undefined}
+                    onRevoke={
+                      canManage
+                        ? () => {
+                            const name = s.name
+                            ask({
+                              title: <Trans>Revoke {name}?</Trans>,
+                              description: <Trans>The link stops working at once and stays in the list.</Trans>,
+                              confirm: <Trans>Revoke</Trans>,
+                              run: () => revoke.mutate(s),
+                            })
+                          }
+                        : undefined
+                    }
+                    onDelete={
+                      canManage
+                        ? () => {
+                            const name = s.name
+                            ask({
+                              title: <Trans>Delete {name}?</Trans>,
+                              description: <Trans>The link stops working at once and leaves the list.</Trans>,
+                              confirm: <Trans>Delete</Trans>,
+                              run: () => remove.mutate(s),
+                            })
+                          }
+                        : undefined
+                    }
+                  />
+                ))}
+              </ul>
+            </>
           )}
           <ErrorLine error={list.error ?? revoke.error ?? remove.error} className="px-4 py-3" />
-        </Card>
+        </div>
       </Section>
+      {canManage && (
+        <EachBulkBar
+          selection={selection}
+          name={(id) => byId(id)?.name ?? id}
+          actions={[
+            {
+              key: "revoke",
+              label: <Trans>Revoke</Trans>,
+              title: t`Revoke the selected links`,
+              confirm: {
+                title: <Trans>Revoke the selected links ({selection.count})?</Trans>,
+                description: <Trans>The links stop working at once and stay in the list.</Trans>,
+                confirm: <Trans>Revoke</Trans>,
+              },
+              run: (id) => {
+                const share = byId(id)
+                return share ? revoke.mutateAsync(share) : Promise.reject(new Error("missing"))
+              },
+            },
+            {
+              key: "delete",
+              label: <Trans>Delete</Trans>,
+              title: t`Delete the selected links (Del)`,
+              icon: <Trash2Icon aria-hidden />,
+              bad: true,
+              deletes: true,
+              hotkey: "Delete",
+              confirm: {
+                title: <Trans>Delete the selected links ({selection.count})?</Trans>,
+                description: <Trans>The links stop working at once and leave the list.</Trans>,
+                confirm: <Trans>Delete</Trans>,
+              },
+              run: (id) => {
+                const share = byId(id)
+                return share ? remove.mutateAsync(share) : Promise.reject(new Error("missing"))
+              },
+            },
+          ]}
+        />
+      )}
       {editing && (
         <ShareDialog
           propertyId={p.id}

@@ -5,7 +5,9 @@ import { formatBytes } from "@/components/common/text"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
 import { PageSection, usePatchChannel } from "@/features/settings/channels/sections"
-import { Chip, Field, FormActions, FormCard } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, FormActions } from "@/components/common/FormParts"
+import { ToneChip } from "@/components/common/ToneChip"
 import { ApiError, type Channel, type ChannelAttachmentsInput } from "@/lib/api"
 
 const MIB = 1024 * 1024
@@ -84,7 +86,7 @@ export function AttachmentsSection({ channel }: { channel: Channel }) {
         </Trans>
       }
     >
-      <FormCard
+      <SettingsGroup
         onSubmit={submit}
         footer={
           <FormActions
@@ -119,10 +121,10 @@ export function AttachmentsSection({ channel }: { channel: Channel }) {
           hint={<Trans>One per line, such as application/pdf or image/*. Leave empty to follow the server.</Trans>}
         >
           <Textarea
+            variant="code"
             id="attachments-types"
             rows={3}
             spellCheck={false}
-            className="font-mono text-caption"
             value={typesRaw}
             placeholder={"application/pdf\nimage/*"}
             onChange={(e) => set({ types: e.target.value })}
@@ -137,24 +139,24 @@ export function AttachmentsSection({ channel }: { channel: Channel }) {
               <Trans>In effect:</Trans>
             </span>
             {own.effective_types.length === 0 ? (
-              <span className="text-destructive">
+              <span className="text-bad">
                 <Trans>No file is accepted.</Trans>
               </span>
             ) : (
               own.effective_types.map((x) => (
-                <Chip key={x} className="font-mono">
+                <ToneChip key={x} className="font-mono">
                   {x}
-                </Chip>
+                </ToneChip>
               ))
             )}
           </div>
         </Field>
         {detail && (
-          <p role="alert" className="text-small text-destructive" data-testid="attachments-error">
+          <p role="alert" className="text-small text-bad" data-testid="attachments-error">
             {detail}
           </p>
         )}
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }

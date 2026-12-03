@@ -3,18 +3,17 @@ import { useLingui } from "@lingui/react/macro"
 import { hostPath } from "@/components/common"
 import { categoryTone, useFeedbackCategories } from "@/components/common/feedbackCategories"
 import { useEnumText } from "@/components/common/text"
-import { look } from "@/features/inbox/PageFrame"
+import { ToneChip, type Tone } from "@/components/common/ToneChip"
 import { useCounts } from "@/features/inbox/queries"
 import type { Feedback, FeedbackCategory, FeedbackProgress } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 type Category = FeedbackCategory | "all"
 
-export const progressTone: Record<FeedbackProgress, string> = {
-  planned: "border-blue-600/35 text-blue-600 dark:border-blue-400/35 dark:text-blue-400",
-  in_progress: "border-warning/35 text-warning",
-  done: "border-success/35 text-success",
-  wont_do: "border-faint/35 text-faint",
+const progressTone: Record<FeedbackProgress, Tone> = {
+  planned: "info",
+  in_progress: "warn",
+  done: "ok",
+  wont_do: "quiet",
 }
 
 export function CategoryPill({
@@ -28,26 +27,18 @@ export function CategoryPill({
 }) {
   const { find } = useFeedbackCategories()
   return (
-    <span
-      className={cn(
-        "inline-flex min-w-[52px] max-w-32 shrink-0 justify-center rounded-full border px-1 py-px text-caption font-medium",
-        categoryTone(category).pill,
-        className
-      )}
-      data-testid="category-chip"
-      data-category={category}
-    >
-      <span className="truncate">{find(category, inboxId).name}</span>
-    </span>
+    <ToneChip tone={categoryTone(category).tone} className={className} testId="category-chip" data-category={category}>
+      {find(category, inboxId).name}
+    </ToneChip>
   )
 }
 
 export function ProgressPill({ progress }: { progress: FeedbackProgress }) {
   const text = useEnumText()
   return (
-    <span className={cn(look.pill, progressTone[progress])} data-testid="progress-chip" data-progress={progress}>
+    <ToneChip tone={progressTone[progress]} testId="progress-chip" data-progress={progress}>
       {text.progress[progress]}
-    </span>
+    </ToneChip>
   )
 }
 

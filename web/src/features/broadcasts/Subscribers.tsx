@@ -1,21 +1,22 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronRightIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
+import { PlusIcon, SearchIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, Segmented } from "@/components/common"
 import { formatDate, formatDateTime, SUBSCRIPTION_STATES, useEnumText } from "@/components/common/text"
-import { RowCheck, SelectToggle } from "@/components/common/Selection"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { Item } from "@/components/ui/item"
 import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
-import { Skeleton } from "@/components/ui/skeleton"
 import { AddStatusSubscriberDialog } from "@/features/status/AddSubscriberDialog"
 import { SubscriberBulkBar } from "@/features/broadcasts/SubscriberBulk"
 import { AddSubscriberDialog } from "@/features/broadcasts/AddSubscriberDialog"
 import { useSubscriptions } from "@/features/broadcasts/queries"
 import { StateTag, SubscriberSheet } from "@/features/broadcasts/SubscriberSheet"
-import { Card, EmptyRow, Rows, Section } from "@/features/settings/ui"
+import { Section } from "@/components/common/FormParts"
 import { useStatusComponents } from "@/features/status/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useDebounced } from "@/hooks/use-debounced"
@@ -32,52 +33,36 @@ function SubscriberRow({
   s: Subscription
   names?: Map<string, string>
   onOpen: () => void
-  check?: { checked: boolean; onToggle: (range: boolean) => void }
+  check?: RowCheck
 }) {
   const { i18n } = useLingui()
   const text = useEnumText()
+  const comps = names
+    ? s.components?.length
+      ? s.components.map((c) => names.get(c) ?? "…").join(", ")
+      : undefined
+    : undefined
   return (
-    <li className="flex items-center">
-      {check && <RowCheck className="ms-4" checked={check.checked} name={s.email} onToggle={check.onToggle} />}
-      <Item
-        render={<button type="button" />}
-        className="min-w-0 flex-1 flex-nowrap gap-3 rounded-none px-4 py-2.5 [button]:hover:bg-muted"
-        onClick={onOpen}
-        data-testid="subscriber-row"
-      >
-        <span className="grid min-w-0 flex-1 items-center gap-x-4 gap-y-0.5 text-start sm:grid-cols-[minmax(0,1fr)_10rem_9rem_6.5rem]">
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-body font-medium" dir="ltr">
-              {s.email}
-            </span>
-            {s.contact.name && <span className="truncate text-small text-faint">{s.contact.name}</span>}
-            {names && (
-              <span className="truncate text-small text-faint" data-testid="subscriber-components">
-                {s.components?.length ? (
-                  s.components.map((c) => names.get(c) ?? "…").join(", ")
-                ) : (
-                  <Trans>All components</Trans>
-                )}
-              </span>
-            )}
-          </span>
-          <span className="flex flex-wrap items-center gap-x-2 sm:contents">
-            <span className="min-w-0">
-              <StateTag state={s.state} />
-            </span>
-            <span className="truncate text-caption text-muted-foreground">{text.subscriptionSource[s.source]}</span>
-            <time
-              className="text-caption text-faint tabular-nums sm:text-end"
-              dateTime={s.created_at}
-              title={formatDateTime(s.created_at, i18n.locale)}
-            >
-              {formatDate(s.created_at, i18n.locale)}
-            </time>
-          </span>
-        </span>
-        <ChevronRightIcon className="size-4 shrink-0 text-faint rtl:rotate-180" />
-      </Item>
-    </li>
+    <ListRow
+      onClick={onOpen}
+      check={check}
+      testId="subscriber-row"
+      title={<span dir="ltr">{s.email}</span>}
+      secondary={
+        names ? (
+          <span data-testid="subscriber-components">{comps ?? <Trans>All components</Trans>}</span>
+        ) : (
+          s.contact.name
+        )
+      }
+      labels={<span className="text-caption text-muted-foreground">{text.subscriptionSource[s.source]}</span>}
+      meta={<StateTag state={s.state} />}
+      date={
+        <time dateTime={s.created_at} title={formatDateTime(s.created_at, i18n.locale)}>
+          {formatDate(s.created_at, i18n.locale)}
+        </time>
+      }
+    />
   )
 }
 
@@ -108,7 +93,7 @@ export function Subscribers({ list }: { list: MailingList }) {
       action={
         canManage &&
         !list.archived_at && (
-          <Button size="sm" onClick={() => setAdding(true)} data-testid="add-subscriber">
+          <Button variant="ink" size="bar" onClick={() => setAdding(true)} data-testid="add-subscriber">
             <PlusIcon />
             <Trans>Add subscriber</Trans>
           </Button>
@@ -132,10 +117,7 @@ export function Subscribers({ list }: { list: MailingList }) {
             ]}
           />
         </div>
-        {selectable && items.length > 0 && !selection.selecting && (
-          <SelectToggle selection={selection} className="order-last" />
-        )}
-        <InputGroup className="h-9 min-w-48 flex-1 rounded-[10px] bg-card">
+        <InputGroup className="h-9 min-w-48 flex-1 rounded-panel bg-card">
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -161,25 +143,21 @@ export function Subscribers({ list }: { list: MailingList }) {
           )}
         </InputGroup>
       </div>
-      {selectable && <SubscriberBulkBar listId={list.id} items={items} selection={selection} />}
-      <Card flush>
+      <div className="flex flex-col overflow-hidden rounded-lg border border-hairline">
+        {selectable && items.length > 0 && (
+          <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
+            <Trans>Select all</Trans>
+          </SelectAllRow>
+        )}
         {subs.isPending ? (
-          <div className="flex flex-col gap-2 p-4">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-          </div>
+          <ListSkeleton rows={4} />
         ) : items.length === 0 ? (
-          <EmptyRow>
-            {filtered ? (
-              <Trans>Nobody matches.</Trans>
-            ) : status ? (
-              <Trans>No subscribers yet. Visitors subscribe on the status page, or you can add an address here.</Trans>
-            ) : (
-              <Trans>No subscribers yet. Put the subscribe form on your site, or add people who already agreed.</Trans>
-            )}
-          </EmptyRow>
+          <EmptyView
+            title={filtered ? <Trans>Nobody matches.</Trans> : <Trans>No subscribers yet</Trans>}
+            text={!filtered && !status && <Trans>People subscribe on your site; broadcasts go to the list.</Trans>}
+          />
         ) : (
-          <Rows data-testid="subscribers">
+          <ul className="m-0 flex list-none flex-col p-0" data-testid="subscribers">
             {items.map((s) => (
               <SubscriberRow
                 key={s.id}
@@ -187,19 +165,24 @@ export function Subscribers({ list }: { list: MailingList }) {
                 names={names}
                 onOpen={() => setOpen(s.id)}
                 check={
-                  selectable && selection.selecting
-                    ? { checked: selection.has(s.id), onToggle: (range) => selection.toggle(s.id, range) }
+                  selectable
+                    ? {
+                        checked: selection.has(s.id),
+                        selecting: selection.selecting || selection.count > 0,
+                        name: s.email,
+                        onToggle: (range) => selection.toggle(s.id, range),
+                      }
                     : undefined
                 }
               />
             ))}
-          </Rows>
+          </ul>
         )}
         {subs.hasNextPage && (
-          <div className="flex justify-center border-t p-2">
+          <div className="px-4 py-3">
             <Button
-              variant="ghost"
-              size="sm"
+              variant="line"
+              size="bar"
               onClick={() => void subs.fetchNextPage()}
               disabled={subs.isFetchingNextPage}
             >
@@ -208,7 +191,8 @@ export function Subscribers({ list }: { list: MailingList }) {
           </div>
         )}
         <ErrorLine error={subs.error} className="px-4 pb-3" />
-      </Card>
+        {selectable && <SubscriberBulkBar listId={list.id} items={items} selection={selection} />}
+      </div>
       <SubscriberSheet
         listId={list.id}
         subscriptionId={open}

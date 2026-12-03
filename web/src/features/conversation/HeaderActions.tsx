@@ -22,7 +22,6 @@ import { Separator } from "@/components/ui/separator"
 import { firstName, type ConversationActions } from "@/features/conversation/actions"
 import { progressIcons } from "@/features/conversation/Feedback"
 import { useUpdateConversation } from "@/features/conversation/queries"
-import { look } from "@/features/inbox/PageFrame"
 import { useCounts } from "@/features/inbox/queries"
 import type { Conversation, ConversationUpdate, FeedbackProgress } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -68,7 +67,7 @@ export function SnoozeMenu({
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
-        render={<Button variant="outline" className={cn(look.btnSm, "gap-1.5 phone:px-2")} />}
+        render={<Button variant="line" size="bar-tall" className="phone:px-2" />}
         aria-label={t`Snooze (S)`}
         title={t`Snooze (S)`}
         data-testid="snooze-menu"
@@ -78,7 +77,7 @@ export function SnoozeMenu({
           <Trans>Snooze</Trans>
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" anchor={anchor} className="w-[280px] max-w-[calc(100vw-32px)]">
+      <DropdownMenuContent align="start" anchor={anchor} className="w-70 max-w-viewport">
         <SnoozeTimes name={name} actions={actions} />
       </DropdownMenuContent>
     </DropdownMenu>
@@ -150,60 +149,6 @@ function TeamChoices({
   )
 }
 
-export function TeamMenu({
-  c,
-  open,
-  onOpenChange,
-  anchor,
-}: {
-  c: Conversation
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  anchor?: RefObject<Element | null>
-}) {
-  const { t } = useLingui()
-  const all = useTeams().data ?? []
-  const teams = useInboxTeams(c.inbox_id)
-  const current = all.find((x) => x.id === c.team_id)
-  const { choose, error, pending } = useTeamChoice(c, () => onOpenChange(false))
-  if (teams.length === 0 && !current) return null
-  return (
-    <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger
-        render={<Button variant="outline" className={cn(look.btnSm, "max-w-40 gap-1")} />}
-        title={t`Team (M)`}
-        data-testid="team-menu"
-      >
-        <UsersRoundIcon className="text-faint" />
-        <span className="min-w-0 truncate">{current ? current.name : <Trans>No team</Trans>}</span>
-        <ChevronDownIcon className="text-faint" />
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        anchor={anchor}
-        sideOffset={6}
-        className={cn(popupClass, "w-[260px] max-w-[calc(100vw-32px)] gap-0 rounded-xl p-1.5 ring-0")}
-        data-testid="team-popup"
-      >
-        <p className="px-2.5 pt-1.5 pb-1 text-caption font-medium text-faint">
-          <Trans>Team</Trans>
-        </p>
-        <TeamChoices c={c} teams={teams} error={error} pending={pending} choose={choose} />
-        {current && (
-          <Item
-            render={<button type="button" disabled={pending} />}
-            size="xs"
-            onClick={() => choose(null)}
-            data-testid="team-clear"
-          >
-            <Trans>Remove the team</Trans>
-          </Item>
-        )}
-      </PopoverContent>
-    </Popover>
-  )
-}
-
 export function HandMenu({
   c,
   actions,
@@ -243,7 +188,7 @@ export function HandMenu({
       }}
     >
       <PopoverTrigger
-        render={<Button variant="outline" className={cn(look.btnSm, "max-w-44 gap-1")} />}
+        render={<Button variant="line" size="bar-tall" className="max-w-44" />}
         title={t`Assign (A)`}
         data-testid="hand-menu"
       >
@@ -254,7 +199,7 @@ export function HandMenu({
         align="start"
         anchor={anchor}
         sideOffset={6}
-        className={cn(popupClass, "w-[300px] max-w-[calc(100vw-32px)] gap-0 rounded-xl p-1.5 ring-0")}
+        className={cn(popupClass, "w-75 max-w-viewport gap-0 rounded-xl p-1.5 ring-0")}
         data-testid="hand-popup"
       >
         {!mine && (
@@ -345,7 +290,7 @@ export function HandMenu({
             onChange={(e) => setNote(e.target.value)}
             placeholder={t`Add a note (optional)`}
             aria-label={t`Note for the teammate`}
-            className="mt-1.5 rounded-[10px]"
+            className="mt-1.5"
             data-testid="hand-note"
           />
         )}
@@ -374,7 +319,7 @@ export function ProgressMenu({
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
-        render={<Button variant="outline" className={look.btnSm} />}
+        render={<Button variant="line" size="bar-tall" />}
         title={t`Progress (O)`}
         data-testid="progress-menu"
         data-progress={current}
@@ -418,8 +363,8 @@ export function CloseButton({ c, actions }: { c: Conversation; actions: Conversa
   const closed = c.status === "closed"
   return (
     <Button
-      variant={closed ? "outline" : "default"}
-      className={cn("h-[30px] rounded-lg px-3", !closed && "font-semibold")}
+      variant={closed ? "line" : "ink"}
+      size="bar-tall"
       onClick={closed ? actions.reopen : actions.close}
       title={closed ? t`Reopen (E)` : feedback ? t`Resolve (E)` : t`Close (E)`}
       data-testid={closed ? "reopen-conversation" : "close-conversation"}

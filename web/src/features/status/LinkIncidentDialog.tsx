@@ -67,18 +67,18 @@ export function LinkIncidentDialog({
       onOpenChange={(o) => !o && !busy && onClose()}
       title={t`Link to an incident`}
       description={t`Pick an open incident or maintenance`}
-      className="top-[14vh] w-[560px] max-w-[calc(100%-32px)] gap-0 rounded-[18px]! border bg-card p-0 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] sm:max-w-[560px]"
+      className="top-vh-14 w-140 max-w-inset gap-0 rounded-dialog! border bg-card p-0 shadow-dialog sm:max-w-140"
     >
-      <Command className="rounded-[18px]! bg-card p-0" data-testid="link-incident" loop>
+      <Command className="rounded-dialog! bg-card p-0" data-testid="link-incident" loop>
         <CommandPrimitive.Input
           value={q}
           onValueChange={setQ}
           placeholder={many ? t`Link the selected conversations to…` : t`Link this conversation to an incident…`}
           aria-label={t`Search incidents`}
-          className="w-full border-b bg-transparent px-[18px] py-4 text-base outline-none md:text-body placeholder:text-faint"
+          className="w-full border-b bg-transparent px-4.5 py-4 text-base outline-none md:text-body placeholder:text-faint"
           data-testid="link-incident-search"
         />
-        <CommandList className="max-h-[50vh] p-1.5">
+        <CommandList className="max-h-vh-50 p-1.5">
           {open.pending ? (
             <div className="grid gap-2 p-2">
               <Skeleton className="h-9 w-full" />
@@ -115,7 +115,7 @@ export function LinkIncidentDialog({
                       <span className="shrink-0 text-caption text-faint">
                         {!incident.published_at ? t`Draft` : text.incident[incident.state]}
                       </span>
-                      {already && <CheckIcon className="text-success" aria-label={t`Already linked`} />}
+                      {already && <CheckIcon className="text-ok" aria-label={t`Already linked`} />}
                     </CommandItem>
                   )
                 })}

@@ -54,6 +54,7 @@ export function ConflictDialog({
         </AlertDialogHeader>
         <div className="flex flex-col gap-2">
           <Button
+            variant="line"
             onClick={onMine}
             disabled={busy}
             className="h-auto justify-start py-2.5 text-start"
@@ -69,7 +70,7 @@ export function ConflictDialog({
             </span>
           </Button>
           <Button
-            variant="outline"
+            variant="line"
             onClick={onCopy}
             disabled={busy}
             className="h-auto justify-start py-2.5 text-start"
@@ -85,7 +86,7 @@ export function ConflictDialog({
             </span>
           </Button>
           <Button
-            variant="outline"
+            variant="line"
             onClick={onTheirs}
             disabled={busy}
             className="h-auto justify-start py-2.5 text-start"

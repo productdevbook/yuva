@@ -10,7 +10,6 @@ import {
   type MigrationPresetId,
   type MigrationSignInStart,
   type MigrationSource,
-  type MigrationState,
   type MigrationUpdate,
 } from "@/lib/api"
 import { usePresetName } from "@/features/migrations/text"
@@ -18,8 +17,6 @@ import { keys } from "@/lib/keys"
 import { setMigration } from "@/lib/live"
 import { useRealtimeStatus } from "@/lib/realtime"
 import { useSession } from "@/lib/session"
-
-export const RUNNING: MigrationState[] = ["scanning", "copying", "syncing", "removing"]
 
 function useRefetchOnReconnect(queryKey: readonly unknown[], enabled: boolean) {
   const qc = useQueryClient()

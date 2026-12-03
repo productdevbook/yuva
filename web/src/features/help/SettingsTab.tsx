@@ -15,7 +15,8 @@ import { usePublishToggle } from "@/features/help/CenterBar"
 import { ImportCard } from "@/features/help/ImportCard"
 import { useDeleteHelpCenter, useUpdateHelpCenter } from "@/features/help/queries"
 import { ErrorLine, useLocaleName } from "@/features/help/text"
-import { Card, ChoiceSelect, Field, FormActions, FormCard, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, FormActions, Section, ToggleRow } from "@/components/common/FormParts"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { validSlug } from "@/features/status/CreatePageForm"
 import { locales as panelLocales } from "@/i18n"
 import type { HelpCenter, HelpCenterUpdate } from "@/lib/api"
@@ -51,9 +52,8 @@ export function Languages({
             ) : (
               <Button
                 type="button"
-                variant="ghost"
+                variant="faint"
                 size="icon-xs"
-                className="text-faint"
                 aria-label={t`Remove ${name(l)}`}
                 onClick={() => onChange(value.filter((x) => x !== l))}
               >
@@ -115,7 +115,7 @@ function General({ center }: { center: HelpCenter }) {
 
   return (
     <Section title={<Trans>Help center</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           ok &&
           patch.mutate(body, {
@@ -283,7 +283,7 @@ function General({ center }: { center: HelpCenter }) {
           )}
         </div>
         <ErrorLine error={patch.error} />
-      </FormCard>
+      </SettingsGroup>
     </Section>
   )
 }
@@ -380,8 +380,8 @@ function Danger({ center }: { center: HelpCenter }) {
               </Trans>
             </p>
             <Button
-              variant="destructive"
-              size="sm"
+              variant="line-bad"
+              size="bar"
               disabled={remove.isPending}
               onClick={() =>
                 confirm({

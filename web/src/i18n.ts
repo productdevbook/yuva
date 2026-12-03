@@ -3,7 +3,7 @@ import { i18n, type Messages } from "@lingui/core"
 import { localeCodes, rtlLocales } from "@/localeList"
 
 export type Locale = (typeof localeCodes)[number]
-export type Catalog = "messages" | "analytics" | "designs" | "help" | "roadmap" | "changelog"
+type Catalog = "messages" | "analytics" | "designs" | "help" | "roadmap" | "changelog"
 
 type Loader = () => Promise<{ messages: Messages }>
 
@@ -78,7 +78,7 @@ const aliases: Record<string, Locale> = {
   fil: "en",
 }
 
-export function matchLocale(tags: readonly string[]): Locale {
+function matchLocale(tags: readonly string[]): Locale {
   for (const tag of tags) {
     const lower = tag.toLowerCase()
     const exact = localeCodes.find((c) => c.toLowerCase() === lower)

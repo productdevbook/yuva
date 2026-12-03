@@ -50,7 +50,7 @@ export function useBulkReport() {
   }
   const dialog = (
     <Dialog open={report !== null} onOpenChange={(o) => !o && setReport(null)}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-md" data-testid="bulk-refusals">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-md" data-testid="bulk-refusals">
         <DialogHeader>
           <DialogTitle>
             <Trans>{count} could not be changed</Trans>

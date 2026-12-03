@@ -16,10 +16,6 @@ msgstr "A(z) {inboxName} nem rendelkezik webes csevegőcsatornával. Előbb adj 
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# visszajelzés} other {# visszajelzés}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# ötlet} other {# ötlet}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} vár jóváhagyásra"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Sütik nélkül számolja a nyilvános tábla oldalmegtekintéseit."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Tábla létrehozása"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Tábla létrehozása ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Mindenki bejegyzései azonnal megjelennek, kivéve azokét a szerzőkét
 msgid "Feedback"
 msgstr "Visszajelzések"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Feladó"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Jó hír: a(z) „{title}” kiadásra került. Köszönjük, hogy kérted."
@@ -203,10 +197,6 @@ msgstr "Ötlet"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Ötlet létrehozva"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ötletek, amelyekre az ügyfeleid szavaznak, a mögöttük álló visszajelzésekkel"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Privátra állítás"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Privátra állítás ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Nyilvánossá tétel"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Nyilvánossá tétel ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Név"
 msgid "New idea"
 msgstr "Új ötlet"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Új ötlet ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Új ötlet ebből a visszajelzésből"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Még egyik tábla sem nyilvános. Tegyél egyet nyilvánossá a Beállításokban."
+msgid "No board yet"
+msgstr "Még nincs tábla"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Használj 3–48 betűt, számjegyet és belső kötőjelet."
 msgid "View board"
 msgstr "Tábla megtekintése"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Láthatóság"

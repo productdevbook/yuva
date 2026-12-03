@@ -70,13 +70,13 @@ function Issues({ block }: { block: Block }) {
           key={n}
           className={cn(
             "flex gap-2 rounded-lg px-2.5 py-2 text-small",
-            isWarning(i) ? "bg-warning/10 text-foreground" : "bg-destructive/8 text-foreground"
+            isWarning(i) ? "bg-warn/10 text-foreground" : "bg-destructive/8 text-foreground"
           )}
         >
           {isWarning(i) ? (
-            <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-warning" />
+            <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-warn" />
           ) : (
-            <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-destructive" />
+            <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-bad" />
           )}
           <span>{text(i)}</span>
         </li>
@@ -95,7 +95,7 @@ function Layout({ block }: { block: Block }) {
       title={<Trans>Layout</Trans>}
       action={
         p && (
-          <Button variant="link" size="sm" className="text-small" onClick={() => set({ padding: undefined })}>
+          <Button variant="link" size="bar" onClick={() => set({ padding: undefined })}>
             <Trans>Default spacing</Trans>
           </Button>
         )
@@ -213,7 +213,7 @@ function ColumnsFields({ block }: { block: BlockOf<"columns"> }) {
             .map(([name, w]) => (
               <Button
                 key={name}
-                variant="outline"
+                variant="line"
                 size="sm"
                 className="h-7 px-2.5 text-small tabular-nums"
                 aria-pressed={w.every((x, i) => block.columns[i].width === x)}
@@ -321,7 +321,7 @@ function ImageFields({ block }: { block: BlockOf<"image"> }) {
     <Group title={<Trans>Image</Trans>}>
       <button
         type="button"
-        className="group relative grid aspect-[16/9] w-full place-items-center overflow-hidden rounded-xl border bg-surface text-small text-faint transition-colors hover:border-faint"
+        className="group relative grid aspect-video w-full place-items-center overflow-hidden rounded-xl border bg-surface text-small text-faint transition-colors hover:border-faint"
         onClick={() => d.openLibrary(block.id)}
         data-testid="inspector-image"
       >
@@ -501,7 +501,7 @@ function SocialFields({ block }: { block: BlockOf<"social"> }) {
                 </SelectContent>
               </Select>
               <Button
-                variant="ghost"
+                variant="plain"
                 size="icon-sm"
                 aria-label={t`Remove`}
                 disabled={items.length === 1}
@@ -520,7 +520,7 @@ function SocialFields({ block }: { block: BlockOf<"social"> }) {
         ))}
       </ul>
       <Button
-        variant="outline"
+        variant="line"
         size="sm"
         className="w-fit"
         disabled={items.length >= 10}
@@ -714,10 +714,10 @@ export function Inspector({ block }: { block: Block }) {
         <h2 className="min-w-0 flex-1 truncate text-body font-semibold">{names[block.type]}</h2>
         {!d.locked && (
           <div className="flex items-center">
-            <Button variant="ghost" size="icon-sm" aria-label={t`Move up`} onClick={() => d.nudge(block.id, -1)}>
+            <Button variant="plain" size="icon-sm" aria-label={t`Move up`} onClick={() => d.nudge(block.id, -1)}>
               <ArrowUpIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label={t`Move down`} onClick={() => d.nudge(block.id, 1)}>
+            <Button variant="plain" size="icon-sm" aria-label={t`Move down`} onClick={() => d.nudge(block.id, 1)}>
               <ArrowDownIcon />
             </Button>
           </div>
@@ -736,7 +736,7 @@ export function Inspector({ block }: { block: Block }) {
           {!d.readOnly && (
             <div className="flex gap-2 px-4 py-4">
               <Button
-                variant="outline"
+                variant="line"
                 className="flex-1"
                 onClick={() => d.duplicate(block.id)}
                 data-testid="inspector-duplicate"
@@ -745,8 +745,8 @@ export function Inspector({ block }: { block: Block }) {
                 <Trans>Duplicate</Trans>
               </Button>
               <Button
-                variant="outline"
-                className="flex-1 hover:text-destructive"
+                variant="line"
+                className="flex-1 hover:text-bad"
                 onClick={() => d.remove(block.id)}
                 data-testid="inspector-delete"
               >

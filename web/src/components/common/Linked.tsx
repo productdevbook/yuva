@@ -29,7 +29,8 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { useContact } from "@/features/contact/queries"
 import { useConversation } from "@/features/conversation/queries"
-import { Card, EmptyRow, Section, ToggleRow } from "@/features/settings/ui"
+import { EmptyRow } from "@/components/common/EmptyView"
+import { Card, Section, ToggleRow } from "@/components/common/FormParts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { ConversationListItem, LinkedReply, LinkedReplyResult } from "@/lib/api"
 import { cn } from "@/lib/utils"
@@ -39,11 +40,9 @@ const MAX = 5000
 
 export type LinkedConversation = ConversationListItem & { linked_at?: string }
 
-export type LinkedList = UseInfiniteQueryResult<
-  InfiniteData<{ items: LinkedConversation[]; next_cursor?: string }, unknown>
->
+type LinkedList = UseInfiniteQueryResult<InfiniteData<{ items: LinkedConversation[]; next_cursor?: string }, unknown>>
 
-export type LinkedReplyHooks = {
+type LinkedReplyHooks = {
   useSend: () => UseMutationResult<LinkedReplyResult, Error, { body: string; close: boolean }>
   useCounts: (replyId: string) => UseQueryResult<LinkedReply>
   useOutcomes: (replyId: string, enabled: boolean) => UseInfiniteQueryResult<InfiniteData<LinkedReply, unknown>>

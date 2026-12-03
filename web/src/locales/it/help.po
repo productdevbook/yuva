@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: it\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} articolo} other {{shown} articoli}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Aggiungi una sottoraccolta"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Indirizzo"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Indirizzo e ricerca"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Visualizzazioni degli articoli"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Articoli"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Gli articoli possono essere scritti e pubblicati in queste lingue. I visitatori vedono la propria quando esiste."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Gli articoli possono restare senza raccolta."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Articoli in questa raccolta"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Articoli che le persone leggono prima di scriverti"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Modificato"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Cancella filtri"
 
@@ -281,12 +275,9 @@ msgstr "Blocco di codice"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Raccolta"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Raccolte"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Elimina il centro assistenza con le sue raccolte, articoli, revisioni e 
 msgid "Description"
 msgstr "Descrizione"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Dettagli"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Bozza"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Bozza inviata. Un proprietario o un amministratore può pubblicarla."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Bozze"
@@ -431,25 +425,17 @@ msgstr "Tutte le traduzioni, le loro revisioni e i loro contatori vengono elimin
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Tutto ciò che è scritto è pubblicato."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Filtra per raccolta"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Filtra per stato"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Formattazione"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Nessun risultato"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Raggruppa gli articoli perché i visitatori possano sfogliarli. Una racc
 msgid "Heading"
 msgstr "Titolo"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Centro assistenza"
@@ -485,7 +469,6 @@ msgstr "Centro assistenza eliminato"
 msgid "Help centers are turned off on this server."
 msgstr "I centri assistenza sono disattivati su questo server."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Utile"
@@ -542,7 +525,6 @@ msgstr "La bozza e le revisioni vengono eliminate. Le altre lingue restano."
 msgid "Keep mine"
 msgstr "Mantieni la mia"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Lingua"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Lingue"
@@ -560,10 +543,6 @@ msgstr "Lingue"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Ultimi {d} giorni"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Ultimi 7 giorni"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Altro"
 msgid "More for {name}"
 msgstr "Altro per {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "spostati"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Sposta {name}. Trascina, oppure premi Alt con le frecce."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "nuovo articolo"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Nuovo articolo"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Nuovo articolo ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Nuova raccolta"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Nuova raccolta ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Nessun articolo è stato letto in questo periodo."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Ancora nessun articolo. Scrivi la prima risposta che i tuoi clienti chiedono di continuo."
+msgid "No articles yet"
+msgstr "Ancora nessun articolo"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Nessuna raccolta"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Ancora nessuna raccolta. Gli articoli possono restare senza."
+msgid "No collections yet"
+msgstr "Ancora nessuna raccolta"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Nessuna bozza. Tutto ciò che è scritto è pubblicato."
+msgid "No drafts."
+msgstr "Nessuna bozza."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Solo proprietari e amministratori possono farlo."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "apri"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Originale in {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Testo originale ({alt} C)"
+msgid "Original text"
+msgstr "Testo originale"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Spina"
 msgid "Preview"
 msgstr "Anteprima"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Anteprima ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Anteprima ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Pubblica"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Pubblica ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Risultati aperti"
 msgid "Revisions"
 msgstr "Revisioni"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Revisioni ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Salvato"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Salvataggio"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Salvataggio…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "cerca"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Cerca negli articoli…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Ricerche senza risposta"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Cerca nei titoli"
 msgid "Search words"
 msgstr "Parole di ricerca"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Cercato, nessun risultato"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Ricerche"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Ricerche senza risultato"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "seleziona"
+msgid "Select all"
+msgstr "Seleziona tutto"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Inviato"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Impostazioni"
@@ -1020,10 +950,6 @@ msgstr "Mostrato sotto il nome nella home."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Mostrato quando un articolo non ha traduzione nella lingua del visitatore."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Sito"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Link del sito"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Inizia con un titolo. Il testo lo scrivi dopo e resta una bozza finché non viene pubblicato."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Invia bozza"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Stato"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Invia bozza ({publishKey})"
+msgid "Submit draft"
+msgstr "Invia bozza"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Digita una parola da cercare."
 msgid "Unpublish"
 msgstr "Annulla pubblicazione"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Annulla pubblicazione ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Annullare la pubblicazione delle traduzioni selezionate?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Annullare la pubblicazione di questa traduzione?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Non pubblicato"
 
@@ -1205,6 +1127,10 @@ msgstr "Modifiche non pubblicate"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Modifiche non salvate"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Articolo senza titolo"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Visualizza"
 msgid "View site"
 msgstr "Vedi il sito"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Vedi il sito ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Visualizzazioni"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Visibilità"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Parole digitate dai visitatori che non hanno trovato nulla. Un nuovo articolo per ciascuna è la soluzione più rapida."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Scrivi"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Scrivi la risposta in Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "Scrivi l'articolo in Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Scrivi la prima risposta che i tuoi clienti continuano a chiedere."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Scritto qui, mostrato su pagine ospitate da Yuva e cercato dal widget chat e dalla casella di risposta. Le pagine di documentazione sul tuo sito si trovano in <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

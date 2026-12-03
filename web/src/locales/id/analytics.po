@@ -245,6 +245,7 @@ msgstr "Tambah aturan"
 msgid "Add a step"
 msgstr "Tambah langkah"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Tambah situs web"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Semua sasaran"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Semua situs dan aplikasi"
 
@@ -586,11 +588,6 @@ msgstr "Konversi dari waktu ke waktu"
 msgid "Conversions per 100 visitors."
 msgstr "Konversi per 100 pengunjung."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Pengunjung tanpa cookie di situs dan aplikasi Anda"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Salin sekarang; tidak ditampilkan lagi. Tautan yang hilang hanya dapat dicabut dan dibuat ulang."
@@ -619,10 +616,6 @@ msgstr "Dihitung sebagai"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Negara"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Negara dan kota, tanpa menyimpan alamat apa pun."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Hari berada di zona waktu properti. Total mereka dihitung ulang tanpa ha
 msgid "Days waiting to be summed up"
 msgstr "Hari yang menunggu dijumlahkan"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Hapus"
@@ -726,8 +722,16 @@ msgstr "Hapus ekspor"
 msgid "Delete funnel"
 msgstr "Hapus corong"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Hapus corong"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "Hapus sasaran"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "Hapus sasaran"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "Hapus properti"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Hapus segmen “{0}”?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Hapus ekspor yang dipilih (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Hapus corong yang dipilih ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Hapus corong yang dipilih (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Hapus sasaran yang dipilih ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Hapus sasaran yang dipilih (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Hapus tautan yang dipilih ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Hapus tautan yang dipilih (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Edit tautan bagikan"
 msgid "Embed"
 msgstr "Sematkan"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Sematan"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Masukkan kata sandi yang diberikan bersama tautan."
@@ -999,6 +1030,10 @@ msgstr "Kedaluwarsa"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Kedaluwarsa"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Kedaluwarsa {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host atau aplikasi"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Berapa banyak yang kembali dalam minggu-minggu setelah kunjungan pertama."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Cara memasang"
@@ -1305,7 +1336,6 @@ msgstr "7 hari terakhir"
 msgid "Last 90 days"
 msgstr "90 hari terakhir"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Peristiwa terakhir"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "langsung"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Muat lebih banyak"
 
@@ -1432,10 +1460,6 @@ msgstr "Batas bulanan"
 msgid "Months"
 msgstr "Bulan"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "pindah"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Pindah ke bawah"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Perlu ID persisten: pengunjung ditautkan melaluinya."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Tidak pernah"
+msgid "Never expires"
+msgstr "Tidak pernah kedaluwarsa"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Hanya dengan persetujuan"
 msgid "Only with prop"
 msgstr "Hanya dengan prop"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "buka"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Buka halaman situs Anda dengan cuplikan terpasang. Ini menjadi hijau begitu server menyimpan tayangan halaman pertama. Browser dengan Do Not Track atau Global Privacy Control tidak mengirim apa pun, jadi gunakan yang lain untuk menguji."
@@ -1927,10 +1946,6 @@ msgstr "ID persisten"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Ponsel"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Ponsel, komputer, sistem, dan browser."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Cabut {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Cabut tautan yang dipilih"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Cabut tautan yang dipilih ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Dicabut"
 
@@ -2223,10 +2247,6 @@ msgstr "Digulir hingga {pct} di {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Gulir"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Penelusuran, tautan, kampanye, dan toko aplikasi."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Mendaftar"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Situs dan aplikasi"
 
@@ -2437,6 +2458,14 @@ msgstr "Tautan berhenti berfungsi seketika dan tetap di daftar."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Tautan berhenti berfungsi di akhir hari ini di {timezone}. Kosongkan untuk mempertahankannya sampai dicabut."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Tautan-tautan itu berhenti berfungsi seketika dan keluar dari daftar."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Tautan-tautan itu berhenti berfungsi seketika dan tetap di daftar."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Modul menambahkan plugin klien dan composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY menimpa kunci saat runtime."
@@ -2465,13 +2494,17 @@ msgstr "Rentang berada di luar catatan terperinci."
 msgid "The report could not be loaded"
 msgstr "Laporan tidak dapat dimuat"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Skrip, peringatan, berbagi, dan apa yang disimpan."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Basis data milik server sendiri"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Sasarannya tetap ada."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Angkanya juga dihapus. Ini tidak dapat dibatalkan."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Sumber UTM"
 msgid "UTM term"
 msgstr "Istilah UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Pengunjung dengan Do Not Track atau Global Privacy Control tidak mengiri
 msgid "Visits"
 msgstr "Kunjungan"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Kunjungan dan peristiwa yang dihitung sebagai keberhasilan"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Kunjungan dengan satu tayangan halaman atau layar dan tidak lebih."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Situs web"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Situs web atau aplikasi"
@@ -2820,10 +2849,6 @@ msgstr "Minggu"
 msgid "What changed"
 msgstr "Yang berubah"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Apa yang dilakukan orang di situs dan aplikasi Anda."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Yang menonjol"
@@ -2840,25 +2865,9 @@ msgstr "Apa yang diekspor"
 msgid "Where conversions come from"
 msgstr "Dari mana konversi berasal"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Di mana orang berhenti dalam perjalanan menuju sasaran."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Tempat hari properti dimulai dan berakhir."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Halaman mana yang dikunjungi orang, dan mana yang memunculkan pertanyaan"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Kunjungan mana yang berakhir dengan pertanyaan ke tim Anda."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Siapa yang ada di sini dalam 30 menit terakhir."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

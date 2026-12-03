@@ -1,9 +1,31 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { LoaderIcon, TriangleAlertIcon } from "lucide-react"
+import { useLayoutEffect, useRef, useState } from "react"
 
 import { ErrorLine, Notice } from "@/components/common"
 import { MailFrame } from "@/components/common/MailFrame"
 import { cn } from "@/lib/utils"
+
+function Fitted({ html, width, dark, title }: { html: string; width: number; dark: boolean; title: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const measure = () => setScale(Math.min(1, el.clientWidth / width))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [width])
+  return (
+    <div ref={box} className="w-full overflow-hidden" data-testid="preview-fitted">
+      <div style={{ width, zoom: scale }}>
+        <MailFrame html={html} width={width} dark={dark} title={title} />
+      </div>
+    </div>
+  )
+}
 
 export function Preview({
   phone,
@@ -12,7 +34,9 @@ export function Preview({
   loading,
   error,
   stale,
+  fit,
 }: {
+  fit?: number
   phone: boolean
   dark: boolean
   html: string | undefined
@@ -23,7 +47,7 @@ export function Preview({
   const { t } = useLingui()
   return (
     <div
-      className={cn("flex min-h-full flex-col items-center px-4 py-6", dark ? "bg-[#0d0d10]" : "bg-surface")}
+      className={cn("flex min-h-full flex-col items-center px-4 py-6", dark ? "bg-device-screen" : "bg-surface")}
       data-testid={`preview-${phone ? "phone" : "desktop"}`}
       data-dark={dark || undefined}
     >
@@ -37,13 +61,17 @@ export function Preview({
           className={cn(
             "relative w-full transition-opacity",
             phone
-              ? "w-[391px] max-w-full rounded-[44px] border-[8px] border-[#1c1c21] bg-[#1c1c21] shadow-xl"
-              : "max-w-[960px] overflow-hidden rounded-xl border shadow-sm",
+              ? "w-97.75 max-w-full rounded-device border-8 border-device bg-device shadow-xl"
+              : "max-w-240 overflow-hidden rounded-xl border shadow-sm",
             stale && "opacity-70"
           )}
         >
-          <div className={cn("overflow-hidden", phone && "rounded-[36px]")}>
-            <MailFrame html={html} dark={dark} title={t`Preview`} />
+          <div className={cn("overflow-hidden", phone && "rounded-device-screen")}>
+            {fit ? (
+              <Fitted html={html} width={fit} dark={dark} title={t`Preview`} />
+            ) : (
+              <MailFrame html={html} dark={dark} title={t`Preview`} />
+            )}
           </div>
         </div>
       ) : loading ? (

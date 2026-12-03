@@ -79,7 +79,7 @@ function usePutImport(listId: string) {
   }
 }
 
-export type UploadInput = {
+type UploadInput = {
   file: File
   attestation: string
   consentSource: string

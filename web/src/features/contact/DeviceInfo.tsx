@@ -5,9 +5,7 @@ import { useCopy } from "@/components/common/CopyButton"
 import { formatRelative } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { languageName } from "@/features/contact/ContactDetails"
-import { look } from "@/features/inbox/PageFrame"
 import { useConversation } from "@/features/conversation/queries"
-import { cn } from "@/lib/utils"
 import type { Contact } from "@/lib/api"
 
 type Info = NonNullable<Contact["client_info"]>
@@ -68,8 +66,9 @@ export function DeviceInfo({ contact, conversationId }: { contact: Contact; conv
         )}
         <Button
           type="button"
-          variant="outline"
-          className={cn(look.btnSm, "ms-auto")}
+          variant="line"
+          size="bar-tall"
+          className="ms-auto"
           onClick={() => void copy(text)}
           aria-label={t`Copy device details`}
           data-testid="device-info-copy"

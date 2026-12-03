@@ -245,6 +245,7 @@ msgstr "Lisää sääntö"
 msgid "Add a step"
 msgstr "Lisää vaihe"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Lisää sivusto"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Kaikki tavoitteet"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Kaikki sivustot ja sovellukset"
 
@@ -586,11 +588,6 @@ msgstr "Konversiot ajan mittaan"
 msgid "Conversions per 100 visitors."
 msgstr "Konversiot 100 kävijää kohden."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Evästeettömät kävijät sivustoillasi ja sovelluksissasi"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Kopioi se nyt; sitä ei näytetä uudelleen. Kadonneet linkit voi vain perua ja tehdä uudelleen."
@@ -619,10 +616,6 @@ msgstr "Laskettu nimellä"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Maat"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Maat ja kaupungit, tallentamatta mitään osoitetta."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Päivät ovat ominaisuuden aikavyöhykkeessä. Niiden summat lasketaan u
 msgid "Days waiting to be summed up"
 msgstr "Summaamista odottavat päivät"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Poista"
@@ -726,9 +722,17 @@ msgstr "Poista vienti"
 msgid "Delete funnel"
 msgstr "Poista suppilo"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Poista suppilot"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Poista tavoite"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Poista tavoitteet"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Poista ominaisuus"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Poistetaanko segmentti ”{0}”?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Poista valitut viennit (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Poistetaanko valitut suppilot ({0})?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Poista valitut suppilot (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Poistetaanko valitut tavoitteet ({0})?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Poista valitut tavoitteet (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Poistetaanko valitut linkit ({0})?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Poista valitut linkit (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Muokkaa jakolinkkiä"
 msgid "Embed"
 msgstr "Upota"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Upotukset"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Anna salasana, jonka sait linkin mukana."
@@ -999,6 +1030,10 @@ msgstr "Vanhentunut"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Vanhenee"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Vanhenee {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Isäntä"
 msgid "Host or app"
 msgstr "Isäntä tai sovellus"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Kuinka moni palaa ensimmäistä käyntiä seuraavina viikkoina."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Näin asennat"
@@ -1305,7 +1336,6 @@ msgstr "Viimeiset 7 päivää"
 msgid "Last 90 days"
 msgstr "Viimeiset 90 päivää"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Viimeisin tapahtuma"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "live"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Lataa lisää"
 
@@ -1432,10 +1460,6 @@ msgstr "Kuukausiraja"
 msgid "Months"
 msgstr "Kuukaudet"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "liiku"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Siirrä alas"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Tarvitsee pysyvän tunnuksen: kävijä yhdistetään sen kautta."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Ei koskaan"
+msgid "Never expires"
+msgstr "Ei vanhene koskaan"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Vain suostumuksella"
 msgid "Only with prop"
 msgstr "Vain propilla"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "avaa"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Avaa sivustosi sivu koodinpätkän ollessa paikallaan. Tämä muuttuu vihreäksi heti, kun palvelin on tallentanut ensimmäisen sivunäytön. Selaimet, joissa on Do Not Track tai Global Privacy Control, eivät lähetä mitään, joten käytä testaamiseen toista."
@@ -1927,10 +1946,6 @@ msgstr "Pysyvä tunnus"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Puhelin"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Puhelimet, tietokoneet, järjestelmät ja selaimet."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Perutaanko {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Peru valitut linkit"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Perutaanko valitut linkit ({0})?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Peruttu"
 
@@ -2223,10 +2247,6 @@ msgstr "Vieritetty kohtaan {pct} sivulla {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Vierittämiset"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Haku, linkit, kampanjat ja sovelluskaupat."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Rekisteröityi"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Sivustot ja sovellukset"
 
@@ -2437,6 +2458,14 @@ msgstr "Linkki lakkaa toimimasta heti ja pysyy listalla."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Linkki lakkaa toimimasta tämän päivän lopussa vyöhykkeessä {timezone}. Jätä tyhjäksi säilyttääksesi sen perumiseen asti."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Linkit lakkaavat toimimasta heti ja poistuvat listalta."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Linkit lakkaavat toimimasta heti ja pysyvät listalla."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Moduuli lisää asiakasliitännäisen ja useYuvaAnalytics()-composablen. NUXT_PUBLIC_YUVA_ANALYTICS_KEY ohittaa avaimen ajon aikana."
@@ -2465,13 +2494,17 @@ msgstr "Aikaväli on yksityiskohtaisten tietojen ulkopuolella."
 msgid "The report could not be loaded"
 msgstr "Raporttia ei voitu ladata"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Skripti, hälytykset, jakaminen ja mitä säilytetään."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Palvelimen oma tietokanta"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Niiden tavoitteet säilyvät."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Niiden luvut poistetaan myös. Tätä ei voi perua."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM-lähde"
 msgid "UTM term"
 msgstr "UTM-termi"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Kävijät, joilla on Do Not Track tai Global Privacy Control, eivät lä
 msgid "Visits"
 msgstr "Käynnit"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Käynnit ja tapahtumat, jotka lasketaan onnistumiseksi"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Käynnit, joissa on yksi sivu- tai näyttönäyttö eikä muuta."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Verkkosivusto"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Verkkosivusto tai sovellus"
@@ -2820,10 +2849,6 @@ msgstr "Viikot"
 msgid "What changed"
 msgstr "Mikä muuttui"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Mitä ihmiset tekivät sivustollasi ja sovelluksissasi."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Mikä erottuu"
@@ -2840,25 +2865,9 @@ msgstr "Mitä viedään"
 msgid "Where conversions come from"
 msgstr "Mistä konversiot tulevat"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Missä ihmiset putoavat pois matkalla tavoitteeseen."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Missä ominaisuuden päivä alkaa ja päättyy."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Mitä sivuja ihmiset käyvät katsomassa ja mitkä johtavat kysymyksiin"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Mitkä käynnit päättyvät kysymykseen tiimillesi."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Kuka on täällä viimeisten 30 minuutin aikana."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

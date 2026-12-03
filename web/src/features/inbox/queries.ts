@@ -7,7 +7,6 @@ import {
   type ConversationBulkFailure,
   type ConversationBulkUpdate,
   type ConversationKind,
-  type ConversationListItem,
   type InboxPurpose,
 } from "@/lib/api"
 import { keys, type ConversationFilters, type DraftFilters } from "@/lib/keys"
@@ -34,13 +33,6 @@ export function useConversations(filters: ConversationFilters, enabled = true) {
     getNextPageParam: (last) => last.next_cursor,
     enabled,
   })
-}
-
-export function useLoadedCount(filters: ConversationFilters, keep?: (c: ConversationListItem) => boolean) {
-  const q = useConversations(filters)
-  if (!q.data || q.hasNextPage) return undefined
-  const items = q.data.pages.flatMap((p) => p.items)
-  return keep ? items.filter(keep).length : items.length
 }
 
 export function useCounts(kind?: ConversationKind[], purpose: InboxPurpose | null = "support") {

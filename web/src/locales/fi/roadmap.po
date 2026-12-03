@@ -16,10 +16,6 @@ msgstr "Tuotteella {inboxName} ei ole verkkochat-kanavaa. Lisää ensin yksi, ko
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# palaute} other {# palautetta}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# idea} other {# ideaa}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} odottaa hyväksyntää"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Laskee julkisen taulun sivunäytöt ilman evästeitä."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Luo taulu"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Luo taulu ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Kaikkien viestit julkaistaan heti, paitsi niiden tekijöiden, jotka merk
 msgid "Feedback"
 msgstr "Palaute"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Lähettäjä"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Hyviä uutisia: ”{title}” on julkaistu. Kiitos, että pyysit sitä."
@@ -203,10 +197,6 @@ msgstr "Idea"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Idea luotu"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Ideat, joita asiakkaasi äänestävät, ja niiden taustalla oleva palaute"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Tee yksityiseksi"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Tee yksityiseksi ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Tee julkiseksi"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Tee julkiseksi ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Nimi"
 msgid "New idea"
 msgstr "Uusi idea"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Uusi idea ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Uusi idea tästä palautteesta"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Yksikään taulu ei ole vielä julkinen. Julkaise yksi Asetuksissa."
+msgid "No board yet"
+msgstr "Ei vielä taulua"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Käytä 3–48 kirjainta, numeroa ja sisäisiä yhdysmerkkejä."
 msgid "View board"
 msgstr "Näytä taulu"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Näkyvyys"

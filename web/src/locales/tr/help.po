@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} makale} other {{shown} makale}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Alt koleksiyon ekle"
 msgid "Add locale"
 msgstr "Dil ekle"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Adres"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Adres ve arama"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Makale görüntüleme"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Makaleler"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Makaleler bu dillerde yazılıp yayımlanabilir. Ziyaretçiler, varsa kendi dillerini görür."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Makaleler koleksiyonsuz da kalabilir."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Bu koleksiyondaki makaleler"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "İnsanların size yazmadan önce okuduğu makaleler"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "İptal edildi"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Değişti"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Oturum denetleniyor"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
 
@@ -281,12 +275,9 @@ msgstr "Kod bloğu"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Koleksiyon"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Koleksiyonlar"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Yardım merkezini koleksiyonları, makaleleri, revizyonları ve sayaçla
 msgid "Description"
 msgstr "Açıklama"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Bilgiler"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API anahtarı"
@@ -389,7 +384,6 @@ msgstr "Taslak"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Taslak gönderildi. Bir sahip veya yönetici yayımlayabilir."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Taslaklar"
@@ -431,25 +425,17 @@ msgstr "Tüm çeviriler, revizyonları ve sayaçları silinir."
 msgid "Everything imported is a draft."
 msgstr "İçe aktarılan her şey taslaktır."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Yazılan her şey yayımlandı."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Başarısız"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Koleksiyona göre süz"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Duruma göre süz"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Biçimlendirme"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Hiçbir şey bulunamadı"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Ziyaretçilerin gezinebilmesi için makaleleri gruplayın. Bir koleksiyo
 msgid "Heading"
 msgstr "Başlık"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Yardım merkezi"
@@ -485,7 +469,6 @@ msgstr "Yardım merkezi silindi"
 msgid "Help centers are turned off on this server."
 msgstr "Yardım merkezleri bu sunucuda kapalı."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Yararlı"
@@ -542,7 +525,6 @@ msgstr "Taslağı ve revizyonları silinir. Diğer diller kalır."
 msgid "Keep mine"
 msgstr "Benimkini koru"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Dil"
 msgid "Language of the articles"
 msgstr "Makalelerin dili"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Diller"
@@ -560,10 +543,6 @@ msgstr "Diller"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Son {d} gün"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Son 7 gün"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Daha fazla"
 msgid "More for {name}"
 msgstr "{name} için daha fazlası"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "gezin"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "{name} öğesini taşıyın. Sürükleyin veya ok tuşlarıyla Alt’a basın."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "Yeni adres"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "yeni makale"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Yeni makale"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Yeni makale ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Yeni koleksiyon"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Yeni koleksiyon ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Bu dönemde hiçbir makale okunmadı."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Henüz makale yok. Müşterilerinizin sürekli sorduğu ilk yanıtı yazın."
+msgid "No articles yet"
+msgstr "Henüz makale yok"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Koleksiyon yok"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Henüz koleksiyon yok. Makaleler koleksiyonsuz kalabilir."
+msgid "No collections yet"
+msgstr "Henüz koleksiyon yok"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Taslak yok. Yazılan her şey yayımlandı."
+msgid "No drafts."
+msgstr "Taslak yok."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Bunu yalnızca sahipler ve yöneticiler yapabilir."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Zendesk taşımasını yalnızca sahipler ve yöneticiler kullanabilir."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "aç"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Taslakları aç"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language} dilinde orijinal"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Orijinal metin ({alt} C)"
+msgid "Original text"
+msgstr "Özgün metin"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Fiş"
 msgid "Preview"
 msgstr "Önizleme"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Önizleme ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Önizleme ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Yayımla"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Yayımla ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Açılan sonuçlar"
 msgid "Revisions"
 msgstr "Revizyonlar"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Revizyonlar ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Makaleler arası bağlantılar yeniden yazılıyor"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Kaydedildi"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Kaydediliyor"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Kaydediliyor…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "ara"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Makalelerde ara…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Arama boşlukları"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Başlıklarda ara"
 msgid "Search words"
 msgstr "Arama sözcükleri"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Arandı, bir şey bulunamadı"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Aramalar"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Sonuçsuz aramalar"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "seç"
+msgid "Select all"
+msgstr "Tümünü seç"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Gönderilen"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Bunları eski adreste kendiniz kurmalısınız. Yeni adres, makaleyi yayımlayana kadar “bulunamadı” yanıtı verir."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Ayarlar"
@@ -1020,10 +950,6 @@ msgstr "Ana sayfada adın altında gösterilir."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Makalenin ziyaretçinin dilinde çevirisi yoksa gösterilir."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Site"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Site bağlantısı"
@@ -1052,17 +978,19 @@ msgstr "İçe aktarmayı başlat"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Bir başlıkla başlayın. Metni sonra yazarsınız; yayımlanana kadar taslak kalır."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "Durum"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Taslağı gönder"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Durum"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Taslağı gönder ({publishKey})"
+msgid "Submit draft"
+msgstr "Taslağı gönder"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Aramak için bir sözcük yazın."
 msgid "Unpublish"
 msgstr "Yayından kaldır"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Yayından kaldır ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Seçili çeviriler yayından kaldırılsın mı?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Bu çeviri yayından kaldırılsın mı?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Yayında değil"
 
@@ -1205,6 +1127,10 @@ msgstr "Yayımlanmamış değişiklikler"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Kaydedilmemiş değişiklikler"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Başlıksız makale"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Görüntüle"
 msgid "View site"
 msgstr "Siteyi görüntüle"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Siteyi görüntüle ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Görüntüleme"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Görünürlük"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Ziyaretçilerin yazdığı ama hiçbir şey bulamayan sözcükler. Her biri için yeni bir makale en hızlı çözümdür."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Yaz"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Yanıtı Markdown ile yazın…"
+msgid "Write the article in Markdown…"
+msgstr "Makaleyi Markdown ile yazın…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Müşterilerinizin sürekli sorduğu ilk yanıtı yazın."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Makaleler ve görseller yazılıyor"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Koleksiyonlar yazılıyor"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Burada yazılır, Yuva'nın barındırdığı sayfalarda gösterilir, sohbet widget'ında ve yanıt kutusunda aranır. Kendi sitenizdeki dokümantasyon sayfaları <0>Dokümanlar</0> altındadır."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

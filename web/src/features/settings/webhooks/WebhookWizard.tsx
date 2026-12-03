@@ -14,7 +14,7 @@ import { useWebhookDraft, webhookPaths, type WebhookWizardState } from "@/featur
 import { EventPicker, UrlProblem, urlProblem, validUrl } from "@/features/settings/webhooks/events"
 import { useSetEndpoint } from "@/features/settings/webhooks/queries"
 import { SignatureHint } from "@/features/settings/webhooks/SignatureHint"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { idempotencyKey } from "@/features/setup/draft"
 import { PreviewCaption } from "@/features/setup/previews"
 import { api, unwrap } from "@/lib/api"
@@ -37,8 +37,8 @@ function Envelope({ event }: { event: string }) {
     data: { id: "0194b2c4-5e83-7f1a-8d27-90c4b1a6e3d5" },
   }
   return (
-    <div className="flex w-full max-w-[26rem] flex-col items-center" aria-hidden="true">
-      <pre className="w-full rounded-2xl border bg-card p-5 font-mono text-caption leading-relaxed break-all whitespace-pre-wrap shadow-[0_1px_2px_rgb(15_23_42/0.04),0_24px_60px_-28px_rgb(15_23_42/0.35)]">
+    <div className="flex w-full max-w-104 flex-col items-center" aria-hidden="true">
+      <pre className="w-full border-y border-hairline py-5 font-mono text-caption leading-relaxed break-all whitespace-pre-wrap shadow-lift">
         {JSON.stringify(sample, null, 2)}
       </pre>
     </div>
@@ -89,8 +89,8 @@ function Layout({
       leave={
         stage === "done" ? null : (
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             data-testid="setup-later"
             onClick={() => {
               onLeave?.()
@@ -147,12 +147,13 @@ export function WebhookEndpointStep() {
           error={shownProblem && <UrlProblem problem={shownProblem} />}
         >
           <Input
+            variant="code"
+            size="lg"
             id="webhook-url"
             type="url"
             autoFocus
             required
             maxLength={2000}
-            className="h-10 rounded-xl font-mono text-caption"
             value={draft.url}
             placeholder="https://api.example.com/yuva/webhook"
             onChange={(e) => {
@@ -165,9 +166,9 @@ export function WebhookEndpointStep() {
         </Field>
         <Field label={<Trans>Description (optional)</Trans>} htmlFor="webhook-description">
           <Input
+            size="lg"
             id="webhook-description"
             maxLength={200}
-            className="h-10 rounded-xl"
             value={draft.description}
             placeholder={t`Push notifications`}
             onChange={(e) => patch({ description: e.target.value })}
@@ -304,7 +305,7 @@ export function WebhookEventsStep() {
             onIncludeNotes={(on) => patch({ includeNotes: on })}
           />
           {touched && events.length === 0 && (
-            <p role="alert" className="text-small text-destructive">
+            <p role="alert" className="text-small text-bad">
               <Trans>Pick at least one event.</Trans>
             </p>
           )}
@@ -364,7 +365,7 @@ export function WebhookDoneStep() {
               <Trans>Signing secret</Trans>
             </p>
             <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all">
+              <code className="min-w-0 flex-1 rounded-md bg-raise px-3 py-2 font-mono text-caption break-all">
                 {secret}
               </code>
               <CopyButton value={secret} />
@@ -381,18 +382,19 @@ export function WebhookDoneStep() {
         <SignatureHint />
         <div className="flex flex-wrap gap-2">
           <Button
-            size="lg"
+            variant="ink"
+            size="bar"
             render={<Link to={`/settings/webhooks/${done.endpointId}`} />}
             data-testid="setup-open-endpoint"
           >
             <Trans>Open the endpoint</Trans>
           </Button>
-          <Button size="lg" variant="outline" render={<Link to={webhookPaths(locked).endpoint} state={back} />}>
+          <Button size="bar" variant="line" render={<Link to={webhookPaths(locked).endpoint} state={back} />}>
             <Trans>Add another</Trans>
           </Button>
           <Button
-            size="lg"
-            variant="outline"
+            size="bar"
+            variant="line"
             onClick={() =>
               navigate(state.back ?? (locked ? `/settings/inboxes/${locked}/webhooks` : "/settings/webhooks"), {
                 replace: true,

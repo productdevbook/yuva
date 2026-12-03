@@ -61,7 +61,6 @@ export function AppShell() {
       if (!chats && !pathname.startsWith("/feedback")) navigate(inboxRoot(apart))
       focusListSearch()
     },
-    [SHORTCUTS.home]: () => go("home"),
     [SHORTCUTS.contacts]: () => go("contacts"),
     [SHORTCUTS.conversations]: () => go("conversations"),
     [SHORTCUTS.mail]: () => go("mail"),

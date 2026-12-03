@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { designLink, useDesign, useDesigns, useRender } from "@/features/designs/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 
 const NONE = "none"
 const WIDTH = 600
@@ -19,10 +19,7 @@ export function DesignThumb({ designId, inboxId }: { designId: string; inboxId: 
   const design = useDesign(designId)
   const render = useRender(design.data ? { document: design.data.document, inbox_id: inboxId } : null)
   return (
-    <div
-      className="relative h-60 w-[180px] shrink-0 overflow-hidden rounded-xl border bg-white"
-      data-testid="design-thumb"
-    >
+    <div className="relative h-60 w-45 shrink-0 overflow-hidden rounded-xl border bg-white" data-testid="design-thumb">
       {render.data ? (
         <div
           className="pointer-events-none absolute top-0 start-0 origin-top-left rtl:origin-top-right"
@@ -69,7 +66,7 @@ export function DesignPicker({
       {value ? (
         <DesignThumb designId={value} inboxId={inboxId} />
       ) : (
-        <div className="grid h-60 w-[180px] shrink-0 place-items-center rounded-xl border-2 border-dashed text-faint">
+        <div className="grid h-60 w-45 shrink-0 place-items-center rounded-xl border-2 border-dashed text-faint">
           <LayoutTemplateIcon className="size-7" />
         </div>
       )}
@@ -98,7 +95,7 @@ export function DesignPicker({
         <div className="flex flex-wrap gap-2">
           {value && (
             <Button
-              variant="outline"
+              variant="line"
               size="sm"
               render={<Link to={designLink(value)} />}
               title={t`Edit the design (${edit})`}
@@ -109,7 +106,7 @@ export function DesignPicker({
             </Button>
           )}
           {!disabled && (
-            <Button variant="ghost" size="sm" render={<Link to="/broadcasts/designs/new" />}>
+            <Button variant="plain" size="sm" render={<Link to="/broadcasts/designs/new" />}>
               <PlusIcon />
               <Trans>New design</Trans>
             </Button>

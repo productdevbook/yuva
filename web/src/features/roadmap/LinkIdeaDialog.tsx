@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { boardOfInbox, ideaLink, useBoards, useIdeaSearch, useLinkIdea, useStartIdea } from "@/features/roadmap/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Conversation } from "@/lib/api"
 
 function firstLine(text: string) {
@@ -39,7 +39,7 @@ function NewIdea({ c, onClose, onBack }: { c: Conversation; onClose: () => void;
   const ready = title.trim().length >= 3 && !!body.trim() && !start.isPending
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid="new-idea-dialog">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="new-idea-dialog">
         <form
           className="flex flex-col gap-5"
           onSubmit={(e) => {
@@ -93,10 +93,10 @@ function NewIdea({ c, onClose, onBack }: { c: Conversation; onClose: () => void;
           </Field>
           <ErrorLine error={start.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onBack}>
+            <Button type="button" variant="plain" onClick={onBack}>
               <Trans>Back</Trans>
             </Button>
-            <Button type="submit" disabled={!ready} data-testid="new-idea-submit">
+            <Button variant="ink" type="submit" disabled={!ready} data-testid="new-idea-submit">
               <Trans>Start the idea</Trans>
             </Button>
           </DialogFooter>
@@ -139,21 +139,21 @@ export default function LinkIdeaDialog({
       onOpenChange={(o) => !o && !link.isPending && onClose()}
       title={t`Link to an idea`}
       description={t`Pick an idea of this inbox’s board`}
-      className="top-[14vh] w-[560px] max-w-[calc(100%-32px)] gap-0 rounded-[18px]! border bg-card p-0 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] sm:max-w-[560px]"
+      className="top-vh-14 w-140 max-w-inset gap-0 rounded-dialog! border bg-card p-0 shadow-dialog sm:max-w-140"
     >
-      <Command className="rounded-[18px]! bg-card p-0" data-testid="link-idea" loop shouldFilter={false}>
-        <div className="flex items-center gap-3 border-b pe-[18px]">
+      <Command className="rounded-dialog! bg-card p-0" data-testid="link-idea" loop shouldFilter={false}>
+        <div className="flex items-center gap-3 border-b pe-4.5">
           <CommandPrimitive.Input
             value={q}
             onValueChange={setQ}
             placeholder={t`Link this feedback to an idea…`}
             aria-label={t`Search ideas`}
-            className="min-w-0 flex-1 bg-transparent px-[18px] py-4 text-base outline-none md:text-body placeholder:text-faint"
+            className="min-w-0 flex-1 bg-transparent px-4.5 py-4 text-base outline-none md:text-body placeholder:text-faint"
             data-testid="link-idea-search"
           />
           {board && <span className="max-w-40 shrink-0 truncate text-caption text-faint">{board.name}</span>}
         </div>
-        <CommandList className="max-h-[50vh] p-1.5">
+        <CommandList className="max-h-vh-50 p-1.5">
           {boards.isPending || (board && ideas.isPending) ? (
             <div className="grid gap-2 p-2">
               <Skeleton className="h-9 w-full" />
@@ -163,8 +163,8 @@ export default function LinkIdeaDialog({
             <div className="flex flex-col items-center gap-3 px-6 py-8 text-center text-muted-foreground">
               <Trans>This inbox has no roadmap board. Create one under Roadmap first.</Trans>
               <Button
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 onClick={() => {
                   onClose()
                   navigate("/board")
@@ -212,7 +212,7 @@ export default function LinkIdeaDialog({
                       {idea.votes}
                     </span>
                     <span className="shrink-0 text-caption text-faint">{idea.stage ? text.stage[idea.stage] : ""}</span>
-                    {already && <CheckIcon className="text-success" aria-label={t`Already linked`} />}
+                    {already && <CheckIcon className="text-ok" aria-label={t`Already linked`} />}
                   </CommandItem>
                 )
               })}

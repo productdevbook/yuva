@@ -5,6 +5,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 
 import { CheckItem, CheckList, ErrorLine, Notice, Segmented, StepHeader } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -12,7 +13,7 @@ import { Switch } from "@/components/ui/switch"
 import { emailForm, emailInput } from "@/features/settings/channels/email/form"
 import { slugify } from "@/features/settings/inboxes/slugify"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { useMigrationFolders, useMigrationStep, useUpdateMigration } from "@/features/migrations/queries"
 import { isHelpdesk } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
@@ -250,12 +251,27 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
         </Notice>
       )}
 
-      <form
-        className="flex flex-col gap-8"
-        onSubmit={(e) => {
-          e.preventDefault()
+      <FormPage
+        submit={null}
+
+        onSubmit={() => {
           if (ready && canEdit) save.mutate()
         }}
+
+        error={save.error}
+
+        footer={
+          <Button
+            variant="ink"
+            type="submit"
+            size="bar"
+            disabled={!ready || !canEdit || save.isPending}
+            data-testid="migration-map-continue"
+          >
+            <Trans>Continue</Trans>
+            <ArrowRightIcon className="rtl:rotate-180" />
+          </Button>
+        }
       >
         <fieldset className="flex min-w-0 flex-col gap-4" disabled={!canEdit}>
           <legend className="mb-3 text-title">
@@ -276,19 +292,19 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
             <div className="flex items-end gap-2">
               <Field label={<Trans>Name of the new inbox</Trans>} htmlFor="migration-inbox-name" className="flex-1">
                 <Input
+                  size="lg"
                   id="migration-inbox-name"
                   value={newName}
                   maxLength={200}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder={t`For example Fieldnote`}
-                  className="h-10 rounded-xl"
                   data-testid="migration-inbox-name"
                 />
               </Field>
               <Button
+                size="lg"
                 type="button"
-                variant="outline"
-                className="h-10"
+                variant="line"
                 onClick={() => createInbox.mutate()}
                 disabled={!newName.trim() || createInbox.isPending}
               >
@@ -301,7 +317,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
             <div data-testid="migration-channel">
               {channel ? (
                 <p className="flex items-center gap-2 text-body text-muted-foreground">
-                  <CheckIcon className="size-4 shrink-0 text-success" />
+                  <CheckIcon className="size-4 shrink-0 text-ok" />
                   <Trans>
                     Mail goes into the e-mail channel “{channelName}”, which receives {address}.
                   </Trans>
@@ -315,7 +331,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                     </Trans>
                   </p>
                   {taken ? (
-                    <p className="text-destructive" role="alert">
+                    <p className="text-bad" role="alert">
                       <Trans>
                         Another channel already receives mail at {address}, in this workspace or another. Use that
                         channel's inbox, or remove the address there first.
@@ -325,8 +341,9 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                     <ErrorLine error={createChannel.error} />
                   )}
                   <Button
+                    variant="ink"
                     type="button"
-                    size="sm"
+                    size="bar"
                     className="self-start"
                     onClick={() => createChannel.mutate()}
                     disabled={createChannel.isPending}
@@ -360,7 +377,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                 replies reach the customer. An inbox without an e-mail channel keeps them as history only.
               </Trans>
             </p>
-            <ul className="flex flex-col divide-y rounded-xl border">
+            <ul className="flex flex-col divide-y border-y border-hairline">
               {deskFolders.map(({ id, name, address: folderAddress }) => (
                 <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5">
                   <span className="flex min-w-0 flex-1 basis-40 flex-col">
@@ -399,7 +416,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                 <Trans>The scan found no agents.</Trans>
               </p>
             ) : (
-              <ul className="flex flex-col divide-y rounded-xl border" aria-label={t`Agents`}>
+              <ul className="flex flex-col divide-y border-y border-hairline" aria-label={t`Agents`}>
                 {agents.map(({ address: sender, name: agent, messages: assigned }) => (
                   <li key={sender} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5">
                     <span className="flex min-w-0 flex-1 basis-40 flex-col">
@@ -479,7 +496,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                 })}
               </CheckList>
             )}
-            <ul className="flex flex-col divide-y rounded-xl border" aria-label={t`Team addresses`}>
+            <ul className="flex flex-col divide-y border-y border-hairline" aria-label={t`Team addresses`}>
               {senders.map((sender) => (
                 <li key={sender} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5">
                   <span className="min-w-0 flex-1 basis-40 truncate text-body">{sender}</span>
@@ -496,8 +513,8 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                   {sender !== address && (
                     <Button
                       type="button"
-                      variant="ghost"
-                      size="icon-sm"
+                      variant="plain"
+                      size="icon-bar"
                       onClick={() => toggleTeam(sender, false)}
                       aria-label={t`Remove ${sender}`}
                     >
@@ -510,6 +527,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
             <div className="flex items-end gap-2">
               <Field label={<Trans>Another team address</Trans>} htmlFor="migration-team-add" className="flex-1">
                 <Input
+                  size="lg"
                   id="migration-team-add"
                   type="email"
                   value={adding}
@@ -521,17 +539,10 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                     }
                   }}
                   placeholder={t`sales@example.com`}
-                  className="h-10 rounded-xl"
                   data-testid="migration-team-add"
                 />
               </Field>
-              <Button
-                type="button"
-                variant="outline"
-                className="h-10"
-                onClick={addTeam}
-                disabled={!EMAIL.test(adding.trim())}
-              >
+              <Button size="lg" type="button" variant="line" onClick={addTeam} disabled={!EMAIL.test(adding.trim())}>
                 <Trans>Add</Trans>
               </Button>
             </div>
@@ -548,7 +559,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                 <Trans>Your folders and labels become Yuva labels on the conversations they hold.</Trans>
               )}
             </p>
-            <ul className="flex flex-col divide-y rounded-xl border">
+            <ul className="flex flex-col divide-y border-y border-hairline">
               {labelFolders.map(({ id, name }) => (
                 <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5">
                   <span className="min-w-0 flex-1 basis-40 truncate text-body">{name}</span>
@@ -600,7 +611,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
                   inputMode="numeric"
                   value={days}
                   onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))}
-                  className="h-9 w-24 rounded-lg"
+                  className="w-24"
                   data-testid="migration-close-days"
                 />
               </Field>
@@ -630,19 +641,7 @@ export function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }
             <Switch checked={keep} onCheckedChange={setKeep} disabled={!canEdit} />
           </Label>
         )}
-
-        <ErrorLine error={save.error} />
-        <Button
-          type="submit"
-          size="lg"
-          className="self-start"
-          disabled={!ready || !canEdit || save.isPending}
-          data-testid="migration-map-continue"
-        >
-          <Trans>Continue</Trans>
-          <ArrowRightIcon className="rtl:rotate-180" />
-        </Button>
-      </form>
+      </FormPage>
     </WizardLayout>
   )
 }

@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { useCreateChangelog } from "@/features/changelog/queries"
 import { ErrorLine } from "@/features/changelog/text"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { slugify, validSlug } from "@/features/status/CreatePageForm"
 import type { Changelog } from "@/lib/api"
 
@@ -90,10 +90,10 @@ export function CreateChangelogDialog({
           </Field>
           <ErrorLine error={create.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ok || create.isPending} data-testid="create-changelog">
+            <Button variant="ink" type="submit" disabled={!ok || create.isPending} data-testid="create-changelog">
               {create.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Create changelog</Trans>
             </Button>

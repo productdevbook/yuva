@@ -41,10 +41,6 @@ msgstr "Ulkoasussa voi olla enintään 200 lohkoa."
 msgid "A design can hold one message block."
 msgstr "Pohjassa voi olla yksi viestilohko."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Ulkoasu on viestin ilme: aloita mallista ja käytä sitä sitten joukkolähetyksiisi."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Kenttä ilman varaarvoa voi jättää aukon, kuten ”Hei ,”."
@@ -89,14 +85,9 @@ msgstr "Jäljellä on käännös lohkolle, jossa ei enää ole tekstiä."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Versio säilytetään enintään kymmenen minuutin välein muokatessasi, kun tallennat käsin, kun palautat yhden ja kun jonkun toisen tallennus voittaa ristiriidan. Uusimmat 50 säilyvät."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Lisää"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Lisää lohko"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Lisää omia rivejäsi pakollisen alatunnisteen yläpuolelle"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Lisätään jokaiseen viestiin: virallinen nimesi ja postiosoitteesi, miksi henkilö saa viestin sekä poistumis- ja asetuslinkit."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Lohkojen lisääminen ja asettelun muuttaminen tehdään tietokoneella."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arkistoi"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Arkistoidaanko valitut mallit ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Arkistoi valitut mallit (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Kuvaile tämä kuva ihmisille, jotka eivät näe sitä, tai merkitse se 
 msgid "Description for screen readers"
 msgstr "Kuvaus ruudunlukijoille"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Ulkoasu"
@@ -487,10 +485,6 @@ msgstr "Sähköpostiosoite"
 msgid "E-mail designs"
 msgstr "Sähköpostiulkoasut"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Sähköpostipohjat, joita käytät uudelleen joukkolähetyksissä"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Helppolukuinen: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Tapahtuma"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Kaikki lajit"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Jokainen tuote"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Alkuperäinen ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Omistajat ja ylläpitäjät tekevät sähköpostiulkoasuja ja lähettävät joukkolähetyksiä."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Omistajat ja ylläpitäjät tekevät sähköpostiulkoasuja ja lähettävät joukkolähetyksiä. Arkistointi säilyttää versiot."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Sivun tausta"
@@ -1011,10 +1005,6 @@ msgstr "Asetuslinkki"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Esikatselu"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Esikatselu: {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Toissijainen teksti"
 msgid "Section"
 msgstr "Osio"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Valitse {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Valitse lohko muuttaaksesi sitä. Ulkoasun asetukset koskevat koko viestiä."
@@ -1160,6 +1154,10 @@ msgstr "Valitse lohko muuttaaksesi sitä. Ulkoasun asetukset koskevat koko viest
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Valitse lohko muuttaaksesi sitä. Nämä asetukset koskevat koko viestiä."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Muoto"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Näytä"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Näytä arkistoidut"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Näytä arkistoidut ulkoasut"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

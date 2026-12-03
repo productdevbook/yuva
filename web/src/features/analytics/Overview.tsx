@@ -47,7 +47,7 @@ export function Change({ now, before, metric }: { now?: number; before?: number;
     <span
       className={cn(
         "inline-flex items-center gap-0.5 text-caption font-medium tabular-nums",
-        change === 0 ? "text-faint" : good ? "text-success" : "text-destructive"
+        change === 0 ? "text-faint" : good ? "text-ok" : "text-bad"
       )}
       data-testid="kpi-change"
     >
@@ -56,41 +56,6 @@ export function Change({ now, before, metric }: { now?: number; before?: number;
         change
       )}
     </span>
-  )
-}
-
-export function KpiTile({
-  label,
-  value,
-  hint,
-  live,
-  testId,
-  className,
-  wrapLabel,
-}: {
-  label: React.ReactNode
-  value: React.ReactNode
-  hint?: React.ReactNode
-  live?: boolean
-  wrapLabel?: boolean
-  testId?: string
-  className?: string
-}) {
-  return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-1 basis-0 flex-col gap-0.5 rounded-[10px] border bg-background px-4 py-3.5 @max-[900px]:basis-[calc(50%-5px)]",
-        className
-      )}
-      data-testid={testId}
-    >
-      <span className="flex min-w-0 items-center gap-1.5 text-small text-faint">
-        {live && <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden />}
-        <span className={wrapLabel ? "line-clamp-2" : "truncate"}>{label}</span>
-      </span>
-      <b className="text-[22px] leading-7 font-semibold tracking-[-0.01em] whitespace-nowrap tabular-nums">{value}</b>
-      <span className="min-h-4 text-caption text-faint">{hint}</span>
-    </div>
   )
 }
 
@@ -169,7 +134,7 @@ function Kpis() {
                   <Trans>Link an inbox to count them</Trans>
                 </Link>
               ) : conversations !== undefined && visitors > 0 ? (
-                <span className="text-success">{t`${share1.format(conversations / visitors)} of visitors`}</span>
+                <span className="text-ok">{t`${share1.format(conversations / visitors)} of visitors`}</span>
               ) : undefined
             }
             testId="kpi-conversations"
@@ -193,7 +158,7 @@ function Delta({ now, before, metric }: { now?: number; before?: number; metric:
         change
       )
   return (
-    <span className={cn("tabular-nums", good ? "text-success" : "text-destructive")} data-testid="kpi-change">
+    <span className={cn("tabular-nums", good ? "text-ok" : "text-bad")} data-testid="kpi-change">
       {rate ? <Trans>{shown} pts</Trans> : shown}
     </span>
   )
@@ -311,7 +276,7 @@ export function TimeChart({ metric: fixed, goalId }: { metric?: NumMetric; goalI
                     <div className="flex w-full items-center gap-2">
                       <span
                         className={cn(
-                          "size-2.5 shrink-0 rounded-[2px]",
+                          "size-2.5 shrink-0 rounded-mark",
                           name === "previous" ? "border border-dashed border-muted-foreground" : "bg-brand"
                         )}
                       />
@@ -442,7 +407,7 @@ function VisitorsChart() {
       testId="analytics-chart"
     >
       {q.isPending ? (
-        <Skeleton className="h-[200px]" />
+        <Skeleton className="h-50" />
       ) : q.error ? (
         <PanelProblem error={q.error} />
       ) : rows.length === 0 ? (
@@ -452,7 +417,7 @@ function VisitorsChart() {
       ) : (
         <ChartContainer
           config={config}
-          className="aspect-auto h-[200px] w-full"
+          className="aspect-auto h-50 w-full"
           role="img"
           aria-label={text.metric.visitors}
         >

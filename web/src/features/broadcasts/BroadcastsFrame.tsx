@@ -1,7 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { MailIcon } from "lucide-react"
+import { useCallback, useState } from "react"
 import { Link, useNavigate, type To } from "react-router"
 
-import { Dot, InfoColumn, PageLayout, PageTop } from "@/components/common"
+import { useShell } from "@/app/shell"
+import { Notice } from "@/components/common"
+import { DetailLayout, DetailHead } from "@/components/common/DetailLayout"
+import { PropertiesPanel, useDetailsPanel } from "@/components/common/PropertiesPanel"
+import { PreviewBar } from "@/components/common/PreviewBar"
+import { BackButton, Crumbs, PageHeader } from "@/components/shell/PageHeader"
 import { FINISHED, isActive, useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { senderState, StateBadge } from "@/features/broadcasts/BroadcastParts"
 import { useInboxChannels, useLists } from "@/features/broadcasts/queries"
@@ -12,11 +19,10 @@ import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsPhone } from "@/hooks/use-media-query"
 import type { Broadcast, DeliverabilityCheck } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
 export type BroadcastView = "all" | "drafts" | "scheduled" | "sent"
-export type BroadcastsPlace = BroadcastView | "triggered" | "lists" | "designs"
+type BroadcastsPlace = BroadcastView | "triggered" | "lists" | "designs"
 
 export const VIEWS: BroadcastView[] = ["all", "drafts", "scheduled", "sent"]
 
@@ -33,16 +39,12 @@ export function viewLink(v: BroadcastView) {
 
 let remembered: { view: BroadcastView; y: number } = { view: "all", y: 0 }
 
-export function rememberList(view: BroadcastView, y = window.scrollY) {
+export function rememberList(view: BroadcastView, y = 0) {
   remembered = { view, y }
 }
 
 export function rememberedList() {
   return remembered
-}
-
-export function useFlat() {
-  return !useIsPhone()
 }
 
 export function useViewNames(): Record<BroadcastsPlace, string> {
@@ -110,33 +112,38 @@ export function SenderLine({ inboxId, channelId }: { inboxId?: string; channelId
   const check = useDeliverability(channel?.email?.smtp ? channel.id : undefined).data
   if (!inboxId || !channel?.email) return null
   const address = channel.email.from_address || channel.email.address
+  const ok = !!check && senderOk(check)
   return (
-    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5" data-testid="broadcasts-sender">
-      <span
-        aria-hidden
-        className={cn("size-[7px] shrink-0 rounded-full", check && senderOk(check) ? "bg-success" : "bg-warning")}
-      />
-      <Trans>
-        Sending from{" "}
-        <span className="font-medium text-foreground" dir="ltr">
-          {address}
-        </span>
-      </Trans>
-      <span aria-hidden>·</span>
-      {check === undefined ? null : check && senderOk(check) ? (
-        <span>
-          <Trans>SPF, DKIM and DMARC pass</Trans>
-        </span>
-      ) : (
-        <Link
-          to={channelLink(inboxId, channel.id, "deliverability")}
-          className="text-warning underline-offset-4 hover:underline"
-          data-testid="broadcasts-sender-check"
-        >
-          {check ? <Trans>SPF, DKIM or DMARC needs a look</Trans> : <Trans>Check SPF, DKIM and DMARC</Trans>}
-        </Link>
-      )}
-    </span>
+    <Notice
+      size="sm"
+      icon={MailIcon}
+      tone={check && !ok ? "warning" : "info"}
+      className="mx-4 mt-3 phone:mx-3"
+      data-testid="broadcasts-sender"
+    >
+      <p className="m-0 flex min-w-0 flex-wrap items-center gap-x-1.5">
+        <Trans>
+          Sending from{" "}
+          <span className="font-medium text-foreground" dir="ltr">
+            {address}
+          </span>
+        </Trans>
+        <span aria-hidden>·</span>
+        {check === undefined ? null : ok ? (
+          <span>
+            <Trans>SPF, DKIM and DMARC pass</Trans>
+          </span>
+        ) : (
+          <Link
+            to={channelLink(inboxId, channel.id, "deliverability")}
+            className="text-warn underline-offset-4 hover:underline"
+            data-testid="broadcasts-sender-check"
+          >
+            {check ? <Trans>SPF, DKIM or DMARC needs a look</Trans> : <Trans>Check SPF, DKIM and DMARC</Trans>}
+          </Link>
+        )}
+      </p>
+    </Notice>
   )
 }
 
@@ -144,85 +151,132 @@ function senderOk(c: DeliverabilityCheck) {
   return c.state === "received" && c.spf.status === "pass" && c.dkim.status === "pass" && c.dmarc.status === "pass"
 }
 
-export function BroadcastsLayout({
-  aside,
-  testId,
-  children,
-}: {
-  aside?: React.ReactNode
-  testId?: string
-  children: React.ReactNode
-}) {
-  const { t } = useLingui()
-  return (
-    <PageLayout
-      testId={testId}
-      label={t`Broadcasts`}
-      aside={aside && <InfoColumn label={t`Details`}>{aside}</InfoColumn>}
-    >
-      {children}
-    </PageLayout>
-  )
+const PANEL_KEY = "broadcast-panel"
+
+function useStoredPanel() {
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem(PANEL_KEY) !== "closed"
+    } catch {
+      return true
+    }
+  })
+  const set = useCallback((v: boolean) => {
+    setOpen(v)
+    try {
+      localStorage.setItem(PANEL_KEY, v ? "open" : "closed")
+    } catch {
+      return
+    }
+  }, [])
+  return [open, set] as const
 }
 
 export function DetailFrame({
   testId,
   back,
+  title,
   heading,
   actions,
   aside,
-  wide,
+  tabs,
   children,
 }: {
   testId: string
   back: { to: To & string; label: string }
+  title: string
   heading: React.ReactNode
   actions?: React.ReactNode
   aside?: React.ReactNode
-  wide?: boolean
+  tabs?: React.ReactNode
   children: React.ReactNode
 }) {
+  const { t } = useLingui()
   const navigate = useNavigate()
+  const { openShortcuts } = useShell()
+  const phone = useIsPhone()
+  const { wide, open, set: setOpen } = useDetailsPanel(undefined, useStoredPanel(), "panes")
   useHotkeys({ Escape: () => navigate(back.to) })
   return (
-    <BroadcastsLayout aside={aside} testId={testId}>
-      <PageTop
-        back={{ label: back.label, to: back.to }}
-        actions={actions && <div className="flex flex-wrap items-center gap-1.5">{actions}</div>}
-      />
-      <div className={cn("@container flex flex-col gap-4", wide ? "max-w-[980px]" : "max-w-[760px]")}>
-        <div className="mt-1">{heading}</div>
-        {children}
-      </div>
-    </BroadcastsLayout>
+    <DetailLayout
+      header={
+        <>
+          {phone ? (
+            <PageHeader
+              crumbs={[{ label: back.label, to: back.to, testId: "top-back" }, { label: title }]}
+              actions={actions}
+              testId="detail-header"
+            />
+          ) : (
+            <PreviewBar
+              pager={
+                <div className="flex min-w-0 shrink items-center gap-1 ps-1.5">
+                  <BackButton back={{ label: back.label, to: back.to, standalone: true }} />
+                  <Crumbs crumbs={[{ label: back.label, to: back.to, testId: "top-back" }, { label: title }]} />
+                </div>
+              }
+              onShortcuts={openShortcuts}
+              details={aside ? { open, onToggle: () => setOpen(!open) } : undefined}
+              testId="detail-header"
+            >
+              <div className="flex shrink-0 items-center gap-1.5 pe-1">{actions}</div>
+            </PreviewBar>
+          )}
+          {tabs}
+        </>
+      }
+      panel={
+        aside && (
+          <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+            {aside}
+          </PropertiesPanel>
+        )
+      }
+      panelOpen={phone || open}
+      onPanelOpenChange={phone ? undefined : setOpen}
+      panelLabel={t`Details`}
+      sheet={!phone && !wide}
+      testId={testId}
+    >
+      {heading}
+      {children}
+    </DetailLayout>
   )
 }
 
 export function DetailHeading({ b, sub }: { b: Broadcast; sub?: React.ReactNode }) {
   const inbox = (useInboxes().data ?? []).find((i) => i.id === b.inbox_id)
   return (
-    <header className="flex flex-col">
-      <div className="flex min-w-0 flex-wrap items-center gap-2 text-small text-muted-foreground">
-        <StateBadge state={b.state} kind={b.kind} />
-        {inbox && (
-          <>
-            <Dot color={inbox.branding.color} className="size-[7px] rounded-full" />
-            <span className="truncate">{inbox.name}</span>
-          </>
-        )}
-      </div>
-      <h1
-        className="m-0 mt-2.5 text-page leading-[34px] text-balance break-words"
-        dir="auto"
-        data-testid="broadcast-name-heading"
-      >
-        {b.name}
-      </h1>
+    <DetailHead
+      meta={<StateBadge state={b.state} kind={b.kind} />}
+      product={inbox && { name: inbox.name, color: inbox.branding.color }}
+      title={b.name}
+      testId="broadcast-name-heading"
+    >
       {(sub ?? b.subject) && (
-        <p className="m-0 mt-1.5 text-reading text-muted-foreground" dir="auto">
+        <p className="m-0 text-body text-muted-foreground" dir="auto">
           {sub ?? b.subject}
         </p>
       )}
-    </header>
+    </DetailHead>
   )
+}
+
+export function useClosedGroups() {
+  const [closed, setClosed] = useState<ReadonlySet<string>>(new Set())
+  const toggle = (key: string) =>
+    setClosed((cur) => {
+      const next = new Set(cur)
+      if (!next.delete(key)) next.add(key)
+      return next
+    })
+  return [closed, toggle] as const
+}
+
+export function withParam(params: URLSearchParams, pathname: string, key: string, value: string) {
+  const next = new URLSearchParams(params)
+  if (value) next.set(key, value)
+  else next.delete(key)
+  const search = next.toString()
+  return { pathname, search: search ? `?${search}` : "" }
 }

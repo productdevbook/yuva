@@ -26,7 +26,7 @@ export function ChipMulti<T extends string>({
             aria-pressed={on}
             onClick={() => onChange(toggled(value, v))}
             className={cn(
-              "inline-flex h-[30px] max-w-full items-center rounded-lg border px-2.5 text-body outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex h-7.5 max-w-full items-center rounded-lg border px-2.5 text-body outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
               on
                 ? "border-foreground bg-surface font-medium text-foreground"
                 : "border-input bg-background text-muted-foreground hover:border-faint hover:text-foreground"

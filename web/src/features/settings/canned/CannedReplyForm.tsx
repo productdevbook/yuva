@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { slugify } from "@/features/settings/inboxes/slugify"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { useCannedReplies } from "@/lib/workspace"
 import { api, unwrap, type CannedReply } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -40,7 +40,8 @@ export function CannedReplyForm({ reply, onClose }: { reply: CannedReply | null;
     },
   })
   return (
-    <FormCard
+    <FormPage
+      inline
       title={reply ? <Trans>Edit saved reply</Trans> : <Trans>New saved reply</Trans>}
       submit={<Trans>Save</Trans>}
       ready={!(save.isPending || !valid || taken)}
@@ -81,12 +82,13 @@ export function CannedReplyForm({ reply, onClose }: { reply: CannedReply | null;
             /
           </span>
           <Input
+            variant="mono"
             id="canned-shortcut"
             required
             maxLength={64}
             value={shortcut}
             aria-invalid={problem !== null || undefined}
-            className="ps-6 font-mono"
+            className="ps-6"
             onChange={(e) => {
               setTouched(true)
               setShortcut(e.target.value)
@@ -97,6 +99,6 @@ export function CannedReplyForm({ reply, onClose }: { reply: CannedReply | null;
       <Field label={<Trans>Text</Trans>} htmlFor="canned-body">
         <Textarea id="canned-body" required rows={6} value={body} onChange={(e) => setBody(e.target.value)} />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

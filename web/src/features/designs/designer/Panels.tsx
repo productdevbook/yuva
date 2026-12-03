@@ -198,9 +198,9 @@ function LayerRow({
         {block.hide && block.hide !== "none" && <EyeOffIcon className="size-3.5 shrink-0 text-faint" />}
         {issues.length > 0 &&
           (error ? (
-            <CircleAlertIcon className="size-3.5 shrink-0 text-destructive" aria-label={t`Has problems`} />
+            <CircleAlertIcon className="size-3.5 shrink-0 text-bad" aria-label={t`Has problems`} />
           ) : (
-            <TriangleAlertIcon className="size-3.5 shrink-0 text-warning" aria-label={t`Has warnings`} />
+            <TriangleAlertIcon className="size-3.5 shrink-0 text-warn" aria-label={t`Has warnings`} />
           ))}
       </div>
       {block.type === "section" && (

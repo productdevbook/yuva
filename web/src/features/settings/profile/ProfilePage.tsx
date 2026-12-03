@@ -6,7 +6,9 @@ import { SlackAccount } from "@/features/settings/slack/SlackAccount"
 import { Passkeys } from "@/features/settings/profile/Passkeys"
 import { Sessions } from "@/features/settings/profile/Sessions"
 import { ProfileForm } from "@/features/settings/profile/ProfileForm"
-import { Card, PageHeader, Rows, Section, SettingRow } from "@/features/settings/ui"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
+import { Rows, Section } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { useSession, useSignOut } from "@/lib/session"
 import { Item } from "@/components/ui/item"
 
@@ -16,18 +18,18 @@ export function ProfilePage() {
   const signOut = useSignOut()
   return (
     <>
-      <PageHeader title={<Trans>Profile</Trans>} />
+      <SettingsHeader title={<Trans>Profile</Trans>} />
       <ProfileForm key={me.person.id} />
       <Passkeys />
       <Sessions />
       <SlackAccount />
       <Section>
-        <Card flush>
+        <SettingsGroup flush>
           <Rows>
             <li>
               <Item
                 render={<button type="button" />}
-                className="min-h-[52px] rounded-none text-destructive [button]:hover:bg-muted"
+                className="min-h-13 rounded-none text-bad [button]:hover:bg-row-hover"
                 onClick={async () => {
                   await signOut()
                   navigate("/sign-in", { replace: true })
@@ -36,18 +38,18 @@ export function ProfilePage() {
                 <Trans>Sign out</Trans>
               </Item>
             </li>
-            <SettingRow
+            <SettingsRow
               title={<Trans>Delete my account</Trans>}
-              hint={
+              description={
                 <Trans>
                   Removes you from every workspace. Messages you wrote stay, shown as from a deleted member.
                 </Trans>
               }
             >
               <DeleteAccountButton email={me.person.email} size="sm" />
-            </SettingRow>
+            </SettingsRow>
           </Rows>
-        </Card>
+        </SettingsGroup>
       </Section>
     </>
   )

@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
 
-import { InfoSection, KV } from "@/components/common"
+import { PropertyRow, PropertyGroup } from "@/components/common/PropertiesPanel"
 import { formatShort } from "@/components/common/text"
 import { senderState, useBroadcastsStatus, useNumber, useSenderText } from "@/features/broadcasts/BroadcastParts"
+import { usePaceSummary } from "@/features/broadcasts/Pace"
 import { listLink, useInboxChannels, useLists } from "@/features/broadcasts/queries"
 import { designLink, useDesign } from "@/features/designs/queries"
 import { channelLink, useDeliverability } from "@/features/settings/channels/email/deliverability"
@@ -10,29 +11,19 @@ import { icons, useLines } from "@/features/settings/channels/email/Deliverabili
 import type { Broadcast, DeliverabilityCheck } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useMemberMap } from "@/lib/workspace"
-
-export function atBreak(address: string) {
-  const at = address.indexOf("@")
-  if (at < 0) return address
-  return (
-    <>
-      {address.slice(0, at)}
-      <wbr />
-      {address.slice(at)}
-    </>
-  )
-}
+import { wallClock, zoneCity, zoneLabel, zonedDateTime } from "@/lib/zones"
 
 function CheckLines({ check }: { check: DeliverabilityCheck }) {
   const lines = useLines(check)
   return lines.map((l) => (
-    <KV
+    <PropertyRow
       key={l.key}
       label={l.title}
+      title={l.text}
       value={
-        <span className="inline-flex justify-end" title={l.text} data-tone={l.tone}>
+        <span className="inline-flex items-center gap-1.5" data-tone={l.tone}>
           {icons[l.tone]}
-          <span className="sr-only">{l.text}</span>
+          <span className="truncate">{l.text}</span>
         </span>
       }
     />
@@ -47,22 +38,28 @@ export function SenderSection({ inboxId, channelId }: { inboxId: string; channel
   const state = channel ? senderState(channel) : null
   const address = channel?.email?.from_address || channel?.email?.address
   return (
-    <InfoSection title={t`Sends from`} testId="broadcast-info-sender">
+    <PropertyGroup title={t`Sends from`} testId="broadcast-info-sender">
       {!channel ? (
-        <KV label={t`Sender`} value={t`No channel yet`} tone="warn" />
+        <PropertyRow label={t`Sender`} value={t`No channel yet`} tone="warn" />
       ) : (
         <>
           {address && (
-            <p className="m-0 pb-1 font-mono text-xs text-fg2 [overflow-wrap:anywhere]" dir="ltr">
-              {atBreak(address)}
-            </p>
+            <PropertyRow
+              label={t`Address`}
+              title={address}
+              value={
+                <span className="font-mono text-caption" dir="ltr">
+                  {address}
+                </span>
+              }
+            />
           )}
-          {state && <KV label={t`Sender`} value={stateText[state]} tone={state === "ready" ? "ok" : "warn"} />}
+          {state && <PropertyRow label={t`Sender`} value={stateText[state]} tone={state === "ready" ? "ok" : "warn"} />}
           {check ? (
             <CheckLines check={check} />
           ) : (
             check === null && (
-              <KV
+              <PropertyRow
                 label={t`Deliverability`}
                 value={t`Run a check`}
                 tone="warn"
@@ -72,7 +69,7 @@ export function SenderSection({ inboxId, channelId }: { inboxId: string; channel
           )}
         </>
       )}
-    </InfoSection>
+    </PropertyGroup>
   )
 }
 
@@ -88,11 +85,11 @@ export function AudienceSection({ b, recipients }: { b: Broadcast; recipients?: 
   const design = useDesign(b.design_id ?? "").data
   const people = recipients ?? b.counts.recipients
   return (
-    <InfoSection title={b.kind === "triggered" ? t`Who gets it` : t`Audience`} testId="broadcast-info-audience">
+    <PropertyGroup title={b.kind === "triggered" ? t`Who gets it` : t`Audience`} testId="broadcast-info-audience">
       {b.audience.list_ids.map((id) => {
         const l = lists.get(id)
         return (
-          <KV
+          <PropertyRow
             key={id}
             label={l?.name ?? "…"}
             value={l ? num(l.counts.subscribed) : ""}
@@ -101,15 +98,17 @@ export function AudienceSection({ b, recipients }: { b: Broadcast; recipients?: 
           />
         )
       })}
-      {people > 0 && <KV label={t`Recipients`} value={num(people)} />}
-      {b.audience.conditions.length > 0 && <KV label={t`Conditions`} value={num(b.audience.conditions.length)} />}
-      {b.audience.locales.length > 0 && <KV label={t`Languages`} value={b.audience.locales.join(", ")} />}
-      <KV
+      {people > 0 && <PropertyRow label={t`Recipients`} value={num(people)} />}
+      {b.audience.conditions.length > 0 && (
+        <PropertyRow label={t`Conditions`} value={num(b.audience.conditions.length)} />
+      )}
+      {b.audience.locales.length > 0 && <PropertyRow label={t`Languages`} value={b.audience.locales.join(", ")} />}
+      <PropertyRow
         label={t`Design`}
-        value={design?.name ?? (b.design_id ? "…" : "—")}
+        value={design?.name ?? (b.design_id ? "…" : undefined)}
         to={canManage && b.design_id ? designLink(b.design_id) : undefined}
       />
-    </InfoSection>
+    </PropertyGroup>
   )
 }
 
@@ -128,15 +127,44 @@ export function ApprovalSection({ b }: { b: Broadcast }) {
           ? { value: t`Waiting for approval`, tone: "warn" as const }
           : { value: t`Allowed`, tone: "ok" as const }
   return (
-    <InfoSection title={t`Permission to send`} testId="broadcast-info-approval">
-      <KV label={t`Workspace`} value={permission.value} tone={permission.tone} />
-      {author && <KV label={t`Created`} value={author.name || author.email} />}
-      {by ? (
-        <KV label={t`Scheduled by`} value={by.name || by.email} />
-      ) : (
-        b.scheduled_by_api_key && <KV label={t`Scheduled by`} value={t`An API key or assistant`} />
+    <PropertyGroup title={t`Permission to send`} testId="broadcast-info-approval">
+      <PropertyRow label={t`Workspace`} value={permission.value} tone={permission.tone} />
+      {author && (
+        <PropertyRow
+          label={t`Created by`}
+          value={author.name || author.email}
+          title={[author.name, author.email].filter(Boolean).join(" · ")}
+        />
       )}
-      <KV label={t`Test mail`} value={b.last_test_at ? formatShort(b.last_test_at, i18n.locale) : t`Never`} />
-    </InfoSection>
+      {by ? (
+        <PropertyRow label={t`Scheduled by`} value={by.name || by.email} />
+      ) : (
+        b.scheduled_by_api_key && <PropertyRow label={t`Scheduled by`} value={t`An API key or assistant`} />
+      )}
+      <PropertyRow label={t`Last test`} value={b.last_test_at ? formatShort(b.last_test_at, i18n.locale) : t`Never`} />
+    </PropertyGroup>
+  )
+}
+
+export function ScheduleSection({ b, onPace, onHours }: { b: Broadcast; onPace?: () => void; onHours?: () => void }) {
+  const { t, i18n } = useLingui()
+  const paceSummary = usePaceSummary()
+  const stamp = (iso: string) =>
+    `${zonedDateTime(iso, b.timezone, i18n.locale)} ${zoneLabel(b.timezone, new Date(iso), i18n.locale)}`
+  const hours = b.send_window
+    ? `${wallClock(b.send_window.start, i18n.locale)}–${wallClock(b.send_window.end, i18n.locale)} ${zoneCity(b.timezone)}`
+    : t`Any time`
+  return (
+    <PropertyGroup title={t`Sending`} testId="broadcast-info-schedule">
+      {b.scheduled_at && !b.started_at && <PropertyRow label={t`Sends on`} value={stamp(b.scheduled_at)} />}
+      {b.started_at && <PropertyRow label={t`Started`} value={stamp(b.started_at)} />}
+      {b.finished_at && <PropertyRow label={t`Finished`} value={stamp(b.finished_at)} />}
+      <PropertyRow label={t`Sending pace`} value={paceSummary(b.pace)} onClick={onPace} testId="broadcast-info-pace" />
+      <PropertyRow label={t`Sending hours`} value={hours} onClick={onHours} testId="broadcast-info-hours" />
+      <PropertyRow
+        label={t`Time zone`}
+        value={zoneLabel(b.timezone, new Date(b.scheduled_at ?? b.started_at ?? b.updated_at), i18n.locale)}
+      />
+    </PropertyGroup>
   )
 }

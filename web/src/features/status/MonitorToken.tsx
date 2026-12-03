@@ -130,7 +130,7 @@ export function MonitorTokenDialog({
           <PushSnippets url={url} />
         )}
         <DialogFooter>
-          <Button onClick={onClose} data-testid="status-monitor-token-done">
+          <Button variant="ink" onClick={onClose} data-testid="status-monitor-token-done">
             <Trans>Done</Trans>
           </Button>
         </DialogFooter>

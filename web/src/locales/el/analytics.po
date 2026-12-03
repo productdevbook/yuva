@@ -245,6 +245,7 @@ msgstr "Προσθήκη κανόνα"
 msgid "Add a step"
 msgstr "Προσθήκη βήματος"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Προσθήκη ιστότοπου"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Όλοι οι στόχοι"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Όλοι οι ιστότοποι και οι εφαρμογές"
 
@@ -586,11 +588,6 @@ msgstr "Μετατροπές στον χρόνο"
 msgid "Conversions per 100 visitors."
 msgstr "Μετατροπές ανά 100 επισκέπτες."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Επισκέπτες χωρίς cookies στους ιστότοπους και τις εφαρμογές σας"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Αντιγράψτε το τώρα· δεν εμφανίζεται ξανά. Οι χαμένοι σύνδεσμοι μπορούν μόνο να ανακληθούν και να φτιαχτούν ξανά."
@@ -619,10 +616,6 @@ msgstr "Μετράται ως"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Χώρες"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Χώρες και πόλεις, χωρίς να αποθηκεύεται καμία διεύθυνση."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Οι ημέρες είναι στη ζώνη ώρας της ιδιότ�
 msgid "Days waiting to be summed up"
 msgstr "Ημέρες που περιμένουν να αθροιστούν"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Διαγραφή"
@@ -726,9 +722,17 @@ msgstr "Διαγραφή εξαγωγής"
 msgid "Delete funnel"
 msgstr "Διαγραφή χοάνης"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Διαγραφή χοανών"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Διαγραφή στόχου"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Διαγραφή στόχων"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Διαγραφή της ιδιότητας"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "Διαγραφή του τμήματος «{0}»;"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Διαγραφή των επιλεγμένων εξαγωγών (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Διαγραφή των επιλεγμένων χοανών ({0});"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Διαγραφή των επιλεγμένων χοανών (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Διαγραφή των επιλεγμένων στόχων ({0});"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Διαγραφή των επιλεγμένων στόχων (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Διαγραφή των επιλεγμένων συνδέσμων ({0});"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Διαγραφή των επιλεγμένων συνδέσμων (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Επεξεργασία συνδέσμου κοινής χρήσης"
 msgid "Embed"
 msgstr "Ενσωμάτωση"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Ενσωματώσεις"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Εισαγάγετε τον κωδικό που σας δόθηκε με τον σύνδεσμο."
@@ -999,6 +1030,10 @@ msgstr "Έληξε"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Λήγει"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Λήγει {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Διακομιστής"
 msgid "Host or app"
 msgstr "Διακομιστής ή εφαρμογή"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "Πόσοι επιστρέφουν τις εβδομάδες μετά την πρώτη τους επίσκεψη."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Πώς να εγκαταστήσετε"
@@ -1305,7 +1336,6 @@ msgstr "Τελευταίες 7 ημέρες"
 msgid "Last 90 days"
 msgstr "Τελευταίες 90 ημέρες"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Τελευταίο συμβάν"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "ζωντανά"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Φόρτωση περισσότερων"
 
@@ -1432,10 +1460,6 @@ msgstr "Μηνιαίο όριο"
 msgid "Months"
 msgstr "Μήνες"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "μετακίνηση"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Χρειάζεται το μόνιμο αναγνωριστικό: ένας επισκέπτης συνδέεται μέσω αυτού."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Ποτέ"
+msgid "Never expires"
+msgstr "Δεν λήγει ποτέ"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Μόνο με συναίνεση"
 msgid "Only with prop"
 msgstr "Μόνο με παράμετρο"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "άνοιγμα"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Ανοίξτε μια σελίδα του ιστότοπού σας με το απόσπασμα στη θέση του. Γίνεται πράσινο μόλις ο διακομιστής αποθηκεύσει την πρώτη προβολή σελίδας. Τα προγράμματα περιήγησης με Do Not Track ή Global Privacy Control δεν στέλνουν τίποτα, οπότε χρησιμοποιήστε άλλο για δοκιμή."
@@ -1927,10 +1946,6 @@ msgstr "Μόνιμο αναγνωριστικό"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Τηλέφωνο"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Κινητά, υπολογιστές, συστήματα και προγράμματα περιήγησης."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "Ανάκληση του {name};"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Ανάκληση των επιλεγμένων συνδέσμων"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Ανάκληση των επιλεγμένων συνδέσμων ({0});"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "Ανακλήθηκε"
 
@@ -2223,10 +2247,6 @@ msgstr "Κύλιση έως {pct} στο {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Κυλίσεις"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Αναζήτηση, σύνδεσμοι, καμπάνιες και καταστήματα εφαρμογών."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Εγγράφηκε"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Ιστότοποι και εφαρμογές"
 
@@ -2437,6 +2458,14 @@ msgstr "Ο σύνδεσμος σταματά να λειτουργεί αμέσ�
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Ο σύνδεσμος σταματά να λειτουργεί στο τέλος αυτής της ημέρας ({timezone}). Αφήστε κενό για να μένει μέχρι να ανακληθεί."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Οι σύνδεσμοι σταματούν να λειτουργούν αμέσως και φεύγουν από τη λίστα."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Οι σύνδεσμοι σταματούν να λειτουργούν αμέσως και μένουν στη λίστα."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Το module προσθέτει plugin πελάτη και το composable useYuvaAnalytics(). Το NUXT_PUBLIC_YUVA_ANALYTICS_KEY παρακάμπτει το κλειδί κατά την εκτέλεση."
@@ -2465,13 +2494,17 @@ msgstr "Το διάστημα είναι εκτός των αναλυτικών 
 msgid "The report could not be loaded"
 msgstr "Η αναφορά δεν μπόρεσε να φορτωθεί"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Το σενάριο, οι ειδοποιήσεις, η κοινή χρήση και τι διατηρείται."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Η δική βάση δεδομένων του διακομιστή"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Οι στόχοι τους μένουν."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Διαγράφονται και οι αριθμοί τους. Δεν μπορεί να αναιρεθεί."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "Πηγή UTM"
 msgid "UTM term"
 msgstr "Όρος UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Οι επισκέπτες με Do Not Track ή Global Privacy Control δ
 msgid "Visits"
 msgstr "Επισκέψεις"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Επισκέψεις και συμβάντα που μετρούν ως επιτυχία"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Επισκέψεις με μία προβολή σελίδας ή οθόνης και τίποτα άλλο."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Ιστότοπος"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Ιστότοπος ή εφαρμογή"
@@ -2820,10 +2849,6 @@ msgstr "Εβδομάδες"
 msgid "What changed"
 msgstr "Τι άλλαξε"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "Τι έκαναν οι άνθρωποι στον ιστότοπο και στις εφαρμογές σας."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Τι ξεχωρίζει"
@@ -2840,25 +2865,9 @@ msgstr "Τι να εξαγάγετε"
 msgid "Where conversions come from"
 msgstr "Από πού προέρχονται οι μετατροπές"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "Πού εγκαταλείπουν οι άνθρωποι τη διαδρομή προς έναν στόχο."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Πού αρχίζει και τελειώνει η ημέρα της ιδιότητας."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "Ποιες σελίδες επισκέπτονται οι άνθρωποι και ποιες οδηγούν σε ερωτήσεις"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Ποιες επισκέψεις καταλήγουν σε ερώτηση προς την ομάδα σας."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Ποιος είναι εδώ τα τελευταία 30 λεπτά."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

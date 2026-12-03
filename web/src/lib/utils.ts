@@ -1,7 +1,28 @@
 import { createCn } from "cn/config"
 
 export const cn = createCn({
-  extend: { classGroups: { "font-size": [{ text: ["caption", "small", "body", "reading", "title", "page"] }] } },
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "nano",
+            "mini",
+            "tiny",
+            "caption",
+            "small",
+            "body",
+            "reading",
+            "section",
+            "heading",
+            "title",
+            "detail",
+            "page",
+          ],
+        },
+      ],
+    },
+  },
 })
 
 // crypto.randomUUID exists only in secure contexts; a server reached over plain http still needs ids.

@@ -50,10 +50,10 @@ export function StateSelect({
 }
 
 const pillTone: Record<StatusComponentStateValue, string> = {
-  operational: "border-success/35 text-success",
-  degraded: "border-warning/40 text-warning",
-  partial_outage: "border-warning/40 text-warning",
-  major_outage: "border-destructive/35 text-destructive",
+  operational: "border-ok/35 text-ok",
+  degraded: "border-warn/40 text-warn",
+  partial_outage: "border-warn/40 text-warn",
+  major_outage: "border-bad/35 text-bad",
   maintenance: "border-blue-600/35 text-blue-600 dark:border-blue-400/35 dark:text-blue-400",
 }
 

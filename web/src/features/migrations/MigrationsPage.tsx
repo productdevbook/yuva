@@ -3,8 +3,11 @@ import { BookOpenIcon, CheckIcon, InboxIcon, MailIcon, MoreHorizontalIcon, PlusI
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router"
 
 import { ErrorLine, Notice, TopPortal, useConfirm } from "@/components/common"
-import { boxRowClass, FilterMenu, FilterRow, ListBox, ListBoxEmpty, ListBoxSkeleton } from "@/components/common/ListBox"
-import { formatDate } from "@/components/common/text"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { ListRow } from "@/components/common/ListRow"
+import { formatDate, formatDateTime, formatShort, useErrorText } from "@/components/common/text"
+import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -14,23 +17,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
-import {
-  MigrationBar,
-  MigrationStateTag,
-  useMigrationConfirms,
-  useStateAnnouncement,
-  WaitingLine,
-} from "@/features/migrations/parts"
+import { isWaiting, MigrationStateTag, useMigrationConfirms, useStateAnnouncement } from "@/features/migrations/parts"
 import { useDeleteMigration, useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
 import { guideUrl, isHelpdesk } from "@/features/migrations/text"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { GeneralHeader } from "@/features/settings/GeneralTabs"
 import type { Migration } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 import { useInboxes, useMemberMap } from "@/lib/workspace"
 
-const PROGRESS_STATES = ["copying", "paused", "needs_attention", "syncing"]
 const FINISHED_STATES = ["completed", "cancelled", "removed"]
 
 type Show = "active" | "finished"
@@ -41,27 +36,25 @@ export function MigrationsPage() {
   const navigate = useNavigate()
   const list = useMigrations()
   const [filter] = useInboxFilter()
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const show: Show | "" =
     params.get("show") === "active" || params.get("show") === "finished" ? (params.get("show") as Show) : ""
   const all = (list.data?.pages.flatMap((p) => p.items) ?? []).filter((m) => !filter || m.inbox_id === filter)
   const finished = (m: Migration) => FINISHED_STATES.includes(m.state)
   const items = all.filter((m) => !show || (show === "finished") === finished(m))
   const announcement = useStateAnnouncement(all)
-  const num = useNumber()
   if (!canManage) return <Navigate to="/settings/profile" replace />
   const start = () => navigate(filter ? `/migrations/new?inbox=${filter}` : "/migrations/new")
-  const count = (n: number) => (list.data ? ` · ${num(n)}` : "")
   return (
     <>
       <GeneralHeader current="migrations" plain />
       <TopPortal>
-        <Button onClick={start} data-testid="migration-new">
+        <Button size="bar" variant="ink" onClick={start} data-testid="migration-new">
           <PlusIcon />
           <Trans>New import</Trans>
         </Button>
       </TopPortal>
-      <p className="m-0 max-w-[680px] text-body text-muted-foreground">
+      <p className="m-0 text-small text-muted-foreground">
         <Trans>
           Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads
           the source; nothing there is changed.
@@ -93,81 +86,83 @@ export function MigrationsPage() {
           </p>
         </Notice>
       )}
-      {all.length > 0 && (
-        <FilterRow testId="migrations-filters">
-          <FilterMenu
-            value={show}
-            onChange={(v) =>
-              setParams(
-                (p) => {
-                  if (v) p.set("show", v)
-                  else p.delete("show")
-                  return p
-                },
-                { replace: true }
-              )
-            }
-            options={[
-              { value: "active", label: t`Active` + count(all.filter((m) => !finished(m)).length) },
-              { value: "finished", label: t`Finished` + count(all.filter(finished).length) },
-            ]}
-            anyLabel={t`All imports` + count(all.length)}
-            label={t`Show`}
-            testId="migrations-show"
-          />
-        </FilterRow>
-      )}
-      <ListBox testId="migrations-list">
+      <div className="min-w-0 border-b border-hairline" data-testid="migrations-list">
+        <ViewTabs
+          label={t`Show`}
+          current={show || "all"}
+          tabs={[
+            {
+              key: "all",
+              label: t`All imports`,
+              to: { search: "" },
+              count: all.length,
+              testId: "migrations-show-all",
+            },
+            {
+              key: "active",
+              label: t`Active`,
+              to: { search: "?show=active" },
+              count: all.filter((m) => !finished(m)).length,
+              testId: "migrations-show-active",
+            },
+            {
+              key: "finished",
+              label: t`Finished`,
+              to: { search: "?show=finished" },
+              count: all.filter(finished).length,
+              testId: "migrations-show-finished",
+            },
+          ]}
+        />
         {list.isPending ? (
-          <ListBoxSkeleton rows={3} />
+          <ListSkeleton rows={3} />
         ) : all.length === 0 && !list.error ? (
-          <Empty onStart={start} />
+          <Empty />
         ) : items.length === 0 && !list.error ? (
-          <ListBoxEmpty testId="migrations-none">
-            <Trans>No imports match this filter.</Trans>
-          </ListBoxEmpty>
+          <EmptyView title={<Trans>No imports match this filter.</Trans>} testId="migrations-none" />
         ) : (
-          items.map((m) => <MigrationRow key={m.id} m={m} />)
+          <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
+            {items.map((m) => (
+              <MigrationRow key={m.id} m={m} />
+            ))}
+          </ul>
         )}
-        <ErrorLine error={list.error} className="px-4 py-3" />
+        <ErrorLine error={list.error} className="py-3" />
         {list.hasNextPage && (
-          <div data-row className="px-3 py-2.5">
-            <Button variant="ghost" size="sm" onClick={() => list.fetchNextPage()} disabled={list.isFetchingNextPage}>
+          <div className="border-t border-hairline px-3 py-2">
+            <Button variant="plain" size="bar" onClick={() => list.fetchNextPage()} disabled={list.isFetchingNextPage}>
               <Trans>Show more</Trans>
             </Button>
           </div>
         )}
-      </ListBox>
+      </div>
     </>
   )
 }
 
-function Empty({ onStart }: { onStart: () => void }) {
+function Empty() {
   return (
-    <ListBoxEmpty
+    <EmptyView
       testId="migrations-empty"
-      action={
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button size="sm" onClick={onStart}>
-            <Trans>Start an import</Trans>
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            render={<a href={guideUrl("migrate")} target="_blank" rel="noreferrer" />}
-            data-testid="migrations-guide"
-          >
-            <BookOpenIcon />
-            <Trans>Read the guide</Trans>
-          </Button>
-        </div>
+      title={<Trans>No imports yet.</Trans>}
+      text={
+        <Trans>
+          Moving from Gmail, Google Workspace, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX, any IMAP server or another
+          help desk? Yuva copies the history into an inbox, newest first, while your team keeps working.
+        </Trans>
       }
-    >
-      <Trans>
-        Moving from Gmail, Google Workspace, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX, any IMAP server or another help
-        desk? Yuva copies the history into an inbox, newest first, while your team keeps working.
-      </Trans>
-    </ListBoxEmpty>
+      action={
+        <Button
+          variant="plain"
+          size="bar"
+          render={<a href={guideUrl("migrate")} target="_blank" rel="noreferrer" />}
+          data-testid="migrations-guide"
+        >
+          <BookOpenIcon />
+          <Trans>Read the guide</Trans>
+        </Button>
+      }
+    />
   )
 }
 
@@ -177,6 +172,7 @@ function MigrationRow({ m }: { m: Migration }) {
   const inboxes = useInboxes().data ?? []
   const members = useMemberMap()
   const presets = usePresets().data ?? []
+  const errorText = useErrorText()
   const inbox = m.inbox_id ? inboxes.find((i) => i.id === m.inbox_id) : undefined
   const preset = presets.find((p) => p.id === m.preset)?.name ?? m.preset
   const creator = m.member_id ? members.get(m.member_id) : undefined
@@ -186,66 +182,62 @@ function MigrationRow({ m }: { m: Migration }) {
   const imported = num(c.imported)
   const skipped = num(c.skipped + c.duplicate)
   const failed = num(c.failed)
-  const showBar = PROGRESS_STATES.includes(m.state) && c.total > 0
+  const time = m.waiting_until ? formatDateTime(m.waiting_until, i18n.locale) : ""
   const actions = useRowActions(m)
+  const route = [preset, inbox?.name].filter(Boolean).join(" → ")
+  const secondary = actions.error ? (
+    <span className="text-bad">{errorText(actions.error)}</span>
+  ) : m.state === "needs_attention" && m.state_reason ? (
+    <span className="text-bad">{m.state_reason}</span>
+  ) : isWaiting(m) && time ? (
+    <span className="text-warn" data-testid="migration-waiting">
+      <Trans>Waiting for the provider's limit; continues at {time}.</Trans>
+    </span>
+  ) : (
+    <>
+      {route}
+      {" · "}
+      {by ? (
+        <Trans>
+          {by}, {date}
+        </Trans>
+      ) : (
+        date
+      )}
+    </>
+  )
   return (
-    <div
-      data-row
-      className={cn(boxRowClass({}), "flex-col gap-2 py-3 pe-3.5")}
-      data-testid="migration-row"
-      data-id={m.id}
-    >
-      <div className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg border bg-surface text-muted-foreground [&_svg]:size-4">
-          {isHelpdesk(m.source) ? <InboxIcon /> : <MailIcon />}
-        </span>
-        <div className="min-w-0 flex-1 basis-48">
-          <Link
-            to={`/migrations/${m.id}`}
-            className="block truncate text-body font-semibold outline-none hover:underline focus-visible:underline"
-          >
-            {m.source_address}
-          </Link>
-          <p className="mt-px truncate text-small text-faint">
-            {preset}
-            {inbox && (
-              <>
-                {" → "}
-                {inbox.name}
-              </>
-            )}
-            {" · "}
-            {by ? (
-              <Trans>
-                {by}, {date}
-              </Trans>
-            ) : (
-              date
-            )}
-          </p>
-        </div>
-        <MigrationStateTag m={m} />
-        {actions.buttons}
-      </div>
-      <ErrorLine error={actions.error} className="text-small" />
-      {actions.dialog}
-      {showBar && (
-        <div className="w-full">
-          <MigrationBar m={m} thin />
-        </div>
-      )}
-      <WaitingLine m={m} />
-      {m.state === "needs_attention" && m.state_reason && (
-        <p className="text-small text-destructive">{m.state_reason}</p>
-      )}
-      {(c.imported > 0 || c.failed > 0 || c.skipped > 0) && (
-        <p className="text-small text-faint" data-testid="migration-counts">
-          <Trans>
-            {imported} imported · {skipped} skipped · {failed} failed
-          </Trans>
-        </p>
-      )}
-    </div>
+    <ListRow
+      to={`/migrations/${m.id}`}
+      icon={
+        isHelpdesk(m.source) ? (
+          <InboxIcon aria-hidden className="size-4 text-muted-foreground" />
+        ) : (
+          <MailIcon aria-hidden className="size-4 text-muted-foreground" />
+        )
+      }
+      title={<span title={m.source_address}>{m.source_address}</span>}
+      secondary={secondary}
+      labels={
+        (c.imported > 0 || c.failed > 0 || c.skipped > 0) && (
+          <span className="text-caption text-muted-foreground tabular-nums" data-testid="migration-counts">
+            <Trans>
+              {imported} imported · {skipped} skipped · {failed} failed
+            </Trans>
+          </span>
+        )
+      }
+      meta={<MigrationStateTag m={m} />}
+      date={formatShort(m.created_at, i18n.locale)}
+      action={
+        <>
+          {actions.buttons}
+          {actions.dialog}
+        </>
+      }
+      rowId={m.id}
+      testId="migration-row"
+    />
   )
 }
 
@@ -321,12 +313,23 @@ function useRowActions(m: Migration) {
   const buttons = (
     <div className="flex shrink-0 items-center gap-1.5">
       {reconnect ? (
-        <Button size="sm" render={<Link to={`/migrations/${m.id}/connect`} />} data-testid="migration-reconnect">
+        <Button
+          variant="ink"
+          size="bar"
+          render={<Link to={`/migrations/${m.id}/connect`} />}
+          data-testid="migration-reconnect"
+        >
           {m.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
         </Button>
       ) : (
         m.state !== "removed" && (
-          <Button variant="outline" size="sm" render={<Link to={`/migrations/${m.id}`} />} data-testid="migration-open">
+          <Button
+            variant="line"
+            size="bar"
+            render={<Link to={`/migrations/${m.id}`} />}
+            className="phone:hidden"
+            data-testid="migration-open"
+          >
             {early ? <Trans>Continue</Trans> : <Trans>Open</Trans>}
           </Button>
         )
@@ -334,7 +337,7 @@ function useRowActions(m: Migration) {
       {(menu.length > 0 || danger.length > 0) && (
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<Button variant="ghost" size="icon-sm" />}
+            render={<Button variant="plain" size="icon-bar" />}
             aria-label={t`More actions for ${address}`}
             data-testid="migration-menu"
           >

@@ -1,15 +1,12 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "react-router"
 
-import { Skeleton } from "@/components/ui/skeleton"
+import { DataTable } from "@/components/common/DataTable"
 import { PanelProblem, QueryProblem, useCurrentProperty, usePropertyInbox } from "@/features/analytics/parts"
 import { useAnalytics } from "@/features/analytics/queries"
 import { scopeOf, useView, useViewSearch } from "@/features/analytics/state"
 import { formatMetric, num, OTHER, useAnalyticsText } from "@/features/analytics/text"
-import { ProductTag, tableHeadClass } from "@/features/settings/ui"
-import { cn } from "@/lib/utils"
-
-const GRID = "grid grid-cols-[minmax(0,1.4fr)_160px_80px_150px_80px_110px] items-center gap-4 px-4"
+import { ProductTag } from "@/components/common/ProductTag"
 
 type Row = {
   path: string
@@ -80,88 +77,93 @@ export function PagesView() {
         </Trans>
       </p>
       <QueryProblem error={traffic.error} />
-      <section className="overflow-x-auto rounded-[10px] border bg-background">
-        <div className="min-w-[760px]">
-          <div className={cn(GRID, tableHeadClass, "py-2.5")}>
-            <span>{text.dimension.page}</span>
-            <span>{text.metric.visitors}</span>
-            <span>
-              <Trans>Bounce</Trans>
-            </span>
-            <span>
-              <Trans>Led to a conversation</Trans>
-            </span>
-            <span>
-              <Trans>Helpful</Trans>
-            </span>
-            <span />
-          </div>
-          {traffic.isPending ? (
-            <Skeleton className="m-4 h-40" />
-          ) : traffic.error ? (
-            <PanelProblem error={traffic.error} />
-          ) : list.length === 0 ? (
-            <p className="border-t px-4 py-10 text-center text-body text-faint">
-              <Trans>Nothing counted in this range.</Trans>
-            </p>
-          ) : (
-            <ul>
-              {list.map((r) => {
+      {traffic.error ? (
+        <PanelProblem error={traffic.error} />
+      ) : (
+        <DataTable
+          label={text.title.pages}
+          rows={list}
+          rowKey={(r) => r.path}
+          rowTestId="pages-row"
+          loading={traffic.isPending}
+          empty={<Trans>Nothing counted in this range.</Trans>}
+          columns={[
+            {
+              key: "page",
+              header: text.dimension.page,
+              cell: (r) => (
+                <span className="flex min-w-0 items-center gap-2">
+                  {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+                  <Link to={page(r.path)} className="truncate font-mono hover:underline" dir="ltr" title={r.path}>
+                    {r.path || "/"}
+                  </Link>
+                </span>
+              ),
+            },
+            {
+              key: "visitors",
+              header: text.metric.visitors,
+              width: 160,
+              cell: (r) => (
+                <span className="flex items-center gap-2">
+                  <span className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-border">
+                    <span
+                      className="rounded-full"
+                      style={{ width: `${((r.visitors ?? 0) / max) * 100}%`, backgroundColor: color }}
+                    />
+                  </span>
+                  <span className="w-11 text-end text-caption text-muted-foreground">
+                    {fmt.format(r.visitors ?? 0)}
+                  </span>
+                </span>
+              ),
+            },
+            {
+              key: "bounce",
+              header: <Trans>Bounce</Trans>,
+              width: 88,
+              cellClassName: () => "text-muted-foreground",
+              cell: (r) => (r.bounce === undefined ? "—" : formatMetric("bounce_rate", r.bounce, i18n.locale)),
+            },
+            {
+              key: "conversations",
+              header: <Trans>Led to a conversation</Trans>,
+              width: 168,
+              cellClassName: (r) =>
+                (r.conversations ?? 0) >= 4 ? "font-semibold text-brand" : "text-muted-foreground",
+              cell: (r) => {
                 const asked = r.conversations ?? 0
-                const hot = asked >= 4
-                return (
-                  <li key={r.path} className={cn(GRID, "border-t py-3")} data-testid="pages-row">
-                    <span className="flex min-w-0 items-center gap-2">
-                      {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
-                      <Link
-                        to={page(r.path)}
-                        className="truncate font-mono text-[13px] hover:underline"
-                        dir="ltr"
-                        title={r.path}
-                      >
-                        {r.path || "/"}
-                      </Link>
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <span className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-                        <span
-                          className="rounded-full"
-                          style={{ width: `${((r.visitors ?? 0) / max) * 100}%`, backgroundColor: color }}
-                        />
-                      </span>
-                      <span className="w-11 text-end text-caption text-faint tabular-nums">
-                        {fmt.format(r.visitors ?? 0)}
-                      </span>
-                    </span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {r.bounce === undefined ? "—" : formatMetric("bounce_rate", r.bounce, i18n.locale)}
-                    </span>
-                    <span className={cn("tabular-nums", hot ? "font-semibold text-brand" : "text-muted-foreground")}>
-                      {!linked ? "—" : <Plural value={asked} one="# conversation" other="# conversations" />}
-                    </span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {r.helpful === undefined || r.helpful === null
-                        ? "—"
-                        : formatMetric("helpful_rate", r.helpful, i18n.locale)}
-                    </span>
-                    <span>
-                      {hot && (
-                        <Link
-                          to={`/analytics/${property.id}/support${search}`}
-                          className="font-medium text-brand hover:underline"
-                          data-testid="pages-improve"
-                        >
-                          <Trans>Improve page →</Trans>
-                        </Link>
-                      )}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </div>
-      </section>
+                return !linked ? "—" : <Plural value={asked} one="# conversation" other="# conversations" />
+              },
+            },
+            {
+              key: "helpful",
+              header: <Trans>Helpful</Trans>,
+              width: 88,
+              cellClassName: () => "text-muted-foreground",
+              cell: (r) =>
+                r.helpful === undefined || r.helpful === null
+                  ? "—"
+                  : formatMetric("helpful_rate", r.helpful, i18n.locale),
+            },
+            {
+              key: "improve",
+              header: "",
+              width: 136,
+              cell: (r) =>
+                (r.conversations ?? 0) >= 4 && (
+                  <Link
+                    to={`/analytics/${property.id}/support${search}`}
+                    className="font-medium text-brand hover:underline"
+                    data-testid="pages-improve"
+                  >
+                    <Trans>Improve page →</Trans>
+                  </Link>
+                ),
+            },
+          ]}
+        />
+      )}
     </div>
   )
 }

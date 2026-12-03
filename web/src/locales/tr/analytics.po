@@ -245,6 +245,7 @@ msgstr "Kural ekle"
 msgid "Add a step"
 msgstr "Adım ekle"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "Web sitesi ekle"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "Tüm hedefler"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Tüm siteler ve uygulamalar"
 
@@ -586,11 +588,6 @@ msgstr "Zaman içinde dönüşümler"
 msgid "Conversions per 100 visitors."
 msgstr "100 ziyaretçi başına dönüşüm."
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "Sitelerinizde ve uygulamalarınızda çerezsiz ziyaretçiler"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Şimdi kopyalayın; bir daha gösterilmez. Kaybolan bir bağlantı ancak iptal edilip yeniden oluşturulabilir."
@@ -619,10 +616,6 @@ msgstr "Şöyle sayılır"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "Ülkeler"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "Ülkeler ve şehirler, hiçbir adres saklanmadan."
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "Günler mülkün saat dilimine göredir. Toplamlar bu günler olmadan ye
 msgid "Days waiting to be summed up"
 msgstr "Toplanmayı bekleyen günler"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "Sil"
@@ -726,9 +722,17 @@ msgstr "Dışa aktarmayı sil"
 msgid "Delete funnel"
 msgstr "Huniyi sil"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "Hunileri sil"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "Hedefi sil"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "Hedefleri sil"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "Mülkü sil"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "“{0}” segmenti silinsin mi?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "Seçili dışa aktarımları sil (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "Seçili hunileri ({0}) silmek istiyor musunuz?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "Seçili hunileri sil (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "Seçili hedefleri ({0}) silmek istiyor musunuz?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "Seçili hedefleri sil (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "Seçili bağlantıları ({0}) silmek istiyor musunuz?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "Seçili bağlantıları sil (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "Paylaşım bağlantısını düzenle"
 msgid "Embed"
 msgstr "Yerleştirme kodu"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "Yerleştirilebilir"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "Bağlantıyla birlikte size verilen parolayı girin."
@@ -999,6 +1030,10 @@ msgstr "Süresi doldu"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "Son geçerlilik"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Bitiş: {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "Alan adı"
 msgid "Host or app"
 msgstr "Alan adı ya da uygulama"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "İlk ziyaretten sonraki haftalarda kaç kişinin geri geldiği."
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "Kurulum yolu"
@@ -1305,7 +1336,6 @@ msgstr "Son 7 gün"
 msgid "Last 90 days"
 msgstr "Son 90 gün"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "Son olay"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "canlı"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "Daha fazla yükle"
 
@@ -1432,10 +1460,6 @@ msgstr "Aylık sınır"
 msgid "Months"
 msgstr "Aylar"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "gezin"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "Aşağı taşı"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "Kalıcı kimlik gerekir: ziyaretçi onun üzerinden bağlanır."
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "Hiçbir zaman"
+msgid "Never expires"
+msgstr "Süresiz"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "Yalnızca izinle"
 msgid "Only with prop"
 msgstr "Yalnızca şu özellik"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "aç"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "Kod parçası eklenmiş bir sayfanızı açın. Sunucu ilk sayfa görüntülemesini kaydeder kaydetmez burası yeşile döner. Do Not Track ya da Global Privacy Control açık tarayıcılar hiçbir şey göndermez; denemek için başka bir tarayıcı kullanın."
@@ -1927,10 +1946,6 @@ msgstr "Kalıcı kimlik"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "Telefon"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "Telefonlar, bilgisayarlar, sistemler ve tarayıcılar."
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "{name} iptal edilsin mi?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "Seçili bağlantıları iptal et"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "Seçili bağlantıları ({0}) iptal etmek istiyor musunuz?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "İptal edildi"
 
@@ -2223,10 +2247,6 @@ msgstr "{path} sayfasında {pct} kaydırma"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "Kaydırır"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "Arama, bağlantılar, kampanyalar ve uygulama mağazaları."
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "Kaydoldu"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "Siteler ve uygulamalar"
 
@@ -2437,6 +2458,14 @@ msgstr "Bağlantı hemen çalışmayı bırakır ve listede kalır."
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "Bağlantı bu günün sonunda ({timezone} saatiyle) çalışmayı bırakır. İptal edilene kadar açık kalması için boş bırakın."
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Bağlantılar hemen çalışmayı bırakır ve listeden kalkar."
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Bağlantılar hemen çalışmayı bırakır ve listede kalır."
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "Modül bir istemci eklentisi ve useYuvaAnalytics() composable'ını ekler. NUXT_PUBLIC_YUVA_ANALYTICS_KEY çalışma zamanında anahtarın yerine geçer."
@@ -2465,13 +2494,17 @@ msgstr "Aralık, ayrıntılı kayıtların dışında."
 msgid "The report could not be loaded"
 msgstr "Rapor yüklenemedi"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "Betik, uyarılar, paylaşım ve neyin saklandığı."
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "Sunucunun kendi veritabanı"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Hedefleri kalır."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Rakamları da silinir. Bu işlem geri alınamaz."
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM kaynağı"
 msgid "UTM term"
 msgstr "UTM terimi"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Do Not Track ya da Global Privacy Control kullanan ziyaretçiler hiçbir
 msgid "Visits"
 msgstr "Ziyaretler"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "Başarı sayılan ziyaretler ve olaylar"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "Tek sayfa ya da ekran görüntülemesi olan ve başka hiçbir şey yapılmayan ziyaretler."
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "Web sitesi"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "Web sitesi ya da uygulama"
@@ -2820,10 +2849,6 @@ msgstr "Haftalar"
 msgid "What changed"
 msgstr "Neler değişti"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "İnsanların sitenizde ve uygulamalarınızda ne yaptığı."
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "Öne çıkanlar"
@@ -2840,25 +2865,9 @@ msgstr "Ne dışa aktarılsın"
 msgid "Where conversions come from"
 msgstr "Dönüşümler nereden geliyor"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "İnsanların bir hedefe giden yolda nerede bıraktığı."
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "Mülkün gününün başladığı ve bittiği yer."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "İnsanların hangi sayfaları ziyaret ettiği ve hangilerinin soruya yol açtığı"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "Hangi ziyaretlerin ekibinize bir soruyla bittiği."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "Son 30 dakikada kimlerin burada olduğu."
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

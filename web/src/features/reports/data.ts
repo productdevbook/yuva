@@ -26,7 +26,7 @@ export function dayKey(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 }
 
-export function statsQuery(ws: string, inboxId: string, since: string | undefined) {
+function statsQuery(ws: string, inboxId: string, since: string | undefined) {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   return {
     queryKey: since ? [...keys.stats(ws), inboxId, timezone, since] : [...keys.stats(ws), inboxId, timezone],

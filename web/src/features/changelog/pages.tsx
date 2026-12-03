@@ -1,17 +1,22 @@
 import "@/features/changelog/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
-import { ArrowUpRightIcon, EyeIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
+import { ArrowUpRightIcon, EyeIcon, GlobeIcon, ListIcon, PlusIcon, SettingsIcon, TriangleAlertIcon } from "lucide-react"
 import { useRef, useState } from "react"
-import { Link, useNavigate, useParams, useSearchParams } from "react-router"
+import { useNavigate, useParams, useSearchParams } from "react-router"
 
-import { InboxMark, InfoColumn, PageLayout, PageTop } from "@/components/common"
-import { FilterMenu, FilterRow, FilterSearch, ListBox, ListBoxEmpty, PageTitle } from "@/components/common/ListBox"
+import { InboxMark } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { MoreMenu } from "@/components/common/MoreMenu"
+import { PublishedChip } from "@/components/common/PublishedChip"
 import { CHANGELOG_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { InlineSearch } from "@/components/shell/InlineSearch"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { CreateChangelogDialog } from "@/features/changelog/CreateChangelogDialog"
-import { EntriesTab, EntryList, EntryPreview, NewEntryForm } from "@/features/changelog/EntriesTab"
+import { EntriesTab, EntryList, EntryPreview, NewEntryForm, type EntryState } from "@/features/changelog/EntriesTab"
 import {
   changelogLink,
   changelogOfInbox,
@@ -23,14 +28,23 @@ import {
 } from "@/features/changelog/queries"
 import { PreviewDialog } from "@/features/changelog/PreviewDialog"
 import { SettingsTab } from "@/features/changelog/SettingsTab"
-import { entryTitle, ErrorLine, LABELS, useFailureText, useLabelText } from "@/features/changelog/text"
+import {
+  entryTitle,
+  ErrorLine,
+  LABELS,
+  useEntryStateText,
+  useFailureText,
+  useLabelText,
+  useTranslationStateText,
+} from "@/features/changelog/text"
+import { HelpBody, HelpShell } from "@/app/HelpShell"
 import { useLocaleName } from "@/features/help/text"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { keys } from "@/lib/keys"
 import type { ChangelogEntrySummary, ChangelogLabel, Inbox } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { useInboxes } from "@/lib/workspace"
+import { isSupport, useInboxes } from "@/lib/workspace"
 
 export { EntryEditorPage } from "@/features/changelog/EntryEditor"
 
@@ -38,6 +52,7 @@ const TABS = ["entries", "settings"] as const
 type Tab = (typeof TABS)[number]
 
 const VIEWS = ["published", "scheduled", "draft"] as const
+const ENTRY_STATES: Exclude<EntryState, "">[] = ["draft", "scheduled", "published", "changed"]
 type View = (typeof VIEWS)[number]
 
 export function ChangelogHome() {
@@ -58,6 +73,7 @@ export function ChangelogHome() {
   const [writing, setWriting] = useState(false)
   const [shown, setShown] = useState<ChangelogEntrySummary | undefined>()
   const search = useRef<HTMLInputElement>(null)
+  const [filterOpen, setFilterOpen] = useState(false)
   const raw = params.get("state") as View | null
   const view: View | "" = raw && VIEWS.includes(raw) ? raw : ""
   const query = params.get("q") ?? ""
@@ -87,12 +103,10 @@ export function ChangelogHome() {
   const filtering = !!(needle || label || locale || view)
   const failed = rows.filter((e) => e.schedule_failed)
   const shownLog = shown && byId.get(shown.changelog_id)
-  const shownInboxes = inboxId ? inboxes.filter((i) => i.id === inboxId) : inboxes
+  const shownInboxes = (inboxId ? inboxes.filter((i) => i.id === inboxId) : inboxes).filter(isSupport)
   const missing =
     canManage && changelogs.data ? shownInboxes.find((i) => !changelogOfInbox(changelogs.data, i.id)) : undefined
-  const createKey = keyLabel(CHANGELOG_KEYS.create).join("")
   const newKey = keyLabel(CHANGELOG_KEYS.newEntry).join("")
-  const manageKey = keyLabel(CHANGELOG_KEYS.manage).join("")
   const open = !creating && !writing
   const counts = items.reduce(
     (n, c) => ({
@@ -123,160 +137,200 @@ export function ChangelogHome() {
   const emptyText = filtering ? <Trans>No entry matches.</Trans> : <Trans>Write the first entry with New post.</Trans>
   const firstFailed = failed[0]
   const firstFailedLog = firstFailed && byId.get(firstFailed.changelog_id)
+  const chips: ActiveFilter[] = [
+    ...(view ? [{ key: "state", label: t`State`, value: viewNames[view], onRemove: () => set("state", "") }] : []),
+    ...(label ? [{ key: "label", label: t`Label`, value: labelText[label], onRemove: () => set("label", "") }] : []),
+    ...(locale
+      ? [{ key: "locale", label: t`Language`, value: localeName(locale), onRemove: () => set("locale", "") }]
+      : []),
+  ]
   return (
-    <PageLayout
+    <HelpShell
+      view="updates"
       testId="changelog-home"
-      label={t`Updates`}
-      aside={
-        <InfoColumn label={t`Preview`}>
-          {shown && shownLog && <EntryPreview changelog={shownLog} entry={shown} flat />}
-        </InfoColumn>
+      headTestId="changelog-head"
+      crumbs={[{ label: t`Updates` }]}
+      chips={chips}
+      onClearChips={reset}
+      filter={
+        items.length > 0 && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="changelog-filters">
+              <FilterField label={<Trans>State</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={view}
+                    onChange={(e) => set("state", e.target.value)}
+                    className="w-40"
+                    data-testid="changelog-state"
+                  >
+                    <NativeSelectOption value="">{t`Every state`}</NativeSelectOption>
+                    {VIEWS.map((v) => (
+                      <NativeSelectOption key={v} value={v}>
+                        {`${viewNames[v]} · ${fmt.format(viewCounts[v])}`}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+              <FilterField label={<Trans>Label</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={label}
+                    onChange={(e) => set("label", e.target.value)}
+                    className="w-40"
+                    data-testid="changelog-label"
+                  >
+                    <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
+                    {LABELS.map((l) => (
+                      <NativeSelectOption key={l} value={l}>
+                        {labelText[l]}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+              {locales.length > 1 && (
+                <FilterField label={<Trans>Language</Trans>}>
+                  {(id) => (
+                    <NativeSelect
+                      id={id}
+                      size="sm"
+                      value={locale}
+                      onChange={(e) => set("locale", e.target.value)}
+                      className="w-40"
+                      data-testid="changelog-locale"
+                    >
+                      <NativeSelectOption value="">{t`All languages`}</NativeSelectOption>
+                      {locales.map((l) => (
+                        <NativeSelectOption key={l} value={l}>
+                          {localeName(l)}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  )}
+                </FilterField>
+              )}
+            </div>
+          </FilterButton>
+        )
+      }
+      actions={
+        <MoreMenu
+          actions={[
+            (items.length > 0 || missing) && {
+              key: "changelogs",
+              label: <Trans>Changelogs</Trans>,
+              icon: <ListIcon aria-hidden />,
+              shortcut: CHANGELOG_KEYS.manage,
+              onClick: () => navigate("/updates/changelogs"),
+              testId: "changelog-home-menu",
+            },
+            items.length > 0 &&
+              missing && {
+                key: "create",
+                label: <Trans>Create changelog</Trans>,
+                icon: <PlusIcon aria-hidden />,
+                shortcut: CHANGELOG_KEYS.create,
+                onClick: () => setCreating(missing),
+                testId: "changelog-create",
+              },
+          ]}
+        />
+      }
+      primary={
+        items.length > 0 && !writing
+          ? { label: t`New post`, onClick: () => setWriting(true), shortcut: newKey, testId: "new-entry" }
+          : items.length === 0 && missing
+            ? { label: t`Create changelog`, onClick: () => setCreating(missing), testId: "changelog-create" }
+            : undefined
+      }
+      tools={
+        items.length > 0 && (
+          <InlineSearch
+            value={query}
+            onChange={(v) => set("q", v)}
+            inputRef={search}
+            placeholder={t`Search entries…`}
+            label={t`Search entries`}
+            testId="changelog-search"
+          />
+        )
       }
     >
-      <section className="flex min-w-0 flex-col">
-        <PageTitle
-          title={<Trans>Updates</Trans>}
-          sub={<Trans>Release notes shown in your products and on the web</Trans>}
-          actions={
-            <>
-              {(items.length > 0 || missing) && (
-                <Button
-                  variant="outline"
-                  render={<Link to="/updates/changelogs" />}
-                  title={t`Changelogs (${manageKey})`}
-                  data-testid="changelog-home-menu"
-                >
-                  <Trans>Changelogs</Trans>
-                </Button>
-              )}
-              {items.length > 0 ? (
-                <Button
-                  onClick={() => setWriting(true)}
-                  disabled={writing}
-                  title={t`New post (${newKey})`}
-                  data-testid="new-entry"
-                >
-                  <PlusIcon />
-                  <Trans>New post</Trans>
-                </Button>
-              ) : (
-                missing && (
-                  <Button onClick={() => setCreating(missing)} title={t`Create changelog (${createKey})`}>
-                    <PlusIcon />
-                    <Trans>Create changelog</Trans>
-                  </Button>
-                )
-              )}
-            </>
-          }
-          testId="changelog-head"
-        />
-        {writing && <NewEntryForm changelogs={items} initialId={shownLog?.id} onClose={() => setWriting(false)} />}
-        {items.length > 0 && (
-          <FilterRow testId="changelog-filters">
-            <FilterSearch
-              inputRef={search}
-              value={query}
-              onChange={(v) => set("q", v)}
-              placeholder={t`Search entries…`}
-              label={t`Search entries`}
-              testId="changelog-search"
-            />
-            <FilterMenu
-              value={view}
-              onChange={(v) => set("state", v)}
-              options={VIEWS.map((v) => ({ value: v, label: `${viewNames[v]} · ${fmt.format(viewCounts[v])}` }))}
-              anyLabel={t`Every state`}
-              label={t`State`}
-              testId="changelog-state"
-            />
-            <FilterMenu
-              value={label}
-              onChange={(v) => set("label", v)}
-              options={LABELS.map((l) => ({ value: l, label: labelText[l] }))}
-              anyLabel={t`All labels`}
-              label={t`Label`}
-              testId="changelog-label"
-            />
-            {locales.length > 1 && (
-              <FilterMenu
-                value={locale}
-                onChange={(v) => set("locale", v)}
-                options={locales.map((l) => ({ value: l, label: localeName(l) }))}
-                anyLabel={t`All languages`}
-                label={t`Language`}
-                testId="changelog-locale"
-              />
-            )}
-            {filtering && (
-              <Button variant="ghost" size="sm" className="h-8" onClick={reset} data-testid="changelog-clear">
-                <Trans>Clear filters</Trans>
+      <div className="flex min-h-full min-w-0 flex-1">
+        <section className="flex min-w-0 flex-1 flex-col">
+          {writing && (
+            <div className="px-4 pt-3 phone:px-3">
+              <NewEntryForm changelogs={items} initialId={shownLog?.id} onClose={() => setWriting(false)} />
+            </div>
+          )}
+          {failed.length > 0 && firstFailed && firstFailedLog && (
+            <div
+              role="alert"
+              className="mx-4 mt-3 flex flex-wrap items-center gap-3 rounded-panel bg-warn-wash px-3 py-2.5 phone:mx-3"
+              data-testid="changelog-failed-banner"
+            >
+              <TriangleAlertIcon aria-hidden className="size-4 shrink-0 text-warn" />
+              <p className="m-0 min-w-0 flex-1 text-small">
+                <span className="font-semibold text-foreground">
+                  <Trans>Publishing on schedule failed.</Trans>
+                </span>{" "}
+                <span className="text-muted-foreground">
+                  {entryTitle(firstFailed.translations, firstFailedLog.default_locale)}
+                  {": "}
+                  {firstFailed.schedule_failed && failureText[firstFailed.schedule_failed.reason]}{" "}
+                  <Trans>Publish it now or schedule it again.</Trans>
+                </span>
+              </p>
+              <Button
+                variant="line"
+                size="bar"
+                onClick={() =>
+                  navigate(entryLink(firstFailed.changelog_id, firstFailed.id, firstFailedLog.default_locale))
+                }
+              >
+                <Trans>Review</Trans>
               </Button>
-            )}
-          </FilterRow>
-        )}
-        {failed.length > 0 && firstFailed && firstFailedLog && (
-          <div
-            role="alert"
-            className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-warning/40 bg-warning/5 px-3 py-2.5"
-            data-testid="changelog-failed-banner"
-          >
-            <TriangleAlertIcon className="size-4 shrink-0 text-warning" />
-            <p className="m-0 min-w-48 flex-1 text-body">
-              <span className="font-semibold text-foreground">
-                <Trans>Publishing on schedule failed.</Trans>
-              </span>{" "}
-              <span className="text-muted-foreground">
-                {entryTitle(firstFailed.translations, firstFailedLog.default_locale)}
-                {": "}
-                {firstFailed.schedule_failed && failureText[firstFailed.schedule_failed.reason]}{" "}
-                <Trans>Publish it now or schedule it again.</Trans>
-              </span>
-            </p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                navigate(entryLink(firstFailed.changelog_id, firstFailed.id, firstFailedLog.default_locale))
+            </div>
+          )}
+          {!changelogs.isPending && items.length === 0 ? (
+            <EmptyView
+              title={changelogs.error ? <ErrorLine error={changelogs.error} /> : <Trans>No changelog yet</Trans>}
+              text={
+                <Trans>
+                  Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail.
+                </Trans>
               }
-            >
-              <Trans>Review</Trans>
-            </Button>
-          </div>
-        )}
-        {!changelogs.isPending && items.length === 0 ? (
-          <ListBox>
-            <ListBoxEmpty
-              action={
-                missing && (
-                  <Button variant="outline" size="sm" onClick={() => setCreating(missing)}>
-                    <PlusIcon />
-                    <Trans>Create changelog</Trans>
-                  </Button>
-                )
-              }
-            >
-              <ErrorLine error={changelogs.error} />
-              <Trans>
-                Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail.
-              </Trans>
-            </ListBoxEmpty>
-          </ListBox>
-        ) : (
-          <EntryList
-            rows={rows}
-            changelogs={byId}
-            pending={changelogs.isPending || entries.isPending}
-            error={changelogs.error ?? entries.error}
-            onRetry={() => void queryClient.invalidateQueries({ queryKey: keys.changelog(workspaceId) })}
-            empty={emptyText}
-            onClear={filtering ? reset : undefined}
-            scope={`${view}|${label}|${locale}|${needle}|${inboxId}`}
-            active={open}
-            onCursor={setShown}
-          />
-        )}
-      </section>
+            />
+          ) : (
+            <EntryList
+              rows={rows}
+              changelogs={byId}
+              pending={changelogs.isPending || entries.isPending}
+              error={changelogs.error ?? entries.error}
+              onRetry={() => void queryClient.invalidateQueries({ queryKey: keys.changelog(workspaceId) })}
+              empty={emptyText}
+              onClear={filtering ? reset : undefined}
+              scope={`${view}|${label}|${locale}|${needle}|${inboxId}`}
+              active={open}
+              onCursor={setShown}
+            />
+          )}
+        </section>
+        {shown && shownLog && <EntryPreview changelog={shownLog} entry={shown} />}
+      </div>
       {creating && (
         <CreateChangelogDialog
           inboxId={creating.id}
@@ -288,14 +342,48 @@ export function ChangelogHome() {
           }}
         />
       )}
-    </PageLayout>
+    </HelpShell>
   )
 }
 
 export function ChangelogPane() {
   const { t } = useLingui()
   const { changelogId = "" } = useParams()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
+  const labelText = useLabelText()
+  const entryStateText = useEntryStateText()
+  const translationText = useTranslationStateText()
+  const [filterOpen, setFilterOpen] = useState(false)
+  const rawState = params.get("state") as EntryState | null
+  const state: EntryState = rawState && ENTRY_STATES.includes(rawState) ? rawState : ""
+  const rawLabel = params.get("label") as ChangelogLabel | null
+  const label: ChangelogLabel | "" = rawLabel && LABELS.includes(rawLabel) ? rawLabel : ""
+  const stateNames: Record<Exclude<EntryState, "">, string> = {
+    draft: entryStateText.draft,
+    scheduled: entryStateText.scheduled,
+    published: entryStateText.published,
+    changed: translationText.changed,
+  }
+  const set = (key: string, value: string) =>
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p)
+        if (value) next.set(key, value)
+        else next.delete(key)
+        return next
+      },
+      { replace: true }
+    )
+  const clear = () =>
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p)
+        next.delete("state")
+        next.delete("label")
+        return next
+      },
+      { replace: true }
+    )
   const navigate = useNavigate()
   const changelog = useChangelog(changelogId)
   const patch = useUpdateChangelog(changelogId)
@@ -322,131 +410,176 @@ export function ChangelogPane() {
     !!c && !busy
   )
 
-  const back = { label: t`Updates`, to: "/updates" }
+  const back = { label: t`Updates`, to: "/updates", testId: "top-back" }
   if (!c)
     return (
-      <PageLayout testId="changelog" label={t`Updates`}>
-        <PageTop back={back} />
+      <HelpShell view="updates" testId="changelog" crumbs={[back]}>
         {changelog.isPending ? (
-          <div className="mt-3 flex max-w-[760px] flex-col gap-4">
-            <Skeleton className="h-8 w-60" />
-            <Skeleton className="h-24 w-full" />
+          <div aria-busy="true">
+            <ListSkeleton rows={3} />
           </div>
         ) : (
-          <ErrorLine error={changelog.error} className="mt-3" />
+          <EmptyView title={<ErrorLine error={changelog.error} />} />
         )}
-      </PageLayout>
+      </HelpShell>
     )
-  const previewKey = keyLabel(CHANGELOG_KEYS.preview).join("")
-  const publishKey = keyLabel(CHANGELOG_KEYS.publish).join("")
-  const settingsKey = keyLabel(CHANGELOG_KEYS.settings).join("")
-  const entriesKey = keyLabel(CHANGELOG_KEYS.entries).join("")
   const newKey = keyLabel(CHANGELOG_KEYS.newEntry).join("")
+  const chips: ActiveFilter[] =
+    tab === "entries"
+      ? [
+          ...(state
+            ? [{ key: "state", label: t`State`, value: stateNames[state], onRemove: () => set("state", "") }]
+            : []),
+          ...(label
+            ? [{ key: "label", label: t`Label`, value: labelText[label], onRemove: () => set("label", "") }]
+            : []),
+        ]
+      : []
   return (
-    <PageLayout
+    <HelpShell
+      view="updates"
       testId="changelog"
-      label={c.name}
-      aside={
-        <InfoColumn label={t`Preview`}>
-          {tab === "entries" && shown && <EntryPreview changelog={c} entry={shown} flat />}
-        </InfoColumn>
+      headTestId="changelog-head"
+      crumbs={[back, { label: c.name, testId: "changelog-name" }]}
+      product={inbox && <InboxMark name={inbox.name} color={inbox.branding.color} className="size-5 text-caption" />}
+      chips={chips}
+      onClearChips={clear}
+      filter={
+        tab === "entries" && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="changelog-filters">
+              <FilterField label={<Trans>State</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={state}
+                    onChange={(e) => set("state", e.target.value)}
+                    className="w-40"
+                    data-testid="changelog-state"
+                  >
+                    <NativeSelectOption value="">{t`Any state`}</NativeSelectOption>
+                    {ENTRY_STATES.map((v) => (
+                      <NativeSelectOption key={v} value={v}>
+                        {stateNames[v]}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+              <FilterField label={<Trans>Label</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={label}
+                    onChange={(e) => set("label", e.target.value)}
+                    className="w-40"
+                    data-testid="changelog-label"
+                  >
+                    <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
+                    {LABELS.map((l) => (
+                      <NativeSelectOption key={l} value={l}>
+                        {labelText[l]}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+            </div>
+          </FilterButton>
+        )
+      }
+      scope={
+        <PublishedChip
+          published={c.published}
+          title={c.published ? c.url : t`Unpublished, only your team can see it`}
+          testId="changelog-published"
+        />
+      }
+      actions={
+        <MoreMenu
+          actions={[
+            {
+              key: "preview",
+              label: <Trans>Preview</Trans>,
+              icon: <EyeIcon aria-hidden />,
+              shortcut: CHANGELOG_KEYS.preview,
+              onClick: () => setPreview(true),
+              testId: "changelog-preview",
+            },
+            c.published && {
+              key: "open",
+              label: <Trans>View changelog</Trans>,
+              icon: <ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />,
+              shortcut: CHANGELOG_KEYS.openPage,
+              href: c.url,
+              testId: "changelog-open-public",
+            },
+            canManage && {
+              key: "publish",
+              label: c.published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>,
+              icon: <GlobeIcon aria-hidden />,
+              shortcut: CHANGELOG_KEYS.publish,
+              disabled: patch.isPending,
+              onClick: () => patch.mutate({ published: !c.published }),
+              separated: true,
+              testId: "changelog-publish",
+            },
+            canManage &&
+              (tab === "settings"
+                ? {
+                    key: "entries",
+                    label: <Trans>Entries</Trans>,
+                    icon: <ListIcon aria-hidden />,
+                    shortcut: CHANGELOG_KEYS.entries,
+                    onClick: () => setTab("entries"),
+                    testId: "changelog-tab-entries",
+                  }
+                : {
+                    key: "settings",
+                    label: <Trans>Settings</Trans>,
+                    icon: <SettingsIcon aria-hidden />,
+                    shortcut: CHANGELOG_KEYS.settings,
+                    onClick: () => setTab("settings"),
+                    testId: "changelog-tab-settings",
+                  }),
+          ]}
+        />
+      }
+      primary={
+        tab === "entries" && !writing
+          ? { label: t`New post`, onClick: () => setWriting(true), shortcut: newKey, testId: "new-entry" }
+          : undefined
       }
     >
-      <PageTop back={back} />
-      <section key={c.id} className="flex min-w-0 flex-col">
-        <PageTitle
-          title={
-            <span className="inline-flex items-center gap-2.5">
-              {inbox && <InboxMark name={inbox.name} color={inbox.branding.color} className="size-6 text-caption" />}
-              <span data-testid="changelog-name">{c.name}</span>
-            </span>
-          }
-          sub={
-            <span data-testid="changelog-published">
-              {c.published ? <Trans>Published</Trans> : <Trans>Unpublished, only your team can see it</Trans>}
-            </span>
-          }
-          actions={
-            <>
-              <Button
-                variant="outline"
-                onClick={() => setPreview(true)}
-                title={t`Preview (${previewKey})`}
-                data-testid="changelog-preview"
-              >
-                <EyeIcon />
-                <Trans>Preview</Trans>
-              </Button>
-              {c.published && (
-                <Button
-                  variant="outline"
-                  render={<a href={c.url} target="_blank" rel="noreferrer noopener" />}
-                  data-testid="changelog-open-public"
-                >
-                  <Trans>View changelog</Trans>
-                  <ArrowUpRightIcon className="rtl:-scale-x-100" />
-                </Button>
-              )}
-              {canManage && (
-                <Button
-                  variant="outline"
-                  disabled={patch.isPending}
-                  onClick={() => patch.mutate({ published: !c.published })}
-                  title={c.published ? t`Unpublish (${publishKey})` : t`Publish (${publishKey})`}
-                  data-testid="changelog-publish"
-                >
-                  {c.published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>}
-                </Button>
-              )}
-              {canManage &&
-                (tab === "settings" ? (
-                  <Button
-                    variant="outline"
-                    onClick={() => setTab("entries")}
-                    title={t`Entries (${entriesKey})`}
-                    data-testid="changelog-tab-entries"
-                  >
-                    <Trans>Entries</Trans>
-                  </Button>
-                ) : (
-                  <Button
-                    variant="outline"
-                    onClick={() => setTab("settings")}
-                    title={t`Settings (${settingsKey})`}
-                    data-testid="changelog-tab-settings"
-                  >
-                    <Trans>Settings</Trans>
-                  </Button>
-                ))}
-              {tab === "entries" && (
-                <Button
-                  onClick={() => setWriting(true)}
-                  disabled={writing}
-                  title={t`New post (${newKey})`}
-                  data-testid="new-entry"
-                >
-                  <PlusIcon />
-                  <Trans>New post</Trans>
-                </Button>
-              )}
-            </>
-          }
-          testId="changelog-head"
-        />
-        <ErrorLine error={patch.error} className="mt-3" />
-        {tab === "entries" && (
-          <>
-            {writing && <NewEntryForm changelogs={[c]} onClose={() => setWriting(false)} />}
-            <EntriesTab changelog={c} active={!busy} onCursor={setShown} />
-          </>
-        )}
-        {tab === "settings" && canManage && (
-          <div className="mt-4 max-w-[1040px]">
-            <SettingsTab changelog={c} />
-          </div>
-        )}
-      </section>
+      <ErrorLine error={patch.error} className="px-4 pt-3 phone:px-3" />
+      {tab === "entries" && (
+        <div key={c.id} className="flex min-h-full min-w-0 flex-1">
+          <section className="flex min-w-0 flex-1 flex-col">
+            {writing && (
+              <div className="px-4 pt-3 phone:px-3">
+                <NewEntryForm changelogs={[c]} onClose={() => setWriting(false)} />
+              </div>
+            )}
+            <EntriesTab changelog={c} state={state} label={label} onClear={clear} active={!busy} onCursor={setShown} />
+          </section>
+          {shown && <EntryPreview changelog={c} entry={shown} />}
+        </div>
+      )}
+      {tab === "settings" && canManage && (
+        <HelpBody wide>
+          <SettingsTab changelog={c} />
+        </HelpBody>
+      )}
       {preview && <PreviewDialog changelog={c} onClose={() => setPreview(false)} />}
-    </PageLayout>
+    </HelpShell>
   )
 }

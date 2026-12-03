@@ -4,6 +4,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorLine, Notice, StepHeader } from "@/components/common"
+import { FormPage } from "@/components/common/FormPage"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -16,7 +17,7 @@ import {
 } from "@/features/migrations/queries"
 import { isHelpdesk, usePresetName } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Migration, MigrationDetection, MigrationPreset, MigrationPresetId } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -100,13 +101,36 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
           connect it.
         </Trans>
       </StepHeader>
-      <form
-        className="flex flex-col gap-6"
-        onSubmit={(e) => {
-          e.preventDefault()
+      <FormPage
+        submit={null}
+        onSubmit={() => {
           if (detection || chosen) go()
           else find(true)
         }}
+        error={create.error ?? update.error ?? replace.error}
+        footer={
+          <>
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              disabled={!valid || !chosen?.available || pending}
+              data-testid="migration-source-continue"
+            >
+              <Trans>Continue</Trans>
+              <ArrowRightIcon className="rtl:rotate-180" />
+            </Button>
+            <Button
+              type="button"
+              size="bar"
+              variant="line"
+              onClick={() => navigate("/settings/migrations")}
+              data-testid="migration-source-cancel"
+            >
+              <Trans>Cancel</Trans>
+            </Button>
+          </>
+        }
       >
         <Field
           label={desk ? <Trans>Support address</Trans> : <Trans>Mailbox address</Trans>}
@@ -131,14 +155,12 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
               onChange={(e) => setAddress(e.target.value)}
               onBlur={() => valid && !desk && !detection && !detect.isPending && find(false)}
               placeholder={t`support@example.com`}
-              className="h-12 rounded-xl px-3.5 text-title md:text-title"
               data-testid="migration-address"
             />
             <Button
               type="button"
-              variant="outline"
-              size="lg"
-              className="h-12"
+              variant="line"
+              size="icon-bar"
               onClick={() => find(true)}
               disabled={!valid || detect.isPending}
               aria-label={t`Find the provider`}
@@ -201,18 +223,7 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{files.map(tile)}</div>
           </section>
         )}
-        <ErrorLine error={create.error ?? update.error ?? replace.error} />
-        <Button
-          type="submit"
-          size="lg"
-          className="self-start"
-          disabled={!valid || !chosen?.available || pending}
-          data-testid="migration-source-continue"
-        >
-          <Trans>Continue</Trans>
-          <ArrowRightIcon className="rtl:rotate-180" />
-        </Button>
-      </form>
+      </FormPage>
     </WizardLayout>
   )
 }
@@ -226,7 +237,7 @@ function PresetTile({ p, on, onPick }: { p: MigrationPreset; on: boolean; onPick
       aria-pressed={on}
       onClick={onPick}
       className={cn(
-        "flex min-h-16 flex-col items-start justify-center gap-0.5 rounded-xl border bg-card px-3 py-2.5 text-start text-body transition-colors outline-none hover:border-faint focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-border",
+        "flex min-h-16 flex-col items-start justify-center gap-0.5 border-y border-hairline px-3 py-2.5 text-start text-body transition-colors outline-none hover:border-faint focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-border",
         on && "border-primary ring-1 ring-primary"
       )}
       data-testid={`migration-preset-${p.id}`}

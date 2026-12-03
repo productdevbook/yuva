@@ -26,7 +26,7 @@ export function SecretCard({
   return (
     <Card className={cn("mt-4 gap-0 py-0 shadow-none", className)} data-testid={testId}>
       <CardHeader className="gap-0.5 border-b px-4 py-3 [.border-b]:pb-3">
-        <CardTitle className="text-[15px] font-semibold">{title}</CardTitle>
+        <CardTitle className="text-section font-semibold">{title}</CardTitle>
         {description && <CardDescription className="text-small">{description}</CardDescription>}
       </CardHeader>
       <CardContent className="flex flex-col gap-2 px-4 pt-4">

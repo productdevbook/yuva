@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useSsoMutations } from "@/features/settings/sso/queries"
-import { Card, Field, FormActions, FormCard, Pill, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, FormActions, Section } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
 import type { SsoSamlCertificate, SsoSettings } from "@/lib/api"
 
 const words = (v: string) => v.split(/[\s,]+/).filter(Boolean)
@@ -21,7 +23,7 @@ function CertificateRow({ c }: { c: SsoSamlCertificate }) {
   const from = formatDateTime(c.not_before, i18n.locale)
   const to = formatDateTime(c.not_after, i18n.locale)
   return (
-    <div className="flex flex-col gap-2 rounded-xl border bg-surface p-3.5" data-testid="sso-saml-cert">
+    <div className="flex flex-col gap-2 border-y border-hairline py-3.5" data-testid="sso-saml-cert">
       <div className="flex flex-wrap items-center gap-2">
         <span className="min-w-0 flex-1 basis-40 font-medium [overflow-wrap:anywhere]">{c.subject}</span>
         {left < 0 ? (
@@ -68,7 +70,7 @@ function ProviderDetails({ sso, warnings }: { sso: SsoSettings; warnings: string
       )}
       {s && (
         <Section title={<Trans>Your identity provider</Trans>}>
-          <Card>
+          <SettingsGroup>
             <Field label={<Trans>Entity ID</Trans>}>
               <CodeLine value={s.entity_id} testId="sso-saml-idp-entity" />
             </Field>
@@ -97,7 +99,7 @@ function ProviderDetails({ sso, warnings }: { sso: SsoSettings; warnings: string
                 <CertificateRow key={c.sha256} c={c} />
               ))}
             </div>
-          </Card>
+          </SettingsGroup>
         </Section>
       )}
     </>
@@ -146,7 +148,7 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
         title={<Trans>Your service provider details</Trans>}
         description={<Trans>Paste these into your identity provider, or give it the metadata address.</Trans>}
       >
-        <Card>
+        <SettingsGroup>
           <Field label={<Trans>Entity ID</Trans>} hint={<Trans>Also called audience or identifier.</Trans>}>
             <CodeLine value={sp.entity_id} testId="sso-saml-sp-entity" />
           </Field>
@@ -159,18 +161,17 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
           <Field label={<Trans>NameID format</Trans>}>
             <CodeLine value={sp.name_id_format} testId="sso-saml-sp-nameid" />
           </Field>
-        </Card>
+        </SettingsGroup>
       </Section>
-      <FormCard
+      <SettingsGroup
         onSubmit={() => hasSource && submit()}
         footer={
           <>
             {s && (
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
-                className="text-destructive"
+                variant="line-bad"
+                size="bar"
                 disabled={removeSaml.isPending}
                 data-testid="sso-remove-provider"
                 onClick={() =>
@@ -229,11 +230,11 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
           }
         >
           <Textarea
+            variant="code"
             id="sso-saml-xml"
             value={xml}
             onChange={(e) => setXml(e.target.value)}
             rows={4}
-            className="font-mono text-caption"
             spellCheck={false}
             data-testid="sso-saml-metadata-xml"
           />
@@ -251,8 +252,8 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
           />
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             className="mt-2 self-start"
             onClick={() => file.current?.click()}
           >
@@ -300,7 +301,7 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
             spellCheck={false}
           />
         </Field>
-      </FormCard>
+      </SettingsGroup>
       {confirmDialog}
       <ProviderDetails sso={sso} warnings={saveSaml.data?.warnings ?? []} />
     </>

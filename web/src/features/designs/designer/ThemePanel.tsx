@@ -129,7 +129,7 @@ export function ThemePanel({
               <SelectItem value={WORKSPACE}>{t`Whole workspace`}</SelectItem>
               {inboxes.map((i) => (
                 <SelectItem key={i.id} value={i.id}>
-                  <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-[3px]" />
+                  <Dot color={i.branding.color} className="mt-1.5 size-2 rounded-mark" />
                   {i.name}
                 </SelectItem>
               ))}
@@ -188,7 +188,7 @@ export function ThemePanel({
         title={<Trans>Dark mode</Trans>}
         action={
           <Button
-            variant="ghost"
+            variant="plain"
             size="icon-xs"
             aria-expanded={darkOpen}
             aria-label={darkOpen ? t`Hide dark colours` : t`Show dark colours`}
@@ -228,12 +228,7 @@ export function ThemePanel({
               />
             ))}
             {theme.dark && (
-              <Button
-                variant="link"
-                size="sm"
-                className="w-fit text-small"
-                onClick={() => setTheme({ dark: undefined })}
-              >
+              <Button variant="link" size="bar" className="w-fit" onClick={() => setTheme({ dark: undefined })}>
                 <Trans>Make them all from the light colours</Trans>
               </Button>
             )}

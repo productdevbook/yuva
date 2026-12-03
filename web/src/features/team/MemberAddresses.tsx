@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { useApproveAddress, useMemberAddresses } from "@/features/settings/addresses/queries"
 import type { MemberAddress } from "@/lib/api"
 import { cn } from "@/lib/utils"
-import { look, Overline } from "@/features/inbox/PageFrame"
+import { Overline } from "@/components/common/Overline"
 
 function MemberAddressRow({
   address: a,
@@ -22,7 +22,7 @@ function MemberAddressRow({
   return (
     <li
       className={cn(
-        "flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-[10px] border px-3 py-1.5 text-small",
+        "flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-panel border px-3 py-1.5 text-small",
         !a.verified && a.verification === "approval" && "border-warning/40 bg-warning/5"
       )}
       data-testid="member-address"
@@ -31,7 +31,8 @@ function MemberAddressRow({
       <AddressState address={a} />
       {!a.verified && a.verification === "approval" && (
         <Button
-          className={look.btnInkSm}
+          variant="ink"
+          size="bar-tall"
           disabled={pending}
           aria-label={t`Approve ${address}`}
           onClick={onApprove}

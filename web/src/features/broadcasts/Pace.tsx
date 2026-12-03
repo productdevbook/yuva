@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { useUpdateBroadcast } from "@/features/broadcasts/broadcastQueries"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Broadcast, BroadcastPace } from "@/lib/api"
 
 const MAX = 10_000_000
@@ -192,10 +192,15 @@ export function PaceDialog({ b, rate, onClose }: { b: Broadcast; rate?: number; 
           )}
           <ErrorLine error={update.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={blocked || update.isPending} data-testid="broadcast-pace-save">
+            <Button
+              variant="ink"
+              type="submit"
+              disabled={blocked || update.isPending}
+              data-testid="broadcast-pace-save"
+            >
               {update.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Save</Trans>
             </Button>

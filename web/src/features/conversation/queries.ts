@@ -119,7 +119,7 @@ export function useTrashConversation(id: string) {
   })
 }
 
-export type Outgoing = MessageCreate & { client_id: string; files: File[] }
+type Outgoing = MessageCreate & { client_id: string; files: File[] }
 
 export function postMessage(conversationId: string, out: Outgoing) {
   return withRequiredFields(conversationId, () => sendMessage(conversationId, out))
@@ -154,15 +154,6 @@ export function patchConversation(id: string, body: ConversationUpdate) {
   const send = () =>
     unwrap(api.PATCH("/v1/conversations/{conversationId}", { params: { path: { conversationId: id } }, body }))
   return body.status === "closed" ? withRequiredFields(id, send) : send()
-}
-
-export function useSendMessage(conversationId: string) {
-  const qc = useQueryClient()
-  const live = useLiveContext()
-  return useMutation({
-    mutationFn: (out: Outgoing) => postMessage(conversationId, out),
-    onSuccess: (data) => applyEvent(qc, live, { type: "message.created", data }),
-  })
 }
 
 export function useRedactMessage() {

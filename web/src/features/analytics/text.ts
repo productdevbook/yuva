@@ -22,14 +22,14 @@ export function hasApps(p: Pick<AnalyticsProperty, "platforms">) {
   return p.platforms.some((x) => APP_PLATFORMS.includes(x))
 }
 
-export function wordingFor(p: Pick<AnalyticsProperty, "platforms">, filters: AnalyticsFilter[] = []): Wording {
+function wordingFor(p: Pick<AnalyticsProperty, "platforms">, filters: AnalyticsFilter[] = []): Wording {
   const platform = filters.find((f) => f.dimension === "platform" && f.op === "is")?.values[0]
   if (platform) return APP_PLATFORMS.includes(platform) ? "screens" : "pages"
   if (!hasApps(p)) return "pages"
   return p.platforms.includes("web") ? "both" : "screens"
 }
 
-export function useWording(): Wording {
+function useWording(): Wording {
   const { propertyId = "" } = useParams()
   const [params] = useSearchParams()
   const share = useShare()
@@ -208,7 +208,7 @@ export function flag(code: string) {
   return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
 }
 
-export function countryName(code: string, locale: string) {
+function countryName(code: string, locale: string) {
   try {
     return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code
   } catch {

@@ -21,6 +21,8 @@ export function useActiveView(): ActiveView {
         (prev) => {
           const next = new URLSearchParams()
           const origin = prev.get("origin")
+          const box = prev.get("box")
+          if (box) next.set("box", box)
           if (keepOrigin && origin) next.set("origin", origin)
           return next
         },

@@ -8,9 +8,10 @@ import { ReplyDialog, ReplyOutcome, type LinkedConversation } from "@/components
 import { keyLabel, ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
 import { useEnumText, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { CategoryPill, ProgressPill } from "@/features/feedback/FeedbackList"
-import { Ago, look, Overline } from "@/features/inbox/PageFrame"
+import { Ago } from "@/components/common/Ago"
+import { Section } from "@/components/common/FormParts"
 import {
   useLinkedFeedback,
   useLinkIdea,
@@ -38,17 +39,17 @@ function FeedbackRow({ c, action }: { c: LinkedConversation; action: React.React
       data-conversation-id={c.id}
     >
       {f && <CategoryPill category={f.category} inboxId={c.inbox_id} />}
-      <span className="flex min-w-0 flex-1 basis-40 flex-col leading-[1.3]">
+      <span className="flex min-w-0 flex-1 basis-40 flex-col leading-snug">
         <span className="truncate font-medium" dir="auto">
           {line}
         </span>
-        <span className={cn(look.faint, "flex min-w-0 items-center gap-1.5")}>
+        <span className="flex min-w-0 items-center gap-1.5 text-caption text-faint">
           <span className="max-w-32 min-w-0 truncate">{who}</span>
           <span aria-hidden>·</span>
           <Ago iso={c.created_at} className="shrink-0" />
           <span aria-hidden>·</span>
           <span
-            className={cn("shrink-0 font-medium", c.status === "closed" ? "text-success" : "text-warning")}
+            className={cn("shrink-0 font-medium", c.status === "closed" ? "text-ok" : "text-warn")}
             data-testid="linked-state"
           >
             {text.statusOf(c.status, "feedback")}
@@ -72,14 +73,17 @@ function Picker({ idea, board }: { idea: Discussion; board: RoadmapBoard }) {
   const inboxName = inbox?.name ?? board.name
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   return (
-    <div className="overflow-hidden rounded-xl border bg-background" data-testid="link-feedback-picker">
-      <p className={cn(look.faint, "border-b bg-surface px-3.5 py-2")}>
+    <div
+      className="overflow-hidden rounded-panel border border-hairline bg-background"
+      data-testid="link-feedback-picker"
+    >
+      <p className="m-0 border-b border-hairline bg-raise px-3.5 py-2 text-caption text-faint">
         <Trans>Unlinked feedback from {inboxName}</Trans>
       </p>
       <ul className="max-h-72 divide-y overflow-y-auto">
         {list.isPending ? (
-          <li className="p-3.5">
-            <Skeleton className="h-9" />
+          <li>
+            <ListSkeleton rows={1} />
           </li>
         ) : (
           items.map((c) => (
@@ -88,8 +92,8 @@ function Picker({ idea, board }: { idea: Discussion; board: RoadmapBoard }) {
               c={c}
               action={
                 <Button
-                  variant="outline"
-                  className={look.btnSm}
+                  variant="line"
+                  size="bar"
                   disabled={link.isPending}
                   onClick={() =>
                     link.mutate(
@@ -146,18 +150,18 @@ export function IdeaFeedback({ idea, board, offer }: { idea: Discussion; board: 
     <section className="flex flex-col gap-3" data-testid="idea-feedback">
       {offering && (
         <div
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] border border-brand/35 bg-brand-wash px-3.5 py-3"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-panel bg-brand-wash px-3.5 py-3"
           role="status"
           data-testid="ship-offer"
         >
           <p className="min-w-0 flex-1 basis-56">
             <Trans>Shipped. Open feedback linked to it: {open}. A reply is ready to send.</Trans>
           </p>
-          <Button className={look.btnPSm} onClick={() => setReplying(true)} data-testid="ship-offer-review">
+          <Button size="bar" onClick={() => setReplying(true)} data-testid="ship-offer-review">
             <Trans>Review the reply</Trans>
           </Button>
           <Button
-            variant="ghost"
+            variant="plain"
             size="icon-xs"
             onClick={() => setDismissed(offer)}
             aria-label={t`Dismiss`}
@@ -167,74 +171,88 @@ export function IdeaFeedback({ idea, board, offer }: { idea: Discussion; board: 
           </Button>
         </div>
       )}
-      <div className="flex items-center gap-2">
-        <Overline>
-          <Trans>Linked feedback</Trans>
-        </Overline>
-        <span className={cn(look.faint, "flex-1 tabular-nums")} data-testid="linked-counts">
-          {counting ? "…" : items.length}
-        </span>
-        <Button
-          variant="outline"
-          className={look.btnSm}
-          aria-expanded={picking}
-          onClick={() => setPicking((p) => !p)}
-          title={`${t`Link feedback`} (${linkKey})`}
-          data-testid="link-feedback-open"
-        >
-          <LinkIcon />
-          <Trans>Link feedback</Trans>
-        </Button>
-      </div>
-      {picking && <Picker idea={idea} board={board} />}
-      {list.isPending ? (
-        <Skeleton className="h-12 rounded-xl" />
-      ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed p-4 text-muted-foreground" data-testid="linked-empty">
-          <Trans>
-            No feedback is linked yet. Use Link feedback, or open a piece of feedback and choose Link to an idea.
-          </Trans>
-        </div>
-      ) : (
-        <ul className={cn(look.card, "divide-y")} data-testid="linked-conversations">
-          {items.map((c) => (
-            <FeedbackRow
-              key={c.id}
-              c={c}
-              action={
-                <span className="flex shrink-0 gap-1.5">
-                  <Button
-                    variant="outline"
-                    className={look.btnSm}
-                    render={<Link to={`/feedback/${c.id}`} />}
-                    data-testid="linked-open"
-                  >
-                    <Trans context="open the feedback">Open</Trans>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className={look.btnSm}
-                    disabled={unlink.isPending}
-                    onClick={() =>
-                      unlink.mutate({ ideaId: idea.id, conversationId: c.id }, { onError: (e) => toast(errorText(e)) })
-                    }
-                    data-testid="linked-unlink"
-                  >
-                    <Trans>Unlink</Trans>
-                  </Button>
-                </span>
-              }
-            />
-          ))}
-        </ul>
-      )}
-      <ErrorLine error={list.error} />
+      <Section
+        title={
+          <>
+            <Trans>Linked feedback</Trans>{" "}
+            <span className="font-normal text-faint tabular-nums" data-testid="linked-counts">
+              {counting ? "…" : items.length}
+            </span>
+          </>
+        }
+        action={
+          <Button
+            variant="line"
+            size="bar"
+            aria-expanded={picking}
+            onClick={() => setPicking((p) => !p)}
+            title={`${t`Link feedback`} (${linkKey})`}
+            data-testid="link-feedback-open"
+          >
+            <LinkIcon />
+            <Trans>Link feedback</Trans>
+          </Button>
+        }
+      >
+        {picking && <Picker idea={idea} board={board} />}
+        {list.isPending ? (
+          <ListSkeleton rows={1} />
+        ) : items.length === 0 ? (
+          <div
+            className="rounded-panel border border-dashed border-line p-4 text-muted-foreground"
+            data-testid="linked-empty"
+          >
+            <Trans>
+              No feedback is linked yet. Use Link feedback, or open a piece of feedback and choose Link to an idea.
+            </Trans>
+          </div>
+        ) : (
+          <ul
+            className="m-0 list-none divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-background p-0"
+            data-testid="linked-conversations"
+          >
+            {items.map((c) => (
+              <FeedbackRow
+                key={c.id}
+                c={c}
+                action={
+                  <span className="flex shrink-0 gap-1.5">
+                    <Button
+                      variant="line"
+                      size="bar"
+                      render={<Link to={`/feedback/${c.id}`} />}
+                      data-testid="linked-open"
+                    >
+                      <Trans context="open the feedback">Open</Trans>
+                    </Button>
+                    <Button
+                      variant="line"
+                      size="bar"
+                      disabled={unlink.isPending}
+                      onClick={() =>
+                        unlink.mutate(
+                          { ideaId: idea.id, conversationId: c.id },
+                          { onError: (e) => toast(errorText(e)) }
+                        )
+                      }
+                      data-testid="linked-unlink"
+                    >
+                      <Trans>Unlink</Trans>
+                    </Button>
+                  </span>
+                }
+              />
+            ))}
+          </ul>
+        )}
+        <ErrorLine error={list.error} />
+      </Section>
       {items.length > 0 && (
         <div className="flex flex-col gap-2">
           <span className="font-medium">
             <Trans>Reply to everyone</Trans>
           </span>
-          <p className={look.faint}>
+          <p className="m-0 text-caption text-faint">
             <Trans>
               One reply, written once, goes to every open feedback conversation linked to this idea, as you, on each
               conversation’s own channel.
@@ -248,8 +266,8 @@ export function IdeaFeedback({ idea, board, offer }: { idea: Discussion; board: 
           </p>
           <div>
             <Button
-              variant="outline"
-              className={look.btn}
+              variant="line"
+              size="action"
               disabled={!canReply}
               onClick={() => setReplying(true)}
               title={t`Reply to linked (${key})`}

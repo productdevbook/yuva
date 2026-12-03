@@ -6,7 +6,8 @@ import { useState } from "react"
 import { ErrorLine, useConfirm } from "@/components/common"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Card, Row, Rows, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows, Section } from "@/components/common/FormParts"
 import { api, unwrap, type PushSubscriptionItem } from "@/lib/api"
 import { pushKeys, pushSupport, subscribe, unsubscribe, useBrowserSubscription, useVapidKey } from "@/lib/push"
 
@@ -37,7 +38,7 @@ function Device({
         <p className="flex flex-wrap items-center gap-2 text-body font-medium">
           <span className="truncate">{name}</span>
           {mine && (
-            <span className="rounded-full bg-muted px-2 py-px text-caption font-normal text-muted-foreground">
+            <span className="rounded-full bg-raise px-2 py-px text-caption font-normal text-muted-foreground">
               <Trans>This device</Trans>
             </span>
           )}
@@ -52,19 +53,19 @@ function Device({
           )}
         </p>
         {failed && (
-          <p className="text-caption text-destructive">
+          <p className="text-caption text-bad">
             <Trans>Last push failed: {failed}</Trans>
           </p>
         )}
         {tested && (
-          <p role="status" className="text-caption text-success">
+          <p role="status" className="text-caption text-ok">
             <Trans>Test sent. It should arrive in a few seconds.</Trans>
           </p>
         )}
       </div>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="plain"
+        size="icon-bar"
         aria-label={t`Send a test notification to ${name}`}
         title={t`Send a test notification`}
         disabled={testing}
@@ -73,7 +74,7 @@ function Device({
       >
         <SendIcon />
       </Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t`Remove ${name}`} onClick={onRemove}>
+      <Button variant="plain" size="icon-bar" aria-label={t`Remove ${name}`} onClick={onRemove}>
         <Trash2Icon />
       </Button>
     </Row>
@@ -154,25 +155,26 @@ export function PushSection() {
       title={<Trans>Push notifications</Trans>}
       description={<Trans>Get notified on your phone or computer, even when the panel is closed.</Trans>}
     >
-      <Card flush>
+      <SettingsGroup flush>
         {status ? (
-          <p className="px-5 py-4 text-body text-muted-foreground" data-testid="push-status">
+          <p className="py-4 text-body text-muted-foreground" data-testid="push-status">
             {status}
           </p>
         ) : (
           vapid.data &&
           list.data && (
-            <div className="flex flex-wrap items-center gap-3 px-5 py-4" data-testid="push-this-device">
+            <div className="flex flex-wrap items-center gap-3 py-4" data-testid="push-this-device">
               <p className="min-w-0 flex-1 text-body">
                 {mine ? <Trans>On for this device.</Trans> : <Trans>Off for this device.</Trans>}
               </p>
               {mine ? (
-                <Button variant="outline" size="sm" disabled={turnOff.isPending} onClick={() => turnOff.mutate()}>
+                <Button variant="line" size="bar" disabled={turnOff.isPending} onClick={() => turnOff.mutate()}>
                   <Trans>Turn off</Trans>
                 </Button>
               ) : (
                 <Button
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   disabled={turnOn.isPending}
                   onClick={() => turnOn.mutate()}
                   data-testid="push-turn-on"
@@ -206,15 +208,15 @@ export function PushSection() {
           </Rows>
         )}
         {turnOn.data === "denied" && permission !== "denied" && (
-          <p role="alert" className="px-5 pb-4 text-body text-muted-foreground">
+          <p role="alert" className="pb-4 text-body text-muted-foreground">
             <Trans>Notifications were not allowed.</Trans>
           </p>
         )}
         <ErrorLine
           error={turnOn.error ?? turnOff.error ?? remove.error ?? test.error ?? list.error ?? vapid.error}
-          className="px-5 pb-4"
+          className="pb-4"
         />
-      </Card>
+      </SettingsGroup>
       {confirmDialog}
     </Section>
   )

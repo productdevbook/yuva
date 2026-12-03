@@ -2,9 +2,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
-import { BulkBar, bulkButton } from "@/components/common/ListBox"
+import { BulkBar } from "@/components/common/BulkBar"
 import { useErrorText } from "@/components/common/text"
-import { Button } from "@/components/ui/button"
 import { useBulkEntries } from "@/features/changelog/queries"
 import { entryTitle } from "@/features/changelog/text"
 import type { Selection } from "@/hooks/use-selection"
@@ -60,33 +59,31 @@ export function EntryBulkBar({
   return (
     <>
       <BulkBar
-        picked={selection.count}
-        total={items.length}
-        onToggleAll={selection.toggleAll}
-        onCancel={selection.stop}
+        selection={selection}
         busy={bulk.isPending}
-      >
-        {canPublish && (
-          <Button
-            variant="outline"
-            className={bulkButton()}
-            disabled={selection.count === 0 || bulk.isPending}
-            onClick={() => send("publish")}
-            data-testid="publish-selected"
-          >
-            <Trans>Publish</Trans>
-          </Button>
-        )}
-        <Button
-          variant="outline"
-          className={bulkButton(true)}
-          disabled={selection.count === 0 || bulk.isPending}
-          onClick={remove}
-          data-testid="delete-selected"
-        >
-          <Trans>Delete</Trans>
-        </Button>
-      </BulkBar>
+        placement="sticky"
+        actions={[
+          ...(canPublish
+            ? [
+                {
+                  key: "publish",
+                  label: <Trans>Publish</Trans>,
+                  disabled: selection.count === 0 || bulk.isPending,
+                  onClick: () => send("publish"),
+                  testId: "publish-selected",
+                },
+              ]
+            : []),
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            bad: true,
+            disabled: selection.count === 0 || bulk.isPending,
+            onClick: remove,
+            testId: "delete-selected",
+          },
+        ]}
+      />
       {confirmDialog}
       {reportDialog}
     </>

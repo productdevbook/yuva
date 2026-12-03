@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { WizardFrame } from "@/components/common/Wizard"
 import type { SetupKind } from "@/features/setup/setup"
 
-export function useSetupSteps(kind?: SetupKind | null, trimmed?: boolean) {
+function useSetupSteps(kind?: SetupKind | null, trimmed?: boolean) {
   const { t } = useLingui()
   if (trimmed && kind && kind !== "email") {
     const first = { chat: t`Sites`, app: t`Platforms`, docs: t`Site` }[kind]

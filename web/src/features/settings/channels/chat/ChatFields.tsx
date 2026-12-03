@@ -10,8 +10,8 @@ import {
   type ChatForm,
   type ChatInputResult,
 } from "@/features/settings/channels/chat/form"
-import { FieldError, FormBlock } from "@/features/settings/channels/parts"
-import { Field, ToggleRow } from "@/features/settings/ui"
+import { FieldError } from "@/features/settings/channels/parts"
+import { Field, ToggleRow } from "@/components/common/FormParts"
 import type { ChatLauncherPosition, DiscussionMode } from "@/lib/api"
 import { Input } from "@/components/ui/input"
 
@@ -44,10 +44,10 @@ export function SitesFields({ f, set, invalid, serverError }: Props) {
         hint={<Trans>One per line, 1 to 20. Only pages on these origins can use the widget.</Trans>}
       >
         <Textarea
+          variant="code"
           id="chat-origins"
           rows={3}
           spellCheck={false}
-          className="font-mono text-caption"
           value={f.origins}
           placeholder={"https://www.example.com\nhttps://app.example.com"}
           onChange={(e) => set({ origins: e.target.value })}
@@ -141,11 +141,12 @@ export function LookFields({ f, set, serverError }: Pick<Props, "f" | "set" | "s
             {f.customColor ? (
               <>
                 <Input
+                  size="sm"
                   id="chat-color"
                   type="color"
                   value={f.color}
                   onChange={(e) => set({ color: e.target.value })}
-                  className="h-8 w-10 cursor-pointer rounded-lg p-0.5"
+                  className="w-10 cursor-pointer p-0.5"
                   aria-label={t`Launcher color`}
                 />
                 <code className="font-mono text-caption text-muted-foreground">{f.color}</code>
@@ -219,17 +220,5 @@ export function UpdatesFields({ f, set }: Pick<Props, "f" | "set">) {
         data-testid="chat-announce-updates"
       />
     </ToggleRow>
-  )
-}
-
-export function ChatFields(p: Props) {
-  return (
-    <FormBlock title={<Trans>Web chat</Trans>}>
-      <SitesFields {...p} />
-      <VisitorsFields {...p} />
-      <LookFields {...p} />
-      <DiscussionsFields {...p} />
-      <UpdatesFields {...p} />
-    </FormBlock>
   )
 }

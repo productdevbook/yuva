@@ -2,10 +2,10 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ChoiceSelect } from "@/features/settings/ui"
+import { ChoiceSelect } from "@/components/common/FormParts"
 import type { AssignmentMode } from "@/lib/api"
 
-export const CAP_MAX = 500
+const CAP_MAX = 500
 
 export function capValid(cap: string) {
   if (cap === "") return true
@@ -77,7 +77,7 @@ export function AssignmentFields({
               placeholder={t`No limit`}
               aria-invalid={!capValid(cap) || undefined}
               onChange={(e) => onCap(e.target.value)}
-              className="h-9 max-w-40 rounded-[10px] bg-background"
+              className="max-w-40"
             />
             <p className="text-caption text-faint">
               <Trans>

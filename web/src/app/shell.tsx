@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react"
 
-export type Shell = {
+type Shell = {
   openPalette: () => void
   openShortcuts: () => void
 }
@@ -24,7 +24,6 @@ export function isChats(pathname: string, apart: boolean) {
 }
 
 export type Section =
-  | "home"
   | "conversations"
   | "mail"
   | "mentions"
@@ -60,8 +59,7 @@ const routed = [
   "settings",
 ] as const
 
-export function sectionOf(pathname: string, view: Section, apart: boolean, manager: boolean): Section {
-  if (pathname === "/home" || (manager && apart && pathname === "/")) return "home"
+export function sectionOf(pathname: string, view: Section, apart: boolean): Section {
   // The server answers /status/{slug} with the public page, so the panel keeps a status page under /status-pages.
   if (pathname.startsWith("/status-pages/") || pathname.startsWith("/incidents") || pathname.startsWith("/monitors"))
     return "status"
@@ -76,12 +74,16 @@ export function isFullPage(section: Section) {
   return fullPage.includes(section)
 }
 
-export function isSectionHome(pathname: string) {
-  return (
-    pathname === "/" ||
-    pathname === "/home" ||
-    pathname === "/conversations" ||
-    pathname === "/broadcasts/lists" ||
-    routed.some((s) => pathname === `/${s}`)
-  )
+export function isSettingsPath(pathname: string) {
+  return pathname === "/settings" || pathname.startsWith("/settings/") || pathname.startsWith("/migrations/")
+}
+
+let outside = ""
+
+export function rememberOutside(path: string) {
+  outside = path
+}
+
+export function lastOutside() {
+  return outside
 }

@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import type { ActionDraft } from "@/features/settings/automation/draft"
 import { useAutomationText } from "@/features/settings/automation/text"
 import { useWebhooks } from "@/features/settings/webhooks/queries"
-import { ChoiceSelect } from "@/features/settings/ui"
+import { ChoiceSelect } from "@/components/common/FormParts"
 import type { ConversationStatus, Priority } from "@/lib/api"
 import { useCannedReplies, useInboxMembers, useLabels, useMembers, useTeams } from "@/lib/workspace"
 
@@ -191,10 +191,10 @@ export function ActionRow({
       break
   }
   return (
-    <li className="flex flex-col gap-2.5 rounded-xl border p-3" data-testid="automation-action">
+    <li className="flex flex-col gap-2.5 border-y border-hairline py-3" data-testid="automation-action">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 truncate text-body font-medium">{text.action[a.type]}</span>
-        <Button variant="ghost" size="icon-sm" aria-label={t`Remove action`} onClick={onRemove}>
+        <Button variant="plain" size="icon-bar" aria-label={t`Remove action`} onClick={onRemove}>
           <XIcon />
         </Button>
       </div>

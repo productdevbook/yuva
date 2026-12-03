@@ -69,7 +69,7 @@ export function Realtime() {
     <div className="flex flex-col gap-7" data-testid="analytics-realtime">
       <ErrorLine error={live.error} />
       {!r ? (
-        <Skeleton className="h-64 rounded-[10px]" />
+        <Skeleton className="h-64 rounded-panel" />
       ) : (
         <>
           <StatCard>

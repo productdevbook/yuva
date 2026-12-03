@@ -5,12 +5,11 @@ import { Kbd } from "@/components/common"
 import { SHORTCUTS } from "@/components/common/ShortcutSheet"
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { look } from "@/features/inbox/PageFrame"
 import type { Conversation } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useMemberMap } from "@/lib/workspace"
 
-export function useTrashFacts(c: Conversation) {
+function useTrashFacts(c: Conversation) {
   const { t, i18n } = useLingui()
   const members = useMemberMap()
   const day = (iso?: string) =>
@@ -42,7 +41,7 @@ export function TrashBanner({ c, onRestore, busy }: { c: Conversation; onRestore
   return (
     <Alert
       role="status"
-      className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-none border-x-0 border-t-0 border-b bg-surface px-4 py-2.5 text-small"
+      className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-none border-x-0 border-t-0 border-b border-hairline bg-raise px-4 py-2.5 text-small"
       data-testid="trash-banner"
     >
       <Trash2Icon className="size-4 shrink-0 text-faint" />
@@ -53,7 +52,7 @@ export function TrashBanner({ c, onRestore, busy }: { c: Conversation; onRestore
         <span className="text-muted-foreground">{[facts.deleted, facts.until].filter(Boolean).join(". ")}</span>
       </span>
       {canManage && (
-        <Button className={look.btnInkSm} onClick={onRestore} disabled={busy} data-testid="restore-conversation">
+        <Button variant="ink" size="bar-tall" onClick={onRestore} disabled={busy} data-testid="restore-conversation">
           <Trans>Restore</Trans>
           <Kbd>{SHORTCUTS.restore}</Kbd>
         </Button>

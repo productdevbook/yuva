@@ -41,10 +41,6 @@ msgstr "يمكن أن يحتوي التصميم على 200 كتلة كحد أق�
 msgid "A design can hold one message block."
 msgstr "يمكن أن يحتوي التصميم على كتلة رسالة واحدة."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "التصميم هو شكل الرسالة: ابدأ من قالب ثم استخدمه لرسائلك الجماعية."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "الحقل بلا قيمة بديلة قد يترك فراغًا، مثل «مرحبًا ،»."
@@ -89,14 +85,9 @@ msgstr "بقيت ترجمة لكتلة لم يعد فيها نص."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "يُحفظ إصدار مرة كل عشر دقائق كحد أقصى أثناء التعديل، وعند الحفظ يدويًا، وعند استعادة إصدار، وعندما يفوز حفظ شخص آخر في تعارض. يبقى أحدث 50."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "إضافة"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "إضافة كتلة"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "أضف أسطرك الخاصة فوق التذييل المطلوب"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "يُضاف إلى كل رسالة: اسمك القانوني وعنوانك البريدي، وسبب تلقي الشخص للرسالة، وروابط إلغاء الاشتراك والتفضيلات."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "تتم إضافة الكتل وتغيير التخطيط على حاسوب مكتبي."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "أرشفة"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "أرشفة التصاميم المحددة ({n})؟"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "أرشفة التصاميم المحددة (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "صف هذه الصورة لمن لا يستطيعون رؤيتها، أ�
 msgid "Description for screen readers"
 msgstr "وصف لقارئات الشاشة"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "التصميم"
@@ -487,10 +485,6 @@ msgstr "عنوان البريد الإلكتروني"
 msgid "E-mail designs"
 msgstr "تصاميم البريد الإلكتروني"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "تصاميم بريد إلكتروني تعيد استخدامها في الرسائل الجماعية"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "سهل القراءة: {value}:1"
@@ -526,6 +520,10 @@ msgstr "الحدث"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "كل الأنواع"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "كل منتج"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "الأصل ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "ينشئ المالكون والمسؤولون تصاميم البريد الإلكتروني ويرسلون الرسائل الجماعية."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "ينشئ المالكون والمسؤولون تصاميم البريد الإلكتروني ويرسلون الرسائل الجماعية. تحتفظ الأرشفة بالإصدارات."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "خلفية الصفحة"
@@ -1011,10 +1005,6 @@ msgstr "رابط التفضيلات"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "معاينة"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "معاينة {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "النص الثانوي"
 msgid "Section"
 msgstr "قسم"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "تحديد {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "حدد كتلة لتغييرها. تسري إعدادات التصميم على الرسالة كلها."
@@ -1160,6 +1154,10 @@ msgstr "حدد كتلة لتغييرها. تسري إعدادات التصميم
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "حدد كتلة لتغييرها. تسري هذه الإعدادات على الرسالة كلها."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "تحديد الكل"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "الشكل"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "إظهار"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "إظهار المؤرشف"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "إظهار التصاميم المؤرشفة"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hant\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, other {{shown} 篇文章}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "新增子集合"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "位址"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "網址與搜尋"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "文章瀏覽次數"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "文章"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "文章可以用這些語言撰寫和發佈。訪客有自己的語言時會看到自己的語言。"
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "文章也可以不歸入集合。"
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "此集合中的文章"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "使用者聯絡你之前會閱讀的文章"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "已變更"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "清除篩選"
 
@@ -281,11 +275,8 @@ msgstr "程式碼區塊"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "集合"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "集合"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "刪除說明中心及其集合、文章、修訂和計數器。公開位
 msgid "Description"
 msgstr "說明"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "詳情"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "草稿"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "草稿已提交。擁有者或管理員可以發佈。"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "草稿"
@@ -431,25 +425,17 @@ msgstr "所有翻譯及其修訂和計數器都會刪除。"
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "所有寫好的內容都已發布。"
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "依合集篩選"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "依狀態篩選"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "格式"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "找不到任何內容"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "將文章分組，方便訪客瀏覽。一個集合可以包含一層子
 msgid "Heading"
 msgstr "標題"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "說明中心"
@@ -485,7 +469,6 @@ msgstr "說明中心已刪除"
 msgid "Help centers are turned off on this server."
 msgstr "此伺服器已關閉說明中心。"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "有幫助"
@@ -542,7 +525,6 @@ msgstr "其草稿和修訂會被刪除。其他語言保留。"
 msgid "Keep mine"
 msgstr "保留我的版本"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "語言"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "語言"
@@ -560,10 +543,6 @@ msgstr "語言"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "最近 {d} 天"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "最近 7 天"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "更多"
 msgid "More for {name}"
 msgstr "{name} 的更多操作"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "移動"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "移動 {name}。拖曳，或按 Alt 加方向鍵。"
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "新文章"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "新文章"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "新文章（{newKey}）"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "新集合"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "新集合 ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "此期間沒有文章被閱讀。"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "還沒有文章。寫下客戶一再詢問的第一個答案吧。"
+msgid "No articles yet"
+msgstr "尚無文章"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "無集合"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "還沒有集合。文章可以不屬於任何集合。"
+msgid "No collections yet"
+msgstr "尚無集合"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "沒有草稿。所有已寫的內容都已發布。"
+msgid "No drafts."
+msgstr "沒有草稿。"
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "只有擁有者和管理員可以這樣做。"
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "開啟"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "{language}原文"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "原文（{alt} C）"
+msgid "Original text"
+msgstr "原文"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "插頭"
 msgid "Preview"
 msgstr "預覽"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "預覽（{alt} P）"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "預覽 ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "發佈"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "發佈（{publishKey}）"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "已開啟的結果"
 msgid "Revisions"
 msgstr "修訂"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "修訂（{alt} H）"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "已儲存"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "正在儲存"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "正在儲存…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "搜尋"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "搜尋文章…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "搜尋空白"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "搜尋標題"
 msgid "Search words"
 msgstr "搜尋詞"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "搜尋過但無結果"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "搜尋"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "無結果的搜尋"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "選取"
+msgid "Select all"
+msgstr "全選"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "已傳送"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "設定"
@@ -1020,10 +950,6 @@ msgstr "顯示在首頁的名稱下方。"
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "當文章沒有訪客語言的翻譯時顯示。"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "站點"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "網站連結"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "從標題開始。接著再寫內文，在發佈之前它一直是草稿。"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "提交草稿"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "狀態"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "提交草稿（{publishKey}）"
+msgid "Submit draft"
+msgstr "提交草稿"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "輸入要搜尋的詞。"
 msgid "Unpublish"
 msgstr "取消發佈"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "取消發佈 ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "取消發布所選譯文?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "取消發佈此翻譯？"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "未發佈"
 
@@ -1205,6 +1127,10 @@ msgstr "未發佈的變更"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "未儲存的變更"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "無標題文章"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "檢視"
 msgid "View site"
 msgstr "檢視網站"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "檢視網站 ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "瀏覽次數"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "可見度"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "訪客輸入但沒有找到結果的詞。為每個詞寫一篇新文章是最快的解決辦法。"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "撰寫"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "用 Markdown 撰寫回答…"
+msgid "Write the article in Markdown…"
+msgstr "用 Markdown 撰寫文章…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "寫下客戶一再詢問的第一個答案。"
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "在這裡撰寫，顯示在 Yuva 代管的頁面上，可從聊天小工具和回覆框中搜尋。你自己網站上的文件頁面在 <0>Docs</0> 中。"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

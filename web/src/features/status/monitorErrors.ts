@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 
 import { ApiError, type StatusMonitorKind } from "@/lib/api"
 
-export type MonitorField =
+type MonitorField =
   | "url"
   | "host"
   | "port"

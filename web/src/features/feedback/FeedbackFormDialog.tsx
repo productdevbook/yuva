@@ -39,7 +39,7 @@ export default function FeedbackFormDialog({ onClose }: { onClose: () => void })
   )
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid="feedback-form-dialog">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="feedback-form-dialog">
         <DialogHeader>
           <DialogTitle>
             <Trans>Feedback form</Trans>
@@ -50,7 +50,7 @@ export default function FeedbackFormDialog({ onClose }: { onClose: () => void })
             </Trans>
           </DialogDescription>
         </DialogHeader>
-        <ul className="divide-y rounded-[10px] border">
+        <ul className="divide-y rounded-panel border">
           {rows.length === 0 && (
             <li className="px-3 py-4 text-faint">
               <Trans>No website chat or app is set up yet.</Trans>
@@ -58,7 +58,7 @@ export default function FeedbackFormDialog({ onClose }: { onClose: () => void })
           )}
           {rows.map((r) => (
             <li key={`${r.inbox}/${r.channel}`} className="flex items-center gap-3 px-3 py-2.5">
-              <span className="flex min-w-0 flex-1 flex-col leading-[1.3]">
+              <span className="flex min-w-0 flex-1 flex-col leading-snug">
                 <span className="truncate font-medium">{r.inbox}</span>
                 <span className="truncate text-caption text-faint">{r.channel}</span>
               </span>
@@ -86,7 +86,7 @@ export default function FeedbackFormDialog({ onClose }: { onClose: () => void })
         <DialogFooter>
           <Button
             type="button"
-            variant="ghost"
+            variant="plain"
             onClick={() => {
               onClose()
               navigate("/settings?view=channels")

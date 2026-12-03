@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Input } from "@/components/ui/input"
 import { useCreateStatusPage } from "@/features/status/queries"
-import { Field } from "@/features/settings/ui"
-import { ChoiceChips } from "@/features/status/Choice"
+import { Field } from "@/components/common/FormParts"
+import { ChipGroup } from "@/components/common/ChipGroup"
 import type { Inbox, StatusPage } from "@/lib/api"
 
 export function slugify(name: string) {
@@ -19,7 +19,7 @@ export function slugify(name: string) {
     .slice(0, 48)
 }
 
-export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
+const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 export function validSlug(slug: string) {
   return slug.length >= 3 && slug.length <= 48 && SLUG_RE.test(slug)
@@ -48,7 +48,8 @@ export function CreatePageForm({
   const create = useCreateStatusPage()
   const ok = inboxId && name.trim() && validSlug(slug)
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Create status page</Trans>}
       description={
         <Trans>
@@ -66,7 +67,7 @@ export function CreatePageForm({
     >
       {inboxes.length > 1 && (
         <Field label={<Trans>Product</Trans>}>
-          <ChoiceChips
+          <ChipGroup
             value={inboxId}
             onChange={(id) => {
               const next = inboxes.find((i) => i.id === id)?.name ?? ""
@@ -114,6 +115,6 @@ export function CreatePageForm({
           data-testid="new-status-page-slug"
         />
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

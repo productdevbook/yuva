@@ -11,13 +11,13 @@ import type {
   MigrationTestStep,
 } from "@/lib/api"
 
-export const DOCS = "https://github.com/productdevbook/yuva/blob/main/docs"
+const DOCS = "https://github.com/productdevbook/yuva/blob/main/docs"
 
 export const TEST_STEPS: MigrationTestStep["step"][] = ["resolve", "connect", "tls", "greeting", "sign_in", "folders"]
 
 export const NEVER_READ: MigrationFolderKind[] = ["spam", "trash", "drafts", "other"]
 
-export type Tone = "muted" | "success" | "warning" | "danger"
+type Tone = "muted" | "success" | "warning" | "danger"
 
 export const stateTones: Record<MigrationState, Tone> = {
   draft: "muted",
@@ -130,7 +130,7 @@ export function useTestCodeText() {
     })[code]
 }
 
-export type Guide = { steps: string[]; link: string; linkLabel: string }
+type Guide = { steps: string[]; link: string; linkLabel: string }
 
 export function useGuides() {
   const { t } = useLingui()
@@ -318,7 +318,7 @@ export function useMicrosoftAppSteps() {
   ]
 }
 
-export type SignInApp = "server" | "team"
+type SignInApp = "server" | "team"
 
 export function useSignInResultText() {
   const { t } = useLingui()

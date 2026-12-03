@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import type { IssueDraft } from "@/features/issues/IssueDialog"
 import type { IssueSubject } from "@/features/issues/queries"
-import { look } from "@/features/inbox/PageFrame"
 
 const IssueDialog = lazy(() => import("@/features/issues/IssueDialog"))
 
@@ -47,7 +46,7 @@ export function IssueMenu({
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
-        render={<Button variant="outline" className={look.btnSm} />}
+        render={<Button variant="line" size="bar" />}
         title={`${t`Issue`} (${keys[0]})`}
         data-testid="issue-menu"
       >

@@ -47,7 +47,7 @@ export function DeleteContactDialog({
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="grid-cols-[minmax(0,1fr)] sm:max-w-md" data-testid="delete-contact-dialog">
+      <DialogContent className="grid-cols-1 sm:max-w-md" data-testid="delete-contact-dialog">
         <DialogHeader>
           <DialogTitle className="[overflow-wrap:anywhere]">
             <Trans>Delete {name}?</Trans>

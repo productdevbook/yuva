@@ -64,7 +64,7 @@ export function FieldFilterSection({
     }
     return (
       <Input
-        className="h-8"
+        size="sm"
         aria-label={field.name}
         type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
         step={field.type === "number" ? "any" : undefined}

@@ -1,22 +1,22 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowDownIcon, ArrowUpIcon, FilterIcon, LifeBuoyIcon } from "lucide-react"
+import { FilterIcon, LifeBuoyIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useSearchParams } from "react-router"
 
-import { ErrorLine, Notice, Segmented } from "@/components/common"
+import { ErrorLine, Notice, Segmented, Stat, StatCard } from "@/components/common"
+import { DataTable, type DataColumn } from "@/components/common/DataTable"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { RowLabel } from "@/features/analytics/Breakdown"
 import { InsightList, SUPPORT_FILTERS } from "@/features/analytics/Insights"
 import { Change } from "@/features/analytics/Overview"
-import { CsvButton, Panel, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
+import { CsvButton, LoadMore, Panel, QueryProblem, useCurrentProperty } from "@/features/analytics/parts"
 import { downloadCsv, useAnalyticsTable, useUpdateProperty } from "@/features/analytics/queries"
 import { useView, useViewSearch } from "@/features/analytics/state"
 import { formatMetric, num, OTHER, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
-import { ChoiceSelect } from "@/features/settings/ui"
-import { ApiError, type AnalyticsProperty, type AnalyticsQuery } from "@/lib/api"
+import { ChoiceSelect } from "@/components/common/FormParts"
+import { ApiError, type AnalyticsProperty, type AnalyticsQuery, type AnalyticsRow } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
 type Place = "page" | "hostname"
@@ -46,7 +46,7 @@ function NoInbox({ p }: { p: AnalyticsProperty }) {
   const search = useViewSearch()
   return (
     <section
-      className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-10 text-center"
+      className="flex flex-col items-center gap-2 rounded-panel border border-dashed px-4 py-10 text-center"
       data-testid="support-no-inbox"
     >
       <LifeBuoyIcon className="size-6 text-faint" />
@@ -80,7 +80,7 @@ function NoInbox({ p }: { p: AnalyticsProperty }) {
               options={inboxes.map((i) => [i.id, i.name] as const)}
               className="min-w-48 flex-1"
             />
-            <Button type="submit" disabled={!inbox || update.isPending} data-testid="support-link-inbox">
+            <Button variant="ink" type="submit" disabled={!inbox || update.isPending} data-testid="support-link-inbox">
               <Trans>Link inbox</Trans>
             </Button>
             <p className="w-full text-small text-faint">
@@ -122,26 +122,18 @@ function Tiles({
   const value = (m: NumMetric, o?: Record<string, unknown>) =>
     m === "support_rate" && !o?.pageviews ? undefined : (o?.[m] as number | undefined)
   return (
-    <div className="grid grid-cols-3 gap-2 @max-2xl:grid-cols-2" data-testid="support-tiles">
+    <StatCard testId="support-tiles">
       {TILES.map((m) => (
-        <div
+        <Stat
           key={m}
-          className="flex min-w-0 flex-col items-start rounded-[10px] border bg-background px-4 py-3 @max-2xl:px-3"
+          label={text.metric[m]}
           title={text.metricHelp[m]}
-          data-testid={`support-${m}`}
-        >
-          <span className="max-w-full truncate text-small text-faint">{text.metric[m]}</span>
-          {loading ? (
-            <Skeleton className="mt-1 h-7 w-16" />
-          ) : (
-            <span className="flex flex-wrap items-baseline gap-x-2">
-              <b className="text-page tabular-nums">{formatMetric(m, value(m, totals), i18n.locale)}</b>
-              {compare && <Change now={value(m, totals)} before={value(m, before)} metric={m} />}
-            </span>
-          )}
-        </div>
+          value={loading ? <Skeleton className="my-1 h-6 w-16" /> : formatMetric(m, value(m, totals), i18n.locale)}
+          hint={!loading && compare && <Change now={value(m, totals)} before={value(m, before)} metric={m} />}
+          testId={`support-${m}`}
+        />
       ))}
-    </div>
+    </StatCard>
   )
 }
 
@@ -218,126 +210,74 @@ function SupportReport({ p }: { p: AnalyticsProperty }) {
         />
         <CsvButton testId="support-csv" run={() => downloadCsv(p.id, body, `${p.name}-support-${dim}`)} />
       </div>
-      <div className="overflow-hidden rounded-[10px] border bg-background">
-        <table className="w-full table-fixed text-body" data-testid="support-table">
-          <thead>
-            <tr className="border-b text-caption text-muted2">
-              <th className="px-4 py-2.5 text-start font-medium">{text.dimension[dim]}</th>
-              {COLUMNS.map((m, i) => {
-                const label = m === "ratings_up" ? t`Ratings` : text.metric[m]
-                const active = order?.metric === m
-                return (
-                  <th key={m} className={cn("w-24 px-2 py-2.5 text-end font-medium", i > 1 && "@max-2xl:hidden")}>
-                    {sortable(m) ? (
-                      <button
-                        type="button"
-                        className={cn(
-                          "inline-flex items-center gap-1 rounded text-end outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                          active && "text-foreground"
-                        )}
-                        onClick={() =>
-                          setOrder(
-                            active && order.dir === "asc"
-                              ? null
-                              : { metric: m, dir: active && order.dir === "desc" ? "asc" : "desc" }
-                          )
-                        }
-                        aria-sort={active ? (order.dir === "desc" ? "descending" : "ascending") : undefined}
-                        title={text.metricHelp[m]}
-                      >
-                        {label}
-                        {active &&
-                          (order.dir === "desc" ? (
-                            <ArrowDownIcon className="size-3" />
-                          ) : (
-                            <ArrowUpIcon className="size-3" />
-                          ))}
-                      </button>
-                    ) : (
-                      <span title={t`Helpful and not helpful`}>{label}</span>
-                    )}
-                  </th>
-                )
-              })}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line-soft">
-            {table.isPending ? (
-              <tr>
-                <td colSpan={COLUMNS.length + 1} className="p-4">
-                  <Skeleton className="h-24 w-full" />
-                </td>
-              </tr>
-            ) : rows.length === 0 ? (
-              <tr>
-                <td colSpan={COLUMNS.length + 1} className="px-4 py-6 text-faint">
-                  <Trans>No conversations, feedback, ratings or discussions from these pages in this range.</Trans>
-                </td>
-              </tr>
-            ) : (
-              rows.map((r, i) => {
-                const value = r.dimensions[0] ?? ""
-                const low = dim === "page" && (num(r.metrics, "pageviews") ?? 0) < LOW_VIEWS
-                return (
-                  <tr key={`${value}${i}`} className="hover:bg-subtle" data-testid="support-row">
-                    <td className="truncate px-4 py-2.5">
-                      {value === OTHER ? (
-                        <RowLabel dim={dim} row={r} value={value} text={text} />
-                      ) : (
-                        <button
-                          type="button"
-                          className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
-                          onClick={() => addFilter(dim, value)}
-                          title={t`Filter by this`}
-                        >
-                          <RowLabel dim={dim} row={r} value={value} text={text} />
-                        </button>
-                      )}
-                    </td>
-                    {COLUMNS.map((m, j) => (
-                      <td
-                        key={m}
-                        className={cn(
-                          "px-2 py-2.5 text-end font-mono text-xs tabular-nums",
-                          j > 1 && "@max-2xl:hidden",
-                          low && m === "support_rate" && "text-faint"
-                        )}
-                        title={low && m === "support_rate" ? t`Fewer than 100 views` : undefined}
-                      >
-                        {m === "ratings_up" ? (
-                          <>
-                            <span className="text-success">{fmt("ratings_up", num(r.metrics, "ratings_up"))}</span>
-                            <span className="text-faint"> · </span>
-                            <span className="text-destructive">
-                              {fmt("ratings_down", num(r.metrics, "ratings_down"))}
-                            </span>
-                          </>
-                        ) : m === "support_rate" && !num(r.metrics, "pageviews") ? (
-                          "–"
-                        ) : (
-                          fmt(m, num(r.metrics, m))
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                )
-              })
-            )}
-          </tbody>
-        </table>
-        {table.hasNextPage && (
-          <div className="flex justify-center border-t p-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => void table.fetchNextPage()}
-              disabled={table.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
+      <DataTable
+        tableTestId="support-table"
+        label={t`Support`}
+        rows={rows}
+        rowKey={(r, i) => `${r.dimensions[0] ?? ""}${i}`}
+        rowTestId="support-row"
+        loading={table.isPending}
+        empty={<Trans>No conversations, feedback, ratings or discussions from these pages in this range.</Trans>}
+        footer={table.hasNextPage && <LoadMore table={table} />}
+        columns={[
+          {
+            key: "dimension",
+            header: text.dimension[dim],
+            cell: (r) => {
+              const value = r.dimensions[0] ?? ""
+              return value === OTHER ? (
+                <RowLabel dim={dim} row={r} value={value} text={text} />
+              ) : (
+                <button
+                  type="button"
+                  className="max-w-full truncate rounded text-start outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={() => addFilter(dim, value)}
+                  title={t`Filter by this`}
+                >
+                  <RowLabel dim={dim} row={r} value={value} text={text} />
+                </button>
+              )
+            },
+          },
+          ...COLUMNS.map((m): DataColumn<AnalyticsRow> => {
+            const active = order?.metric === m
+            const low = (r: AnalyticsRow) =>
+              m === "support_rate" && dim === "page" && (num(r.metrics, "pageviews") ?? 0) < LOW_VIEWS
+            return {
+              key: m,
+              header: m === "ratings_up" ? t`Ratings` : text.metric[m],
+              title: sortable(m) ? text.metricHelp[m] : t`Helpful and not helpful`,
+              width: 104,
+              sort: sortable(m)
+                ? {
+                    active,
+                    desc: !!order && order.dir === "desc",
+                    onSort: () =>
+                      setOrder(
+                        active && order.dir === "asc"
+                          ? null
+                          : { metric: m, dir: active && order.dir === "desc" ? "asc" : "desc" }
+                      ),
+                  }
+                : undefined,
+              cellClassName: (r) => (low(r) ? "text-muted-foreground" : undefined),
+              cellTitle: (r) => (low(r) ? t`Fewer than 100 views` : undefined),
+              cell: (r) =>
+                m === "ratings_up" ? (
+                  <>
+                    <span className="text-ok">{fmt("ratings_up", num(r.metrics, "ratings_up"))}</span>
+                    <span className="text-muted-foreground"> · </span>
+                    <span className="text-bad">{fmt("ratings_down", num(r.metrics, "ratings_down"))}</span>
+                  </>
+                ) : m === "support_rate" && !num(r.metrics, "pageviews") ? (
+                  "–"
+                ) : (
+                  fmt(m, num(r.metrics, m))
+                ),
+            }
+          }),
+        ]}
+      />
       <p className="mx-1 text-caption text-faint">
         {inboxName ? (
           <Trans>

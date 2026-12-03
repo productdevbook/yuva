@@ -41,10 +41,6 @@ msgstr "Một thiết kế có tối đa 200 khối."
 msgid "A design can hold one message block."
 msgstr "Một thiết kế chỉ có một khối tin nhắn."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Thiết kế là diện mạo của một thư: bắt đầu từ một mẫu, rồi dùng cho thư hàng loạt của bạn."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Một trường không có giá trị dự phòng có thể để lại khoảng trống, như “Chào ,”."
@@ -89,14 +85,9 @@ msgstr "Còn sót một bản dịch cho khối không còn văn bản."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Một phiên bản được giữ tối đa mỗi mười phút khi bạn chỉnh sửa, khi bạn lưu thủ công, khi bạn khôi phục một bản và khi bản lưu của người khác thắng trong một xung đột. 50 bản mới nhất được giữ."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Thêm"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Thêm một khối"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Thêm dòng riêng của bạn phía trên chân thư bắt buộc"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Được thêm vào mọi thư: tên pháp lý và địa chỉ bưu điện của bạn, lý do người nhận được thư, và các liên kết hủy đăng ký và tùy chọn."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Thêm khối và thay đổi bố cục được thực hiện trên máy tính."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Lưu trữ"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Lưu trữ các thiết kế đã chọn ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Lưu trữ các thiết kế đã chọn (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Mô tả hình ảnh này cho những người không nhìn thấy, ho�
 msgid "Description for screen readers"
 msgstr "Mô tả cho trình đọc màn hình"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Thiết kế"
@@ -487,10 +485,6 @@ msgstr "Địa chỉ email"
 msgid "E-mail designs"
 msgstr "Thiết kế email"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Bố cục email bạn dùng lại cho thư hàng loạt"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Dễ đọc: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Sự kiện"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Mọi loại"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Mọi sản phẩm"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Bản gốc ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Chủ sở hữu và quản trị viên tạo thiết kế email và gửi thư hàng loạt."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Chủ sở hữu và quản trị viên tạo thiết kế email và gửi thư hàng loạt. Lưu trữ vẫn giữ các phiên bản."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Nền trang"
@@ -1011,10 +1005,6 @@ msgstr "Liên kết tùy chọn"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Xem trước"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Xem trước {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Văn bản phụ"
 msgid "Section"
 msgstr "Phần"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Chọn {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Chọn một khối để thay đổi. Cài đặt thiết kế áp dụng cho toàn bộ thư."
@@ -1160,6 +1154,10 @@ msgstr "Chọn một khối để thay đổi. Cài đặt thiết kế áp dụ
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Chọn một khối để thay đổi. Các cài đặt này áp dụng cho toàn bộ thư."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Chọn tất cả"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Hình dạng"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Hiện"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Hiện mục đã lưu trữ"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Hiện thiết kế đã lưu trữ"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

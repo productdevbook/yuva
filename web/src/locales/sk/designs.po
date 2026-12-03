@@ -41,10 +41,6 @@ msgstr "Návrh môže mať najviac 200 blokov."
 msgid "A design can hold one message block."
 msgstr "Návrh môže mať jeden blok správy."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Návrh je vzhľad správy: začnite šablónou a potom ho použite pre svoje hromadné správy."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Pole bez záložnej hodnoty môže zanechať medzeru, ako „Dobrý deň ,“."
@@ -89,14 +85,9 @@ msgstr "Zostal preklad bloku, ktorý už nemá text."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Verzia sa uchováva najviac každých desať minút pri úpravách, keď ukladáte ručne, keď jednu obnovíte a keď uloženie niekoho iného vyhrá konflikt. Najnovších 50 zostáva."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Pridať"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Pridať blok"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Pridajte vlastné riadky nad povinnú pätičku"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Pridané do každej správy: váš právny názov a poštová adresa, prečo osoba správu dostáva, a odkazy na odhlásenie a predvoľby."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Pridávanie blokov a zmena rozloženia sa robia na počítači."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Archivovať"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Archivovať vybrané návrhy ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Archivovať vybrané návrhy (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Popíšte tento obrázok pre ľudí, ktorí ho nevidia, alebo ho označt
 msgid "Description for screen readers"
 msgstr "Popis pre čítačky obrazovky"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Návrh"
@@ -487,10 +485,6 @@ msgstr "E-mailová adresa"
 msgid "E-mail designs"
 msgstr "E-mailové návrhy"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Šablóny e-mailov, ktoré znovu používate v hromadných správach"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Ľahko čitateľné: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Udalosť"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Každý druh"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Každý produkt"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Originál ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Vlastníci a správcovia vytvárajú e-mailové návrhy a odosielajú hromadné správy."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Vlastníci a správcovia vytvárajú e-mailové návrhy a odosielajú hromadné správy. Archivácia ponechá verzie."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Pozadie stránky"
@@ -1011,10 +1005,6 @@ msgstr "Odkaz na predvoľby"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Náhľad"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Ukážka: {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Sekundárny text"
 msgid "Section"
 msgstr "Sekcia"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Vybrať: {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Vyberte blok, aby ste ho zmenili. Nastavenia návrhu platia pre celú správu."
@@ -1160,6 +1154,10 @@ msgstr "Vyberte blok, aby ste ho zmenili. Nastavenia návrhu platia pre celú sp
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Vyberte blok, aby ste ho zmenili. Tieto nastavenia platia pre celú správu."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Vybrať všetko"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Tvar"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Zobraziť"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Zobraziť archivované"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Zobraziť archivované návrhy"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

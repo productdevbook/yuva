@@ -15,7 +15,7 @@ import { useInboxChannels } from "@/features/broadcasts/queries"
 import { OwnDomainCard } from "@/features/settings/OwnDomainCard"
 import { validSlug } from "@/features/status/CreatePageForm"
 import { useDeleteStatusPage, usePatchStatusPage } from "@/features/status/queries"
-import { Card, ChoiceSelect, Field, Section, ToggleRow } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, Section, ToggleRow } from "@/components/common/FormParts"
 import type { StatusPage, StatusPageUpdate } from "@/lib/api"
 
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/
@@ -470,8 +470,8 @@ function Danger({ page }: { page: StatusPage }) {
               </Trans>
             </p>
             <Button
-              variant="destructive"
-              size="sm"
+              variant="line-bad"
+              size="bar"
               disabled={remove.isPending}
               onClick={() =>
                 confirm({

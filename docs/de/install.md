@@ -111,8 +111,9 @@ E-Mail an. Ohne SMTP steht der Code in `docker compose logs yuva`.
 
 ### 6. Einrichten, was Sie brauchen
 
-Die erste Inhaberin oder der erste Inhaber landet auf **Home** (`/`), das zeigt, was noch nicht
-eingerichtet ist. Öffnen Sie aus dieser Liste **Set up Yuva** (`/setup`). Es hat sechs Karten; wählen
+Die erste Inhaberin oder der erste Inhaber landet auf **New**, den Konversationen, die noch niemand
+übernommen hat. Solange die Einrichtung nicht fertig ist, zeigt die Seitenleiste **Setup** mit Ihrem
+Fortschritt, zum Beispiel 1/4; darüber erreichen Sie **Set up Yuva** (`/setup`). Es hat sechs Karten; wählen
 Sie die, die Sie wollen. Jede dauert ein paar Minuten, und Sie können jederzeit zurückkommen:
 
 | Karte | Was sie tut | Anleitung |
@@ -128,9 +129,8 @@ Eine eingerichtete Karte zeigt, wie viele Sie haben, und öffnet den Ort, an dem
 öffnet die Einrichtung nicht von selbst; **Do this later** bringt Sie dorthin zurück, wo Sie waren.
 Laden Sie danach Ihr Team ein.
 
-Inhaber und Admins öffnen Home unter `/` (Kürzel `g h`): der Posteingang heute, jede Website und App
-mit den Besuchern heute, in den letzten 30 Minuten und über sieben Tage, der letzte Broadcast und die
-Einrichtungsliste. Agents öffnen den Posteingang unter `/`; er liegt auch unter `/conversations`.
+Alle öffnen auf **New**. Der Posteingang liegt für Inhaber und Admins unter `/conversations`, für Agents
+unter `/`. Das Kreuz am Eintrag der Seitenleiste blendet ihn für Sie aus.
 Die Abkürzung zur Analytics-Einrichtung, `/analytics/new`, funktioniert weiterhin.
 
 ## Kubernetes mit Helm

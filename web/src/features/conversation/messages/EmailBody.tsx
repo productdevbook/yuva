@@ -77,7 +77,7 @@ export function useMail(m: Message, expandQuoted: boolean) {
   }
 }
 
-export type Mail = ReturnType<typeof useMail>
+type Mail = ReturnType<typeof useMail>
 
 export function mailSurface(mail: Mail) {
   if (mail.waiting || mail.originalHtml) return mail.dark && !mail.asSent ? "original-dark" : "original-light"
@@ -120,7 +120,7 @@ export function QuotedToggle({ mail }: { mail: Mail }) {
     <Button
       variant="secondary"
       size="sm"
-      className="h-[18px] rounded-full px-2 text-caption font-bold tracking-[1px] text-fg2"
+      className="h-4.5 rounded-full px-2 text-caption font-bold tracking-wider text-fg2"
       onClick={mail.toggleQuoted}
       aria-expanded={mail.quotedShown}
       aria-label={label}

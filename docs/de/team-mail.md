@@ -186,7 +186,7 @@ Ein persönliches Postfach liest nur seine Inhaberin oder sein Inhaber und die M
   Workspace, Slack und Team- oder Mitgliedsfreigaben von Posteingängen. Ein Assistent erreicht es nur über die eigene
   OAuth-Verbindung der Inhaberin oder des Inhabers. Seine Ereignisse gehen an niemand anderen.
 - Mailinglisten, Broadcasts, E-Mail-Designs und Analytics-Properties eines persönlichen Postfachs gehören nur seiner
-  Inhaberin oder seinem Inhaber: Berechtigte, Owner und Admins sehen oder ändern sie nicht, auch nicht auf Home.
+  Inhaberin oder seinem Inhaber: Berechtigte, Owner und Admins sehen oder ändern sie nicht.
 - Kontakte gelten workspace-weit: Es gibt einen Kontakt pro Adresse. Ein gemeinsamer Posteingang, der an eine Adresse
   schreibt, die ein persönliches Postfach kennt, verwendet diesen Kontakt, und eine solche Adresse von Hand
   hinzuzufügen, wird mit „bereits vergeben“ beantwortet. Privat ist nur die Mail im persönlichen Postfach, nicht der

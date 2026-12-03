@@ -32,7 +32,7 @@ import {
 import { useDesigner } from "@/features/designs/designer/context"
 import { cn } from "@/lib/utils"
 
-export function useMissingText() {
+function useMissingText() {
   return (count: number) => plural(count, { one: "# text not translated", other: "# texts not translated" })
 }
 
@@ -115,7 +115,7 @@ export function LanguageBar({
               )}
               {gaps > 0 && (
                 <span
-                  className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-warning px-1 text-[10px] font-semibold text-white tabular-nums"
+                  className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-mini font-semibold text-white tabular-nums"
                   title={missingText(gaps)}
                   aria-label={missingText(gaps)}
                   data-testid="language-missing"
@@ -130,7 +130,7 @@ export function LanguageBar({
       {!readOnly && (
         <>
           <Button
-            variant="ghost"
+            variant="plain"
             size="sm"
             className="h-7 shrink-0 gap-1 px-2 text-small"
             onClick={onAdd}
@@ -173,13 +173,13 @@ function LanguageSettings({
     <>
       <Popover>
         <PopoverTrigger
-          render={<Button variant="ghost" size="icon-sm" className="shrink-0" />}
+          render={<Button variant="plain" size="icon-sm" className="shrink-0" />}
           aria-label={t`Language settings`}
           data-testid="language-settings"
         >
           <Settings2Icon />
         </PopoverTrigger>
-        <PopoverContent align="end" className="flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-4">
+        <PopoverContent align="end" className="flex w-80 max-w-viewport flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="design-base-language">
               <Trans>Base language</Trans>
@@ -237,9 +237,8 @@ function LanguageSettings({
                   <div className="flex items-center gap-2">
                     <span className="min-w-0 flex-1 truncate text-small font-medium">{language}</span>
                     <Button
-                      variant="ghost"
+                      variant="plain-bad"
                       size="icon-xs"
-                      className="hover:text-destructive"
                       aria-label={t`Remove ${language}`}
                       onClick={() =>
                         confirm({
@@ -359,10 +358,10 @@ export function AddLanguageDialog({
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="plain" onClick={() => onOpenChange(false)}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid} data-testid="add-language-submit">
+            <Button variant="ink" type="submit" disabled={!valid} data-testid="add-language-submit">
               <Trans>Add</Trans>
             </Button>
           </DialogFooter>

@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "react-router"
 
-import { FilterMenu } from "@/components/common/ListBox"
+import { ProductCrumb } from "@/components/shell/ProductCrumb"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { useInboxes } from "@/lib/workspace"
+import { isSupport, useInboxes } from "@/lib/workspace"
 
 export function useProductScope() {
   const [params, setParams] = useSearchParams()
@@ -24,27 +24,28 @@ export function useProductScope() {
   return { chosen, inboxId: chosen || global, global, params, set }
 }
 
-export function ProductFilter({
+export function ProductScopeCrumb({
   value,
   onChange,
-  testId,
+  support,
+  look,
 }: {
   value: string
   onChange: (id: string) => void
-  testId: string
+  support?: boolean
+  look?: "crumb" | "chip"
 }) {
   const { t } = useLingui()
   const [global] = useInboxFilter()
-  const inboxes = useInboxes().data ?? []
+  const inboxes = (useInboxes().data ?? []).filter((i) => !support || isSupport(i))
   if (global || inboxes.length < 2) return null
   return (
-    <FilterMenu
+    <ProductCrumb
+      products={inboxes.map((i) => ({ id: i.id, name: i.name, color: i.branding.color ?? "" }))}
       value={value}
       onChange={onChange}
-      options={inboxes.map((i) => ({ value: i.id, label: i.name }))}
-      anyLabel={t`Every product`}
-      label={t`Filter by product`}
-      testId={testId}
+      allLabel={t`Every product`}
+      look={look}
     />
   )
 }

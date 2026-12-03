@@ -41,10 +41,6 @@ msgstr "Bir tasarımda en fazla 200 blok olabilir."
 msgid "A design can hold one message block."
 msgstr "Bir tasarımda tek mesaj bloğu olabilir."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Tasarım, bir e-postanın görünümüdür: bir şablonla başlayın, sonra bültenlerinizde kullanın."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Yedek metni olmayan bir alan “Merhaba ,” gibi bir boşluk bırakabilir."
@@ -89,14 +85,9 @@ msgstr "Artık metni olmayan bir blok için çeviri kalmış."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Düzenlerken en fazla on dakikada bir, elle kaydettiğinizde, bir sürümü geri yüklediğinizde ve bir çakışmada başkasının kaydı öne geçtiğinde bir sürüm saklanır. En yeni 50 sürüm kalır."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Ekle"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Blok ekle"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Zorunlu alt bilginin üstüne kendi satırlarınızı ekleyin"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Her e-postaya eklenir: resmi adınız ve posta adresiniz, kişinin bu e-postayı neden aldığı, abonelikten çıkma ve tercih bağlantıları."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Blok ekleme ve düzeni değiştirme masaüstünde yapılır."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arşivle"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Seçili tasarımlar arşivlensin mi ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Seçili tasarımları arşivle (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Bu görseli göremeyenler için anlatın ya da süs amaçlı olarak işa
 msgid "Description for screen readers"
 msgstr "Ekran okuyucular için açıklama"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Tasarım"
@@ -487,10 +485,6 @@ msgstr "E-posta adresi"
 msgid "E-mail designs"
 msgstr "E-posta tasarımları"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Bültenlerde yeniden kullandığınız e-posta düzenleri"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Kolay okunuyor: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Etkinlik"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Tüm türler"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Tüm ürünler"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Özgün ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "E-posta tasarımlarını sahipler ve yöneticiler yapar, bültenleri onlar gönderir."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "E-posta tasarımlarını sahipler ve yöneticiler yapar, bültenleri onlar gönderir. Arşivlemek sürümleri saklar."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Sayfa arka planı"
@@ -1011,10 +1005,6 @@ msgstr "Tercihler bağlantısı"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Önizleme"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} önizlemesi"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "İkincil metin"
 msgid "Section"
 msgstr "Bölüm"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} öğesini seçin"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Değiştirmek için bir blok seçin. Tasarım ayarları e-postanın tamamı için geçerli."
@@ -1160,6 +1154,10 @@ msgstr "Değiştirmek için bir blok seçin. Tasarım ayarları e-postanın tama
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Değiştirmek için bir blok seçin. Bu ayarlar e-postanın tamamı için geçerli."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Tümünü seç"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Biçim"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Göster"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Arşivlenenleri göster"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Arşivlenmiş tasarımları göster"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

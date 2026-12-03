@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import type { Tone } from "@/components/common/ToneChip"
 import {
   BugIcon,
   CircleHelpIcon,
@@ -51,20 +52,12 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   tag: TagIcon,
 }
 
-const TONES: Record<string, { icon: string; pill: string; tag: string }> = {
-  bug: {
-    icon: "text-destructive",
-    pill: "border-destructive/35 text-destructive",
-    tag: "bg-destructive/10 text-destructive",
-  },
-  idea: {
-    icon: "text-warning",
-    pill: "border-blue-600/35 text-blue-600 dark:border-blue-400/35 dark:text-blue-400",
-    tag: "bg-warning/12 text-warning",
-  },
-  praise: { icon: "text-brand", pill: "border-success/35 text-success", tag: "bg-success/12 text-success" },
+const TONES: Record<string, { icon: string; tone: Tone; tag: string }> = {
+  bug: { icon: "text-bad", tone: "bad", tag: "bg-bad-wash text-bad" },
+  idea: { icon: "text-warn", tone: "info", tag: "bg-warn-wash text-warn" },
+  praise: { icon: "text-brand", tone: "ok", tag: "bg-ok-wash text-ok" },
 }
-const NEUTRAL = { icon: "text-faint", pill: "border-faint/35 text-faint", tag: "bg-muted text-muted-foreground" }
+const NEUTRAL = { icon: "text-faint", tone: "quiet" as Tone, tag: "bg-raise text-fg2" }
 
 export function categoryTone(key: string) {
   return TONES[key] ?? NEUTRAL
@@ -75,7 +68,7 @@ export function CategoryIcon({ name, className }: { name: string; className?: st
   return <Icon className={cn("size-3.5", className)} />
 }
 
-export function categoryName(names: Record<string, string>, locales: string[]) {
+function categoryName(names: Record<string, string>, locales: string[]) {
   for (const l of locales) {
     const hit = names[l] ?? names[l.split("-")[0]!]
     if (hit) return hit
@@ -83,7 +76,7 @@ export function categoryName(names: Record<string, string>, locales: string[]) {
   return names.en ?? Object.values(names)[0]
 }
 
-export type CategoryOption = { key: string; name: string; icon: string }
+type CategoryOption = { key: string; name: string; icon: string }
 
 function option(c: InboxFeedbackCategory, inbox: Inbox, locale: string): CategoryOption {
   return { key: c.key, icon: c.icon, name: categoryName(c.names, [locale, inbox.default_locale]) ?? c.key }

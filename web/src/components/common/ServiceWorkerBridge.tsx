@@ -18,9 +18,9 @@ export function ServiceWorkerBridge() {
     <div
       role="status"
       data-testid="update-toast"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 max-md:bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 max-md:bottom-above-tabs-safe flex justify-center px-4"
     >
-      <div className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border bg-card py-1 ps-4 pe-1 text-body shadow-[0_12px_32px_-16px_rgb(15_23_42/0.3)]">
+      <div className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border bg-card py-1 ps-4 pe-1 text-body shadow-pop">
         <span className="size-1.5 shrink-0 rounded-full bg-brand" />
         <span className="min-w-0">
           <Trans>A new version of Yuva is ready.</Trans>

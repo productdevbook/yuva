@@ -37,8 +37,8 @@ export function MigrationStateTag({ m }: { m: Migration }) {
       variant={tone === "danger" ? "destructive" : tone === "muted" ? "secondary" : "outline"}
       className={cn(
         "rounded-md",
-        tone === "success" && "border-success/35 text-success",
-        tone === "warning" && "border-warning/40 text-warning"
+        tone === "success" && "border-ok/35 text-ok",
+        tone === "warning" && "border-warn/40 text-warn"
       )}
       data-testid="migration-state"
       data-state={m.state}
@@ -78,7 +78,7 @@ export function WaitingLine({ m }: { m: Migration }) {
   if (!isWaiting(m) || !m.waiting_until) return null
   const time = formatDateTime(m.waiting_until, i18n.locale)
   return (
-    <p className="text-small text-warning" data-testid="migration-waiting">
+    <p className="text-small text-warn" data-testid="migration-waiting">
       <Trans>Waiting for the provider's limit; continues at {time}.</Trans>
     </p>
   )
@@ -175,7 +175,7 @@ export function useMigrationConfirms(m: Migration) {
 
 export function Figure({ value, label, detail }: { value: string; label: React.ReactNode; detail?: React.ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5 rounded-xl border px-3.5 py-3">
+    <div className="flex min-w-0 flex-col gap-0.5 border-y border-hairline px-3.5 py-3">
       <span className="text-page tabular-nums">{value}</span>
       <span className="text-small text-muted-foreground">{label}</span>
       {detail && <span className="text-caption text-faint">{detail}</span>}
@@ -207,7 +207,7 @@ export function SkippedList({ skipped }: { skipped: MigrationSkipped }) {
       </p>
     )
   return (
-    <ul className="flex flex-col divide-y rounded-xl border" data-testid="migration-skipped">
+    <ul className="flex flex-col divide-y border-y border-hairline" data-testid="migration-skipped">
       {rows.map(([k, label]) => (
         <li key={k} className="flex items-baseline justify-between gap-3 px-3.5 py-2 text-body">
           <span className="min-w-0">{label}</span>

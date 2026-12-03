@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 
-import { StatusTag } from "@/features/settings/ui"
+import { StatusTag } from "@/components/common/FormParts"
 import type { MemberAddress } from "@/lib/api"
 
 export function AddressState({ address: a }: { address: MemberAddress }) {

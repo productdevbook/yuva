@@ -6,7 +6,8 @@ import { CodeLine, ErrorLine, Notice, useConfirm } from "@/components/common"
 import { formatRelative } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, Field, Section, StatusTag } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, Section, StatusTag } from "@/components/common/FormParts"
 import { ApiError, type StatusCustomDomain } from "@/lib/api"
 
 const HOST_RE = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/
@@ -69,7 +70,7 @@ function Record({
   id: string
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 rounded-xl border p-3.5" data-testid={`${tid}-${id}`}>
+    <div className="flex min-w-0 flex-col gap-2.5 border-y border-hairline py-3.5" data-testid={`${tid}-${id}`}>
       <p className="flex items-center justify-between gap-2 text-body font-medium">
         {title}
         {tag}
@@ -112,7 +113,7 @@ function Explanation({ d, tid }: { d: StatusCustomDomain; tid: string }) {
           <Trans>Both records were found. Yuva checks them once a day; keep them in place.</Trans>
         </p>
         {missing && (
-          <p className="text-warning" data-testid={`${tid}-missing`}>
+          <p className="text-warn" data-testid={`${tid}-missing`}>
             <Trans>
               The records have not been visible since {missing}. The domain is turned off after 3 days unless they come
               back.
@@ -182,7 +183,7 @@ function Progress({ d, tid }: { d: StatusCustomDomain; tid: string }) {
   }
   const tone = (v?: string) => (v === "active" ? "success" : "warning")
   return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-xl border p-3.5" data-testid={`${tid}-cloudflare`}>
+    <div className="flex min-w-0 flex-col gap-2 border-y border-hairline py-3.5" data-testid={`${tid}-cloudflare`}>
       <p className="text-body font-medium">
         <Trans>Hostname and certificate</Trans>
       </p>
@@ -207,7 +208,7 @@ function Progress({ d, tid }: { d: StatusCustomDomain; tid: string }) {
         </div>
       )}
       {cf?.errors?.map((e) => (
-        <p key={e} className="text-small text-destructive [overflow-wrap:anywhere]">
+        <p key={e} className="text-small text-bad [overflow-wrap:anywhere]">
           {e}
         </p>
       ))}
@@ -240,7 +241,7 @@ function Added({ d, tid, save: patch }: { d: StatusCustomDomain; tid: string; sa
   }
   return (
     <>
-      <Card
+      <SettingsGroup
         data-testid={`${tid}`}
         footer={
           <>
@@ -248,8 +249,8 @@ function Added({ d, tid, save: patch }: { d: StatusCustomDomain; tid: string; sa
             <div className="ms-auto flex flex-wrap items-center gap-2">
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 disabled={patch.isPending}
                 onClick={() => patch.mutate({ custom_domain: d.domain })}
                 data-testid={`${tid}-check`}
@@ -258,8 +259,8 @@ function Added({ d, tid, save: patch }: { d: StatusCustomDomain; tid: string; sa
               </Button>
               <Button
                 type="button"
-                variant="outline"
-                size="sm"
+                variant="line"
+                size="bar"
                 disabled={patch.isPending}
                 onClick={() =>
                   confirm({
@@ -344,7 +345,7 @@ function Added({ d, tid, save: patch }: { d: StatusCustomDomain; tid: string; sa
             {last && <Trans>Last checked {last}.</Trans>} {next && <Trans>Next check {next}.</Trans>}
           </p>
         )}
-      </Card>
+      </SettingsGroup>
       {dialog}
     </>
   )
@@ -357,7 +358,7 @@ function Add({ example, tid, save: patch }: { example: string; tid: string; save
   const ok = HOST_RE.test(domain)
   const off = isOff(patch.error)
   return (
-    <Card data-testid={`${tid}-add`}>
+    <SettingsGroup data-testid={`${tid}-add`}>
       <form
         className="flex flex-col gap-4"
         onSubmit={(e) => {
@@ -388,14 +389,20 @@ function Add({ example, tid, save: patch }: { example: string; tid: string; save
               disabled={off}
               data-testid={`${tid}-input`}
             />
-            <Button type="submit" size="sm" disabled={!ok || patch.isPending || off} data-testid={`${tid}-save`}>
+            <Button
+              variant="ink"
+              type="submit"
+              size="bar"
+              disabled={!ok || patch.isPending || off}
+              data-testid={`${tid}-save`}
+            >
               <Trans>Add domain</Trans>
             </Button>
           </div>
         </Field>
         {!errorText(patch.error) && <ErrorLine error={patch.error} />}
       </form>
-    </Card>
+    </SettingsGroup>
   )
 }
 

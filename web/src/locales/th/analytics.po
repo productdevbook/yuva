@@ -245,6 +245,7 @@ msgstr "เพิ่มกฎ"
 msgid "Add a step"
 msgstr "เพิ่มขั้นตอน"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "เพิ่มเว็บไซต์"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "เป้าหมายทั้งหมด"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "เว็บไซต์และแอปทั้งหมด"
 
@@ -586,11 +588,6 @@ msgstr "การแปลงตามช่วงเวลา"
 msgid "Conversions per 100 visitors."
 msgstr "คอนเวอร์ชันต่อผู้เข้าชม 100 คน"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "ผู้เข้าชมแบบไม่ใช้คุกกี้ในเว็บไซต์และแอปของคุณ"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "คัดลอกตอนนี้ จะไม่แสดงอีก ลิงก์ที่หายไปทำได้เพียงเพิกถอนและสร้างใหม่"
@@ -619,10 +616,6 @@ msgstr "นับเป็น"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "ประเทศ"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "ประเทศและเมือง โดยไม่เก็บที่อยู่ใด ๆ"
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "วันเป็นไปตามเขตเวลาของพร
 msgid "Days waiting to be summed up"
 msgstr "วันที่รอการรวมยอด"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "ลบ"
@@ -726,8 +722,16 @@ msgstr "ลบไฟล์ส่งออก"
 msgid "Delete funnel"
 msgstr "ลบฟันเนล"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "ลบฟันเนล"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "ลบเป้าหมาย"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "ลบเป้าหมาย"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "ลบพร็อพเพอร์ตี"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "ลบเซกเมนต์ “{0}” ไหม"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "ลบการส่งออกที่เลือก (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "ลบฟันเนลที่เลือก ({0}) ไหม"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "ลบฟันเนลที่เลือก (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "ลบเป้าหมายที่เลือก ({0}) ไหม"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "ลบเป้าหมายที่เลือก (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "ลบลิงก์ที่เลือก ({0}) ไหม"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "ลบลิงก์ที่เลือก (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "แก้ไขลิงก์แชร์"
 msgid "Embed"
 msgstr "ฝัง"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "การฝัง"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "ใส่รหัสผ่านที่คุณได้รับพร้อมลิงก์"
@@ -999,6 +1030,10 @@ msgstr "หมดอายุ"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "หมดอายุ"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "หมดอายุ {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "โฮสต์"
 msgid "Host or app"
 msgstr "โฮสต์หรือแอป"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "มีกี่คนที่กลับมาในสัปดาห์หลังการเข้าชมครั้งแรก"
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "วิธีติดตั้ง"
@@ -1305,7 +1336,6 @@ msgstr "7 วันที่ผ่านมา"
 msgid "Last 90 days"
 msgstr "90 วันที่ผ่านมา"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "เหตุการณ์ล่าสุด"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "สด"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "โหลดเพิ่ม"
 
@@ -1432,10 +1460,6 @@ msgstr "ขีดจำกัดรายเดือน"
 msgid "Months"
 msgstr "เดือน"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "เลื่อน"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "เลื่อนลง"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "ต้องใช้รหัสถาวร: ผู้เข้าชมถูกเชื่อมโยงผ่านรหัสนั้น"
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "ไม่เคย"
+msgid "Never expires"
+msgstr "ไม่มีวันหมดอายุ"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "เฉพาะเมื่อมีความยินยอม"
 msgid "Only with prop"
 msgstr "เฉพาะที่มี prop"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "เปิด"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "เปิดหน้าของไซต์ที่มีโค้ดอยู่ สิ่งนี้เปลี่ยนเป็นสีเขียวทันทีที่เซิร์ฟเวอร์เก็บการดูหน้าแรก เบราว์เซอร์ที่มี Do Not Track หรือ Global Privacy Control ไม่ส่งอะไร จึงใช้เบราว์เซอร์อื่นทดสอบ"
@@ -1927,10 +1946,6 @@ msgstr "รหัสถาวร"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "โทรศัพท์"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "โทรศัพท์ คอมพิวเตอร์ ระบบ และเบราว์เซอร์"
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "เพิกถอน {name} ไหม"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "เพิกถอนลิงก์ที่เลือก"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "เพิกถอนลิงก์ที่เลือก ({0}) ไหม"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "เพิกถอนแล้ว"
 
@@ -2223,10 +2247,6 @@ msgstr "เลื่อนถึง {pct} บน {path}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "การเลื่อน"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "การค้นหา ลิงก์ แคมเปญ และ App Store"
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "สมัครแล้ว"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "เว็บไซต์และแอป"
 
@@ -2437,6 +2458,14 @@ msgstr "ลิงก์หยุดทำงานทันทีและอย
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "ลิงก์หยุดทำงานเมื่อสิ้นสุดวันนี้ใน {timezone} เว้นว่างไว้เพื่อเก็บไว้จนกว่าจะเพิกถอน"
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "ลิงก์เหล่านี้หยุดทำงานทันทีและออกจากรายการ"
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "ลิงก์เหล่านี้หยุดทำงานทันทีและยังอยู่ในรายการ"
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "โมดูลเพิ่มปลั๊กอินไคลเอนต์และ composable useYuvaAnalytics() NUXT_PUBLIC_YUVA_ANALYTICS_KEY แทนที่คีย์ขณะรัน"
@@ -2465,13 +2494,17 @@ msgstr "ช่วงอยู่นอกบันทึกโดยละเอ
 msgid "The report could not be loaded"
 msgstr "โหลดรายงานไม่ได้"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "สคริปต์ การแจ้งเตือน การแชร์ และสิ่งที่เก็บไว้"
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "ฐานข้อมูลของเซิร์ฟเวอร์เอง"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "เป้าหมายของรายการเหล่านี้ยังอยู่"
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "ตัวเลขของรายการเหล่านี้ถูกลบด้วย ไม่สามารถยกเลิกได้"
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "แหล่ง UTM"
 msgid "UTM term"
 msgstr "คำ UTM"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "ผู้เข้าชมที่มี Do Not Track หรือ Glo
 msgid "Visits"
 msgstr "การเข้าชม"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "การเข้าชมและเหตุการณ์ที่นับเป็นความสำเร็จ"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "การเข้าชมที่มีการดูหน้าหรือหน้าจอหนึ่งครั้งและไม่มีอย่างอื่น"
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "เว็บไซต์"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "เว็บไซต์หรือแอป"
@@ -2820,10 +2849,6 @@ msgstr "สัปดาห์"
 msgid "What changed"
 msgstr "สิ่งที่เปลี่ยน"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "สิ่งที่ผู้คนทำบนเว็บไซต์และในแอปของคุณ"
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "สิ่งที่โดดเด่น"
@@ -2840,25 +2865,9 @@ msgstr "สิ่งที่จะส่งออก"
 msgid "Where conversions come from"
 msgstr "คอนเวอร์ชันมาจากที่ใด"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "จุดที่ผู้คนออกไประหว่างทางสู่เป้าหมาย"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "ที่ที่วันของพร็อพเพอร์ตีเริ่มและสิ้นสุด"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "ผู้คนเข้าชมหน้าไหน และหน้าไหนนำไปสู่คำถาม"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "การเข้าชมใดที่จบด้วยคำถามถึงทีมของคุณ"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "ใครอยู่ที่นี่ใน 30 นาทีที่ผ่านมา"
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

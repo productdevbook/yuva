@@ -4,7 +4,6 @@ import { useRef, useState } from "react"
 import { Link } from "react-router"
 
 import { Notice } from "@/components/common"
-import { RowCheck, SelectToggle } from "@/components/common/Selection"
 import { formatBytes, useErrorText } from "@/components/common/text"
 import {
   AlertDialog,
@@ -16,6 +15,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ImageBulkBar } from "@/features/designs/Bulk"
@@ -73,6 +73,7 @@ export function ImageLibrary({
     items.map((i) => i.id),
     open
   )
+  const picking = selection.count > 0
 
   const send = async (files: File[]) => {
     setError(null)
@@ -111,7 +112,7 @@ export function ImageLibrary({
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
-          className="flex max-h-[88svh] flex-col gap-4 sm:max-w-3xl"
+          className="flex max-h-vh-90 flex-col gap-4 sm:max-w-3xl"
           finalFocus={finalFocus}
           data-testid="image-library"
           onDragOver={(e) => {
@@ -165,12 +166,6 @@ export function ImageLibrary({
             {upload.isPending ? <LoaderIcon className="size-5 animate-spin" /> : <ImageUpIcon className="size-5" />}
             {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Upload images, or drop them here</Trans>}
           </button>
-          <ImageBulkBar items={items} selection={selection} />
-          {!selection.selecting && items.length > 0 && (
-            <div className="flex justify-end">
-              <SelectToggle selection={selection} />
-            </div>
-          )}
           {error && (
             <Notice tone="danger" icon={TriangleAlertIcon} role="alert" data-testid="image-error">
               <p>{error}</p>
@@ -196,15 +191,15 @@ export function ImageLibrary({
                     <li key={img.id} className="group relative">
                       <button
                         type="button"
-                        onClick={(e) => (selection.selecting ? selection.toggle(img.id, e.shiftKey) : onPick(img))}
+                        onClick={(e) => (picking ? selection.toggle(img.id, e.shiftKey) : onPick(img))}
                         className={cn(
                           "flex w-full flex-col overflow-hidden rounded-xl border bg-card text-start outline-none transition-colors hover:border-faint focus-visible:ring-2 focus-visible:ring-ring",
                           current === img.id && "border-brand ring-2 ring-brand/30"
                         )}
-                        aria-pressed={selection.selecting ? selection.has(img.id) : current === img.id}
+                        aria-pressed={picking ? selection.has(img.id) : current === img.id}
                         data-testid="image-tile"
                       >
-                        <span className="grid aspect-square place-items-center bg-[repeating-conic-gradient(var(--muted)_0_25%,transparent_0_50%)] bg-[length:16px_16px]">
+                        <span className="grid aspect-square place-items-center bg-checker">
                           <img src={img.url} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
                         </span>
                         <span className="flex flex-col gap-0.5 border-t px-2.5 py-2">
@@ -214,22 +209,29 @@ export function ImageLibrary({
                           </span>
                         </span>
                       </button>
-                      {selection.selecting && (
-                        <RowCheck
-                          className="absolute top-2 start-2"
+                      <span
+                        className={cn(
+                          "absolute top-2 start-2 flex rounded-sm bg-background",
+                          !picking && "opacity-0 group-hover:opacity-100 focus-within:opacity-100"
+                        )}
+                      >
+                        <Checkbox
                           checked={selection.has(img.id)}
-                          name={name}
-                          onToggle={(range) => selection.toggle(img.id, range)}
+                          onCheckedChange={(_, d) =>
+                            selection.toggle(img.id, "shiftKey" in d.event && !!d.event.shiftKey)
+                          }
+                          aria-label={t`Select ${name}`}
+                          data-testid="row-check"
                         />
-                      )}
-                      {current === img.id && !selection.selecting && (
-                        <span className="absolute top-2 start-2 grid size-6 place-items-center rounded-full bg-brand text-white">
+                      </span>
+                      {current === img.id && !picking && (
+                        <span className="pointer-events-none absolute top-2 start-2 grid size-6 place-items-center rounded-full bg-brand text-white group-hover:hidden">
                           <CheckIcon className="size-3.5" />
                         </span>
                       )}
-                      {!selection.selecting && (
+                      {!picking && (
                         <Button
-                          variant="secondary"
+                          variant="line"
                           size="icon-xs"
                           aria-label={t`Delete ${name}`}
                           className="absolute top-2 end-2 opacity-0 shadow-sm group-hover:opacity-100 focus-visible:opacity-100"
@@ -247,7 +249,7 @@ export function ImageLibrary({
             {images.hasNextPage && (
               <div className="mt-3 flex justify-center">
                 <Button
-                  variant="ghost"
+                  variant="plain"
                   size="sm"
                   disabled={images.isFetchingNextPage}
                   onClick={() => void images.fetchNextPage()}
@@ -257,6 +259,7 @@ export function ImageLibrary({
               </div>
             )}
           </div>
+          <ImageBulkBar items={items} selection={selection} />
         </DialogContent>
       </Dialog>
       <AlertDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
@@ -298,7 +301,7 @@ export function ImageLibrary({
             <AlertDialogCancel>{deleting?.inUse ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}</AlertDialogCancel>
             {!deleting?.inUse && (
               <Button
-                variant="destructive"
+                variant="line-bad"
                 disabled={remove.isPending}
                 onClick={() => deleting && tryDelete(deleting, !!deleting.sent)}
                 data-testid="image-delete-confirm"

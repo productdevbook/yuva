@@ -29,7 +29,7 @@ function Note({ note, onDelete, pending }: { note: ContactNote; onDelete?: () =>
   const who = a.type === "bot" ? a.name || t`Bot` : m ? m.name || m.email : t`A former teammate`
   return (
     <li
-      className="group/note flex flex-col gap-1.5 rounded-[10px] border border-note-border bg-note px-3 py-2.5 text-small leading-[19px]"
+      className="group/note flex flex-col gap-1.5 rounded-panel border border-note-border bg-note px-3 py-2.5 text-small leading-4.75"
       data-testid="contact-note"
     >
       <span className="flex items-center gap-2 text-caption font-medium text-note-ink">
@@ -47,15 +47,14 @@ function Note({ note, onDelete, pending }: { note: ContactNote; onDelete?: () =>
               </span>
               <Button
                 variant="destructive"
-                size="sm"
-                className="h-6 px-2 text-caption"
+                size="xs"
                 onClick={onDelete}
                 disabled={pending}
                 data-testid="confirm-delete-contact-note"
               >
                 <Trans>Delete</Trans>
               </Button>
-              <Button variant="outline" size="sm" className="h-6 px-2 text-caption" onClick={() => setAsking(false)}>
+              <Button variant="outline" size="xs" onClick={() => setAsking(false)}>
                 <Trans>Cancel</Trans>
               </Button>
             </span>
@@ -120,7 +119,7 @@ export function ContactNotes({ contactId, form = "bottom" }: { contactId: string
         <span className="text-caption text-faint">{mod} ↵</span>
         <Button
           type="submit"
-          className="h-8 rounded-[9px] bg-foreground px-3.5 font-semibold text-background hover:bg-foreground/90"
+          className="h-8 rounded-lg bg-foreground px-3.5 font-semibold text-background hover:bg-foreground/90"
           disabled={!text || add.isPending}
           data-testid="contact-note-add"
         >

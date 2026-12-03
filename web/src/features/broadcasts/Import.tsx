@@ -19,6 +19,8 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Item } from "@/components/ui/item"
 import { Label } from "@/components/ui/label"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
@@ -36,7 +38,7 @@ import {
   useStartImport,
   useUploadImport,
 } from "@/features/broadcasts/importQueries"
-import { Card, ChoiceSelect, EmptyRow, Field, Rows, Section, StatusTag } from "@/features/settings/ui"
+import { Card, ChoiceSelect, Field, Rows, Section, StatusTag } from "@/components/common/FormParts"
 import {
   ApiError,
   type ListImport,
@@ -268,7 +270,7 @@ function Upload({
             </span>
           </button>
           {(fileError || (touched && !file)) && (
-            <p role="alert" className="text-small text-destructive">
+            <p role="alert" className="text-small text-bad">
               {fileError ?? <Trans>Pick the file to import.</Trans>}
             </p>
           )}
@@ -329,7 +331,7 @@ function Upload({
             <span className="text-body">{statement}</span>
           </Label>
           {touched && !attested && (
-            <p role="alert" className="text-small text-destructive">
+            <p role="alert" className="text-small text-bad">
               <Trans>Confirm the consent to import the file.</Trans>
             </p>
           )}
@@ -347,11 +349,11 @@ function Upload({
       </Card>
       <div className="flex flex-wrap justify-end gap-2">
         {onBack && (
-          <Button type="button" variant="ghost" onClick={onBack}>
+          <Button type="button" variant="plain" onClick={onBack}>
             <Trans>Cancel</Trans>
           </Button>
         )}
-        <Button type="submit" disabled={upload.isPending} data-testid="import-upload-submit">
+        <Button variant="ink" type="submit" disabled={upload.isPending} data-testid="import-upload-submit">
           {upload.isPending && <LoaderIcon className="animate-spin" />}
           {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Upload and check</Trans>}
         </Button>
@@ -438,7 +440,7 @@ function Columns({
               return (
                 <li
                   key={c.index}
-                  className="grid gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_14rem]"
+                  className="grid gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-field-wide"
                   data-testid="import-column"
                 >
                   <div className="min-w-0">
@@ -466,7 +468,6 @@ function Columns({
                         aria-invalid={!ATTRIBUTE_KEY.test(m.attribute) || undefined}
                         onChange={(e) => set(i, { attribute: e.target.value })}
                         dir="ltr"
-                        className="h-9 bg-background"
                       />
                     )}
                   </div>
@@ -476,12 +477,12 @@ function Columns({
           </Rows>
         </Card>
         {emails !== 1 && (
-          <p role="alert" className="mx-1 text-small text-destructive" data-testid="import-email-required">
+          <p role="alert" className="mx-1 text-small text-bad" data-testid="import-email-required">
             <Trans>Pick the column that holds the e-mail addresses.</Trans>
           </p>
         )}
         {badKeys && (
-          <p role="alert" className="mx-1 text-small text-destructive">
+          <p role="alert" className="mx-1 text-small text-bad">
             <Trans>Attribute keys use letters, digits, dots, dashes and underscores, at most 64.</Trans>
           </p>
         )}
@@ -521,10 +522,11 @@ function Columns({
       )}
       <ErrorLine error={remap.error} />
       <div className="flex flex-wrap justify-end gap-2">
-        <Button type="button" variant="ghost" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
+        <Button type="button" variant="plain" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
           <Trans>Cancel import</Trans>
         </Button>
         <Button
+          variant="ink"
           type="button"
           onClick={submit}
           disabled={remap.isPending || emails !== 1 || badKeys}
@@ -628,7 +630,7 @@ function Review({
                 )
               }
               value={valid}
-              tone="text-success"
+              tone="text-ok"
               testId="import-valid"
             />
             <CountRow
@@ -646,7 +648,7 @@ function Review({
         </Card>
         <FileLine imp={imp} />
       </Section>
-      <Notice className="text-small">
+      <Notice size="sm">
         <p>
           {imp.reconfirm ? (
             <Trans>
@@ -664,13 +666,14 @@ function Review({
       <ErrorLine error={start.error} />
       {onBack && onCancel ? (
         <div className="flex flex-wrap justify-end gap-2">
-          <Button type="button" variant="ghost" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
+          <Button type="button" variant="plain" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
             <Trans>Cancel import</Trans>
           </Button>
-          <Button type="button" variant="outline" onClick={onBack} data-testid="import-review-back">
+          <Button type="button" variant="line" onClick={onBack} data-testid="import-review-back">
             <Trans>Back to columns</Trans>
           </Button>
           <Button
+            variant="ink"
             type="button"
             onClick={() => start.mutate()}
             disabled={start.isPending || valid === 0}
@@ -702,7 +705,7 @@ function Bar({ done, total }: { done: number; total: number }) {
     >
       <span
         className={cn(
-          "absolute inset-y-0 start-0 rounded-full bg-brand transition-[width] duration-700",
+          "absolute inset-y-0 start-0 rounded-full bg-brand transition-all duration-700",
           total === 0 && "w-1/4 animate-pulse"
         )}
         style={total === 0 ? undefined : { width: `${share * 100}%` }}
@@ -745,7 +748,7 @@ function Running({ imp, onCancel, cancelling }: { imp: ListImport; onCancel?: ()
               <CountRow
                 label={imp.reconfirm ? <Trans>Waiting for confirmation</Trans> : <Trans>Added</Trans>}
                 value={imp.counts.added}
-                tone="text-success"
+                tone="text-ok"
               />
               <CountRow label={<Trans>Already on the list</Trans>} value={imp.counts.existing} />
               <CountRow label={<Trans>Left out</Trans>} value={refused(imp.counts)} tone="text-muted-foreground" />
@@ -758,7 +761,7 @@ function Running({ imp, onCancel, cancelling }: { imp: ListImport; onCancel?: ()
       </p>
       {onCancel && (
         <div className="flex justify-end">
-          <Button type="button" variant="outline" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
+          <Button type="button" variant="line" onClick={onCancel} disabled={cancelling} data-testid="import-cancel">
             <XIcon />
             <Trans>Cancel import</Trans>
           </Button>
@@ -782,7 +785,7 @@ function ErrorsDownload({ list, imp }: { list: MailingList; imp: ListImport }) {
           <div className="flex flex-wrap items-center gap-3">
             <Button
               type="button"
-              variant="outline"
+              variant="line"
               size="sm"
               onClick={() => save.mutate()}
               disabled={save.isPending}
@@ -838,7 +841,7 @@ function Result({ list, imp, onAnother }: { list: MailingList; imp: ListImport; 
               <CountRow
                 label={imp.reconfirm ? <Trans>Waiting for confirmation</Trans> : <Trans>Subscribers added</Trans>}
                 value={c.added}
-                tone="text-success"
+                tone="text-ok"
                 testId="import-added"
               />
               <CountRow label={<Trans>New contacts created</Trans>} value={c.created_contacts} />
@@ -856,7 +859,7 @@ function Result({ list, imp, onAnother }: { list: MailingList; imp: ListImport; 
       <ErrorsDownload list={list} imp={imp} />
       {onAnother && (
         <div className="flex justify-end">
-          <Button type="button" onClick={onAnother} data-testid="import-another">
+          <Button variant="ink" type="button" onClick={onAnother} data-testid="import-another">
             <FileUpIcon />
             <Trans>Import another file</Trans>
           </Button>
@@ -975,14 +978,9 @@ function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => 
       {shown && (
         <Card flush>
           {imports.isPending ? (
-            <div className="flex flex-col gap-2 p-4">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-            </div>
+            <ListSkeleton rows={3} />
           ) : items.length === 0 ? (
-            <EmptyRow>
-              <Trans>No imports yet.</Trans>
-            </EmptyRow>
+            <EmptyView title={<Trans>No imports yet.</Trans>} />
           ) : (
             <Rows data-testid="import-history">
               {items.map((i) => {
@@ -1025,7 +1023,7 @@ function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => 
           {imports.hasNextPage && (
             <div className="flex justify-center border-t p-2">
               <Button
-                variant="ghost"
+                variant="plain"
                 size="sm"
                 onClick={() => void imports.fetchNextPage()}
                 disabled={imports.isFetchingNextPage}

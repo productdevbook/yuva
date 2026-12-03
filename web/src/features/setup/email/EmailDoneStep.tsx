@@ -9,7 +9,6 @@ import { channelLink, useDeliverability } from "@/features/settings/channels/ema
 import { isSesHost } from "@/features/settings/channels/email/form"
 import { useInbox } from "@/features/settings/inboxes/queries"
 import { sesRegion } from "@/features/setup/email/draft"
-import { BackHome, useFromHome } from "@/features/setup/BackHome"
 import { EmailLayout } from "@/features/setup/email/EmailLayout"
 import { useChannel } from "@/features/setup/InstallStep"
 import { MailMock, PreviewCaption } from "@/features/setup/previews"
@@ -81,7 +80,6 @@ export function EmailDoneStep({ inboxId, channelId }: { inboxId: string; channel
       ]
     : []
   const toList = state.back?.startsWith("/setup/newsletter") ? state.back : undefined
-  const fromHome = useFromHome()
   const back = { back: `/settings/inboxes/${inboxId}` }
   return (
     <EmailLayout
@@ -108,14 +106,13 @@ export function EmailDoneStep({ inboxId, channelId }: { inboxId: string; channel
           <SummaryList items={items} />
           <div className="flex flex-wrap gap-2">
             {toList && (
-              <Button size="lg" render={<Link to={toList} replace />} data-testid="setup-back-to-origin">
+              <Button variant="ink" size="bar" render={<Link to={toList} replace />} data-testid="setup-back-to-origin">
                 <Trans>Back to your list</Trans>
               </Button>
             )}
-            <BackHome />
             <Button
-              size="lg"
-              variant={toList || fromHome ? "outline" : "default"}
+              size="bar"
+              variant={toList ? "line" : "ink"}
               render={<Link to={`/settings/inboxes/${inboxId}`} />}
               data-testid="setup-open-inbox"
             >
@@ -123,8 +120,8 @@ export function EmailDoneStep({ inboxId, channelId }: { inboxId: string; channel
             </Button>
             {!email.smtp && (
               <Button
-                size="lg"
-                variant="outline"
+                size="bar"
+                variant="line"
                 render={<Link to={channelLink(inboxId, channelId, "replies")} state={back} />}
                 data-testid="setup-add-replies"
               >
@@ -133,18 +130,18 @@ export function EmailDoneStep({ inboxId, channelId }: { inboxId: string; channel
             )}
             {email.smtp && !dkim?.enabled && !email.ses && (
               <Button
-                size="lg"
-                variant="outline"
+                size="bar"
+                variant="line"
                 render={<Link to={channelLink(inboxId, channelId, "dkim")} state={back} />}
                 data-testid="setup-set-up-dkim"
               >
                 <Trans>Set up DKIM</Trans>
               </Button>
             )}
-            <Button size="lg" variant="outline" render={<Link to="/setup/newsletter" state={back} />}>
+            <Button size="bar" variant="line" render={<Link to="/setup/newsletter" state={back} />}>
               <Trans>Start a mailing list</Trans>
             </Button>
-            <Button size="lg" variant="outline" render={<Link to={`/migrations/new?inbox=${inboxId}`} state={back} />}>
+            <Button size="bar" variant="line" render={<Link to={`/migrations/new?inbox=${inboxId}`} state={back} />}>
               <Trans>Bring your old mail</Trans>
             </Button>
           </div>

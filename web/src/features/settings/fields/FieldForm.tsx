@@ -2,14 +2,14 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { ErrorLine } from "@/components/common"
 import { useErrorText } from "@/components/common/text"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { useFieldTypeText } from "@/features/fields/value"
-import { ChoiceSelect, Field, ToggleRow } from "@/features/settings/ui"
+import { ChoiceSelect, Field, ToggleRow } from "@/components/common/FormParts"
 import { api, ApiError, unwrap, type CustomField, type CustomFieldObject, type CustomFieldType } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -104,7 +104,8 @@ export function FieldForm({
     (field.type === "select" && list.join("\n") !== field.options.join("\n"))
 
   return (
-    <FormCard
+    <FormPage
+      inline
       title={field ? <Trans>Edit field</Trans> : <Trans>New field</Trans>}
       submit={field ? <Trans>Save</Trans> : <Trans>Create field</Trans>}
       ready={!(save.isPending || name.trim() === "" || !keyValid || !optionsValid || !changed)}
@@ -139,11 +140,11 @@ export function FieldForm({
         error={keyError ? errorText(error) : undefined}
       >
         <Input
+          variant="mono"
           id="field-key"
           required
           disabled={!!field}
           maxLength={40}
-          className="font-mono"
           value={key}
           aria-invalid={keyError || (!keyValid && key !== "") || undefined}
           onChange={(e) => {
@@ -177,7 +178,7 @@ export function FieldForm({
             data-testid="field-options"
           />
           {removed.length > 0 && (
-            <p className="text-small text-warning" data-testid="field-options-warning">
+            <p className="text-small text-warn" data-testid="field-options-warning">
               <Trans>
                 Removed options are cleared from every conversation that holds them. This runs in the background.
               </Trans>
@@ -199,6 +200,6 @@ export function FieldForm({
         </ToggleRow>
       )}
       {!keyError && <ErrorLine error={error} />}
-    </FormCard>
+    </FormPage>
   )
 }

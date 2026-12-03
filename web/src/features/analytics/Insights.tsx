@@ -34,7 +34,7 @@ function counted(metric: AnalyticsInsight["metric"], n: number) {
   }
 }
 
-export function useInsightText() {
+function useInsightText() {
   const { t, i18n } = useLingui()
   const text = useAnalyticsText()
   const pct = (v: number) =>
@@ -108,9 +108,7 @@ export function InsightList({ items, testId }: { items: AnalyticsInsight[]; test
             className="flex items-start gap-2.5 rounded-md px-1 py-1.5 text-body"
             data-testid={`insight-${x.kind}`}
           >
-            <Icon
-              className={cn("mt-0.5 size-4 shrink-0", x.kind === "support_hotspot" ? "text-warning" : "text-faint")}
-            />
+            <Icon className={cn("mt-0.5 size-4 shrink-0", x.kind === "support_hotspot" ? "text-warn" : "text-faint")} />
             <span className="min-w-0 flex-1 break-words" dir="auto">
               {sentence(x)}
             </span>

@@ -16,7 +16,7 @@ import { appChannelInput, appForm, type AppForm } from "@/features/settings/chan
 import { chatChannelInput, chatErrorField, chatForm, type ChatForm } from "@/features/settings/channels/chat/form"
 import { FieldError } from "@/features/settings/channels/parts"
 import { useInbox } from "@/features/settings/inboxes/queries"
-import { Field, ToggleRow } from "@/features/settings/ui"
+import { Field, ToggleRow } from "@/components/common/FormParts"
 import { useKindText } from "@/features/setup/ChannelStep"
 import { idempotencyKey, useEnsureInbox, useInboxDraft, useLeaveSetup } from "@/features/setup/draft"
 import { DEFAULT_COLOR, DocsMock, PhoneMock, PreviewCaption, SiteMock } from "@/features/setup/previews"
@@ -221,11 +221,11 @@ export function AddChannelStep({ inboxId, kind }: { inboxId: string; kind: Exclu
               hint={<Trans>One per line, up to 20.</Trans>}
             >
               <Textarea
+                variant="mono"
                 id="setup-origins"
                 autoFocus
                 rows={3}
                 spellCheck={false}
-                className="rounded-xl font-mono text-body"
                 value={chat.origins}
                 placeholder={"https://www.example.com\nhttps://app.example.com"}
                 onChange={(e) => setChat((c) => ({ ...c, origins: e.target.value }))}
@@ -251,11 +251,11 @@ export function AddChannelStep({ inboxId, kind }: { inboxId: string; kind: Exclu
           <>
             <Field label={<Trans>Site name</Trans>} htmlFor="setup-docs-name" hint={<Trans>Shown in the panel.</Trans>}>
               <Input
+                size="lg"
                 id="setup-docs-name"
                 autoFocus
                 required
                 maxLength={200}
-                className="h-10 rounded-xl"
                 value={docs.name}
                 placeholder={t`Acme docs`}
                 onChange={(e) => setDocs((d) => ({ ...d, name: e.target.value }))}
@@ -264,11 +264,12 @@ export function AddChannelStep({ inboxId, kind }: { inboxId: string; kind: Exclu
             </Field>
             <Field label={<Trans>Site address</Trans>} htmlFor="setup-docs-url">
               <Input
+                variant="mono"
+                size="lg"
                 id="setup-docs-url"
                 type="url"
                 required
                 spellCheck={false}
-                className="h-10 rounded-xl font-mono"
                 value={docs.url}
                 placeholder="https://docs.example.com"
                 onChange={(e) => setDocs((d) => ({ ...d, url: e.target.value }))}
@@ -322,7 +323,14 @@ export function AddChannelStep({ inboxId, kind }: { inboxId: string; kind: Exclu
           </>
         )}
         {!badChat && <ErrorLine error={save.error} />}
-        <Button type="submit" size="lg" className="self-start" disabled={save.isPending} data-testid="setup-add-submit">
+        <Button
+          variant="ink"
+          type="submit"
+          size="bar"
+          className="self-start"
+          disabled={save.isPending}
+          data-testid="setup-add-submit"
+        >
           {submit}
           <ArrowRightIcon className="rtl:rotate-180" />
         </Button>

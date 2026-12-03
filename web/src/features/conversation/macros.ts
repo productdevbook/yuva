@@ -2,7 +2,7 @@ import type { Conversation, ConversationUpdate, Macro } from "@/lib/api"
 
 export type MacroPick = { macro: Macro; dropped: string[] }
 
-export type MacroStep = { key: string; kind: "add" | "remove" | "assignee" | "status" | "priority"; id?: string }
+type MacroStep = { key: string; kind: "add" | "remove" | "assignee" | "status" | "priority"; id?: string }
 
 export function macroSteps(m: Macro): MacroStep[] {
   const a = m.actions

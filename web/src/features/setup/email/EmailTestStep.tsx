@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils"
 
 function TestCard({ title, children, testId }: { title: React.ReactNode; children: React.ReactNode; testId: string }) {
   return (
-    <section className="flex min-w-0 flex-col gap-3 rounded-2xl border bg-card p-4" data-testid={testId}>
+    <section className="flex min-w-0 flex-col gap-3 border-y border-hairline py-4" data-testid={testId}>
       <h2 className="text-body font-medium">{title}</h2>
       {children}
     </section>
@@ -51,7 +51,7 @@ function ReceivingCard({ address, inboxId, channelId }: { address: string; inbox
         <Trans>Send a mail to {address} from any mailbox.</Trans>
       </p>
       {got ? (
-        <p className="flex items-center gap-2.5 text-body text-success" role="status" data-testid="setup-test-received">
+        <p className="flex items-center gap-2.5 text-body text-ok" role="status" data-testid="setup-test-received">
           <CheckCircle2Icon className="size-4" />
           <Trans>The mail arrived.</Trans>
         </p>
@@ -71,8 +71,8 @@ function ReceivingCard({ address, inboxId, channelId }: { address: string; inbox
             {live ? <Trans>Listening for the mail…</Trans> : <Trans>Connecting…</Trans>}
           </p>
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             className="self-start"
             render={<a href={`mailto:${address}?subject=${encodeURIComponent(t`Hello from the setup`)}`} />}
           >
@@ -99,8 +99,8 @@ function SendingCard({ channelId, address }: { channelId: string; address: strin
         <Trans>A check sends a test mail through your reply account and looks up the domain's DNS.</Trans>
       </p>
       <Button
-        variant="outline"
-        size="sm"
+        variant="line"
+        size="bar"
         className="self-start"
         onClick={() => run.mutate()}
         disabled={run.isPending || checking}
@@ -118,7 +118,7 @@ function SendingCard({ channelId, address }: { channelId: string; address: strin
         </>
       ) : null}
       {limited && (
-        <p role="alert" className="text-body text-destructive" data-testid="deliverability-limited">
+        <p role="alert" className="text-body text-bad" data-testid="deliverability-limited">
           <Trans>That was the sixth check this hour. You can check again at {retry}.</Trans>
         </p>
       )}
@@ -205,7 +205,7 @@ export function EmailTestStep({ inboxId, channelId }: { inboxId: string; channel
                 />
               )}
               {tenant?.sending_status === "disabled" && (
-                <Notice tone="danger" className="text-small" data-testid="ses-paused">
+                <Notice size="sm" tone="danger" data-testid="ses-paused">
                   <Trans>
                     Amazon SES paused this inbox’s sending. Its replies and broadcasts through the server’s SES account
                     are refused until the operator reinstates it. Other inboxes keep sending.
@@ -214,8 +214,8 @@ export function EmailTestStep({ inboxId, channelId }: { inboxId: string; channel
               )}
               {setting && (
                 <Button
-                  variant="outline"
-                  size="sm"
+                  variant="line"
+                  size="bar"
                   className="self-start"
                   disabled={refreshing}
                   onClick={() => {

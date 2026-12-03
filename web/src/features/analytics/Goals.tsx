@@ -1,9 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, CalendarClockIcon, PencilIcon, PlusIcon, TargetIcon, Trash2Icon } from "lucide-react"
+import { CalendarClockIcon, PencilIcon, PlusIcon, TargetIcon, Trash2Icon } from "lucide-react"
 import { useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 
-import { ErrorLine, listRowClass, Notice, Segmented, useConfirm } from "@/components/common"
+import { ErrorLine, Notice, Segmented, Stat, StatCard, useConfirm } from "@/components/common"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { formatDate } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -30,7 +35,8 @@ import {
 } from "@/features/analytics/queries"
 import { grainFor, scopeOf, useView } from "@/features/analytics/state"
 import { formatCompact, formatMetric, num, OTHER, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
-import { Bars, Field, ProductTag } from "@/features/settings/ui"
+import { Bars, Field } from "@/components/common/FormParts"
+import { ProductTag } from "@/components/common/ProductTag"
 import {
   ApiError,
   type AnalyticsFilterDimension,
@@ -40,9 +46,13 @@ import {
 } from "@/lib/api"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useIsPhone } from "@/hooks/use-media-query"
+import { useSelection } from "@/hooks/use-selection"
+import { useHotkeys } from "@/hooks/use-hotkeys"
+import { SHORTCUTS } from "@/components/common/ShortcutSheet"
 import { useOptionalSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
-import { usePhoneBackTarget } from "@/components/common/PageLayout"
+import { usePhoneBackTarget } from "@/components/shell/PhoneBackBar"
+import { DetailTitle } from "@/components/common/DetailLayout"
 
 export function useGoalText() {
   const { t, i18n } = useLingui()
@@ -204,7 +214,7 @@ function GoalDialog({ goal, onClose }: { goal?: AnalyticsGoal; onClose: () => vo
               </p>
             </>
           ) : (
-            <div className={cn("grid gap-3", kind === "scroll" && "grid-cols-[1fr_7rem]")}>
+            <div className={cn("grid gap-3", kind === "scroll" && "grid-cols-field-narrow")}>
               <Field
                 label={<Trans>Page</Trans>}
                 htmlFor="goal-path"
@@ -247,10 +257,10 @@ function GoalDialog({ goal, onClose }: { goal?: AnalyticsGoal; onClose: () => vo
           </p>
           {!taken && <ErrorLine error={save.error} />}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!valid || save.isPending} data-testid="goal-save">
+            <Button variant="ink" type="submit" disabled={!valid || save.isPending} data-testid="goal-save">
               {goal ? <Trans>Save</Trans> : <Trans>Make goal</Trans>}
             </Button>
           </DialogFooter>
@@ -299,7 +309,7 @@ function GoalBreakdown({ goal }: { goal: AnalyticsGoal }) {
       title={<Trans>Where conversions come from</Trans>}
       testId="goal-breakdown"
       action={
-        <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+        <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
           <Segmented
             value={by}
             onChange={setBy}
@@ -366,36 +376,22 @@ function GoalDetail({ goal, onBack, flat }: { goal: AnalyticsGoal; onBack: () =>
   return (
     <section className="flex flex-col gap-4" data-testid="analytics-goal">
       <div className="flex flex-col items-start gap-1">
-        {!flat && (
-          <Button variant="ghost" size="sm" className="-ms-2 max-md:hidden" onClick={onBack}>
-            <ArrowLeftIcon className="rtl:rotate-180" />
-            <Trans>All goals</Trans>
-          </Button>
-        )}
         <div className="flex w-full flex-wrap items-start gap-2">
           <div className="min-w-0 flex-1">
-            {flat ? (
-              <h1 className="m-0 text-page leading-[34px] break-words" data-testid="goal-name-title">
-                {goal.name}
-              </h1>
-            ) : (
-              <h2 className="text-title break-words" data-testid="goal-name-title">
-                {goal.name}
-              </h2>
-            )}
+            <DetailTitle value={goal.name} testId="goal-name-title" />
             <p className="text-body break-words text-muted-foreground" dir="auto">
               {describe(goal)}
             </p>
           </div>
           {canManage && (
             <div className="flex shrink-0 items-center gap-1">
-              <Button variant="outline" size="sm" onClick={() => setEditing(true)} data-testid="goal-edit">
+              <Button variant="line" size="bar" onClick={() => setEditing(true)} data-testid="goal-edit">
                 <PencilIcon />
                 <Trans>Edit</Trans>
               </Button>
               <Button
-                variant="ghost"
-                size="icon-sm"
+                variant="plain"
+                size="icon-bar"
                 aria-label={t`Delete goal`}
                 title={t`Delete goal`}
                 onClick={() =>
@@ -427,27 +423,19 @@ function GoalDetail({ goal, onBack, flat }: { goal: AnalyticsGoal; onBack: () =>
         </Notice>
       )}
       <QueryProblem error={q.error} />
-      <div className="grid grid-cols-3 gap-2 @max-2xl:grid-cols-2" data-testid="goal-kpis">
+      <StatCard testId="goal-kpis">
         {GOAL_KPIS.map((m) => (
-          <div
+          <Stat
             key={m}
-            className="flex min-w-0 flex-col rounded-[10px] border bg-background px-4 py-3 @max-2xl:px-3"
+            label={text.metric[m]}
             title={text.metricHelp[m]}
-            data-testid={`kpi-${m}`}
-          >
-            <span className="max-w-full truncate text-small text-faint">{text.metric[m]}</span>
-            {q.isPending ? (
-              <Skeleton className="mt-1 h-7 w-16" />
-            ) : (
-              <span className="flex flex-wrap items-baseline gap-x-2">
-                <b className="text-page tabular-nums">{formatMetric(m, num(totals, m), i18n.locale)}</b>
-                {view.compare && <Change now={num(totals, m)} before={num(before, m)} metric={m} />}
-              </span>
-            )}
-          </div>
+            value={q.isPending ? <Skeleton className="my-1 h-6 w-16" /> : formatMetric(m, num(totals, m), i18n.locale)}
+            hint={!q.isPending && view.compare && <Change now={num(totals, m)} before={num(before, m)} metric={m} />}
+            testId={`kpi-${m}`}
+          />
         ))}
         <RevenueTiles revenue={totals?.revenue} />
-      </div>
+      </StatCard>
       <TimeChart metric="conversions" goalId={goal.id} />
       <GoalBreakdown goal={goal} />
       {editing && <GoalDialog goal={goal} onClose={() => setEditing(false)} />}
@@ -467,14 +455,14 @@ function GoalSpark({ goal, color }: { goal: AnalyticsGoal; color: string }) {
     ...scopeOf(view),
     goal_id: goal.id,
   })
-  if (!q.data) return <Skeleton className="h-10 w-[120px]" />
+  if (!q.data) return <Skeleton className="h-10 w-30" />
   const values = q.data.rows.map((r) => num(r.metrics, "conversions") ?? 0)
   return (
     <Bars
       values={values.slice(-12)}
       color={color}
       label={t`Conversions over time`}
-      className="h-10 w-[120px] shrink-0 gap-[3px]"
+      className="h-10 w-30 shrink-0 gap-0.75"
       fade={0.55}
     />
   )
@@ -497,7 +485,7 @@ function GoalList({
   flat: boolean
   active: boolean
 }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useAnalyticsText()
   const describe = useGoalText()
   const property = useCurrentProperty()
@@ -507,72 +495,100 @@ function GoalList({
   const totals = useGoalTotals(property.id, goals, { range: view.range, ...scopeOf(view) })
   const listRef = useRef<HTMLDivElement>(null)
   const { cursorId } = useListCursor(goals, null, onPick, flat && active, listRef, true, true)
+  const canManage = !!useOptionalSession()?.canManage
+  const remove = useDeleteGoal(property.id)
+  const selection = useSelection(canManage && flat ? goals.map((g) => g.id) : [], property.id)
+  useHotkeys({ [SHORTCUTS.select]: () => cursorId && selection.toggle(cursorId) }, canManage && flat && active)
   if (flat)
     return (
       <div ref={listRef} className="flex flex-col">
         <QueryProblem error={totals.error} />
-        <div className="flex flex-col border-b border-line-soft" data-testid="goals-table">
+        {canManage && <SelectAllRow selection={selection} total={goals.length} />}
+        <ul className="m-0 flex list-none flex-col p-0" data-testid="goals-table">
           {goals.map((g) => {
             const m = totals.data?.get(g.id)
             return (
-              <button
+              <ListRow
                 key={g.id}
-                type="button"
-                className={cn(
-                  listRowClass,
-                  "scroll-mt-[calc(var(--page-top-h,56px)+8px)]",
-                  cursorId === g.id && "bg-subtle shadow-[inset_2px_0_0_var(--brand)]"
-                )}
                 onClick={() => onPick(g.id)}
-                data-row-id={g.id}
-                data-testid="goal-row"
-              >
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate font-medium text-foreground">{g.name}</span>
-                  <span className="truncate font-mono text-caption text-muted2" dir="auto">
-                    {describe(g)}
-                  </span>
-                </span>
-                <span className="flex shrink-0 flex-col items-end gap-0.5">
-                  <b className="font-mono text-body font-medium tabular-nums" title={text.metricHelp.conversions}>
-                    {m ? (
-                      formatMetric("conversions", num(m, "conversions"), i18n.locale)
-                    ) : (
-                      <Dash pending={totals.isPending} />
+                check={
+                  canManage
+                    ? {
+                        checked: selection.has(g.id),
+                        selecting: selection.selecting || selection.count > 0,
+                        name: g.name,
+                        onToggle: (range) => selection.toggle(g.id, range),
+                      }
+                    : undefined
+                }
+                rowId={g.id}
+                cursor={cursorId === g.id}
+                className="scroll-mt-2"
+                testId="goal-row"
+                title={g.name}
+                secondary={<span dir="auto">{describe(g)}</span>}
+                labels={<GoalSpark goal={g} color={color} />}
+                meta={
+                  <span className="flex items-center gap-2 tabular-nums">
+                    <b className="font-medium text-foreground" title={text.metricHelp.conversions}>
+                      {m ? (
+                        formatMetric("conversions", num(m, "conversions"), i18n.locale)
+                      ) : (
+                        <Dash pending={totals.isPending} />
+                      )}
+                    </b>
+                    {m && (
+                      <span title={text.metricHelp.conversion_rate}>
+                        <GoalRate value={formatMetric("conversion_rate", num(m, "conversion_rate"), i18n.locale)} />
+                      </span>
                     )}
-                  </b>
-                  <span className="text-caption text-muted-foreground" title={text.metricHelp.conversion_rate}>
-                    {m && <GoalRate value={formatMetric("conversion_rate", num(m, "conversion_rate"), i18n.locale)} />}
                     {m?.revenue?.length ? (
-                      <span className="ms-2 tabular-nums">
+                      <span className="phone:hidden">
                         <RevenueAmounts revenue={m.revenue} />
                       </span>
                     ) : null}
                   </span>
-                </span>
-                <span className="phone:hidden">
-                  <GoalSpark goal={g} color={color} />
-                </span>
-              </button>
+                }
+              />
             )
           })}
           {onNew && (
-            <button
-              type="button"
+            <ListRow
               onClick={onNew}
-              className={cn(listRowClass, "text-muted-foreground hover:text-foreground")}
-              data-testid="goal-new"
-            >
-              <PlusIcon aria-hidden className="size-4 shrink-0" />
-              <span className="min-w-0 truncate">
-                <Trans>New goal</Trans>
-                <span className="ms-2 text-caption text-muted2">
-                  <Trans>a page visit or an event from your site or app</Trans>
+              testId="goal-new"
+              icon={<PlusIcon aria-hidden className="size-4 text-muted-foreground" />}
+              title={
+                <span className="font-normal text-muted-foreground">
+                  <Trans>New goal</Trans>
                 </span>
-              </span>
-            </button>
+              }
+              secondary={<Trans>a page visit or an event from your site or app</Trans>}
+            />
           )}
-        </div>
+        </ul>
+        {canManage && (
+          <EachBulkBar
+            selection={selection}
+            name={(id) => goals.find((g) => g.id === id)?.name ?? id}
+            actions={[
+              {
+                key: "delete",
+                label: <Trans>Delete</Trans>,
+                title: t`Delete the selected goals (Del)`,
+                icon: <Trash2Icon aria-hidden />,
+                bad: true,
+                deletes: true,
+                hotkey: "Delete",
+                confirm: {
+                  title: <Trans>Delete the selected goals ({selection.count})?</Trans>,
+                  description: <Trans>Their numbers are deleted too. This cannot be undone.</Trans>,
+                  confirm: <Trans>Delete goals</Trans>,
+                },
+                run: (id) => remove.mutateAsync(id),
+              },
+            ]}
+          />
+        )}
       </div>
     )
   return (
@@ -585,7 +601,7 @@ function GoalList({
             <li key={g.id}>
               <button
                 type="button"
-                className="flex h-full w-full min-w-0 flex-col gap-3 rounded-[10px] border bg-background p-[18px] text-start outline-none transition-colors hover:border-faint focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-full w-full min-w-0 flex-col gap-3 rounded-panel border bg-background p-4.5 text-start outline-none transition-colors hover:border-faint focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => onPick(g.id)}
                 data-testid="goal-row"
               >
@@ -597,11 +613,8 @@ function GoalList({
                   {describe(g)}
                 </span>
                 <span className="mt-auto flex items-end justify-between gap-3">
-                  <span className="flex min-w-0 flex-col leading-[1.2]">
-                    <b
-                      className="text-[26px] font-semibold tracking-[-0.02em] tabular-nums"
-                      title={text.metricHelp.conversions}
-                    >
+                  <span className="flex min-w-0 flex-col leading-tight">
+                    <b className="text-page tabular-nums" title={text.metricHelp.conversions}>
                       {m ? (
                         formatMetric("conversions", num(m, "conversions"), i18n.locale)
                       ) : (
@@ -630,7 +643,7 @@ function GoalList({
             <button
               type="button"
               onClick={onNew}
-              className="flex h-full min-h-36 w-full flex-col items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-input p-[18px] text-center text-muted-foreground outline-none transition-colors hover:border-faint hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex h-full min-h-36 w-full flex-col items-center justify-center gap-1.5 rounded-panel border border-dashed border-input p-4.5 text-center text-muted-foreground outline-none transition-colors hover:border-faint hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="goal-new"
             >
               <PlusIcon className="size-5" />
@@ -670,37 +683,40 @@ export function GoalsView() {
       else next.delete("goal")
       return next
     })
-  if (goals.isPending) return <Skeleton className="h-64 rounded-[10px]" />
+  if (goals.isPending)
+    return (
+      <div aria-busy>
+        <ListSkeleton rows={4} />
+      </div>
+    )
   if (goals.error) return <ErrorLine error={goals.error} />
   if (picked) return <GoalDetail key={picked.id} goal={picked} onBack={() => pick(null)} flat={flat} />
   return (
     <section className="@container flex flex-col gap-3" data-testid="analytics-goals">
       {list.length === 0 ? (
-        <div
-          className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-10 text-center"
-          data-testid="goals-empty"
-        >
-          <TargetIcon className="size-6 text-faint" />
-          <p className="font-medium">
-            <Trans>No goals yet</Trans>
-          </p>
-          <p className="max-w-md text-body text-faint">
-            {canManage ? (
+        <EmptyView
+          testId="goals-empty"
+          icon={<TargetIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>No goals yet</Trans>}
+          text={
+            canManage ? (
               <Trans>
                 A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they
                 bring.
               </Trans>
             ) : (
               !share && <Trans>Owners and admins make goals. They show up here with their conversions.</Trans>
-            )}
-          </p>
-          {canManage && (
-            <Button className="mt-2" onClick={() => setCreating(true)} data-testid="goal-new">
-              <PlusIcon />
-              <Trans>New goal</Trans>
-            </Button>
-          )}
-        </div>
+            )
+          }
+          action={
+            canManage && (
+              <Button variant="line" size="bar" onClick={() => setCreating(true)} data-testid="goal-new">
+                <PlusIcon />
+                <Trans>New goal</Trans>
+              </Button>
+            )
+          }
+        />
       ) : (
         <GoalList
           goals={list}

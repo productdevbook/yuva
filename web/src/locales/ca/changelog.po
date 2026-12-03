@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ca\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} entrada} other {{shownCount} entrades}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} de {total} entrades publicades"
@@ -41,7 +36,6 @@ msgstr "Final de l’adreça"
 msgid "Agents may publish"
 msgstr "Els agents poden publicar"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Totes les etiquetes"
@@ -58,7 +52,7 @@ msgstr "Propietat d’analítica"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Un altre registre de canvis fa servir aquesta adreça, ara o abans."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Qualsevol estat"
 
@@ -90,16 +84,11 @@ msgstr "Registre de canvis"
 msgid "Changelogs"
 msgstr "Registres de canvis"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Registres de canvis ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Tria una imatge"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Esborra els filtres"
 
@@ -112,11 +101,6 @@ msgstr "Compta les visites a les pàgines del registre de canvis sense galetes."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Crea un registre de canvis"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Crea el registre de canvis ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Elimina el registre de canvis amb les entrades i les traduccions. L’ad
 msgid "Description"
 msgstr "Descripció"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Detalls"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Esborrany"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Esborranys"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Cada producte té un registre de canvis. Els propietaris i els administradors el creen i el publiquen."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Entrades"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Entrades ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Corregit"
 msgid "How it looks"
 msgstr "Com es veu"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Com es veu a {0}"
+msgid "How it looks in {name}"
+msgstr "Com es veu a {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "S’elimina el seu esborrany. Els altres idiomes es conserven."
 msgid "Keep mine"
 msgstr "Conserva les meves"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etiqueta"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etiquetes"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Idioma"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Idiomes"
@@ -293,9 +270,9 @@ msgstr "Marca com a actualitzada"
 msgid "More"
 msgstr "Més"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "mou-te"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Més per a {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Nou"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nova entrada"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nova entrada"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nova entrada ({newKey})"
+msgid "No changelog yet"
+msgstr "Encara no hi ha registre de canvis"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Desactivat: els agents escriuen esborranys i els envien, i els propietar
 msgid "Only owners and admins can do this."
 msgstr "Només ho poden fer els propietaris i administradors."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "obre"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Original"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Imatge"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Previsualització"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Previsualització ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Previsualitza ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Publica"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Publica ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Publicada"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "La publicació programada ha fallat."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Notes de la versió que es mostren als teus productes i al web"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Cerca entrades…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "selecciona"
+msgid "Select all"
+msgstr "Selecciona-ho tot"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Envia mitjançant"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Configuració"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Configuració ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Algú ha desat aquesta traducció mentre l’editaves."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Comença amb un títol. El text l’escriuràs després i continua sent un esborrany fins que es publiqui."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Estat"
@@ -680,10 +636,6 @@ msgstr "Torna-ho a provar"
 msgid "Unpublish"
 msgstr "Retira"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Retira ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Vols retirar aquesta entrada?"
@@ -709,7 +661,10 @@ msgstr "Canvis sense desar"
 msgid "Unschedule"
 msgstr "Desprograma"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Entrada sense títol"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Mostra"
 msgid "View changelog"
 msgstr "Mostra el registre de canvis"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Novetats"
 

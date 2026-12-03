@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nb\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {{shown} artikkel} other {{shown} artikler}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Tilføj en undersamling"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Adresse"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Adresse og søk"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Artikelvisninger"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Artikler"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Artikler kan skrives og publiseres på disse sprog. Besøkende ser deres eget, når det findes."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Artikler kan godt være uten."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Artikler i denne samling"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Artikler folk leser før de skriver til deg"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Endret"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Fjern filtre"
 
@@ -281,12 +275,9 @@ msgstr "Kodeblok"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Samling"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "Samlinger"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "Slettter hjelpecentret med dets samlinger, artikler, revisioner og tæll
 msgid "Description"
 msgstr "Beskrivelse"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Detaljer"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Utkast"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Utkastn er indsendt. En ejer eller administrator kan publisere den."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Utkast"
@@ -431,25 +425,17 @@ msgstr "Alle oversættelser, deres revisioner og tællere slettes."
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Alt som er skrevet, er publisert."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Filtrer etter samling"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Filtrer etter status"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Formatering"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Fant ingenting"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Gruppér artikler, så besøkende kan gennemse dem. En samling kan indeh
 msgid "Heading"
 msgstr "Overskrift"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Hjelpecenter"
@@ -485,7 +469,6 @@ msgstr "Hjelpecentret er slettet"
 msgid "Help centers are turned off on this server."
 msgstr "Hjelpecentre er slået fra på denne server."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Nyttig"
@@ -542,7 +525,6 @@ msgstr "Dens kladde og revisioner slettes. De andre sprog bliver."
 msgid "Keep mine"
 msgstr "Behold min"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Sprog"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Sprog"
@@ -560,10 +543,6 @@ msgstr "Sprog"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "Seneste {d} dage"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "Siste 7 dager"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Mere"
 msgid "More for {name}"
 msgstr "Mere for {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "flytt"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Flyt {name}. Træk, eller tryk Alt med piletasterne."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "ny artikel"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Ny artikel"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Ny artikel ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Ny samling"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Ny samling ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Ingen artikel blev læst i perioden."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Ingen artikler endnu. Skriv det første svar, dine kunder bliver ved med at spørge om."
+msgid "No articles yet"
+msgstr "Ingen artikler ennå"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Ingen samling"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Ingen samlinger endnu. Artikler kan blive uden samling."
+msgid "No collections yet"
+msgstr "Ingen samlinger ennå"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Ingen utkast. Alt som er skrevet, er publisert."
+msgid "No drafts."
+msgstr "Ingen utkast."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Kun ejere og administratorer kan gøre dette."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "åpne"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Original på {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Original tekst ({alt} C)"
+msgid "Original text"
+msgstr "Originaltekst"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Stik"
 msgid "Preview"
 msgstr "Forhåndsvisning"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Forhåndsvisning ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Forhåndsvisning ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Publiser"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Publiser ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Åbnede resultater"
 msgid "Revisions"
 msgstr "Revisioner"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Revisioner ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Lagret"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Lagrer"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Lagremer…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "søk"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Søk i artikler…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Hull i søket"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Søk i titler"
 msgid "Search words"
 msgstr "Søkeord"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Søkt etter, ingenting funnet"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Søkninger"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Søkninger uden resultat"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "velg"
+msgid "Select all"
+msgstr "Velg alle"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Sendt"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Indstillinger"
@@ -1020,10 +950,6 @@ msgstr "Vises under navnet på forsiden."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Vises, når en artikel ikke har en oversættelse på den besøkendes sprog."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Nettsted"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Weblink"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Start med en titel. Teksten skriver du bagefter, og den forbliver en kladde, indtil den publiseres."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Indsend kladde"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Status"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Indsend kladde ({publishKey})"
+msgid "Submit draft"
+msgstr "Indsend kladde"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Skriv et ord at søke efter."
 msgid "Unpublish"
 msgstr "Fjern publiserelse"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Fjern publiserelse ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Trekke tilbake de valgte oversettelsene?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Fjerne publiserelsen af denne oversættelse?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Ikke publiseret"
 
@@ -1205,6 +1127,10 @@ msgstr "Upubliserne ændringer"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Ikke gemte ændringer"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Artikkel uten tittel"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Vis"
 msgid "View site"
 msgstr "Se nettstedet"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Se nettstedet ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Visninger"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Synlighet"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Ord, besøkende skrev, som ikke gav noget resultat. En ny artikel for hvert er den hurtigste løsning."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Skriv"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Skriv svaret i Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "Skriv artikkelen i Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Skriv det første svaret kundene dine stadig spør om."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Skrives her, vises på sider Yuva hoster, og søkes fra chatwidgeten og svarfeltet. Dokumentasjonssider på ditt eget nettsted ligger under <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

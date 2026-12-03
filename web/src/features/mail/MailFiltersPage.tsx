@@ -1,15 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
-import { ArrowLeftIcon } from "lucide-react"
 import { useCallback, useEffect } from "react"
-import { Link, Navigate, useParams, useSearchParams } from "react-router"
+import { Navigate, useParams, useSearchParams } from "react-router"
 
 import { toast } from "@/components/common"
-import { usePhoneBackTarget } from "@/components/common/PageLayout"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { NavPane } from "@/components/common/ListDetail"
+import { usePhoneBackTarget } from "@/components/shell/PhoneBackBar"
 import { useErrorText } from "@/components/common/text"
-import { Button } from "@/components/ui/button"
-import { PageTop } from "@/features/inbox/PageFrame"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { mailPath, useFilterAccess, useMailInboxes } from "@/features/mail/folders"
+import { MailNav } from "@/features/mail/MailNav"
 import { RuleList } from "@/features/settings/automation/RuleList"
 import { api, unwrap } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -52,24 +53,13 @@ export function MailFiltersPage() {
   if (loading) return null
   if (!inbox || !allowed) return <Navigate to="/mail" replace />
   return (
-    <main className="flex min-h-0 flex-1 flex-col" data-testid="mail-filters">
-      <PageTop
-        title={<Trans>Filters</Trans>}
-        sub={inbox.name}
-        actions={
-          <Button
-            variant="outline"
-            className="h-8 gap-1.5 rounded-[9px] border-input bg-card px-3 font-normal max-md:hidden"
-            render={<Link to={mailPath(box, "inbox")} />}
-            aria-label={t`Back to the mail`}
-          >
-            <ArrowLeftIcon className="rtl:rotate-180" />
-            <Trans>Mail</Trans>
-          </Button>
-        }
-      />
-      <div className="min-h-0 flex-1 overflow-y-auto bg-background px-6 py-5 phone:px-4">
-        <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="mail-filters">
+      <PageHeader crumbs={[{ label: inbox.name, to: mailPath(box, "inbox") }, { label: t`Filters` }]} />
+      <div className="flex min-h-0 min-w-0 flex-1">
+        <NavPane label={t`Team mail`}>
+          <MailNav box={box} folder="inbox" onFilters />
+        </NavPane>
+        <DetailLayout>
           <RuleList
             inboxId={box}
             filter
@@ -82,8 +72,8 @@ export function MailFiltersPage() {
               </Trans>
             }
           />
-        </div>
+        </DetailLayout>
       </div>
-    </main>
+    </div>
   )
 }

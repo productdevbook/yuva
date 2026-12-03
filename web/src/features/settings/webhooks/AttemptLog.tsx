@@ -5,7 +5,9 @@ import { useState } from "react"
 import { ErrorLine } from "@/components/common"
 import { formatDateTime } from "@/components/common/text"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Card, EmptyRow, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Section } from "@/components/common/FormParts"
+import { EmptyRow } from "@/components/common/EmptyView"
 import { DeliverySheet } from "@/features/settings/webhooks/DeliverySheet"
 import { AttemptResult, ManualTag } from "@/features/settings/webhooks/parts"
 import { api, unwrap, type WebhookEndpoint } from "@/lib/api"
@@ -31,7 +33,7 @@ export function AttemptLog({ endpoint }: { endpoint: WebhookEndpoint }) {
       title={<Trans>Attempt log</Trans>}
       description={<Trans>Every request to this endpoint, newest first. The newest 100 are kept.</Trans>}
     >
-      <Card flush>
+      <SettingsGroup flush>
         {list.isPending ? (
           <Skeleton className="m-5 h-16" />
         ) : !list.data || list.data.length === 0 ? (
@@ -41,7 +43,7 @@ export function AttemptLog({ endpoint }: { endpoint: WebhookEndpoint }) {
         ) : (
           <div className="max-h-96 overflow-auto">
             <table className="w-full text-caption" data-testid="attempts-table">
-              <thead className="sticky top-0 bg-surface text-muted-foreground">
+              <thead className="sticky top-0 bg-raise text-muted-foreground">
                 <tr>
                   <th className={th}>
                     <Trans>Time</Trans>
@@ -61,7 +63,7 @@ export function AttemptLog({ endpoint }: { endpoint: WebhookEndpoint }) {
                 {list.data.map((a) => (
                   <tr
                     key={a.id}
-                    className="cursor-pointer align-top transition-colors hover:bg-muted"
+                    className="cursor-pointer align-top transition-colors hover:bg-row-hover"
                     onClick={() => setOpen(a.delivery_id)}
                     data-testid="attempt-row"
                   >
@@ -85,8 +87,8 @@ export function AttemptLog({ endpoint }: { endpoint: WebhookEndpoint }) {
             </table>
           </div>
         )}
-        <ErrorLine error={list.error} className="px-5 pb-4" />
-      </Card>
+        <ErrorLine error={list.error} className="pb-4" />
+      </SettingsGroup>
       <DeliverySheet endpoint={endpoint} deliveryId={open} onClose={() => setOpen(null)} />
     </Section>
   )

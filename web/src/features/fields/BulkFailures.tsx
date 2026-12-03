@@ -33,7 +33,7 @@ export function BulkFailuresDialog({
   const count = failures.length
   return (
     <Dialog open={count > 0} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-md" data-testid="bulk-failures">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-md" data-testid="bulk-failures">
         <DialogHeader>
           <DialogTitle>
             <Trans>{count} could not be closed</Trans>
@@ -51,7 +51,7 @@ export function BulkFailuresDialog({
                 <Link to={`/conversations/${f.id}`} className="truncate font-medium hover:underline" onClick={onClose}>
                   {title || <Trans>No subject</Trans>}
                 </Link>
-                <span className="text-small text-destructive">
+                <span className="text-small text-bad">
                   <Reason failure={f} />
                 </span>
               </li>
@@ -59,7 +59,7 @@ export function BulkFailuresDialog({
           })}
         </ul>
         <DialogFooter>
-          <Button onClick={onClose}>
+          <Button size="bar" variant="ink" onClick={onClose}>
             <Trans>Done</Trans>
           </Button>
         </DialogFooter>

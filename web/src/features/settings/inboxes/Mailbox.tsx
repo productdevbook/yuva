@@ -17,13 +17,14 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { Block, Field, StatusTag } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, StatusTag } from "@/components/common/FormParts"
 import { api, unwrap, type Inbox, type MailboxDelegateAccess } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { useMemberMap, useMembers } from "@/lib/workspace"
 
-export function useMailboxOwner(inbox: Inbox) {
+function useMailboxOwner(inbox: Inbox) {
   const members = useMemberMap()
   const owner = inbox.owner_member_id ? members.get(inbox.owner_member_id) : undefined
   return owner ? owner.name || owner.email : undefined
@@ -35,7 +36,7 @@ function useRefreshInboxes() {
   return () => qc.invalidateQueries({ queryKey: keys.inboxes(ws) })
 }
 
-export function HandOverDialog({ inbox, onClose }: { inbox: Inbox; onClose: () => void }) {
+function HandOverDialog({ inbox, onClose }: { inbox: Inbox; onClose: () => void }) {
   const { t } = useLingui()
   const refresh = useRefreshInboxes()
   const [to, setTo] = useState("")
@@ -83,10 +84,16 @@ export function HandOverDialog({ inbox, onClose }: { inbox: Inbox; onClose: () =
           </Field>
           <ErrorLine error={hand.error} />
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button size="bar" type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!to || hand.isPending} data-testid="hand-over-confirm">
+            <Button
+              size="bar"
+              variant="ink"
+              type="submit"
+              disabled={!to || hand.isPending}
+              data-testid="hand-over-confirm"
+            >
               <Trans>Hand over</Trans>
             </Button>
           </DialogFooter>
@@ -137,10 +144,16 @@ function RenameDialog({ inbox, onClose }: { inbox: Inbox; onClose: () => void })
           </Field>
           <ErrorLine error={save.error} />
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button size="bar" type="button" variant="line" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!name.trim() || save.isPending} data-testid="rename-mailbox-save">
+            <Button
+              size="bar"
+              variant="ink"
+              type="submit"
+              disabled={!name.trim() || save.isPending}
+              data-testid="rename-mailbox-save"
+            >
               <Trans>Save</Trans>
             </Button>
           </DialogFooter>
@@ -197,13 +210,13 @@ export function LockedMailbox({ inbox }: { inbox: Inbox }) {
   if (!box) return null
   const conversations = box.conversations
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border bg-card" data-testid="locked-mailbox">
-      <div className="flex items-center gap-3 border-b px-[18px] py-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-muted text-muted-foreground">
-          <LockIcon className="size-[18px]" />
+    <li className="flex flex-col overflow-hidden border-y border-hairline" data-testid="locked-mailbox">
+      <div className="flex items-center gap-3 border-b px-4.5 py-4">
+        <span className="grid size-10 shrink-0 place-items-center rounded-panel bg-raise text-muted-foreground">
+          <LockIcon className="size-4.5" />
         </span>
-        <div className="flex min-w-0 flex-1 flex-col leading-[1.3]">
-          <span className="truncate text-[16px] font-semibold" data-testid="locked-mailbox-name">
+        <div className="flex min-w-0 flex-1 flex-col leading-snug">
+          <span className="truncate text-base font-semibold" data-testid="locked-mailbox-name">
             {inbox.name}
           </span>
           <span className="truncate text-caption text-faint" data-testid="locked-mailbox-owner">
@@ -223,7 +236,7 @@ export function LockedMailbox({ inbox }: { inbox: Inbox }) {
           </StatusTag>
         )}
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-[18px] pt-3.5 pb-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-4.5 pt-3.5 pb-3">
         <div className="col-span-2 flex min-w-0 flex-col">
           <dt className="text-caption text-faint">
             <Trans>Addresses</Trans>
@@ -245,25 +258,19 @@ export function LockedMailbox({ inbox }: { inbox: Inbox }) {
           <dd data-testid="locked-mailbox-size">{formatBytes(box.storage_bytes, i18n.locale)}</dd>
         </div>
       </dl>
-      <div className="mt-auto flex flex-wrap items-center gap-2 border-t bg-surface/50 px-[18px] py-3">
+      <div className="mt-auto flex flex-wrap items-center gap-2 border-t bg-raise/50 px-4.5 py-3">
         <span className="min-w-40 flex-1 text-caption text-faint">
           <Trans>Only its owner reads it. You can rename it or delete it.</Trans>
         </span>
         {box.orphaned && (
-          <Button variant="outline" size="sm" onClick={() => setDialog("hand-over")} data-testid="locked-hand-over">
+          <Button variant="line" size="bar" onClick={() => setDialog("hand-over")} data-testid="locked-hand-over">
             <Trans>Hand over</Trans>
           </Button>
         )}
-        <Button variant="outline" size="sm" onClick={() => setDialog("rename")} data-testid="locked-rename">
+        <Button variant="line" size="bar" onClick={() => setDialog("rename")} data-testid="locked-rename">
           <Trans>Rename</Trans>
         </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          className="text-destructive"
-          onClick={() => setDialog("delete")}
-          data-testid="locked-delete"
-        >
+        <Button variant="line-bad" size="bar" onClick={() => setDialog("delete")} data-testid="locked-delete">
           <TrashIcon />
           <Trans>Delete</Trans>
         </Button>
@@ -279,7 +286,7 @@ export function PersonalMailboxes({ items }: { items: Inbox[] }) {
   if (items.length === 0) return null
   return (
     <section className="flex flex-col gap-3" data-testid="locked-mailboxes">
-      <div className="flex flex-col leading-[1.3]">
+      <div className="flex flex-col leading-snug">
         <h2 className="font-semibold">
           <Trans>Personal mailboxes</Trans>
         </h2>
@@ -341,8 +348,8 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
     send: t`Read and send`,
   }
   return (
-    <div className="flex max-w-[860px] flex-col gap-4" data-testid="delegates-tab">
-      <Block
+    <div className="flex max-w-215 flex-col gap-4" data-testid="delegates-tab">
+      <SettingsGroup
         title={<Trans>Delegates</Trans>}
         description={
           <Trans>
@@ -352,7 +359,7 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
         }
       >
         {list.isPending ? null : delegates.length === 0 ? (
-          <p className="border-b px-[18px] py-4 text-body text-faint" data-testid="delegates-empty">
+          <p className="border-b px-4.5 py-4 text-body text-faint" data-testid="delegates-empty">
             <Trans>Nobody else reads this mailbox.</Trans>
           </p>
         ) : (
@@ -362,10 +369,10 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
               return (
                 <li
                   key={d.member_id}
-                  className="flex flex-wrap items-center gap-3 px-[18px] py-2.5"
+                  className="flex flex-wrap items-center gap-3 px-4.5 py-2.5"
                   data-testid="delegate"
                 >
-                  <span className="flex min-w-40 flex-1 flex-col leading-[1.3]">
+                  <span className="flex min-w-40 flex-1 flex-col leading-snug">
                     <span className="truncate">{d.name || d.email}</span>
                     <span className="truncate text-caption text-faint">
                       {d.email} · {formatRelative(d.created_at, i18n.locale)}
@@ -385,9 +392,8 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
                     <NativeSelectOption value="send">{labels.send}</NativeSelectOption>
                   </NativeSelect>
                   <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-destructive"
+                    variant="line-bad"
+                    size="bar"
                     disabled={remove.isPending}
                     onClick={() => {
                       const who = person
@@ -408,7 +414,7 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
           </ul>
         )}
         <form
-          className="flex flex-wrap items-end gap-3 px-[18px] py-3.5"
+          className="flex flex-wrap items-end gap-3 px-4.5 py-3.5"
           onSubmit={(e) => {
             e.preventDefault()
             if (member) set.mutate({ memberId: member, access })
@@ -436,14 +442,14 @@ export function DelegatesTab({ inbox }: { inbox: Inbox }) {
               <NativeSelectOption value="send">{labels.send}</NativeSelectOption>
             </NativeSelect>
           </Field>
-          <Button type="submit" size="sm" disabled={!member || set.isPending} data-testid="delegate-add">
+          <Button variant="ink" type="submit" size="bar" disabled={!member || set.isPending} data-testid="delegate-add">
             <Trans>Add</Trans>
           </Button>
         </form>
-        <div className="px-[18px] pb-3">
+        <div className="px-4.5 pb-3">
           <ErrorLine error={list.error ?? set.error ?? remove.error} />
         </div>
-      </Block>
+      </SettingsGroup>
       {confirmDialog}
     </div>
   )

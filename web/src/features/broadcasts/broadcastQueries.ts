@@ -23,7 +23,7 @@ export function broadcastLink(id: string, tab?: string) {
   return `/broadcasts/${id}${tab ? `?tab=${tab}` : ""}`
 }
 
-export const ACTIVE: BroadcastState[] = ["preparing", "sending", "paused"]
+const ACTIVE: BroadcastState[] = ["preparing", "sending", "paused"]
 export const FINISHED: BroadcastState[] = ["sent", "cancelled", "failed"]
 
 export function isActive(b: Broadcast) {
@@ -249,10 +249,6 @@ export function useRequestApproval() {
       void qc.invalidateQueries({ queryKey: meKey })
     },
   })
-}
-
-export function triggeredLink(tab?: string) {
-  return `/broadcasts/triggered${tab ? `?tab=${tab}` : ""}`
 }
 
 export function useEnrollments(id: string, state: TriggeredEnrollmentState) {

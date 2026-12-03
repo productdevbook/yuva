@@ -56,7 +56,7 @@ function Thumb({ conversationId, id }: { conversationId: string | undefined; id:
   return (
     <div
       ref={setEl}
-      className="relative h-20 w-[60px] shrink-0 overflow-hidden rounded-md border bg-white"
+      className="relative h-20 w-15 shrink-0 overflow-hidden rounded-md border bg-white"
       data-testid="design-option-thumb"
     >
       {check.data ? (
@@ -176,7 +176,7 @@ export function DesignButton({
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger
-        render={<Button variant="ghost" size="sm" className="text-faint hover:bg-muted aria-expanded:bg-muted" />}
+        render={<Button variant="faint" size="sm" />}
         title={`${t`Send in an e-mail design`} (${shortcut})`}
         data-testid="design-button"
       >
@@ -188,7 +188,7 @@ export function DesignButton({
       <PopoverContent
         side="top"
         align="start"
-        className={cn(popupClass, "w-[min(380px,calc(100vw-48px))] gap-0 rounded-xl p-0 ring-0")}
+        className={cn(popupClass, "w-95 max-w-viewport gap-0 rounded-xl p-0 ring-0")}
       >
         <DesignList
           inboxId={inboxId}
@@ -255,7 +255,7 @@ export function DesignBar({
             {tags.length > 0 && <ChevronDownIcon className="size-3 shrink-0 text-faint" />}
           </DropdownMenuTrigger>
           {tags.length > 0 && (
-            <DropdownMenuContent align="start" className="w-64 max-w-[calc(100vw-32px)]">
+            <DropdownMenuContent align="start" className="w-64 max-w-viewport">
               <DropdownMenuGroup>
                 <DropdownMenuLabel>
                   <Trans>Language of the design</Trans>
@@ -277,28 +277,16 @@ export function DesignBar({
             </DropdownMenuContent>
           )}
         </DropdownMenu>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 px-2 text-caption text-muted-foreground"
-          onClick={() => setPreviewing(true)}
-          data-testid="design-preview"
-        >
+        <Button variant="ghost" size="xs" onClick={() => setPreviewing(true)} data-testid="design-preview">
           <Trans>Preview</Trans>
         </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 px-2 text-caption text-faint"
-          onClick={() => onChange(undefined)}
-          data-testid="design-remove"
-        >
+        <Button variant="faint" size="xs" onClick={() => onChange(undefined)} data-testid="design-remove">
           <Trans>Remove</Trans>
         </Button>
       </div>
       {failed && <ErrorLine error={check.error} className="text-caption" />}
       {check.data?.footer === "outreach" && (
-        <Notice icon={UserRoundXIcon} className="px-3 py-2 text-caption" data-testid="design-outreach">
+        <Notice size="xs" icon={UserRoundXIcon} data-testid="design-outreach">
           <Trans>This first mail carries an unsubscribe link.</Trans>
         </Notice>
       )}
@@ -335,7 +323,7 @@ function DesignPreviewSheet({
   const stale = typed !== body.trim() || preview.isPlaceholderData || preview.isFetching
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:w-[min(1040px,96vw)]" data-testid="design-preview-sheet">
+      <SheetContent className="w-full sm:w-260 sm:max-w-viewport" data-testid="design-preview-sheet">
         <SheetHeader>
           <SheetTitle className="text-title">
             <Trans>Preview of {title}</Trans>

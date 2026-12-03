@@ -16,10 +16,6 @@ export function focusListSearch() {
   set({ ...state, focus: state.focus + 1 })
 }
 
-export function requestSelect() {
-  set({ ...state, select: state.select + 1 })
-}
-
 export function useListSearch() {
   return useSyncExternalStore(
     (l) => {

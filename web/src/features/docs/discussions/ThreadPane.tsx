@@ -20,12 +20,13 @@ import { Link } from "react-router"
 
 import { Dot, ErrorLine, Notice, toast } from "@/components/common"
 import { Pane, PaneBack } from "@/components/common/Column"
+import { DetailTitle } from "@/components/common/DetailLayout"
 import { AuthorAvatar, useAuthorName } from "@/components/common/DiscussionAuthor"
 import { DISCUSSION_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
 import { formatDateTime, useErrorText } from "@/components/common/text"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { pageLabel } from "@/features/docs/PageContext"
 import { AuthorName, PostBody, StateTag, TeamTag, ThreadTags, useModeration } from "@/features/docs/discussions/parts"
@@ -94,9 +95,9 @@ function PostCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-2.5 rounded-2xl border bg-card px-4 py-3.5",
-        post.accepted && "border-success/60",
-        post.state === "hidden" && "bg-surface",
+        "flex flex-col gap-2.5 rounded-panel border border-hairline bg-background px-4 py-3.5",
+        post.accepted && "border-ok/60",
+        post.state === "hidden" && "bg-raise",
         selected && "ring-2 ring-ring"
       )}
       data-testid={post.opening ? "opening-post" : "discussion-post"}
@@ -105,7 +106,7 @@ function PostCard({
       data-accepted={post.accepted || undefined}
     >
       {post.accepted && (
-        <p className="-mt-0.5 inline-flex items-center gap-1.5 text-small font-medium text-success">
+        <p className="-mt-0.5 inline-flex items-center gap-1.5 text-small font-medium text-ok">
           <CircleCheckIcon className="size-4" />
           <Trans>Accepted answer</Trans>
         </p>
@@ -138,8 +139,8 @@ function PostCard({
       <PostBody post={post} className={cn(post.state === "hidden" && "opacity-60")} />
       <footer className="-mx-2 -mb-1 flex flex-wrap items-center gap-0.5">
         <Button
-          variant="ghost"
-          size="sm"
+          variant="plain"
+          size="bar"
           onClick={() => actions.reply(post)}
           title={post.opening ? hint(t`Reply`, DISCUSSION_KEYS.reply) : hint(t`Reply`, DISCUSSION_KEYS.replyTo)}
           data-testid="post-reply"
@@ -149,9 +150,9 @@ function PostCard({
         </Button>
         {answerable && (
           <Button
-            variant="ghost"
-            size="sm"
-            className={cn(!post.accepted && "text-success hover:text-success")}
+            variant="plain"
+            size="bar"
+            className={cn(!post.accepted && "text-ok hover:text-ok")}
             onClick={() => actions.answer(post)}
             title={
               post.accepted
@@ -167,9 +168,9 @@ function PostCard({
         <span className="ms-auto flex flex-wrap items-center gap-0.5">
           {post.state !== "published" && (
             <Button
-              variant="ghost"
-              size="sm"
-              className="text-success hover:text-success"
+              variant="plain"
+              size="bar"
+              className="text-ok hover:text-ok"
               onClick={() => actions.moderate(post, "published")}
               title={hint(post.state === "pending" ? t`Approve` : t`Show`, DISCUSSION_KEYS.approve)}
               data-testid="post-approve"
@@ -180,8 +181,8 @@ function PostCard({
           )}
           {post.state !== "hidden" && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={() => actions.moderate(post, "hidden")}
               title={hint(t`Hide`, DISCUSSION_KEYS.hide)}
               data-testid="post-hide"
@@ -192,9 +193,8 @@ function PostCard({
           )}
           {post.author.kind !== "member" && !post.deleted && (
             <Button
-              variant="ghost"
-              size="sm"
-              className="text-destructive hover:text-destructive"
+              variant="plain-bad"
+              size="bar"
               onClick={() => actions.moderate(post, "spam")}
               title={hint(t`Spam`, DISCUSSION_KEYS.spam)}
               data-testid="post-spam"
@@ -227,6 +227,7 @@ function TitleEditor({ d, onDone }: { d: Discussion; onDone: () => void }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <Input
+          size="lg"
           autoFocus
           value={title}
           maxLength={200}
@@ -238,13 +239,13 @@ function TitleEditor({ d, onDone }: { d: Discussion; onDone: () => void }) {
             }
           }}
           aria-label={t`Title`}
-          className="h-10 min-w-0 flex-1 text-title"
+          className="min-w-0 flex-1 text-title"
           data-testid="title-input"
         />
-        <Button type="submit" disabled={!valid || update.isPending} data-testid="title-save">
+        <Button variant="ink" type="submit" disabled={!valid || update.isPending} data-testid="title-save">
           <Trans>Save</Trans>
         </Button>
-        <Button type="button" variant="ghost" onClick={onDone}>
+        <Button type="button" variant="plain" onClick={onDone}>
           <Trans>Cancel</Trans>
         </Button>
       </div>
@@ -292,7 +293,7 @@ function Composer({
           </p>
         </Notice>
       )}
-      <div className="flex flex-col gap-2 rounded-2xl border bg-card p-3 focus-within:border-faint">
+      <div className="flex flex-col gap-2 rounded-panel border border-line bg-background p-3 focus-within:border-faint">
         {replyTo && (
           <p className="flex items-center gap-1.5 text-small text-muted-foreground" data-testid="reply-to">
             <ReplyIcon className="size-3.5" />
@@ -300,7 +301,7 @@ function Composer({
               <Trans>Replying to {to}</Trans>
             </span>
             <Button
-              variant="ghost"
+              variant="plain"
               size="icon-xs"
               onClick={onClearReplyTo}
               aria-label={t`Reply to the discussion instead`}
@@ -437,14 +438,13 @@ export function Thread({
   if (detail.isPending)
     return (
       <Frame testId="discussion">
-        <Skeleton className="h-8 w-2/3" />
-        <Skeleton className="h-40 rounded-2xl" />
+        <ListSkeleton rows={3} />
       </Frame>
     )
   if (!d)
     return (
       <Frame testId="discussion">
-        {back && <PaneBack to={back.to} label={back.label} always />}
+        {back && <PaneBack to={back.to} label={back.label} />}
         {isGone(detail.error) ? (
           <p className="text-body text-muted-foreground">
             <Trans>This discussion no longer exists or you cannot see it.</Trans>
@@ -460,18 +460,16 @@ export function Thread({
   return (
     <Frame testId="discussion" key={d.id}>
       <header className="flex flex-col gap-2.5">
-        {back && <PaneBack to={back.to} label={back.label} always />}
+        {back && <PaneBack to={back.to} label={back.label} />}
         {editing ? (
           <TitleEditor d={d} onDone={() => setEditing(false)} />
         ) : (
           <div className="flex items-start gap-2">
-            <h1 className="min-w-0 flex-1 text-page break-words" data-testid="discussion-title">
-              {d.title}
-            </h1>
+            <DetailTitle value={d.title} className="min-w-0 flex-1" testId="discussion-title" />
             <Button
-              variant="ghost"
+              variant="faint"
               size="icon-sm"
-              className="mt-0.5 text-faint"
+              className="mt-0.5"
               onClick={() => setEditing(true)}
               aria-label={t`Edit the title`}
               title={hint(t`Edit the title`, DISCUSSION_KEYS.title)}
@@ -490,7 +488,7 @@ export function Thread({
           </span>
           {inbox && (
             <span className="inline-flex items-center gap-1.5">
-              <Dot color={inbox.branding.color} className="size-[7px] rounded-[2px]" />
+              <Dot color={inbox.branding.color} className="size-1.75 rounded-xs" />
               {inbox.name}
             </span>
           )}
@@ -507,8 +505,8 @@ export function Thread({
         <div className="flex flex-wrap items-center gap-2">
           {d.page && (
             <Button
-              variant="outline"
-              size="sm"
+              variant="line"
+              size="bar"
               render={<a href={d.page} target="_blank" rel="noreferrer" />}
               title={hint(t`Open on its page`, DISCUSSION_KEYS.page)}
               className="min-w-0"
@@ -522,8 +520,8 @@ export function Thread({
           )}
           {extraActions?.(d)}
           <Button
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             onClick={toggleLock}
             disabled={update.isPending}
             title={hint(d.locked ? t`Unlock` : t`Lock`, DISCUSSION_KEYS.lock)}

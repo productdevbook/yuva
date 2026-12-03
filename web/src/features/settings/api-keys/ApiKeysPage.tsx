@@ -1,10 +1,15 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { BanIcon, KeyRoundIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { ErrorLine, useConfirm } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import {
   API_KEY_PRESET_SCOPES,
   formatDate,
@@ -19,9 +24,12 @@ import { ApiKeyDialog } from "@/features/settings/api-keys/ApiKeyDialog"
 import { ApiKeyForm, ApiKeySecret } from "@/features/settings/api-keys/ApiKeyForm"
 import { useWorkspaceSettings } from "@/features/settings/connected-apps/queries"
 import { DeveloperHeader } from "@/features/settings/DeveloperTabs"
-import { Card, headButton, ProductTag, tableHeadClass, ToggleRow } from "@/features/settings/ui"
+import { SettingsGroup, SettingsList } from "@/components/common/SettingsGroup"
+import { ToggleRow } from "@/components/common/FormParts"
+import { ProductTag } from "@/components/common/ProductTag"
 import { api, unwrap, type ApiKey } from "@/lib/api"
 import { keys } from "@/lib/keys"
+import { useSelection } from "@/hooks/use-selection"
 import { meKey, useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useInboxes, useMemberMap } from "@/lib/workspace"
@@ -41,7 +49,7 @@ function BotSending() {
   })
   const on = save.isPending ? save.variables : (workspace.data?.bots_may_send ?? false)
   return (
-    <Card>
+    <SettingsGroup>
       <ToggleRow
         title={<Trans>Bots may send</Trans>}
         hint={
@@ -76,12 +84,9 @@ function BotSending() {
       </ToggleRow>
       <ErrorLine error={workspace.error ?? save.error} />
       {confirmDialog}
-    </Card>
+    </SettingsGroup>
   )
 }
-
-const KEY_GRID =
-  "grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.3fr)_140px_90px_120px] items-center gap-4 px-4 phone:grid-cols-[minmax(0,1fr)_auto] phone:gap-x-3 phone:gap-y-1"
 
 function usePreset() {
   const { t } = useLingui()
@@ -101,7 +106,17 @@ function usePreset() {
   }
 }
 
-function KeyRow({ k, onEdit, onRevoke }: { k: ApiKey; onEdit: () => void; onRevoke: () => void }) {
+function KeyRow({
+  k,
+  check,
+  onEdit,
+  onRevoke,
+}: {
+  k: ApiKey
+  check?: RowCheck
+  onEdit: () => void
+  onRevoke: () => void
+}) {
   const [now] = useState(Date.now)
   const { t, i18n } = useLingui()
   const members = useMemberMap()
@@ -119,28 +134,24 @@ function KeyRow({ k, onEdit, onRevoke }: { k: ApiKey; onEdit: () => void; onRevo
   const scopeList = k.scopes.join("\n")
   const count = k.scopes.length
   return (
-    <li className={cn(KEY_GRID, "border-t py-3")} data-testid="api-key-row">
-      <span className={cn("flex min-w-0 flex-col leading-[1.3]", inactive && "opacity-60")} title={bot}>
-        <span className="truncate font-medium">{k.name}</span>
-        <code className="truncate font-mono text-caption text-faint">{k.prefix}…</code>
-        <span className="sr-only" data-testid="api-key-bot">
-          {bot}
-        </span>
-      </span>
-      <span className="contents phone:col-span-2 phone:row-start-2 phone:flex phone:flex-wrap phone:items-center phone:gap-x-3 phone:gap-y-1 phone:text-caption">
-        <span
-          className={cn("flex min-w-0 flex-col leading-[1.3] phone:flex-row phone:gap-1.5", inactive && "opacity-60")}
-          title={scopeList}
-          data-testid="api-key-scopes"
-        >
-          <span className="truncate">{preset.label}</span>
-          <span className="truncate text-caption text-faint">
-            <Plural value={count} one="# scope" other="# scopes" />
+    <ListRow
+      rowId={k.id}
+      testId="api-key-row"
+      variant="two-line"
+      check={check}
+      className={inactive ? "opacity-60" : undefined}
+      sender={
+        <span title={bot}>
+          {k.name}
+          <span className="sr-only" data-testid="api-key-bot">
+            {bot}
           </span>
         </span>
-        <span className={cn("flex min-w-0 flex-wrap gap-1", inactive && "opacity-60")} data-testid="api-key-inboxes">
+      }
+      labels={
+        <span className="flex min-w-0 flex-wrap gap-1" data-testid="api-key-inboxes">
           {picked.length === 0 ? (
-            <span className="truncate text-muted-foreground">
+            <span className="text-caption text-muted-foreground">
               <Trans>All products</Trans>
             </span>
           ) : (
@@ -149,34 +160,38 @@ function KeyRow({ k, onEdit, onRevoke }: { k: ApiKey; onEdit: () => void; onRevo
             ))
           )}
         </span>
-        <span className="truncate phone:text-caption phone:text-muted-foreground">
-          {k.revoked_at ? (
-            <span className="text-faint">
-              <Trans>Revoked</Trans>
-            </span>
-          ) : k.last_used_at ? (
-            formatRelative(k.last_used_at, i18n.locale, now)
-          ) : (
-            <span className="text-faint">
-              <Trans>never</Trans>
-            </span>
-          )}
-        </span>
-        <span className="flex min-w-0 flex-col text-caption leading-[1.3] text-faint" title={by ?? undefined}>
-          <span className="truncate">{created}</span>
+      }
+      meta={
+        k.revoked_at ? (
+          <Trans>Revoked</Trans>
+        ) : k.last_used_at ? (
+          formatRelative(k.last_used_at, i18n.locale, now)
+        ) : (
+          <Trans>never</Trans>
+        )
+      }
+      date={
+        <span title={by ?? undefined}>
+          {created}
           {expires && (
-            <span className={cn("truncate", expired && "text-destructive")} data-testid="api-key-expiry">
+            <span className={cn("ms-1.5", expired && "text-bad")} data-testid="api-key-expiry">
               {expired ? <Trans>expired {expires}</Trans> : <Trans>until {expires}</Trans>}
             </span>
           )}
         </span>
-      </span>
-      <span className="flex justify-end gap-1 phone:col-start-2 phone:row-start-1">
-        {!k.revoked_at && (
+      }
+      title={<code className="font-mono text-caption text-faint">{k.prefix}…</code>}
+      secondary={
+        <span title={scopeList} data-testid="api-key-scopes">
+          {preset.label} · <Plural value={count} one="# scope" other="# scopes" />
+        </span>
+      }
+      action={
+        !k.revoked_at && (
           <>
             <Button
-              variant="ghost"
-              size="sm"
+              variant="plain"
+              size="bar"
               onClick={onEdit}
               aria-label={t`Edit ${keyName}`}
               data-testid="api-key-edit"
@@ -184,9 +199,8 @@ function KeyRow({ k, onEdit, onRevoke }: { k: ApiKey; onEdit: () => void; onRevo
               <Trans>Edit</Trans>
             </Button>
             <Button
-              variant="ghost"
-              size="sm"
-              className="text-destructive hover:text-destructive"
+              variant="plain-bad"
+              size="bar"
               onClick={onRevoke}
               aria-label={t`Revoke ${keyName}`}
               data-testid="api-key-revoke"
@@ -194,13 +208,14 @@ function KeyRow({ k, onEdit, onRevoke }: { k: ApiKey; onEdit: () => void; onRevo
               <Trans>Revoke</Trans>
             </Button>
           </>
-        )}
-      </span>
-    </li>
+        )
+      }
+    />
   )
 }
 
 export function ApiKeysPage() {
+  const { t } = useLingui()
   const qc = useQueryClient()
   const { workspaceId: ws, canManage } = useSession()
   const [editing, setEditing] = useState<ApiKey | null>(null)
@@ -217,8 +232,10 @@ export function ApiKeysPage() {
     mutationFn: (id: string) => unwrap(api.DELETE("/v1/api-keys/{apiKeyId}", { params: { path: { apiKeyId: id } } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.apiKeys(ws) }),
   })
-  if (!canManage) return <Navigate to="/settings/profile" replace />
   const all = list.data ?? []
+  const selectable = all.filter((k) => !k.revoked_at)
+  const selection = useSelection(selectable.map((k) => k.id))
+  if (!canManage) return <Navigate to="/settings/profile" replace />
   const revoked = all.filter((k) => k.revoked_at)
   const shown = showRevoked ? all : all.filter((k) => !k.revoked_at)
   const nRevoked = revoked.length
@@ -243,87 +260,92 @@ export function ApiKeysPage() {
       )}
       {secret && <ApiKeySecret secret={secret} onDone={() => setSecret(null)} />}
       <BotSending />
-      {list.data && all.length === 0 ? (
-        <EmptyBox
+      {list.isPending ? (
+        <SettingsList>
+          <ListSkeleton rows={3} />
+        </SettingsList>
+      ) : all.length === 0 ? (
+        <EmptyView
+          icon={<KeyRoundIcon aria-hidden className="size-6 text-faint" />}
           title={<Trans>No API keys yet</Trans>}
-          testId="api-keys-empty"
-          actions={
-            !adding && (
-              <Button
-                className={headButton.primary}
-                onClick={() => {
-                  setSecret(null)
-                  setAdding(true)
-                }}
-              >
-                <Trans>New API key</Trans>
-              </Button>
-            )
+          text={
+            <Trans>
+              A key lets your backend, a script or a bot read and write conversations. Limit it to the products and
+              scopes it needs.
+            </Trans>
           }
-        >
-          <Trans>
-            A key lets your backend, a script or a bot read and write conversations. Limit it to the products and scopes
-            it needs.
-          </Trans>
-        </EmptyBox>
+          testId="api-keys-empty"
+        />
       ) : (
-        <section className="overflow-x-auto rounded-xl border bg-card">
-          <div className="min-w-[860px] phone:min-w-0">
-            <div className={cn(KEY_GRID, tableHeadClass, "py-2.5 phone:hidden")}>
-              <span>
-                <Trans>Key</Trans>
-              </span>
-              <span>
-                <Trans>Access</Trans>
-              </span>
-              <span>
-                <Trans>Products</Trans>
-              </span>
-              <span>
-                <Trans>Last used</Trans>
-              </span>
-              <span>
-                <Trans>Created</Trans>
-              </span>
-              <span />
-            </div>
-            <ul>
-              {shown.map((k) => (
-                <KeyRow
-                  key={k.id}
-                  k={k}
-                  onEdit={() => setEditing(k)}
-                  onRevoke={() => {
-                    const keyName = k.name
-                    confirm({
-                      title: <Trans>Revoke {keyName}?</Trans>,
-                      description: <Trans>Anything using this key stops working at once.</Trans>,
-                      confirm: <Trans>Revoke</Trans>,
-                      run: () => revoke.mutate(k.id),
-                    })
-                  }}
-                />
-              ))}
-            </ul>
-            <div className="flex items-center gap-3 border-t px-4 py-2.5 text-caption text-faint">
-              {nRevoked > 0 && (
-                <button
-                  type="button"
-                  className="whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:underline"
-                  onClick={() => setShowRevoked(!showRevoked)}
-                  data-testid="api-keys-revoked"
-                >
-                  {showRevoked ? <Trans>Hide revoked</Trans> : <Trans>Show {nRevoked} revoked</Trans>}
-                </button>
-              )}
-              <span className="ms-auto">
-                <Trans>The secret is shown once, when a key is made.</Trans>
-              </span>
-            </div>
-            <ErrorLine error={list.error ?? revoke.error} className="px-4 pb-4" />
+        <section aria-label={t`API keys`} className="flex flex-col">
+          <SelectAllRow selection={selection} total={selectable.length} />
+          <SettingsList>
+            {shown.map((k) => (
+              <KeyRow
+                key={k.id}
+                k={k}
+                check={
+                  k.revoked_at
+                    ? undefined
+                    : {
+                        checked: selection.has(k.id),
+                        selecting: selection.selecting,
+                        name: k.name,
+                        onToggle: (range) => selection.toggle(k.id, range),
+                      }
+                }
+                onEdit={() => setEditing(k)}
+                onRevoke={() => {
+                  const keyName = k.name
+                  confirm({
+                    title: <Trans>Revoke {keyName}?</Trans>,
+                    description: <Trans>Anything using this key stops working at once.</Trans>,
+                    confirm: <Trans>Revoke</Trans>,
+                    run: () => revoke.mutate(k.id),
+                  })
+                }}
+              />
+            ))}
+          </SettingsList>
+          <div className="flex items-center gap-3 py-2.5 text-caption text-faint">
+            {nRevoked > 0 && (
+              <button
+                type="button"
+                className="whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:underline"
+                onClick={() => setShowRevoked(!showRevoked)}
+                data-testid="api-keys-revoked"
+              >
+                {showRevoked ? <Trans>Hide revoked</Trans> : <Trans>Show {nRevoked} revoked</Trans>}
+              </button>
+            )}
+            <span className="ms-auto">
+              <Trans>The secret is shown once, when a key is made.</Trans>
+            </span>
           </div>
         </section>
       )}
+      <ErrorLine error={list.error ?? revoke.error} />
+      <EachBulkBar
+        selection={selection}
+        name={(id) => all.find((k) => k.id === id)?.name ?? id}
+        placement="sticky"
+        actions={[
+          {
+            key: "revoke",
+            label: <Trans>Revoke</Trans>,
+            title: t`Revoke the selected API keys`,
+            icon: <BanIcon aria-hidden />,
+            bad: true,
+            confirm: {
+              title: <Trans>Revoke the selected API keys?</Trans>,
+              description: <Trans>Anything using these keys stops working at once.</Trans>,
+              confirm: <Trans>Revoke</Trans>,
+            },
+            run: (id) => unwrap(api.DELETE("/v1/api-keys/{apiKeyId}", { params: { path: { apiKeyId: id } } })),
+            after: () => void qc.invalidateQueries({ queryKey: keys.apiKeys(ws) }),
+          },
+        ]}
+      />
       {editing && <ApiKeyDialog apiKey={editing} onClose={() => setEditing(null)} />}
       {confirmDialog}
     </>

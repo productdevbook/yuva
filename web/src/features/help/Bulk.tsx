@@ -1,12 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronDownIcon } from "lucide-react"
 
 import { toast, useConfirm } from "@/components/common"
 import { useBulkReport } from "@/components/common/BulkReport"
-import { BulkBar, bulkButton } from "@/components/common/ListBox"
+import { BulkBar } from "@/components/common/BulkBar"
 import { useErrorText } from "@/components/common/text"
-import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { useBulkArticles } from "@/features/help/queries"
 import { articleTitle, collectionName } from "@/features/help/text"
 import type { Selection } from "@/hooks/use-selection"
@@ -115,70 +112,49 @@ export function ArticleBulkBar({
   return (
     <>
       <BulkBar
-        picked={selection.count}
-        total={items.length}
-        onToggleAll={selection.toggleAll}
-        onCancel={selection.stop}
+        selection={selection}
         busy={bulk.isPending}
-      >
-        {center.can_publish && (
-          <>
-            <Button
-              variant="outline"
-              className={bulkButton()}
-              disabled={selection.count === 0 || bulk.isPending}
-              onClick={publish}
-              data-testid="publish-selected"
-            >
-              <Trans>Publish</Trans>
-            </Button>
-            <Button
-              variant="outline"
-              className={bulkButton()}
-              disabled={selection.count === 0 || bulk.isPending}
-              onClick={unpublish}
-              data-testid="unpublish-selected"
-            >
-              <Trans>Unpublish</Trans>
-            </Button>
-          </>
-        )}
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                variant="outline"
-                className={bulkButton()}
-                disabled={selection.count === 0 || bulk.isPending}
-                title={t`Move to collection`}
-              />
-            }
-            data-testid="move-selected"
-          >
-            <Trans>Move to collection</Trans>
-            <ChevronDownIcon className="text-faint" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="min-w-56">
-            <DropdownMenuItem onClick={() => move(null)}>
-              <Trans>No collection</Trans>
-            </DropdownMenuItem>
-            {cols.map((c) => (
-              <DropdownMenuItem key={c.id} onClick={() => move(c.id)}>
-                {collectionName(c, ...prefer)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <Button
-          variant="outline"
-          className={bulkButton(true)}
-          disabled={selection.count === 0 || bulk.isPending}
-          onClick={remove}
-          data-testid="delete-selected"
-        >
-          <Trans>Delete</Trans>
-        </Button>
-      </BulkBar>
+        placement="sticky"
+        actions={[
+          ...(center.can_publish
+            ? [
+                {
+                  key: "publish",
+                  label: <Trans>Publish</Trans>,
+                  disabled: selection.count === 0 || bulk.isPending,
+                  onClick: publish,
+                  testId: "publish-selected",
+                },
+                {
+                  key: "unpublish",
+                  label: <Trans>Unpublish</Trans>,
+                  disabled: selection.count === 0 || bulk.isPending,
+                  onClick: unpublish,
+                  testId: "unpublish-selected",
+                },
+              ]
+            : []),
+          {
+            key: "move",
+            label: <Trans>Move to collection</Trans>,
+            disabled: selection.count === 0 || bulk.isPending,
+            title: t`Move to collection`,
+            items: [
+              { key: "none", label: <Trans>No collection</Trans>, onClick: () => move(null) },
+              ...cols.map((c) => ({ key: c.id, label: collectionName(c, ...prefer), onClick: () => move(c.id) })),
+            ],
+            testId: "move-selected",
+          },
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            bad: true,
+            disabled: selection.count === 0 || bulk.isPending,
+            onClick: remove,
+            testId: "delete-selected",
+          },
+        ]}
+      />
       {confirmDialog}
       {reportDialog}
     </>

@@ -82,7 +82,7 @@ export function useIconText(): Record<HelpIcon, string> {
   }
 }
 
-export function useHelpErrorText() {
+function useHelpErrorText() {
   const { t } = useLingui()
   const base = useErrorText()
   return (err: unknown): string => {
@@ -112,7 +112,7 @@ export function ErrorLine({ error, className }: { error: unknown; className?: st
   const text = useHelpErrorText()
   if (!error) return null
   return (
-    <p role="alert" className={cn("text-body text-destructive", className)}>
+    <p role="alert" className={cn("text-body text-bad", className)}>
       {text(error)}
     </p>
   )

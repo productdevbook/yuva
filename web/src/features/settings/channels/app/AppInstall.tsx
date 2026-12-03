@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { CodeLine, Notice } from "@/components/common"
 import { PublicKeyField } from "@/features/settings/channels/PublicKeyField"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Channel } from "@/lib/api"
 
 export function AppInstall({ channel }: { channel: Channel }) {
@@ -29,7 +29,7 @@ export function AppInstall({ channel }: { channel: Channel }) {
           </Trans>
         }
       />
-      <Notice className="text-caption" data-testid="app-hint">
+      <Notice size="xs" data-testid="app-hint">
         <ul className="flex flex-col gap-1.5">
           <li>
             <Trans>

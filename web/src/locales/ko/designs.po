@@ -41,10 +41,6 @@ msgstr "디자인 하나에는 블록을 최대 200개까지 넣을 수 있습�
 msgid "A design can hold one message block."
 msgstr "디자인에는 메시지 블록을 하나만 둘 수 있습니다."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "디자인은 메일의 모양입니다. 템플릿으로 시작해 일괄 발송에 사용하세요."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "대체값이 없는 필드는 \"안녕하세요 님\"처럼 빈칸이 생길 수 있습니다."
@@ -89,14 +85,9 @@ msgstr "더 이상 텍스트가 없는 블록의 번역이 남아 있습니다."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "편집하는 동안 최대 10분마다, 직접 저장할 때, 복원할 때, 다른 사람의 저장이 충돌에서 이길 때 버전이 보관됩니다. 최신 50개가 남습니다."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "추가"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "블록 추가"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "필수 바닥글 위에 직접 쓴 줄 추가"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "모든 메일에 추가됩니다: 법적 이름과 우편 주소, 메일을 받는 이유, 구독 취소와 수신 설정 링크."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "블록 추가와 레이아웃 변경은 데스크톱에서 합니다."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "보관"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "선택한 디자인({n})을 보관할까요?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "선택한 디자인 보관 (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "볼 수 없는 사람을 위해 이 이미지를 설명하거나 장식�
 msgid "Description for screen readers"
 msgstr "스크린 리더용 설명"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "디자인"
@@ -487,10 +485,6 @@ msgstr "이메일 주소"
 msgid "E-mail designs"
 msgstr "이메일 디자인"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "일괄 발송에서 재사용하는 이메일 레이아웃"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "읽기 쉬움: {value}:1"
@@ -526,6 +520,10 @@ msgstr "이벤트"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "모든 종류"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "모든 제품"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "원문 ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "소유자와 관리자가 이메일 디자인을 만들고 일괄 발송을 보냅니다."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "소유자와 관리자가 이메일 디자인을 만들고 일괄 발송을 보냅니다. 보관해도 버전은 남습니다."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "페이지 배경"
@@ -1011,10 +1005,6 @@ msgstr "수신 설정 링크"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "미리 보기"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "{name} 미리보기"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "보조 텍스트"
 msgid "Section"
 msgstr "섹션"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "{name} 선택"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "블록을 선택해 변경하세요. 디자인 설정은 메일 전체에 적용됩니다."
@@ -1160,6 +1154,10 @@ msgstr "블록을 선택해 변경하세요. 디자인 설정은 메일 전체�
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "블록을 선택해 변경하세요. 이 설정은 메일 전체에 적용됩니다."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "모두 선택"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "모양"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "보기"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "보관된 항목 표시"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "보관된 디자인 보기"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

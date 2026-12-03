@@ -21,7 +21,7 @@ import { useInboxChannels, useLists } from "@/features/broadcasts/queries"
 import { useEntryMutations } from "@/features/changelog/queries"
 import { ErrorLine } from "@/features/changelog/text"
 import { useLocaleName } from "@/features/help/text"
-import { ChoiceSelect, Field } from "@/features/settings/ui"
+import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import type { Changelog, ChangelogEntry } from "@/lib/api"
 
 const MAX_LISTS = 10
@@ -135,10 +135,10 @@ export function MailDialog({
           </div>
           <ErrorLine error={m.broadcast.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ok || m.broadcast.isPending} data-testid="mail-entry-create">
+            <Button variant="ink" type="submit" disabled={!ok || m.broadcast.isPending} data-testid="mail-entry-create">
               {m.broadcast.isPending && <LoaderIcon className="animate-spin" />}
               <Trans>Create draft broadcast</Trans>
             </Button>

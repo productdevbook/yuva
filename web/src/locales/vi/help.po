@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, other {{shown} bài viết}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "Thêm bộ sưu tập con"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "Địa chỉ"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "Địa chỉ và tìm kiếm"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "Lượt xem bài viết"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Bài viết"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "Có thể viết và xuất bản bài viết bằng các ngôn ngữ này. Khách truy cập thấy ngôn ngữ của họ nếu có."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "Bài viết có thể không thuộc bộ sưu tập nào."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "Bài viết trong bộ sưu tập này"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "Bài viết mọi người đọc trước khi liên hệ với bạn"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "Đã thay đổi"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "Xóa bộ lọc"
 
@@ -281,11 +275,8 @@ msgstr "Khối mã"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
-msgid "Collection"
-msgstr "Bộ sưu tập"
-
 #: src/features/help/pages.tsx
-msgid "Collections"
+msgid "Collection"
 msgstr "Bộ sưu tập"
 
 #: src/features/help/SettingsTab.tsx
@@ -364,6 +355,10 @@ msgstr "Xóa trung tâm trợ giúp cùng bộ sưu tập, bài viết, bản s�
 msgid "Description"
 msgstr "Mô tả"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "Chi tiết"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "Bản nháp"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Đã gửi bản nháp. Chủ sở hữu hoặc quản trị viên có thể xuất bản."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "Bản nháp"
@@ -431,25 +425,17 @@ msgstr "Mọi bản dịch, bản sửa đổi và bộ đếm của chúng bị
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "Mọi nội dung đã viết đều đã xuất bản."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "Lọc theo bộ sưu tập"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "Lọc theo trạng thái"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "Định dạng"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "Không tìm thấy gì"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "Nhóm các bài viết để khách truy cập có thể duyệt. Một 
 msgid "Heading"
 msgstr "Tiêu đề"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Trung tâm trợ giúp"
@@ -485,7 +469,6 @@ msgstr "Đã xóa trung tâm trợ giúp"
 msgid "Help centers are turned off on this server."
 msgstr "Trung tâm trợ giúp bị tắt trên máy chủ này."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "Hữu ích"
@@ -542,7 +525,6 @@ msgstr "Bản nháp và các bản sửa đổi của nó bị xóa. Các ngôn 
 msgid "Keep mine"
 msgstr "Giữ bản của tôi"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "Ngôn ngữ"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "Ngôn ngữ"
@@ -560,10 +543,6 @@ msgstr "Ngôn ngữ"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "{d} ngày qua"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "7 ngày qua"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "Thêm"
 msgid "More for {name}"
 msgstr "Thêm cho {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "di chuyển"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "Di chuyển {name}. Kéo, hoặc nhấn Alt cùng các phím mũi tên."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "bài viết mới"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "Bài viết mới"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "Bài viết mới ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "Bộ sưu tập mới"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "Bộ sưu tập mới ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "Không có bài viết nào được đọc trong giai đoạn này."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "Chưa có bài viết. Hãy viết câu trả lời đầu tiên mà khách hàng của bạn cứ hỏi mãi."
+msgid "No articles yet"
+msgstr "Chưa có bài viết"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "Không có bộ sưu tập"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "Chưa có bộ sưu tập. Bài viết có thể không thuộc bộ sưu tập nào."
+msgid "No collections yet"
+msgstr "Chưa có bộ sưu tập"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "Không có bản nháp. Mọi thứ đã viết đều được xuất bản."
+msgid "No drafts."
+msgstr "Không có bản nháp."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "Chỉ chủ sở hữu và quản trị viên mới làm được điề
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "mở"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "Bản gốc bằng {language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "Văn bản gốc ({alt} C)"
+msgid "Original text"
+msgstr "Văn bản gốc"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "Phích cắm"
 msgid "Preview"
 msgstr "Xem trước"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "Xem trước ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Xem trước ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "Xuất bản"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "Xuất bản ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "Kết quả đã mở"
 msgid "Revisions"
 msgstr "Bản sửa đổi"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "Bản sửa đổi ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "Đã lưu"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "Đang lưu"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "Đang lưu…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "tìm kiếm"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "Tìm trong bài viết…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "Khoảng trống tìm kiếm"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "Tìm trong tiêu đề"
 msgid "Search words"
 msgstr "Từ khóa tìm kiếm"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "Đã tìm, không thấy gì"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "Lượt tìm kiếm"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "Tìm kiếm không có kết quả"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "chọn"
+msgid "Select all"
+msgstr "Chọn tất cả"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "Đã gửi"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Cài đặt"
@@ -1020,10 +950,6 @@ msgstr "Hiển thị dưới tên trên trang chủ."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "Hiển thị khi bài viết không có bản dịch bằng ngôn ngữ của khách truy cập."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "Trang web"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "Liên kết trang web"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Bắt đầu bằng tiêu đề. Bạn viết nội dung sau, và nó vẫn là bản nháp cho đến khi được xuất bản."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "Gửi bản nháp"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "Trạng thái"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "Gửi bản nháp ({publishKey})"
+msgid "Submit draft"
+msgstr "Gửi bản nháp"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "Nhập một từ để tìm."
 msgid "Unpublish"
 msgstr "Hủy xuất bản"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Hủy xuất bản ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "Hủy xuất bản các bản dịch đã chọn?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "Hủy xuất bản bản dịch này?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "Chưa xuất bản"
 
@@ -1205,6 +1127,10 @@ msgstr "Thay đổi chưa xuất bản"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "Thay đổi chưa lưu"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "Bài viết không có tiêu đề"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "Xem"
 msgid "View site"
 msgstr "Xem trang web"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "Xem trang web ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "Lượt xem"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "Chế độ hiển thị"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "Những từ khách truy cập đã gõ mà không tìm thấy gì. Một bài viết mới cho mỗi từ là cách khắc phục nhanh nhất."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "Viết"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "Viết câu trả lời bằng Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "Viết bài viết bằng Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Viết câu trả lời đầu tiên cho điều khách hàng của bạn hay hỏi."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "Viết tại đây, hiển thị trên các trang do Yuva lưu trữ, và tìm kiếm từ tiện ích trò chuyện và hộp trả lời. Các trang tài liệu trên trang web của bạn nằm ở <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

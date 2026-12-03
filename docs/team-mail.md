@@ -180,7 +180,7 @@ A personal mailbox is read only by its owner and the members the owner delegates
   team and member grants of inboxes. An assistant reaches it only through its owner's own OAuth
   connection. Its events are not sent to anyone else.
 - A personal mailbox's mailing lists, broadcasts, e-mail designs and analytics properties are its owner's alone:
-  delegates, owners and admins neither see nor change them, also on Home.
+  delegates, owners and admins neither see nor change them.
 - Contacts stay workspace-wide: there is one contact per address. A shared inbox that writes to an
   address a personal mailbox knows reuses that contact, and adding such an address by hand answers that
   it is taken. Only the mail in the personal mailbox is private, not the contact record. A contact is hidden only

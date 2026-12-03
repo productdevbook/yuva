@@ -4,16 +4,17 @@ import { useEffect, useRef } from "react"
 import { Link, useNavigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { AuthorAvatar } from "@/components/common/DiscussionAuthor"
 import { DISCUSSION_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
 import { formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { usePickedSite } from "@/features/docs/Toolbar"
 import { pageLabel } from "@/features/docs/PageContext"
-import { AuthorName, ListSkeleton, LoadMore, PostBody, TeamTag, useModeration } from "@/features/docs/discussions/parts"
+import { AuthorName, LoadMore, PostBody, TeamTag, useModeration } from "@/features/docs/discussions/parts"
 import { useQueue } from "@/features/docs/discussions/queries"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { EmptyRow } from "@/features/settings/ui"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useResetState } from "@/hooks/use-reset-state"
 import type { Discussion, DiscussionPostItem } from "@/lib/api"
@@ -37,7 +38,10 @@ function QueueItem({
   const hint = (label: string, key: string) => `${label} (${keyLabel(key).join("")})`
   return (
     <li
-      className={cn("flex flex-col gap-2.5 rounded-[14px] border bg-card px-4 py-3.5", cursor && "ring-2 ring-ring")}
+      className={cn(
+        "flex flex-col gap-2.5 border-b border-hairline px-4 py-3.5 phone:px-3",
+        cursor && "bg-row-hover shadow-cursor"
+      )}
       data-testid="queue-item"
       data-post-id={post.id}
     >
@@ -84,11 +88,10 @@ function QueueItem({
         </time>
       </div>
       <PostBody post={post} className="max-h-60 overflow-y-auto" />
-      <div className="-mx-2 flex flex-wrap items-center gap-0.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         <Button
-          variant="ghost"
-          size="sm"
-          className="text-success hover:text-success"
+          variant="ink"
+          size="bar"
           onClick={() => onAct("published")}
           title={hint(t`Approve`, DISCUSSION_KEYS.approve)}
           data-testid="queue-approve"
@@ -97,8 +100,8 @@ function QueueItem({
           <Trans>Approve</Trans>
         </Button>
         <Button
-          variant="ghost"
-          size="sm"
+          variant="line"
+          size="bar"
           onClick={() => onAct("hidden")}
           title={hint(t`Hide`, DISCUSSION_KEYS.hide)}
           data-testid="queue-hide"
@@ -108,9 +111,8 @@ function QueueItem({
         </Button>
         {post.author.kind !== "member" && (
           <Button
-            variant="ghost"
-            size="sm"
-            className="text-destructive hover:text-destructive"
+            variant="line-bad"
+            size="bar"
             onClick={() => onAct("spam")}
             title={hint(t`Spam`, DISCUSSION_KEYS.spam)}
             data-testid="queue-spam"
@@ -156,26 +158,22 @@ export function QueueList({ hrefOf, keyboard }: { hrefOf: (d: Discussion) => str
     keyboard
   )
   return (
-    <div className="mt-4 flex max-w-[860px] flex-col gap-3">
-      <p className="text-body text-muted-foreground">
+    <div className="flex min-w-0 flex-1 flex-col">
+      <p className="m-0 border-b border-hairline px-4 py-2.5 text-small text-muted-foreground phone:px-3">
         <Trans>
           Readers' posts wait here until a member approves one of theirs; after that, they publish at once. Oldest
           first.
         </Trans>
       </p>
-      <div className="flex flex-col gap-3" data-testid="queue">
+      <div className="flex flex-col" data-testid="queue">
         {queue.isPending ? (
           <ListSkeleton />
         ) : queue.error ? (
-          <ErrorLine error={queue.error} className="p-4" />
+          <EmptyView title={<ErrorLine error={queue.error} />} />
         ) : items.length === 0 ? (
-          <div className="rounded-[14px] border bg-card">
-            <EmptyRow>
-              <Trans>Nothing is waiting for approval.</Trans>
-            </EmptyRow>
-          </div>
+          <EmptyView testId="queue-empty" title={<Trans>Nothing is waiting for approval.</Trans>} />
         ) : (
-          <ul ref={list} className="flex flex-col gap-3">
+          <ul ref={list} className="m-0 flex list-none flex-col p-0">
             {items.map((it, i) => (
               <QueueItem
                 key={it.post.id}

@@ -2,14 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, LoaderIcon } from "lucide-react"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { formatDuration } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
-import { look } from "@/features/inbox/PageFrame"
-import { Field, ToggleRow } from "@/features/settings/ui"
-import { ChoiceChips } from "@/features/status/Choice"
+import { Field, ToggleRow } from "@/components/common/FormParts"
+import { ChipGroup } from "@/components/common/ChipGroup"
 import { HttpDetails, HttpUrlField, newHeaderKey, type HttpForm } from "@/features/status/MonitorHttpFields"
 import { useMonitorFieldErrors } from "@/features/status/monitorErrors"
 import { useMonitorMutations, usePagesComponents } from "@/features/status/queries"
@@ -155,7 +154,8 @@ export function MonitorForm({
   }
 
   return (
-    <FormCard
+    <FormPage
+      inline
       title={edit ? <Trans>Edit monitor</Trans> : <Trans>Add monitor</Trans>}
       submit={edit ? <Trans>Save</Trans> : <Trans>Add monitor</Trans>}
       ready={
@@ -175,6 +175,7 @@ export function MonitorForm({
       footer={
         <>
           <Button
+            variant="ink"
             type="submit"
             disabled={
               !name.trim() ||
@@ -188,7 +189,7 @@ export function MonitorForm({
             {pending && <LoaderIcon className="animate-spin" />}
             {edit ? <Trans>Save</Trans> : <Trans>Add monitor</Trans>}
           </Button>
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="line" onClick={onClose}>
             <Trans>Cancel</Trans>
           </Button>
         </>
@@ -209,7 +210,7 @@ export function MonitorForm({
             )
           }
         >
-          <ChoiceChips
+          <ChipGroup
             value={kind}
             onChange={setKind}
             label={t`Kind`}
@@ -239,17 +240,12 @@ export function MonitorForm({
           {groups.map((g) => (
             <div key={g.page.id} className="flex flex-wrap items-center gap-1.5">
               {groups.length > 1 && <span className="me-1 min-w-14 text-caption text-faint">{g.name}</span>}
-              {g.items.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={c.id === picked}
-                  onClick={() => setComponentId(c.id)}
-                  className={c.id === picked ? look.chipOn : look.chip}
-                >
-                  {c.name}
-                </button>
-              ))}
+              <ChipGroup
+                value={picked}
+                onChange={setComponentId}
+                options={g.items.map((c) => [c.id, c.name] as const)}
+                label={g.name}
+              />
             </div>
           ))}
         </div>
@@ -258,7 +254,7 @@ export function MonitorForm({
         <HttpUrlField value={http} onChange={(p) => setHttp((h) => ({ ...h, ...p }))} errors={fields} />
       )}
       {kind === "tcp" && (
-        <div className="grid grid-cols-[1fr_8rem] gap-4 phone:grid-cols-1">
+        <div className="grid grid-cols-field-narrow gap-4 phone:grid-cols-1">
           <Field label={<Trans>Host</Trans>} htmlFor="status-monitor-host" error={fields.host}>
             <Input
               id="status-monitor-host"
@@ -291,7 +287,7 @@ export function MonitorForm({
       {outside && (
         <>
           <Field label={<Trans>Check every</Trans>} error={fields.interval}>
-            <ChoiceChips
+            <ChipGroup
               value={outsideInterval}
               onChange={setOutsideInterval}
               options={[
@@ -325,7 +321,7 @@ export function MonitorForm({
       {heartbeat && (
         <>
           <Field label={<Trans>Expected every</Trans>}>
-            <ChoiceChips
+            <ChipGroup
               value={String(interval)}
               onChange={(v) => setInterval_(Number(v))}
               options={withCurrent(INTERVALS, interval).map((s) => [String(s), dur(s)] as const)}
@@ -333,7 +329,7 @@ export function MonitorForm({
             />
           </Field>
           <Field label={<Trans>Grace</Trans>} hint={<Trans>How late a beat may be.</Trans>}>
-            <ChoiceChips
+            <ChipGroup
               value={String(grace)}
               onChange={(v) => setGrace(Number(v))}
               options={withCurrent(GRACES, grace).map((s) => [String(s), s === 0 ? t`None` : dur(s)] as const)}
@@ -405,7 +401,7 @@ export function MonitorForm({
         label={<Trans>State while down</Trans>}
         hint={heartbeat || outside ? undefined : <Trans>A pushed state that names its own state keeps it.</Trans>}
       >
-        <ChoiceChips
+        <ChipGroup
           value={failureState}
           onChange={setFailureState}
           options={FAILURE_STATES.map((s) => [s, text.component[s]] as const)}
@@ -413,7 +409,7 @@ export function MonitorForm({
         />
       </Field>
       <Field label={<Trans>When it goes down</Trans>} hint={failHint[onFailure]}>
-        <ChoiceChips
+        <ChipGroup
           value={onFailure}
           onChange={setOnFailure}
           options={ON_FAILURE.map((s) => [s, text.onFailure[s]] as const)}
@@ -423,6 +419,6 @@ export function MonitorForm({
       <ToggleRow title={<Trans>Paused</Trans>} hint={<Trans>Ignores results and lets the component go back.</Trans>}>
         <Switch checked={paused} onCheckedChange={setPaused} data-testid="status-monitor-paused" />
       </ToggleRow>
-    </FormCard>
+    </FormPage>
   )
 }

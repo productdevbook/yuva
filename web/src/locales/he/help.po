@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
-#. placeholder {0}: items.length
-#: src/features/help/ArticlesTab.tsx
-msgid "{0, plural, one {{shown} article} other {{shown} articles}}"
-msgstr "{0, plural, one {מאמר אחד} two {{shown} מאמרים} other {{shown} מאמרים}}"
-
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCard.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -107,11 +102,14 @@ msgstr "הוספת אוסף משנה"
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/CreateCenterDialog.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Address"
 msgstr "כתובת"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Address and search"
+msgstr "כתובת וחיפוש"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Address ending"
@@ -166,8 +164,6 @@ msgid "Article views"
 msgstr "צפיות במאמרים"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "מאמרים"
 
@@ -176,12 +172,12 @@ msgid "Articles can be written and published in these languages. Visitors see th
 msgstr "אפשר לכתוב ולפרסם מאמרים בשפות האלה. מבקרים רואים את השפה שלהם כשהיא קיימת."
 
 #: src/features/help/CollectionsTab.tsx
+msgid "Articles can stay without one."
+msgstr "מאמרים יכולים להישאר גם בלי."
+
+#: src/features/help/CollectionsTab.tsx
 msgid "Articles in this collection"
 msgstr "מאמרים באוסף הזה"
-
-#: src/features/help/pages.tsx
-msgid "Articles people read before they write to you"
-msgstr "מאמרים שאנשים קוראים לפני שהם כותבים לך"
 
 #: src/features/help/CreateCenterDialog.tsx
 msgid "Articles that answer your customers’ questions for {inboxName}. It stays unpublished until you publish it."
@@ -237,7 +233,6 @@ msgid "Cancelled"
 msgstr "Cancelled"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 msgid "Changed"
 msgstr "שונה"
 
@@ -262,7 +257,6 @@ msgid "Checking the sign-in"
 msgstr "Checking the sign-in"
 
 #: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Clear filters"
 msgstr "ניקוי מסננים"
 
@@ -281,12 +275,9 @@ msgstr "בלוק קוד"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
+#: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "אוסף"
-
-#: src/features/help/pages.tsx
-msgid "Collections"
-msgstr "אוספים"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -364,6 +355,10 @@ msgstr "מוחק את מרכז העזרה עם האוספים, המאמרים, �
 msgid "Description"
 msgstr "תיאור"
 
+#: src/features/help/ArticleEditor.tsx
+msgid "Details"
+msgstr "פרטים"
+
 #: src/features/help/ImportCard.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -389,7 +384,6 @@ msgstr "טיוטה"
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "הטיוטה נשלחה. בעלים או מנהל יכולים לפרסם אותה."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Drafts"
 msgstr "טיוטות"
@@ -431,25 +425,17 @@ msgstr "כל התרגומים, הגרסאות והמונים שלהם נמחקי
 msgid "Everything imported is a draft."
 msgstr "Everything imported is a draft."
 
+#: src/features/help/ArticlesTab.tsx
+msgid "Everything written is published."
+msgstr "כל מה שנכתב פורסם."
+
 #: src/features/help/ImportCard.tsx
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/pages.tsx
-msgid "Filter by collection"
-msgstr "סינון לפי אוסף"
-
-#: src/features/help/pages.tsx
-msgid "Filter by status"
-msgstr "סינון לפי סטטוס"
-
 #: src/features/help/EditorToolbar.tsx
 msgid "Formatting"
 msgstr "עיצוב"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Found nothing"
-msgstr "לא נמצא דבר"
 
 #: src/features/help/CollectionsTab.tsx
 msgid "Getting started"
@@ -467,8 +453,6 @@ msgstr "קבצו מאמרים כדי שמבקרים יוכלו לדפדף. או�
 msgid "Heading"
 msgstr "כותרת"
 
-#: src/features/help/HelpFrame.tsx
-#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "מרכז עזרה"
@@ -485,7 +469,6 @@ msgstr "מרכז העזרה נמחק"
 msgid "Help centers are turned off on this server."
 msgstr "מרכזי עזרה כבויים בשרת הזה."
 
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Helpful"
 msgstr "מועיל"
@@ -542,7 +525,6 @@ msgstr "הטיוטה והגרסאות שלו נמחקות. שאר השפות נ�
 msgid "Keep mine"
 msgstr "השאר את שלי"
 
-#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/ImportCard.tsx
@@ -553,6 +535,7 @@ msgstr "שפה"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Languages"
 msgstr "שפות"
@@ -560,10 +543,6 @@ msgstr "שפות"
 #: src/features/help/ReportTab.tsx
 msgid "Last {d} days"
 msgstr "{d} הימים האחרונים"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Last 7 days"
-msgstr "7 הימים האחרונים"
 
 #: src/features/help/ImportCard.tsx
 msgid "Leave empty to read every site."
@@ -609,10 +588,6 @@ msgstr "עוד"
 msgid "More for {name}"
 msgstr "עוד עבור {name}"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "move"
-msgstr "מעבר"
-
 #: src/features/help/CollectionsTab.tsx
 msgid "Move {name}. Drag, or press Alt with the arrow keys."
 msgstr "העברת {name}. גררו או הקישו Alt עם מקשי החצים."
@@ -640,26 +615,14 @@ msgid "New address"
 msgstr "New address"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "new article"
-msgstr "מאמר חדש"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "New article"
 msgstr "מאמר חדש"
-
-#: src/features/help/pages.tsx
-msgid "New article ({newKey})"
-msgstr "מאמר חדש ({newKey})"
 
 #: src/features/help/CollectionsTab.tsx
 #: src/features/help/pages.tsx
 msgid "New collection"
 msgstr "אוסף חדש"
-
-#: src/features/help/pages.tsx
-msgid "New collection ({colKey})"
-msgstr "אוסף חדש ({colKey})"
 
 #: src/features/help/pages.tsx
 msgid "New help center for {product}"
@@ -678,8 +641,8 @@ msgid "No article was read in this period."
 msgstr "לא נקרא אף מאמר בתקופה הזו."
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No articles yet. Write the first answer your customers keep asking for."
-msgstr "עדיין אין מאמרים. כתבו את התשובה הראשונה שהלקוחות שלכם שואלים שוב ושוב."
+msgid "No articles yet"
+msgstr "אין עדיין מאמרים"
 
 #: src/features/help/ArticleEditor.tsx
 #: src/features/help/ArticlesTab.tsx
@@ -688,12 +651,12 @@ msgid "No collection"
 msgstr "בלי אוסף"
 
 #: src/features/help/CollectionsTab.tsx
-msgid "No collections yet. Articles can stay without one."
-msgstr "עדיין אין אוספים. מאמרים יכולים להישאר בלי אוסף."
+msgid "No collections yet"
+msgstr "אין עדיין אוספים"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "No drafts. Everything written is published."
-msgstr "אין טיוטות. כל מה שנכתב פורסם."
+msgid "No drafts."
+msgstr "אין טיוטות."
 
 #: src/features/help/Revisions.tsx
 msgid "No earlier versions yet."
@@ -761,11 +724,6 @@ msgstr "רק בעלים ומנהלים יכולים לעשות זאת."
 msgid "Only owners and admins can use a Zendesk migration."
 msgstr "Only owners and admins can use a Zendesk migration."
 
-#: src/features/help/ArticlesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "פתיחה"
-
 #: src/features/help/ImportCard.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
@@ -779,8 +737,8 @@ msgid "Original in {language}"
 msgstr "מקור ב{language}"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Original text ({alt} C)"
-msgstr "הטקסט המקורי ({alt} C)"
+msgid "Original text"
+msgstr "טקסט מקורי"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -824,14 +782,6 @@ msgstr "תקע"
 msgid "Preview"
 msgstr "תצוגה מקדימה"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Preview ({alt} P)"
-msgstr "תצוגה מקדימה ({alt} P)"
-
-#: src/features/help/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "תצוגה מקדימה ({previewKey})"
-
 #. placeholder {0}: center.name
 #: src/features/help/pages.tsx
 msgid "Preview of {0}"
@@ -852,12 +802,6 @@ msgid "Publish"
 msgstr "פרסום"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/pages.tsx
-msgid "Publish ({publishKey})"
-msgstr "פרסום ({publishKey})"
-
-#: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ImportCard.tsx
 #: src/features/help/pages.tsx
 #: src/features/help/Revisions.tsx
@@ -908,10 +852,6 @@ msgstr "תוצאות שנפתחו"
 msgid "Revisions"
 msgstr "גרסאות"
 
-#: src/features/help/ArticleEditor.tsx
-msgid "Revisions ({alt} H)"
-msgstr "גרסאות ({alt} H)"
-
 #: src/features/help/ImportCard.tsx
 msgid "Rewriting links between articles"
 msgstr "Rewriting links between articles"
@@ -939,20 +879,16 @@ msgid "Saved"
 msgstr "נשמר"
 
 #: src/features/help/ArticleEditor.tsx
+msgid "Saving"
+msgstr "שומר"
+
+#: src/features/help/ArticleEditor.tsx
 msgid "Saving…"
 msgstr "שומר…"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "search"
-msgstr "חיפוש"
 
 #: src/features/help/pages.tsx
 msgid "Search articles…"
 msgstr "חיפוש במאמרים…"
-
-#: src/features/help/pages.tsx
-msgid "Search gaps"
-msgstr "פערים בחיפוש"
 
 #: src/features/help/pages.tsx
 msgid "Search titles"
@@ -962,11 +898,6 @@ msgstr "חיפוש בכותרות"
 msgid "Search words"
 msgstr "מילות חיפוש"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Searched for, found nothing"
-msgstr "חיפשו ולא נמצא כלום"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Searches"
 msgstr "חיפושים"
@@ -976,8 +907,8 @@ msgid "Searches with no result"
 msgstr "חיפושים ללא תוצאה"
 
 #: src/features/help/ArticlesTab.tsx
-msgid "select"
-msgstr "בחירה"
+msgid "Select all"
+msgstr "בחירת הכול"
 
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
@@ -987,7 +918,6 @@ msgstr "נשלחו"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
-#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "הגדרות"
@@ -1020,10 +950,6 @@ msgstr "מוצג מתחת לשם בדף הבית."
 msgid "Shown when an article has no translation in the visitor’s language."
 msgstr "מוצג כשלמאמר אין תרגום בשפת המבקר."
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Site"
-msgstr "אתר"
-
 #: src/features/help/SettingsTab.tsx
 msgid "Site link"
 msgstr "קישור לאתר"
@@ -1052,17 +978,19 @@ msgstr "Start import"
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "התחילו בכותרת. את הטקסט תכתבו אחר כך, והוא נשאר טיוטה עד שיפורסם."
 
+#: src/features/help/ArticleEditor.tsx
 #: src/features/help/ImportCard.tsx
 msgid "State"
 msgstr "State"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft"
-msgstr "שליחת טיוטה"
+#: src/features/help/pages.tsx
+msgid "Status"
+msgstr "סטטוס"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Submit draft ({publishKey})"
-msgstr "שליחת טיוטה ({publishKey})"
+msgid "Submit draft"
+msgstr "שליחת טיוטה"
 
 #: src/features/help/ArticleEditor.tsx
 msgid "Suggest on pages"
@@ -1176,10 +1104,6 @@ msgstr "הקלידו מילה לחיפוש."
 msgid "Unpublish"
 msgstr "ביטול פרסום"
 
-#: src/features/help/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ביטול פרסום ({publishKey})"
-
 #: src/features/help/Bulk.tsx
 msgid "Unpublish the selected translations?"
 msgstr "לבטל את הפרסום של התרגומים שנבחרו?"
@@ -1193,8 +1117,6 @@ msgid "Unpublish this translation?"
 msgstr "לבטל את הפרסום של התרגום הזה?"
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
-#: src/features/help/pages.tsx
 msgid "Unpublished"
 msgstr "לא פורסם"
 
@@ -1205,6 +1127,10 @@ msgstr "שינויים שלא פורסמו"
 #: src/features/help/ArticleEditor.tsx
 msgid "Unsaved changes"
 msgstr "שינויים שלא נשמרו"
+
+#: src/features/help/ArticleEditor.tsx
+msgid "Untitled article"
+msgstr "מאמר ללא כותרת"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Use 3 to 48 letters, numbers and inner hyphens."
@@ -1230,18 +1156,9 @@ msgstr "צפייה"
 msgid "View site"
 msgstr "הצגת האתר"
 
-#: src/features/help/pages.tsx
-msgid "View site ({openKey})"
-msgstr "הצגת האתר ({openKey})"
-
-#: src/features/help/ArticlesTab.tsx
 #: src/features/help/ReportTab.tsx
 msgid "Views"
 msgstr "צפיות"
-
-#: src/features/help/ArticlesTab.tsx
-msgid "Visibility"
-msgstr "חשיפה"
 
 #: src/features/help/CenterBar.tsx
 msgid "Visitors can no longer open it and the chat widget stops suggesting its articles. Your articles stay as they are."
@@ -1260,13 +1177,17 @@ msgid "Words visitors typed that found nothing. A new article for each is the fa
 msgstr "מילים שמבקרים הקלידו ולא מצאו כלום. מאמר חדש לכל אחת הוא התיקון המהיר ביותר."
 
 #: src/features/help/ArticleEditor.tsx
-#: src/features/help/ArticlesTab.tsx
+#: src/features/help/ReportTab.tsx
 msgid "Write"
 msgstr "כתיבה"
 
 #: src/features/help/ArticleEditor.tsx
-msgid "Write the answer in Markdown…"
-msgstr "כתבו את התשובה ב-Markdown…"
+msgid "Write the article in Markdown…"
+msgstr "כתבו את המאמר ב-Markdown…"
+
+#: src/features/help/ArticlesTab.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "כתבו את התשובה הראשונה לשאלה שהלקוחות שלכם שואלים שוב ושוב."
 
 #: src/features/help/ImportCard.tsx
 msgid "Writing articles and images"
@@ -1275,10 +1196,6 @@ msgstr "Writing articles and images"
 #: src/features/help/ImportCard.tsx
 msgid "Writing collections"
 msgstr "Writing collections"
-
-#: src/features/help/CenterBar.tsx
-msgid "Written here, shown on pages Yuva hosts, searched from the chat widget and the reply box. Documentation pages on your own site live under <0>Docs</0>."
-msgstr "נכתב כאן, מוצג בדפים ש-Yuva מארחת, ומחופש מווידג׳ט הצ׳אט ומתיבת התשובה. דפי התיעוד באתר שלכם נמצאים תחת <0>Docs</0>."
 
 #: src/features/help/SettingsTab.tsx
 msgid "Your product."

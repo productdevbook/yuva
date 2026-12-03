@@ -16,10 +16,6 @@ msgstr "{inboxName} ର କୌଣସି ୱେବ୍ ଚାଟ୍ ଚ୍ୟା�
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# ମତାମତ} other {# ମତାମତ}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {#ଟି ଆଇଡିଆ} other {#ଟି ଆଇଡିଆ}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} ଅନୁମୋଦନ ଅପେକ୍ଷାରେ"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "କୁକି ବିନା ସାର୍ବଜନୀନ ବୋର୍ଡର ପୃଷ୍ଠା ଦର୍ଶନ ଗଣେ।"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "ବୋର୍ଡ ତିଆରି କରନ୍ତୁ"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "ବୋର୍ଡ ତିଆରି କରନ୍ତୁ ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "ଆପଣ ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ କର�
 msgid "Feedback"
 msgstr "ମତାମତ"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "ପ୍ରେରକ"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "ଖୁସିର ଖବର: “{title}” ରିଲିଜ୍ ହୋଇଛି। ଏହା ମାଗିଥିବାରୁ ଧନ୍ୟବାଦ।"
@@ -203,10 +197,6 @@ msgstr "ଧାରଣା"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "ଧାରଣା ଆରମ୍ଭ ହେଲା"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "ଧାରଣା ଯାହା ଉପରେ ଆପଣଙ୍କ ଗ୍ରାହକ ଭୋଟ ଦିଅନ୍ତି, ତା ପଛର ମତାମତ ସହିତ"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "ବ୍ୟକ୍ତିଗତ କରନ୍ତୁ"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "ବ୍ୟକ୍ତିଗତ କରନ୍ତୁ ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "ସାର୍ବଜନୀନ କରନ୍ତୁ"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "ସାର୍ବଜନୀନ କରନ୍ତୁ ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "ନାମ"
 msgid "New idea"
 msgstr "ନୂଆ ଧାରଣା"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "ନୂଆ ଧାରଣା ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "ଏହି ମତାମତରୁ ନୂଆ ଧାରଣା"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୋର୍ଡ ସାର୍ବଜନୀନ ନୁହେଁ। ସେଟିଂସ୍‌ରେ ଗୋଟିଏକୁ ସାର୍ବଜନୀନ କରନ୍ତୁ।"
+msgid "No board yet"
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୋର୍ଡ ନାହିଁ"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "3 ରୁ 48 ଅକ୍ଷର, ଅଙ୍କ ଓ ଭିତରର ହାଇ�
 msgid "View board"
 msgstr "ବୋର୍ଡ ଦେଖନ୍ତୁ"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "ଦୃଶ୍ୟମାନତା"

@@ -41,10 +41,6 @@ msgstr "Desain dapat memuat paling banyak 200 blok."
 msgid "A design can hold one message block."
 msgstr "Satu desain hanya bisa memuat satu blok pesan."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Desain adalah tampilan email: mulai dari templat, lalu gunakan untuk siaran massal Anda."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Bidang tanpa nilai cadangan dapat meninggalkan celah, seperti “Halo ,”."
@@ -89,14 +85,9 @@ msgstr "Tersisa terjemahan untuk blok yang sudah tidak punya teks."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Satu versi disimpan paling sering setiap sepuluh menit saat Anda mengedit, saat Anda menyimpan manual, saat Anda memulihkan satu, dan saat simpanan orang lain menang dalam konflik. 50 terbaru tetap ada."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Tambah"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Tambah blok"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Tambahkan baris Anda sendiri di atas footer wajib"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Ditambahkan ke setiap email: nama hukum dan alamat pos Anda, alasan orang menerima email, serta tautan berhenti berlangganan dan preferensi."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Menambah blok dan mengubah tata letak dilakukan di desktop."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arsipkan"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Arsipkan desain yang dipilih ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Arsipkan desain yang dipilih (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Deskripsikan gambar ini untuk orang yang tidak dapat melihatnya, atau ta
 msgid "Description for screen readers"
 msgstr "Deskripsi untuk pembaca layar"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Desain"
@@ -487,10 +485,6 @@ msgstr "Alamat email"
 msgid "E-mail designs"
 msgstr "Desain email"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Tata letak email yang Anda gunakan ulang untuk siaran massal"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Mudah dibaca: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Peristiwa"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Semua jenis"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Setiap produk"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Asli ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Pemilik dan admin membuat desain email dan mengirim siaran massal."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Pemilik dan admin membuat desain email dan mengirim siaran massal. Pengarsipan tetap menyimpan versi."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Latar halaman"
@@ -1011,10 +1005,6 @@ msgstr "Tautan preferensi"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Pratinjau"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Pratinjau {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Teks sekunder"
 msgid "Section"
 msgstr "Bagian"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Pilih {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Pilih blok untuk mengubahnya. Pengaturan desain berlaku untuk seluruh email."
@@ -1160,6 +1154,10 @@ msgstr "Pilih blok untuk mengubahnya. Pengaturan desain berlaku untuk seluruh em
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Pilih blok untuk mengubahnya. Pengaturan ini berlaku untuk seluruh email."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Pilih semua"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Bentuk"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Tampilkan"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Tampilkan yang diarsipkan"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Tampilkan desain yang diarsipkan"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

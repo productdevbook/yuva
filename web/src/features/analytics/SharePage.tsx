@@ -2,11 +2,11 @@ import "@/features/analytics/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { ClockIcon, LinkIcon, LockIcon } from "lucide-react"
+import { ClockIcon, LockIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router"
 
-import { EmptyState, ErrorLine, Segmented, YuvaMark } from "@/components/common"
+import { ErrorLine, Segmented, YuvaMark } from "@/components/common"
 import { LanguageMenu } from "@/components/common/LanguageMenu"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -21,6 +21,7 @@ import { Realtime } from "@/features/analytics/Realtime"
 import { formatInZone, SHARE_VIEWS, useShareViewNames } from "@/features/analytics/Sharing"
 import { useViewSearch } from "@/features/analytics/state"
 import { api, ApiError, unwrap, type AnalyticsProperty, type AnalyticsShareView } from "@/lib/api"
+import { EmptyView } from "@/components/common/EmptyView"
 
 function asProperty(token: string, p: ShareScope["property"]): AnalyticsProperty {
   return {
@@ -68,23 +69,13 @@ function Frame({ children, footer }: { children: React.ReactNode; footer?: React
   )
 }
 
-function Message({
-  icon,
-  title,
-  children,
-}: {
-  icon: typeof LinkIcon
-  title: React.ReactNode
-  children?: React.ReactNode
-}) {
+function Message({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <Frame>
       <div className="flex justify-end px-4 pt-4 sm:px-6">
         <LanguageMenu />
       </div>
-      <EmptyState icon={icon} title={title}>
-        {children}
-      </EmptyState>
+      <EmptyView className="flex-1" title={title} text={children} />
     </Frame>
   )
 }
@@ -108,9 +99,9 @@ function Unlock({ token, again, onUnlocked }: { token: string; again: boolean; o
       <div className="flex justify-end px-4 pt-4 sm:px-6">
         <LanguageMenu />
       </div>
-      <main className="flex flex-1 items-start justify-center px-4 pt-[10vh] pb-10">
+      <main className="flex flex-1 items-start justify-center px-4 pt-vh-10 pb-10">
         <form
-          className="flex w-full max-w-[22rem] flex-col gap-4"
+          className="flex w-full max-w-88 flex-col gap-4"
           onSubmit={(e) => {
             e.preventDefault()
             if (password && !unlock.isPending) unlock.mutate()
@@ -142,17 +133,22 @@ function Unlock({ token, again, onUnlocked }: { token: string; again: boolean; o
             data-testid="share-unlock-password"
           />
           {err?.code === "wrong_password" ? (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               <Trans>That password is not right.</Trans>
             </p>
           ) : err?.status === 429 ? (
-            <p role="alert" className="text-body text-destructive">
+            <p role="alert" className="text-body text-bad">
               <Trans>Too many tries. Wait a minute and try again.</Trans>
             </p>
           ) : (
             <ErrorLine error={unlock.error} />
           )}
-          <Button type="submit" disabled={!password || unlock.isPending} data-testid="share-unlock-submit">
+          <Button
+            variant="ink"
+            type="submit"
+            disabled={!password || unlock.isPending}
+            data-testid="share-unlock-submit"
+          >
             <Trans>Open report</Trans>
           </Button>
         </form>
@@ -203,7 +199,7 @@ function SharedLayout({ scope, expiresAt }: { scope: ShareScope; expiresAt?: str
       </header>
       <main className="@container mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6">
         {views.length > 1 && (
-          <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 py-1">
+          <div className="-mx-1 max-w-bleed overflow-x-auto px-1 py-1">
             <Segmented
               value={current}
               onChange={(v) => navigate(`/share/${scope.token}${v === views[0] ? "" : `/${v}`}${search}`)}
@@ -288,19 +284,19 @@ export default function SharePage() {
     const err = page.error instanceof ApiError ? page.error : null
     if (err?.status === 404) {
       return (
-        <Message icon={LinkIcon} title={<Trans>This link is not available</Trans>}>
+        <Message title={<Trans>This link is not available</Trans>}>
           <Trans>It may have expired or been revoked. Ask the person who shared it for a new one.</Trans>
         </Message>
       )
     }
     return (
-      <Message icon={LinkIcon} title={<Trans>The report could not be loaded</Trans>}>
+      <Message title={<Trans>The report could not be loaded</Trans>}>
         {err?.status === 429 ? (
           <Trans>Too many requests from your network. Wait a minute and reload the page.</Trans>
         ) : (
           <ErrorLine error={page.error} />
         )}
-        <Button className="mt-3" variant="outline" onClick={() => void page.refetch()}>
+        <Button className="mt-3" variant="line" onClick={() => void page.refetch()}>
           <Trans>Try again</Trans>
         </Button>
       </Message>
@@ -320,7 +316,7 @@ export default function SharePage() {
   }
   const views = SHARE_VIEWS.filter((v) => scope.views.includes(v))
   if (views.length === 0) {
-    return <Message icon={LinkIcon} title={<Trans>This link is not available</Trans>} />
+    return <Message title={<Trans>This link is not available</Trans>} />
   }
   return (
     <ShareContext.Provider value={scope}>

@@ -30,8 +30,6 @@ import {
 export const STATUSES: ConversationStatus[] = ["open", "pending", "snoozed", "closed"]
 export const PRIORITIES: Priority[] = ["urgent", "high", "normal", "low"]
 export const ROLES: Role[] = ["owner", "admin", "agent"]
-export const CHANNEL_KINDS: ChannelKind[] = ["email", "chat", "app", "api"]
-export const MODES: InboxMode[] = ["async", "live"]
 export const WEEKDAYS: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 export const IDEA_STAGES: IdeaStage[] = ["ideas", "planned", "in_progress", "shipped", "closed"]
 export const PLATFORMS: AppPlatform[] = ["ios", "android"]

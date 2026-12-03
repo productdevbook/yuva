@@ -20,7 +20,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useDocsPages } from "@/features/docs/queries"
 import { conversationPage, pageLabel } from "@/features/docs/PageContext"
 import { threadLink } from "@/features/docs/discussions/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type Conversation, type DiscussionFromConversation, type Message } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -133,7 +133,7 @@ export function FromConversationDialog({
   const ready = titleOk && !!body.trim() && pageOk && !start.isPending
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid="discussion-dialog">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="discussion-dialog">
         <form
           className="flex flex-col gap-5"
           onSubmit={(e) => {
@@ -237,10 +237,10 @@ export function FromConversationDialog({
           </Field>
           <ErrorLine error={start.error} />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="plain" onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" disabled={!ready} data-testid="discussion-dialog-submit">
+            <Button variant="ink" type="submit" disabled={!ready} data-testid="discussion-dialog-submit">
               <Trans>Make it public</Trans>
             </Button>
           </DialogFooter>

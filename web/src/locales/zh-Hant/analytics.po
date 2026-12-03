@@ -245,6 +245,7 @@ msgstr "新增規則"
 msgid "Add a step"
 msgstr "新增步驟"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "新增網站"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "所有目標"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "所有網站和 App"
 
@@ -586,11 +588,6 @@ msgstr "轉換趨勢"
 msgid "Conversions per 100 visitors."
 msgstr "每 100 位訪客的轉化數。"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "你的網站和應用程式中不使用 Cookie 的訪客"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "請立即複製;之後不會再顯示。丟失的連結只能撤銷後重新建立。"
@@ -619,10 +616,6 @@ msgstr "統計為"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "國家和地區"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "國家和城市，不儲存任何地址。"
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "天數按屬性的時區計算。它們的總數將在去掉這些天之
 msgid "Days waiting to be summed up"
 msgstr "等待彙總的天數"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "刪除"
@@ -726,8 +722,16 @@ msgstr "刪除匯出"
 msgid "Delete funnel"
 msgstr "刪除漏斗"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "刪除漏斗"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "刪除目標"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "刪除目標"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "刪除屬性"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "刪除區隔「{0}」?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "刪除所選匯出 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "刪除所選漏斗（{0}）？"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "刪除所選漏斗 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "刪除所選目標（{0}）？"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "刪除所選目標 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "刪除所選連結（{0}）？"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "刪除所選連結 (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "編輯共享連結"
 msgid "Embed"
 msgstr "嵌入"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "嵌入"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "輸入隨連結給你的密碼。"
@@ -999,6 +1030,10 @@ msgstr "已過期"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "過期時間"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "{expires} 過期"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "主機"
 msgid "Host or app"
 msgstr "主機或應用程式"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "首次造訪後的幾週內有多少人回來。"
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "如何安裝"
@@ -1305,7 +1336,6 @@ msgstr "最近 7 天"
 msgid "Last 90 days"
 msgstr "最近 90 天"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "最近事件"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "即時"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "載入更多"
 
@@ -1432,10 +1460,6 @@ msgstr "每月上限"
 msgid "Months"
 msgstr "月"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "移動"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "下移"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "需要持久 ID:訪客透過它被關聯。"
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "從不"
+msgid "Never expires"
+msgstr "永不過期"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "僅限已同意"
 msgid "Only with prop"
 msgstr "僅限帶此屬性"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "開啟"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "開啟你網站上已放置程式碼片段的頁面。伺服器一儲存第一次頁面瀏覽,這裡就會變綠。帶有 Do Not Track 或 Global Privacy Control 的瀏覽器不會傳送任何內容,因此請換另一個來測試。"
@@ -1927,10 +1946,6 @@ msgstr "持久 ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "手機"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "手機、電腦、系統和瀏覽器。"
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "撤銷 {name}?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "撤銷所選連結"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "撤銷所選連結（{0}）？"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "已撤銷"
 
@@ -2223,10 +2247,6 @@ msgstr "在 {path} 滾動到 {pct}"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "滾動"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "搜尋、連結、行銷活動和應用程式商店。"
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "已註冊"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "網站和應用程式"
 
@@ -2437,6 +2458,14 @@ msgstr "連結會立即失效,但仍保留在列表中。"
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "連結會在 {timezone} 的這一天結束時失效。留空則保留到被撤銷為止。"
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "這些連結會立即失效並從列表中消失。"
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "這些連結會立即失效，但仍保留在列表中。"
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "該模組會新增一個用戶端外掛和 useYuvaAnalytics() 組合式函式。NUXT_PUBLIC_YUVA_ANALYTICS_KEY 可在執行時覆蓋金鑰。"
@@ -2465,13 +2494,17 @@ msgstr "該範圍超出了詳細記錄。"
 msgid "The report could not be loaded"
 msgstr "無法載入報告"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "指令碼、提醒、分享以及保留的內容。"
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "伺服器自己的資料庫"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "它們的目標會保留。"
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "它們的資料也會被刪除。此操作無法撤銷。"
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM 來源"
 msgid "UTM term"
 msgstr "UTM 關鍵詞"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "帶有 Do Not Track 或 Global Privacy Control 的訪客不會傳送任�
 msgid "Visits"
 msgstr "存取"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "算作成功的造訪和事件"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "只有一次頁面或螢幕瀏覽、沒有其他行為的存取。"
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "網站"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "網站或應用程式"
@@ -2820,10 +2849,6 @@ msgstr "周"
 msgid "What changed"
 msgstr "變化了什麼"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "人們在你的網站和應用程式中做了什麼。"
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "值得注意的地方"
@@ -2840,25 +2865,9 @@ msgstr "要匯出什麼"
 msgid "Where conversions come from"
 msgstr "轉化來自哪裡"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "人們在通往目標的路上在哪裡離開。"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "屬性的一天從何時開始和結束。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "人們造訪了哪些頁面，哪些頁面會引發問題"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "哪些造訪以向你的團隊提問結束。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "最近 30 分鐘內誰在這裡。"
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

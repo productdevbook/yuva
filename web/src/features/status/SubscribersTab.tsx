@@ -1,18 +1,19 @@
 import { Trans } from "@lingui/react/macro"
-import { UsersIcon } from "lucide-react"
 import { Link } from "react-router"
 
-import { EmptyState, ErrorLine } from "@/components/common"
+import { ErrorLine } from "@/components/common"
 import { ExportButtons } from "@/components/common/ExportButtons"
-import { Skeleton } from "@/components/ui/skeleton"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Tiles } from "@/features/broadcasts/ListPage"
 import { useList } from "@/features/broadcasts/queries"
 import { Subscribers } from "@/features/broadcasts/Subscribers"
-import { Card, Section } from "@/features/settings/ui"
+import { Card, Section } from "@/components/common/FormParts"
 import { statusLink } from "@/features/status/queries"
 import { api, type StatusPage } from "@/lib/api"
 import { saveDownload } from "@/lib/download"
 import { useSession } from "@/lib/session"
+import { EmptyView } from "@/components/common/EmptyView"
+import { Button } from "@/components/ui/button"
 
 export function SubscribersTab({ page }: { page: StatusPage }) {
   const { canManage } = useSession()
@@ -20,20 +21,25 @@ export function SubscribersTab({ page }: { page: StatusPage }) {
   const list = useList(listId)
   if (!listId) {
     return (
-      <EmptyState icon={UsersIcon} title={<Trans>No e-mail subscribers yet</Trans>}>
-        <Trans>Turn on e-mail subscribers in the page settings to let visitors subscribe to notices.</Trans>
-        {canManage && (
-          <Link
-            to={statusLink(page.id, "settings")}
-            className="mt-2 block text-brand underline-offset-4 hover:underline"
-          >
-            <Trans>Open the page settings</Trans>
-          </Link>
-        )}
-      </EmptyState>
+      <EmptyView
+        title={<Trans>No e-mail subscribers yet</Trans>}
+        text={<Trans>Turn on e-mail subscribers in the page settings to let visitors subscribe to notices.</Trans>}
+        action={
+          canManage && (
+            <Button variant="line" size="bar" render={<Link to={statusLink(page.id, "settings")} />}>
+              <Trans>Open the page settings</Trans>
+            </Button>
+          )
+        }
+      />
     )
   }
-  if (list.isPending) return <Skeleton className="h-40 w-full rounded-2xl" />
+  if (list.isPending)
+    return (
+      <div aria-busy>
+        <ListSkeleton rows={4} />
+      </div>
+    )
   const l = list.data
   if (!l) return <ErrorLine error={list.error} />
   return (

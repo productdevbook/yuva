@@ -39,7 +39,7 @@ export function chosenScopes(draft: ApiKeyDraft, isOwner: boolean): ApiKeyScope[
   )
 }
 
-export type ApiKeyDone = {
+type ApiKeyDone = {
   name: string
   bot: string
   inboxNames: string[]

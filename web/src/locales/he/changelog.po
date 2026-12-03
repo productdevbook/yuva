@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {רשומה אחת} two {{shownCount} רשומות} other {{shownCount} רשומות}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} מתוך {total} רשומות פורסמו"
@@ -41,7 +36,6 @@ msgstr "סוף הכתובת"
 msgid "Agents may publish"
 msgstr "נציגים יכולים לפרסם"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "כל התוויות"
@@ -58,7 +52,7 @@ msgstr "נכס אנליטיקס"
 msgid "Another changelog already uses this address, now or before."
 msgstr "יומן שינויים אחר משתמש בכתובת הזו, עכשיו או בעבר."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "כל מצב"
 
@@ -90,16 +84,11 @@ msgstr "יומן שינויים"
 msgid "Changelogs"
 msgstr "יומני שינויים"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "יומני שינויים ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "בחירת תמונה"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "נקה מסננים"
 
@@ -112,11 +101,6 @@ msgstr "סופר צפיות בדפי יומן השינויים בלי עוגיו
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "יצירת יומן שינויים"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "יצירת יומן שינויים ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "מוחק את יומן השינויים עם הרשומות והתרגו
 msgid "Description"
 msgstr "תיאור"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "פרטים"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "טיוטה"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "טיוטות"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "לכל מוצר יש יומן שינויים. בעלים ומנהלים יוצרים ומפרסמים אותו."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "רשומות"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "רשומות ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "תוקן"
 msgid "How it looks"
 msgstr "איך זה נראה"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "איך זה נראה ב-{0}"
+msgid "How it looks in {name}"
+msgstr "איך זה נראה ב-{name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "הטיוטה שלה נמחקת. שאר השפות נשארות."
 msgid "Keep mine"
 msgstr "שמירת שלי"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "תווית"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "תוויות"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "שפה"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "שפות"
@@ -293,9 +270,9 @@ msgstr "סמן כמעודכן"
 msgid "More"
 msgstr "עוד"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "מעבר"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "עוד עבור {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "חדש"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "פוסט חדש"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "פוסט חדש"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "פוסט חדש ({newKey})"
+msgid "No changelog yet"
+msgstr "אין עדיין יומן שינויים"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "כבוי: סוכנים כותבים טיוטות ומגישים אותן
 msgid "Only owners and admins can do this."
 msgstr "רק בעלים ומנהלים יכולים לעשות זאת."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "פתיחה"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "מקורי"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "תמונה"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "תצוגה מקדימה"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "תצוגה מקדימה ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "תצוגה מקדימה ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "פרסום"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "פרסום ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "מפורסם"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "הפרסום המתוזמן נכשל."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "הערות גרסה המוצגות במוצרים שלך ובאינטרנט"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "חיפוש ברשומות…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "בחירה"
+msgid "Select all"
+msgstr "בחירת הכול"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "שליחה דרך"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "הגדרות"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "הגדרות ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "מישהו שמר את התרגום הזה בזמן שערכתם אות�
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "התחילו בכותרת. את הטקסט תכתבו אחר כך, והוא נשאר טיוטה עד שיפורסם."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "מצב"
@@ -680,10 +636,6 @@ msgstr "נסה שוב"
 msgid "Unpublish"
 msgstr "ביטול פרסום"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "ביטול פרסום ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "לבטל את הפרסום של הרשומה הזו?"
@@ -709,7 +661,10 @@ msgstr "שינויים שלא נשמרו"
 msgid "Unschedule"
 msgstr "ביטול תזמון"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "רשומה ללא כותרת"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "תצוגה"
 msgid "View changelog"
 msgstr "הצגת יומן השינויים"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "מה חדש"
 

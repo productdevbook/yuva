@@ -1,62 +1,61 @@
-import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowLeftRightIcon, ChevronDownIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Link, useNavigate, useSearchParams } from "react-router"
+import { ArrowLeftRightIcon, ContactIcon, UsersIcon } from "lucide-react"
+import { useCallback, useMemo, useRef, useState } from "react"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 
-import { ContactAvatar, Dot, ErrorLine, InfoColumn, Kbd, PageLayout, PageTop, toast } from "@/components/common"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
-import {
-  filterButton,
-  filterButtonOn,
-  FilterMenu,
-  FilterRow,
-  KeyHints,
-  ListBox,
-  ListBoxEmpty,
-  ListBoxSkeleton,
-  PageTitle,
-  RowCheckbox,
-} from "@/components/common/ListBox"
+import { useShell } from "@/app/shell"
+import { ContactAvatar, ErrorLine, toast } from "@/components/common"
+import { autoOpen } from "@/components/common/autoOpen"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { EmptyView } from "@/components/common/EmptyView"
+import { FormPage } from "@/components/common/FormPage"
+import { ListDetail } from "@/components/common/ListDetail"
+import { ListPager } from "@/components/common/ListPager"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { PreviewBar } from "@/components/common/PreviewBar"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { ToneChip } from "@/components/common/ToneChip"
+import { PropertiesPanel, useDetailsPanel } from "@/components/common/PropertiesPanel"
 import { SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { useErrorText } from "@/components/common/text"
-import { Badge } from "@/components/ui/badge"
+import { formatDateTime, formatShort, useErrorText } from "@/components/common/text"
+import { DisplayMenu, useDisplay } from "@/components/shell/DisplayMenu"
+import { FilterButton, FilterChips, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { InlineSearch } from "@/components/shell/InlineSearch"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { ViewTabs, type ViewTab } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Switch } from "@/components/ui/switch"
 import { ContactBulkBar } from "@/features/contact/ContactBulk"
 import { ContactDetail, ContactInfo } from "@/features/contact/ContactDetail"
 import { MergeContactDialog } from "@/features/contact/MergeContactDialog"
-import { useContactDirectory, useCreateContact, type DirectoryFilter } from "@/features/contact/queries"
+import { useContact, useContactDirectory, useCreateContact, type DirectoryFilter } from "@/features/contact/queries"
 import { contactName } from "@/features/contact/Section"
+import { ListMenu } from "@/features/inbox/ChatList"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { Ago } from "@/features/inbox/PageFrame"
+import { useListCursor } from "@/features/inbox/listCursor"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useIsPhone } from "@/hooks/use-media-query"
 import { useSelection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
-export const PEOPLE_VIEWS = ["all", "customers", "visitors", "recent", "duplicates"] as const
-export type PeopleView = (typeof PEOPLE_VIEWS)[number]
+const PEOPLE_VIEWS = ["all", "customers", "visitors", "recent", "duplicates"] as const
+type PeopleView = (typeof PEOPLE_VIEWS)[number]
 
-export function viewOf(params: URLSearchParams): PeopleView {
+function viewOf(params: URLSearchParams): PeopleView {
   const v = params.get("tab")
   return PEOPLE_VIEWS.find((x) => x === v) ?? "all"
 }
 
-export function usePeopleViewNames(): Record<PeopleView, string> {
+function usePeopleViewNames(): Record<PeopleView, string> {
   const { t } = useLingui()
   return {
     all: t`All people`,
@@ -74,7 +73,7 @@ function attr(c: Contact, key: string) {
   return typeof v === "string" && v.trim() ? v.trim() : undefined
 }
 
-export function countryOf(c: Contact, locale: string) {
+function countryOf(c: Contact, locale: string) {
   const own = attr(c, "country")
   if (own) return own
   const region = c.locale?.split(/[-_]/)[1]
@@ -133,7 +132,7 @@ function usePeopleScope() {
   return { chosen, inboxId: chosen || global, global }
 }
 
-export function useDuplicatePairs(dismissed: string[] = readDismissed()) {
+function useDuplicatePairs(dismissed: string[] = readDismissed()) {
   const { inboxId } = usePeopleScope()
   const everyone = useContactDirectory("", {}, inboxId, "last_seen")
   const all = useMemo(() => everyone.data?.pages.flatMap((p) => p.items) ?? [], [everyone.data])
@@ -141,46 +140,45 @@ export function useDuplicatePairs(dismissed: string[] = readDismissed()) {
   return { everyone, pairs, complete: !!everyone.data && !everyone.hasNextPage }
 }
 
-function Tag({ tone, children }: { tone: "danger" | "warn"; children: React.ReactNode }) {
-  return (
-    <Badge
-      variant="secondary"
-      className={cn(
-        "h-5 rounded-md px-[7px] text-[11px] font-semibold",
-        tone === "danger" ? "bg-destructive/10 text-destructive" : "bg-warning/10 text-warning"
-      )}
-    >
-      {children}
-    </Badge>
-  )
+const PANEL_KEY = "people-panel"
+
+function usePanel() {
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem(PANEL_KEY) !== "closed"
+    } catch {
+      return true
+    }
+  })
+  const set = useCallback((v: boolean) => {
+    setOpen(v)
+    try {
+      localStorage.setItem(PANEL_KEY, v ? "open" : "closed")
+    } catch {
+      // Storage can be blocked; the panel then stays as chosen for this page only.
+    }
+  }, [])
+  return [open, set] as const
 }
 
-const head = "h-9 px-3 text-start text-caption font-medium text-muted-foreground"
-const cell = "px-3 py-2.5 text-body"
-const hideCompany = "@max-3xl/list:hidden"
-const hidePlan = "@max-2xl/list:hidden"
-const hideProducts = "@max-5xl/list:hidden"
-const hideCount = "@max-md/list:hidden"
-
-function Row({
+function ContactRow({
   c,
+  to,
+  current,
   cursor,
   checked,
   selecting,
-  check,
-  to,
-  onOpen,
+  onToggle,
 }: {
   c: Contact
+  to: string
+  current: boolean
   cursor: boolean
   checked: boolean
   selecting: boolean
-  check?: (range: boolean) => void
-  to: string
-  onOpen: () => void
+  onToggle?: (range: boolean) => void
 }) {
-  const { t } = useLingui()
-  const inboxes = useInboxes().data
+  const { t, i18n } = useLingui()
   const name = contactName(c, t`Unnamed contact`)
   const sub = c.emails[0] && c.emails[0] !== name ? c.emails[0] : (c.external_ids[0]?.external_id ?? "")
   const seen = c.activity?.last_seen_at
@@ -188,92 +186,56 @@ function Row({
   const count = c.activity?.conversations ?? 0
   const company = attr(c, "company")
   const plan = attr(c, "plan")
+  const n = count
+  const conversations = n === 1 ? t`1 conversation` : t`${n} conversations`
   return (
-    <TableRow
-      onClick={(e) => {
-        if (check && (e.shiftKey || selecting)) check(e.shiftKey)
-        else onOpen()
-      }}
-      className={cn(
-        "cursor-pointer border-line-soft hover:bg-subtle",
-        cursor && "bg-subtle [&>td:first-child]:shadow-[inset_2px_0_0_var(--brand)]",
-        checked && "bg-brand-wash hover:bg-brand-wash"
-      )}
-      data-testid="contact-row"
-      data-checked={checked || undefined}
-    >
-      {check && (
-        <TableCell className="w-10 py-2.5 ps-3 pe-0" onClick={(e) => e.stopPropagation()}>
-          <RowCheckbox checked={checked} name={name} onToggle={check} className="mt-0" />
-        </TableCell>
-      )}
-      <TableCell className={cn(cell, "min-w-0 overflow-hidden", !check && "ps-4")}>
-        <Link
-          to={to}
-          onClick={(e) => {
-            e.stopPropagation()
-            if (check && (e.shiftKey || selecting)) {
-              e.preventDefault()
-              check(e.shiftKey)
-            } else onOpen()
-          }}
-          className="flex min-w-0 items-center gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          data-testid="contact-open"
-        >
-          <ContactAvatar id={c.id} name={name} className="size-7 shrink-0 text-[11px] font-semibold" />
-          <span className="flex min-w-0 flex-col leading-5">
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="truncate font-medium text-foreground">{name}</span>
-              {c.blocked && (
-                <Tag tone="danger">
-                  <Trans>Blocked</Trans>
-                </Tag>
-              )}
-              {c.undeliverable.length > 0 && (
-                <Tag tone="warn">
-                  <Trans>Undeliverable</Trans>
-                </Tag>
-              )}
-            </span>
-            <span className="truncate text-small text-muted-foreground">{sub || <Trans>Visitor</Trans>}</span>
-          </span>
-        </Link>
-      </TableCell>
-      <TableCell className={cn(cell, hideCompany, "truncate text-fg2")}>{company ?? "–"}</TableCell>
-      <TableCell className={cn(cell, hidePlan, "text-fg2")}>
-        {plan ? (
-          <Badge variant="secondary" className="max-w-full truncate rounded-md font-normal">
-            {plan}
-          </Badge>
-        ) : (
-          <span className="text-muted-foreground">–</span>
-        )}
-      </TableCell>
-      <TableCell className={cn(cell, hideProducts)}>
-        <span className="flex min-w-0 items-center gap-2 overflow-hidden">
-          {c.inboxes.slice(0, 2).map((i) => (
-            <span key={i.id} className="inline-flex min-w-0 items-center gap-1.5 text-small text-muted-foreground">
-              <Dot color={inboxes?.find((x) => x.id === i.id)?.branding.color} className="size-[7px] rounded-full" />
-              <span className="truncate">{i.name}</span>
-            </span>
-          ))}
-          {c.inboxes.length > 2 && <span className="text-small text-faint">+{c.inboxes.length - 2}</span>}
-        </span>
-      </TableCell>
-      <TableCell className={cn(cell, "text-small text-muted-foreground tabular-nums")}>
-        {seen ? <Ago iso={seen} /> : "–"}
-      </TableCell>
-      <TableCell className={cn(cell, hideCount, "pe-4 text-end tabular-nums")}>
-        <span className="inline-flex items-center gap-1.5">
-          <span className={count ? "text-fg2" : "text-muted-foreground"}>{count}</span>
+    <ListRow
+      variant="queue"
+      to={to}
+      rowId={c.id}
+      current={current}
+      cursor={cursor}
+      check={onToggle && { checked, selecting, name, onToggle }}
+      testId="contact-row"
+      icon={<ContactAvatar id={c.id} name={name} className="size-6.5 text-caption font-semibold" />}
+      sender={<span data-testid="contact-open">{name}</span>}
+      title={company ?? (sub || <Trans>Visitor</Trans>)}
+      labels={
+        (c.blocked || c.undeliverable.length > 0 || plan) && (
+          <>
+            {c.blocked && (
+              <ToneChip tone="bad">
+                <Trans>Blocked</Trans>
+              </ToneChip>
+            )}
+            {c.undeliverable.length > 0 && (
+              <ToneChip tone="warn">
+                <Trans>Undeliverable</Trans>
+              </ToneChip>
+            )}
+            {plan && <ToneChip tone="raise">{plan}</ToneChip>}
+          </>
+        )
+      }
+      secondary={
+        <>
+          {conversations}
           {open > 0 && (
-            <Badge className="h-[18px] min-w-[18px] rounded-full bg-brand px-1.5 text-[11px] text-white">
-              {plural(open, { one: "# open", other: "# open" })}
-            </Badge>
+            <span className="text-brand" data-testid="contact-open-count">
+              {" · "}
+              {t`${open} open`}
+            </span>
           )}
-        </span>
-      </TableCell>
-    </TableRow>
+        </>
+      }
+      date={
+        seen && (
+          <time dateTime={seen} title={formatDateTime(seen, i18n.locale)}>
+            {formatShort(seen, i18n.locale)}
+          </time>
+        )
+      }
+    />
   )
 }
 
@@ -282,11 +244,12 @@ function Side({ c }: { c: Contact }) {
   const name = contactName(c, t`Unnamed contact`)
   const products = c.inboxes.map((i) => i.name).join(", ")
   const n = c.activity?.conversations ?? 0
+  const { search } = useLocation()
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
-      <ContactAvatar id={c.id} name={name} className="size-[34px] shrink-0 text-caption font-semibold" />
-      <span className="flex min-w-0 flex-col leading-[1.35]">
-        <Link to={`/contacts/${c.id}`} className="truncate text-body font-semibold hover:underline">
+      <ContactAvatar id={c.id} name={name} className="size-8.5 shrink-0 text-caption font-semibold" />
+      <span className="flex min-w-0 flex-col leading-snug">
+        <Link to={`/contacts/${c.id}${search}`} className="truncate text-body font-semibold hover:underline">
           {name}
         </Link>
         <span className="truncate text-caption text-muted-foreground">{c.emails[0] ?? <Trans>no e-mail</Trans>}</span>
@@ -304,12 +267,8 @@ function PairRow({ pair, onDismiss }: { pair: Pair; onDismiss: () => void }) {
   const [merging, setMerging] = useState(false)
   const shared = pair.inbox
   return (
-    <div
-      data-row
-      className="@container/pair flex flex-col gap-3 border-line-soft px-4 py-3.5"
-      data-testid="duplicate-pair"
-    >
-      <div className="grid grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] items-center gap-3 @max-md/pair:grid-cols-1">
+    <div data-row className="@container/pair flex flex-col gap-3 px-4 py-3.5 phone:px-3" data-testid="duplicate-pair">
+      <div className="grid grid-cols-pair items-center gap-3 @max-md/pair:grid-cols-1">
         <Side c={pair.a} />
         <ArrowLeftRightIcon className="mx-auto size-4 text-faint @max-md/pair:hidden" aria-hidden />
         <Side c={pair.b} />
@@ -318,11 +277,11 @@ function PairRow({ pair, onDismiss }: { pair: Pair; onDismiss: () => void }) {
         <p className="m-0 me-auto text-caption text-muted-foreground">
           {shared ? <Trans>Same name, both wrote to {shared}.</Trans> : <Trans>Same name.</Trans>}
         </p>
-        <Button variant="outline" size="sm" onClick={onDismiss} data-testid="duplicate-dismiss">
+        <Button variant="outline" size="bar" onClick={onDismiss} data-testid="duplicate-dismiss">
           <Trans>Not the same</Trans>
         </Button>
         {canManage && (
-          <Button size="sm" onClick={() => setMerging(true)} data-testid="duplicate-merge">
+          <Button size="bar" onClick={() => setMerging(true)} data-testid="duplicate-merge">
             <Trans>Merge…</Trans>
           </Button>
         )}
@@ -341,7 +300,8 @@ function AddContactForm({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Add contact</Trans>}
       description={<Trans>Someone who has not written yet. You can start a conversation with them next.</Trans>}
       submit={<Trans>Add contact</Trans>}
@@ -361,51 +321,53 @@ function AddContactForm({ onClose }: { onClose: () => void }) {
           }
         )
       }
+      className="mx-3 mt-3 phone:mx-3"
       testId="add-contact"
     >
-      <FormGrid>
-        <Field>
-          <FieldLabel htmlFor="add-contact-name">
-            <Trans>Name</Trans>
-          </FieldLabel>
-          <Input
-            id="add-contact-name"
-            value={name}
-            autoFocus
-            onChange={(e) => setName(e.target.value)}
-            maxLength={200}
-            className="h-9"
-          />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="add-contact-email">
-            <Trans>E-mail</Trans>
-          </FieldLabel>
-          <Input
-            id="add-contact-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="h-9"
-          />
-        </Field>
-      </FormGrid>
-    </FormCard>
+      <Field>
+        <FieldLabel htmlFor="add-contact-name">
+          <Trans>Name</Trans>
+        </FieldLabel>
+        <Input id="add-contact-name" value={name} autoFocus onChange={(e) => setName(e.target.value)} maxLength={200} />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="add-contact-email">
+          <Trans>E-mail</Trans>
+        </FieldLabel>
+        <Input id="add-contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </Field>
+    </FormPage>
   )
 }
 
-let listY = 0
+function useViewTabs(complete: boolean, duplicates: number): ViewTab[] {
+  const [params] = useSearchParams()
+  const names = usePeopleViewNames()
+  return PEOPLE_VIEWS.map((v) => {
+    const next = new URLSearchParams(params)
+    if (v === "all") next.delete("tab")
+    else next.set("tab", v)
+    const search = next.toString()
+    return {
+      key: v,
+      label: names[v],
+      to: { pathname: "/contacts", search: search ? `?${search}` : "" },
+      count: v === "duplicates" && complete ? duplicates : undefined,
+      testId: v === "all" ? "people-all" : `people-${v}`,
+    }
+  })
+}
 
 export function ContactsPage({ contactId }: { contactId?: string }) {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const navigate = useNavigate()
+  const phone = useIsPhone()
   const [params, setParams] = useSearchParams()
   const view = viewOf(params)
   const names = usePeopleViewNames()
   const inboxes = useInboxes().data
   const { chosen, inboxId, global } = usePeopleScope()
-  const product = inboxes?.find((i) => i.id === inboxId)?.name
   const q = params.get("q") ?? ""
   const plan = params.get("plan") ?? ""
   const country = params.get("country") ?? ""
@@ -417,7 +379,18 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
     kind: view === "customers" ? "known" : view === "visitors" ? "visitor" : undefined,
     open: openOnly,
   }
-  const directory = useContactDirectory(query, filter, inboxId, view === "recent" ? "last_seen" : "created")
+  const [display, setDisplay] = useDisplay("contacts", {
+    grouping: "none",
+    ordering: "created",
+    shown: [],
+    emptyGroups: false,
+  })
+  const directory = useContactDirectory(
+    query,
+    filter,
+    inboxId,
+    view === "recent" || display.ordering === "last_seen" ? "last_seen" : "created"
+  )
   const loaded = useMemo(() => directory.data?.pages.flatMap((p) => p.items) ?? [], [directory.data])
   const plans = useMemo(
     () => [...new Set(loaded.map((c) => attr(c, "plan")).filter((x): x is string => !!x))].sort(),
@@ -439,30 +412,39 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
     [loaded, plan, country, blockedOnly, undeliverableOnly, i18n.locale]
   )
   const [dismissed, setDismissed] = useState(readDismissed)
-  const { everyone, pairs } = useDuplicatePairs(dismissed)
-  const [cursor, setCursor] = useState(-1)
+  const { everyone, pairs, complete } = useDuplicatePairs(dismissed)
   const [adding, setAdding] = useState(false)
+  const [filterOpen, setFilterOpen] = useState(false)
+  const { wide, open: panel, set: setPanel } = useDetailsPanel(contactId, usePanel())
   const selection = useSelection(
     items.map((c) => c.id),
     `${view}|${query}|${inboxId}|${plan}|${country}|${openOnly}|${blockedOnly}|${undeliverableOnly}`
   )
-  const list = useRef<HTMLDivElement>(null)
+  const selecting = selection.selecting || selection.count > 0
+  const scroller = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const suffix = params.toString() ? `?${params.toString()}` : ""
   const anyFilter = !!(q || chosen || plan || country || openOnly || blockedOnly || undeliverableOnly)
-  const fmt = new Intl.NumberFormat(i18n.locale)
-  const shown = `${fmt.format(items.length)}${directory.hasNextPage ? "+" : ""}`
   const viewName = names[view]
   const pair = contactId ? pairs.find((p) => p.a.id === contactId || p.b.id === contactId) : undefined
   const listPath = `/contacts${suffix}`
-
-  useLayoutEffect(() => {
-    window.scrollTo({ top: contactId ? 0 : listY })
-  }, [contactId])
-  const open = (id: string) => {
-    listY = window.scrollY
-    navigate(`/contacts/${id}${suffix}`)
-  }
+  const contact = useContact(contactId).data
+  const tabs = useViewTabs(complete, pairs.length)
+  const duplicatesView = view === "duplicates"
+  const linkTo = (id: string) => `/contacts/${id}${suffix}`
+  const open = (id: string) => navigate(linkTo(id))
+  const openFirst = useCallback((id: string) => navigate(`/contacts/${id}${suffix}`, autoOpen), [navigate, suffix])
+  const { openShortcuts } = useShell()
+  const browsing = !contactId
+  const { cursorId, setCursorId, moveCursor, openCursor, step } = useListCursor(
+    items,
+    contactId ?? null,
+    open,
+    !duplicatesView,
+    scroller,
+    browsing,
+    browsing
+  )
 
   const set = (key: string, value: string) =>
     setParams(
@@ -495,371 +477,403 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
   }
 
   useHotkeys(
-    contactId
-      ? { Escape: () => navigate(listPath) }
-      : view === "duplicates"
+    {
+      ...(contactId && phone && selection.count === 0 ? { Escape: () => navigate(listPath) } : {}),
+      ...(duplicatesView
         ? {}
         : {
-            [SHORTCUTS.next]: () => setCursor((i) => Math.min(items.length - 1, i + 1)),
-            [SHORTCUTS.previous]: () => setCursor((i) => Math.max(0, i - 1)),
-            ArrowDown: () => setCursor((i) => Math.min(items.length - 1, i + 1)),
-            ArrowUp: () => setCursor((i) => Math.max(0, i - 1)),
-            Enter: () => cursor >= 0 && items[cursor] && open(items[cursor].id),
-            o: () => cursor >= 0 && items[cursor] && open(items[cursor].id),
             [SHORTCUTS.search]: () => search.current?.focus(),
             ...(canManage
               ? {
                   [SHORTCUTS.select]: () => {
-                    const id = items[cursor]?.id
+                    const id = cursorId ?? contactId
                     if (id) selection.toggle(id)
                   },
                 }
               : {}),
-          }
-  )
-  useEffect(() => {
-    if (cursor >= 0)
-      list.current?.querySelectorAll("[data-testid=contact-row]")[cursor]?.scrollIntoView({ block: "nearest" })
-  }, [cursor])
-
-  if (contactId) {
-    return (
-      <PageLayout
-        testId="contacts-page"
-        label={t`People`}
-        aside={
-          <InfoColumn label={t`Details`}>
-            <ContactInfo
-              key={contactId}
-              id={contactId}
-              duplicate={pair ? (pair.a.id === contactId ? pair.b : pair.a) : undefined}
-              onNotSame={pair ? () => dismiss(pair.key) : undefined}
-            />
-          </InfoColumn>
-        }
-      >
-        <PageTop back={{ label: viewName, to: listPath }} />
-        <div className="max-w-[860px]">
-          <ContactDetail key={contactId} id={contactId} page={false} />
-        </div>
-      </PageLayout>
-    )
-  }
-
-  const lede =
-    view === "duplicates" ? (
-      <Trans>These look like the same person</Trans>
-    ) : view === "customers" ? (
-      <Trans>People with an e-mail address or an id from your app</Trans>
-    ) : view === "visitors" ? (
-      <Trans>Visitors without a confirmed e-mail address or id</Trans>
-    ) : view === "recent" ? (
-      <Trans>Most recently seen first</Trans>
-    ) : product ? (
-      <Trans>People who wrote to {product}</Trans>
-    ) : (
-      <Trans>Everyone who has written to your products</Trans>
-    )
-
-  const heading = (
-    <PageTitle
-      title={viewName}
-      sub={
-        <span data-testid="contacts-lede">
-          {lede}
-          {view !== "duplicates" && directory.data && (
-            <span data-testid="contacts-count">
-              {" · "}
-              {plural(items.length, { one: `${shown} person`, other: `${shown} people` })}
-            </span>
-          )}
-        </span>
-      }
-      actions={
-        <Button onClick={() => setAdding(true)} disabled={adding} data-testid="add-contact-open">
-          <PlusIcon />
-          <Trans>Add contact</Trans>
-        </Button>
-      }
-      testId="contacts-head"
-    />
+          }),
+    },
+    !adding
   )
 
-  const duplicates = (
-    <>
-      <p className="m-0 mt-3 max-w-[720px] text-body text-muted-foreground">
-        <Trans>
-          Merging keeps the left one and moves addresses, ids and conversations into it. Nothing is merged until you
-          have seen what changes.
-        </Trans>
-      </p>
-      <ListBox testId="duplicates">
-        {everyone.isPending ? (
-          <ListBoxSkeleton rows={3} />
-        ) : pairs.length === 0 ? (
-          <ListBoxEmpty>
-            <Trans>No contacts look alike right now.</Trans>
-          </ListBoxEmpty>
-        ) : (
-          pairs.map((p) => <PairRow key={p.key} pair={p} onDismiss={() => dismiss(p.key)} />)
-        )}
-      </ListBox>
-      {everyone.hasNextPage && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-3"
-          onClick={() => void everyone.fetchNextPage()}
-          disabled={everyone.isFetchingNextPage}
-        >
-          <Trans>Look through more contacts</Trans>
-        </Button>
-      )}
-    </>
-  )
-
+  const product = inboxes?.find((i) => i.id === chosen)
   const states = [
     { key: "open", on: openOnly, label: t`Has an open conversation` },
     { key: "blocked", on: blockedOnly, label: t`Blocked` },
     { key: "undeliverable", on: undeliverableOnly, label: t`Undeliverable` },
   ]
-  const chosenStates = states.filter((s) => s.on)
+  const active: ActiveFilter[] = [
+    ...(product
+      ? [
+          {
+            key: "inbox",
+            label: t`Product`,
+            value: product.name,
+            color: product.branding.color ?? "",
+            onRemove: () => set("inbox", ""),
+          },
+        ]
+      : []),
+    ...(plan ? [{ key: "plan", label: t`Plan`, value: plan, onRemove: () => set("plan", "") }] : []),
+    ...(country ? [{ key: "country", label: t`Country`, value: country, onRemove: () => set("country", "") }] : []),
+    ...states
+      .filter((s) => s.on)
+      .map((s) => ({ key: s.key, label: t`State`, value: s.label, onRemove: () => set(s.key, "") })),
+  ]
 
-  const filters = (
-    <FilterRow testId="contacts-filters">
-      <InputGroup className="h-8 min-w-48 flex-[1_1_240px] rounded-md border-input bg-card shadow-none focus-within:border-faint">
-        <InputGroupAddon>
-          <SearchIcon className="size-[15px] text-faint" />
-        </InputGroupAddon>
-        <InputGroupInput
-          ref={search}
-          value={q}
-          onChange={(e) => {
-            set("q", e.target.value)
-            setCursor(-1)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              if (q) set("q", "")
-              else e.currentTarget.blur()
-            }
-            if (e.key === "ArrowDown") {
-              e.preventDefault()
-              e.currentTarget.blur()
-              setCursor(0)
-            }
-            if (e.key === "Enter" && items[0]) {
-              e.preventDefault()
-              open(items[cursor >= 0 ? cursor : 0].id)
-            }
-          }}
-          placeholder={t`Search name, e-mail or id…`}
-          aria-label={t`Search contacts`}
-          data-testid="contacts-search"
-        />
-        <InputGroupAddon align="inline-end">
-          {q ? (
-            <InputGroupButton size="icon-xs" onClick={() => set("q", "")} aria-label={t`Clear the search`}>
-              <XIcon />
-            </InputGroupButton>
-          ) : (
-            <Kbd className="phone:hidden">/</Kbd>
-          )}
-        </InputGroupAddon>
-      </InputGroup>
+  const filterMenu = (
+    <div className="flex flex-col gap-2.5" data-testid="contacts-filters">
       {!global && (inboxes?.length ?? 0) > 1 && (
-        <FilterMenu
-          value={chosen}
-          onChange={(id) => set("inbox", id)}
-          options={(inboxes ?? []).map((i) => ({ value: i.id, label: i.name }))}
-          anyLabel={t`Every product`}
-          label={t`Filter by product`}
-          testId="contacts-product"
-        />
+        <FilterField label={<Trans>Product</Trans>}>
+          {(id) => (
+            <NativeSelect
+              id={id}
+              size="sm"
+              value={chosen}
+              onChange={(e) => set("inbox", e.target.value)}
+              className="w-36"
+              data-testid="contacts-product"
+            >
+              <NativeSelectOption value="">{t`Every product`}</NativeSelectOption>
+              {(inboxes ?? []).map((i) => (
+                <NativeSelectOption key={i.id} value={i.id}>
+                  {i.name}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          )}
+        </FilterField>
       )}
       {(plans.length > 0 || plan) && (
-        <FilterMenu
-          value={plan}
-          onChange={(v) => set("plan", v)}
-          options={plans.map((x) => ({ value: x, label: x }))}
-          anyLabel={t`Any plan`}
-          label={t`Filter by plan`}
-          testId="contacts-plan"
-        />
+        <FilterField label={<Trans>Plan</Trans>}>
+          {(id) => (
+            <NativeSelect
+              id={id}
+              size="sm"
+              value={plan}
+              onChange={(e) => set("plan", e.target.value)}
+              className="w-36"
+              data-testid="contacts-plan"
+            >
+              <NativeSelectOption value="">{t`Any plan`}</NativeSelectOption>
+              {plans.map((x) => (
+                <NativeSelectOption key={x} value={x}>
+                  {x}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          )}
+        </FilterField>
       )}
       {(countries.length > 0 || country) && (
-        <FilterMenu
-          value={country}
-          onChange={(v) => set("country", v)}
-          options={countries.map((x) => ({ value: x, label: x }))}
-          anyLabel={t`Any country`}
-          label={t`Filter by country`}
-          testId="contacts-country"
-        />
-      )}
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              variant="outline"
+        <FilterField label={<Trans>Country</Trans>}>
+          {(id) => (
+            <NativeSelect
+              id={id}
               size="sm"
-              className={cn(filterButton, "max-w-60", chosenStates.length > 0 && filterButtonOn)}
-            />
-          }
-          aria-label={t`Filter by state`}
-          data-testid="contacts-state"
-        >
-          <span className="truncate">
-            {chosenStates.length > 0 ? chosenStates.map((s) => s.label).join(", ") : t`Any status`}
-          </span>
-          <ChevronDownIcon className="text-muted-foreground" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="min-w-56">
-          <DropdownMenuGroup>
-            {states.map((s) => (
-              <DropdownMenuCheckboxItem
-                key={s.key}
-                checked={s.on}
-                onCheckedChange={(on) => set(s.key, on ? "1" : "")}
-                data-testid={`contacts-${s.key}`}
-              >
-                {s.label}
-              </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      {anyFilter && (
-        <Button variant="ghost" size="sm" className="h-8" onClick={clearFilters} data-testid="contacts-clear">
-          <Trans>Clear filters</Trans>
-        </Button>
-      )}
-    </FilterRow>
-  )
-
-  const check = canManage
-    ? (id: string) => (range: boolean) => {
-        selection.toggle(id, range)
-      }
-    : undefined
-
-  const table = (
-    <div ref={list}>
-      <ListBox bar={canManage && <ContactBulkBar items={items} selection={selection} />} testId="contacts-list">
-        {directory.isPending ? (
-          <ListBoxSkeleton />
-        ) : directory.error && !directory.data ? (
-          <ErrorLine error={directory.error} className="px-4 py-4" />
-        ) : items.length === 0 ? (
-          <ListBoxEmpty
-            testId="contacts-empty"
-            action={
-              anyFilter ? (
-                <Button variant="outline" size="sm" onClick={clearFilters}>
-                  <Trans>Clear filters</Trans>
-                </Button>
-              ) : (
-                <Button variant="outline" size="sm" onClick={() => setAdding(true)}>
-                  <Trans>Add contact</Trans>
-                </Button>
-              )
-            }
-          >
-            {query ? (
-              <Trans>No contact matches “{query}”.</Trans>
-            ) : anyFilter || view !== "all" ? (
-              <Trans>No contacts in this view.</Trans>
-            ) : (
-              <Trans>No contacts yet. They appear when someone writes in.</Trans>
-            )}
-          </ListBoxEmpty>
-        ) : (
-          <Table className="table-fixed text-body">
-            <TableHeader>
-              <TableRow className="border-line-soft hover:bg-transparent" data-testid="contacts-columns">
-                {canManage && <TableHead className="w-10 ps-3 pe-0" aria-hidden />}
-                <TableHead className={cn(head, !canManage && "ps-4")}>
-                  <Trans>Person</Trans>
-                </TableHead>
-                <TableHead className={cn(head, hideCompany, "w-[18%]")}>
-                  <Trans>Company</Trans>
-                </TableHead>
-                <TableHead className={cn(head, hidePlan, "w-28")}>
-                  <Trans>Plan</Trans>
-                </TableHead>
-                <TableHead className={cn(head, hideProducts, "w-40")}>
-                  <Trans>Products</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-28 @max-md/list:w-24")}>
-                  <Trans>Last seen</Trans>
-                </TableHead>
-                <TableHead className={cn(head, hideCount, "w-32 pe-4 text-end")}>
-                  <Trans>Conversations</Trans>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((c, i) => (
-                <Row
-                  key={c.id}
-                  c={c}
-                  cursor={i === cursor}
-                  checked={selection.has(c.id)}
-                  selecting={selection.selecting}
-                  check={check?.(c.id)}
-                  to={`/contacts/${c.id}${suffix}`}
-                  onOpen={() => open(c.id)}
-                />
+              value={country}
+              onChange={(e) => set("country", e.target.value)}
+              className="w-36"
+              data-testid="contacts-country"
+            >
+              <NativeSelectOption value="">{t`Any country`}</NativeSelectOption>
+              {countries.map((x) => (
+                <NativeSelectOption key={x} value={x}>
+                  {x}
+                </NativeSelectOption>
               ))}
-            </TableBody>
-          </Table>
-        )}
-      </ListBox>
-      <ErrorLine error={directory.data ? directory.error : null} className="py-2" />
-      {directory.hasNextPage && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-3"
-          onClick={() => void directory.fetchNextPage()}
-          disabled={directory.isFetchingNextPage}
-          data-testid="contacts-more"
-        >
-          <Trans>Load more</Trans>
-        </Button>
+            </NativeSelect>
+          )}
+        </FilterField>
       )}
-      <KeyHints
-        items={[
-          [[SHORTCUTS.next, SHORTCUTS.previous], <Trans key="move">move</Trans>],
-          [
-            ["↵"],
-            <Trans key="open" context="keyboard hint">
-              open
-            </Trans>,
-          ],
-          ...(canManage
-            ? [[[SHORTCUTS.select], <Trans key="select">select</Trans>] as [string[], React.ReactNode]]
-            : []),
-          [[SHORTCUTS.search], <Trans key="search">search</Trans>],
-        ]}
-      />
+      {states.map((s) => (
+        <FilterField key={s.key} label={s.label}>
+          {(id) => (
+            <Switch
+              id={id}
+              checked={s.on}
+              onCheckedChange={(on) => set(s.key, on ? "1" : "")}
+              data-testid={`contacts-${s.key}`}
+            />
+          )}
+        </FilterField>
+      ))}
     </div>
   )
 
-  return (
-    <PageLayout testId="contacts-page" label={t`People`}>
-      <section aria-label={viewName} className="@container/list min-w-0">
-        {heading}
-        {adding && <AddContactForm onClose={() => setAdding(false)} />}
-        {view === "duplicates" ? (
-          duplicates
-        ) : (
-          <>
-            {filters}
-            {table}
-          </>
+  const header = (
+    <>
+      <PageHeader
+        size="pane"
+        title={t`People`}
+        filter={
+          !duplicatesView && (
+            <FilterButton
+              look="icon"
+              panel="form"
+              open={filterOpen}
+              onOpenChange={setFilterOpen}
+              active={active.length}
+              shortcut={contactId ? undefined : "F"}
+            >
+              {filterMenu}
+            </FilterButton>
+          )
+        }
+        display={
+          !duplicatesView && (
+            <DisplayMenu
+              look="icon"
+              display={display}
+              onChange={setDisplay}
+              orderings={[
+                { value: "created", label: t`Newest first` },
+                { value: "last_seen", label: t`Last seen` },
+              ]}
+            />
+          )
+        }
+        actions={
+          <ListMenu>
+            <DropdownMenuItem
+              onClick={() => navigate({ pathname: "/contacts", search: "?tab=duplicates" })}
+              data-testid="contacts-duplicates"
+            >
+              <UsersIcon />
+              {names.duplicates}
+            </DropdownMenuItem>
+          </ListMenu>
+        }
+        primary={{ label: t`Add contact`, onClick: () => setAdding(true), testId: "add-contact-open" }}
+        testId="contacts-head"
+      />
+      <ViewTabs tabs={tabs} current={view} label={t`People`}>
+        {!duplicatesView && (
+          <InlineSearch
+            value={q}
+            onChange={(v) => {
+              set("q", v)
+              setCursorId(null)
+            }}
+            inputRef={search}
+            name="contacts-search"
+            placeholder={t`Search name, e-mail or id…`}
+            label={t`Search contacts`}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault()
+                moveCursor(e.key === "ArrowDown" ? 1 : -1)
+              } else if (e.key === "Enter") {
+                e.preventDefault()
+                openCursor()
+              }
+            }}
+            testId="contacts-search"
+          />
         )}
-      </section>
-    </PageLayout>
+      </ViewTabs>
+      {!duplicatesView && <FilterChips filters={active} onClear={clearFilters} />}
+    </>
+  )
+
+  const duplicates = (
+    <div className="flex min-w-0 flex-col" data-testid="duplicates">
+      <p className="m-0 px-4 py-3 text-small text-muted-foreground phone:px-3">
+        <Trans>
+          Merging keeps the left one and moves addresses, ids and conversations into it. Nothing is merged until you
+          have seen what changes.
+        </Trans>
+      </p>
+      {everyone.isPending ? (
+        <div className="flex flex-col gap-3 px-4">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-16 w-full" />
+          ))}
+        </div>
+      ) : pairs.length === 0 ? (
+        <EmptyView title={<Trans>No contacts look alike right now.</Trans>} />
+      ) : (
+        <ul className="m-0 flex list-none flex-col border-t border-hairline p-0">
+          {pairs.map((p) => (
+            <li key={p.key} className="border-b border-hairline">
+              <PairRow pair={p} onDismiss={() => dismiss(p.key)} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {everyone.hasNextPage && (
+        <div className="px-4 py-3">
+          <Button
+            variant="outline"
+            size="bar"
+            onClick={() => void everyone.fetchNextPage()}
+            disabled={everyone.isFetchingNextPage}
+          >
+            <Trans>Look through more contacts</Trans>
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+
+  const contactList = (
+    <nav aria-label={viewName} className="flex min-h-0 min-w-0 flex-1 flex-col" data-testid="contacts-list">
+      {canManage && (
+        <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
+          <Trans>Select all</Trans>
+        </SelectAllRow>
+      )}
+      <div className="flex min-h-0 grow flex-col overflow-y-auto">
+        <div ref={scroller} className="flex flex-1 flex-col" data-testid="list">
+          <ul className="m-0 flex list-none flex-col p-0" data-testid="list-box" aria-busy={directory.isPending}>
+            {directory.isPending ? (
+              <ListSkeleton />
+            ) : (
+              items.map((c) => (
+                <ContactRow
+                  key={c.id}
+                  c={c}
+                  to={linkTo(c.id)}
+                  current={c.id === contactId}
+                  cursor={c.id === cursorId}
+                  checked={selection.has(c.id)}
+                  selecting={selecting}
+                  onToggle={canManage ? (range) => selection.toggle(c.id, range) : undefined}
+                />
+              ))
+            )}
+          </ul>
+          {directory.error && !directory.data ? (
+            <ErrorLine error={directory.error} className="px-4 py-4" />
+          ) : (
+            !directory.isPending &&
+            items.length === 0 && (
+              <EmptyView
+                look="hero"
+                icon={<ContactIcon aria-hidden className="size-6.5 text-faint" />}
+                testId="contacts-empty"
+                title={
+                  query ? (
+                    <Trans>No contact matches “{query}”.</Trans>
+                  ) : anyFilter || view !== "all" ? (
+                    <Trans>No contacts in this view.</Trans>
+                  ) : (
+                    <Trans>No contacts yet. They appear when someone writes in.</Trans>
+                  )
+                }
+                action={
+                  anyFilter && (
+                    <Button variant="line" size="bar-tall" onClick={clearFilters} data-testid="contacts-clear">
+                      <Trans>Clear filters</Trans>
+                    </Button>
+                  )
+                }
+              />
+            )
+          )}
+          <ErrorLine error={directory.data ? directory.error : null} className="px-4 py-2" />
+          {directory.hasNextPage && (
+            <div className="px-4 py-3">
+              <Button
+                variant="outline"
+                size="bar"
+                onClick={() => void directory.fetchNextPage()}
+                disabled={directory.isFetchingNextPage}
+                data-testid="contacts-more"
+              >
+                <Trans>Load more</Trans>
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+      {canManage && <ContactBulkBar items={items} selection={selection} />}
+    </nav>
+  )
+
+  const list = (
+    <>
+      {adding && <AddContactForm onClose={() => setAdding(false)} />}
+      {duplicatesView ? duplicates : contactList}
+    </>
+  )
+
+  const name = contact ? contactName(contact, t`Unnamed contact`) : ""
+  const at = contactId ? items.findIndex((c) => c.id === contactId) : -1
+  const detailHeader = phone ? undefined : (
+    <PreviewBar
+      pager={
+        !duplicatesView && (
+          <ListPager
+            variant="compact"
+            at={at}
+            total={items.length}
+            more={!!directory.hasNextPage}
+            place={viewName}
+            position={at < 0 ? name || t`Contact` : undefined}
+            onPrevious={() => step(-1)}
+            onNext={() => step(1)}
+            previousLabel={t`Previous contact (${SHORTCUTS.previous})`}
+            nextLabel={t`Next contact (${SHORTCUTS.next})`}
+          />
+        )
+      }
+      onShortcuts={openShortcuts}
+      details={{ open: panel, onToggle: () => setPanel(!panel) }}
+      testId="detail-header"
+    />
+  )
+  const detail = contactId && (
+    <DetailLayout
+      key={contactId}
+      header={detailHeader}
+      panel={
+        <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+          <ContactInfo
+            id={contactId}
+            duplicate={pair ? (pair.a.id === contactId ? pair.b : pair.a) : undefined}
+            onNotSame={pair ? () => dismiss(pair.key) : undefined}
+          />
+        </PropertiesPanel>
+      }
+      panelOpen={phone || panel}
+      onPanelOpenChange={phone ? undefined : setPanel}
+      panelLabel={t`Details`}
+      sheet={!phone && !wide}
+      testId="contact-detail"
+    >
+      <ContactDetail id={contactId} page={false} />
+    </DetailLayout>
+  )
+
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="contacts-page">
+      <ListDetail
+        size="queue"
+        open={!!contactId}
+        back={{ label: viewName, to: listPath }}
+        testId="contacts"
+        list={
+          <>
+            {header}
+            {list}
+          </>
+        }
+        detail={detail}
+        listEmpty={!directory.isPending && items.length === 0}
+        first={duplicatesView || directory.isPending ? undefined : items[0]?.id}
+        onOpenFirst={openFirst}
+        empty={
+          <EmptyView
+            look="hero"
+            className="flex-1"
+            icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
+            title={t`No contact open`}
+            text={t`Pick a contact from the list, or move with j and k and open it with Enter.`}
+            testId="detail-empty"
+          />
+        }
+      />
+    </div>
   )
 }

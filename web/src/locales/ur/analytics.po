@@ -245,6 +245,7 @@ msgstr "اصول شامل کریں"
 msgid "Add a step"
 msgstr "مرحلہ شامل کریں"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "ویب سائٹ شامل کریں"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "تمام اہداف"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "تمام سائٹس اور ایپس"
 
@@ -586,11 +588,6 @@ msgstr "وقت کے ساتھ کنورژنز"
 msgid "Conversions per 100 visitors."
 msgstr "فی 100 وزیٹرز کنورژنز۔"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "آپ کی سائٹس اور ایپس پر کوکیز کے بغیر وزیٹرز"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "اسے ابھی کاپی کریں؛ یہ دوبارہ نہیں دکھایا جاتا۔ کھوئے ہوئے لنکس صرف منسوخ ہو کر دوبارہ بن سکتے ہیں۔"
@@ -619,10 +616,6 @@ msgstr "بطور گنا گیا"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "ممالک"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "ممالک اور شہر، کوئی پتہ محفوظ کیے بغیر۔"
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "دن پراپرٹی کے ٹائم زون میں ہیں۔ ان کے کل 
 msgid "Days waiting to be summed up"
 msgstr "جمع ہونے کے منتظر دن"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "حذف کریں"
@@ -726,9 +722,17 @@ msgstr "ایکسپورٹ حذف کریں"
 msgid "Delete funnel"
 msgstr "فنل حذف کریں"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "فنلز حذف کریں"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
 msgstr "ہدف حذف کریں"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
+msgstr "اہداف حذف کریں"
 
 #: src/features/analytics/Annotations.tsx
 msgid "Delete note"
@@ -756,6 +760,37 @@ msgstr "پراپرٹی حذف کریں"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "سیگمنٹ «{0}» حذف کریں؟"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "منتخب ایکسپورٹس حذف کریں (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "منتخب فنلز ({0}) حذف کریں؟"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "منتخب فنلز حذف کریں (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "منتخب اہداف ({0}) حذف کریں؟"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "منتخب اہداف حذف کریں (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "منتخب لنکس ({0}) حذف کریں؟"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "منتخب لنکس حذف کریں (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "شیئر لنک میں ترمیم کریں"
 msgid "Embed"
 msgstr "ایمبیڈ"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "ایمبیڈز"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "لنک کے ساتھ ملا پاس ورڈ درج کریں۔"
@@ -999,6 +1030,10 @@ msgstr "میعاد ختم"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "میعاد ختم ہوتی ہے"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "میعاد ختم: {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "ہوسٹ"
 msgid "Host or app"
 msgstr "ہوسٹ یا ایپ"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "پہلی آمد کے بعد کے ہفتوں میں کتنے لوگ واپس آتے ہیں۔"
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "انسٹال کیسے کریں"
@@ -1305,7 +1336,6 @@ msgstr "پچھلے 7 دن"
 msgid "Last 90 days"
 msgstr "پچھلے 90 دن"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "آخری واقعہ"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "لائیو"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "مزید لوڈ کریں"
 
@@ -1432,10 +1460,6 @@ msgstr "ماہانہ حد"
 msgid "Months"
 msgstr "مہینے"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "حرکت"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "نیچے لے جائیں"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "مستقل ID چاہیے: وزیٹر اسی کے ذریعے جڑتا ہے۔"
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "کبھی نہیں"
+msgid "Never expires"
+msgstr "میعاد کبھی ختم نہیں ہوتی"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "صرف رضامندی کے ساتھ"
 msgid "Only with prop"
 msgstr "صرف پراپ کے ساتھ"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "کھولیں"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "اسنیپٹ لگا کر اپنی سائٹ کا صفحہ کھولیں۔ سرور کے پہلا صفحہ ویو محفوظ کرتے ہی یہ سبز ہو جاتا ہے۔ Do Not Track یا Global Privacy Control والے براؤزرز کچھ نہیں بھیجتے، اس لیے ٹیسٹ کے لیے دوسرا استعمال کریں۔"
@@ -1927,10 +1946,6 @@ msgstr "مستقل ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "فون"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "فون، کمپیوٹر، سسٹم اور براؤزر۔"
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "{name} منسوخ کریں؟"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "منتخب لنکس منسوخ کریں"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "منتخب لنکس ({0}) منسوخ کریں؟"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "منسوخ شدہ"
 
@@ -2223,10 +2247,6 @@ msgstr "{path} پر {pct} تک اسکرول کیا"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "اسکرولز"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "تلاش، لنکس، مہمات اور ایپ اسٹورز۔"
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "سائن اپ کیا"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "سائٹس اور ایپس"
 
@@ -2437,6 +2458,14 @@ msgstr "لنک فوراً کام کرنا بند کر دیتا ہے اور فہ�
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "لنک {timezone} میں اس دن کے آخر میں کام کرنا بند کر دیتا ہے۔ منسوخ ہونے تک رکھنے کے لیے خالی چھوڑیں۔"
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "لنکس فوراً کام کرنا بند کر دیتے ہیں اور فہرست سے نکل جاتے ہیں۔"
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "لنکس فوراً کام کرنا بند کر دیتے ہیں اور فہرست میں رہتے ہیں۔"
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "ماڈیول کلائنٹ پلگ ان اور useYuvaAnalytics() کمپوزیبل شامل کرتا ہے۔ NUXT_PUBLIC_YUVA_ANALYTICS_KEY رن ٹائم پر کلید کو اووررائیڈ کرتا ہے۔"
@@ -2465,13 +2494,17 @@ msgstr "مدت تفصیلی ریکارڈ سے باہر ہے۔"
 msgid "The report could not be loaded"
 msgstr "رپورٹ لوڈ نہیں ہو سکی"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "اسکرپٹ، الرٹس، شیئرنگ اور کیا رکھا جاتا ہے۔"
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "سرور کا اپنا ڈیٹا بیس"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "ان کے اہداف رہتے ہیں۔"
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "ان کے اعداد بھی حذف ہو جاتے ہیں۔ اسے واپس نہیں کیا جا سکتا۔"
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM ماخذ"
 msgid "UTM term"
 msgstr "UTM ٹرم"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Do Not Track یا Global Privacy Control والے وزیٹرز کچھ ن
 msgid "Visits"
 msgstr "وزٹس"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "کامیابی کے طور پر شمار ہونے والے دورے اور ایونٹس"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "ایک صفحہ یا اسکرین ویو والے وزٹس اور کچھ نہیں۔"
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "ویب سائٹ"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "ویب سائٹ یا ایپ"
@@ -2820,10 +2849,6 @@ msgstr "ہفتے"
 msgid "What changed"
 msgstr "کیا بدلا"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "لوگوں نے آپ کی سائٹ اور ایپس میں کیا کیا۔"
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "کیا نمایاں ہے"
@@ -2840,25 +2865,9 @@ msgstr "کیا ایکسپورٹ کریں"
 msgid "Where conversions come from"
 msgstr "کنورژنز کہاں سے آتے ہیں"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "ہدف کی طرف راستے میں لوگ کہاں چھوڑ دیتے ہیں۔"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "پراپرٹی کا دن کہاں شروع اور ختم ہوتا ہے۔"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "لوگ کون سے صفحات دیکھتے ہیں اور کون سے سوالات تک لے جاتے ہیں"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "کون سی آمد آپ کی ٹیم سے سوال پر ختم ہوتی ہے۔"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "پچھلے 30 منٹ میں یہاں کون ہے۔"
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

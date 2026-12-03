@@ -89,7 +89,6 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
-import { look } from "@/features/inbox/PageFrame"
 
 const EmojiPanel = lazy(() => import("@/features/conversation/composer/EmojiPanel"))
 
@@ -175,11 +174,11 @@ function Suggestion({
       </span>
       <span className="line-clamp-3 whitespace-pre-wrap text-foreground">{m.body}</span>
       <span className="flex items-center gap-2">
-        <Button size="sm" className="h-[30px] rounded-lg px-3" onClick={onUse} data-testid="suggestion-use">
+        <Button size="sm" className="h-7.5 rounded-lg px-3" onClick={onUse} data-testid="suggestion-use">
           <Trans>Use this reply</Trans>
           <Kbd className="bg-card text-foreground">Tab</Kbd>
         </Button>
-        <Button variant="outline" size="sm" className={look.btnSm} onClick={onDiscard} data-testid="suggestion-discard">
+        <Button variant="line" size="bar-tall" onClick={onDiscard} data-testid="suggestion-discard">
           <Trans>Discard</Trans>
         </Button>
       </span>
@@ -764,7 +763,7 @@ export const ReplyBox = forwardRef<
       className={cn(
         bare
           ? "@container/composer relative"
-          : "@container/composer relative rounded-[14px] border border-input bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors focus-within:border-faint",
+          : "@container/composer relative rounded-card border border-input bg-card shadow-xs transition-colors focus-within:border-faint",
         note && (bare ? "bg-note" : "border-note-border bg-note focus-within:border-note-ink/40"),
         className
       )}
@@ -827,7 +826,7 @@ export const ReplyBox = forwardRef<
       )}
       {fallbackTo && (
         <div
-          className="mx-3 mt-1.5 flex min-h-[34px] items-center gap-2 border-b border-line-soft text-small"
+          className="mx-3 mt-1.5 flex min-h-8.5 items-center gap-2 border-b border-line-soft text-small"
           data-testid="composer-fallback-to"
         >
           <span className="w-11 shrink-0 text-muted-foreground">
@@ -940,7 +939,7 @@ export const ReplyBox = forwardRef<
           data-testid="composer-input"
           aria-label={note ? t`Team note` : t`Reply`}
           placeholder={placeholder}
-          className="max-h-[40vh] min-h-[64px] resize-none rounded-none border-0 bg-transparent px-4 py-2.5 text-reading shadow-none hover:border-0 focus-visible:ring-0 md:text-reading dark:bg-transparent"
+          className="max-h-vh-40 min-h-16 resize-none rounded-none border-0 bg-transparent px-4 py-2.5 text-reading shadow-none hover:border-0 focus-visible:ring-0 md:text-reading dark:bg-transparent"
           onChange={(e) => {
             setBody(e.target.value)
             setCaret(e.target.selectionStart)
@@ -966,9 +965,9 @@ export const ReplyBox = forwardRef<
             <SignatureHtml html={signature} className="max-h-24 overflow-y-auto" />
           </div>
           <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 shrink-0 px-2 text-caption text-faint hover:bg-muted"
+            variant="faint"
+            size="xs"
+            className="shrink-0"
             aria-pressed={noSignature}
             title={t`Leave your signature off this reply (${signatureKey})`}
             onClick={() => setNoSignature((x) => !x)}
@@ -995,9 +994,8 @@ export const ReplyBox = forwardRef<
               <span className="max-w-48 truncate">{f.name}</span>
               <span className="text-faint">{formatBytes(f.size, i18n.locale)}</span>
               <Button
-                variant="ghost"
+                variant="faint"
                 size="icon-xs"
-                className="text-faint"
                 aria-label={t`Remove ${f.name}`}
                 onClick={() => setFiles((all) => all.filter((_, j) => j !== i))}
               >
@@ -1017,9 +1015,8 @@ export const ReplyBox = forwardRef<
               <LifeBuoyIcon className="size-3 shrink-0 text-faint" />
               <span className="max-w-56 truncate">{a.title}</span>
               <Button
-                variant="ghost"
+                variant="faint"
                 size="icon-xs"
-                className="text-faint"
                 aria-label={t`Remove ${a.title}`}
                 onClick={() => setArticles((all) => all.filter((x) => x.id !== a.id))}
               >
@@ -1049,9 +1046,8 @@ export const ReplyBox = forwardRef<
           }}
         />
         <Button
-          variant="ghost"
+          variant="faint"
           size="icon-sm"
-          className="text-faint hover:bg-muted"
           aria-label={t`Attach files`}
           title={t`Attach files`}
           onClick={() => fileInput.current?.click()}
@@ -1060,9 +1056,7 @@ export const ReplyBox = forwardRef<
         </Button>
         <Popover open={emojiOpen} onOpenChange={setEmojiOpen}>
           <PopoverTrigger
-            render={
-              <Button variant="ghost" size="icon-sm" className="text-faint hover:bg-muted aria-expanded:bg-muted" />
-            }
+            render={<Button variant="faint" size="icon-sm" />}
             aria-label={t`Emoji`}
             title={t`Emoji (${SHORTCUTS.emoji})`}
             data-testid="emoji-button"
@@ -1072,11 +1066,9 @@ export const ReplyBox = forwardRef<
           <PopoverContent
             side="top"
             align="start"
-            className={cn(popupClass, "w-[min(320px,calc(100vw-24px))] gap-0 overflow-hidden rounded-xl p-0 ring-0")}
+            className={cn(popupClass, "w-80 max-w-viewport gap-0 overflow-hidden rounded-xl p-0 ring-0")}
           >
-            <Suspense fallback={<div className="h-[340px]" />}>
-              {emojiOpen && <EmojiPanel onPick={insertEmoji} />}
-            </Suspense>
+            <Suspense fallback={<div className="h-85" />}>{emojiOpen && <EmojiPanel onPick={insertEmoji} />}</Suspense>
           </PopoverContent>
         </Popover>
         <Popover
@@ -1087,9 +1079,7 @@ export const ReplyBox = forwardRef<
           }}
         >
           <PopoverTrigger
-            render={
-              <Button variant="ghost" size="icon-sm" className="text-faint hover:bg-muted aria-expanded:bg-muted" />
-            }
+            render={<Button variant="faint" size="icon-sm" />}
             aria-label={t`Canned reply, macro or help article`}
             title={t`Canned reply, macro or help article (${SHORTCUTS.insert})`}
             data-testid="canned-button"
@@ -1099,7 +1089,7 @@ export const ReplyBox = forwardRef<
           <PopoverContent
             side="top"
             align="start"
-            className={cn(popupClass, "w-[min(360px,calc(100vw-48px))] gap-0 rounded-xl p-0 ring-0")}
+            className={cn(popupClass, "w-90 max-w-viewport gap-0 rounded-xl p-0 ring-0")}
           >
             {insertView === "article" && helpCenter ? (
               <>
@@ -1240,7 +1230,7 @@ export const ReplyBox = forwardRef<
                   render={
                     <Button
                       size="icon"
-                      className="w-8 border-s border-primary-foreground/20"
+                      className="w-8 border-s border-background/20"
                       disabled={sendBlocked}
                       aria-label={t`More ways to send`}
                       title={mailing ? t`More ways to send (${laterKey})` : t`More ways to send`}
@@ -1250,7 +1240,7 @@ export const ReplyBox = forwardRef<
                 >
                   <ChevronDownIcon />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent side="top" align="end" className="w-[280px] max-w-[calc(100vw-32px)]">
+                <DropdownMenuContent side="top" align="end" className="w-70 max-w-viewport">
                   <DropdownMenuItem onClick={() => void send(true)} data-testid="composer-send-close">
                     <span className="flex-1">
                       {c.kind === "feedback" ? (

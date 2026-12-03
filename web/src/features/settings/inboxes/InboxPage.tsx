@@ -26,7 +26,10 @@ import { ColorPicker } from "@/features/settings/inboxes/colors"
 import { DeleteProduct, IdentitySecretRow } from "@/features/settings/inboxes/InboxSecurity"
 import { DelegatesTab, LockedMailbox } from "@/features/settings/inboxes/Mailbox"
 import { useInbox, useSaveInbox } from "@/features/settings/inboxes/queries"
-import { Block, BlockRow, PageHeader, PageTabs, StatusTag } from "@/features/settings/ui"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
+import { PageTabs, StatusTag } from "@/components/common/FormParts"
+import { ProductSquare } from "@/components/shell/ProductCrumb"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { useTab } from "@/features/settings/useTab"
 import {
   api,
@@ -200,20 +203,16 @@ function ChatPreview({ d, inbox }: { d: Draft; inbox: Inbox }) {
   const promiseText = usePromiseText()
   const status = d.mode === "live" ? t`Online now` : d.promise ? promiseText(d.promise) : t`Replies when available`
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border bg-card" aria-hidden>
+    <div className="flex flex-col overflow-hidden border-y border-hairline" aria-hidden>
       <div className="flex items-center gap-2.5 px-4 py-3 text-white" style={{ backgroundColor: d.color }}>
-        <InboxMark
-          name={d.name || inbox.name}
-          color="rgb(255 255 255 / 0.22)"
-          className="size-8 rounded-full text-[14px]"
-        />
-        <span className="flex min-w-0 flex-col leading-[1.25]">
+        <InboxMark name={d.name || inbox.name} color="var(--on-brand-wash)" className="size-8 rounded-full text-body" />
+        <span className="flex min-w-0 flex-col leading-tight">
           <span className="truncate font-semibold">{d.name || inbox.name}</span>
           <span className="truncate text-caption opacity-90">{status}</span>
         </span>
       </div>
-      <div className="flex min-h-36 flex-col gap-2 bg-surface p-4">
-        <span className="max-w-[85%] rounded-2xl rounded-es-sm border bg-card px-3.5 py-2">
+      <div className="flex min-h-36 flex-col gap-2 bg-raise p-4">
+        <span className="max-w-17/20 rounded-2xl rounded-es-sm border bg-card px-3.5 py-2">
           {d.greeting || t`Hi! Ask us anything.`}
         </span>
       </div>
@@ -233,10 +232,11 @@ function ChatTab({ d, set, inbox, locked }: Form) {
   const bad = problems(d)
   const mail = d.purpose === "mail"
   return (
-    <div className={cn("grid items-start gap-4", !mail && "lg:grid-cols-[minmax(0,1fr)_320px]")}>
-      <div className={cn("flex flex-col gap-4", mail && "max-w-[860px]")}>
+    <div className={cn("grid items-start gap-4", !mail && "lg:grid-cols-with-aside")}>
+      <div className={cn("flex flex-col gap-4", mail && "max-w-215")}>
         {!inbox.mailbox && <PurposeBlock d={d} set={set} locked={locked} />}
-        <Block
+        <SettingsGroup
+          flush
           title={mail ? <Trans>Name and look</Trans> : <Trans>What the customer sees</Trans>}
           description={
             mail ? (
@@ -246,7 +246,7 @@ function ChatTab({ d, set, inbox, locked }: Form) {
             )
           }
         >
-          <BlockRow label={<Trans>Name</Trans>} htmlFor="inbox-name">
+          <SettingsRow fill title={<Trans>Name</Trans>} htmlFor="inbox-name">
             <Input
               id="inbox-name"
               value={d.name}
@@ -254,10 +254,10 @@ function ChatTab({ d, set, inbox, locked }: Form) {
               disabled={locked}
               aria-invalid={bad.name || undefined}
               onChange={(e) => set({ name: e.target.value })}
-              className="h-9 max-w-80 rounded-[10px] bg-background"
+              className="max-w-80"
             />
-          </BlockRow>
-          <BlockRow label={<Trans>Language</Trans>}>
+          </SettingsRow>
+          <SettingsRow fill title={<Trans>Language</Trans>}>
             <ChipGroup
               label={t`Language`}
               value={d.locale}
@@ -265,15 +265,16 @@ function ChatTab({ d, set, inbox, locked }: Form) {
               onChange={(locale) => set({ locale })}
               options={langs.map((l) => [l, languageName(l, i18n.locale)] as const)}
             />
-          </BlockRow>
-          <BlockRow label={<Trans>Colour</Trans>}>
+          </SettingsRow>
+          <SettingsRow fill title={<Trans>Colour</Trans>}>
             <ColorPicker value={d.color} disabled={locked} onChange={(color) => set({ color })} />
-          </BlockRow>
+          </SettingsRow>
           {!mail && (
-            <BlockRow
-              label={<Trans>Greeting</Trans>}
+            <SettingsRow
+              fill
+              title={<Trans>Greeting</Trans>}
               htmlFor="inbox-greeting"
-              hint={<Trans>The first thing the chat says</Trans>}
+              description={<Trans>The first thing the chat says</Trans>}
             >
               <Textarea
                 id="inbox-greeting"
@@ -283,19 +284,20 @@ function ChatTab({ d, set, inbox, locked }: Form) {
                 disabled={locked}
                 placeholder={t`Hi! Ask us anything.`}
                 onChange={(e) => set({ greeting: e.target.value })}
-                className="rounded-[10px] bg-background"
               />
-            </BlockRow>
+            </SettingsRow>
           )}
-        </Block>
+        </SettingsGroup>
         {!mail && (
-          <Block
+          <SettingsGroup
+            flush
             title={<Trans>Replies and ratings</Trans>}
             description={<Trans>What the chat promises, and what it asks after closing</Trans>}
           >
-            <BlockRow
-              label={<Trans>Online status</Trans>}
-              hint={
+            <SettingsRow
+              fill
+              title={<Trans>Online status</Trans>}
+              description={
                 d.mode === "live" ? (
                   <Trans>The chat shows who is available and typing</Trans>
                 ) : (
@@ -313,8 +315,8 @@ function ChatTab({ d, set, inbox, locked }: Form) {
                   ["async", t`Show the reply time`],
                 ]}
               />
-            </BlockRow>
-            <BlockRow label={<Trans>Reply time</Trans>} hint={<Trans>Shown in the chat window</Trans>}>
+            </SettingsRow>
+            <SettingsRow fill title={<Trans>Reply time</Trans>} description={<Trans>Shown in the chat window</Trans>}>
               <ChipGroup
                 label={t`Reply time`}
                 value={d.promise ? String(d.promise) : "none"}
@@ -325,10 +327,10 @@ function ChatTab({ d, set, inbox, locked }: Form) {
                   ...promises.map((m) => [String(m), promiseText(m)] as const),
                 ]}
               />
-            </BlockRow>
-            <BlockRow
-              label={<Trans>Ask for a rating after closing</Trans>}
-              hint={
+            </SettingsRow>
+            <SettingsRow
+              title={<Trans>Ask for a rating after closing</Trans>}
+              description={
                 <Trans>
                   The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail
                   with two links; chat and app contacts are asked in the widget or app.
@@ -342,8 +344,8 @@ function ChatTab({ d, set, inbox, locked }: Form) {
                 aria-label={t`Ask for a rating after closing`}
                 data-testid="ask-for-rating"
               />
-            </BlockRow>
-          </Block>
+            </SettingsRow>
+          </SettingsGroup>
         )}
         {!mail && (
           <FeedbackCategoriesBlock
@@ -376,7 +378,8 @@ function ChatTab({ d, set, inbox, locked }: Form) {
 function PurposeBlock({ d, set, locked }: Pick<Form, "d" | "set" | "locked">) {
   const { t } = useLingui()
   return (
-    <Block
+    <SettingsGroup
+      flush
       title={<Trans>Purpose</Trans>}
       description={
         d.purpose === "mail" ? (
@@ -387,9 +390,10 @@ function PurposeBlock({ d, set, locked }: Pick<Form, "d" | "set" | "locked">) {
       }
       testId="inbox-purpose"
     >
-      <BlockRow
-        label={<Trans>This inbox is for</Trans>}
-        hint={
+      <SettingsRow
+        fill
+        title={<Trans>This inbox is for</Trans>}
+        description={
           locked ? (
             <Trans>Only owners and admins can change it.</Trans>
           ) : (
@@ -407,8 +411,8 @@ function PurposeBlock({ d, set, locked }: Pick<Form, "d" | "set" | "locked">) {
             ["mail", t`Team mail`],
           ]}
         />
-      </BlockRow>
-    </Block>
+      </SettingsRow>
+    </SettingsGroup>
   )
 }
 
@@ -435,7 +439,7 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
     onError: (e) => toast(errorText(e)),
   })
   return (
-    <Block
+    <SettingsGroup
       title={<Trans>Who can reply</Trans>}
       description={<Trans>Owners and admins see every product; agents see the products they are given.</Trans>}
     >
@@ -448,8 +452,8 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
             (entry?.team_ids ?? []).map((id) => teams.get(id)).filter((x): x is string => !!x)
           )
           return (
-            <li key={m.id} className="flex min-h-[52px] items-center gap-3 px-[18px] py-2.5">
-              <span className="flex min-w-0 flex-1 flex-col leading-[1.3]">
+            <li key={m.id} className="flex min-h-13 items-center gap-3 px-4.5 py-2.5">
+              <span className="flex min-w-0 flex-1 flex-col leading-snug">
                 <span className="truncate">{name}</span>
                 <span className="text-caption text-faint">{text.role[m.role]}</span>
                 {!always && through && (
@@ -474,7 +478,7 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
           )
         })}
       </ul>
-    </Block>
+    </SettingsGroup>
   )
 }
 
@@ -484,11 +488,11 @@ function HoursTab({ d, set, locked, inbox }: Form) {
   const zones = useMemo(() => timeZones(), [])
   const bad = problems(d)
   return (
-    <div className="flex max-w-[860px] flex-col gap-4">
-      <Block title={<Trans>Business hours</Trans>}>
-        <BlockRow
-          label={<Trans>Appear online only in business hours</Trans>}
-          hint={<Trans>Outside them the product counts as closed.</Trans>}
+    <div className="flex max-w-215 flex-col gap-4">
+      <SettingsGroup flush title={<Trans>Business hours</Trans>}>
+        <SettingsRow
+          title={<Trans>Appear online only in business hours</Trans>}
+          description={<Trans>Outside them the product counts as closed.</Trans>}
         >
           <Switch
             checked={d.hoursOn}
@@ -496,10 +500,10 @@ function HoursTab({ d, set, locked, inbox }: Form) {
             onCheckedChange={(hoursOn) => set({ hoursOn })}
             aria-label={t`Appear online only in business hours`}
           />
-        </BlockRow>
+        </SettingsRow>
         {d.hoursOn ? (
           <>
-            <BlockRow label={<Trans>Days</Trans>}>
+            <SettingsRow fill title={<Trans>Days</Trans>}>
               <span className="flex flex-wrap gap-1" role="group" aria-label={t`Days`}>
                 {WEEKDAYS.map((x) => {
                   const on = d.days.includes(x)
@@ -519,38 +523,38 @@ function HoursTab({ d, set, locked, inbox }: Form) {
                 })}
               </span>
               {d.days.length === 0 && (
-                <p className="text-caption text-warning">
+                <p className="text-caption text-warn">
                   <Trans>No days picked: the product counts as closed all week.</Trans>
                 </p>
               )}
-            </BlockRow>
-            <BlockRow label={<Trans>Opens</Trans>} htmlFor="inbox-open">
+            </SettingsRow>
+            <SettingsRow fill title={<Trans>Opens</Trans>} htmlFor="inbox-open">
               <Input
                 id="inbox-open"
                 type="time"
                 value={d.start}
                 disabled={locked}
                 onChange={(e) => set({ start: e.target.value })}
-                className="h-9 w-auto max-w-40 rounded-[10px] bg-background"
+                className="w-auto max-w-40"
               />
-            </BlockRow>
-            <BlockRow label={<Trans>Closes</Trans>} htmlFor="inbox-close">
+            </SettingsRow>
+            <SettingsRow fill title={<Trans>Closes</Trans>} htmlFor="inbox-close">
               <Input
                 id="inbox-close"
                 type="time"
                 value={d.end}
                 disabled={locked}
                 onChange={(e) => set({ end: e.target.value })}
-                className="h-9 w-auto max-w-40 rounded-[10px] bg-background"
+                className="w-auto max-w-40"
               />
-            </BlockRow>
+            </SettingsRow>
           </>
         ) : (
-          <p className="border-b px-[18px] py-3 text-caption text-faint">
+          <p className="border-b px-4.5 py-3 text-caption text-faint">
             <Trans>The product always counts as open.</Trans>
           </p>
         )}
-        <BlockRow label={<Trans>Time zone</Trans>} htmlFor="inbox-zone">
+        <SettingsRow fill title={<Trans>Time zone</Trans>} htmlFor="inbox-zone">
           <Input
             id="inbox-zone"
             list="inbox-zones"
@@ -558,18 +562,18 @@ function HoursTab({ d, set, locked, inbox }: Form) {
             disabled={locked}
             aria-invalid={bad.zone || undefined}
             onChange={(e) => set({ zone: e.target.value })}
-            className="h-9 max-w-80 rounded-[10px] bg-background"
+            className="max-w-80"
           />
           <datalist id="inbox-zones">
             {zones.map((z) => (
               <option key={z} value={z} />
             ))}
           </datalist>
-        </BlockRow>
-      </Block>
+        </SettingsRow>
+      </SettingsGroup>
       {d.purpose !== "mail" && (
-        <Block title={<Trans>Automatic assignment</Trans>}>
-          <div className="px-[18px] py-4">
+        <SettingsGroup title={<Trans>Automatic assignment</Trans>}>
+          <div className="px-4.5 py-4">
             <AssignmentFields
               scope="inbox"
               mode={d.assignMode}
@@ -579,7 +583,7 @@ function HoursTab({ d, set, locked, inbox }: Form) {
               onCap={(assignCap) => set({ assignCap })}
             />
           </div>
-        </Block>
+        </SettingsGroup>
       )}
       {!inbox.mailbox && <WhoCanReply inbox={inbox} />}
     </div>
@@ -593,22 +597,22 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
   const ses = inbox.ses_tenant
   if (!ses)
     return (
-      <Block
+      <SettingsGroup
         title={<Trans>Amazon SES tenant</Trans>}
         description={<Trans>Sending reputation of this product, kept apart from the others</Trans>}
       >
-        <div className="flex flex-wrap items-center gap-3 px-[18px] py-3.5">
+        <div className="flex flex-wrap items-center gap-3 px-4.5 py-3.5">
           <p className="min-w-0 flex-1 text-muted-foreground">
             <Trans>
               {name} sends through its own SMTP account, so there is no Amazon SES tenant. Checks for SPF, DKIM and
               DMARC are on its e-mail channel.
             </Trans>
           </p>
-          <Button variant="outline" size="sm" render={<Link to="/settings?view=channels" />}>
+          <Button variant="line" size="bar" render={<Link to="/settings?view=channels" />}>
             <Trans>Open channels</Trans>
           </Button>
         </div>
-      </Block>
+      </SettingsGroup>
     )
   const paused = ses.sending_status === "disabled"
   const status = {
@@ -618,7 +622,7 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
   }[ses.sending_status]
   const impact = { none: t`None`, low: t`Low`, high: t`High` }[ses.reputation_impact]
   return (
-    <div className="flex max-w-[860px] flex-col gap-4">
+    <div className="flex max-w-215 flex-col gap-4">
       {paused && canManage && (
         <Notice tone="danger" data-testid="ses-paused">
           <p>
@@ -634,13 +638,15 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
           )}
         </Notice>
       )}
-      <Block
+      <SettingsGroup
+        flush
         title={<Trans>Amazon SES tenant</Trans>}
         description={<Trans>Sending reputation of this product, kept apart from the others</Trans>}
       >
-        <BlockRow
-          label={<Trans>Sending</Trans>}
-          hint={
+        <SettingsRow
+          fill
+          title={<Trans>Sending</Trans>}
+          description={
             ses.state === "pending" ? (
               <Trans>Setting up the tenant…</Trans>
             ) : ses.state === "missing" ? (
@@ -655,20 +661,20 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
           <StatusTag tone={paused ? "danger" : ses.sending_status === "reinstated" ? "warning" : "success"}>
             {status}
           </StatusTag>
-        </BlockRow>
-        <BlockRow label={<Trans>Reputation impact</Trans>} hint={ses.cause || undefined}>
+        </SettingsRow>
+        <SettingsRow fill title={<Trans>Reputation impact</Trans>} description={ses.cause || undefined}>
           <StatusTag
             tone={ses.reputation_impact === "high" ? "danger" : ses.reputation_impact === "low" ? "warning" : "muted"}
           >
             {impact}
           </StatusTag>
-        </BlockRow>
+        </SettingsRow>
         {ses.checked_at && (
-          <BlockRow label={<Trans>Last checked</Trans>}>
+          <SettingsRow fill title={<Trans>Last checked</Trans>}>
             <span className="text-faint">{formatRelative(ses.checked_at, i18n.locale)}</span>
-          </BlockRow>
+          </SettingsRow>
         )}
-      </Block>
+      </SettingsGroup>
     </div>
   )
 }
@@ -690,8 +696,9 @@ function MailTab({ d, set, inbox, locked }: Form) {
     .map((v) => v.trim())
     .filter(Boolean)
   return (
-    <div className="flex max-w-[860px] flex-col gap-4">
-      <Block
+    <div className="flex max-w-215 flex-col gap-4">
+      <SettingsGroup
+        flush
         title={<Trans>Sender identity</Trans>}
         description={
           <Trans>
@@ -701,7 +708,7 @@ function MailTab({ d, set, inbox, locked }: Form) {
           </Trans>
         }
       >
-        <div className="flex items-center justify-end border-b px-[18px] py-2">
+        <div className="flex items-center justify-end border-b px-4.5 py-2">
           {complete ? (
             <StatusTag tone="success">
               <Trans>Complete</Trans>
@@ -712,67 +719,61 @@ function MailTab({ d, set, inbox, locked }: Form) {
             </StatusTag>
           )}
         </div>
-        <BlockRow
-          label={<Trans>Legal name</Trans>}
+        <SettingsRow
+          fill
+          title={<Trans>Legal name</Trans>}
           htmlFor="sender-name"
-          hint={<Trans>Your company or your own name</Trans>}
+          description={<Trans>Your company or your own name</Trans>}
         >
           <Input
             id="sender-name"
             maxLength={200}
             placeholder={t`Example Ltd.`}
-            className="h-9 max-w-96 rounded-[10px] bg-background"
+            className="max-w-96"
             {...field("legal_name")}
           />
-        </BlockRow>
-        <BlockRow
-          label={<Trans>Postal address</Trans>}
+        </SettingsRow>
+        <SettingsRow
+          fill
+          title={<Trans>Postal address</Trans>}
           htmlFor="sender-address"
-          hint={<Trans>A real address where you receive post</Trans>}
+          description={<Trans>A real address where you receive post</Trans>}
         >
-          <Textarea
-            id="sender-address"
-            rows={2}
-            maxLength={500}
-            className="rounded-[10px] bg-background"
-            {...field("postal_address")}
-          />
-        </BlockRow>
-        <BlockRow
-          label={<Trans>Registration</Trans>}
+          <Textarea id="sender-address" rows={2} maxLength={500} {...field("postal_address")} />
+        </SettingsRow>
+        <SettingsRow
+          fill
+          title={<Trans>Registration</Trans>}
           htmlFor="sender-registration"
-          hint={<Trans>Such as a MERSİS number, trade register or VAT id, if you have one</Trans>}
+          description={<Trans>Such as a MERSİS number, trade register or VAT id, if you have one</Trans>}
         >
-          <Input
-            id="sender-registration"
-            maxLength={200}
-            className="h-9 max-w-96 rounded-[10px] bg-background"
-            {...field("registration")}
-          />
-        </BlockRow>
-        <BlockRow
-          label={<Trans>Contact</Trans>}
+          <Input id="sender-registration" maxLength={200} className="max-w-96" {...field("registration")} />
+        </SettingsRow>
+        <SettingsRow
+          fill
+          title={<Trans>Contact</Trans>}
           htmlFor="sender-contact"
-          hint={<Trans>An e-mail address, phone number or web address</Trans>}
+          description={<Trans>An e-mail address, phone number or web address</Trans>}
         >
           <Input
             id="sender-contact"
             maxLength={320}
             placeholder="hello@example.com"
-            className="h-9 max-w-96 rounded-[10px] bg-background"
+            className="max-w-96"
             {...field("contact")}
           />
-        </BlockRow>
+        </SettingsRow>
         {footer.length > 0 && (
-          <div className="px-[18px] py-3" data-testid="sender-footer-preview">
+          <div className="px-4.5 py-3" data-testid="sender-footer-preview">
             <p className="mb-1.5 text-caption text-faint">
               <Trans>In the footer</Trans>
             </p>
             <p className="text-center text-caption whitespace-pre-line text-muted-foreground">{footer.join("\n")}</p>
           </div>
         )}
-      </Block>
-      <Block
+      </SettingsGroup>
+      <SettingsGroup
+        flush
         title={<Trans>Signature</Trans>}
         description={
           <Trans>
@@ -781,7 +782,7 @@ function MailTab({ d, set, inbox, locked }: Form) {
           </Trans>
         }
       >
-        <BlockRow label={<Trans>Default signature</Trans>} htmlFor="inbox-signature">
+        <SettingsRow fill title={<Trans>Default signature</Trans>} htmlFor="inbox-signature">
           <SignatureEditor
             id="inbox-signature"
             value={d.signature}
@@ -789,8 +790,8 @@ function MailTab({ d, set, inbox, locked }: Form) {
             placeholder={t`Best regards,`}
             onChange={(signature) => set({ signature })}
           />
-        </BlockRow>
-      </Block>
+        </SettingsRow>
+      </SettingsGroup>
       <SesTenant inbox={inbox} />
     </div>
   )
@@ -799,15 +800,17 @@ function MailTab({ d, set, inbox, locked }: Form) {
 function DeveloperTab({ d, set, inbox }: Form) {
   const bad = problems(d)
   return (
-    <div className="flex max-w-[860px] flex-col gap-4">
-      <Block
+    <div className="flex max-w-215 flex-col gap-4">
+      <SettingsGroup
+        flush
         title={<Trans>For developers</Trans>}
         description={<Trans>Used in addresses, the widget and the SDKs</Trans>}
       >
-        <BlockRow
-          label={<Trans>Slug</Trans>}
+        <SettingsRow
+          fill
+          title={<Trans>Slug</Trans>}
           htmlFor="inbox-slug"
-          hint={<Trans>Used in addresses and the widget</Trans>}
+          description={<Trans>Used in addresses and the widget</Trans>}
         >
           <Input
             id="inbox-slug"
@@ -815,27 +818,27 @@ function DeveloperTab({ d, set, inbox }: Form) {
             maxLength={64}
             aria-invalid={bad.slug || undefined}
             onChange={(e) => set({ slug: e.target.value })}
-            className="h-9 max-w-80 rounded-[10px] bg-background"
+            className="max-w-80"
           />
           {bad.slug && (
-            <p role="alert" className="text-caption text-destructive">
+            <p role="alert" className="text-caption text-bad">
               <Trans>Use lowercase letters, digits and single dashes.</Trans>
             </p>
           )}
-        </BlockRow>
+        </SettingsRow>
         {!inbox.mailbox && (
           <>
-            <BlockRow label={<Trans>Webhooks for this product</Trans>}>
+            <SettingsRow fill title={<Trans>Webhooks for this product</Trans>}>
               <div>
-                <Button variant="outline" size="sm" render={<Link to="webhooks" />}>
+                <Button variant="line" size="bar" render={<Link to="webhooks" />}>
                   <Trans>Manage</Trans>
                 </Button>
               </div>
-            </BlockRow>
+            </SettingsRow>
             <IdentitySecretRow />
           </>
         )}
-      </Block>
+      </SettingsGroup>
       <DeleteProduct />
     </div>
   )
@@ -895,11 +898,11 @@ function Editor({ inbox }: { inbox: Inbox }) {
   ]
   return (
     <>
-      <PageHeader
+      <SettingsHeader
         back={{ to: "/settings", label: t`Products` }}
         title={
-          <span className="flex min-w-0 items-center gap-3">
-            <InboxMark name={inbox.name} color={inbox.branding.color} className="size-9 rounded-[10px] text-[16px]" />
+          <span className="flex min-w-0 items-center gap-1.5">
+            <ProductSquare color={inbox.branding.color} />
             <span className="truncate">{inbox.name}</span>
           </span>
         }
@@ -960,8 +963,8 @@ function MailboxPage({ inbox }: { inbox: Inbox }) {
   if (!readsMailbox(inbox))
     return (
       <>
-        <PageHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
-        <ul className="max-w-[860px]">
+        <SettingsHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
+        <ul className="max-w-215">
           <LockedMailbox inbox={inbox} />
         </ul>
       </>
@@ -969,7 +972,7 @@ function MailboxPage({ inbox }: { inbox: Inbox }) {
   if (inbox.mailbox?.access !== "owner" && inbox.mailbox)
     return (
       <>
-        <PageHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
+        <SettingsHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
         <Notice>
           <Trans>Only the owner of a personal mailbox manages its settings.</Trans>
         </Notice>
@@ -987,7 +990,7 @@ export function InboxWebhooks({ children }: { children: React.ReactNode }) {
     <InboxProvider>
       {(inbox) => (
         <>
-          <PageHeader
+          <SettingsHeader
             title={<Trans>Webhooks for {inbox.name}</Trans>}
             back={{ to: `/settings/inboxes/${inbox.id}`, label: inbox.name }}
           />

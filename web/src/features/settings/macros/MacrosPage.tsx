@@ -4,13 +4,19 @@ import { PencilIcon, PlusIcon, Trash2Icon, ZapIcon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { EmptyView } from "@/components/common/EmptyView"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { Button } from "@/components/ui/button"
 import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
 import { MacroForm } from "@/features/settings/macros/MacroForm"
-import { Card, Chip, Row, Rows } from "@/features/settings/ui"
+import { SettingsList } from "@/components/common/SettingsGroup"
+import { ToneChip } from "@/components/common/ToneChip"
 import { api, unwrap, type Macro } from "@/lib/api"
 import { keys } from "@/lib/keys"
+import { useSelection } from "@/hooks/use-selection"
 import { useSession } from "@/lib/session"
 import { useMacros } from "@/lib/workspace"
 
@@ -25,8 +31,17 @@ export function MacrosPage() {
     mutationFn: (id: string) => unwrap(api.DELETE("/v1/macros/{macroId}", { params: { path: { macroId: id } } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.macros(ws) }),
   })
+  const rows = macros.data ?? []
+  const selectable = rows.filter((m) => m.visibility === "personal" || canManage)
+  const selection = useSelection(selectable.map((m) => m.id))
+  const check = (m: Macro): RowCheck => ({
+    checked: selection.has(m.id),
+    selecting: selection.selecting,
+    name: m.name,
+    onToggle: (range) => selection.toggle(m.id, range),
+  })
   const add = (
-    <Button onClick={() => setEditing("new")} disabled={!!editing} data-testid="macro-new">
+    <Button size="bar" variant="ink" onClick={() => setEditing("new")} disabled={!!editing} data-testid="macro-new">
       <PlusIcon />
       <Trans>New macro</Trans>
     </Button>
@@ -34,7 +49,7 @@ export function MacrosPage() {
   return (
     <>
       <GeneralHeader current="macros" plain />
-      <Intro action={macros.data && macros.data.length > 0 ? add : undefined}>
+      <Intro action={add}>
         <Trans>
           A macro is a reply plus actions: labels, assignee, status, priority or snooze. Type / and its shortcut in the
           composer; the actions apply when the reply is sent.
@@ -47,57 +62,84 @@ export function MacrosPage() {
           onClose={() => setEditing(null)}
         />
       )}
-      {macros.data && macros.data.length === 0 ? (
-        <EmptyBox icon={ZapIcon} title={<Trans>No macros yet</Trans>} actions={!editing && add} testId="macros-empty">
-          <Trans>Save a reply together with what should happen to the conversation when you send it.</Trans>
-        </EmptyBox>
+      {macros.isPending ? (
+        <SettingsList>
+          <ListSkeleton rows={3} />
+        </SettingsList>
+      ) : rows.length === 0 ? (
+        <EmptyView
+          icon={<ZapIcon aria-hidden className="size-6 text-faint" />}
+          title={<Trans>No macros yet</Trans>}
+          text={<Trans>Save a reply together with what should happen to the conversation when you send it.</Trans>}
+          testId="macros-empty"
+        />
       ) : (
-        <Card flush>
-          <Rows>
-            {(macros.data ?? []).map((m) => {
+        <>
+          {selectable.length > 0 && <SelectAllRow selection={selection} total={selectable.length} />}
+          <SettingsList label={t`Macros`} testId="macros-list">
+            {rows.map((m) => {
               const editable = m.visibility === "personal" || canManage
               return (
-                <Row key={m.id} className="items-start" data-testid="macro-row">
-                  <code className="mt-0.5 shrink-0 rounded-md bg-surface px-1.5 py-px font-mono text-caption text-muted-foreground">
-                    /{m.shortcut}
-                  </code>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 text-body font-medium">
-                      <span className="truncate">{m.name}</span>
-                      <Chip>{m.visibility === "shared" ? <Trans>Shared</Trans> : <Trans>Personal</Trans>}</Chip>
-                    </p>
-                    <p className="truncate text-caption text-muted-foreground">
-                      {m.body ?? <Trans>Actions only</Trans>}
-                    </p>
-                  </div>
-                  {editable && (
-                    <>
-                      <Button variant="ghost" size="icon-sm" aria-label={t`Edit`} onClick={() => setEditing(m)}>
-                        <PencilIcon />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t`Delete`}
-                        onClick={() =>
-                          confirm({
-                            title: <Trans>Delete this macro?</Trans>,
-                            confirm: <Trans>Delete</Trans>,
-                            run: () => remove.mutate(m.id),
-                          })
-                        }
-                      >
-                        <Trash2Icon />
-                      </Button>
-                    </>
-                  )}
-                </Row>
+                <ListRow
+                  key={m.id}
+                  rowId={m.id}
+                  testId="macro-row"
+                  variant="two-line"
+                  check={editable ? check(m) : undefined}
+                  sender={m.name}
+                  title={m.body ?? <Trans>Actions only</Trans>}
+                  labels={
+                    <ToneChip>{m.visibility === "shared" ? <Trans>Shared</Trans> : <Trans>Personal</Trans>}</ToneChip>
+                  }
+                  meta={<span className="font-mono">/{m.shortcut}</span>}
+                  action={
+                    editable && (
+                      <>
+                        <Button variant="plain" size="icon-bar" aria-label={t`Edit`} onClick={() => setEditing(m)}>
+                          <PencilIcon />
+                        </Button>
+                        <Button
+                          variant="plain"
+                          size="icon-bar"
+                          aria-label={t`Delete`}
+                          onClick={() =>
+                            confirm({
+                              title: <Trans>Delete this macro?</Trans>,
+                              confirm: <Trans>Delete</Trans>,
+                              run: () => remove.mutate(m.id),
+                            })
+                          }
+                        >
+                          <Trash2Icon />
+                        </Button>
+                      </>
+                    )
+                  }
+                />
               )
             })}
-          </Rows>
-          <ErrorLine error={macros.error ?? remove.error} className="px-5 pb-4" />
-        </Card>
+          </SettingsList>
+        </>
       )}
+      <ErrorLine error={macros.error ?? remove.error} />
+      <EachBulkBar
+        selection={selection}
+        name={(id) => rows.find((m) => m.id === id)?.name ?? id}
+        placement="sticky"
+        actions={[
+          {
+            key: "delete",
+            label: <Trans>Delete</Trans>,
+            title: t`Delete the selected macros`,
+            icon: <Trash2Icon aria-hidden />,
+            bad: true,
+            deletes: true,
+            confirm: { title: <Trans>Delete the selected macros?</Trans>, confirm: <Trans>Delete</Trans> },
+            run: (id) => unwrap(api.DELETE("/v1/macros/{macroId}", { params: { path: { macroId: id } } })),
+            after: () => void qc.invalidateQueries({ queryKey: keys.macros(ws) }),
+          },
+        ]}
+      />
       {confirmDialog}
     </>
   )

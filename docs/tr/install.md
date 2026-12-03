@@ -111,8 +111,9 @@ SMTP yoksa kod `docker compose logs yuva` çıktısındadır.
 
 ### 6. İhtiyacınız olanı kurun
 
-İlk sahip **Ana sayfa**'ya (`/`) düşer; orada henüz kurulmayanlar listelenir. Bu listeden
-**Yuva'yı kur** sayfasını (`/setup`) açın. Altı kart vardır; istediklerinizi seçin, her biri birkaç
+İlk sahip **Yeni** sayfasına, yani henüz kimsenin almadığı konuşmalara düşer. Kurulum bitmediği sürece
+kenar çubuğunda ilerlemenizi gösteren **Kurulum** öğesi durur, örneğin 1/4; **Yuva'yı kur** sayfasına
+(`/setup`) oradan ulaşırsınız. Altı kart vardır; istediklerinizi seçin, her biri birkaç
 dakika sürer ve istediğiniz zaman geri dönebilirsiniz:
 
 | Kart | Ne yapar | Rehber |
@@ -127,9 +128,8 @@ dakika sürer ve istediğiniz zaman geri dönebilirsiniz:
 Kurulmuş bir kart kaç tane olduğunu gösterir ve değiştireceğiniz yeri açar. Yuva kurulumu kendiliğinden
 açmaz; **Sonra yaparım** sizi bulunduğunuz yere döndürür. Sonra ekibinizi davet edin.
 
-Sahipler ve yöneticiler Ana sayfa'yı `/` adresinde açar (kısayol `g h`): bugünün gelen kutusu, her
-web sitesi ve uygulama için bugünkü, son 30 dakikadaki ve yedi günlük ziyaretçiler, son bülten ve kurulum
-listesi. Temsilciler `/` adresinde gelen kutusunu açar; gelen kutusu `/conversations` adresindedir de.
+Herkes **Yeni** sayfasında açılır. Gelen kutusu sahipler ve yöneticiler için `/conversations`, temsilciler
+için `/` adresindedir. Kenar çubuğundaki öğenin çarpısı onu sizin için gizler.
 Analitik kurulumunun kısayolu `/analytics/new` hâlâ çalışır.
 
 ## Helm ile Kubernetes

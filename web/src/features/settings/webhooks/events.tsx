@@ -6,7 +6,7 @@ import { useEnumText, WEBHOOK_EVENTS } from "@/components/common/text"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { ToggleRow } from "@/features/settings/ui"
+import { ToggleRow } from "@/components/common/FormParts"
 import { ApiError, type WebhookEventType } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -137,7 +137,7 @@ export function EventPicker({
       return next
     })
   return (
-    <ul className="divide-y rounded-xl border" data-testid="webhook-events">
+    <ul className="divide-y border-y border-hairline" data-testid="webhook-events">
       {GROUPS.map(([id, evs]) => {
         const count = evs.filter((e) => chosen.has(e)).length
         const shown = open.has(id)
@@ -169,7 +169,7 @@ export function EventPicker({
               </button>
             </div>
             {shown && (
-              <div className="flex flex-col border-t bg-surface/50">
+              <div className="flex flex-col border-t bg-raise/50">
                 <ul className="divide-y">
                   {evs.map((ev) => (
                     <li key={ev}>

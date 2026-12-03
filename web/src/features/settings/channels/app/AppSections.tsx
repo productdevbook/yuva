@@ -7,7 +7,7 @@ import { AppAccessFields } from "@/features/settings/channels/app/AppFields"
 import { AppInstall } from "@/features/settings/channels/app/AppInstall"
 import { appChannelInput, appForm, type AppForm } from "@/features/settings/channels/app/form"
 import { PageSection, useLatestChannel, usePatchChannel } from "@/features/settings/channels/sections"
-import { Card } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import type { Channel } from "@/lib/api"
 
 export function AppAccessSection({ channel }: { channel: Channel }) {
@@ -33,9 +33,9 @@ export function AppAccessSection({ channel }: { channel: Channel }) {
   }
   return (
     <PageSection id="access" title={<Trans>Access</Trans>}>
-      <Card>
+      <SettingsGroup>
         <AppAccessFields f={f} set={set} />
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -43,9 +43,9 @@ export function AppAccessSection({ channel }: { channel: Channel }) {
 export function AppInstallSection({ channel }: { channel: Channel }) {
   return (
     <PageSection id="install" title={<Trans>Install</Trans>}>
-      <Card>
+      <SettingsGroup>
         <AppInstall channel={channel} />
-      </Card>
+      </SettingsGroup>
     </PageSection>
   )
 }

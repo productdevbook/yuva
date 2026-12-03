@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Sec } from "@/features/settings/workspace/parts"
-import { Card, Field, FormActions, FormCard } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Field, FormActions } from "@/components/common/FormParts"
 import {
   api,
   unwrap,
@@ -21,7 +22,7 @@ import {
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
-export type ChannelPatch = {
+type ChannelPatch = {
   name?: string
   attachments?: ChannelAttachmentsInput
   settings?: Record<string, unknown>
@@ -79,7 +80,7 @@ export function NameSection({ channel }: { channel: Channel }) {
   const dirty = name.trim() !== channel.name
   return (
     <PageSection id="general" title={<Trans>General</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() => patch.mutate({ name: name.trim() }, { onSuccess: (saved) => setName(saved.name) })}
         footer={
           <FormActions
@@ -103,7 +104,7 @@ export function NameSection({ channel }: { channel: Channel }) {
             data-testid="channel-name"
           />
         </Field>
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -126,7 +127,7 @@ export function ApiSettingsSection({ channel }: { channel: Channel }) {
   const dirty = raw !== stored
   return (
     <PageSection id="settings" title={<Trans>Settings</Trans>}>
-      <FormCard
+      <SettingsGroup
         onSubmit={() =>
           settings &&
           patch.mutate({ settings }, { onSuccess: (saved) => setRaw(JSON.stringify(saved.settings, null, 2)) })
@@ -146,10 +147,10 @@ export function ApiSettingsSection({ channel }: { channel: Channel }) {
           error={settings ? undefined : <Trans>This is not a JSON object.</Trans>}
         >
           <Textarea
+            variant="code"
             id="channel-settings"
             rows={6}
             spellCheck={false}
-            className="font-mono text-caption"
             value={raw}
             aria-invalid={!settings}
             onChange={(e) => {
@@ -158,7 +159,7 @@ export function ApiSettingsSection({ channel }: { channel: Channel }) {
             }}
           />
         </Field>
-      </FormCard>
+      </SettingsGroup>
     </PageSection>
   )
 }
@@ -179,14 +180,14 @@ export function RemoveSection({ channel }: { channel: Channel }) {
   })
   return (
     <PageSection id="remove" title={<Trans>Remove</Trans>} tone="danger">
-      <Card tone="danger">
+      <SettingsGroup tone="danger">
         <div className="flex flex-wrap items-center gap-3">
           <p className="min-w-0 flex-1 text-body text-muted-foreground">
             <Trans>Conversations that started on this channel keep their messages.</Trans>
           </p>
           <Button
-            variant="destructive"
-            size="sm"
+            variant="line-bad"
+            size="bar"
             disabled={remove.isPending}
             data-testid="channel-remove"
             onClick={() =>
@@ -202,7 +203,7 @@ export function RemoveSection({ channel }: { channel: Channel }) {
           </Button>
         </div>
         <ErrorLine error={remove.error} className="text-caption" />
-      </Card>
+      </SettingsGroup>
       {confirmDialog}
     </PageSection>
   )

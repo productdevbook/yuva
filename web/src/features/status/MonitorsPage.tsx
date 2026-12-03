@@ -1,41 +1,28 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
+  ActivityIcon,
   KeyRoundIcon,
   MoreHorizontalIcon,
   PauseIcon,
   PlayIcon,
-  PlusIcon,
   Trash2Icon,
   TriangleAlertIcon,
 } from "lucide-react"
 import { useRef, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 
-import {
-  Dot,
-  ErrorLine,
-  InfoColumn,
-  InfoSection,
-  KV,
-  PageLayout,
-  PageTop,
-  toast,
-  topButton,
-  useConfirm,
-} from "@/components/common"
-import {
-  boxRowClass,
-  FilterMenu,
-  FilterRow,
-  KeyHints,
-  ListBox,
-  ListBoxEmpty,
-  ListBoxSkeleton,
-  PageTitle,
-} from "@/components/common/ListBox"
-import { ProductFilter, useProductScope } from "@/components/common/ProductFilter"
+import { ErrorLine, Notice, toast, useConfirm } from "@/components/common"
+import { DetailHead } from "@/components/common/DetailLayout"
+import { EmptyView } from "@/components/common/EmptyView"
+import { GroupHeader } from "@/components/common/GroupHeader"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { EachBulkBar } from "@/components/common/EachBulk"
+import { ListRow, type RowCheck } from "@/components/common/ListRow"
+import { SelectAllRow } from "@/components/common/SelectAllRow"
+import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
 import { keyLabel, MONITOR_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
 import { formatDate, formatDuration, formatRelative, formatShort } from "@/components/common/text"
+import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -44,14 +31,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Overline } from "@/components/common/Overline"
+import { useClosedGroups } from "@/features/broadcasts/BroadcastsFrame"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { look } from "@/features/inbox/PageFrame"
 import { IncidentForm, type IncidentPrefill } from "@/features/status/IncidentForm"
 import { MonitorChecks } from "@/features/status/MonitorChecks"
 import { MonitorForm } from "@/features/status/MonitorForm"
 import { MonitorTokenDialog } from "@/features/status/MonitorToken"
-import { Pill, ProductTag } from "@/features/status/PageFrame"
+import { Pill } from "@/components/common/ToneChip"
 import {
   incidentLink,
   monitorLink,
@@ -61,13 +50,16 @@ import {
   usePagesComponents,
   usePagesIncidents,
   usePagesMonitors,
+  useStatusEach,
 } from "@/features/status/queries"
 import { ResponseChart } from "@/features/status/ResponseChart"
 import { useStatusScope } from "@/features/status/scope"
+import { StatusDetail, StatusShell, useScopedLink } from "@/features/status/StatusFrame"
 import { isClosed, useStatusText } from "@/features/status/text"
 import { usePercent } from "@/features/status/UptimeBars"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useNow } from "@/hooks/use-now"
+import { useSelection } from "@/hooks/use-selection"
 import type {
   Inbox,
   StatusComponent,
@@ -130,8 +122,8 @@ function Spark({ m, groups }: { m: StatusMonitor; groups: ReturnType<typeof useS
         <span
           key={i}
           className={cn(
-            "min-w-px flex-1 rounded-t-[2px]",
-            g.checks === 0 ? "bg-muted" : g.failed ? "bg-destructive/70" : timed ? "bg-success/70" : "bg-success/30",
+            "min-w-px flex-1 rounded-t-xs",
+            g.checks === 0 ? "bg-muted" : g.failed ? "bg-bad/70" : timed ? "bg-ok/70" : "bg-ok/30",
             timed && g.checks > 0 && i !== bars.length - 1 && "opacity-70"
           )}
           style={{ height: g.checks === 0 ? 2 : timed ? Math.max(3, Math.round((24 * g.ms) / top)) : 24 }}
@@ -172,62 +164,60 @@ function IncidentLine({ page, i }: { page: string; i: StatusIncident }) {
   )
 }
 
-function Fact({ k, v }: { k: React.ReactNode; v: React.ReactNode }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 py-1.5">
-      <dt className="shrink-0 text-muted-foreground">{k}</dt>
-      <dd className="min-w-0 text-end break-all">{v}</dd>
-    </div>
-  )
-}
-
 function Rules({ m, onEdit, canManage }: { m: StatusMonitor; onEdit: () => void; canManage: boolean }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useStatusText()
   const goal = target(m)
   const http = m.http
   return (
     <section className="flex flex-col gap-2" data-testid="status-monitor-rules">
       <div className="flex items-center justify-between">
-        <h3 className="text-body font-medium">
+        <Overline>
           <Trans>Rules</Trans>
-        </h3>
+        </Overline>
         {canManage && (
-          <Button variant="ghost" size="sm" onClick={onEdit}>
+          <Button variant="plain" size="bar" onClick={onEdit}>
             <Trans>Edit</Trans>
           </Button>
         )}
       </div>
-      <dl className="divide-y rounded-xl border bg-card px-4 py-1.5 text-body">
+      <PropertiesPanel label={t`Rules`} look="ruled" docked={false} className="w-full rounded-panel border">
         {goal && (
-          <Fact
-            k={m.kind === "tcp" ? <Trans>Host</Trans> : <Trans>Address</Trans>}
-            v={<span className="font-mono text-[13px]">{goal}</span>}
+          <PropertyRow
+            label={m.kind === "tcp" ? <Trans>Host</Trans> : <Trans>Address</Trans>}
+            value={
+              <span className="font-mono text-small" dir="ltr">
+                {goal}
+              </span>
+            }
           />
         )}
         {m.kind === "heartbeat" && m.interval && (
-          <Fact k={<Trans>Expected every</Trans>} v={formatDuration(m.interval, i18n.locale)} />
+          <PropertyRow label={<Trans>Expected every</Trans>} value={formatDuration(m.interval, i18n.locale)} />
         )}
         {m.kind === "heartbeat" && m.grace !== undefined && (
-          <Fact
-            k={<Trans>Grace</Trans>}
-            v={m.grace === 0 ? <Trans>None</Trans> : formatDuration(m.grace, i18n.locale)}
+          <PropertyRow
+            label={<Trans>Grace</Trans>}
+            value={m.grace === 0 ? <Trans>None</Trans> : formatDuration(m.grace, i18n.locale)}
           />
         )}
         {(m.kind === "http" || m.kind === "tcp") && m.interval && (
-          <Fact k={<Trans>Check every</Trans>} v={formatDuration(m.interval, i18n.locale)} />
+          <PropertyRow label={<Trans>Check every</Trans>} value={formatDuration(m.interval, i18n.locale)} />
         )}
         {http && (
-          <Fact k={<Trans>Expected status</Trans>} v={`${http.expected_status_min}–${http.expected_status_max}`} />
+          <PropertyRow
+            label={<Trans>Expected status</Trans>}
+            value={`${http.expected_status_min}–${http.expected_status_max}`}
+          />
         )}
         {m.timeout !== undefined && (m.kind === "http" || m.kind === "tcp") && (
-          <Fact k={<Trans>Timeout</Trans>} v={formatDuration(m.timeout, i18n.locale)} />
+          <PropertyRow label={<Trans>Timeout</Trans>} value={formatDuration(m.timeout, i18n.locale)} />
         )}
-        <Fact k={<Trans>Failures to go down</Trans>} v={m.failure_threshold} />
-        <Fact k={<Trans>Successes to recover</Trans>} v={m.recovery_threshold} />
-        <Fact k={<Trans>State while down</Trans>} v={text.component[m.failure_state]} />
-        <Fact k={<Trans>When it goes down</Trans>} v={text.onFailure[m.on_failure]} />
-      </dl>
+        <PropertyRow label={<Trans>Failures to go down</Trans>} value={m.failure_threshold} />
+        <PropertyRow label={<Trans>Successes to recover</Trans>} value={m.recovery_threshold} />
+        <PropertyRow label={<Trans>State while down</Trans>} value={text.component[m.failure_state]} />
+        <PropertyRow label={<Trans>When it goes down</Trans>} value={text.onFailure[m.on_failure]} />
+      </PropertiesPanel>
     </section>
   )
 }
@@ -237,11 +227,9 @@ function Address({ m, onRotate, canManage }: { m: StatusMonitor; onRotate: () =>
   const last = m.last_result_at ? formatRelative(m.last_result_at, i18n.locale) : null
   return (
     <section className="flex flex-col gap-2" data-testid="status-monitor-address">
-      <h3 className="text-body font-medium">
-        {m.kind === "heartbeat" ? <Trans>Heartbeat address</Trans> : <Trans>Push address</Trans>}
-      </h3>
-      <div className="flex flex-col gap-2 rounded-xl border bg-card p-4">
-        <code className="font-mono text-[13px] break-all">{m.token_prefix ?? ""}••••••••••••</code>
+      <Overline>{m.kind === "heartbeat" ? <Trans>Heartbeat address</Trans> : <Trans>Push address</Trans>}</Overline>
+      <div className="flex flex-col gap-2 rounded-panel border border-hairline p-3.5">
+        <code className="font-mono text-small break-all">{m.token_prefix ?? ""}••••••••••••</code>
         <p className="text-small text-faint">
           <Trans>
             The full address is shown only once, when you make it. Anyone who has it can report for this monitor.
@@ -252,7 +240,7 @@ function Address({ m, onRotate, canManage }: { m: StatusMonitor; onRotate: () =>
             {last ? <Trans>Last result {last}</Trans> : <Trans>Nothing has arrived yet.</Trans>}
           </span>
           {canManage && (
-            <Button variant="outline" className={look.btnSm} onClick={onRotate}>
+            <Button variant="line" size="bar" onClick={onRotate}>
               <KeyRoundIcon />
               <Trans>Make new address</Trans>
             </Button>
@@ -282,7 +270,7 @@ function Pane({
   onEdit: () => void
   onIncident: () => void
   onToken: (m: StatusMonitorWithToken, rotated: boolean) => void
-  layout?: (parts: { actions: React.ReactNode; body: React.ReactNode; aside: React.ReactNode }) => React.ReactNode
+  layout: (parts: { actions: React.ReactNode; body: React.ReactNode; aside: React.ReactNode }) => React.ReactNode
 }) {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
@@ -337,12 +325,11 @@ function Pane({
       : {}
   )
 
-  const btn = layout ? topButton : look.btnSm
   const actions = canManage && (
     <>
       <Button
-        variant="outline"
-        className={btn}
+        variant="plain"
+        size="bar"
         onClick={onEdit}
         title={t`Edit (${editKey})`}
         data-testid="status-monitor-edit"
@@ -350,8 +337,8 @@ function Pane({
         <Trans>Edit</Trans>
       </Button>
       <Button
-        variant="outline"
-        className={btn}
+        variant="plain"
+        size="bar"
         disabled={mut.update.isPending}
         onClick={pause}
         title={(m.paused ? t`Resume` : t`Pause`) + ` (${pauseKey})`}
@@ -362,7 +349,7 @@ function Pane({
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={<Button variant="ghost" size="icon-sm" className="text-faint" aria-label={t`More for ${name}`} />}
+          render={<Button variant="plain" size="icon-bar" aria-label={t`More for ${name}`} />}
           data-testid="status-monitor-menu"
         >
           <MoreHorizontalIcon />
@@ -390,22 +377,12 @@ function Pane({
     </>
   )
   const heading = (
-    <header className={cn("flex flex-wrap items-start gap-x-3 gap-y-2", layout && "mt-3")}>
-      <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <h2
-            className={cn(
-              "min-w-0 font-semibold",
-              layout ? "m-0 text-page leading-[34px] break-words" : "truncate text-[17px] leading-[1.3]"
-            )}
-            title={name}
-          >
-            {name}
-          </h2>
-          <Pill tone={s.tone}>{s.label}</Pill>
-        </div>
-        <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-caption text-muted-foreground">
-          {page && <ProductTag name={inbox?.name ?? page.name} color={inbox?.branding.color} />}
+    <DetailHead
+      product={page && { name: inbox?.name ?? page.name, color: inbox?.branding.color }}
+      title={name}
+      meta={
+        <>
+          {page && <span aria-hidden>·</span>}
           <span>{cname}</span>
           <span aria-hidden>·</span>
           <span>{text.monitorKind[m.kind]}</span>
@@ -415,20 +392,18 @@ function Pane({
               <span>{every}</span>
             </>
           )}
-        </p>
-      </div>
-    </header>
+          <Pill tone={s.tone}>{s.label}</Pill>
+        </>
+      }
+    />
   )
   const body = (
     <>
       <ErrorLine error={mut.update.error ?? mut.remove.error ?? mut.rotate.error} />
       {down && (
-        <div
-          className="flex flex-col gap-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4"
-          data-testid="status-monitor-down"
-        >
-          <div className="flex flex-col leading-[1.4]">
-            <span className="font-semibold text-destructive">
+        <Notice tone="danger" data-testid="status-monitor-down">
+          <div className="flex flex-col">
+            <span className="font-medium text-bad">
               <Trans>Down since {since}</Trans>
             </span>
             {m.last_message && <span>{m.last_message}</span>}
@@ -439,49 +414,47 @@ function Pane({
             </span>
           </div>
           {incident ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-destructive/20 pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3">
               <IncidentLine page={m.page_id} i={incident} />
-              <Button
-                variant="outline"
-                className={look.btnSm}
-                render={<Link to={incidentLink(m.page_id, incident.id)} />}
-              >
+              <Button variant="line" size="bar" render={<Link to={incidentLink(m.page_id, incident.id)} />}>
                 <Trans>Open incident</Trans>
               </Button>
             </div>
           ) : (
             canManage && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-destructive/20 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3">
                 <span className="min-w-48 flex-1 text-small text-muted-foreground">
                   <Trans>Customers cannot see this yet. Tell them with an incident.</Trans>
                 </span>
-                <Button className={look.btnInkSm} onClick={onIncident}>
+                <Button variant="ink" size="bar" onClick={onIncident}>
                   <Trans>Open an incident</Trans>
                 </Button>
               </div>
             )
           )}
-        </div>
+        </Notice>
       )}
       {!down && !m.paused && m.state === "up" && incident && !closed && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-success/40 bg-success/8 p-4">
-          <span className="flex min-w-48 flex-1 flex-col leading-[1.4]">
-            <span className="font-semibold text-success">
-              <Trans>Up again</Trans>
+        <Notice tone="ok">
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="flex min-w-48 flex-1 flex-col">
+              <span className="font-medium text-ok">
+                <Trans>Up again</Trans>
+              </span>
+              <span className="text-small text-muted-foreground">
+                <Trans>An incident is still open. Post the all-clear.</Trans>
+              </span>
             </span>
-            <span className="text-small text-muted-foreground">
-              <Trans>An incident is still open. Post the all-clear.</Trans>
-            </span>
+            <Button variant="line" size="bar" render={<Link to={incidentLink(m.page_id, incident.id)} />}>
+              <Trans>Open incident</Trans>
+            </Button>
           </span>
-          <Button variant="outline" className={look.btnSm} render={<Link to={incidentLink(m.page_id, incident.id)} />}>
-            <Trans>Open incident</Trans>
-          </Button>
-        </div>
+        </Notice>
       )}
       {m.paused && (
-        <p className="rounded-xl border border-dashed px-4 py-3 text-muted-foreground">
+        <Notice>
           <Trans>Paused. Results are ignored and the component goes back to how you set it.</Trans>
-        </p>
+        </Notice>
       )}
       <ResponseChart pageId={m.page_id} monitorId={m.id} kind={m.kind} />
       {hasAddress && <Address m={m} onRotate={rotate} canManage={canManage} />}
@@ -489,50 +462,20 @@ function Pane({
       <MonitorChecks monitor={m} />
     </>
   )
-  if (layout)
-    return (
-      <>
-        {layout({
-          actions,
-          body: (
-            <div className="flex flex-col gap-4" data-testid="status-monitor-pane">
-              {heading}
-              {body}
-            </div>
-          ),
-          aside: <MonitorInfo m={m} page={page} component={component} incident={incident} />,
-        })}
-        {dialog}
-      </>
-    )
   return (
-    <div className="flex min-h-full flex-col gap-4 p-5 pb-16 phone:px-4" data-testid="status-monitor-pane">
-      <header className="flex flex-wrap items-start gap-x-3 gap-y-2">
-        <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
-          <div className="flex min-w-0 items-center gap-2">
-            <h2 className="min-w-0 truncate text-[17px] leading-[1.3] font-semibold" title={name}>
-              {name}
-            </h2>
-            <Pill tone={s.tone}>{s.label}</Pill>
+    <>
+      {layout({
+        actions,
+        body: (
+          <div className="flex flex-col gap-4" data-testid="status-monitor-pane">
+            {heading}
+            {body}
           </div>
-          <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-caption text-muted-foreground">
-            {page && <ProductTag name={inbox?.name ?? page.name} color={inbox?.branding.color} />}
-            <span>{cname}</span>
-            <span aria-hidden>·</span>
-            <span>{text.monitorKind[m.kind]}</span>
-            {every && m.kind !== "push" && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{every}</span>
-              </>
-            )}
-          </p>
-        </div>
-        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
-      </header>
-      {body}
+        ),
+        aside: <MonitorInfo m={m} page={page} component={component} incident={incident} />,
+      })}
       {dialog}
-    </div>
+    </>
   )
 }
 
@@ -547,7 +490,7 @@ function MonitorInfo({
   component?: StatusComponent
   incident?: StatusIncident
 }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useStatusText()
   const stateOf = useStateLabel()
   const percent = usePercent()
@@ -556,51 +499,51 @@ function MonitorInfo({
   const tone = { success: "ok", danger: "bad", muted: undefined } as const
   return (
     <>
-      <InfoSection title={<Trans>Monitor</Trans>}>
-        <KV label={<Trans>State</Trans>} value={s.label} tone={tone[s.tone]} />
-        <KV label={<Trans>Since</Trans>} value={formatShort(m.state_since, i18n.locale)} />
-        <KV label={<Trans>Kind</Trans>} value={text.monitorKind[m.kind]} />
-        {summary?.uptime !== undefined && (
-          <KV label={<Trans>Uptime, 24 hours</Trans>} value={percent(summary.uptime)} />
-        )}
+      <PropertyGroup title={t`Monitor`}>
+        <PropertyRow label={t`State`} value={s.label} tone={tone[s.tone]} />
+        <PropertyRow label={t`Since`} value={formatShort(m.state_since, i18n.locale)} />
+        <PropertyRow label={t`Kind`} value={text.monitorKind[m.kind]} />
+        {summary?.uptime !== undefined && <PropertyRow label={t`Uptime, 24 hours`} value={percent(summary.uptime)} />}
         {m.last_result_at && (
-          <KV label={<Trans>Last result</Trans>} value={formatRelative(m.last_result_at, i18n.locale)} />
+          <PropertyRow label={t`Last result`} value={formatRelative(m.last_result_at, i18n.locale)} />
         )}
-      </InfoSection>
-      <InfoSection title={<Trans>Status page</Trans>}>
-        {page && <KV label={<Trans>Page</Trans>} value={page.name} to={statusLink(page.id)} />}
-        <KV label={<Trans>Component</Trans>} value={component?.name ?? "–"} />
-        <KV label={<Trans>State while down</Trans>} value={text.component[m.failure_state]} />
+      </PropertyGroup>
+      <PropertyGroup title={t`Status page`}>
+        {page && <PropertyRow label={t`Page`} value={page.name} to={statusLink(page.id)} />}
+        <PropertyRow label={t`Component`} value={component?.name ?? "–"} />
+        <PropertyRow label={t`State while down`} value={text.component[m.failure_state]} />
         {incident && (
-          <KV label={<Trans>Incident</Trans>} value={incident.title} to={incidentLink(m.page_id, incident.id)} />
+          <PropertyRow label={t`Incident`} value={incident.title} to={incidentLink(m.page_id, incident.id)} />
         )}
-      </InfoSection>
+      </PropertyGroup>
     </>
   )
 }
 
+const STATE_DOT = { success: "bg-ok", danger: "bg-bad", muted: "bg-muted-foreground" }
+
 function MonitorRow({
   m,
+  check,
   page,
   inbox,
   component,
   incident,
   cursor,
   canManage,
-  onOpen,
   onIncident,
 }: {
   m: StatusMonitor
+  check?: RowCheck
   page?: StatusPage
   inbox?: Inbox
   component?: StatusComponent
   incident?: StatusIncident
   cursor: boolean
   canManage: boolean
-  onOpen: () => void
   onIncident: () => void
 }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const percent = usePercent()
   const stateOf = useStateLabel()
   const text = useStatusText()
@@ -611,65 +554,86 @@ function MonitorRow({
   const expires = m.cert_expires_at ? formatDate(m.cert_expires_at, i18n.locale) : null
   const every = m.interval ? formatDuration(m.interval, i18n.locale) : ""
   const down = m.state === "down" && !m.paused
+  const cert = expires && days !== null && days <= warnDays
   return (
-    <div data-row data-row-id={m.id} className={boxRowClass({ cursor })} data-testid="status-monitor">
-      <div className="flex min-w-0 flex-1 flex-col py-3 pe-3.5">
-        <button
-          type="button"
-          onClick={onOpen}
-          className="flex min-w-0 items-center gap-3 text-start outline-none"
-          data-testid="status-monitor-open"
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-body font-semibold">{m.name}</span>
-              <span className="shrink-0 text-small text-muted-foreground">{text.monitorKind[m.kind]}</span>
-            </span>
-            <span className="flex min-w-0 items-center gap-1.5 truncate text-small text-muted-foreground">
-              {page && (
-                <>
-                  <Dot color={inbox?.branding.color} className="size-[7px] shrink-0 rounded-[2px]" />
-                  <span className="shrink-0">{inbox?.name ?? page.name}</span>
-                  <span aria-hidden>·</span>
-                </>
-              )}
-              <span className="truncate">
-                {component?.name ?? "–"}
-                {every && m.kind !== "push" ? ` · ${every}` : ""}
-              </span>
-            </span>
-            {down && m.last_message && <span className="truncate text-small text-bad">{m.last_message}</span>}
-            {expires && days !== null && days <= warnDays && (
-              <span className={cn("text-small", days < 0 ? "text-bad" : "text-warn")} data-testid="status-monitor-cert">
-                {days < 0 ? <Trans>Certificate expired {expires}</Trans> : <Trans>Certificate expires {expires}</Trans>}
-              </span>
-            )}
+    <ListRow
+      to={monitorLink(m.id)}
+      rowId={m.id}
+      cursor={cursor}
+      check={check}
+      testId="status-monitor"
+      icon={<span aria-hidden className={cn("size-2 rounded-full", STATE_DOT[s.tone])} />}
+      title={
+        <span data-testid="status-monitor-open" title={m.name}>
+          {m.name}
+        </span>
+      }
+      secondary={
+        down && m.last_message ? (
+          <span className="text-bad">{m.last_message}</span>
+        ) : cert ? (
+          <span className={days < 0 ? "text-bad" : "text-warn"} data-testid="status-monitor-cert">
+            {days < 0 ? <Trans>Certificate expired {expires}</Trans> : <Trans>Certificate expires {expires}</Trans>}
           </span>
-          <span className="w-28 shrink-0 max-sm:hidden">
+        ) : (
+          <>
+            {inbox?.name ?? page?.name}
+            {" · "}
+            {component?.name ?? "–"}
+            {" · "}
+            {text.monitorKind[m.kind]}
+            {every && m.kind !== "push" ? ` · ${every}` : ""}
+          </>
+        )
+      }
+      labels={
+        <>
+          {incident && (
+            <span className="max-w-48 truncate text-caption text-warn" data-testid="status-monitor-incident">
+              {incident.title}
+            </span>
+          )}
+          <span className="w-28 shrink-0">
             <Spark m={m} groups={groups} />
           </span>
-          <span className="w-14 shrink-0 text-end font-mono text-xs text-muted-foreground tabular-nums max-sm:hidden">
+          <span className="w-12 shrink-0 text-end text-caption text-muted-foreground tabular-nums">
             {summary?.uptime === undefined ? "–" : percent(summary.uptime)}
           </span>
-          <Pill tone={s.tone} data-testid="status-monitor-state">
-            {s.label}
-          </Pill>
-        </button>
-        {(incident || (down && canManage)) && (
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            {incident ? (
-              <IncidentLine page={m.page_id} i={incident} />
-            ) : (
-              <Button variant="outline" size="sm" onClick={onIncident} data-testid="status-monitor-open-incident">
-                <TriangleAlertIcon />
-                <Trans>Open an incident</Trans>
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
+        </>
+      }
+      meta={
+        <Pill tone={s.tone} data-testid="status-monitor-state">
+          {s.label}
+        </Pill>
+      }
+      action={
+        down &&
+        !incident &&
+        canManage && (
+          <Button
+            variant="plain"
+            size="icon-bar"
+            onClick={onIncident}
+            aria-label={t`Open an incident`}
+            title={t`Open an incident`}
+            data-testid="status-monitor-open-incident"
+          >
+            <TriangleAlertIcon aria-hidden />
+          </Button>
+        )
+      }
+    />
   )
+}
+
+type Group = "down" | "up" | "paused" | "pending"
+const GROUPS: Group[] = ["down", "up", "paused", "pending"]
+
+function groupOf(m: StatusMonitor): Group {
+  if (m.paused) return "paused"
+  if (m.state === "down") return "down"
+  if (m.state === "up") return "up"
+  return "pending"
 }
 
 export function MonitorsPage() {
@@ -677,8 +641,8 @@ export function MonitorsPage() {
   const navigate = useNavigate()
   const { monitorId = "" } = useParams()
   const { canManage } = useSession()
+  const link = useScopedLink()
   const { items: pages, pages: pagesQuery, inboxOf } = useStatusScope()
-  const { chosen, set } = useProductScope()
   const ids = pages.map((p) => p.id)
   const monitors = usePagesMonitors(ids)
   const components = usePagesComponents(ids)
@@ -687,11 +651,13 @@ export function MonitorsPage() {
   const byPage = new Map(pages.map((p) => [p.id, p]))
   const now = useNow(60_000)
   const [filter, setFilter] = useState<Filter>("all")
+  const [filterOpen, setFilterOpen] = useState(false)
+  const [closed, toggleGroup] = useClosedGroups()
   const [form, setForm] = useState<{ edit?: StatusMonitor } | null>(null)
   const [token, setToken] = useState<{ monitor: StatusMonitorWithToken; rotated: boolean } | null>(null)
   const [incidentFor, setIncidentFor] = useState<{ monitor: StatusMonitor; prefill: IncidentPrefill } | null>(null)
   const items = [...monitors.data]
-    .filter((m) => !chosen || byPage.get(m.page_id)?.inbox_id === chosen)
+    .filter((m) => byPage.has(m.page_id))
     .sort(
       (a, b) =>
         Number(b.state === "down" && !b.paused) - Number(a.state === "down" && !a.paused) ||
@@ -701,15 +667,22 @@ export function MonitorsPage() {
   const counts = Object.fromEntries(
     FILTERS.map((f) => [f, items.filter((m) => filterOf(m).includes(f)).length])
   ) as Record<Filter, number>
-  const rows = items.filter((m) => filterOf(m).includes(filter))
+  const matching = items.filter((m) => filterOf(m).includes(filter))
+  const groups = GROUPS.map((g) => ({ key: g, rows: matching.filter((m) => groupOf(m) === g) })).filter(
+    (g) => g.rows.length > 0
+  )
+  const grouped = groups.length > 1
+  const rows = groups.flatMap((g) => (grouped && closed.has(g.key) ? [] : g.rows))
   const selected = monitors.data.find((m) => m.id === monitorId)
+  const selection = useSelection(canManage ? rows.map((m) => m.id) : [], `${filter}|${ids.join(",")}`)
+  const each = useStatusEach()
+  const pageOf = (id: string) => items.find((m) => m.id === id)?.page_id ?? ""
   const listRef = useRef<HTMLDivElement>(null)
   const openIncidents = open.data.filter((i) => !isClosed(i))
   const incidentOf = (m: StatusMonitor) =>
     openIncidents.find((i) => i.id === m.incident_id) ??
     openIncidents.find((i) => i.kind === "incident" && i.components.some((c) => c.component_id === m.component_id))
   const loading = pagesQuery.isPending || (pages.length > 0 && (monitors.isPending || open.isPending))
-  const addKey = keyLabel(MONITOR_KEYS.add).join("")
   const busy = !!form || !!incidentFor
   const listing = !monitorId
   const { cursorId } = useListCursor(
@@ -731,7 +704,7 @@ export function MonitorsPage() {
       ? {
           [MONITOR_KEYS.previous]: () => step(-1),
           [MONITOR_KEYS.next]: () => step(1),
-          Escape: () => navigate("/monitors"),
+          Escape: () => navigate(link("/monitors")),
         }
       : {
           [MONITOR_KEYS.all]: () => setFilter("all"),
@@ -739,6 +712,7 @@ export function MonitorsPage() {
           [MONITOR_KEYS.up]: () => setFilter("up"),
           [MONITOR_KEYS.paused]: () => setFilter("paused"),
           ...(canManage && pages.length > 0 ? { [MONITOR_KEYS.add]: () => setForm({}) } : {}),
+          ...(canManage ? { [SHORTCUTS.select]: () => cursorId && selection.toggle(cursorId) } : {}),
         },
     !busy
   )
@@ -763,6 +737,7 @@ export function MonitorsPage() {
   }
 
   const names: Record<Filter, string> = { all: t`All`, down: t`Down`, up: t`Up`, paused: t`Paused` }
+  const groupNames: Record<Group, string> = { ...names, pending: t`Waiting` }
   const fmt = new Intl.NumberFormat(i18n.locale)
 
   const forms = (
@@ -770,10 +745,10 @@ export function MonitorsPage() {
       {form && (
         <MonitorForm
           key={form.edit?.id ?? "new"}
-          pages={chosen ? pages.filter((p) => p.inbox_id === chosen) : pages}
+          pages={pages}
           pageId={selected?.page_id}
           edit={form.edit}
-          className={monitorId ? "mt-0" : undefined}
+          className="mt-0"
           onClose={() => setForm(null)}
           onCreated={(monitor) => {
             setForm(null)
@@ -787,7 +762,7 @@ export function MonitorsPage() {
           pageId={incidentFor.monitor.page_id}
           kind="incident"
           prefill={incidentFor.prefill}
-          className={monitorId ? "mt-0" : undefined}
+          className="mt-0"
           onClose={() => setIncidentFor(null)}
           onDone={() => {
             setIncidentFor(null)
@@ -802,25 +777,22 @@ export function MonitorsPage() {
   )
 
   if (monitorId) {
-    const back = { label: t`Monitors`, to: "/monitors" }
+    const back = { label: t`Monitors`, to: link("/monitors") }
     if (!selected)
       return (
-        <PageLayout testId="status-monitors" label={t`Monitors`}>
-          <PageTop back={back} />
+        <StatusDetail back={back} title={t`Monitor`} testId="status-monitors">
           {loading ? (
-            <div className="mt-3 flex max-w-[760px] flex-col gap-4">
+            <div className="flex flex-col gap-4">
               <Skeleton className="h-8 w-60" />
               <Skeleton className="h-24 w-full" />
             </div>
           ) : (
-            <ListBox>
-              <ListBoxEmpty>
-                <ErrorLine error={pagesQuery.error ?? monitors.error} />
-                <Trans>This monitor no longer exists or you cannot see it.</Trans>
-              </ListBoxEmpty>
-            </ListBox>
+            <EmptyView
+              title={<Trans>This monitor no longer exists or you cannot see it.</Trans>}
+              text={<ErrorLine error={pagesQuery.error ?? monitors.error} />}
+            />
           )}
-        </PageLayout>
+        </StatusDetail>
       )
     return (
       <>
@@ -838,17 +810,12 @@ export function MonitorsPage() {
           onIncident={() => startIncident(selected)}
           onToken={(monitor, rotated) => setToken({ monitor, rotated })}
           layout={({ actions, body, aside }) => (
-            <PageLayout
-              testId="status-monitors"
-              label={selected.name}
-              aside={<InfoColumn label={t`Details`}>{aside}</InfoColumn>}
-            >
-              <PageTop back={back} actions={actions && <div className="flex items-center gap-1.5">{actions}</div>} />
-              <div className="@container flex max-w-[760px] flex-col gap-4">
+            <StatusDetail back={back} title={selected.name} actions={actions} aside={aside} testId="status-monitors">
+              <div className="@container flex flex-col gap-4">
                 {forms}
                 {body}
               </div>
-            </PageLayout>
+            </StatusDetail>
           )}
         />
         {tokenDialog}
@@ -856,120 +823,195 @@ export function MonitorsPage() {
     )
   }
 
+  const chips: ActiveFilter[] =
+    filter === "all" ? [] : [{ key: "state", label: t`State`, value: names[filter], onRemove: () => setFilter("all") }]
   return (
-    <PageLayout testId="status-monitors" label={t`Monitors`}>
-      <section className="@container flex min-w-0 flex-col">
-        <PageTitle
-          title={<Trans>Monitors</Trans>}
-          sub={<Trans>Each monitor sets the state of one component while it is down.</Trans>}
-          actions={
-            canManage &&
-            pages.length > 0 && (
-              <Button
-                onClick={() => {
-                  setIncidentFor(null)
-                  setForm({})
-                }}
-                disabled={!!form}
-                title={t`Add monitor (${addKey})`}
-                data-testid="status-add-monitor"
-              >
-                <PlusIcon />
-                <Trans>New monitor</Trans>
+    <StatusShell
+      view="monitors"
+      testId="status-monitors"
+      scrollRef={listRef}
+      chips={chips}
+      filter={
+        pages.length > 0 && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="monitors-filters">
+              <FilterField label={<Trans>State</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={filter}
+                    onChange={(e) => setFilter(e.target.value as Filter)}
+                    className="w-36"
+                    data-testid="monitors-state"
+                  >
+                    {FILTERS.map((f) => (
+                      <NativeSelectOption key={f} value={f}>
+                        {`${names[f]} · ${fmt.format(counts[f])}`}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+            </div>
+          </FilterButton>
+        )
+      }
+      primary={
+        canManage && pages.length > 0 && !form
+          ? {
+              label: t`New monitor`,
+              onClick: () => {
+                setIncidentFor(null)
+                setForm({})
+              },
+              testId: "status-add-monitor",
+            }
+          : undefined
+      }
+    >
+      {(form || incidentFor) && <div className="flex flex-col gap-3 px-4 pt-3 phone:px-3">{forms}</div>}
+      <ErrorLine error={pagesQuery.error ?? monitors.error} className="px-4 pt-3 phone:px-3" />
+      {loading ? (
+        <div aria-busy>
+          <ListSkeleton rows={4} />
+        </div>
+      ) : pages.length === 0 ? (
+        <EmptyView
+          title={<Trans>No status page yet</Trans>}
+          text={<Trans>Monitors set the state of a status page component. Create a status page first.</Trans>}
+          action={
+            canManage && (
+              <Button variant="line" size="bar" render={<Link to={link("/status")} />}>
+                <Trans>Status pages</Trans>
               </Button>
             )
           }
-          testId="monitors-head"
         />
-        {forms}
-        {pages.length > 0 && (
-          <FilterRow testId="monitors-filters">
-            <FilterMenu
-              value={filter === "all" ? "" : filter}
-              onChange={(v) => setFilter((v || "all") as Filter)}
-              options={(["down", "up", "paused"] as const).map((f) => ({
-                value: f,
-                label: `${names[f]} · ${fmt.format(counts[f])}`,
-              }))}
-              anyLabel={`${names.all} · ${fmt.format(counts.all)}`}
-              label={t`Show`}
-              testId="monitors-state"
-            />
-            <ProductFilter value={chosen} onChange={(id) => set("inbox", id)} testId="monitors-product" />
-          </FilterRow>
-        )}
-        <ErrorLine error={pagesQuery.error ?? monitors.error} className="mt-3" />
-        <div ref={listRef}>
-          <ListBox testId="status-monitor-list">
-            {loading ? (
-              <ListBoxSkeleton rows={3} />
-            ) : pages.length === 0 ? (
-              <ListBoxEmpty
-                action={
-                  canManage && (
-                    <Button variant="outline" size="sm" render={<Link to="/status" />}>
-                      <Trans>Status pages</Trans>
-                    </Button>
-                  )
-                }
-              >
-                <Trans>Monitors set the state of a status page component. Create a status page first.</Trans>
-              </ListBoxEmpty>
-            ) : rows.length === 0 ? (
-              <ListBoxEmpty
-                action={
-                  canManage &&
-                  items.length === 0 &&
-                  !form && (
-                    <Button variant="outline" size="sm" onClick={() => setForm({})}>
-                      <Trans>New monitor</Trans>
-                    </Button>
-                  )
-                }
-              >
-                {items.length === 0 ? (
-                  <Trans>
-                    No monitors yet. Add one to let a check, a job or your monitoring set a component’s state.
-                  </Trans>
-                ) : (
-                  <Trans>No monitor matches this filter.</Trans>
-                )}
-              </ListBoxEmpty>
-            ) : (
-              rows.map((m) => {
-                const page = byPage.get(m.page_id)
-                return (
-                  <MonitorRow
-                    key={m.id}
-                    m={m}
-                    page={page}
-                    inbox={inboxOf(page)}
-                    component={byComponent.get(m.component_id)}
-                    incident={incidentOf(m)}
-                    cursor={m.id === cursorId}
-                    canManage={canManage}
-                    onOpen={() => navigate(monitorLink(m.id))}
-                    onIncident={() => startIncident(m)}
+      ) : groups.length === 0 ? (
+        <EmptyView
+          look="hero"
+          icon={<ActivityIcon aria-hidden className="size-6.5 text-faint" />}
+          testId="status-monitors-empty"
+          title={items.length === 0 ? <Trans>No monitors yet</Trans> : <Trans>No monitor matches this filter.</Trans>}
+          text={
+            items.length === 0 && (
+              <Trans>Add one to let a check, a job or your monitoring set a component’s state.</Trans>
+            )
+          }
+        />
+      ) : (
+        <>
+          {canManage && (
+            <SelectAllRow selection={selection} total={rows.length} label={t`Select all`}>
+              <Trans>Select all</Trans>
+            </SelectAllRow>
+          )}
+          <ul className="m-0 flex list-none flex-col p-0" aria-label={t`Monitors`} data-testid="status-monitor-list">
+            {groups.map((g) => (
+              <li key={g.key} className="flex flex-col" data-testid="list-group">
+                {grouped && (
+                  <GroupHeader
+                    name={groupNames[g.key]}
+                    count={g.rows.length}
+                    icon={
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-2 rounded-full",
+                          g.key === "down" ? STATE_DOT.danger : g.key === "up" ? STATE_DOT.success : STATE_DOT.muted
+                        )}
+                      />
+                    }
+                    open={!closed.has(g.key)}
+                    onToggle={() => toggleGroup(g.key)}
+                    testId={`group-${g.key}`}
                   />
-                )
-              })
-            )}
-          </ListBox>
-        </div>
-        <KeyHints
-          items={[
-            [[SHORTCUTS.next, SHORTCUTS.previous], <Trans key="move">move</Trans>],
-            [
-              ["↵"],
-              <Trans key="open" context="keyboard hint">
-                open
-              </Trans>,
-            ],
-            [[MONITOR_KEYS.add], <Trans key="new">new monitor</Trans>],
+                )}
+                {!(grouped && closed.has(g.key)) && (
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {g.rows.map((m) => {
+                      const page = byPage.get(m.page_id)
+                      return (
+                        <MonitorRow
+                          key={m.id}
+                          m={m}
+                          page={page}
+                          inbox={inboxOf(page)}
+                          component={byComponent.get(m.component_id)}
+                          incident={incidentOf(m)}
+                          cursor={m.id === cursorId}
+                          check={
+                            canManage
+                              ? {
+                                  checked: selection.has(m.id),
+                                  selecting: selection.selecting || selection.count > 0,
+                                  name: m.name,
+                                  onToggle: (range) => selection.toggle(m.id, range),
+                                }
+                              : undefined
+                          }
+                          canManage={canManage}
+                          onIncident={() => startIncident(m)}
+                        />
+                      )
+                    })}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {tokenDialog}
+      {canManage && (
+        <EachBulkBar
+          selection={selection}
+          name={(id) => items.find((m) => m.id === id)?.name ?? id}
+          placement="sticky"
+          actions={[
+            {
+              key: "pause",
+              label: <Trans>Pause</Trans>,
+              title: t`Pause the selected monitors`,
+              icon: <PauseIcon aria-hidden />,
+              run: (id) => each.setPaused(pageOf(id), id, true),
+              after: each.refresh,
+            },
+            {
+              key: "resume",
+              label: <Trans>Resume</Trans>,
+              title: t`Resume the selected monitors`,
+              icon: <PlayIcon aria-hidden />,
+              run: (id) => each.setPaused(pageOf(id), id, false),
+              after: each.refresh,
+            },
+            {
+              key: "delete",
+              label: <Trans>Delete</Trans>,
+              title: t`Delete the selected monitors (Del)`,
+              icon: <Trash2Icon aria-hidden />,
+              bad: true,
+              deletes: true,
+              hotkey: "Delete",
+              confirm: {
+                title: <Trans>Delete the selected monitors ({selection.count})?</Trans>,
+                description: <Trans>Their checks are deleted. An incident a monitor opened is resolved.</Trans>,
+                confirm: <Trans>Delete monitors</Trans>,
+              },
+              run: (id) => each.removeMonitor(pageOf(id), id),
+              after: each.refresh,
+            },
           ]}
         />
-      </section>
-      {tokenDialog}
-    </PageLayout>
+      )}
+    </StatusShell>
   )
 }

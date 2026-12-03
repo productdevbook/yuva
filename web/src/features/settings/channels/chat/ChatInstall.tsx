@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { CopyButton } from "@/components/common"
 import { PublicKeyField } from "@/features/settings/channels/PublicKeyField"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Channel } from "@/lib/api"
 
 function embedSnippet(publicKey: string) {
@@ -38,7 +38,7 @@ export function ChatInstall({ channel }: { channel: Channel }) {
       >
         <div className="flex flex-col gap-2">
           <pre
-            className="max-w-full rounded-xl border bg-surface px-3 py-2 font-mono text-caption break-all whitespace-pre-wrap"
+            className="max-w-full rounded-md bg-raise px-3 py-2 font-mono text-caption break-all whitespace-pre-wrap"
             data-testid="chat-snippet"
           >
             {snippet}

@@ -3,7 +3,9 @@ import { ClockIcon, PaperclipIcon, XIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
-import { BackArrow, Kbd, toast } from "@/components/common"
+import { Kbd, toast } from "@/components/common"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { DesignBar, DesignButton } from "@/components/common/DesignChoice"
 import {
   designFields,
@@ -424,360 +426,359 @@ export function Compose({
   const field = "flex flex-col gap-1.5"
   const fieldLabel = "text-small font-medium text-foreground"
   const boxed = "rounded-lg border border-input bg-background px-2 py-0.5 focus-within:border-ring"
-  return (
-    <section
-      aria-label={reopened ? t`Draft` : t`New mail`}
-      className="@container/composer mx-auto flex w-full max-w-[760px] flex-col pt-3.5"
-      data-testid="compose"
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && !e.defaultPrevented) {
-          e.stopPropagation()
-          void close()
-        } else if (e.altKey && e.code === "KeyD") {
-          e.preventDefault()
-          if (inboxId) setDesignOpen(true)
-        } else if (e.key === "Enter" && e.altKey) {
-          e.preventDefault()
-          if (canSend) setLaterOpen(true)
-        } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-          e.preventDefault()
-          void go()
-        }
-      }}
+  const saveState = state !== "idle" && (
+    <span
+      className={cn("text-small", state === "failed" ? "text-destructive" : "text-muted-foreground")}
+      aria-live="polite"
+      data-testid="compose-saved"
     >
-      <button
-        type="button"
-        onClick={() => void close()}
-        className="-ms-2 inline-flex h-7 items-center gap-1.5 self-start rounded-md px-2 text-small text-fg2 outline-none hover:bg-line-soft hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-        data-testid="compose-close"
+      {state === "saving" ? (
+        <Trans>Saving…</Trans>
+      ) : state === "saved" ? (
+        <Trans>Saved</Trans>
+      ) : (
+        <Trans>Not saved</Trans>
+      )}
+    </span>
+  )
+  return (
+    <DetailLayout
+      testId="mail"
+      header={
+        <PageHeader
+          back={{ label: backLabel, onClick: () => void close(), testId: "compose-close" }}
+          crumbs={[{ label: backLabel }, { label: reopened ? t`Draft` : t`New mail` }]}
+          actions={saveState}
+        />
+      }
+    >
+      <section
+        aria-label={reopened ? t`Draft` : t`New mail`}
+        className="@container/composer flex w-full flex-col"
+        data-testid="compose"
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && !e.defaultPrevented) {
+            e.stopPropagation()
+            void close()
+          } else if (e.altKey && e.code === "KeyD") {
+            e.preventDefault()
+            if (inboxId) setDesignOpen(true)
+          } else if (e.key === "Enter" && e.altKey) {
+            e.preventDefault()
+            if (canSend) setLaterOpen(true)
+          } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault()
+            void go()
+          }
+        }}
       >
-        <BackArrow className="size-3.5" />
-        {backLabel}
-      </button>
-      <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="m-0 text-title font-semibold">{reopened ? <Trans>Draft</Trans> : <Trans>New mail</Trans>}</h1>
-        {state !== "idle" && (
-          <span
-            className={cn("text-small", state === "failed" ? "text-destructive" : "text-muted-foreground")}
-            aria-live="polite"
-            data-testid="compose-saved"
-          >
-            {state === "saving" ? (
-              <Trans>Saving…</Trans>
-            ) : state === "saved" ? (
-              <Trans>Saved</Trans>
-            ) : (
-              <Trans>Not saved</Trans>
-            )}
-          </span>
-        )}
-      </div>
-      <div className="mt-3 flex flex-col gap-3.5 rounded-xl border bg-card p-4 phone:p-3">
-        <div className={field}>
-          <span className={fieldLabel}>
-            <Trans>From</Trans>
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {reopened ? (
-              <span className="min-w-40 flex-1 truncate pt-1.5 text-body" data-testid="compose-from">
-                {inboxName}
-              </span>
-            ) : (
-              <NativeSelect
-                className="min-w-40 flex-1"
-                value={inboxId ?? ""}
-                aria-label={t`From`}
-                onChange={(e) => {
-                  setPicked(e.target.value)
-                  setDesign(undefined)
+        <div className="flex flex-col gap-3.5 rounded-xl border bg-card p-4 phone:p-3">
+          <div className={field}>
+            <span className={fieldLabel}>
+              <Trans>From</Trans>
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {reopened ? (
+                <span className="min-w-40 flex-1 truncate pt-1.5 text-body" data-testid="compose-from">
+                  {inboxName}
+                </span>
+              ) : (
+                <NativeSelect
+                  className="min-w-40 flex-1"
+                  value={inboxId ?? ""}
+                  aria-label={t`From`}
+                  onChange={(e) => {
+                    setPicked(e.target.value)
+                    setDesign(undefined)
+                  }}
+                  data-testid="compose-from"
+                >
+                  {options.map((i) => (
+                    <NativeSelectOption key={i.id} value={i.id}>
+                      {i.name}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              )}
+              {domain ? (
+                <FromField
+                  className="min-w-40 flex-1"
+                  domain={domain}
+                  value={fromTyped ?? channelFrom}
+                  onChange={changeFrom}
+                  placeholder={channelFrom || undefined}
+                  suggestions={fromOptions}
+                  problem={fromIssue}
+                  missing={fromMissing}
+                  error={fromFailure && !fromIssue ? errorText(fromFailure) : undefined}
+                  testId="compose-from-field"
+                />
+              ) : (
+                <FromPicker
+                  className="min-w-40 flex-1"
+                  channelAddress={sendingAddress(inboxChannels[0])}
+                  senders={senders}
+                  value={pickedFrom}
+                  onChange={setPickedFrom}
+                  testId="compose-send-as"
+                />
+              )}
+            </div>
+            <OnBehalfNote inboxId={inboxId} />
+          </div>
+          <div className={field}>
+            <span className={fieldLabel}>
+              <Trans>To</Trans>
+            </span>
+            <AddressChips
+              ref={toInput}
+              label={t`To`}
+              value={to}
+              onChange={setTo}
+              max={MAX_RECIPIENTS}
+              flagged={flagged ? [flagged] : []}
+              below
+              testId="compose-to"
+              className={boxed}
+              {...toHints}
+            />
+            <span className="text-caption text-muted-foreground">
+              <Trans>Press Enter or a comma after each address.</Trans>
+            </span>
+            {!ccOpen && !bccOpen && (
+              <button
+                type="button"
+                className={cn(toggleClass, "self-start")}
+                onClick={() => {
+                  setCcOpen(true)
+                  setBccOpen(true)
                 }}
-                data-testid="compose-from"
+                data-testid="compose-cc-toggle"
               >
-                {options.map((i) => (
-                  <NativeSelectOption key={i.id} value={i.id}>
-                    {i.name}
-                  </NativeSelectOption>
-                ))}
-              </NativeSelect>
-            )}
-            {domain ? (
-              <FromField
-                className="min-w-40 flex-1"
-                domain={domain}
-                value={fromTyped ?? channelFrom}
-                onChange={changeFrom}
-                placeholder={channelFrom || undefined}
-                suggestions={fromOptions}
-                problem={fromIssue}
-                missing={fromMissing}
-                error={fromFailure && !fromIssue ? errorText(fromFailure) : undefined}
-                testId="compose-from-field"
-              />
-            ) : (
-              <FromPicker
-                className="min-w-40 flex-1"
-                channelAddress={sendingAddress(inboxChannels[0])}
-                senders={senders}
-                value={pickedFrom}
-                onChange={setPickedFrom}
-                testId="compose-send-as"
-              />
+                <Trans>Add Cc or Bcc</Trans>
+              </button>
             )}
           </div>
-          <OnBehalfNote inboxId={inboxId} />
-        </div>
-        <div className={field}>
-          <span className={fieldLabel}>
-            <Trans>To</Trans>
-          </span>
-          <AddressChips
-            ref={toInput}
-            label={t`To`}
-            value={to}
-            onChange={setTo}
-            max={MAX_RECIPIENTS}
-            flagged={flagged ? [flagged] : []}
-            below
-            testId="compose-to"
-            className={boxed}
-            {...toHints}
-          />
-          <span className="text-caption text-muted-foreground">
-            <Trans>Press Enter or a comma after each address.</Trans>
-          </span>
-          {!ccOpen && !bccOpen && (
-            <button
-              type="button"
-              className={cn(toggleClass, "self-start")}
-              onClick={() => {
-                setCcOpen(true)
-                setBccOpen(true)
+          {(ccOpen || bccOpen) && (
+            <div className="grid grid-cols-2 gap-3 phone:grid-cols-1">
+              <div className={field}>
+                <span className={fieldLabel}>
+                  <Trans>Cc</Trans>
+                </span>
+                <AddressChips
+                  label={t`Cc`}
+                  value={cc}
+                  onChange={setCc}
+                  max={MAX_RECIPIENTS}
+                  flagged={flagged ? [flagged] : []}
+                  below
+                  testId="compose-cc"
+                  className={boxed}
+                  {...ccHints}
+                />
+              </div>
+              <div className={field}>
+                <span className={fieldLabel}>
+                  <Trans>Bcc</Trans>
+                </span>
+                <AddressChips
+                  label={t`Bcc`}
+                  value={bcc}
+                  onChange={setBcc}
+                  max={MAX_RECIPIENTS}
+                  flagged={flagged ? [flagged] : []}
+                  below
+                  testId="compose-bcc"
+                  className={boxed}
+                  {...bccHints}
+                />
+              </div>
+              <p className="col-span-full -mt-1.5 text-caption text-muted-foreground">
+                <Trans>Bcc recipients get the mail but are hidden from everyone else.</Trans>
+              </p>
+            </div>
+          )}
+          <label className={field}>
+            <span className={fieldLabel}>
+              <Trans>Subject</Trans>
+            </span>
+            <Input
+              value={subject}
+              maxLength={500}
+              onChange={(e) => setSubject(e.target.value)}
+              data-testid="compose-subject"
+            />
+          </label>
+          {design && <DesignBar pick={design} onChange={setDesign} conversationId={conversationId} body={body} />}
+          {designRecipients && (
+            <p role="alert" className="text-caption text-destructive" data-testid="compose-design-recipients">
+              <Trans>
+                A mail in a design goes to one person: remove the other recipients and the Cc, or send it without the
+                design.
+              </Trans>
+            </p>
+          )}
+          <label className={field}>
+            <span className={fieldLabel}>
+              <Trans>Message</Trans>
+            </span>
+            <Textarea
+              variant="reading"
+              value={body}
+              maxLength={65536}
+              placeholder={t`Write your mail…`}
+              onChange={(e) => setBody(e.target.value)}
+              onPaste={(e) => {
+                if (reopened) return
+                const pasted = Array.from(e.clipboardData.files)
+                if (pasted.length === 0) return
+                e.preventDefault()
+                addFiles(pasted)
               }}
-              data-testid="compose-cc-toggle"
-            >
-              <Trans>Add Cc or Bcc</Trans>
-            </button>
+              className="min-h-50"
+              data-testid="compose-body"
+            />
+          </label>
+          {signature && !reopened && !design && (
+            <div className="flex items-start gap-3 border-t pt-2" data-testid="compose-signature">
+              <div className={cn("min-w-0 flex-1 opacity-70", noSignature && "line-through opacity-40")}>
+                <SignatureHtml html={signature} className="max-h-24 overflow-y-auto" />
+              </div>
+              <Button
+                variant="faint"
+                size="xs"
+                className="shrink-0"
+                aria-pressed={noSignature}
+                onClick={() => setNoSignature((x) => !x)}
+                data-testid="compose-signature-toggle"
+              >
+                {noSignature ? <Trans>Add it back</Trans> : <Trans>Leave it out</Trans>}
+              </Button>
+            </div>
+          )}
+          <div className={field}>
+            <span className={fieldLabel}>
+              <Trans>Attachments</Trans>
+            </span>
+            <input
+              ref={fileInput}
+              type="file"
+              multiple
+              hidden
+              data-testid="compose-files"
+              onChange={(e) => {
+                addFiles(Array.from(e.target.files ?? []))
+                e.target.value = ""
+              }}
+            />
+            <ul className="flex flex-wrap items-center gap-1.5">
+              {kept.map((a) => (
+                <li
+                  key={a.id}
+                  className="flex h-10 max-w-full items-center gap-2 rounded-lg border bg-background ps-2.5 pe-3 text-small"
+                >
+                  <PaperclipIcon className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="max-w-48 truncate font-medium">{a.filename}</span>
+                  <span className="text-caption text-muted-foreground">{formatBytes(a.size, i18n.locale)}</span>
+                </li>
+              ))}
+              {files.map((f, i) => (
+                <li
+                  key={`${f.name}-${i}`}
+                  className="flex h-10 max-w-full items-center gap-2 rounded-lg border bg-background ps-2.5 pe-1 text-small"
+                >
+                  <FileThumb file={f} />
+                  <span className="max-w-48 truncate font-medium">{f.name}</span>
+                  <span className="text-caption text-muted-foreground">{formatBytes(f.size, i18n.locale)}</span>
+                  <Button
+                    variant="faint"
+                    size="icon-xs"
+                    aria-label={t`Remove ${f.name}`}
+                    onClick={() => setFiles((all) => all.filter((_, j) => j !== i))}
+                  >
+                    <XIcon />
+                  </Button>
+                </li>
+              ))}
+              {!reopened && (
+                <li>
+                  <Button variant="outline" onClick={() => fileInput.current?.click()} data-testid="compose-attach">
+                    <PaperclipIcon />
+                    <Trans>Attach files</Trans>
+                  </Button>
+                </li>
+              )}
+              {inboxId && (
+                <li>
+                  <DesignButton
+                    open={designOpen}
+                    onOpenChange={setDesignOpen}
+                    inboxId={inboxId}
+                    conversationId={conversationId}
+                    chosen={design}
+                    onPick={setDesign}
+                    shortcut={`${alt}D`}
+                  />
+                </li>
+              )}
+            </ul>
+          </div>
+          <ComposeError error={fromFailure ? null : error} />
+          {asking ? (
+            <div className="flex flex-wrap items-center gap-2" data-testid="compose-ask">
+              <span className="flex-1 text-small phone:basis-full">
+                <Trans>This mail needs a recipient, a subject and some text before it can be kept as a draft.</Trans>
+              </span>
+              <Button variant="ghost" size="sm" onClick={() => setAsking(false)}>
+                <Trans>Keep writing</Trans>
+              </Button>
+              <Button variant="outline" size="sm" onClick={onClose} data-testid="compose-discard">
+                <Trans>Discard</Trans>
+              </Button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Button
+                disabled={!canSend}
+                onClick={() => void go()}
+                title={t`Send (${sendKeys})`}
+                data-testid="compose-send"
+              >
+                <Trans>Send</Trans>
+                <Kbd look="on-ink">{sendKey}</Kbd>
+              </Button>
+              <SendLaterMenu
+                open={laterOpen}
+                onOpenChange={setLaterOpen}
+                align="start"
+                trigger={
+                  <Button
+                    variant="outline"
+                    disabled={!canSend}
+                    title={t`Send later (${laterKey})`}
+                    data-testid="compose-send-later"
+                  />
+                }
+                onPick={(at) => void go(at)}
+              >
+                <ClockIcon />
+                <Trans>Send later</Trans>
+              </SendLaterMenu>
+              <Button variant="outline" disabled={busy} onClick={() => void close()} data-testid="compose-save">
+                <Trans>Save draft</Trans>
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={busy || !hasContent}
+                onClick={() => void discard()}
+                data-testid="compose-discard"
+              >
+                <Trans>Discard</Trans>
+              </Button>
+            </div>
           )}
         </div>
-        {(ccOpen || bccOpen) && (
-          <div className="grid grid-cols-2 gap-3 phone:grid-cols-1">
-            <div className={field}>
-              <span className={fieldLabel}>
-                <Trans>Cc</Trans>
-              </span>
-              <AddressChips
-                label={t`Cc`}
-                value={cc}
-                onChange={setCc}
-                max={MAX_RECIPIENTS}
-                flagged={flagged ? [flagged] : []}
-                below
-                testId="compose-cc"
-                className={boxed}
-                {...ccHints}
-              />
-            </div>
-            <div className={field}>
-              <span className={fieldLabel}>
-                <Trans>Bcc</Trans>
-              </span>
-              <AddressChips
-                label={t`Bcc`}
-                value={bcc}
-                onChange={setBcc}
-                max={MAX_RECIPIENTS}
-                flagged={flagged ? [flagged] : []}
-                below
-                testId="compose-bcc"
-                className={boxed}
-                {...bccHints}
-              />
-            </div>
-            <p className="col-span-full -mt-1.5 text-caption text-muted-foreground">
-              <Trans>Bcc recipients get the mail but are hidden from everyone else.</Trans>
-            </p>
-          </div>
-        )}
-        <label className={field}>
-          <span className={fieldLabel}>
-            <Trans>Subject</Trans>
-          </span>
-          <Input
-            value={subject}
-            maxLength={500}
-            onChange={(e) => setSubject(e.target.value)}
-            data-testid="compose-subject"
-          />
-        </label>
-        {design && <DesignBar pick={design} onChange={setDesign} conversationId={conversationId} body={body} />}
-        {designRecipients && (
-          <p role="alert" className="text-caption text-destructive" data-testid="compose-design-recipients">
-            <Trans>
-              A mail in a design goes to one person: remove the other recipients and the Cc, or send it without the
-              design.
-            </Trans>
-          </p>
-        )}
-        <label className={field}>
-          <span className={fieldLabel}>
-            <Trans>Message</Trans>
-          </span>
-          <Textarea
-            value={body}
-            maxLength={65536}
-            placeholder={t`Write your mail…`}
-            onChange={(e) => setBody(e.target.value)}
-            onPaste={(e) => {
-              if (reopened) return
-              const pasted = Array.from(e.clipboardData.files)
-              if (pasted.length === 0) return
-              e.preventDefault()
-              addFiles(pasted)
-            }}
-            className="min-h-[200px] text-reading md:text-reading"
-            data-testid="compose-body"
-          />
-        </label>
-        {signature && !reopened && !design && (
-          <div className="flex items-start gap-3 border-t pt-2" data-testid="compose-signature">
-            <div className={cn("min-w-0 flex-1 opacity-70", noSignature && "line-through opacity-40")}>
-              <SignatureHtml html={signature} className="max-h-24 overflow-y-auto" />
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-7 shrink-0 px-2 text-caption text-faint hover:bg-muted"
-              aria-pressed={noSignature}
-              onClick={() => setNoSignature((x) => !x)}
-              data-testid="compose-signature-toggle"
-            >
-              {noSignature ? <Trans>Add it back</Trans> : <Trans>Leave it out</Trans>}
-            </Button>
-          </div>
-        )}
-        <div className={field}>
-          <span className={fieldLabel}>
-            <Trans>Attachments</Trans>
-          </span>
-          <input
-            ref={fileInput}
-            type="file"
-            multiple
-            hidden
-            data-testid="compose-files"
-            onChange={(e) => {
-              addFiles(Array.from(e.target.files ?? []))
-              e.target.value = ""
-            }}
-          />
-          <ul className="flex flex-wrap items-center gap-1.5">
-            {kept.map((a) => (
-              <li
-                key={a.id}
-                className="flex h-10 max-w-full items-center gap-2 rounded-lg border bg-background ps-2.5 pe-3 text-small"
-              >
-                <PaperclipIcon className="size-4 shrink-0 text-muted-foreground" />
-                <span className="max-w-48 truncate font-medium">{a.filename}</span>
-                <span className="text-caption text-muted-foreground">{formatBytes(a.size, i18n.locale)}</span>
-              </li>
-            ))}
-            {files.map((f, i) => (
-              <li
-                key={`${f.name}-${i}`}
-                className="flex h-10 max-w-full items-center gap-2 rounded-lg border bg-background ps-2.5 pe-1 text-small"
-              >
-                <FileThumb file={f} />
-                <span className="max-w-48 truncate font-medium">{f.name}</span>
-                <span className="text-caption text-muted-foreground">{formatBytes(f.size, i18n.locale)}</span>
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  className="text-faint"
-                  aria-label={t`Remove ${f.name}`}
-                  onClick={() => setFiles((all) => all.filter((_, j) => j !== i))}
-                >
-                  <XIcon />
-                </Button>
-              </li>
-            ))}
-            {!reopened && (
-              <li>
-                <Button variant="outline" onClick={() => fileInput.current?.click()} data-testid="compose-attach">
-                  <PaperclipIcon />
-                  <Trans>Attach files</Trans>
-                </Button>
-              </li>
-            )}
-            {inboxId && (
-              <li>
-                <DesignButton
-                  open={designOpen}
-                  onOpenChange={setDesignOpen}
-                  inboxId={inboxId}
-                  conversationId={conversationId}
-                  chosen={design}
-                  onPick={setDesign}
-                  shortcut={`${alt}D`}
-                />
-              </li>
-            )}
-          </ul>
-        </div>
-        <ComposeError error={fromFailure ? null : error} />
-        {asking ? (
-          <div className="flex flex-wrap items-center gap-2" data-testid="compose-ask">
-            <span className="flex-1 text-small phone:basis-full">
-              <Trans>This mail needs a recipient, a subject and some text before it can be kept as a draft.</Trans>
-            </span>
-            <Button variant="ghost" size="sm" onClick={() => setAsking(false)}>
-              <Trans>Keep writing</Trans>
-            </Button>
-            <Button variant="outline" size="sm" onClick={onClose} data-testid="compose-discard">
-              <Trans>Discard</Trans>
-            </Button>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Button
-              disabled={!canSend}
-              onClick={() => void go()}
-              title={t`Send (${sendKeys})`}
-              data-testid="compose-send"
-            >
-              <Trans>Send</Trans>
-              <Kbd className="bg-primary-foreground/20 text-primary-foreground phone:hidden">{sendKey}</Kbd>
-            </Button>
-            <SendLaterMenu
-              open={laterOpen}
-              onOpenChange={setLaterOpen}
-              align="start"
-              trigger={
-                <Button
-                  variant="outline"
-                  disabled={!canSend}
-                  title={t`Send later (${laterKey})`}
-                  data-testid="compose-send-later"
-                />
-              }
-              onPick={(at) => void go(at)}
-            >
-              <ClockIcon />
-              <Trans>Send later</Trans>
-            </SendLaterMenu>
-            <Button variant="outline" disabled={busy} onClick={() => void close()} data-testid="compose-save">
-              <Trans>Save draft</Trans>
-            </Button>
-            <Button
-              variant="ghost"
-              disabled={busy || !hasContent}
-              onClick={() => void discard()}
-              data-testid="compose-discard"
-            >
-              <Trans>Discard</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
-    </section>
+      </section>
+    </DetailLayout>
   )
 }

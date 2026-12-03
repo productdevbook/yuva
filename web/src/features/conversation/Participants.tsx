@@ -27,7 +27,7 @@ function Row({
   const suggested = p.status === "suggested"
   return (
     <li className="flex min-w-0 items-start gap-2" data-testid="participant" data-status={p.status}>
-      <span className="flex min-w-0 flex-1 flex-col leading-[1.35]">
+      <span className="flex min-w-0 flex-1 flex-col leading-snug">
         {p.name && <span className="truncate font-medium">{p.name}</span>}
         <span className={p.name ? "truncate text-caption text-muted-foreground" : "truncate"} title={p.email}>
           {p.email}
@@ -56,9 +56,8 @@ function Row({
         </Button>
       ) : (
         <Button
-          variant="ghost"
+          variant="faint"
           size="icon-xs"
-          className="text-faint"
           onClick={onRemove}
           disabled={busy}
           aria-label={t`Remove ${p.email}`}

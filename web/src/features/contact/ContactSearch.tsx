@@ -29,9 +29,9 @@ export function ContactSearch({ exclude, onPick }: { exclude: string; onPick: (c
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t`Search by name, e-mail or external id`}
+          placeholder={t`Search contacts`}
           aria-label={t`Search contacts`}
-          className="h-[34px] rounded-[9px] ps-9"
+          className="ps-9"
           autoFocus
           data-testid="merge-search"
         />

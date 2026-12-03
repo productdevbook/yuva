@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type ApiKey } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -46,7 +46,7 @@ export function ApiKeyDialog({ apiKey, onClose }: { apiKey: ApiKey; onClose: () 
   const avatarUrl = avatar.trim()
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] p-0 sm:max-w-lg">
+      <DialogContent className="max-h-vh-90 p-0 sm:max-w-lg">
         <form
           className="flex min-w-0 flex-col"
           onSubmit={(e) => {
@@ -99,6 +99,7 @@ export function ApiKeyDialog({ apiKey, onClose }: { apiKey: ApiKey; onClose: () 
                     className="size-8"
                   />
                   <Input
+                    variant="code"
                     id="key-bot-avatar"
                     type="url"
                     pattern="https://.*"
@@ -106,7 +107,7 @@ export function ApiKeyDialog({ apiKey, onClose }: { apiKey: ApiKey; onClose: () 
                     value={avatar}
                     placeholder="https://"
                     onChange={(e) => setAvatar(e.target.value)}
-                    className="min-w-0 font-mono text-caption"
+                    className="min-w-0"
                   />
                 </div>
               </Field>
@@ -114,7 +115,7 @@ export function ApiKeyDialog({ apiKey, onClose }: { apiKey: ApiKey; onClose: () 
             <ErrorLine error={save.error} />
           </div>
           <DialogFooter className="sticky bottom-0 border-t bg-card px-6 py-3">
-            <Button type="submit" disabled={save.isPending}>
+            <Button size="bar" variant="ink" type="submit" disabled={save.isPending}>
               <Trans>Save</Trans>
             </Button>
           </DialogFooter>

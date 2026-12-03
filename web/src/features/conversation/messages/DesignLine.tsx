@@ -34,8 +34,8 @@ export function DesignLine({ m }: { m: Message }) {
         {sent && (
           <Button
             variant="ghost"
-            size="sm"
-            className="h-6 px-1.5 text-caption font-normal text-muted-foreground hover:text-foreground"
+            size="xs"
+            className="hover:text-foreground"
             aria-pressed={open}
             onClick={() => setOpen((x) => !x)}
             data-testid="design-as-sent"

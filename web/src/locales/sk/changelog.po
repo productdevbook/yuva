@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} záznam} few {{shownCount} záznamy} many {{shownCount} záznamu} other {{shownCount} záznamov}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "Zverejnené {published} z {total} záznamov"
@@ -41,7 +36,6 @@ msgstr "Koniec adresy"
 msgid "Agents may publish"
 msgstr "Agenti môžu zverejňovať"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Všetky štítky"
@@ -58,7 +52,7 @@ msgstr "Analytická vlastnosť"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Iný zoznam zmien používa túto adresu teraz alebo skôr."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Ľubovoľný stav"
 
@@ -90,16 +84,11 @@ msgstr "Zoznam zmien"
 msgid "Changelogs"
 msgstr "Zoznamy zmien"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Zoznamy zmien ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Vybrať obrázok"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Zrušiť filtre"
 
@@ -112,11 +101,6 @@ msgstr "Počíta zobrazenia stránok zoznamu zmien bez cookies."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Vytvoriť zoznam zmien"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Vytvoriť zoznam zmien ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Zmaže zoznam zmien so záznamami a prekladmi. Verejná adresa prestane 
 msgid "Description"
 msgstr "Popis"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Podrobnosti"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Koncept"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Koncepty"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Každý produkt má zoznam zmien. Vlastníci a správcovia ho vytvárajú a zverejňujú."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Záznamy"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Záznamy ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Opravené"
 msgid "How it looks"
 msgstr "Ako to vyzerá"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Ako to vyzerá v {0}"
+msgid "How it looks in {name}"
+msgstr "Ako to vyzerá v {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "Jeho koncept sa zmaže. Ostatné jazyky zostanú."
 msgid "Keep mine"
 msgstr "Ponechať moju"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Štítok"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Štítky"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Jazyk"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Jazyky"
@@ -293,9 +270,9 @@ msgstr "Označiť ako aktuálne"
 msgid "More"
 msgstr "Viac"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "pohyb"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Viac pre „{name}“"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Nové"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nový príspevok"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nový príspevok"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nový príspevok ({newKey})"
+msgid "No changelog yet"
+msgstr "Zatiaľ žiadny changelog"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Vypnuté: agenti píšu koncepty a odosielajú ich, vlastníci a správc
 msgid "Only owners and admins can do this."
 msgstr "Toto môžu urobiť iba vlastníci a správcovia."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "otvoriť"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Originál"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Obrázok"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Náhľad"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Ukážka ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Náhľad ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Zverejniť"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Zverejniť ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Zverejnená"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "Naplánované zverejnenie zlyhalo."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Poznámky k vydaniu zobrazené vo vašich produktoch a na webe"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Hľadať v záznamoch…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "vybrať"
+msgid "Select all"
+msgstr "Vybrať všetko"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Odoslať cez"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Nastavenia"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Nastavenia ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Niekto uložil tento preklad, kým ste ho upravovali."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Začnite názvom. Text napíšete potom a zostane konceptom, kým sa nezverejní."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Stav"
@@ -680,10 +636,6 @@ msgstr "Skúsiť znova"
 msgid "Unpublish"
 msgstr "Stiahnuť"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Stiahnuť ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Stiahnuť tento záznam?"
@@ -709,7 +661,10 @@ msgstr "Neuložené zmeny"
 msgid "Unschedule"
 msgstr "Zrušiť naplánovanie"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Záznam bez názvu"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Zobraziť"
 msgid "View changelog"
 msgstr "Zobraziť zoznam zmien"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Novinky"
 

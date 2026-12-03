@@ -3,9 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { LabelChip } from "@/components/common"
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { Input } from "@/components/ui/input"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import { api, unwrap, type Label } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -30,7 +30,8 @@ export function LabelForm({ label, onClose }: { label: Label | null; onClose: ()
     },
   })
   return (
-    <FormCard
+    <FormPage
+      inline
       title={label ? <Trans>Edit label</Trans> : <Trans>New label</Trans>}
       submit={label ? <Trans>Save</Trans> : <Trans>Add label</Trans>}
       busy={save.isPending}
@@ -71,15 +72,16 @@ export function LabelForm({ label, onClose }: { label: Label | null; onClose: ()
             ))}
           </ToggleGroup>
           <Input
+            size="sm"
             type="color"
             value={color}
             onChange={(e) => setColor(e.target.value)}
             aria-label={t`Pick a color`}
-            className="h-7 w-10 cursor-pointer rounded-lg bg-transparent p-0.5"
+            className="w-10 cursor-pointer bg-transparent p-0.5"
           />
           <LabelChip name={name || t`Preview`} color={color} className="ms-2 text-body" />
         </div>
       </Field>
-    </FormCard>
+    </FormPage>
   )
 }

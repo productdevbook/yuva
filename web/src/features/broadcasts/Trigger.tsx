@@ -8,17 +8,17 @@ import { Link } from "react-router"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ConditionRow, useConditionText } from "@/features/broadcasts/AudienceBuilder"
 import { useLists } from "@/features/broadcasts/queries"
-import { Field } from "@/features/settings/ui"
+import { Field } from "@/components/common/FormParts"
 import type { Broadcast, BroadcastBasis, BroadcastCondition, BroadcastTriggerEvent } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
 export type TriggerDraft = { event: BroadcastTriggerEvent; list_id?: string; condition?: BroadcastCondition }
 
-export type DelayUnit = "minutes" | "hours" | "days"
+type DelayUnit = "minutes" | "hours" | "days"
 export type DelayText = { value: string; unit: DelayUnit }
 
-export const MAX_DELAY = 525_600
+const MAX_DELAY = 525_600
 const PER: Record<DelayUnit, number> = { minutes: 1, hours: 60, days: 1440 }
 
 export function delayTextOf(minutes: number): DelayText {
@@ -37,7 +37,7 @@ export function sentenceCase(s: string, locale: string) {
   return s.charAt(0).toLocaleUpperCase(locale) + s.slice(1)
 }
 
-export function useListNames(inboxId: string) {
+function useListNames(inboxId: string) {
   const { t } = useLingui()
   const open = useLists(inboxId, false)
   const archived = useLists(inboxId, true)
@@ -112,7 +112,7 @@ export function useTriggerSentence(b: Pick<Broadcast, "inbox_id" | "trigger">) {
   })
 }
 
-export function useEventNames(): Record<BroadcastTriggerEvent, string> {
+function useEventNames(): Record<BroadcastTriggerEvent, string> {
   const { t } = useLingui()
   return {
     contact_identified: t`Someone first signs in`,

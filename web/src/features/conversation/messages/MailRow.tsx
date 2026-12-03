@@ -38,12 +38,20 @@ function useMailWho(m: Message, ctx: ThreadContext, contactName: string) {
   return { who: m.sent_by ? t`${author}, sent by ${by}` : author, by }
 }
 
+function shown(addresses: string[] | undefined, ctx: ThreadContext) {
+  return (addresses ?? []).flatMap((a) => {
+    if (a.includes("@")) return [a]
+    const inbox = ctx.inboxes.find((i) => i.id === a)
+    return inbox ? [inbox.name] : []
+  })
+}
+
 function Face({ m, ctx, name, by }: { m: Message; ctx: ThreadContext; name: string; by: string }) {
   if (m.direction !== "out")
-    return <ContactAvatar id={ctx.contact?.id ?? m.conversation_id} name={name} className="size-6 text-[10px]" />
+    return <ContactAvatar id={ctx.contact?.id ?? m.conversation_id} name={name} className="size-6 text-mini" />
   if (m.author.type === "bot" && !m.sent_by)
-    return <BotAvatar name={by} url={m.author.avatar_url} className="size-6 text-[10px]" />
-  return <PersonAvatar name={by} className="size-6 bg-muted-foreground text-[10px] text-background" />
+    return <BotAvatar name={by} url={m.author.avatar_url} className="size-6 text-mini" />
+  return <PersonAvatar name={by} className="size-6 bg-muted-foreground text-mini text-background" />
 }
 
 export function MailFold({
@@ -62,7 +70,7 @@ export function MailFold({
       onClick={onOpen}
       aria-expanded={false}
       title={t`Expand every message (${shortcut})`}
-      className="flex w-full items-center gap-2.5 border-t border-line-soft px-[18px] py-[7px] text-small font-medium text-fg2 outline-none hover:bg-subtle focus-visible:bg-subtle phone:px-3"
+      className="flex w-full items-center gap-2.5 border-t border-line-soft px-4.5 py-1.75 text-small font-medium text-fg2 outline-none hover:bg-subtle focus-visible:bg-subtle phone:px-3"
       data-testid="mail-stack"
     >
       <span aria-hidden className="h-px flex-1 bg-border" />
@@ -115,7 +123,7 @@ export function MailRow({
         type="button"
         onClick={onToggle}
         aria-expanded={false}
-        className="flex w-full min-w-0 items-center gap-2.5 border-t border-line-soft px-[18px] py-2.5 text-start text-body outline-none hover:bg-subtle focus-visible:bg-subtle phone:px-3"
+        className="flex w-full min-w-0 items-center gap-2.5 border-t border-line-soft px-4.5 py-2.5 text-start text-body outline-none hover:bg-subtle focus-visible:bg-subtle phone:px-3"
         data-testid="mail-message"
         data-collapsed
         data-message-id={m.id}
@@ -128,17 +136,20 @@ export function MailRow({
       </button>
     )
   }
-  const to = e?.to.join(", ") ?? ""
-  const cc = e?.cc?.join(", ") ?? ""
-  const bcc = e?.bcc?.join(", ") ?? ""
+  const to = shown(e?.to, ctx).join(", ")
+  const cc = shown(e?.cc, ctx).join(", ")
+  const bcc = shown(e?.bcc, ctx).join(", ")
+  const recipients = [to && `${t`To`} ${to}`, cc && `${t`Cc`} ${cc}`, bcc && `${t`Bcc`} ${bcc}`]
+    .filter(Boolean)
+    .join(" · ")
   const several = (e?.to.length ?? 0) + (e?.cc?.length ?? 0) > 1
   const tail = mail.listed.length > 0 || m.delivery || m.design || (m.cards?.length ?? 0) > 0
-  const icon = "size-[26px] text-muted-foreground hover:text-foreground"
+  const icon = "size-6.5 text-muted-foreground hover:text-foreground"
   return (
     <article
       tabIndex={-1}
       className={cn(
-        "min-w-0 border-t border-line-soft px-[18px] pt-3.5 pb-4 outline-none phone:px-3",
+        "min-w-0 border-t border-line-soft px-4.5 pt-3.5 pb-4 outline-none phone:px-3",
         out && "bg-subtle",
         hit && "ring-2 ring-warning ring-inset"
       )}
@@ -153,18 +164,28 @@ export function MailRow({
           onClick={onToggle}
           aria-expanded
           title={t`Collapse`}
-          className="min-w-0 flex-1 rounded-sm text-start text-body leading-[19px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-w-0 flex-1 rounded-sm text-start text-body leading-4.75 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <b className="font-semibold" data-testid="mail-from-name">
-            {who}
-          </b>
-          {e?.from && (
-            <span className="ms-1.5 text-small break-all text-muted-foreground" data-testid="mail-from">
-              {e.from}
-            </span>
-          )}
-          {(to || cc || bcc) && (
-            <span className="block text-small break-words text-muted-foreground" data-testid="email-recipients">
+          <span className="flex min-w-0 items-baseline gap-1.5">
+            <b className="max-w-3/5 shrink-0 truncate font-semibold" title={who} data-testid="mail-from-name">
+              {who}
+            </b>
+            {e?.from && (
+              <span
+                className="min-w-0 truncate text-small text-muted-foreground"
+                title={e.from}
+                data-testid="mail-from"
+              >
+                {e.from}
+              </span>
+            )}
+          </span>
+          {recipients && (
+            <span
+              className="block truncate text-small text-muted-foreground"
+              title={recipients}
+              data-testid="email-recipients"
+            >
               {to && (
                 <span data-testid="mail-to">
                   {t`To`} {to}
@@ -188,7 +209,7 @@ export function MailRow({
         {time}
         {out && !m.delivery && <Ticks at={m.created_at} readAt={ctx.contactReadAt} className="mt-0.5" />}
         {ctx.onReply && (
-          <span className="-me-1.5 -mt-[3px] flex shrink-0 gap-0.5">
+          <span className="-me-1.5 -mt-0.75 flex shrink-0 gap-0.5">
             <Button
               variant="ghost"
               size="icon-xs"
@@ -230,13 +251,13 @@ export function MailRow({
         )}
       </div>
       {subject && (
-        <div className="ms-[34px] mt-2 text-small font-semibold break-words phone:ms-0" data-testid="email-subject">
+        <div className="ms-8.5 mt-2 text-small font-semibold break-words phone:ms-0" data-testid="email-subject">
           {subject}
         </div>
       )}
       <div
         className={cn(
-          "mt-2.5 ms-[34px] min-w-0 text-reading phone:ms-0",
+          "mt-2.5 ms-8.5 min-w-0 text-reading phone:ms-0",
           (mail.originalHtml || mail.waiting) && "overflow-hidden rounded-lg border"
         )}
       >
@@ -248,34 +269,28 @@ export function MailRow({
           <MailBody mail={mail} />
         )}
       </div>
-      <div className="ms-[34px] empty:hidden phone:ms-0">
+      <div className="ms-8.5 empty:hidden phone:ms-0">
         <QuotedToggle mail={mail} />
       </div>
       {m.signature_html && (
-        <div className="mt-2 ms-[34px] border-t pt-2 opacity-80 phone:ms-0" data-testid="message-signature">
+        <div className="mt-2 ms-8.5 border-t pt-2 opacity-80 phone:ms-0" data-testid="message-signature">
           <SignatureHtml html={m.signature_html} />
         </div>
       )}
       {tail && (
-        <div className="mt-3 ms-[34px] flex flex-col gap-2 phone:ms-0">
+        <div className="mt-3 ms-8.5 flex flex-col gap-2 phone:ms-0">
           <DesignLine m={m} />
           <Attachments items={mail.listed} />
           <ArticleCards items={m.cards} outgoing={false} />
           {m.delivery && <DeliveryState d={m.delivery} />}
         </div>
       )}
-      <div className="mt-2 ms-[30px] flex flex-wrap items-center gap-1 text-caption text-muted-foreground phone:ms-0">
+      <div className="mt-2 ms-7.5 flex flex-wrap items-center gap-1 text-caption text-muted-foreground phone:ms-0">
         <MailControls mail={mail} quoted={false} />
         <MessageActions m={m} ctx={{ ...ctx, onForwardMail: undefined }} className="px-1" />
         <span className="flex-1" />
         {onFilter && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-6 gap-1 px-1.5 text-small font-normal text-muted-foreground"
-            onClick={onFilter}
-            data-testid="mail-filter-like"
-          >
+          <Button variant="ghost" size="xs" className="gap-1" onClick={onFilter} data-testid="mail-filter-like">
             <FilterIcon className="size-3.5" />
             <Trans>Filter messages like this</Trans>
           </Button>
@@ -284,7 +299,6 @@ export function MailRow({
           <Button
             variant="ghost"
             size="icon-xs"
-            className="text-muted-foreground"
             render={<a href={rawMessageUrl(m.id, workspaceId)} download />}
             aria-label={t`Download the original e-mail (.eml)`}
             title={t`Download the original e-mail (.eml)`}

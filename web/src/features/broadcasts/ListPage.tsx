@@ -3,9 +3,12 @@ import { MailWarningIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
-import { Dot, ErrorLine, InfoSection, KV, Notice, toast } from "@/components/common"
+import { ErrorLine, Notice, toast } from "@/components/common"
+import { DetailHead } from "@/components/common/DetailLayout"
+import { PropertyRow, PropertyGroup } from "@/components/common/PropertiesPanel"
 import { formatShort } from "@/components/common/text"
 import { LIST_KEYS } from "@/components/common/ShortcutSheet"
+import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -17,8 +20,7 @@ import { ListImports } from "@/features/broadcasts/Import"
 import { ListExport, ListSettings } from "@/features/broadcasts/ListSettings"
 import { listLink, useArchiveList, useList, useSender } from "@/features/broadcasts/queries"
 import { Subscribers } from "@/features/broadcasts/Subscribers"
-import { Chip } from "@/features/settings/ui"
-import { FrameButton, FrameTabs } from "@/features/status/PageFrame"
+import { ToneChip } from "@/components/common/ToneChip"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { MailingList } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -34,8 +36,8 @@ export function Tiles({ list, flat }: { list: MailingList; flat?: boolean }) {
   const { t, i18n } = useLingui()
   const fmt = new Intl.NumberFormat(i18n.locale)
   const tiles: [string, string, string?][] = [
-    [fmt.format(list.counts.subscribed), t`subscribed now`, "text-success"],
-    [fmt.format(list.counts.pending), t`waiting for confirmation`, list.counts.pending ? "text-warning" : undefined],
+    [fmt.format(list.counts.subscribed), t`subscribed now`, "text-ok"],
+    [fmt.format(list.counts.pending), t`waiting for confirmation`, list.counts.pending ? "text-warn" : undefined],
     [fmt.format(list.counts.unsubscribed), t`unsubscribed now`],
   ]
   return (
@@ -45,7 +47,7 @@ export function Tiles({ list, flat }: { list: MailingList; flat?: boolean }) {
     >
       {tiles.map(([value, label, tone]) => (
         <div key={label} className={cn("min-w-0", !flat && "rounded-2xl border bg-card px-4 py-3.5 phone:px-3")}>
-          <b className={cn("block text-page tabular-nums", tone)}>{value}</b>
+          <b className={cn("block text-detail tabular-nums", tone)}>{value}</b>
           <span className="block text-small break-words text-faint">{label}</span>
         </div>
       ))}
@@ -56,7 +58,7 @@ export function Tiles({ list, flat }: { list: MailingList; flat?: boolean }) {
 function ExportDialog({ list, onClose }: { list: MailingList; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl" data-testid="list-export-dialog">
+      <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="list-export-dialog">
         <DialogHeader>
           <DialogTitle className="sr-only">
             <Trans>Consent export</Trans>
@@ -71,12 +73,17 @@ function ExportDialog({ list, onClose }: { list: MailingList; onClose: () => voi
 function ListInfo({ list, from }: { list: MailingList; from?: string }) {
   const { t, i18n } = useLingui()
   return (
-    <InfoSection title={t`List`} testId="list-info">
-      <KV label={t`Sender`} value={from || t`No sender yet`} tone={list.sender_ready ? undefined : "warn"} />
-      <KV label={t`Public`} value={list.public ? t`Yes` : t`No`} />
-      <KV label={t`Double opt-in`} value={list.double_opt_in ? t`Yes` : t`No`} />
-      <KV label={t`Created`} value={formatShort(list.created_at, i18n.locale)} />
-    </InfoSection>
+    <PropertyGroup title={t`List`} testId="list-info">
+      <PropertyRow
+        label={t`Sender`}
+        value={from || t`No sender yet`}
+        tone={list.sender_ready ? undefined : "warn"}
+        to={listLink(list.id, "settings")}
+      />
+      <PropertyRow label={t`Public`} value={list.public ? t`Yes` : t`No`} />
+      <PropertyRow label={t`Double opt-in`} value={list.double_opt_in ? t`Yes` : t`No`} />
+      <PropertyRow label={t`Created`} value={formatShort(list.created_at, i18n.locale)} />
+    </PropertyGroup>
   )
 }
 
@@ -118,8 +125,8 @@ export function ListPage() {
     return (
       <DetailFrame
         testId="list-loading"
-
         back={backOf("lists", views)}
+        title={t`List`}
         heading={list.isPending ? <Skeleton className="h-8 w-2/3" /> : <ErrorLine error={list.error} />}
       >
         {list.isPending && <Skeleton className="h-24 w-full rounded-2xl" />}
@@ -135,62 +142,56 @@ export function ListPage() {
   }))
   const chips = (
     <>
-      <Chip>{l.public ? <Trans>Public</Trans> : <Trans>Private</Trans>}</Chip>
-      <Chip>{l.double_opt_in ? <Trans>Confirmation asked</Trans> : <Trans>No confirmation</Trans>}</Chip>
+      <ToneChip>{l.public ? <Trans>Public</Trans> : <Trans>Private</Trans>}</ToneChip>
+      <ToneChip>{l.double_opt_in ? <Trans>Confirmation asked</Trans> : <Trans>No confirmation</Trans>}</ToneChip>
       {archived && (
-        <Chip>
+        <ToneChip>
           <Trans>Archived</Trans>
-        </Chip>
+        </ToneChip>
       )}
     </>
   )
+  const ready = l.sender_ready && !!from
   const senderLine = (
     <>
-      {l.sender_ready && from ? (
+      {ready ? (
         <Trans>From {from}</Trans>
       ) : (
-        <Link to={listLink(l.id, "settings")} className="text-warning underline-offset-4 hover:underline">
-          <Trans>Pick a sender in the settings</Trans>
-        </Link>
+        archived && (
+          <Link to={listLink(l.id, "settings")} className="text-warn underline-offset-4 hover:underline">
+            <Trans>Pick a sender in the settings</Trans>
+          </Link>
+        )
       )}
-      {l.description && ` · ${l.description}`}
+      {l.description && `${ready || archived ? " · " : ""}${l.description}`}
     </>
   )
   const exportButton = canManage && (
-    <FrameButton
+    <Button
+      variant="line"
+      size="bar"
       onClick={() => setExporting(true)}
       title={keyHint(t`Export`, LIST_KEYS.export)}
       data-testid="list-export-open"
     >
       <Trans>Export</Trans>
-    </FrameButton>
+    </Button>
   )
   return (
     <DetailFrame
       testId="list-page"
-
-      wide
       back={backOf("lists", views)}
+      title={l.name}
+      tabs={<ViewTabs label={t`List`} tabs={tabs} current={tab} />}
       heading={
-        <header className="flex flex-col">
-          <div className="flex min-w-0 flex-wrap items-center gap-2 text-small text-muted-foreground">
-            {inbox && (
-              <>
-                <Dot color={inbox.branding.color} className="size-[7px] rounded-full" />
-                <span className="truncate">{inbox.name}</span>
-              </>
-            )}
-            {chips}
-          </div>
-          <h1
-            className="m-0 mt-2.5 text-page leading-[34px] text-balance break-words"
-            dir="auto"
-            data-testid="list-name-heading"
-          >
-            {l.name}
-          </h1>
-          <p className="m-0 mt-1.5 text-reading text-muted-foreground">{senderLine}</p>
-        </header>
+        <DetailHead
+          product={inbox && { name: inbox.name, color: inbox.branding.color }}
+          meta={chips}
+          title={l.name}
+          testId="list-name-heading"
+        >
+          {(ready || archived || l.description) && <p className="m-0 text-body text-muted-foreground">{senderLine}</p>}
+        </DetailHead>
       }
       actions={exportButton}
       aside={<ListInfo list={l} from={from} />}
@@ -203,7 +204,7 @@ export function ListPage() {
             </p>
             {canManage && (
               <Button
-                variant="outline"
+                variant="line"
                 size="sm"
                 disabled={archive.isPending}
                 onClick={() => archive.mutate(false, { onSuccess: () => toast(t`List restored`) })}
@@ -232,9 +233,6 @@ export function ListPage() {
         </Notice>
       )}
       <Tiles list={l} flat />
-      <div className="border-b">
-        <FrameTabs label={t`List`} items={tabs} current={tab} />
-      </div>
       {tab === "subscribers" && <Subscribers list={l} />}
       {tab === "import" && <ListImports list={l} />}
       {tab === "growth" && <Growth list={l} />}

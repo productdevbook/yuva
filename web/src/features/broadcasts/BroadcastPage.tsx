@@ -7,6 +7,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 import { ErrorLine, Notice, useConfirm } from "@/components/common"
 import { BROADCAST_KEYS } from "@/components/common/ShortcutSheet"
 import { formatDateTime, formatDuration, useEnumText } from "@/components/common/text"
+import { ViewTabs } from "@/components/shell/ViewTabs"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   broadcastLink,
@@ -20,7 +22,7 @@ import {
 import {
   keyHint,
   progressOf,
-  ProgressBar,
+  BroadcastProgress,
   useNumber,
   PaceLine,
   WaitingLine,
@@ -28,7 +30,7 @@ import {
 } from "@/features/broadcasts/BroadcastParts"
 import { Composer } from "@/features/broadcasts/Composer"
 import { DesignThumb } from "@/features/broadcasts/DesignPicker"
-import { ApprovalSection, AudienceSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
+import { ApprovalSection, AudienceSection, ScheduleSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
 import {
   DetailFrame,
   backOf,
@@ -44,8 +46,7 @@ import { paceGap, PaceDialog, usePaceSummary } from "@/features/broadcasts/Pace"
 import { SendTimeDialog } from "@/features/broadcasts/SendTime"
 import { useTriggerSentence } from "@/features/broadcasts/Trigger"
 import { designLink } from "@/features/designs/queries"
-import { Card, Section } from "@/features/settings/ui"
-import { FrameButton, FrameTabs } from "@/features/status/PageFrame"
+import { Card, Section } from "@/components/common/FormParts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Broadcast } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -84,81 +85,96 @@ function Actions({
   return (
     <>
       {live && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => run("cancel")}
           title={keyHint(t`Cancel the broadcast`, BROADCAST_KEYS.cancel)}
           data-testid="broadcast-cancel"
         >
           <Trans>Cancel broadcast</Trans>
-        </FrameButton>
+        </Button>
       )}
       {live && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           onClick={onPace}
           title={keyHint(t`Change pace`, BROADCAST_KEYS.pace)}
           data-testid="broadcast-pace-change"
         >
           <GaugeIcon />
-          <Trans>Change pace</Trans>
-        </FrameButton>
+          <span data-label>
+            <Trans>Change pace</Trans>
+          </span>
+        </Button>
       )}
       {live && (
-        <FrameButton
+        <Button
+          variant="line"
+          size="bar"
           onClick={onHours}
           title={keyHint(t`Change the sending hours`, BROADCAST_KEYS.hours)}
           data-testid="broadcast-hours-change"
         >
           <ClockIcon />
-          <Trans>Sending hours</Trans>
-        </FrameButton>
+          <span data-label>
+            <Trans>Sending hours</Trans>
+          </span>
+        </Button>
       )}
       {b.state === "scheduled" && (
-        <FrameButton
-          ink
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => run("unschedule")}
           title={keyHint(t`Back to draft`, BROADCAST_KEYS.unschedule)}
           data-testid="broadcast-unschedule"
         >
           <Trans>Back to draft</Trans>
-        </FrameButton>
+        </Button>
       )}
       {active && (
-        <FrameButton
-          ink
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => run("pause")}
           title={keyHint(t`Pause`, BROADCAST_KEYS.pause)}
           data-testid="broadcast-pause"
         >
           <Trans>Pause</Trans>
-        </FrameButton>
+        </Button>
       )}
       {b.state === "paused" && (
-        <FrameButton
-          ink
+        <Button
+          variant="line"
+          size="bar"
           disabled={pending}
           onClick={() => run("resume")}
           title={keyHint(t`Resume`, BROADCAST_KEYS.pause)}
           data-testid="broadcast-resume"
         >
           <Trans>Resume</Trans>
-        </FrameButton>
+        </Button>
       )}
       {FINISHED.includes(b.state) && (
         <>
           {b.design_id && (
-            <FrameButton
+            <Button
+              variant="line"
+              size="bar"
               render={<Link to={designLink(b.design_id)} />}
               title={keyHint(t`Open the design`, BROADCAST_KEYS.design)}
             >
               <Trans>Open the design</Trans>
-            </FrameButton>
+            </Button>
           )}
-          <FrameButton onClick={onDelete} data-testid="broadcast-delete">
+          <Button variant="line" size="bar" onClick={onDelete} data-testid="broadcast-delete">
             <Trans>Delete</Trans>
-          </FrameButton>
+          </Button>
         </>
       )}
     </>
@@ -242,7 +258,7 @@ function Banner({ b, at }: { b: Broadcast; at: number }) {
           )}
         </p>
       </div>
-      <ProgressBar b={b} className="h-2" />
+      <BroadcastProgress b={b} />
       {b.window_opens_at && <WindowLine opens={b.window_opens_at} zone={b.timezone} />}
       {b.waiting_until && <WaitingLine until={b.waiting_until} zone={b.timezone} />}
       {b.state === "sending" && b.pace_next_at && next > at && <PaceLine at={b.pace_next_at} />}
@@ -365,7 +381,7 @@ export function Summary({ b }: { b: Broadcast }) {
             ) : (
               <DesignThumb designId={b.design_id} inboxId={b.inbox_id} />
             ))}
-          <dl className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-body">
+          <dl className="grid min-w-0 flex-1 grid-cols-kv gap-x-4 gap-y-2 text-body">
             {rows.map(([label, value]) => (
               <div key={label} className="contents">
                 <dt className="text-faint">{label}</dt>
@@ -467,8 +483,8 @@ export function BroadcastPage() {
     return (
       <DetailFrame
         testId="broadcast-loading"
-
         back={{ to: viewLink(back), label: views[back] }}
+        title={t`Broadcast`}
         heading={broadcast.isPending ? <Skeleton className="h-8 w-2/3" /> : <ErrorLine error={broadcast.error} />}
       >
         {broadcast.isPending && <Skeleton className="h-40 w-full rounded-2xl" />}
@@ -488,6 +504,7 @@ export function BroadcastPage() {
       testId: `broadcast-tab-${v}`,
     }))
   const place = viewOf(b)
+  const live = canManage && (b.state === "scheduled" || isActive(b))
   const actions = canManage && (
     <Actions
       b={b}
@@ -501,14 +518,19 @@ export function BroadcastPage() {
   return (
     <DetailFrame
       testId="broadcast-page"
-
-      wide
       back={backOf(place, views)}
+      title={b.name}
       heading={<DetailHeading b={b} />}
       actions={actions}
+      tabs={tabs.length > 1 && <ViewTabs label={t`Broadcast`} tabs={tabs} current={tab} />}
       aside={
         <>
           <AudienceSection b={b} />
+          <ScheduleSection
+            b={b}
+            onPace={live ? () => setPacing(true) : undefined}
+            onHours={live ? () => setHoursOpen(true) : undefined}
+          />
           <SenderSection inboxId={b.inbox_id} channelId={b.channel_id} />
           <ApprovalSection b={b} />
         </>
@@ -525,11 +547,6 @@ export function BroadcastPage() {
       )}
       {(scheduled || isActive(b)) && <Banner b={b} at={broadcast.dataUpdatedAt} />}
       {!scheduled && <ReportStats b={b} />}
-      {tabs.length > 1 && (
-        <div className="border-b">
-          <FrameTabs label={t`Broadcast`} items={tabs} current={tab} />
-        </div>
-      )}
       {tab === "report" && <Report b={b} />}
       {tab === "recipients" && <Deliveries b={b} />}
       {tab === "broadcast" && <Summary b={b} />}

@@ -1,39 +1,66 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowUpRightIcon, UserPlusIcon } from "lucide-react"
-import { useRef, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router"
+import { ArrowUpRightIcon, MailIcon, UserPlusIcon, UsersIcon } from "lucide-react"
+import { useCallback, useRef, useState } from "react"
+import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
+import { useShell } from "@/app/shell"
 import { byPresence, useMemberStatus } from "@/app/TeamMenu"
-import { colorFor, Dot, ErrorLine, InfoColumn, InfoSection, KV, PageLayout, PageTop } from "@/components/common"
-import { FormCard, FormGrid } from "@/components/common/FormCard"
-import { KeyHints, ListBox, ListBoxEmpty, ListBoxSkeleton, PageTitle } from "@/components/common/ListBox"
+import { colorFor, ErrorLine, InboxMark, useConfirm } from "@/components/common"
+import { autoOpen } from "@/components/common/autoOpen"
+import { DetailLayout, DetailTitle } from "@/components/common/DetailLayout"
+import { EmptyRow, EmptyView } from "@/components/common/EmptyView"
+import { FormPage } from "@/components/common/FormPage"
+import { ListDetail } from "@/components/common/ListDetail"
+import { ListPager } from "@/components/common/ListPager"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { ToneChip } from "@/components/common/ToneChip"
+import { PreviewBar } from "@/components/common/PreviewBar"
+import {
+  PropertiesPanel,
+  PropertyGroup,
+  PropertyItem,
+  PropertyRow,
+  useDetailsPanel,
+} from "@/components/common/PropertiesPanel"
+import { RadioChoices } from "@/components/common/RadioChoices"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { formatDate, initials, ROLES, useEnumText } from "@/components/common/text"
-import { Badge } from "@/components/ui/badge"
+import { formatDate, formatShort, initials, ROLES, useEnumText } from "@/components/common/text"
+import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
+import { ViewTabs, type ViewTab } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
-import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from "@/components/ui/field"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { ConversationRows } from "@/features/contact/ContactDetails"
 import { rememberChip } from "@/features/inbox/ChatList"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useConversations, useCounts, useStats } from "@/features/inbox/queries"
-import { LoadProblem } from "@/features/reports/parts"
 import { MemberAddresses } from "@/features/team/MemberAddresses"
 import { RemoveMemberDialog } from "@/features/team/RemoveMemberDialog"
+import { LinkRow, Rows, RowText } from "@/components/common/FormParts"
+import { TeamsView } from "@/features/settings/teams/TeamsPage"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useIsPhone } from "@/hooks/use-media-query"
 import { useNow } from "@/hooks/use-now"
 import { locales } from "@/i18n"
-import { api, ApiError, unwrap, type Invite, type Locale, type Member, type Role } from "@/lib/api"
+import {
+  api,
+  ApiError,
+  unwrap,
+  type ConversationListItem,
+  type Invite,
+  type Locale,
+  type Member,
+  type Role,
+} from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
-import { useAllInboxes, useInboxes, useMembers } from "@/lib/workspace"
+import { useAllInboxes, useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
 type Presence = "here" | "away" | "offline"
 
@@ -48,7 +75,7 @@ function PresenceFace({ m, className }: { m: Member; className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "relative grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold text-white",
+        "relative grid size-8 shrink-0 place-items-center rounded-full text-tiny font-semibold text-white",
         className
       )}
       style={{ backgroundColor: colorFor(m.id) }}
@@ -56,7 +83,7 @@ function PresenceFace({ m, className }: { m: Member; className?: string }) {
       {initials(name)}
       <span
         className={cn(
-          "absolute -end-px -bottom-px size-[10px] rounded-full border-2 border-card",
+          "absolute -end-px -bottom-px size-2.5 rounded-full border-2 border-card",
           presence === "here" && "bg-success",
           presence === "away" && "bg-warning",
           presence === "offline" && "bg-faint/60"
@@ -78,18 +105,7 @@ function useRoleHint() {
 
 function RoleBadge({ role }: { role: Role }) {
   const text = useEnumText()
-  return (
-    <Badge
-      variant="secondary"
-      className={cn(
-        "rounded-md font-medium",
-        role === "owner" && "bg-success/10 text-success",
-        role === "admin" && "bg-warning/10 text-warning"
-      )}
-    >
-      {text.role[role]}
-    </Badge>
-  )
+  return <ToneChip tone={role === "owner" ? "ok" : role === "admin" ? "warn" : "quiet"}>{text.role[role]}</ToneChip>
 }
 
 function RoleChoice({
@@ -106,33 +122,30 @@ function RoleChoice({
   const text = useEnumText()
   const hint = useRoleHint()
   return (
-    <RadioGroup
+    <RadioChoices
+      id="role"
+      look="ruled"
       value={value}
-      onValueChange={(v) => v !== value && onChange(v as Role)}
-      aria-label={label}
-      className="gap-2"
-    >
-      {ROLES.map((r) => (
-        <FieldLabel key={r} htmlFor={`role-${r}`} className="w-full">
-          <Field orientation="horizontal" data-disabled={disabled(r) || undefined}>
-            <RadioGroupItem value={r} id={`role-${r}`} disabled={disabled(r)} data-testid={`role-${r}`} />
-            <FieldContent>
-              <FieldTitle>{text.role[r]}</FieldTitle>
-              <FieldDescription className="text-caption">{hint(r)}</FieldDescription>
-            </FieldContent>
-          </Field>
-        </FieldLabel>
-      ))}
-    </RadioGroup>
+      onChange={onChange}
+      label={label}
+      items={ROLES.map((r) => ({
+        value: r,
+        title: text.role[r],
+        hint: hint(r),
+        disabled: disabled(r),
+        testId: `role-${r}`,
+      }))}
+    />
   )
 }
 
-function InviteForm({ email, setEmail }: { email: string; setEmail: (v: string) => void }) {
+function InviteForm() {
   const { t, i18n } = useLingui()
   const qc = useQueryClient()
   const text = useEnumText()
   const hint = useRoleHint()
   const { membership, workspaceId: ws } = useSession()
+  const [email, setEmail] = useState("")
   const [role, setRole] = useState<Role>("agent")
   const [locale, setLocale] = useState<Locale>(i18n.locale === "tr" ? "tr" : "en")
   const [sent, setSent] = useState("")
@@ -152,7 +165,8 @@ function InviteForm({ email, setEmail }: { email: string; setEmail: (v: string) 
     create.reset()
   }
   return (
-    <FormCard
+    <FormPage
+      inline
       title={<Trans>Invite a teammate</Trans>}
       submit={<Trans>Send invite</Trans>}
       cancel={<Trans>Clear</Trans>}
@@ -163,80 +177,145 @@ function InviteForm({ email, setEmail }: { email: string; setEmail: (v: string) 
       error={create.error}
       testId="invite-form"
     >
-      <FormGrid>
-        <Field>
-          <FieldLabel htmlFor="invite-email">
-            <Trans>E-mail address</Trans>
-          </FieldLabel>
-          <Input
-            id="invite-email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value)
-              setSent("")
-            }}
-            placeholder={t`teammate@company.com`}
-            className="h-9"
-          />
-          <FieldDescription className="text-caption" aria-live="polite">
-            {sent ? (
-              <span className="text-success" data-testid="invite-sent">
-                <Trans>Invite sent to {sent}.</Trans>
-              </span>
-            ) : (
-              <Trans>We send a sign-in link that is valid for 7 days.</Trans>
-            )}
-          </FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="invite-role">
-            <Trans>Role</Trans>
-          </FieldLabel>
-          <NativeSelect
-            id="invite-role"
-            value={role}
-            onChange={(e) => setRole(e.target.value as Role)}
-            className="w-full"
-            data-testid="invite-role"
-          >
-            {ROLES.map((r) => (
-              <NativeSelectOption key={r} value={r} disabled={r === "owner" && !isOwner}>
-                {text.role[r]}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-          <FieldDescription className="text-caption">{hint(role)}</FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="invite-locale">
-            <Trans>Language of the invite</Trans>
-          </FieldLabel>
-          <NativeSelect
-            id="invite-locale"
-            value={locale}
-            onChange={(e) => setLocale(e.target.value as Locale)}
-            className="w-full"
-          >
-            {Object.entries(locales).map(([k, v]) => (
-              <NativeSelectOption key={k} value={k}>
-                {v}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Field>
-      </FormGrid>
-    </FormCard>
+      <Field>
+        <FieldLabel htmlFor="invite-email">
+          <Trans>E-mail address</Trans>
+        </FieldLabel>
+        <Input
+          id="invite-email"
+          type="email"
+          required
+          autoFocus
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value)
+            setSent("")
+          }}
+          placeholder={t`teammate@company.com`}
+        />
+        <FieldDescription aria-live="polite">
+          {sent ? (
+            <span className="text-success" data-testid="invite-sent">
+              <Trans>Invite sent to {sent}.</Trans>
+            </span>
+          ) : (
+            <Trans>We send a sign-in link that is valid for 7 days.</Trans>
+          )}
+        </FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="invite-role">
+          <Trans>Role</Trans>
+        </FieldLabel>
+        <NativeSelect
+          id="invite-role"
+          value={role}
+          onChange={(e) => setRole(e.target.value as Role)}
+          className="w-full"
+          data-testid="invite-role"
+        >
+          {ROLES.map((r) => (
+            <NativeSelectOption key={r} value={r} disabled={r === "owner" && !isOwner}>
+              {text.role[r]}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+        <FieldDescription>{hint(role)}</FieldDescription>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="invite-locale">
+          <Trans>Language of the invite</Trans>
+        </FieldLabel>
+        <NativeSelect
+          id="invite-locale"
+          value={locale}
+          onChange={(e) => setLocale(e.target.value as Locale)}
+          className="w-full"
+        >
+          {Object.entries(locales).map(([k, v]) => (
+            <NativeSelectOption key={k} value={k}>
+              {v}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </Field>
+    </FormPage>
   )
 }
 
-function InviteRow({ invite }: { invite: Invite }) {
-  const { t, i18n } = useLingui()
-  const qc = useQueryClient()
-  const { workspaceId: ws } = useSession()
+function InviteFace() {
+  return (
+    <span
+      aria-hidden
+      className="grid size-6.5 shrink-0 place-items-center rounded-full bg-raise text-muted-foreground [&_svg]:size-3.5"
+    >
+      <MailIcon />
+    </span>
+  )
+}
+
+function useExpired(invite: Invite) {
   const now = useNow(60_000)
-  const [asking, setAsking] = useState(false)
+  return new Date(invite.expires_at).getTime() < now
+}
+
+function InviteState({ invite }: { invite: Invite }) {
+  const { i18n } = useLingui()
+  return useExpired(invite) ? (
+    <ToneChip tone="bad">
+      <Trans>Expired</Trans>
+    </ToneChip>
+  ) : (
+    <span title={formatDate(invite.expires_at, i18n.locale)}>
+      <ToneChip tone="info">
+        <Trans>Pending</Trans>
+      </ToneChip>
+    </span>
+  )
+}
+
+function InviteRow({
+  invite,
+  current,
+  cursor,
+  onOpen,
+}: {
+  invite: Invite
+  current: boolean
+  cursor: boolean
+  onOpen: () => void
+}) {
+  const { i18n } = useLingui()
+  const text = useEnumText()
+  return (
+    <ListRow
+      variant="queue"
+      onClick={onOpen}
+      rowId={invite.id}
+      current={current}
+      cursor={cursor}
+      icon={<InviteFace />}
+      sender={<bdi>{invite.email}</bdi>}
+      title={text.role[invite.role]}
+      labels={<InviteState invite={invite} />}
+      secondary={locales[invite.locale]}
+      date={
+        <time dateTime={invite.created_at} title={formatDate(invite.created_at, i18n.locale)}>
+          {formatShort(invite.created_at, i18n.locale)}
+        </time>
+      }
+      label={`${invite.email}, ${text.role[invite.role]}`}
+      testId="invite-row"
+    />
+  )
+}
+
+function InviteDetail({ invite, onGone }: { invite: Invite; onGone: () => void }) {
+  const { t } = useLingui()
+  const qc = useQueryClient()
+  const text = useEnumText()
+  const { workspaceId: ws } = useSession()
+  const [confirm, confirmDialog] = useConfirm()
   const refresh = () => qc.invalidateQueries({ queryKey: keys.invites(ws) })
   const resend = useMutation({
     mutationFn: () =>
@@ -245,85 +324,83 @@ function InviteRow({ invite }: { invite: Invite }) {
   })
   const withdraw = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/invites/{inviteId}", { params: { path: { inviteId: invite.id } } })),
-    onSuccess: refresh,
+    onSuccess: () => {
+      onGone()
+      void refresh()
+    },
   })
-  const expired = new Date(invite.expires_at).getTime() < now
-  const error = resend.error ?? withdraw.error
   return (
-    <TableRow className="border-line-soft hover:bg-subtle" data-testid="invite-row">
-      <TableCell className="min-w-0 overflow-hidden px-4 py-2.5">
-        <span className="flex min-w-0 flex-col leading-5">
-          <bdi className="truncate font-medium text-foreground">{invite.email}</bdi>
-          <span className="truncate text-small text-muted-foreground">
-            {locales[invite.locale]}
-            <span className="@3xl/list:hidden">
-              {" · "}
-              <Trans>sent {formatDate(invite.created_at, i18n.locale)}</Trans>
-            </span>
-          </span>
-          {error && <ErrorLine error={error} className="text-small whitespace-normal" />}
+    <div className="flex min-w-0 flex-col gap-6" data-testid="invite-page">
+      <div className="flex items-start gap-3.5">
+        <span
+          aria-hidden
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-raise text-muted-foreground [&_svg]:size-5"
+        >
+          <MailIcon />
         </span>
-      </TableCell>
-      <TableCell className="px-3 py-2.5 @max-md/list:hidden">
-        <RoleBadge role={invite.role} />
-      </TableCell>
-      <TableCell className="px-3 py-2.5 text-small text-muted-foreground @max-3xl/list:hidden">
-        {formatDate(invite.created_at, i18n.locale)}
-      </TableCell>
-      <TableCell className="px-3 py-2.5 @max-xl/list:hidden">
-        {expired ? (
-          <Badge variant="destructive" className="rounded-md">
-            <Trans>Expired</Trans>
-          </Badge>
-        ) : (
-          <Badge variant="secondary" className="rounded-md" title={formatDate(invite.expires_at, i18n.locale)}>
-            <Trans>Pending</Trans>
-          </Badge>
-        )}
-      </TableCell>
-      <TableCell className="px-3 py-2 pe-4 text-end">
-        {asking ? (
-          <span className="inline-flex items-center justify-end gap-1.5 @max-md/list:flex-col @max-md/list:items-stretch">
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={() => withdraw.mutate()}
-              disabled={withdraw.isPending}
-              aria-label={t`Withdraw the invite for ${invite.email}`}
-            >
-              <Trans>Withdraw</Trans>
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => setAsking(false)}>
-              <Trans>Cancel</Trans>
-            </Button>
-          </span>
-        ) : (
-          <span className="inline-flex items-center justify-end gap-1.5 @max-md/list:flex-col @max-md/list:items-stretch">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => resend.mutate()}
-              disabled={resend.isPending || resend.isSuccess}
-              aria-label={t`Send the invite for ${invite.email} again`}
-            >
-              {resend.isSuccess ? <Trans>Sent</Trans> : <Trans>Resend</Trans>}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setAsking(true)}
-              aria-label={t`Withdraw the invite for ${invite.email}`}
-            >
-              <Trans>Withdraw</Trans>
-            </Button>
-          </span>
-        )}
-      </TableCell>
-    </TableRow>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <DetailTitle value={invite.email} className="truncate" testId="invite-email" />
+          <p className="m-0 mt-0.5 truncate text-small text-muted-foreground">
+            {text.role[invite.role]} · {locales[invite.locale]}
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          variant="line"
+          size="bar"
+          onClick={() => resend.mutate()}
+          disabled={resend.isPending || resend.isSuccess}
+          aria-label={t`Send the invite for ${invite.email} again`}
+          data-testid="invite-resend"
+        >
+          {resend.isSuccess ? <Trans>Sent</Trans> : <Trans>Resend</Trans>}
+        </Button>
+        <Button
+          variant="line-bad"
+          size="bar"
+          disabled={withdraw.isPending}
+          onClick={() =>
+            confirm({
+              title: t`Withdraw the invite for ${invite.email}`,
+              confirm: <Trans>Withdraw</Trans>,
+              run: () => withdraw.mutate(),
+            })
+          }
+          data-testid="invite-withdraw"
+        >
+          <Trans>Withdraw</Trans>
+        </Button>
+      </div>
+      <ErrorLine error={resend.error ?? withdraw.error} />
+      <p className="m-0 text-caption text-muted-foreground">
+        <Trans>
+          An invite is accepted when the person signs in with a code sent to that address. It expires after 7 days.
+        </Trans>
+      </p>
+      {confirmDialog}
+    </div>
   )
 }
 
-export function useInvites(enabled: boolean) {
+function InviteProperties({ invite }: { invite: Invite }) {
+  const { t, i18n } = useLingui()
+  const text = useEnumText()
+  const expired = useExpired(invite)
+  return (
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+      <PropertyGroup title={t`Details`} testId="invite-info">
+        <PropertyRow label={t`Role`} value={text.role[invite.role]} />
+        <PropertyRow label={t`Language`} value={locales[invite.locale]} />
+        <PropertyRow label={t`Status`} value={expired ? t`Expired` : t`Pending`} tone={expired ? "bad" : undefined} />
+        <PropertyRow label={t`Sent`} value={formatDate(invite.created_at, i18n.locale)} />
+        <PropertyRow label={t`Expires`} value={formatDate(invite.expires_at, i18n.locale)} />
+      </PropertyGroup>
+    </PropertiesPanel>
+  )
+}
+
+function useInvites(enabled: boolean) {
   const { workspaceId: ws } = useSession()
   return useQuery({
     queryKey: keys.invites(ws),
@@ -344,30 +421,62 @@ function DetailSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="mt-7 flex flex-col gap-2.5">
-      <h2 className="m-0 flex items-center gap-2 text-[15px] font-semibold">
-        {title}
-        {count !== undefined && (
-          <Badge variant="secondary" className="rounded-full px-1.5 tabular-nums">
-            {count}
-          </Badge>
-        )}
-      </h2>
+    <SettingsGroup
+      plain
+      title={
+        <span className="flex items-center gap-2">
+          {title}
+          {count !== undefined && <span className="font-normal text-muted-foreground tabular-nums">{count}</span>}
+        </span>
+      }
+    >
       {children}
-    </section>
+    </SettingsGroup>
   )
 }
 
-function MemberDetail({ member: m, products }: { member: Member; products: Product[] }) {
+function AssignedRows({ items, pending }: { items: ConversationListItem[]; pending: boolean }) {
+  const { t, i18n } = useLingui()
+  const inboxes = useInboxes().data ?? []
+  if (pending) return <Skeleton className="h-13 w-full" />
+  if (items.length === 0)
+    return (
+      <EmptyRow>
+        <Trans>No conversations here.</Trans>
+      </EmptyRow>
+    )
+  return (
+    <Rows className="border-y border-hairline" data-testid="member-conversations">
+      {items.map((c) => {
+        const inbox = inboxes.find((i) => i.id === c.inbox_id)
+        const who = c.contact.name || c.contact.email
+        return (
+          <LinkRow
+            key={c.id}
+            to={`/conversations/${c.id}`}
+            value={formatShort(c.last_activity_at, i18n.locale)}
+            testId="member-conversation"
+          >
+            <RowText
+              title={c.subject || c.last_message?.text || t`No subject`}
+              detail={[who, inbox?.name].filter(Boolean).join(" · ") || undefined}
+            />
+          </LinkRow>
+        )
+      })}
+    </Rows>
+  )
+}
+
+function MemberDetail({ member: m }: { member: Member }) {
   const { t } = useLingui()
-  const text = useEnumText()
   const hint = useRoleHint()
   const qc = useQueryClient()
   const navigate = useNavigate()
   const status = useMemberStatus()
   const { membership, canManage, workspaceId: ws } = useSession()
   const open = useConversations({ assignee: m.id, status: ["open"], purpose: "support" })
-  const [asking, setAsking] = useState(false)
+  const [confirm, confirmDialog] = useConfirm()
   const [handling, setHandling] = useState(false)
   const owned = (useAllInboxes().data ?? []).filter((i) => i.owner_member_id === m.id)
   const isOwner = membership.role === "owner"
@@ -390,7 +499,6 @@ function MemberDetail({ member: m, products }: { member: Member; products: Produ
     onError: (e) => {
       if (e instanceof ApiError && e.code === "personal_mailbox") {
         void qc.invalidateQueries({ queryKey: keys.inboxes(ws) })
-        setAsking(false)
         setHandling(true)
       }
     },
@@ -407,28 +515,32 @@ function MemberDetail({ member: m, products }: { member: Member; products: Produ
       ? t`An owner cannot be removed. Change their role first.`
       : t`Their conversations stay; they lose access at once.`
   const removable = canManage && !you && m.role !== "owner"
+  const askRemove = () =>
+    owned.length > 0
+      ? setHandling(true)
+      : confirm({
+          title: <Trans>Remove {name}?</Trans>,
+          description: removeNote,
+          confirm: <Trans>Remove</Trans>,
+          run: () => remove.mutate(),
+        })
   return (
-    <div className="flex min-w-0 flex-col" data-testid="member-page">
-      <div className="mt-3 flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-8" data-testid="member-page">
+      <div className="flex flex-col gap-3">
         <div className="flex items-start gap-3.5">
-          <PresenceFace m={m} className="size-12 text-[16px]" />
+          <PresenceFace m={m} className="size-12 text-base" />
           <div className="flex min-w-0 flex-1 flex-col">
-            <h1 className="m-0 text-[22px] leading-7 font-semibold break-words" data-testid="member-name">
-              {you ? t`${name} (you)` : name}
-            </h1>
-            <p className="m-0 mt-0.5 text-body text-muted-foreground">
+            <DetailTitle value={you ? t`${name} (you)` : name} className="truncate" testId="member-name" />
+            <p className="m-0 mt-0.5 truncate text-small text-muted-foreground">
               {m.title && <span data-testid="member-title">{m.title} · </span>}
               <bdi>{m.email}</bdi>
             </p>
-            <span className={cn("text-small text-muted-foreground", s.conversationId && "text-ok")}>
-              {text.role[m.role]} · {s.text}
-            </span>
           </div>
         </div>
         {s.conversationId && !you && (
           <Button
             variant="outline"
-            size="sm"
+            size="bar"
             className="self-start"
             render={<Link to={`/conversations/${s.conversationId}`} />}
             data-testid="member-viewing"
@@ -455,32 +567,16 @@ function MemberDetail({ member: m, products }: { member: Member; products: Produ
         {canManage && roleNote && <span className="text-caption text-muted-foreground">{roleNote}</span>}
         <ErrorLine error={setRole.error} />
       </DetailSection>
-      {products.length > 0 && (
-        <DetailSection title={<Trans>Products</Trans>}>
-          <div className="flex flex-wrap gap-x-3.5 gap-y-1.5">
-            {products.map((p) => (
-              <span
-                key={p.id}
-                className="inline-flex min-w-0 items-center gap-[5px] text-small"
-                data-testid="product-tag"
-              >
-                <Dot color={p.color} className="size-2 rounded-[3px]" />
-                <span className="truncate">{p.name}</span>
-              </span>
-            ))}
-          </div>
-        </DetailSection>
-      )}
       <DetailSection
         title={<Trans>Open conversations assigned</Trans>}
         count={open.isPending ? undefined : items.length}
       >
-        <ConversationRows items={items} roomy pending={open.isPending} />
+        <AssignedRows items={items} pending={open.isPending} />
         {open.hasNextPage && (
           <Button
-            variant="outline"
-            size="sm"
-            className="self-center"
+            variant="line"
+            size="bar"
+            className="self-start"
             onClick={() => void open.fetchNextPage()}
             disabled={open.isFetchingNextPage}
           >
@@ -489,50 +585,26 @@ function MemberDetail({ member: m, products }: { member: Member; products: Produ
         )}
       </DetailSection>
       {canManage && (
-        <div data-flat="">
+        <div data-flat="" className="-mt-6">
           <MemberAddresses memberId={m.id} name={name} />
         </div>
       )}
       {canManage && (
-        <section className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-destructive/30 bg-card px-4 py-3.5">
-          <span className="flex min-w-48 flex-1 flex-col leading-[1.35]">
-            <span className="text-body font-semibold">
-              <Trans>Remove from the workspace</Trans>
-            </span>
-            <span className="text-caption text-muted-foreground">{removeNote}</span>
-          </span>
-          {asking ? (
-            <span className="flex flex-wrap items-center gap-2">
-              <span className="text-small">
-                <Trans>Remove {name}?</Trans>
-              </span>
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={() => remove.mutate()}
-                disabled={remove.isPending}
-                aria-label={t`Remove ${name}`}
-              >
-                <Trans>Remove</Trans>
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => setAsking(false)}>
-                <Trans>Cancel</Trans>
-              </Button>
-            </span>
-          ) : (
+        <SettingsGroup flush>
+          <SettingsRow title={<Trans>Remove from the workspace</Trans>} description={removeNote}>
             <Button
-              variant="outline"
-              size="sm"
-              className="text-destructive"
-              disabled={!removable}
-              onClick={() => (owned.length > 0 ? setHandling(true) : setAsking(true))}
+              variant="line-bad"
+              size="bar"
+              disabled={!removable || remove.isPending}
+              onClick={askRemove}
               aria-label={t`Remove ${name}`}
+              data-testid="member-remove"
             >
               <Trans>Remove</Trans>
             </Button>
-          )}
-          <ErrorLine error={remove.error} className="basis-full" />
-        </section>
+          </SettingsRow>
+          {remove.error ? <ErrorLine error={remove.error} className="py-2" /> : null}
+        </SettingsGroup>
       )}
       {handling && owned.length > 0 && (
         <RemoveMemberDialog
@@ -547,6 +619,7 @@ function MemberDetail({ member: m, products }: { member: Member; products: Produ
           }}
         />
       )}
+      {confirmDialog}
     </div>
   )
 }
@@ -592,381 +665,422 @@ function useTeam() {
       ? queue.data.pages.flatMap((p) => p.items).length
       : undefined
     : counts?.unassigned
-  const openTotal = inboxId ? (counts?.inboxes.find((i) => i.id === inboxId)?.count ?? 0) : counts?.all
-  const assigned = unassigned !== undefined && openTotal !== undefined ? Math.max(0, openTotal - unassigned) : undefined
-  return { members, stats, load, where, order, available, total, unassigned, assigned }
+  return { members, stats, load, where, order, available, total, unassigned }
 }
-
-const head = "h-9 px-3 text-start text-caption font-medium text-muted-foreground"
 
 function MemberRow({
   m,
   load,
   replies,
+  current,
   cursor,
-  products,
-  onOpen,
 }: {
   m: Member
   load: number
   replies: number | undefined
+  current: boolean
   cursor: boolean
-  products: Product[]
-  onOpen: () => void
 }) {
   const { t, i18n } = useLingui()
+  const text = useEnumText()
   const status = useMemberStatus()
   const { membership } = useSession()
   const fmt = new Intl.NumberFormat(i18n.locale)
   const name = m.name || m.email
   const s = status(m)
-  const presence = presenceOf(m)
   return (
-    <TableRow
-      onClick={onOpen}
-      className={cn(
-        "cursor-pointer border-line-soft hover:bg-subtle",
-        cursor && "bg-subtle [&>td:first-child]:shadow-[inset_2px_0_0_var(--brand)]"
-      )}
-      data-testid="team-member"
-      data-row-id={m.id}
-    >
-      <TableCell className="min-w-0 overflow-hidden px-4 py-2.5">
-        <Link
-          to={`/team/${m.id}`}
-          onClick={(e) => e.stopPropagation()}
-          className="flex min-w-0 items-center gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <PresenceFace m={m} />
-          <span className="flex min-w-0 flex-col leading-5">
-            <span className="truncate font-medium text-foreground">
-              {m.id === membership.member_id ? t`${name} (you)` : name}
-            </span>
-            <bdi className="truncate text-small text-muted-foreground">{m.email}</bdi>
-          </span>
-        </Link>
-      </TableCell>
-      <TableCell className="px-3 py-2.5 @max-md/list:hidden">
-        <RoleBadge role={m.role} />
-      </TableCell>
-      <TableCell className="px-3 py-2.5 @max-xl/list:hidden">
+    <ListRow
+      variant="queue"
+      to={`/team/${m.id}`}
+      rowId={m.id}
+      current={current}
+      cursor={cursor}
+      icon={<PresenceFace m={m} className="size-6.5 text-caption font-semibold" />}
+      sender={m.id === membership.member_id ? t`${name} (you)` : name}
+      title={<span className={cn(s.conversationId && "text-ok")}>{s.text}</span>}
+      labels={m.role !== "agent" && <RoleBadge role={m.role} />}
+      date={
         <span
-          className={cn(
-            "flex min-w-0 items-center gap-1.5 text-small",
-            s.conversationId ? "text-ok" : "text-muted-foreground"
-          )}
+          className={cn("tabular-nums", load > 0 ? "text-fg2" : "text-faint")}
+          title={`${t`open, assigned`}: ${fmt.format(load)} · ${t`replies today`}: ${replies === undefined ? "–" : fmt.format(replies)}`}
+          data-testid="team-load"
         >
-          <span
-            aria-hidden
-            className={cn(
-              "size-[7px] shrink-0 rounded-full",
-              presence === "here" ? "bg-success" : presence === "away" ? "bg-warning" : "bg-faint/60"
-            )}
-          />
-          <span className="truncate">{s.text}</span>
+          {fmt.format(load)}
         </span>
-      </TableCell>
-      <TableCell className="px-3 py-2.5 @max-3xl/list:hidden">
-        <span className="flex min-w-0 items-center gap-2.5 overflow-hidden">
-          {products.slice(0, 3).map((p) => (
-            <span key={p.id} className="inline-flex min-w-0 items-center gap-[5px] text-small text-muted-foreground">
-              <Dot color={p.color} className="size-[7px] rounded-full" />
-              <span className="truncate">{p.name}</span>
-            </span>
-          ))}
-          {products.length > 3 && <span className="text-small text-faint">+{products.length - 3}</span>}
-        </span>
-      </TableCell>
-      <TableCell
-        className={cn("px-3 py-2.5 text-end tabular-nums", !load && "text-muted-foreground")}
-        data-testid="team-load"
-      >
-        {fmt.format(load)}
-      </TableCell>
-      <TableCell className="px-3 py-2.5 pe-4 text-end text-muted-foreground tabular-nums @max-md/list:hidden">
-        {replies === undefined ? "–" : fmt.format(replies)}
-      </TableCell>
-    </TableRow>
+      }
+      label={`${name}, ${text.role[m.role]}, ${s.text}`}
+      testId="team-member"
+    />
   )
 }
 
-function MembersList({ team }: { team: ReturnType<typeof useTeam> }) {
-  const navigate = useNavigate()
-  const { members, stats, load, where, order } = team
-  const listRef = useRef<HTMLDivElement>(null)
-  const { cursorId } = useListCursor(order, null, (id) => navigate(`/team/${id}`), true, listRef, true, true)
-  return (
-    <div ref={listRef}>
-      <ListBox testId="team-panel">
-        {members.isPending ? (
-          <ListBoxSkeleton rows={3} />
-        ) : members.error && !members.data ? (
-          <LoadProblem error={members.error} onRetry={() => void members.refetch()} testId="team-error" />
-        ) : order.length === 0 ? (
-          <ListBoxEmpty>
-            <Trans>Nobody on the team works on this product yet.</Trans>
-          </ListBoxEmpty>
-        ) : (
-          <Table className="table-fixed text-body" data-testid="team-members">
-            <TableHeader>
-              <TableRow className="border-line-soft hover:bg-transparent">
-                <TableHead className={cn(head, "ps-4")}>
-                  <Trans>Member</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-24 @max-md/list:hidden")}>
-                  <Trans>Role</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-[22%] @max-xl/list:hidden")}>
-                  <Trans>Status</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-[22%] @max-3xl/list:hidden")}>
-                  <Trans>Products</Trans>
-                </TableHead>
-                <TableHead
-                  className={cn(
-                    head,
-                    "w-32 text-end leading-tight whitespace-normal first-letter:uppercase @max-md/list:w-24"
-                  )}
-                >
-                  <Trans>open, assigned</Trans>
-                </TableHead>
-                <TableHead
-                  className={cn(
-                    head,
-                    "w-32 pe-4 text-end leading-tight whitespace-normal first-letter:uppercase @max-md/list:hidden"
-                  )}
-                >
-                  <Trans>replies today</Trans>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {order.map((m) => (
-                <MemberRow
-                  key={m.id}
-                  m={m}
-                  load={load.get(m.id) ?? 0}
-                  replies={stats?.members.find((x) => x.member_id === m.id)?.replies}
-                  cursor={m.id === cursorId}
-                  products={where(m)}
-                  onOpen={() => navigate(`/team/${m.id}`)}
-                />
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </ListBox>
-      <ErrorLine error={members.data ? members.error : null} className="py-2" />
-      <p className="m-0 mt-3 max-w-[720px] text-caption text-muted-foreground">
-        <Trans>
-          Owners and admins see every inbox; agents see the inboxes they were given. Only owners and admins can invite,
-          change roles or remove members.
-        </Trans>
-      </p>
-      <KeyHints
-        items={[
-          [[SHORTCUTS.next, SHORTCUTS.previous], <Trans key="move">move</Trans>],
-          [
-            ["↵"],
-            <Trans key="open" context="keyboard hint">
-              open
-            </Trans>,
-          ],
-        ]}
-      />
-    </div>
-  )
-}
-
-function InvitesList() {
-  const { canManage } = useSession()
-  const invites = useInvites(canManage)
-  return (
-    <>
-      <ListBox testId="invites">
-        {invites.isPending ? (
-          <ListBoxSkeleton rows={2} />
-        ) : invites.error && !invites.data ? (
-          <LoadProblem error={invites.error} onRetry={() => void invites.refetch()} testId="invites-error" />
-        ) : invites.data?.length === 0 ? (
-          <ListBoxEmpty>
-            <Trans>No pending invites.</Trans>
-          </ListBoxEmpty>
-        ) : (
-          <Table className="table-fixed text-body">
-            <TableHeader>
-              <TableRow className="border-line-soft hover:bg-transparent">
-                <TableHead className={cn(head, "ps-4")}>
-                  <Trans>E-mail</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-24 @max-md/list:hidden")}>
-                  <Trans>Role</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-28 @max-3xl/list:hidden")}>
-                  <Trans>Sent</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-24 @max-xl/list:hidden")}>
-                  <Trans>Status</Trans>
-                </TableHead>
-                <TableHead className={cn(head, "w-60 pe-4 @max-md/list:w-40")}>
-                  <span className="sr-only">
-                    <Trans>Actions</Trans>
-                  </span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(invites.data ?? []).map((inv) => (
-                <InviteRow key={inv.id} invite={inv} />
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </ListBox>
-      <ErrorLine error={invites.data ? invites.error : null} className="py-2" />
-      <p className="m-0 mt-3 max-w-[720px] text-caption text-muted-foreground">
-        <Trans>
-          An invite is accepted when the person signs in with a code sent to that address. It expires after 7 days.
-        </Trans>
-      </p>
-    </>
-  )
-}
-
-function MemberAside({ m, load }: { m: Member; load: number }) {
+function MemberProperties({ m, load, products }: { m: Member; load: number; products: Product[] }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const status = useMemberStatus()
   const [inboxId] = useInboxFilter()
   const today = useStats(inboxId).data?.members.find((x) => x.member_id === m.id)
   const fmt = new Intl.NumberFormat(i18n.locale)
+  const sentence = (label: string) => <span className="inline-block first-letter:uppercase">{label}</span>
   return (
-    <>
-      <InfoSection title={m.name || m.email} testId="member-info">
-        <KV label={t`Role`} value={text.role[m.role]} />
-        <KV label={t`Status`} value={status(m).text} tone={presenceOf(m) === "here" ? "ok" : undefined} />
-      </InfoSection>
-      <InfoSection title={t`Today`} testId="member-tiles">
-        <KV label={<span className="first-letter:uppercase">{t`open, assigned`}</span>} value={fmt.format(load)} />
-        <KV
-          label={<span className="first-letter:uppercase">{t`replies today`}</span>}
-          value={today ? fmt.format(today.replies) : "–"}
-        />
-        <KV
-          label={<span className="first-letter:uppercase">{t`closed today`}</span>}
-          value={today ? fmt.format(today.closed) : "–"}
-        />
-      </InfoSection>
-    </>
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+      <PropertyGroup title={t`Details`} testId="member-info">
+        <PropertyRow label={t`Role`} value={text.role[m.role]} />
+        <PropertyRow label={t`Status`} value={status(m).text} tone={presenceOf(m) === "here" ? "ok" : undefined} />
+        <PropertyRow label={t`E-mail`} value={<bdi>{m.email}</bdi>} title={m.email} />
+      </PropertyGroup>
+      <PropertyGroup title={t`Today`} testId="member-tiles">
+        <PropertyRow label={sentence(t`open, assigned`)} value={fmt.format(load)} />
+        <PropertyRow label={sentence(t`replies today`)} value={today ? fmt.format(today.replies) : undefined} />
+        <PropertyRow label={sentence(t`closed today`)} value={today ? fmt.format(today.closed) : undefined} />
+      </PropertyGroup>
+      {products.length > 0 && (
+        <PropertyGroup title={t`Products`}>
+          {products.map((p) => (
+            <PropertyItem
+              key={p.id}
+              lead={<InboxMark name={p.name} color={p.color} className="size-4 rounded-sm text-nano" />}
+              testId="product-tag"
+            >
+              {p.name}
+            </PropertyItem>
+          ))}
+        </PropertyGroup>
+      )}
+    </PropertiesPanel>
   )
 }
 
-export function TeamPage({ tab = "members" }: { tab?: "members" | "invites" }) {
+function MembersView({ team, header }: { team: ReturnType<typeof useTeam>; header: React.ReactNode }) {
   const { t, i18n } = useLingui()
   const navigate = useNavigate()
+  const phone = useIsPhone()
   const { memberId } = useParams()
-  const { canManage, membership } = useSession()
-  const team = useTeam()
-  const [email, setEmail] = useState("")
-  const { members, load, where, order, available, total, unassigned } = team
+  const { membership } = useSession()
+  const { openShortcuts } = useShell()
+  const listRef = useRef<HTMLDivElement>(null)
+  const { members, stats, load, where, order, available, total, unassigned } = team
   const current = memberId ? order.find((m) => m.id === memberId) : undefined
   const missing = !!memberId && members.data !== undefined && !current
-  const view = canManage ? tab : "members"
-  const step = (d: 1 | -1) => {
-    const at = order.findIndex((m) => m.id === memberId)
-    const next = order[at + d]
-    if (at >= 0 && next) navigate(`/team/${next.id}`)
-  }
-  useHotkeys(
-    { Escape: () => navigate("/team"), [SHORTCUTS.next]: () => step(1), [SHORTCUTS.previous]: () => step(-1) },
-    !!memberId
+  const side = useDetailsPanel(memberId)
+  const browsing = !memberId
+  const { cursorId, step } = useListCursor(
+    order,
+    memberId ?? null,
+    (id) => navigate(`/team/${id}`),
+    true,
+    listRef,
+    browsing,
+    browsing
   )
-
-  if (memberId) {
-    return (
-      <PageLayout
-        testId="team-home"
-        label={t`Team`}
-        aside={
-          current && (
-            <InfoColumn label={t`Details`}>
-              <MemberAside m={current} load={load.get(current.id) ?? 0} />
-            </InfoColumn>
-          )
-        }
-      >
-        <PageTop back={{ label: t`Members`, to: "/team" }} />
-        <div className="max-w-[720px]">
-          {current ? (
-            <MemberDetail key={current.id} member={current} products={where(current)} />
-          ) : missing ? (
-            <p className="mt-6 text-body text-muted-foreground">
-              <Trans>This member is not in the workspace any more.</Trans>
-            </p>
-          ) : (
-            <Skeleton className="mt-6 h-40 w-full" />
-          )}
-        </div>
-      </PageLayout>
-    )
-  }
-
+  useHotkeys({ Escape: () => navigate("/team") }, !!memberId && phone)
+  const openFirst = useCallback((id: string) => navigate(`/team/${id}`, autoOpen), [navigate])
   const fmt = new Intl.NumberFormat(i18n.locale)
-  const queue = unassigned !== undefined && (
+
+  const list = (
     <>
-      {" · "}
-      <Link
-        to="/conversations"
-        onClick={() => rememberChip("unassigned")}
-        className="underline-offset-4 hover:text-foreground hover:underline"
-        data-testid="team-queue"
-      >
-        <Trans>{fmt.format(unassigned)} open, unassigned</Trans>
-      </Link>
+      {header}
+      <div ref={listRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto" data-testid="team-panel">
+        <p className="m-0 px-4 py-3 text-small text-muted-foreground phone:px-3" data-testid="team-lede">
+          {members.data ? (
+            <Trans>
+              {available} of {total} available now
+            </Trans>
+          ) : (
+            <Trans>Who answers, where, and who is online</Trans>
+          )}
+          {" · "}
+          {membership.workspace.name}
+          {unassigned !== undefined && (
+            <>
+              {" · "}
+              <Link
+                to="/conversations"
+                onClick={() => rememberChip("unassigned")}
+                className="underline-offset-4 hover:text-foreground hover:underline"
+                data-testid="team-queue"
+              >
+                <Trans>{fmt.format(unassigned)} open, unassigned</Trans>
+              </Link>
+            </>
+          )}
+        </p>
+        <ul
+          className="m-0 flex list-none flex-col border-t border-hairline p-0"
+          aria-busy={members.isPending}
+          data-testid="team-members"
+        >
+          {members.isPending ? (
+            <ListSkeleton rows={3} />
+          ) : (
+            order.map((m) => (
+              <MemberRow
+                key={m.id}
+                m={m}
+                load={load.get(m.id) ?? 0}
+                replies={stats?.members.find((x) => x.member_id === m.id)?.replies}
+                current={m.id === memberId}
+                cursor={m.id === cursorId}
+              />
+            ))
+          )}
+        </ul>
+        {members.error && !members.data ? (
+          <ErrorLine error={members.error} className="px-4 py-4" />
+        ) : (
+          !members.isPending &&
+          order.length === 0 && (
+            <EmptyView
+              icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
+              title={<Trans>Nobody on the team works on this product yet.</Trans>}
+            />
+          )
+        )}
+        <p className="m-0 mt-auto px-4 pt-4 pb-3 text-caption text-muted-foreground phone:px-3">
+          <Trans>
+            Owners and admins see every inbox; agents see the inboxes they were given. Only owners and admins can
+            invite, change roles or remove members.
+          </Trans>
+        </p>
+      </div>
     </>
   )
 
+  const name = current ? current.name || current.email : ""
+  const at = memberId ? order.findIndex((m) => m.id === memberId) : -1
+  const detail = memberId && (
+    <DetailLayout
+      key={memberId}
+      header={
+        phone ? undefined : (
+          <PreviewBar
+            pager={
+              <ListPager
+                variant="compact"
+                at={at}
+                total={order.length}
+                place={t`Members`}
+                position={at < 0 ? name || t`Member` : undefined}
+                onPrevious={() => step(-1)}
+                onNext={() => step(1)}
+                previousLabel={t`Previous member (${SHORTCUTS.previous})`}
+                nextLabel={t`Next member (${SHORTCUTS.next})`}
+              />
+            }
+            onShortcuts={openShortcuts}
+            details={current && { open: side.open, onToggle: () => side.set(!side.open) }}
+            testId="detail-header"
+          />
+        )
+      }
+      panel={current && <MemberProperties m={current} load={load.get(current.id) ?? 0} products={where(current)} />}
+      panelOpen={phone || side.open}
+      onPanelOpenChange={phone ? undefined : side.set}
+      panelLabel={t`Details`}
+      sheet={!phone && !side.wide}
+      testId="member-detail"
+    >
+      {current ? (
+        <MemberDetail key={current.id} member={current} />
+      ) : missing ? (
+        <p className="m-0 text-body text-muted-foreground">
+          <Trans>This member is not in the workspace any more.</Trans>
+        </p>
+      ) : (
+        <Skeleton className="h-40 w-full" />
+      )}
+    </DetailLayout>
+  )
+
   return (
-    <PageLayout testId="team-home" label={t`Team`}>
-      <section className="@container/list min-w-0" aria-label={view === "invites" ? t`Invites` : t`Members`}>
-        {view === "invites" ? (
-          <>
-            <PageTitle title={t`Invites`} sub={t`People asked to join who have not signed in yet`} testId="team-head" />
-            <InviteForm email={email} setEmail={setEmail} />
-            <InvitesList />
-          </>
+    <ListDetail
+      size="queue"
+      open={!!memberId}
+      back={{ label: t`Members`, to: "/team" }}
+      list={list}
+      detail={detail}
+      listEmpty={!members.isPending && order.length === 0}
+      first={members.isPending ? undefined : order[0]?.id}
+      onOpenFirst={openFirst}
+      empty={
+        <EmptyView
+          look="hero"
+          className="flex-1"
+          icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
+          title={t`No member open`}
+          text={t`Pick a member from the list, or move with j and k and open them with Enter.`}
+          testId="detail-empty"
+        />
+      }
+      testId="team-members-view"
+    />
+  )
+}
+
+function InvitesView({ header }: { header: React.ReactNode }) {
+  const { t } = useLingui()
+  const phone = useIsPhone()
+  const { canManage } = useSession()
+  const { openShortcuts } = useShell()
+  const invites = useInvites(canManage)
+  const [params, setParams] = useSearchParams()
+  const [openId, setOpenId] = useState<string | null>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const items = invites.data ?? []
+  const adding = params.has("new")
+  const current = adding ? undefined : items.find((i) => i.id === openId)
+  const shown = adding ? "new" : (current?.id ?? null)
+  const side = useDetailsPanel(shown ?? undefined)
+  const pick = useCallback(
+    (id: string | null) => {
+      setOpenId(id)
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.delete("new")
+          return next
+        },
+        { replace: true }
+      )
+    },
+    [setParams]
+  )
+  const browsing = !shown
+  const { cursorId, step } = useListCursor(items, current?.id ?? null, pick, true, listRef, browsing, browsing)
+  useHotkeys({ Escape: () => pick(null) }, !!shown && phone)
+  const at = current ? items.findIndex((i) => i.id === current.id) : -1
+
+  const list = (
+    <>
+      {header}
+      <div ref={listRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto" data-testid="invites-view">
+        <ul className="m-0 flex list-none flex-col p-0" aria-busy={invites.isPending} data-testid="invites">
+          {invites.isPending ? (
+            <ListSkeleton rows={2} />
+          ) : (
+            items.map((inv) => (
+              <InviteRow
+                key={inv.id}
+                invite={inv}
+                current={inv.id === current?.id}
+                cursor={inv.id === cursorId}
+                onOpen={() => pick(inv.id)}
+              />
+            ))
+          )}
+        </ul>
+        {invites.error && !invites.data ? (
+          <ErrorLine error={invites.error} className="px-4 py-4" />
         ) : (
-          <>
-            <PageTitle
-              title={t`Members`}
-              sub={
-                <span data-testid="team-lede">
-                  {members.data ? (
-                    <Trans>
-                      {available} of {total} available now
-                    </Trans>
-                  ) : (
-                    <Trans>Who answers, where, and who is online</Trans>
-                  )}
-                  {" · "}
-                  {membership.workspace.name}
-                  {queue}
-                </span>
-              }
-              actions={
-                canManage && (
-                  <Button render={<Link to="/team/invites" />} data-testid="team-invite-open">
-                    <UserPlusIcon />
-                    <Trans>Invite a teammate</Trans>
-                  </Button>
-                )
-              }
-              testId="team-head"
+          !invites.isPending &&
+          items.length === 0 && (
+            <EmptyView
+              icon={<MailIcon aria-hidden className="size-6.5 text-faint" />}
+              title={<Trans>No pending invites.</Trans>}
+              text={<Trans>Invites you send wait here until they are accepted.</Trans>}
             />
-            <MembersList team={team} />
-          </>
+          )
         )}
-      </section>
-    </PageLayout>
+        <ErrorLine error={invites.data ? invites.error : null} className="px-4 py-2" />
+      </div>
+    </>
+  )
+
+  const detail = shown && (
+    <DetailLayout
+      key={shown}
+      header={
+        phone ? undefined : (
+          <PreviewBar
+            pager={
+              current && (
+                <ListPager
+                  variant="compact"
+                  at={at}
+                  total={items.length}
+                  place={t`Invites`}
+                  onPrevious={() => step(-1)}
+                  onNext={() => step(1)}
+                  previousLabel={t`Previous invite (${SHORTCUTS.previous})`}
+                  nextLabel={t`Next invite (${SHORTCUTS.next})`}
+                />
+              )
+            }
+            onShortcuts={openShortcuts}
+            details={current && { open: side.open, onToggle: () => side.set(!side.open) }}
+            testId="detail-header"
+          />
+        )
+      }
+      panel={current && <InviteProperties invite={current} />}
+      panelOpen={phone || side.open}
+      onPanelOpenChange={phone ? undefined : side.set}
+      panelLabel={t`Details`}
+      sheet={!phone && !side.wide}
+      testId="invite-detail"
+    >
+      {current ? <InviteDetail invite={current} onGone={() => pick(null)} /> : <InviteForm />}
+    </DetailLayout>
+  )
+
+  return (
+    <ListDetail
+      size="queue"
+      open={!!shown}
+      back={{ label: t`Invites`, onClick: () => pick(null) }}
+      list={list}
+      detail={detail}
+      listEmpty={!invites.isPending && items.length === 0}
+      first={invites.isPending ? undefined : items[0]?.id}
+      onOpenFirst={pick}
+      testId="team-invites-view"
+    />
+  )
+}
+
+export function TeamPage({ tab = "members" }: { tab?: "members" | "teams" | "invites" }) {
+  const { t } = useLingui()
+  const { canManage } = useSession()
+  const team = useTeam()
+  const teams = useTeams().data
+  const pending = useInvites(canManage).data
+  const [editing, setEditing] = useState<string | "new" | null>(null)
+  const view = tab === "invites" && !canManage ? "members" : tab
+  const tabs: ViewTab[] = [
+    { key: "members", label: t`Members`, to: "/team", count: team.members.data?.length, testId: "team-tab-members" },
+    { key: "teams", label: t`Teams`, to: "/team/teams", count: teams?.length, testId: "team-nav-teams" },
+    ...(canManage
+      ? [
+          {
+            key: "invites",
+            label: t`Invites`,
+            to: "/team/invites",
+            count: pending?.length,
+            testId: "team-tab-invites",
+          },
+        ]
+      : []),
+  ]
+  const primary: PrimaryAction | undefined = !canManage
+    ? undefined
+    : view === "teams"
+      ? { label: t`New team`, onClick: () => setEditing("new"), testId: "team-new" }
+      : { label: t`Invite a teammate`, icon: UserPlusIcon, to: "/team/invites?new=1", testId: "team-invite-open" }
+  const header = (
+    <>
+      <PageHeader size="pane" title={t`Team`} primary={primary} testId="team-head" />
+      {tabs.length > 1 && <ViewTabs tabs={tabs} current={view} label={t`Team`} />}
+    </>
+  )
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="team-home">
+      {view === "teams" ? (
+        <TeamsView editing={editing} setEditing={setEditing} header={header} />
+      ) : view === "invites" ? (
+        <InvitesView header={header} />
+      ) : (
+        <MembersView team={team} header={header} />
+      )}
+    </div>
   )
 }

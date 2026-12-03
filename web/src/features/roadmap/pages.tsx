@@ -1,17 +1,26 @@
 import "@/features/roadmap/i18n"
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ArrowUpRightIcon, PlusIcon } from "lucide-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { ArrowUpRightIcon, GlobeIcon, KanbanIcon, PlusIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router"
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router"
 
-import { ErrorLine, InfoColumn, InfoSection, KV, PageLayout, PageTop } from "@/components/common"
+import { ErrorLine } from "@/components/common"
 import { PaneBack } from "@/components/common/Column"
-import { FilterMenu, FilterRow, ListBox, ListBoxEmpty, ListBoxSkeleton, PageTitle } from "@/components/common/ListBox"
-import { keyLabel, ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
+import { DetailLayout } from "@/components/common/DetailLayout"
+import { useAuthorName } from "@/components/common/DiscussionAuthor"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
+import { MoreMenu } from "@/components/common/MoreMenu"
+import { EmptyView } from "@/components/common/EmptyView"
+import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
+import { ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
 import { formatDateTime, IDEA_STAGES, useEnumText } from "@/components/common/text"
+import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { ProductCrumb } from "@/components/shell/ProductCrumb"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { useDiscussion } from "@/features/docs/discussions/queries"
+import { FeedbackShell } from "@/features/feedback/FeedbackFrame"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { Board } from "@/features/roadmap/Board"
 import { openIdeas } from "@/features/roadmap/BoardBar"
@@ -20,62 +29,41 @@ import { IdeaPane } from "@/features/roadmap/IdeaPane"
 import { NewIdeaForm } from "@/features/roadmap/NewIdeaForm"
 import { boardLink, boardOfInbox, ideaLink, useBoards, useUpdateBoard } from "@/features/roadmap/queries"
 import { StageList, stageTo } from "@/features/roadmap/RoadmapFrame"
+import { STAGE_DOT } from "@/features/roadmap/stages"
 import { Settings } from "@/features/roadmap/Settings"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Discussion, IdeaStage, Inbox, RoadmapBoard } from "@/lib/api"
 import { useSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 import { isSupport, useInboxes } from "@/lib/workspace"
 
 type Tab = "board" | "settings"
 
-function PublicBoards({ boards, className }: { boards: RoadmapBoard[]; className?: string }) {
-  const open = boards.filter((b) => b.public)
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" className={className} />} data-testid="board-open-public">
-        <Trans>View board</Trans>
-        <ArrowUpRightIcon className="rtl:-scale-x-100" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-56">
-        {open.map((b) => (
-          <DropdownMenuItem
-            key={b.id}
-            render={<a href={b.url} target="_blank" rel="noreferrer noopener" />}
-            data-testid="board-open-public-item"
-          >
-            <span className="flex min-w-0 flex-1 flex-col leading-[1.3]">
-              <span className="truncate font-medium">{b.name}</span>
-              <span className="truncate text-caption text-faint" dir="ltr">
-                {b.url.replace(/^https?:\/\//, "")}
-              </span>
-            </span>
-            <ArrowUpRightIcon className="text-faint rtl:-scale-x-100" />
-          </DropdownMenuItem>
-        ))}
-        {open.length === 0 && (
-          <p className="px-2 py-1.5 text-body text-faint">
-            <Trans>No board is public yet. Make one public under Settings.</Trans>
-          </p>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
 function IdeaInfo({ board, ideaId }: { board: RoadmapBoard; ideaId: string }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useEnumText()
   const idea = useDiscussion(ideaId).data?.discussion
+  const authorName = useAuthorName()
   const fmt = new Intl.NumberFormat(i18n.locale)
   if (!idea) return null
   return (
-    <InfoSection title={<Trans>Idea</Trans>}>
-      {idea.stage && <KV label={<Trans>Stage</Trans>} value={text.stage[idea.stage]} />}
-      <KV label={<Trans>Votes</Trans>} value={fmt.format(idea.votes)} />
-      <KV label={<Trans>Feedback</Trans>} value={fmt.format(idea.linked_count ?? 0)} />
-      <KV label={<Trans>Board</Trans>} value={board.name} to={boardLink(board.id)} />
-      <KV label={<Trans>Created</Trans>} value={formatDateTime(idea.created_at, i18n.locale)} />
-    </InfoSection>
+    <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
+      <PropertyGroup title={t`Idea`}>
+        {idea.stage && (
+          <PropertyRow
+            label={t`Stage`}
+            icon={<span aria-hidden className={cn("size-1.75 shrink-0 rounded-full", STAGE_DOT[idea.stage])} />}
+            value={text.stage[idea.stage]}
+          />
+        )}
+        <PropertyRow label={t`Votes`} value={fmt.format(idea.votes)} />
+        <PropertyRow label={t`Feedback`} value={fmt.format(idea.linked_count ?? 0)} />
+        <PropertyRow label={t`Board`} value={board.name} to={boardLink(board.id)} />
+        <PropertyRow label={t`Visibility`} value={board.public ? t`Public` : t`Private`} />
+        <PropertyRow label={t`From`} value={authorName(idea.author)} />
+        <PropertyRow label={t`Created`} value={formatDateTime(idea.created_at, i18n.locale)} />
+      </PropertyGroup>
+    </PropertiesPanel>
   )
 }
 
@@ -92,10 +80,11 @@ export function RoadmapPage() {
   const text = useEnumText()
   const rawStage = search.get("stage") as IdeaStage | null
   const stage = rawStage && IDEA_STAGES.includes(rawStage) ? rawStage : undefined
-  const publicKey = keyLabel(ROADMAP_KEYS.publicBoard).join("")
   const [creating, setCreating] = useState<Inbox | null>(null)
   const [writing, setWriting] = useState(false)
   const [moving, setMoving] = useState<{ idea: Discussion; to: IdeaStage } | null>(null)
+  const [filterOpen, setFilterOpen] = useState(false)
+  const ideaTitle = useDiscussion(ideaId ?? "").data?.discussion.title ?? "…"
 
   const scoped = (boards.data ?? []).filter((b) => !inboxId || b.inbox_id === inboxId)
   const shown = (inboxId ? inboxes.filter((i) => i.id === inboxId) : inboxes).filter(isSupport)
@@ -151,36 +140,62 @@ export function RoadmapPage() {
 
   if (showIdea && urlBoard)
     return (
-      <PageLayout
+      <DetailLayout
         testId="roadmap-home"
-        label={t`Roadmap`}
-        aside={
-          <InfoColumn label={t`Details`}>
-            <IdeaInfo board={urlBoard} ideaId={ideaId} />
-          </InfoColumn>
+        header={
+          <PageHeader
+            crumbs={[
+              { label: t`Roadmap`, to: all ? "/board" : boardLink(urlBoard.id), testId: "top-back" },
+              { label: ideaTitle },
+            ]}
+            testId="detail-header"
+          />
         }
+        panel={<IdeaInfo board={urlBoard} ideaId={ideaId} />}
       >
-        <PageTop back={{ label: t`Roadmap`, to: all ? "/board" : boardLink(urlBoard.id) }} />
-        <div className="max-w-[760px]" data-testid="idea-pane">
+        <div data-testid="idea-pane">
           <IdeaPane board={urlBoard} ideaId={ideaId} all={search.get("scope") === "all"} key={ideaId} noBack />
         </div>
-      </PageLayout>
+      </DetailLayout>
     )
 
+  const publicBoards = scoped.filter((b) => b.public)
   const openCount = inView.reduce((n, b) => n + openIdeas(b), 0)
   const stageCount = (s: IdeaStage) => inView.reduce((n, b) => n + b.counts[s], 0)
-  const sub =
+  const products = scoped.map((b) => {
+    const inbox = inboxById.get(b.inbox_id)
+    return { id: b.id, name: inbox?.name ?? b.name, color: inbox?.branding.color ?? "" }
+  })
+  const pickBoard = (id: string) =>
+    navigate(
+      id ? boardLink(id, tab === "settings" ? "settings" : undefined) : tab === "settings" ? settingsTab : "/board"
+    )
+  const chips: ActiveFilter[] =
+    tab === "board" && stage
+      ? [
+          {
+            key: "stage",
+            label: t`Stage`,
+            value: text.stage[stage],
+            onRemove: () => navigate(stageTo(all, selected?.id)),
+          },
+        ]
+      : []
+  const state =
     selected && !all ? (
-      <span data-testid="board-state">
+      <span
+        className="flex min-w-0 items-center gap-1.5 truncate text-caption text-muted-foreground"
+        data-testid="board-state"
+      >
         <span data-testid="board-visibility">{selected.public ? <Trans>Public</Trans> : <Trans>Private</Trans>}</span>
         {selected.public && (
           <>
-            {" · "}
+            <span aria-hidden>·</span>
             <a
               href={selected.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="hover:text-foreground hover:underline"
+              className="truncate hover:text-foreground hover:underline phone:hidden"
               dir="ltr"
               data-testid="board-url"
             >
@@ -189,177 +204,177 @@ export function RoadmapPage() {
           </>
         )}
       </span>
-    ) : scoped.length > 0 ? (
-      <Plural value={openCount} one="# idea" other="# ideas" />
-    ) : (
-      <Trans>Ideas your customers vote on, with the feedback behind them</Trans>
-    )
+    ) : undefined
   return (
-    <PageLayout testId="roadmap-home" label={t`Roadmap`}>
-      <section className="@container flex min-w-0 flex-col">
-        <PageTitle
-          title={tab === "settings" ? t`Board settings` : t`Roadmap`}
-          sub={sub}
-          actions={
-            scoped.length > 0 && (
-              <>
-                {canManage &&
-                  (tab === "settings" ? (
-                    <Button variant="outline" render={<Link to={boardTab} />} data-testid="board-tab-board">
-                      <Trans>Board</Trans>
-                    </Button>
-                  ) : (
-                    <Button variant="outline" render={<Link to={settingsTab} />} data-testid="board-tab-settings">
-                      <Trans>Settings</Trans>
-                    </Button>
-                  ))}
-                {canManage && selected && !all && (
-                  <Button
-                    variant="outline"
-                    disabled={patch.isPending}
-                    onClick={() => togglePublic(selected)}
-                    title={selected.public ? t`Make private (${publicKey})` : t`Make public (${publicKey})`}
-                    data-testid="board-toggle-public"
+    <FeedbackShell
+      view="roadmap"
+      testId="roadmap-home"
+      roadmapCount={scoped.length > 0 ? openCount : undefined}
+      crumbs={[{ label: tab === "settings" ? t`Board settings` : t`Roadmap` }]}
+      scope={
+        scoped.length > 1 && (
+          <ProductCrumb
+            products={products}
+            value={all ? "" : (selected?.id ?? "")}
+            onChange={pickBoard}
+            allLabel={tab === "settings" ? undefined : t`Every board`}
+            look="chip"
+          />
+        )
+      }
+      chips={chips}
+      tools={state}
+      filter={
+        tab === "board" &&
+        scoped.length > 0 && (
+          <FilterButton
+            look="icon"
+            panel="form"
+            open={filterOpen}
+            onOpenChange={setFilterOpen}
+            active={chips.length}
+            shortcut="F"
+          >
+            <div className="flex flex-col gap-2.5" data-testid="roadmap-filters">
+              <FilterField label={<Trans>Stage</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={stage ?? ""}
+                    onChange={(e) =>
+                      navigate(stageTo(all, selected?.id, (e.target.value || undefined) as IdeaStage | undefined))
+                    }
+                    className="w-40"
+                    data-testid="board-stage"
                   >
-                    {selected.public ? <Trans>Make private</Trans> : <Trans>Make public</Trans>}
-                  </Button>
+                    <NativeSelectOption value="">{t`Every stage`}</NativeSelectOption>
+                    {IDEA_STAGES.map((s) => (
+                      <NativeSelectOption key={s} value={s}>
+                        {`${text.stage[s]} · ${fmt.format(stageCount(s))}`}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
                 )}
-                <PublicBoards boards={scoped} />
-                {tab === "board" && (
-                  <Button
-                    onClick={() => setWriting(true)}
-                    disabled={writing}
-                    title={t`New idea (${ROADMAP_KEYS.newIdea.toUpperCase()})`}
-                    data-testid="new-idea"
-                  >
-                    <PlusIcon />
-                    <Trans>New idea</Trans>
-                  </Button>
-                )}
-              </>
-            )
-          }
-          testId="roadmap-head"
+              </FilterField>
+            </div>
+          </FilterButton>
+        )
+      }
+      actions={
+        <MoreMenu
+          actions={[
+            ...missing.map((i) => {
+              const name = i.name
+              return {
+                key: `create-${i.id}`,
+                label: <Trans>Create board for {name}</Trans>,
+                icon: <PlusIcon aria-hidden />,
+                shortcut: i.id === firstMissing?.id ? ROADMAP_KEYS.newBoard : undefined,
+                onClick: () => setCreating(i),
+                testId: "create-board-open",
+              }
+            }),
+            ...(scoped.length > 0
+              ? [
+                  ...publicBoards.map((b) => ({
+                    key: `open-${b.id}`,
+                    label: publicBoards.length > 1 ? b.name : <Trans>View board</Trans>,
+                    icon: <ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />,
+                    shortcut: b.id === selected?.id ? ROADMAP_KEYS.openPage : undefined,
+                    href: b.url,
+                    testId: "board-open-public-item",
+                  })),
+                  canManage &&
+                    selected &&
+                    !all && {
+                      key: "public",
+                      label: selected.public ? <Trans>Make private</Trans> : <Trans>Make public</Trans>,
+                      icon: <GlobeIcon aria-hidden />,
+                      shortcut: ROADMAP_KEYS.publicBoard,
+                      disabled: patch.isPending,
+                      onClick: () => togglePublic(selected),
+                      separated: true,
+                      testId: "board-toggle-public",
+                    },
+                  canManage &&
+                    (tab === "settings"
+                      ? {
+                          key: "board",
+                          label: <Trans>Board</Trans>,
+                          icon: <KanbanIcon aria-hidden />,
+                          shortcut: ROADMAP_KEYS.board,
+                          onClick: () => navigate(boardTab),
+                          separated: !selected || all,
+                          testId: "board-tab-board",
+                        }
+                      : {
+                          key: "settings",
+                          label: <Trans>Settings</Trans>,
+                          icon: <SettingsIcon aria-hidden />,
+                          shortcut: ROADMAP_KEYS.settings,
+                          onClick: () => navigate(settingsTab),
+                          separated: !selected || all,
+                          testId: "board-tab-settings",
+                        }),
+                ]
+              : []),
+          ]}
         />
-        {writing && (
+      }
+      primary={
+        tab === "board" && scoped.length > 0 && !writing
+          ? { label: t`New idea`, onClick: () => setWriting(true), testId: "new-idea" }
+          : undefined
+      }
+    >
+      {writing && (
+        <div className="px-4 pt-3 phone:px-3">
           <NewIdeaForm
             boards={scoped}
             initialBoardId={selected?.id ?? urlBoard?.id}
             onClose={() => setWriting(false)}
           />
-        )}
-        {(scoped.length > 1 || (tab === "board" && scoped.length > 0) || missing.length > 0) && (
-          <FilterRow testId="roadmap-filters">
-            {scoped.length > 1 && (
-              <FilterMenu
-                value={all ? "" : (selected?.id ?? "")}
-                onChange={(id) =>
-                  navigate(
-                    id
-                      ? boardLink(id, tab === "settings" ? "settings" : undefined)
-                      : tab === "settings"
-                        ? settingsTab
-                        : "/board"
-                  )
-                }
-                options={scoped.map((b) => ({
-                  value: b.id,
-                  label: `${inboxById.get(b.inbox_id)?.name ?? b.name} · ${fmt.format(openIdeas(b))}`,
-                }))}
-                anyLabel={tab === "settings" ? (selected?.name ?? t`Every board`) : t`Every board`}
-                label={t`Board`}
-                testId="board-chip"
-              />
-            )}
-            {tab === "board" && scoped.length > 0 && (
-              <FilterMenu
-                value={stage ?? ""}
-                onChange={(v) => navigate(stageTo(all, selected?.id, (v || undefined) as IdeaStage | undefined))}
-                options={IDEA_STAGES.map((s) => ({
-                  value: s,
-                  label: `${text.stage[s]} · ${fmt.format(stageCount(s))}`,
-                }))}
-                anyLabel={t`Every stage`}
-                label={t`Stage`}
-                testId="board-stage"
-              />
-            )}
-            {missing.map((i) => {
-              const name = i.name
-              return (
-                <Button
-                  key={i.id}
-                  variant="ghost"
-                  size="sm"
-                  className="h-8"
-                  onClick={() => setCreating(i)}
-                  title={t`Create board (${keyLabel(ROADMAP_KEYS.newBoard).join("")})`}
-                  data-testid="create-board-open"
-                >
-                  <PlusIcon />
-                  <Trans>Create board for {name}</Trans>
-                </Button>
-              )
-            })}
-          </FilterRow>
-        )}
-        <ErrorLine error={patch.error} className="mt-3" />
-        {boards.isPending ? (
-          <ListBox>
-            <ListBoxSkeleton />
-          </ListBox>
-        ) : boards.error ? (
-          <ListBox>
-            <ListBoxEmpty
-              action={
-                <Button variant="outline" size="sm" onClick={() => void boards.refetch()}>
-                  <Trans>Try again</Trans>
-                </Button>
-              }
-            >
-              <ErrorLine error={boards.error} />
-            </ListBoxEmpty>
-          </ListBox>
-        ) : missingBoard ? (
-          <ListBox>
-            <ListBoxEmpty>
-              <Trans>This board no longer exists or you cannot see it.</Trans>
-            </ListBoxEmpty>
-          </ListBox>
-        ) : scoped.length === 0 ? (
-          <ListBox>
-            <ListBoxEmpty
-              action={
-                firstMissing && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setCreating(firstMissing)}
-                    data-testid="create-board-empty"
-                  >
-                    <PlusIcon />
-                    <Trans>Create board</Trans>
-                  </Button>
-                )
-              }
-            >
-              {firstMissing ? (
-                <Trans>
-                  Show your customers what you are building, and link the feedback behind each idea. Create a board for{" "}
-                  {missingName} to sort ideas into stages.
-                </Trans>
-              ) : (
-                <Trans>No board yet. Owners and admins create it.</Trans>
-              )}
-            </ListBoxEmpty>
-          </ListBox>
-        ) : tab === "settings" && selected ? (
-          <div className="mt-4 max-w-[1040px]" data-testid="board-settings-page">
-            <Settings board={selected} key={selected.id} />
-          </div>
-        ) : stage ? (
-          <StageList boards={inView} stage={stage} all={all} inboxes={inboxById} active={!busy} />
-        ) : (
+        </div>
+      )}
+      <ErrorLine error={patch.error} className="px-4 pt-3 phone:px-3" />
+      {boards.isPending ? (
+        <div aria-busy>
+          <ListSkeleton rows={3} />
+        </div>
+      ) : boards.error ? (
+        <EmptyView
+          title={<ErrorLine error={boards.error} />}
+          action={
+            <Button variant="line" size="bar" onClick={() => void boards.refetch()}>
+              <Trans>Try again</Trans>
+            </Button>
+          }
+        />
+      ) : missingBoard ? (
+        <EmptyView title={<Trans>This board no longer exists or you cannot see it.</Trans>} />
+      ) : scoped.length === 0 ? (
+        <EmptyView
+          title={<Trans>No board yet</Trans>}
+          text={
+            firstMissing ? (
+              <Trans>
+                Show your customers what you are building, and link the feedback behind each idea. Create a board for{" "}
+                {missingName} to sort ideas into stages.
+              </Trans>
+            ) : (
+              <Trans>No board yet. Owners and admins create it.</Trans>
+            )
+          }
+        />
+      ) : tab === "settings" && selected ? (
+        <div className="mx-auto w-full max-w-260 px-6 pt-6 phone:px-4 phone:pt-4" data-testid="board-settings-page">
+          <Settings board={selected} key={selected.id} />
+        </div>
+      ) : stage ? (
+        <StageList boards={inView} stage={stage} all={all} inboxes={inboxById} active={!busy} />
+      ) : (
+        <div className="flex min-w-0 flex-col px-4 pb-4 phone:px-3">
           <Board
             boards={inView}
             all={all}
@@ -371,14 +386,15 @@ export function RoadmapPage() {
                 navigate(ideaLink(idea.board_id, idea.id, all), { state: { offerReply: true } })
             }}
           />
-        )}
-      </section>
+        </div>
+      )}
       {createDialog}
-    </PageLayout>
+    </FeedbackShell>
   )
 }
 
 export function IdeaRedirect() {
+  const { t } = useLingui()
   const { ideaId = "" } = useParams()
   const idea = useDiscussion(ideaId)
   const d = idea.data?.discussion
@@ -387,7 +403,7 @@ export function IdeaRedirect() {
     <div className="flex-1 bg-background" />
   ) : (
     <div className="flex flex-1 flex-col bg-background p-6">
-      <PaneBack to="/board" label="" />
+      <PaneBack to="/board" label={t`Board`} />
       <ErrorLine error={idea.error} />
     </div>
   )

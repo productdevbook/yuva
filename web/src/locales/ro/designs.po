@@ -41,10 +41,6 @@ msgstr "Un design poate avea cel mult 200 de blocuri."
 msgid "A design can hold one message block."
 msgstr "Un design poate avea un singur bloc de mesaj."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Un design este aspectul unui e-mail: pornește de la un șablon, apoi folosește-l pentru mesajele tale în masă."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Un câmp fără valoare de rezervă poate lăsa un gol, ca în „Salut ,”."
@@ -89,14 +85,9 @@ msgstr "A rămas o traducere pentru un bloc care nu mai are text."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "O versiune se păstrează cel mult la zece minute cât editezi, când salvezi manual, când restaurezi una și când salvarea altcuiva câștigă un conflict. Cele mai noi 50 rămân."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Adaugă"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Adaugă un bloc"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Adaugă propriile rânduri deasupra subsolului obligatoriu"
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Adăugat în fiecare e-mail: numele tău legal și adresa poștală, motivul pentru care persoana primește e-mailul și linkurile de dezabonare și de preferințe."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Adăugarea blocurilor și schimbarea aspectului se fac pe un computer."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Arhivează"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Arhivezi design-urile selectate ({n})?"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Arhivează design-urile selectate (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Descrie această imagine pentru persoanele care nu o pot vedea sau march
 msgid "Description for screen readers"
 msgstr "Descriere pentru cititoarele de ecran"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Design"
@@ -487,10 +485,6 @@ msgstr "Adresă de e-mail"
 msgid "E-mail designs"
 msgstr "Designuri de e-mail"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Machete de e-mail pe care le refolosești în mesajele în masă"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Ușor de citit: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Eveniment"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Orice fel"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Fiecare produs"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Original ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Proprietarii și administratorii creează designuri de e-mail și trimit mesaje în masă."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Proprietarii și administratorii creează designuri de e-mail și trimit mesaje în masă. Arhivarea păstrează versiunile."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Fundalul paginii"
@@ -1011,10 +1005,6 @@ msgstr "Link de preferințe"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Previzualizare"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Previzualizare {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Text secundar"
 msgid "Section"
 msgstr "Secțiune"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Selectează {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Selectează un bloc ca să îl schimbi. Setările designului se aplică întregului e-mail."
@@ -1160,6 +1154,10 @@ msgstr "Selectează un bloc ca să îl schimbi. Setările designului se aplică 
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Selectează un bloc ca să îl schimbi. Aceste setări se aplică întregului e-mail."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Selectează tot"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Formă"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Arată"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Arată arhivate"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Arată designurile arhivate"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

@@ -31,7 +31,7 @@ export function InitialsAvatar({
         className
       )}
     >
-      <AvatarFallback className="bg-transparent text-[length:38cqw] font-[inherit] text-inherit">
+      <AvatarFallback className="bg-transparent text-avatar font-inherit text-inherit">
         {initials || "·"}
       </AvatarFallback>
     </Avatar>

@@ -47,7 +47,7 @@ import { useLatest } from "@/hooks/use-latest"
 import { mod } from "@/components/common/ShortcutSheet"
 import { cn } from "@/lib/utils"
 
-export type EditorMode = "rich" | "inline" | "plain"
+type EditorMode = "rich" | "inline" | "plain"
 
 type Active = { editor: Editor; mode: EditorMode; owner: string } | null
 
@@ -92,10 +92,8 @@ function MergeChip({ node, updateAttributes, deleteNode, selected, editor }: Rea
               tabIndex={-1}
               contentEditable={false}
               className={cn(
-                "mx-px inline-flex max-w-full cursor-pointer items-center gap-1 rounded-md border px-1.5 align-baseline font-sans text-[0.8em] leading-[1.5] font-medium whitespace-nowrap",
-                known
-                  ? "border-brand/30 bg-brand-wash text-brand"
-                  : "border-destructive/40 bg-destructive/10 text-destructive",
+                "mx-px inline-flex max-w-full cursor-pointer items-center gap-1 rounded-md border px-1.5 align-baseline font-sans text-chip leading-normal font-medium whitespace-nowrap",
+                known ? "border-brand/30 bg-brand-wash text-brand" : "border-bad/40 bg-bad-wash text-bad",
                 selected && "ring-2 ring-ring"
               )}
               title={known ? mergeToken(field, fallback) : t`There is no merge field called ${field}.`}
@@ -112,7 +110,7 @@ function MergeChip({ node, updateAttributes, deleteNode, selected, editor }: Rea
             {known ? (
               <code className="font-mono text-caption break-all">{field}</code>
             ) : (
-              <span className="text-destructive">
+              <span className="text-bad">
                 <Trans>There is no merge field called {field}.</Trans>
               </span>
             )}
@@ -123,7 +121,7 @@ function MergeChip({ node, updateAttributes, deleteNode, selected, editor }: Rea
             onDone={() => setOpen(false)}
           />
           <div className="flex justify-end">
-            <Button variant="destructive" size="sm" onClick={() => deleteNode()}>
+            <Button variant="line-bad" size="sm" onClick={() => deleteNode()}>
               <Trans>Remove</Trans>
             </Button>
           </div>
@@ -321,7 +319,7 @@ export function RichEditor({
     <EditorContent
       editor={editor}
       className={cn(
-        "min-w-0 cursor-text [&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:opacity-45 [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
+        "min-w-0 cursor-text [&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:opacity-45 [&_.is-editor-empty:first-child]:before:content-placeholder",
         className
       )}
       style={style}
@@ -349,12 +347,11 @@ function ToolButton({
       <TooltipTrigger
         render={
           <Button
-            variant="ghost"
+            variant="plain"
             size="icon-sm"
             aria-label={label}
             aria-pressed={pressed}
             disabled={disabled}
-            className="aria-pressed:bg-muted aria-pressed:text-foreground"
             onMouseDown={(e) => e.preventDefault()}
             onClick={onClick}
           />
@@ -393,12 +390,11 @@ function LinkButton({ editor, disabled }: { editor: Editor | null; disabled: boo
       <PopoverTrigger
         render={
           <Button
-            variant="ghost"
+            variant="plain"
             size="icon-sm"
             aria-label={t`Link`}
             disabled={disabled}
             aria-pressed={!!editor?.isActive("link")}
-            className="aria-pressed:bg-muted aria-pressed:text-foreground"
             onMouseDown={(e) => e.preventDefault()}
             data-testid="tool-link"
           />
@@ -427,7 +423,7 @@ function LinkButton({ editor, disabled }: { editor: Editor | null; disabled: boo
             data-testid="link-href"
           />
           {href !== "" && !ok && (
-            <p className="text-small text-destructive">
+            <p className="text-small text-bad">
               <Trans>Links start with https://, http://, mailto: or tel:.</Trans>
             </p>
           )}
@@ -435,7 +431,7 @@ function LinkButton({ editor, disabled }: { editor: Editor | null; disabled: boo
             {editor?.isActive("link") && (
               <Button
                 type="button"
-                variant="ghost"
+                variant="plain"
                 size="sm"
                 onClick={() => {
                   editor.chain().focus().extendMarkRange("link").unsetLink().run()
@@ -445,7 +441,7 @@ function LinkButton({ editor, disabled }: { editor: Editor | null; disabled: boo
                 <Trans>Remove link</Trans>
               </Button>
             )}
-            <Button type="submit" size="sm" disabled={href !== "" && !ok}>
+            <Button variant="ink" type="submit" size="sm" disabled={href !== "" && !ok}>
               <Trans>Apply</Trans>
             </Button>
           </div>
@@ -455,7 +451,7 @@ function LinkButton({ editor, disabled }: { editor: Editor | null; disabled: boo
   )
 }
 
-export function MergePicker({
+function MergePicker({
   onPick,
   disabled,
   trigger,
@@ -485,7 +481,7 @@ export function MergePicker({
         render={
           trigger ?? (
             <Button
-              variant="ghost"
+              variant="plain"
               size="sm"
               className="gap-1 px-2"
               disabled={disabled}
@@ -541,7 +537,7 @@ export function MergePicker({
           )}
           <FallbackField value={fallback} onChange={setFallback} />
           <div className="flex justify-end">
-            <Button type="submit" size="sm" disabled={!ok} data-testid="merge-insert">
+            <Button variant="ink" type="submit" size="sm" disabled={!ok} data-testid="merge-insert">
               <Trans>Insert</Trans>
             </Button>
           </div>

@@ -16,10 +16,6 @@ msgstr "{inboxName} har ingen nettchatkanal. Legg til en først, fordi den offen
 msgid "{linked, plural, one {# feedback} other {# feedback}}"
 msgstr "{linked, plural, one {# tilbakemelding} other {# tilbakemeldinger}}"
 
-#: src/features/roadmap/pages.tsx
-msgid "{openCount, plural, one {# idea} other {# ideas}}"
-msgstr "{openCount, plural, one {# idé} other {# idéer}}"
-
 #: src/features/roadmap/Board.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} venter på godkjenning"
@@ -113,14 +109,8 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Teller sidevisninger på den offentlige tavlen uten informasjonskapsler."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
-#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Opprett tavle"
-
-#. placeholder {0}: keyLabel(ROADMAP_KEYS.newBoard).join("")
-#: src/features/roadmap/pages.tsx
-msgid "Create board ({0})"
-msgstr "Opprett tavle ({0})"
 
 #: src/features/roadmap/pages.tsx
 msgid "Create board for {name}"
@@ -184,6 +174,10 @@ msgstr "Alles innlegg publiseres med en gang, unntatt innlegg fra forfattere du 
 msgid "Feedback"
 msgstr "Tilbakemeldinger"
 
+#: src/features/roadmap/pages.tsx
+msgid "From"
+msgstr "Fra"
+
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Gode nyheter: «{title}» er levert. Takk for at du ba om det."
@@ -203,10 +197,6 @@ msgstr "Idé"
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Idea started"
 msgstr "Idéen er opprettet"
-
-#: src/features/roadmap/pages.tsx
-msgid "Ideas your customers vote on, with the feedback behind them"
-msgstr "Idéer kundene dine stemmer på, med tilbakemeldingene bak dem"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "Ideas, votes and stages for {inboxName}, with the feedback behind each idea. It stays private until you make it public."
@@ -275,16 +265,8 @@ msgid "Make private"
 msgstr "Gjør privat"
 
 #: src/features/roadmap/pages.tsx
-msgid "Make private ({publicKey})"
-msgstr "Gjør privat ({publicKey})"
-
-#: src/features/roadmap/pages.tsx
 msgid "Make public"
 msgstr "Gjør offentlig"
-
-#: src/features/roadmap/pages.tsx
-msgid "Make public ({publicKey})"
-msgstr "Gjør offentlig ({publicKey})"
 
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "Markdown works."
@@ -325,18 +307,13 @@ msgstr "Navn"
 msgid "New idea"
 msgstr "Ny idé"
 
-#. placeholder {0}: ROADMAP_KEYS.newIdea.toUpperCase()
-#: src/features/roadmap/pages.tsx
-msgid "New idea ({0})"
-msgstr "Ny idé ({0})"
-
 #: src/features/roadmap/LinkIdeaDialog.tsx
 msgid "New idea from this feedback"
 msgstr "Ny idé fra denne tilbakemeldingen"
 
 #: src/features/roadmap/pages.tsx
-msgid "No board is public yet. Make one public under Settings."
-msgstr "Ingen tavle er offentlig ennå. Gjør en offentlig under Innstillinger."
+msgid "No board yet"
+msgstr "Ingen tavle ennå"
 
 #: src/features/roadmap/pages.tsx
 msgid "No board yet. Owners and admins create it."
@@ -561,6 +538,7 @@ msgstr "Bruk 3 til 48 bokstaver, tall og indre bindestreker."
 msgid "View board"
 msgstr "Se tavlen"
 
+#: src/features/roadmap/pages.tsx
 #: src/features/roadmap/Settings.tsx
 msgid "Visibility"
 msgstr "Synlighet"

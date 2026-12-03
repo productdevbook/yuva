@@ -9,14 +9,25 @@ import {
 } from "@dnd-kit/core"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ChevronDownIcon, ChevronUpIcon, GripVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  GripVerticalIcon,
+  PencilIcon,
+  PlusIcon,
+  TimerIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { ErrorLine, useConfirm } from "@/components/common"
+import { EmptyView } from "@/components/common/EmptyView"
 import { Button } from "@/components/ui/button"
 import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
-import { Card, Pill, Row, Rows } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Row, Rows } from "@/components/common/FormParts"
+import { Pill } from "@/components/common/ToneChip"
 import { api, unwrap, type SlaPolicy } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -104,7 +115,7 @@ function PolicyRow({
       <button
         ref={dragRef}
         type="button"
-        className="grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-faint outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+        className="grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-faint outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
         aria-label={t`Move ${name}. Drag, or press Alt with the arrow keys.`}
         {...attributes}
         {...listeners}
@@ -128,8 +139,8 @@ function PolicyRow({
         </p>
       </div>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="plain"
+        size="icon-bar"
         aria-label={t`Move up`}
         disabled={index === 0 || busy}
         onClick={() => onMove(-1)}
@@ -137,18 +148,18 @@ function PolicyRow({
         <ChevronUpIcon />
       </Button>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="plain"
+        size="icon-bar"
         aria-label={t`Move down`}
         disabled={index === total - 1 || busy}
         onClick={() => onMove(1)}
       >
         <ChevronDownIcon />
       </Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t`Edit`} onClick={onEdit}>
+      <Button variant="plain" size="icon-bar" aria-label={t`Edit`} onClick={onEdit}>
         <PencilIcon />
       </Button>
-      <Button variant="ghost" size="icon-sm" aria-label={t`Delete`} data-testid="sla-delete" onClick={onDelete}>
+      <Button variant="plain" size="icon-bar" aria-label={t`Delete`} data-testid="sla-delete" onClick={onDelete}>
         <Trash2Icon />
       </Button>
     </Row>
@@ -206,7 +217,14 @@ function SlaContent() {
             <span className="text-small text-faint tabular-nums" data-testid="sla-count">
               {policies.length}/{LIMIT}
             </span>
-            <Button disabled={full || !!editing} onClick={() => setEditing("new")} data-testid="sla-new">
+            <Button
+              size="bar"
+              variant="ink"
+              disabled={full || !!editing}
+              onClick={() => setEditing("new")}
+              data-testid="sla-new"
+            >
+              <PlusIcon />
               <Trans>New policy</Trans>
             </Button>
           </span>
@@ -226,12 +244,18 @@ function SlaContent() {
         />
       )}
       <ErrorLine error={query.error} />
-      <Card flush>
-        {policies.length === 0 ? (
-          <p className="px-4 py-4 text-faint" data-testid="sla-empty">
-            <Trans>No policies yet.</Trans>
-          </p>
-        ) : (
+      {policies.length === 0 ? (
+        <>
+          <EmptyView
+            icon={<TimerIcon aria-hidden className="size-6 text-faint" />}
+            title={<Trans>No policies yet</Trans>}
+            text={<Trans>A policy sets how fast the team replies to and resolves the conversations it matches.</Trans>}
+            testId="sla-empty"
+          />
+          <ErrorLine error={remove.error ?? reorder.error} />
+        </>
+      ) : (
+        <SettingsGroup flush>
           <DndContext sensors={sensors} onDragEnd={onDragEnd}>
             <Rows>
               {policies.map((p, i) => (
@@ -261,9 +285,9 @@ function SlaContent() {
               ))}
             </Rows>
           </DndContext>
-        )}
-        <ErrorLine error={remove.error ?? reorder.error} className="px-5 pb-4" />
-      </Card>
+          <ErrorLine error={remove.error ?? reorder.error} className="pb-4" />
+        </SettingsGroup>
+      )}
       {confirmDialog}
     </>
   )

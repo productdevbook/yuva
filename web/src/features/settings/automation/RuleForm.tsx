@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
-import { FormCard } from "@/components/common/FormCard"
+import { FormPage } from "@/components/common/FormPage"
 import { ErrorLine, Notice } from "@/components/common"
 import { ChipGroup } from "@/components/common/ChipGroup"
 import { Button } from "@/components/ui/button"
@@ -34,7 +34,7 @@ import {
   TRIGGERS,
   useAutomationText,
 } from "@/features/settings/automation/text"
-import { ChoiceSelect, Field, ToggleRow } from "@/features/settings/ui"
+import { ChoiceSelect, Field, ToggleRow } from "@/components/common/FormParts"
 import {
   ApiError,
   api,
@@ -53,7 +53,7 @@ type Scope = "workspace" | "inbox"
 function Problem({ error }: { error: unknown }) {
   if (error instanceof ApiError && error.status === 400 && error.detail)
     return (
-      <p role="alert" className="text-body text-destructive" data-testid="automation-problem">
+      <p role="alert" className="text-body text-bad" data-testid="automation-problem">
         {error.detail}
       </p>
     )
@@ -129,7 +129,8 @@ export function RuleForm({
   })
 
   return (
-    <FormCard
+    <FormPage
+      inline
       title={
         filter ? (
           rule ? (
@@ -204,7 +205,7 @@ export function RuleForm({
           )}
         </Field>
       )}
-      <fieldset className="flex flex-col gap-3 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-3 border-y border-hairline py-4">
         <legend className="px-1 text-small font-medium text-muted-foreground">
           <Trans>When</Trans>
         </legend>
@@ -235,7 +236,7 @@ export function RuleForm({
           </Field>
         )}
       </fieldset>
-      <fieldset className="flex flex-col gap-3 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-3 border-y border-hairline py-4">
         <legend className="px-1 text-small font-medium text-muted-foreground">
           <Trans>If all of these match</Trans>
         </legend>
@@ -257,8 +258,9 @@ export function RuleForm({
           </ul>
         )}
         <Button
+          size="bar"
           type="button"
-          variant="outline"
+          variant="line"
           className="self-start"
           disabled={draft.conditions.length >= MAX_CONDITIONS}
           onClick={() => set({ conditions: [...draft.conditions, blankCondition("channel_kind")] })}
@@ -268,7 +270,7 @@ export function RuleForm({
           <Trans>Add condition</Trans>
         </Button>
       </fieldset>
-      <fieldset className="flex flex-col gap-3 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-3 border-y border-hairline py-4">
         <legend className="px-1 text-small font-medium text-muted-foreground">
           <Trans>Then</Trans>
         </legend>
@@ -311,6 +313,6 @@ export function RuleForm({
         </Notice>
       )}
       <Problem error={save.error} />
-    </FormCard>
+    </FormPage>
   )
 }

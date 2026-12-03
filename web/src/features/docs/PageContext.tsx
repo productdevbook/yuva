@@ -14,7 +14,7 @@ export function pageLabel(url: string, title?: string) {
   }
 }
 
-export function PageLink({ url, title, className }: { url: string; title?: string; className?: string }) {
+function PageLink({ url, title, className }: { url: string; title?: string; className?: string }) {
   return (
     <a
       href={url}
@@ -34,16 +34,12 @@ export function PageLink({ url, title, className }: { url: string; title?: strin
 
 export function PageRatingMark({ rating }: { rating: PageRating }) {
   return rating === "up" ? (
-    <span className="inline-flex shrink-0 items-center gap-1 text-success" data-testid="page-rating" data-rating="up">
+    <span className="inline-flex shrink-0 items-center gap-1 text-ok" data-testid="page-rating" data-rating="up">
       <ThumbsUpIcon className="size-3.5" />
       <Trans>Helpful</Trans>
     </span>
   ) : (
-    <span
-      className="inline-flex shrink-0 items-center gap-1 text-destructive"
-      data-testid="page-rating"
-      data-rating="down"
-    >
+    <span className="inline-flex shrink-0 items-center gap-1 text-bad" data-testid="page-rating" data-rating="down">
       <ThumbsDownIcon className="size-3.5" />
       <Trans>Not helpful</Trans>
     </span>

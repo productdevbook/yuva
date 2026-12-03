@@ -1,10 +1,10 @@
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductScope } from "@/components/common/ProductFilter"
 import { usePagesIncidents, useStatusPages } from "@/features/status/queries"
 import type { StatusPage } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
 export function useStatusScope() {
-  const [inboxId] = useInboxFilter()
+  const { inboxId } = useProductScope()
   const pages = useStatusPages(inboxId)
   const inboxes = useInboxes().data ?? []
   const byInbox = new Map(inboxes.map((i) => [i.id, i]))

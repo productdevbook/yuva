@@ -18,7 +18,7 @@ export function Sparkline({
         <span
           key={i}
           className={cn(
-            "min-h-[3px] flex-1 rounded-[3px]",
+            "min-h-0.75 flex-1 rounded-mark",
             i === values.length - 1 ? "bg-brand" : v > 0 ? "bg-brand/35" : "bg-border"
           )}
           style={{ height: `${Math.max(8, (v / max) * 100)}%` }}

@@ -10,10 +10,10 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SORTS, useDocsDays, useDocsSite, useDocsSites, useDocsSort, WINDOWS } from "@/features/docs/queries"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { look } from "@/features/inbox/PageFrame"
 import type { DocsPageSort } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -26,7 +26,7 @@ export function usePickedSite(inboxId: string) {
 
 const ALL_SITES = "all"
 
-export function DocsSitePicker({ className }: { className?: string }) {
+export function DocsSitePicker({ className, look }: { className?: string; look?: "chip" }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -54,10 +54,15 @@ export function DocsSitePicker({ className }: { className?: string }) {
     >
       <SelectTrigger
         aria-label={t`Site`}
-        className={cn("h-8 w-auto max-w-64 rounded-lg bg-card", className)}
+        className={cn(
+          look === "chip"
+            ? "h-6 w-auto max-w-44 gap-1.5 rounded-md border-hairline bg-transparent px-2 text-caption text-fg2 shadow-none dark:bg-transparent"
+            : "h-8 w-auto max-w-64 rounded-lg bg-card",
+          className
+        )}
         data-testid="docs-site-picker"
       >
-        <GlobeIcon className="size-4 text-faint" />
+        <GlobeIcon className={look === "chip" ? "size-3 text-faint" : "size-4 text-faint"} />
         <SelectValue className="min-w-0 flex-1 truncate text-start" />
       </SelectTrigger>
       <SelectContent className="min-w-64">
@@ -113,11 +118,7 @@ export function DocsSort() {
   }
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<button type="button" className={look.listChip} />}
-        aria-label={t`Sort`}
-        data-testid="docs-sort"
-      >
+      <DropdownMenuTrigger render={<Button variant="line" size="bar" />} aria-label={t`Sort`} data-testid="docs-sort">
         <span className="truncate">{labels[sort]}</span>
         <ChevronDownIcon className="size-3.5 shrink-0 text-faint" />
       </DropdownMenuTrigger>
@@ -125,7 +126,7 @@ export function DocsSort() {
         <DropdownMenuRadioGroup value={sort} onValueChange={(v) => setSort(v as DocsPageSort)}>
           {SORTS.map((k) => (
             <DropdownMenuRadioItem key={k} value={k} data-testid={`docs-sort-${k}`}>
-              <span className="flex min-w-0 flex-col leading-[1.3]">
+              <span className="flex min-w-0 flex-col leading-snug">
                 <span>{labels[k]}</span>
                 <span className="text-caption text-faint">{hints[k]}</span>
               </span>

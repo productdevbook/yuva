@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: it\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/EntriesTab.tsx
-msgid "{0, plural, one {{shownCount} entry} other {{shownCount} entries}}"
-msgstr "{0, plural, one {{shownCount} voce} other {{shownCount} voci}}"
-
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "{published} of {total} entries published"
 msgstr "{published} voci pubblicate su {total}"
@@ -41,7 +36,6 @@ msgstr "Fine dell’indirizzo"
 msgid "Agents may publish"
 msgstr "Gli agenti possono pubblicare"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "All labels"
 msgstr "Tutte le etichette"
@@ -58,7 +52,7 @@ msgstr "Proprietà analytics"
 msgid "Another changelog already uses this address, now or before."
 msgstr "Un altro changelog usa questo indirizzo, ora o in passato."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/pages.tsx
 msgid "Any state"
 msgstr "Qualsiasi stato"
 
@@ -90,16 +84,11 @@ msgstr "Changelog"
 msgid "Changelogs"
 msgstr "Changelog"
 
-#: src/features/changelog/pages.tsx
-msgid "Changelogs ({manageKey})"
-msgstr "Changelog ({manageKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Choose a picture"
 msgstr "Scegli un’immagine"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/pages.tsx
 msgid "Clear filters"
 msgstr "Cancella filtri"
 
@@ -112,11 +101,6 @@ msgstr "Conta le visualizzazioni delle pagine del changelog senza cookie."
 #: src/features/changelog/pages.tsx
 msgid "Create changelog"
 msgstr "Crea changelog"
-
-#: src/features/changelog/ChangelogsPage.tsx
-#: src/features/changelog/pages.tsx
-msgid "Create changelog ({createKey})"
-msgstr "Crea changelog ({createKey})"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Create draft broadcast"
@@ -171,6 +155,10 @@ msgstr "Elimina il changelog con le sue voci e traduzioni. L’indirizzo pubblic
 msgid "Description"
 msgstr "Descrizione"
 
+#: src/features/changelog/EntryEditor.tsx
+msgid "Details"
+msgstr "Dettagli"
+
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Bozza"
@@ -184,17 +172,9 @@ msgid "Drafts"
 msgstr "Bozze"
 
 #: src/features/changelog/ChangelogsPage.tsx
-msgid "Each product has one changelog. Owners and admins create and publish them."
-msgstr "Ogni prodotto ha un registro delle novità. Proprietari e amministratori lo creano e lo pubblicano."
-
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/pages.tsx
 msgid "Entries"
 msgstr "Voci"
-
-#: src/features/changelog/pages.tsx
-msgid "Entries ({entriesKey})"
-msgstr "Voci ({entriesKey})"
 
 #: src/features/changelog/SettingsTab.tsx
 msgid "Entries and translations are deleted with it."
@@ -221,10 +201,9 @@ msgstr "Risolto"
 msgid "How it looks"
 msgstr "Come appare"
 
-#. placeholder {0}: inbox.name
 #: src/features/changelog/EntriesTab.tsx
-msgid "How it looks in {0}"
-msgstr "Come appare in {0}"
+msgid "How it looks in {name}"
+msgstr "Come appare in {name}"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -242,7 +221,6 @@ msgstr "La sua bozza viene eliminata. Le altre lingue restano."
 msgid "Keep mine"
 msgstr "Tieni il mio"
 
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "Label"
 msgstr "Etichetta"
@@ -253,13 +231,12 @@ msgid "Labels"
 msgstr "Etichette"
 
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/MailDialog.tsx
 #: src/features/changelog/pages.tsx
 msgid "Language"
 msgstr "Lingua"
 
-#: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/SettingsTab.tsx
 msgid "Languages"
 msgstr "Lingue"
@@ -293,9 +270,9 @@ msgstr "Segna come aggiornata"
 msgid "More"
 msgstr "Altro"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "move"
-msgstr "spostati"
+#: src/features/changelog/ChangelogsPage.tsx
+msgid "More for {name}"
+msgstr "Altro per {name}"
 
 #: src/features/changelog/CreateChangelogDialog.tsx
 #: src/features/changelog/SettingsTab.tsx
@@ -307,17 +284,13 @@ msgid "New"
 msgstr "Nuovo"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "new post"
-msgstr "nuovo post"
-
-#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/pages.tsx
 msgid "New post"
 msgstr "Nuovo post"
 
 #: src/features/changelog/pages.tsx
-msgid "New post ({newKey})"
-msgstr "Nuovo post ({newKey})"
+msgid "No changelog yet"
+msgstr "Ancora nessun changelog"
 
 #: src/features/changelog/ChangelogsPage.tsx
 msgid "No changelog yet. Owners and admins create it."
@@ -356,11 +329,6 @@ msgstr "Disattivato: gli agenti scrivono bozze e le inviano, proprietari e ammin
 msgid "Only owners and admins can do this."
 msgstr "Solo proprietari e amministratori possono farlo."
 
-#: src/features/changelog/EntriesTab.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "apri"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Original"
 msgstr "Originale"
@@ -394,6 +362,7 @@ msgid "Picture"
 msgstr "Immagine"
 
 #: src/features/changelog/ChangelogsPage.tsx
+#: src/features/changelog/EntriesTab.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 #: src/features/changelog/PreviewDialog.tsx
@@ -403,10 +372,6 @@ msgstr "Anteprima"
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview ({alt} P)"
 msgstr "Anteprima ({alt} P)"
-
-#: src/features/changelog/pages.tsx
-msgid "Preview ({previewKey})"
-msgstr "Anteprima ({previewKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Preview of the entry"
@@ -424,7 +389,6 @@ msgid "Publish"
 msgstr "Pubblica"
 
 #: src/features/changelog/EntryEditor.tsx
-#: src/features/changelog/pages.tsx
 msgid "Publish ({publishKey})"
 msgstr "Pubblica ({publishKey})"
 
@@ -452,10 +416,6 @@ msgstr "Pubblicata"
 #: src/features/changelog/pages.tsx
 msgid "Publishing on schedule failed."
 msgstr "La pubblicazione pianificata non è riuscita."
-
-#: src/features/changelog/pages.tsx
-msgid "Release notes shown in your products and on the web"
-msgstr "Note di rilascio mostrate nei tuoi prodotti e sul web"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Remove"
@@ -510,8 +470,8 @@ msgid "Search entries…"
 msgstr "Cerca nelle voci…"
 
 #: src/features/changelog/EntriesTab.tsx
-msgid "select"
-msgstr "seleziona"
+msgid "Select all"
+msgstr "Seleziona tutto"
 
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
@@ -521,10 +481,6 @@ msgstr "Invia tramite"
 #: src/features/changelog/pages.tsx
 msgid "Settings"
 msgstr "Impostazioni"
-
-#: src/features/changelog/pages.tsx
-msgid "Settings ({settingsKey})"
-msgstr "Impostazioni ({settingsKey})"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Show"
@@ -558,7 +514,7 @@ msgstr "Qualcuno ha salvato questa traduzione mentre la modificavi."
 msgid "Start with a title. You write the text next, and it stays a draft until it is published."
 msgstr "Inizia con un titolo. Il testo lo scrivi dopo e resta una bozza finché non viene pubblicato."
 
-#: src/features/changelog/EntriesTab.tsx
+#: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
 msgid "State"
 msgstr "Stato"
@@ -680,10 +636,6 @@ msgstr "Riprova"
 msgid "Unpublish"
 msgstr "Ritira"
 
-#: src/features/changelog/pages.tsx
-msgid "Unpublish ({publishKey})"
-msgstr "Ritira ({publishKey})"
-
 #: src/features/changelog/EntryEditor.tsx
 msgid "Unpublish this entry?"
 msgstr "Ritirare questa voce?"
@@ -709,7 +661,10 @@ msgstr "Modifiche non salvate"
 msgid "Unschedule"
 msgstr "Annulla pianificazione"
 
-#: src/features/changelog/ChangelogFrame.tsx
+#: src/features/changelog/EntryEditor.tsx
+msgid "Untitled entry"
+msgstr "Voce senza titolo"
+
 #: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntryEditor.tsx
 #: src/features/changelog/pages.tsx
@@ -733,9 +688,7 @@ msgstr "Visualizza"
 msgid "View changelog"
 msgstr "Vedi il changelog"
 
-#: src/features/changelog/ChangelogsPage.tsx
 #: src/features/changelog/EntriesTab.tsx
-#: src/features/changelog/EntryEditor.tsx
 msgid "What’s new"
 msgstr "Novità"
 

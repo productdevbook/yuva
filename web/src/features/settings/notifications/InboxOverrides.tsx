@@ -15,7 +15,8 @@ import {
   type EventName,
 } from "@/features/settings/notifications/events"
 import { useSetInboxOverride } from "@/features/settings/notifications/queries"
-import { Card, Section } from "@/features/settings/ui"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
+import { Section } from "@/components/common/FormParts"
 import type { Inbox, InboxNotifications, NotificationEventsUpdate, NotificationSettings } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
@@ -45,13 +46,13 @@ function InboxOverride({
     put.mutate(next, { onSuccess: onDropDraft })
   }
   return (
-    <Card flush data-testid="inbox-override">
-      <div className="flex items-center gap-2.5 px-5 py-3">
+    <SettingsGroup flush data-testid="inbox-override">
+      <div className="flex items-center gap-2.5 py-3">
         <Dot color={inbox.branding.color} />
         <span className="min-w-0 flex-1 truncate text-body font-medium">{inbox.name}</span>
         <Button
-          variant="ghost"
-          size="icon-sm"
+          variant="plain"
+          size="icon-bar"
           aria-label={t`Stop overriding ${name}`}
           disabled={remove.isPending}
           onClick={() => (override ? remove.mutate() : onDropDraft())}
@@ -64,7 +65,7 @@ function InboxOverride({
         const items: Record<Choice, string> = { inherit: t`As above (${current})`, ...plain }
         const value = toChoice(events[e])
         return (
-          <div key={e} className="flex flex-col gap-2 border-t px-5 py-3 sm:flex-row sm:items-center sm:gap-3">
+          <div key={e} className="flex flex-col gap-2 border-t py-3 sm:flex-row sm:items-center sm:gap-3">
             <span className="min-w-0 flex-1 text-body">{text[e].label}</span>
             <Select value={value} onValueChange={(v) => change(e, v as Choice)} items={items}>
               <SelectTrigger
@@ -85,8 +86,8 @@ function InboxOverride({
           </div>
         )
       })}
-      <ErrorLine error={put.error ?? remove.error} className="px-5 pb-3" />
-    </Card>
+      <ErrorLine error={put.error ?? remove.error} className="pb-3" />
+    </SettingsGroup>
   )
 }
 

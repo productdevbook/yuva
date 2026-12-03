@@ -1,17 +1,19 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
-import { useState } from "react"
+import { useLocation } from "react-router"
 
-import { PageLayout, TopSlotProvider } from "@/components/common"
+import { lastOutside } from "@/app/shell"
+import { usePhoneBack } from "@/components/shell/PhoneBackBar"
+import { SettingsShell, type SettingsNavGroup } from "@/components/common/SettingsShell"
 import { useIssueIntegrations } from "@/features/issues/queries"
 import { useMigrations } from "@/features/migrations/queries"
 import { useAutomationRules } from "@/features/settings/automation/queries"
 import { needsAttention } from "@/features/settings/channels/ChannelState"
 import { useGrants } from "@/features/settings/connected-apps/queries"
 import { useInboxChannels } from "@/features/settings/SettingsColumn"
-import { TitleSlotProvider } from "@/features/settings/ui"
 import { api, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
+import { useIsPhone } from "@/hooks/use-media-query"
 import { useSession } from "@/lib/session"
 import {
   useCannedReplies,
@@ -76,7 +78,7 @@ const PLACES: SettingsPlace[] = [
   "audit-log",
 ]
 
-export function placeOf(pathname: string, search: string): SettingsPlace {
+function placeOf(pathname: string, search: string): SettingsPlace {
   if (pathname.startsWith("/migrations")) return "migrations"
   const seg = pathname.split("/")[2] ?? ""
   if (seg === "inboxes") return pathname.includes("/channels/") ? "channels" : "products"
@@ -150,7 +152,7 @@ export function useSettingsAbout(): Partial<Record<SettingsPlace, string>> {
   }
 }
 
-export function useSettingsCounts(): Partial<Record<SettingsPlace, number>> & { attention?: number } {
+function useSettingsCounts(): Partial<Record<SettingsPlace, number>> & { attention?: number } {
   const { canManage, workspaceId: ws } = useSession()
   const inboxes = useInboxChannels()
   const members = useMembers().data
@@ -196,7 +198,7 @@ export function useSettingsCounts(): Partial<Record<SettingsPlace, number>> & { 
   }
 }
 
-export const SETTINGS_TO: Record<SettingsPlace, string> = {
+const SETTINGS_TO: Record<SettingsPlace, string> = {
   profile: "/settings/profile",
   signature: "/settings/signature",
   addresses: "/settings/addresses",
@@ -204,7 +206,7 @@ export const SETTINGS_TO: Record<SettingsPlace, string> = {
   appearance: "/settings/appearance",
   workspace: "/settings/workspace",
   members: "/team",
-  teams: "/settings/teams",
+  teams: "/team/teams",
   migrations: "/settings/migrations",
   products: "/settings",
   channels: "/settings?view=channels",
@@ -223,7 +225,7 @@ export const SETTINGS_TO: Record<SettingsPlace, string> = {
   "audit-log": "/settings/audit-log",
 }
 
-export const SETTINGS_TEST_IDS: Partial<Record<SettingsPlace, string>> = {
+const SETTINGS_TEST_IDS: Partial<Record<SettingsPlace, string>> = {
   profile: "settings-profile",
   appearance: "settings-appearance",
   workspace: "general-tab-workspace",
@@ -244,7 +246,7 @@ export const SETTINGS_TEST_IDS: Partial<Record<SettingsPlace, string>> = {
   "audit-log": "settings-audit-log",
 }
 
-export const SETTINGS_MANAGERS: SettingsPlace[] = [
+const SETTINGS_MANAGERS: SettingsPlace[] = [
   "teams",
   "migrations",
   "fields",
@@ -255,16 +257,66 @@ export const SETTINGS_MANAGERS: SettingsPlace[] = [
   "issue-trackers",
   "slack",
 ]
-export const SETTINGS_OWNERS: SettingsPlace[] = ["sso", "audit-log"]
+const SETTINGS_OWNERS: SettingsPlace[] = ["sso", "audit-log"]
 
-export function SettingsLayout({ children }: { children: React.ReactNode }) {
+const SETTINGS_GROUPS: [keyof ReturnType<typeof useSettingsNames>["group"], SettingsPlace[]][] = [
+  ["workspace", ["workspace", "products", "migrations"]],
+  ["channels", ["channels", "addresses"]],
+  ["conversations", ["labels", "canned-replies", "macros", "automation", "sla", "fields", "signature"]],
+  ["developer", ["api-keys", "webhooks", "connected-apps", "issue-trackers", "slack"]],
+  ["security", ["sso", "audit-log"]],
+  ["you", ["profile", "notifications", "appearance"]],
+]
+
+function useSettingsNav(phone: boolean): SettingsNavGroup[] {
   const { t } = useLingui()
-  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  const { pathname, search } = useLocation()
+  const { canManage, isOwner } = useSession()
+  const names = useSettingsNames()
+  const counts = useSettingsCounts()
+  const place = placeOf(pathname, search)
+  const attention = counts.attention ?? 0
+  const allowed = (p: SettingsPlace) =>
+    SETTINGS_OWNERS.includes(p) ? isOwner : SETTINGS_MANAGERS.includes(p) ? canManage : true
+  return SETTINGS_GROUPS.map(([key, places]) => ({
+    key,
+    title: names.group[key],
+    items: places.filter(allowed).map((p) => ({
+      key: p,
+      label: names.place[p],
+      to: phone && p === "products" ? "/settings?view=products" : SETTINGS_TO[p],
+      count: p === "channels" && attention > 0 ? attention : counts[p],
+      hot: p === "channels" && attention > 0,
+      ariaLabel: p === "channels" && attention > 0 ? t`Channels needing attention: ${attention}` : undefined,
+      current: p === place,
+      testId: SETTINGS_TEST_IDS[p] ?? `settings-nav-${p}`,
+    })),
+  })).filter((g) => g.items.length > 0)
+}
+
+export function SettingsLayout({ wide, children }: { wide?: boolean; children: React.ReactNode }) {
+  const { t } = useLingui()
+  const { pathname, search } = useLocation()
+  const phone = useIsPhone()
+  const groups = useSettingsNav(phone)
+  const phoneBack = usePhoneBack()
+  const open = pathname !== "/settings" || new URLSearchParams(search).has("view")
   return (
-    <PageLayout testId="settings-page" label={t`Settings`}>
-      <TitleSlotProvider value={setSlot}>
-        <TopSlotProvider value={slot}>{children}</TopSlotProvider>
-      </TitleSlotProvider>
-    </PageLayout>
+    <SettingsShell
+      label={t`Settings`}
+      groups={groups}
+      back={{ label: t`Back`, to: lastOutside() || "/" }}
+      open={open}
+      detailBack={
+        phoneBack
+          ? { label: phoneBack.label, to: phoneBack.to, onClick: phoneBack.run }
+          : { label: t`Settings`, to: "/settings" }
+      }
+      wide={wide}
+    >
+      <div className="flex min-w-0 flex-col gap-4" data-testid="settings-page">
+        {children}
+      </div>
+    </SettingsShell>
   )
 }

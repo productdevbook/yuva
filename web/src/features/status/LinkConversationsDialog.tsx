@@ -42,7 +42,7 @@ function Row({
       ) : (
         <ContactAvatar id={c.contact.id} name={name} className="size-8" />
       )}
-      <span className="flex min-w-0 flex-1 flex-col leading-[1.35]">
+      <span className="flex min-w-0 flex-1 flex-col leading-snug">
         <span className="truncate font-medium">{name}</span>
         <span className="truncate text-caption text-faint">{c.last_message?.text || c.subject}</span>
       </span>
@@ -51,7 +51,7 @@ function Row({
           <Trans>Already linked</Trans>
         </span>
       ) : (
-        <Button variant="outline" size="sm" disabled={busy} onClick={onLink}>
+        <Button variant="line" size="bar" disabled={busy} onClick={onLink}>
           <Trans>Link</Trans>
         </Button>
       )}
@@ -96,7 +96,7 @@ export function LinkConversationsDialog({
           aria-label={t`Search conversations`}
           autoFocus
         />
-        <div className="max-h-[50vh] overflow-y-auto rounded-xl border">
+        <div className="max-h-vh-50 overflow-y-auto rounded-xl border">
           {list.isPending ? (
             <Skeleton className="m-3 h-12" />
           ) : items.length === 0 ? (
@@ -125,8 +125,8 @@ export function LinkConversationsDialog({
         <ErrorLine error={list.error} />
         {list.hasNextPage && (
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             disabled={list.isFetchingNextPage}
             onClick={() => void list.fetchNextPage()}
           >
@@ -134,7 +134,7 @@ export function LinkConversationsDialog({
           </Button>
         )}
         <DialogFooter>
-          <Button onClick={onClose}>
+          <Button variant="ink" onClick={onClose}>
             <Trans>Done</Trans>
           </Button>
         </DialogFooter>

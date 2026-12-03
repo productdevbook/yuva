@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { formatRelative, useEnumText } from "@/components/common/text"
-import { StatusTag } from "@/features/settings/ui"
+import { StatusTag } from "@/components/common/FormParts"
 import type { WebhookAttempt, WebhookDeliveryState, WebhookEndpoint } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -63,7 +63,7 @@ export function NextAttempt({ at }: { at: string }) {
 
 export function AttemptResult({ a }: { a: WebhookAttempt }) {
   return (
-    <span className={cn("font-mono text-caption", a.success ? "text-success" : "text-destructive")}>
+    <span className={cn("font-mono text-caption", a.success ? "text-ok" : "text-bad")}>
       {a.status_code ?? <Trans>no answer</Trans>}
     </span>
   )
@@ -71,7 +71,7 @@ export function AttemptResult({ a }: { a: WebhookAttempt }) {
 
 export function ManualTag() {
   return (
-    <span className="ms-1.5 rounded-full bg-muted px-1.5 py-px text-caption font-medium text-muted-foreground">
+    <span className="ms-1.5 rounded-full bg-raise px-1.5 py-px text-caption font-medium text-muted-foreground">
       <Trans>manual</Trans>
     </span>
   )

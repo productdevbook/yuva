@@ -165,8 +165,8 @@ export function SwitchStep({ m, preset }: { m: Migration; preset: MigrationPrese
           )}
           {shown === "forward" && <Confirmation m={m} />}
           <Button
-            variant="ghost"
-            size="sm"
+            variant="plain"
+            size="bar"
             className="-ms-3 self-start"
             render={<a href={guideUrl(shown === "mx" ? "email" : preset.guide)} target="_blank" rel="noreferrer" />}
           >
@@ -198,18 +198,30 @@ export function SwitchStep({ m, preset }: { m: Migration; preset: MigrationPrese
           <div className="flex flex-wrap items-center gap-2">
             {can("finish") &&
               (m.verified_at ? (
-                <Button onClick={ask.finish} disabled={ask.pending} data-testid="migration-finish">
+                <Button
+                  size="bar"
+                  variant="ink"
+                  onClick={ask.finish}
+                  disabled={ask.pending}
+                  data-testid="migration-finish"
+                >
                   <Trans>Finish now</Trans>
                 </Button>
               ) : (
-                <Button variant="outline" onClick={ask.finish} disabled={ask.pending} data-testid="migration-finish">
+                <Button
+                  size="bar"
+                  variant="line"
+                  onClick={ask.finish}
+                  disabled={ask.pending}
+                  data-testid="migration-finish"
+                >
                   <Trans>Finish without checking</Trans>
                 </Button>
               ))}
             {can("cancel") && (
               <Button
-                variant="ghost"
-                className="text-destructive"
+                size="bar"
+                variant="plain-bad"
                 onClick={ask.cancel}
                 disabled={ask.pending}
                 data-testid="migration-cancel"
@@ -248,7 +260,7 @@ function Confirmation({ m }: { m: Migration }) {
   const when = formatDateTime(c.received_at, i18n.locale)
   return (
     <div
-      className="flex flex-col gap-3 rounded-2xl border p-4"
+      className="flex flex-col gap-3 border-y border-hairline py-4"
       role="status"
       aria-live="polite"
       data-testid="migration-confirmation"
@@ -269,8 +281,8 @@ function Confirmation({ m }: { m: Migration }) {
       </p>
       {c.link && (
         <Button
-          variant="outline"
-          size="sm"
+          variant="line"
+          size="bar"
           className="self-start"
           render={<a href={c.link} target="_blank" rel="noreferrer noopener" />}
           data-testid="migration-confirmation-link"
@@ -303,7 +315,7 @@ function Probe({ m, provider }: { m: Migration; provider: string }) {
       <div role="status" aria-live="polite" data-testid="migration-probe-state">
         {verified ? (
           <p className="flex items-start gap-2 text-body">
-            <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+            <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-ok" />
             <span>
               {m.verified_route === "direct" ? (
                 <Trans>
@@ -343,7 +355,8 @@ function Probe({ m, provider }: { m: Migration; provider: string }) {
       <ErrorLine error={probe.error} />
       {m.actions.includes("probe") && (
         <Button
-          variant={verified ? "outline" : "default"}
+          size="bar"
+          variant={verified ? "line" : "ink"}
           className="self-start"
           onClick={() => probe.mutate()}
           disabled={probe.isPending}

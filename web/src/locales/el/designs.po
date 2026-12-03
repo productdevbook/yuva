@@ -41,10 +41,6 @@ msgstr "Ένα σχέδιο μπορεί να έχει το πολύ 200 μπλ�
 msgid "A design can hold one message block."
 msgstr "Ένα σχέδιο μπορεί να έχει ένα μπλοκ μηνύματος."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "A design is the look of a mail: start from a template, then use it for your broadcasts."
-msgstr "Ένα σχέδιο είναι η εμφάνιση ενός e-mail: ξεκινήστε από ένα πρότυπο και μετά χρησιμοποιήστε το για τις μαζικές αποστολές σας."
-
 #: src/features/designs/designer/editor.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Ένα πεδίο χωρίς εφεδρική τιμή μπορεί να αφήσει κενό, όπως «Γεια σας ,»."
@@ -89,14 +85,9 @@ msgstr "Έμεινε μια μετάφραση για ένα μπλοκ που �
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Μια έκδοση κρατιέται το πολύ κάθε δέκα λεπτά όσο επεξεργάζεστε, όταν αποθηκεύετε χειροκίνητα, όταν επαναφέρετε μία και όταν η αποθήκευση κάποιου άλλου κερδίζει σε σύγκρουση. Μένουν οι 50 νεότερες."
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
 msgid "Add"
 msgstr "Προσθήκη"
-
-#: src/features/designs/designer/DesignerPage.tsx
-msgid "Add a block"
-msgstr "Προσθήκη μπλοκ"
 
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/Languages.tsx
@@ -118,6 +109,10 @@ msgstr "Προσθέστε δικές σας γραμμές πάνω από το
 #: src/features/designs/designer/Canvas.tsx
 msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
 msgstr "Προστίθεται σε κάθε e-mail: η νομική σας επωνυμία και η ταχυδρομική διεύθυνση, γιατί το άτομο λαμβάνει το e-mail και οι σύνδεσμοι διαγραφής συνδρομής και προτιμήσεων."
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Adding blocks and changing the layout is done on a desktop."
+msgstr "Η προσθήκη μπλοκ και η αλλαγή διάταξης γίνονται σε υπολογιστή."
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Address"
@@ -155,6 +150,10 @@ msgstr "Αρχειοθέτηση"
 #: src/features/designs/Bulk.tsx
 msgid "Archive the selected designs ({n})?"
 msgstr "Αρχειοθέτηση των επιλεγμένων σχεδίων ({n});"
+
+#: src/features/designs/Bulk.tsx
+msgid "Archive the selected designs (Del)"
+msgstr "Αρχειοθέτηση των επιλεγμένων σχεδίων (Del)"
 
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Archive this design?"
@@ -398,7 +397,6 @@ msgstr "Περιγράψτε αυτή την εικόνα για άτομα πο
 msgid "Description for screen readers"
 msgstr "Περιγραφή για αναγνώστες οθόνης"
 
-#: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Design"
 msgstr "Σχέδιο"
@@ -487,10 +485,6 @@ msgstr "Διεύθυνση e-mail"
 msgid "E-mail designs"
 msgstr "Σχέδια e-mail"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "E-mail layouts you reuse across broadcasts"
-msgstr "Διατάξεις email που επαναχρησιμοποιείτε στις μαζικές αποστολές"
-
 #: src/features/designs/designer/controls.tsx
 msgid "Easy to read: {value}:1"
 msgstr "Εύκολο στην ανάγνωση: {value}:1"
@@ -526,6 +520,10 @@ msgstr "Συμβάν"
 #: src/features/designs/GalleryPage.tsx
 msgid "Every kind"
 msgstr "Κάθε είδος"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every product"
+msgstr "Κάθε προϊόν"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Everywhere"
@@ -966,10 +964,6 @@ msgstr "Πρωτότυπο ({language})"
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Οι ιδιοκτήτες και οι διαχειριστές φτιάχνουν σχέδια e-mail και στέλνουν μαζικές αποστολές."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Owners and admins make e-mail designs and send broadcasts. Archiving keeps the versions."
-msgstr "Οι ιδιοκτήτες και οι διαχειριστές φτιάχνουν σχέδια e-mail και στέλνουν μαζικές αποστολές. Η αρχειοθέτηση διατηρεί τις εκδόσεις."
-
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Page background"
 msgstr "Φόντο σελίδας"
@@ -1011,10 +1005,6 @@ msgstr "Σύνδεσμος προτιμήσεων"
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
 msgstr "Προεπισκόπηση"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Preview of {name}"
-msgstr "Προεπισκόπηση του {name}"
 
 #: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
@@ -1153,6 +1143,10 @@ msgstr "Δευτερεύον κείμενο"
 msgid "Section"
 msgstr "Ενότητα"
 
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Select {name}"
+msgstr "Επιλογή: {name}"
+
 #: src/features/designs/designer/DesignerPage.tsx
 msgid "Select a block to change it. Design settings apply to the whole mail."
 msgstr "Επιλέξτε ένα μπλοκ για να το αλλάξετε. Οι ρυθμίσεις σχεδίου ισχύουν για ολόκληρο το e-mail."
@@ -1160,6 +1154,10 @@ msgstr "Επιλέξτε ένα μπλοκ για να το αλλάξετε. Ο
 #: src/features/designs/designer/ThemePanel.tsx
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Επιλέξτε ένα μπλοκ για να το αλλάξετε. Αυτές οι ρυθμίσεις ισχύουν για ολόκληρο το e-mail."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Select all"
+msgstr "Επιλογή όλων"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1174,16 +1172,13 @@ msgid "Shape"
 msgstr "Σχήμα"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/GalleryPage.tsx
 msgid "Show"
 msgstr "Εμφάνιση"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Show archived"
 msgstr "Εμφάνιση αρχειοθετημένων"
-
-#: src/features/designs/GalleryPage.tsx
-msgid "Show archived designs"
-msgstr "Εμφάνιση αρχειοθετημένων σχεδίων"
 
 #: src/features/designs/designer/Inspector.tsx
 msgid "Show as"

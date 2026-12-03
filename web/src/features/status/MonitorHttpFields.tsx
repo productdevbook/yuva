@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { Field, ToggleRow } from "@/features/settings/ui"
-import { ChoiceChips } from "@/features/status/Choice"
+import { Field, ToggleRow } from "@/components/common/FormParts"
+import { ChipGroup } from "@/components/common/ChipGroup"
 import type { FieldErrors } from "@/features/status/monitorErrors"
 import type { StatusMonitorHTTPMethod } from "@/lib/api"
 
-export const HTTP_METHODS: StatusMonitorHTTPMethod[] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+const HTTP_METHODS: StatusMonitorHTTPMethod[] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 
-export type HeaderRow = { key: number; name: string; value: string; stored: boolean; replacing: boolean }
+type HeaderRow = { key: number; name: string; value: string; stored: boolean; replacing: boolean }
 
 export type HttpForm = {
   url: string
@@ -58,7 +58,8 @@ function HeadersEditor({
                 </span>
               ) : (
                 <Input
-                  className="min-w-0 flex-1 basis-40 font-mono"
+                  variant="mono"
+                  className="min-w-0 flex-1 basis-40"
                   value={r.name}
                   maxLength={100}
                   placeholder={t`Authorization`}
@@ -71,13 +72,14 @@ function HeadersEditor({
                   <span className="text-small text-faint">
                     <Trans>Value kept</Trans>
                   </span>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => set(r.key, { replacing: true })}>
+                  <Button type="button" variant="plain" size="bar" onClick={() => set(r.key, { replacing: true })}>
                     <Trans>Replace</Trans>
                   </Button>
                 </>
               ) : (
                 <Input
-                  className="min-w-0 flex-1 basis-40 font-mono"
+                  variant="mono"
+                  className="min-w-0 flex-1 basis-40"
                   value={r.value}
                   maxLength={4096}
                   autoComplete="off"
@@ -88,8 +90,8 @@ function HeadersEditor({
               )}
               <Button
                 type="button"
-                variant="ghost"
-                size="sm"
+                variant="plain"
+                size="bar"
                 onClick={() => onChange(rows.filter((x) => x.key !== r.key))}
                 aria-label={t`Remove header ${header}`}
               >
@@ -101,8 +103,8 @@ function HeadersEditor({
         {rows.length < 20 && (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="line"
+            size="bar"
             className="self-start"
             onClick={() =>
               onChange([...rows, { key: newHeaderKey(), name: "", value: "", stored: false, replacing: true }])
@@ -160,7 +162,7 @@ export function HttpDetails({
   return (
     <div className="flex flex-col gap-5 rounded-xl border p-4" data-testid="status-monitor-http-details">
       <Field label={<Trans>Method</Trans>}>
-        <ChoiceChips
+        <ChipGroup
           value={value.method}
           onChange={(method) => onChange({ method })}
           options={HTTP_METHODS.map((m) => [m, m] as const)}
@@ -171,10 +173,10 @@ export function HttpDetails({
       {!bodyless && (
         <Field label={<Trans>Body</Trans>} htmlFor="status-monitor-body" error={errors.body}>
           <Textarea
+            variant="mono"
             id="status-monitor-body"
             value={value.body}
             maxLength={16384}
-            className="font-mono"
             onChange={(e) => onChange({ body: e.target.value })}
           />
         </Field>

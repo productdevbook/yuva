@@ -4,7 +4,7 @@ import type { Doc } from "@/features/designs/doc"
 
 export type DesignState = { name: string; inbox_id?: string; for_conversations?: boolean; document: Doc }
 
-export type Change = DesignState | ((s: DesignState) => DesignState)
+type Change = DesignState | ((s: DesignState) => DesignState)
 
 const LIMIT = 100
 const COALESCE_MS = 1000

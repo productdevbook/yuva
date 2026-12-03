@@ -41,7 +41,7 @@ export function setupKind(ch: Channel, docs = false): SetupKind | null {
 
 export function CodeBlock({ value, label, testId }: { value: string; label: string; testId?: string }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border bg-surface">
+    <div className="min-w-0 overflow-hidden border-y border-hairline bg-raise">
       <div className="flex items-center justify-between gap-3 border-b py-1.5 ps-3.5 pe-1.5">
         <span className="text-caption text-faint">{label}</span>
         <CopyButton value={value} className="h-7 border-transparent bg-transparent" />
@@ -58,7 +58,7 @@ export function CodeBlock({ value, label, testId }: { value: string; label: stri
 
 function Numbered({ n, title, children }: { n: number; title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3">
+    <li className="grid grid-cols-step gap-x-3">
       <span className="grid size-7 place-items-center rounded-full border text-small font-medium text-muted-foreground">
         {n}
       </span>
@@ -72,7 +72,7 @@ function Numbered({ n, title, children }: { n: number; title: React.ReactNode; c
 
 function IdentitySecret({ secret }: { secret: string }) {
   return (
-    <Notice icon={KeyRoundIcon} className="text-small" data-testid="setup-identity-secret">
+    <Notice size="sm" icon={KeyRoundIcon} data-testid="setup-identity-secret">
       <p className="font-medium text-foreground">
         <Trans>For signed-in users: the identity secret, shown only now</Trans>
       </p>
@@ -391,7 +391,8 @@ function InstallBody({ inboxId, channelId }: { inboxId: string; channelId: strin
             {kind === "docs" && <DocsInstallSteps channel={channel} secret={state.secret} />}
           </div>
           <Button
-            size="lg"
+            variant="ink"
+            size="bar"
             className="mt-9"
             render={<Link to={`/setup/${inboxId}/${channelId}/wait${docs ? "?docs" : ""}`} state={state} />}
             data-testid="setup-install-continue"

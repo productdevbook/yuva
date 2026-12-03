@@ -17,7 +17,6 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import {
   ArchiveIcon,
   ArrowLeftIcon,
-  BlocksIcon,
   CheckIcon,
   CircleAlertIcon,
   CloudOffIcon,
@@ -27,11 +26,9 @@ import {
   HistoryIcon,
   KeyboardIcon,
   LanguagesIcon,
-  LayersIcon,
   LoaderIcon,
   MonitorIcon,
   MoonIcon,
-  PaletteIcon,
   Redo2Icon,
   SaveIcon,
   SmartphoneIcon,
@@ -56,7 +53,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -123,7 +119,7 @@ import type { EmailDesign, EmailDesignIssue } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
-import { PageBackLink } from "@/components/common/PageLayout"
+import { PageBackLink } from "@/components/shell/PhoneBackBar"
 
 type RightTab = "block" | "design" | "versions"
 
@@ -236,7 +232,7 @@ function StatusLine({ status, onRetry, onChecks }: { status: SaveStatus; onRetry
     case "offline":
       return (
         <span
-          className={cn(base, "text-warning")}
+          className={cn(base, "text-warn")}
           role="status"
           title={t`Offline. Your changes are kept on this device and saved when you are back.`}
           data-testid="save-status"
@@ -252,7 +248,7 @@ function StatusLine({ status, onRetry, onChecks }: { status: SaveStatus; onRetry
       return (
         <button
           type="button"
-          className={cn(base, "text-destructive hover:underline")}
+          className={cn(base, "text-bad hover:underline")}
           onClick={onChecks}
           data-testid="save-status"
           data-status={status}
@@ -265,7 +261,7 @@ function StatusLine({ status, onRetry, onChecks }: { status: SaveStatus; onRetry
       )
     case "conflict":
       return (
-        <span className={cn(base, "text-warning")} role="status" data-testid="save-status" data-status={status}>
+        <span className={cn(base, "text-warn")} role="status" data-testid="save-status" data-status={status}>
           <TriangleAlertIcon className="size-3.5" />
           <span className="phone:hidden">
             <Trans>Changed elsewhere</Trans>
@@ -276,7 +272,7 @@ function StatusLine({ status, onRetry, onChecks }: { status: SaveStatus; onRetry
       return (
         <button
           type="button"
-          className={cn(base, "text-destructive hover:underline")}
+          className={cn(base, "text-bad hover:underline")}
           onClick={onRetry}
           data-testid="save-status"
           data-status={status}
@@ -292,7 +288,7 @@ function SizeMeter({ size }: { size: number | undefined }) {
   const { i18n } = useLingui()
   if (size === undefined) return null
   const pct = Math.min(100, (size / CLIP) * 100)
-  const tone = size > CLIP ? "bg-destructive" : size > NEAR ? "bg-warning" : "bg-success"
+  const tone = size > CLIP ? "bg-destructive" : size > NEAR ? "bg-warn" : "bg-ok"
   const used = formatBytes(size, i18n.locale)
   const limit = formatBytes(CLIP, i18n.locale)
   return (
@@ -325,8 +321,8 @@ function levelOf(issues: EmailDesignIssue[], size: number | undefined): Level {
 }
 
 const LEVEL_TONE: Record<Level, string> = {
-  ok: "bg-success text-white",
-  warn: "bg-warning text-white",
+  ok: "bg-ok text-white",
+  warn: "bg-warn text-white",
   bad: "bg-destructive text-white",
 }
 
@@ -343,7 +339,7 @@ function ChecksButton({
 }) {
   return (
     <Button
-      variant="ghost"
+      variant="plain"
       size="sm"
       className={cn("gap-1.5 px-2.5", open && "bg-muted")}
       aria-expanded={open}
@@ -353,7 +349,7 @@ function ChecksButton({
       <Trans>Checks</Trans>
       <span
         className={cn(
-          "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums",
+          "inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1.5 text-tiny font-semibold tabular-nums",
           LEVEL_TONE[level]
         )}
         data-testid="checks-count"
@@ -382,7 +378,7 @@ function ChecksStrip({
   const names = useBlockNames()
   return (
     <section
-      className="flex max-h-[40svh] shrink-0 flex-col gap-3 overflow-y-auto border-b bg-surface px-4 py-3"
+      className="flex max-h-vh-40 shrink-0 flex-col gap-3 overflow-y-auto border-b bg-surface px-4 py-3"
       aria-label={t`Checks`}
       data-testid="checks-strip"
     >
@@ -390,12 +386,12 @@ function ChecksStrip({
         <div className="max-w-md flex-1">
           <SizeMeter size={size} />
         </div>
-        <Button variant="ghost" size="icon-sm" aria-label={t`Close`} onClick={onClose}>
+        <Button variant="plain" size="icon-sm" aria-label={t`Close`} onClick={onClose}>
           <XIcon />
         </Button>
       </div>
       {issues.length === 0 ? (
-        <p className="flex items-center gap-2 text-small text-success">
+        <p className="flex items-center gap-2 text-small text-ok">
           <CheckIcon className="size-4" />
           <Trans>No problems found.</Trans>
         </p>
@@ -409,7 +405,7 @@ function ChecksStrip({
                 <span
                   className={cn(
                     "inline-flex min-w-12 shrink-0 justify-center rounded-full px-2 py-px text-caption font-semibold whitespace-nowrap",
-                    error ? "bg-destructive/12 text-destructive" : "bg-warning/15 text-warning"
+                    error ? "bg-bad-wash text-bad" : "bg-warn-wash text-warn"
                   )}
                 >
                   {error ? <Trans>Fix</Trans> : <Trans>Check</Trans>}
@@ -418,7 +414,7 @@ function ChecksStrip({
                   {b && <span className="font-medium text-faint">{names[b.type]}: </span>}
                   {text(i)}
                 </span>
-                <Button variant="outline" size="sm" onClick={() => onShow(i, b)}>
+                <Button variant="line" size="sm" onClick={() => onShow(i, b)}>
                   <Trans>Show</Trans>
                 </Button>
               </li>
@@ -450,7 +446,7 @@ function IconButton({
       <TooltipTrigger
         render={
           <Button
-            variant="ghost"
+            variant="plain"
             size="icon-sm"
             aria-label={label}
             disabled={disabled}
@@ -503,11 +499,11 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
   const selected = selectedRaw && findBlock(doc, selectedRaw) ? selectedRaw : null
   const selectedBlock = selected ? findBlock(doc, selected) : null
   const [preview, setPreview] = useState(false)
+  const previewing = preview || phone
   const [phoneView, setPhoneView] = useState(false)
   const [dark, setDark] = useState(false)
   const [rtab, setRtab] = useState<RightTab>("block")
   const [left, setLeft] = useState<"blocks" | "layers">("blocks")
-  const [sheet, setSheet] = useState<null | "blocks" | "layers" | "style">(null)
   const [library, setLibrary] = useState<string | null>(null)
   const altFocus = useRef<string | null>(null)
   const [toolSlot, setToolSlot] = useState<HTMLElement | null>(null)
@@ -531,12 +527,12 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
     () => ({
       document: original,
       inbox_id: state.inbox_id,
-      dark: (preview && dark) || undefined,
+      dark: (previewing && dark) || undefined,
       locale: renderLocale,
     }),
-    [original, state.inbox_id, preview, dark, renderLocale]
+    [original, state.inbox_id, previewing, dark, renderLocale]
   )
-  const debounced = useDebounced(renderInput, preview ? 400 : 2000)
+  const debounced = useDebounced(renderInput, previewing ? 400 : 2000)
   const render = useRender(debounced)
   const stale = debounced !== renderInput || render.isPlaceholderData || render.isFetching
 
@@ -584,7 +580,6 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
     const next = at ? insertBlock(doc, at.container, at.index, block) : insertNear(doc, selected, block)
     history.commit({ ...state, document: next })
     setSelected(block.id)
-    setSheet(null)
     if (type === "image") setLibrary(block.id)
     requestAnimationFrame(() =>
       document.querySelector(`[data-block="${block.id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })
@@ -791,15 +786,11 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
         e.preventDefault()
         setPreview(false)
         setRtab("block")
-        if (phone) setSheet("blocks")
-        else {
-          setLeft("blocks")
-          requestAnimationFrame(() => palette.current?.querySelector<HTMLButtonElement>("button")?.focus())
-        }
+        setLeft("blocks")
+        requestAnimationFrame(() => palette.current?.querySelector<HTMLButtonElement>("button")?.focus())
       } else if (e.key === DESIGNER_KEYS.theme) {
         setSelected(null)
         setRtab("design")
-        if (phone) setSheet("style")
       } else if (e.key === DESIGNER_KEYS.checks) setChecksOpen((o) => !o)
       else if (e.key === DESIGNER_KEYS.versions) {
         if (phone) setVersionsOpen(true)
@@ -887,7 +878,6 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
     />
   )
   const block = selectedBlock ? <Inspector key={selectedBlock.id} block={selectedBlock} /> : emptyBlock
-  const right = selectedBlock ? block : design
 
   const showIssue = (issue: EmailDesignIssue, b: Block | null) => {
     setPreview(false)
@@ -897,7 +887,6 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
     if (!b) {
       setSelected(null)
       setRtab("design")
-      if (phone) setSheet("style")
       return
     }
     setSelected(b.id)
@@ -914,7 +903,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
       data-testid="canvas"
     >
       <div
-        className="mx-auto max-w-full overflow-visible shadow-[0_1px_3px_rgb(0_0_0/0.06),0_12px_32px_-16px_rgb(0_0_0/0.18)]"
+        className="mx-auto max-w-full overflow-visible shadow-lift"
         style={
           {
             width: canvasWidth,
@@ -942,15 +931,17 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
 
   const viewControls = (
     <div className="flex min-w-0 shrink-0 items-center gap-2 phone:w-full phone:justify-between">
-      <Segmented
-        value={preview ? "preview" : "edit"}
-        onChange={(v) => setPreview(v === "preview")}
-        label={t`View`}
-        items={[
-          { value: "edit", label: t`Edit`, testId: "mode-edit" },
-          { value: "preview", label: t`Preview`, testId: "mode-preview" },
-        ]}
-      />
+      {!phone && (
+        <Segmented
+          value={preview ? "preview" : "edit"}
+          onChange={(v) => setPreview(v === "preview")}
+          label={t`View`}
+          items={[
+            { value: "edit", label: t`Edit`, testId: "mode-edit" },
+            { value: "preview", label: t`Preview`, testId: "mode-preview" },
+          ]}
+        />
+      )}
       <Segmented
         value={phoneView ? "phone" : "desktop"}
         onChange={(v) => setPhoneView(v === "phone")}
@@ -1016,7 +1007,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
               onChange={(e) => history.commit({ ...state, name: e.target.value }, "name")}
               onBlur={() => !state.name.trim() && history.commit({ ...state, name: initial.name })}
               aria-label={t`Design name`}
-              readOnly={readOnly}
+              readOnly={readOnly || phone}
               className="h-8 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-body font-semibold outline-none hover:bg-muted focus:bg-muted sm:max-w-64 sm:flex-none sm:basis-56"
               data-testid="design-name"
             />
@@ -1024,24 +1015,28 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
             <div className="flex-1 phone:hidden" />
             {!phone && viewControls}
             <div className="flex-1 phone:hidden" />
-            <IconButton
-              label={t`Undo`}
-              keys={[mod, "Z"]}
-              onClick={history.undo}
-              disabled={!history.canUndo || readOnly}
-              testId="undo"
-            >
-              <Undo2Icon />
-            </IconButton>
-            <IconButton
-              label={t`Redo`}
-              keys={["⇧", mod, "Z"]}
-              onClick={history.redo}
-              disabled={!history.canRedo || readOnly}
-              testId="redo"
-            >
-              <Redo2Icon />
-            </IconButton>
+            {!phone && (
+              <>
+                <IconButton
+                  label={t`Undo`}
+                  keys={[mod, "Z"]}
+                  onClick={history.undo}
+                  disabled={!history.canUndo || readOnly}
+                  testId="undo"
+                >
+                  <Undo2Icon />
+                </IconButton>
+                <IconButton
+                  label={t`Redo`}
+                  keys={["⇧", mod, "Z"]}
+                  onClick={history.redo}
+                  disabled={!history.canRedo || readOnly}
+                  testId="redo"
+                >
+                  <Redo2Icon />
+                </IconButton>
+              </>
+            )}
             {!phone && tags.length === 0 && !readOnly && (
               <IconButton
                 label={t`Add a language`}
@@ -1062,7 +1057,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
             )}
             {!phone && (
               <Button
-                variant="ghost"
+                variant="plain"
                 size="sm"
                 className={cn("gap-1.5 px-2.5", rtab === "versions" && "bg-muted")}
                 title={keyHint(t`Versions`, DESIGNER_KEYS.versions)}
@@ -1074,7 +1069,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button variant="ghost" size="icon-sm" />}
+                render={<Button variant="plain" size="icon-sm" />}
                 aria-label={t`More actions`}
                 data-testid="designer-menu"
               >
@@ -1094,12 +1089,6 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
                       <HistoryIcon />
                       <Trans>Versions</Trans>
                     </DropdownMenuItem>
-                    {tags.length === 0 && !readOnly && (
-                      <DropdownMenuItem onClick={() => setAdding(true)}>
-                        <LanguagesIcon />
-                        <Trans>Add a language</Trans>
-                      </DropdownMenuItem>
-                    )}
                   </>
                 )}
                 <DropdownMenuItem onClick={flushNow} disabled={readOnly} data-testid="save-version">
@@ -1162,7 +1151,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
               </DropdownMenuContent>
             </DropdownMenu>
             {!phone && (
-              <Button size="sm" onClick={leave} className="ms-1" data-testid="designer-done">
+              <Button variant="ink" size="sm" onClick={leave} className="ms-1" data-testid="designer-done">
                 <Trans>Done</Trans>
               </Button>
             )}
@@ -1175,7 +1164,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
               onSelect={ctx.setLocale}
               onAdd={() => setAdding(true)}
               onChange={(fn) => commitDoc(fn)}
-              readOnly={readOnly}
+              readOnly={readOnly || phone}
             />
           )}
           {checksOpen && (
@@ -1202,7 +1191,7 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
           <div className="flex min-h-0 flex-1">
             {showLeft && (
               <aside
-                className="flex w-64 shrink-0 flex-col border-e max-[1100px]:w-56"
+                className="flex w-64 shrink-0 flex-col border-e max-designer:w-56"
                 aria-label={t`Blocks and layers`}
               >
                 <div className="px-3 pt-3">
@@ -1224,14 +1213,23 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
               </aside>
             )}
             <main className="flex min-w-0 flex-1 flex-col">
-              {!preview ? (
+              {!previewing ? (
                 <>
                   {!readOnly && <TextToolbar owner={selected} slot={setToolSlot} />}
                   <div className="min-h-0 flex-1 overflow-y-auto">{canvas}</div>
                 </>
               ) : (
                 <div className="min-h-0 flex-1 overflow-y-auto">
+                  {phone && (
+                    <p
+                      className="m-0 border-b border-hairline px-3 py-2 text-caption text-muted-foreground"
+                      data-testid="designer-phone-note"
+                    >
+                      <Trans>Adding blocks and changing the layout is done on a desktop.</Trans>
+                    </p>
+                  )}
                   <Preview
+                    fit={phone && !phoneView ? theme.width : undefined}
                     phone={phoneView}
                     dark={dark}
                     html={render.data?.html}
@@ -1241,35 +1239,9 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
                   />
                 </div>
               )}
-              {phone && (
-                <nav className="flex h-14 shrink-0 items-stretch border-t bg-card" aria-label={t`Designer`}>
-                  {(
-                    [
-                      ["blocks", BlocksIcon, t`Add`],
-                      ["layers", LayersIcon, t`Layers`],
-                      ["style", PaletteIcon, selectedBlock ? names[selectedBlock.type] : t`Design`],
-                    ] as const
-                  ).map(([key, Icon, label]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setSheet(key)}
-                      className="flex flex-1 flex-col items-center justify-center gap-0.5 text-caption text-muted-foreground"
-                      data-testid={`phone-${key}`}
-                    >
-                      {key === "style" && selectedBlock ? (
-                        <BlockIcon type={selectedBlock.type} className="size-5" />
-                      ) : (
-                        <Icon className="size-5" />
-                      )}
-                      <span className="max-w-full truncate px-1">{label}</span>
-                    </button>
-                  ))}
-                </nav>
-              )}
             </main>
             {!phone && (
-              <aside className="flex w-80 shrink-0 flex-col border-s max-[1100px]:w-72" aria-label={t`Designer`}>
+              <aside className="flex w-80 shrink-0 flex-col border-s max-designer:w-72" aria-label={t`Designer`}>
                 <Tabs value={rtab} onValueChange={(v) => setRtab(v as RightTab)} className="min-h-0 flex-1 gap-0">
                   <TabsList variant="line" className="h-10 w-full shrink-0 gap-0 border-b px-1">
                     <TabsTrigger value="block" className="px-1 text-small" data-testid="tab-block">
@@ -1312,38 +1284,6 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
           )}
         </DragOverlay>
       </DndContext>
-      {phone && (
-        <Sheet open={sheet !== null} onOpenChange={(o) => !o && setSheet(null)}>
-          <SheetContent className="w-full" data-testid="designer-sheet">
-            <SheetHeader>
-              <SheetTitle className="text-title">
-                {sheet === "blocks" ? (
-                  <Trans>Add a block</Trans>
-                ) : sheet === "layers" ? (
-                  <Trans>Layers</Trans>
-                ) : selectedBlock ? (
-                  names[selectedBlock.type]
-                ) : (
-                  <Trans>Design</Trans>
-                )}
-              </SheetTitle>
-            </SheetHeader>
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              {sheet === "blocks" && (
-                <div className="p-4">
-                  <BlockPalette onAdd={(type) => add(type)} />
-                </div>
-              )}
-              {sheet === "layers" && (
-                <div className="p-2" onClickCapture={() => setTimeout(() => setSheet(null), 0)}>
-                  <Layers />
-                </div>
-              )}
-              {sheet === "style" && right}
-            </div>
-          </SheetContent>
-        </Sheet>
-      )}
       <ImageLibrary
         open={library !== null}
         onOpenChange={(o) => !o && setLibrary(null)}

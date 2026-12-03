@@ -245,6 +245,7 @@ msgstr "ルールを追加"
 msgid "Add a step"
 msgstr "ステップを追加"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Add a website"
 msgstr "ウェブサイトを追加"
@@ -317,6 +318,7 @@ msgid "All goals"
 msgstr "すべてのゴール"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "すべてのサイトとアプリ"
 
@@ -586,11 +588,6 @@ msgstr "コンバージョンの推移"
 msgid "Conversions per 100 visitors."
 msgstr "訪問者 100 人あたりのコンバージョン。"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Cookieless visitors across your sites and apps"
-msgstr "サイトとアプリのCookieなしの訪問者"
-
 #: src/features/analytics/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "今すぐコピーしてください。再表示されません。リンクを紛失した場合は、取り消して作り直すしかありません。"
@@ -619,10 +616,6 @@ msgstr "集計の扱い"
 #: src/features/analytics/Realtime.tsx
 msgid "Countries"
 msgstr "国"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Countries and cities, without storing any address."
-msgstr "国と都市。住所は一切保存しません。"
 
 #: src/features/analytics/text.ts
 msgid "Country"
@@ -692,6 +685,9 @@ msgstr "日はプロパティのタイムゾーンです。それらを除いて
 msgid "Days waiting to be summed up"
 msgstr "集計待ちの日"
 
+#: src/features/analytics/Exports.tsx
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/Goals.tsx
 #: src/features/analytics/Sharing.tsx
 msgid "Delete"
 msgstr "削除"
@@ -726,8 +722,16 @@ msgstr "エクスポートを削除"
 msgid "Delete funnel"
 msgstr "ファネルを削除"
 
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnels"
+msgstr "ファネルを削除"
+
 #: src/features/analytics/Goals.tsx
 msgid "Delete goal"
+msgstr "ゴールを削除"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete goals"
 msgstr "ゴールを削除"
 
 #: src/features/analytics/Annotations.tsx
@@ -756,6 +760,37 @@ msgstr "プロパティを削除"
 #: src/features/analytics/Controls.tsx
 msgid "Delete the segment “{0}”?"
 msgstr "セグメント「{0}」を削除しますか?"
+
+#: src/features/analytics/Exports.tsx
+msgid "Delete the selected exports (Del)"
+msgstr "選択したエクスポートを削除 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels ({0})?"
+msgstr "選択したファネル ({0}) を削除しますか?"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the selected funnels (Del)"
+msgstr "選択したファネルを削除 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals ({0})?"
+msgstr "選択したゴール ({0}) を削除しますか?"
+
+#: src/features/analytics/Goals.tsx
+msgid "Delete the selected goals (Del)"
+msgstr "選択したゴールを削除 (Del)"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links ({0})?"
+msgstr "選択したリンク ({0}) を削除しますか?"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Delete the selected links (Del)"
+msgstr "選択したリンクを削除 (Del)"
 
 #: src/features/analytics/Settings.tsx
 msgid "Delete the visits and events of {span}?"
@@ -896,10 +931,6 @@ msgstr "共有リンクを編集"
 msgid "Embed"
 msgstr "埋め込み"
 
-#: src/features/analytics/Sharing.tsx
-msgid "Embeds"
-msgstr "埋め込み"
-
 #: src/features/analytics/SharePage.tsx
 msgid "Enter the password you were given with the link."
 msgstr "リンクと一緒に伝えられたパスワードを入力してください。"
@@ -999,6 +1030,10 @@ msgstr "期限切れ"
 #: src/features/analytics/Sharing.tsx
 msgid "Expires"
 msgstr "有効期限"
+
+#: src/features/analytics/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "有効期限: {expires}"
 
 #: src/features/analytics/Exports.tsx
 msgid "Export"
@@ -1185,10 +1220,6 @@ msgstr "ホスト"
 msgid "Host or app"
 msgstr "ホストまたはアプリ"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "How many come back in the weeks after their first visit."
-msgstr "初回訪問後の数週間で何人が戻ってくるか。"
-
 #: src/features/analytics/Install.tsx
 msgid "How to install"
 msgstr "インストール方法"
@@ -1305,7 +1336,6 @@ msgstr "過去 7 日間"
 msgid "Last 90 days"
 msgstr "過去 90 日間"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Settings.tsx
 msgid "Last event"
 msgstr "最後のイベント"
@@ -1363,9 +1393,7 @@ msgid "live"
 msgstr "ライブ"
 
 #: src/features/analytics/Alerts.tsx
-#: src/features/analytics/Breakdown.tsx
-#: src/features/analytics/Events.tsx
-#: src/features/analytics/Support.tsx
+#: src/features/analytics/parts.tsx
 msgid "Load more"
 msgstr "さらに読み込む"
 
@@ -1432,10 +1460,6 @@ msgstr "月間上限"
 msgid "Months"
 msgstr "月"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "move"
-msgstr "移動"
-
 #: src/features/analytics/Funnels.tsx
 msgid "Move down"
 msgstr "下に移動"
@@ -1467,8 +1491,8 @@ msgid "Needs the persistent id: a visitor is linked through it."
 msgstr "永続 ID が必要です。訪問者はそれを通じて紐づけられます。"
 
 #: src/features/analytics/Sharing.tsx
-msgid "Never"
-msgstr "なし"
+msgid "Never expires"
+msgstr "無期限"
 
 #: src/features/analytics/Sharing.tsx
 msgid "never opened"
@@ -1720,11 +1744,6 @@ msgstr "同意がある場合のみ"
 msgid "Only with prop"
 msgstr "プロパティがある場合のみ"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgctxt "keyboard hint"
-msgid "open"
-msgstr "開く"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Open a page of your site with the snippet in place. This turns green as soon as the server has stored the first page view. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
 msgstr "スニペットを設置したサイトのページを開いてください。サーバーが最初のページビューを保存すると、すぐに緑色になります。Do Not Track や Global Privacy Control のあるブラウザーは何も送信しないため、テストには別のブラウザーを使ってください。"
@@ -1927,10 +1946,6 @@ msgstr "永続 ID"
 #: src/features/analytics/text.ts
 msgid "Phone"
 msgstr "スマートフォン"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Phones, computers, systems and browsers."
-msgstr "スマートフォン、パソコン、OS、ブラウザ。"
 
 #: src/features/analytics/Funnels.tsx
 msgid "Pick a goal"
@@ -2144,6 +2159,15 @@ msgid "Revoke {name}?"
 msgstr "{name} を取り消しますか?"
 
 #: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links"
+msgstr "選択したリンクを取り消す"
+
+#. placeholder {0}: selection.count
+#: src/features/analytics/Sharing.tsx
+msgid "Revoke the selected links ({0})?"
+msgstr "選択したリンク ({0}) を取り消しますか?"
+
+#: src/features/analytics/Sharing.tsx
 msgid "Revoked"
 msgstr "取り消し済み"
 
@@ -2223,10 +2247,6 @@ msgstr "{path} で {pct} までスクロール"
 #: src/features/analytics/Goals.tsx
 msgid "Scrolls"
 msgstr "スクロール"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Search, links, campaigns and the app stores."
-msgstr "検索、リンク、キャンペーン、アプリストア。"
 
 #: src/features/analytics/Controls.tsx
 msgid "Segment"
@@ -2308,6 +2328,7 @@ msgid "Signed up"
 msgstr "サインアップ済み"
 
 #: src/features/analytics/AnalyticsFrame.tsx
+#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "Sites and apps"
 msgstr "サイトとアプリ"
 
@@ -2437,6 +2458,14 @@ msgstr "リンクはすぐに無効になり、一覧には残ります。"
 msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
 msgstr "リンクは {timezone} のこの日の終わりに無効になります。空のままにすると、取り消すまで有効です。"
 
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "リンクはすぐに無効になり、一覧から消えます。"
+
+#: src/features/analytics/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "リンクはすぐに無効になり、一覧には残ります。"
+
 #: src/features/analytics/Install.tsx
 msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
 msgstr "このモジュールは、クライアントプラグインと useYuvaAnalytics() コンポーザブルを追加します。NUXT_PUBLIC_YUVA_ANALYTICS_KEY で実行時にキーを上書きできます。"
@@ -2465,13 +2494,17 @@ msgstr "この期間は詳細レコードの範囲外です。"
 msgid "The report could not be loaded"
 msgstr "レポートを読み込めませんでした"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "The script, alerts, sharing and what is kept."
-msgstr "スクリプト、アラート、共有、保存される内容。"
-
 #: src/features/analytics/Settings.tsx
 msgid "The server’s own database"
 msgstr "サーバー自身のデータベース"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "ゴールは残ります。"
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "数値も削除されます。この操作は元に戻せません。"
 
 #: src/features/analytics/parts.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2674,6 +2707,7 @@ msgstr "UTM ソース"
 msgid "UTM term"
 msgstr "UTM キーワード"
 
+#: src/features/analytics/AnalyticsFrame.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/Sharing.tsx
 #: src/features/analytics/text.ts
@@ -2754,10 +2788,6 @@ msgstr "Do Not Track や Global Privacy Control のある訪問者は何も送�
 msgid "Visits"
 msgstr "訪問"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Visits and events that count as success"
-msgstr "成功として数える訪問とイベント"
-
 #: src/features/analytics/text.ts
 msgid "Visits with one page or screen view and nothing else."
 msgstr "ページまたは画面を 1 回表示しただけで、他に何もない訪問。"
@@ -2799,7 +2829,6 @@ msgid "Website"
 msgstr "ウェブサイト"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/NewProperty.tsx
 msgid "Website or app"
 msgstr "ウェブサイトまたはアプリ"
@@ -2820,10 +2849,6 @@ msgstr "週"
 msgid "What changed"
 msgstr "変更点"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "What people did on your site and in your apps."
-msgstr "サイトやアプリで人々が何をしたか。"
-
 #: src/features/analytics/Support.tsx
 msgid "What stands out"
 msgstr "目立つ点"
@@ -2840,25 +2865,9 @@ msgstr "エクスポートする内容"
 msgid "Where conversions come from"
 msgstr "コンバージョンの流入元"
 
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Where people drop off on the way to a goal."
-msgstr "目標までの途中で人々がどこで離脱するか。"
-
 #: src/features/analytics/NewProperty.tsx
 msgid "Where the property’s day starts and ends."
 msgstr "プロパティの 1 日が始まり、終わる時刻。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which pages people visit, and which lead to questions"
-msgstr "どのページが訪問され、どのページが質問につながっているか"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Which visits end in a question to your team."
-msgstr "どの訪問がチームへの質問で終わるか。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-msgid "Who is here in the last 30 minutes."
-msgstr "直近30分間にここにいる人。"
 
 #: src/features/analytics/Install.tsx
 msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."

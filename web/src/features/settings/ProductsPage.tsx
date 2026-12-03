@@ -4,11 +4,13 @@ import { useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 
 import { ChannelIcon, InboxMark, Notice } from "@/components/common"
-import { EmptyBox } from "@/components/common/EmptyBox"
+import { EmptyView } from "@/components/common/EmptyView"
+import { GroupHeader } from "@/components/common/GroupHeader"
+import { ListRow } from "@/components/common/ListRow"
+import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { FilterMenu, FilterRow } from "@/components/common/ListBox"
 import { formatDuration, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
-import { Card as UICard } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { AddProductForm } from "@/features/settings/AddProductForm"
@@ -23,7 +25,9 @@ import {
 } from "@/features/settings/channels/ChannelState"
 import { PersonalMailboxes } from "@/features/settings/inboxes/Mailbox"
 import { useInboxChannels } from "@/features/settings/SettingsColumn"
-import { Card, CardHead, headButton, HeadLink, Page, PageHeader } from "@/features/settings/ui"
+import { SettingsGroup, SettingsList } from "@/components/common/SettingsGroup"
+import { HeadLink, Page } from "@/components/common/FormParts"
+import { SettingsHeader } from "@/components/common/SettingsShell"
 import { useTab } from "@/features/settings/useTab"
 import type { BusinessHours, Channel, Inbox, Weekday } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -126,11 +130,11 @@ function ProductCard({ inbox, channels }: { inbox: Inbox; channels?: Channel[] }
   const domain = channelDomain(channels)
   const scheduled = openNow(inbox.business_hours, inbox.timezone)
   return (
-    <UICard className="gap-0 py-0 shadow-none" data-testid="product-card">
-      <div className="flex items-center gap-3 border-b px-[18px] py-4">
-        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-10 rounded-[10px] text-[18px]" />
-        <div className="flex min-w-0 flex-1 flex-col leading-[1.3]">
-          <span className="truncate text-[16px] font-semibold">{inbox.name}</span>
+    <SettingsGroup flush data-testid="product-card">
+      <div className="flex items-center gap-3 px-4 py-4">
+        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-10 rounded-panel text-heading" />
+        <div className="flex min-w-0 flex-1 flex-col leading-snug">
+          <span className="truncate text-base font-semibold">{inbox.name}</span>
           <span className="truncate text-caption text-faint">
             {domain && <>{domain} · </>}
             {text.mode[inbox.mode]}
@@ -144,8 +148,8 @@ function ProductCard({ inbox, channels }: { inbox: Inbox; channels?: Channel[] }
         </div>
         {managesInbox(inbox, true) && (
           <Button
-            variant="outline"
-            className={headButton.secondary}
+            size="bar"
+            variant="line"
             render={<Link to={`/settings/inboxes/${inbox.id}`} />}
             data-testid="product-settings"
           >
@@ -153,10 +157,10 @@ function ProductCard({ inbox, channels }: { inbox: Inbox; channels?: Channel[] }
           </Button>
         )}
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-[18px] pt-3.5 pb-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-4 pt-3.5 pb-3">
         <Fact label={<Trans>Language</Trans>}>{language(inbox.default_locale, i18n.locale)}</Fact>
         <Fact label={<Trans>Hours</Trans>}>
-          {scheduled && <span aria-hidden className="size-2 shrink-0 rounded-full bg-success" />}
+          {scheduled && <span aria-hidden className="size-2 shrink-0 rounded-full bg-ok" />}
           <span className="truncate">{hours(inbox.business_hours)}</span>
         </Fact>
         {personal ? (
@@ -178,7 +182,7 @@ function ProductCard({ inbox, channels }: { inbox: Inbox; channels?: Channel[] }
           </Fact>
         )}
       </dl>
-      <div className="mt-auto flex flex-col gap-2 border-t bg-surface/50 px-[18px] py-3.5">
+      <div className="mt-auto flex flex-col gap-2 border-t border-hairline px-4 py-3.5">
         {channels === undefined ? (
           <Skeleton className="h-5 w-24" />
         ) : channels.length === 0 ? (
@@ -202,7 +206,7 @@ function ProductCard({ inbox, channels }: { inbox: Inbox; channels?: Channel[] }
           </ul>
         )}
       </div>
-    </UICard>
+    </SettingsGroup>
   )
 }
 
@@ -210,64 +214,60 @@ function ChannelGroup({ inbox, channels, only }: { inbox: Inbox; channels?: Chan
   const { canManage } = useSession()
   const shown = only ? (channels ?? []).filter(needsAttention) : channels
   if (only && shown?.length === 0) return null
+  const manages = managesInbox(inbox, canManage)
   return (
-    <Card flush data-testid="channel-group">
-      <CardHead
+    <section aria-label={inbox.name} className="flex flex-col" data-testid="channel-group">
+      <GroupHeader
+        icon={<InboxMark name={inbox.name} color={inbox.branding.color} className="size-4.5" />}
+        name={inbox.name}
+        count={shown?.length}
         action={
-          managesInbox(inbox, canManage) && (
+          manages && (
             <HeadLink to={`/settings/inboxes/${inbox.id}`} testId="channel-group-settings">
               <Trans>Product settings</Trans>
             </HeadLink>
           )
         }
-      >
-        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-[22px]" />
-        {inbox.name}
-      </CardHead>
+      />
       {shown === undefined ? (
-        <div className="p-4">
-          <Skeleton className="h-9 w-full" />
-        </div>
+        <ListSkeleton rows={1} />
       ) : shown.length === 0 ? (
-        <p className="px-4 py-5 text-body text-faint">
+        <p className="m-0 py-4 text-small text-faint">
           <Trans>No channels yet. Add one so customers can write to {inbox.name}.</Trans>
         </p>
       ) : (
-        <ul>
+        <SettingsList>
           {shown.map((ch) => {
             const action = channelAction(ch)
             return (
-              <li
+              <ListRow
                 key={ch.id}
-                className="flex items-center gap-3 border-b px-4 py-[11px] last:border-b-0 in-data-flat:border-line-soft in-data-flat:px-1"
-                data-testid="channel-row"
-              >
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg border bg-surface text-muted-foreground">
-                  <ChannelIcon kind={ch.kind} className="size-4" />
-                </span>
-                <div className="flex min-w-0 flex-1 flex-col leading-[1.3]">
-                  <span className="truncate font-medium">{ch.name}</span>
-                  <span className="truncate text-caption text-faint">
-                    <ChannelSummary ch={ch} />
-                  </span>
-                </div>
-                <ChannelPill ch={ch} />
-                {managesInbox(inbox, canManage) && (
-                  <Button
-                    variant="outline"
-                    className="h-[30px] rounded-lg border-input px-2.5 font-normal"
-                    render={<Link to={channelTabLink(ch, action.tab)} />}
-                    data-testid="channel-open"
-                  >
-                    {action.label}
-                  </Button>
-                )}
-              </li>
+                rowId={ch.id}
+                testId="channel-row"
+                variant="two-line"
+                to={manages ? channelTabLink(ch, action.tab) : undefined}
+                icon={<ChannelIcon kind={ch.kind} className="size-4 text-muted-foreground" />}
+                sender={ch.name}
+                title={<ChannelSummary ch={ch} />}
+                meta={<ChannelPill ch={ch} />}
+                action={
+                  manages && (
+                    <Button
+                      size="bar"
+                      variant="line"
+                      render={<Link to={channelTabLink(ch, action.tab)} />}
+                      data-testid="channel-open"
+                    >
+                      {action.label}
+                    </Button>
+                  )
+                }
+              />
             )
           })}
-        </ul>
+        </SettingsList>
       )}
-    </Card>
+    </section>
   )
 }
 
@@ -291,8 +291,7 @@ export function ProductsHome() {
   const close = () => setAdding(null)
   return (
     <Page testId="settings-home">
-      <PageHeader
-        back={false}
+      <SettingsHeader
         title={view === "channels" ? <Trans>Inboxes and channels</Trans> : <Trans>Products</Trans>}
         description={
           view === "channels" ? (
@@ -301,17 +300,29 @@ export function ProductsHome() {
             <Trans>Each product has its own name, branding, hours, team and channels</Trans>
           )
         }
-        action={
+        actions={
           canManage &&
           (view === "channels" ? (
             inboxes.length > 0 && (
-              <Button onClick={() => setAdding("channel")} disabled={!!adding} data-testid="channels-add">
+              <Button
+                size="bar"
+                variant="ink"
+                onClick={() => setAdding("channel")}
+                disabled={!!adding}
+                data-testid="channels-add"
+              >
                 <PlusIcon />
                 <Trans>Add channel</Trans>
               </Button>
             )
           ) : (
-            <Button onClick={() => setAdding("product")} disabled={!!adding} data-testid="products-add">
+            <Button
+              size="bar"
+              variant="ink"
+              onClick={() => setAdding("product")}
+              disabled={!!adding}
+              data-testid="products-add"
+            >
               <PlusIcon />
               <Trans>Add product</Trans>
             </Button>
@@ -330,35 +341,31 @@ export function ProductsHome() {
             />
           </FilterRow>
         )}
-      </PageHeader>
+      </SettingsHeader>
       {adding === "product" && <AddProductForm onClose={close} />}
       {adding === "channel" && (
         <AddChannelForm inboxes={inboxes.map((x) => x.inbox)} initial={inboxId || undefined} onClose={close} />
       )}
       {inboxes.length === 0 && locked.length === 0 ? (
-        <EmptyBox
+        <EmptyView
           title={<Trans>No products yet</Trans>}
-          testId="products-empty"
-          actions={
-            canManage &&
-            !adding && (
-              <Button onClick={() => setAdding("product")}>
-                <Trans>Add product</Trans>
-              </Button>
-            )
+          text={
+            <Trans>
+              Add one for each product or brand you answer for. Each gets its own branding, hours, team and channels.
+            </Trans>
           }
-        >
-          <Trans>
-            Add one for each product or brand you answer for. Each gets its own branding, hours, team and channels.
-          </Trans>
-        </EmptyBox>
+          testId="products-empty"
+        />
       ) : view === "channels" ? (
         tab === "attention" && loaded && attention === 0 ? (
-          <EmptyBox icon={TriangleAlertIcon} title={<Trans>All channels work</Trans>} testId="channels-all-work">
-            <Trans>Nothing needs attention right now.</Trans>
-          </EmptyBox>
+          <EmptyView
+            icon={<TriangleAlertIcon aria-hidden className="size-6 text-faint" />}
+            title={<Trans>All channels work</Trans>}
+            text={<Trans>Nothing needs attention right now.</Trans>}
+            testId="channels-all-work"
+          />
         ) : (
-          <div className="flex flex-col gap-4" data-testid="settings-channels">
+          <div className="flex flex-col gap-6" data-testid="settings-channels">
             {inboxes.map(({ inbox, channels }) => (
               <ChannelGroup key={inbox.id} inbox={inbox} channels={channels} only={tab === "attention"} />
             ))}
@@ -372,18 +379,13 @@ export function ProductsHome() {
                 <p className="min-w-0 flex-1">
                   <Plural value={attention} one="# channel needs attention" other="# channels need attention" />
                 </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="bg-background"
-                  render={<Link to="/settings?view=channels&tab=attention" />}
-                >
+                <Button variant="line" size="bar" render={<Link to="/settings?view=channels&tab=attention" />}>
                   <Trans>Open channels</Trans>
                 </Button>
               </div>
             </Notice>
           )}
-          <div className="grid gap-4 lg:grid-cols-2" data-testid="settings-products">
+          <div className="grid gap-4" data-testid="settings-products">
             {inboxes.map(({ inbox, channels }) => (
               <ProductCard key={inbox.id} inbox={inbox} channels={channels} />
             ))}

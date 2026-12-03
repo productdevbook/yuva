@@ -180,7 +180,7 @@ Kişisel posta kutusunu yalnızca sahibi ve sahibinin yetki verdiği üyeler oku
   gelen kutularının ekip ve üye yetkileri de ulaşamaz. Bir asistan ona yalnızca sahibinin kendi OAuth bağlantısıyla
   ulaşır. Olayları başkasına gönderilmez.
 - Kişisel posta kutusunun posta listeleri, toplu gönderimleri, e-posta tasarımları ve analitik özellikleri yalnızca
-  sahibinindir: yetki verilenler, sahipler ve yöneticiler onları görmez ya da değiştiremez; Ana sayfada da.
+  sahibinindir: yetki verilenler, sahipler ve yöneticiler onları görmez ya da değiştiremez.
 - Kişiler çalışma alanı genelindedir: adres başına tek kişi kaydı vardır. Bir kişisel posta kutusunun bildiği bir
   adrese yazan ortak gelen kutusu aynı kişiyi kullanır; böyle bir adresi elle eklemek adresin alınmış olduğu
   yanıtını verir. Kişisel posta kutusunda yalnızca posta gizlidir, kişi kaydı değil. Bir kişi yalnızca, tüm konuşmaları okuyamadığınız kişisel

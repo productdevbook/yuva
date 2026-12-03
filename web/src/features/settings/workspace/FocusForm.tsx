@@ -1,9 +1,10 @@
 import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
 
+import { ErrorLine } from "@/components/common"
 import { FocusChoice } from "@/components/common/FocusChoice"
-import { Pill } from "@/features/settings/ui"
-import { Sec, SecBody, SecFoot, secCard } from "@/features/settings/workspace/parts"
+import { useSaveBarEntry } from "@/components/common/SaveBar"
+import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { useSaveFocus } from "@/features/settings/workspace/focus"
 import type { WorkspaceFocus } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -13,50 +14,25 @@ export function FocusForm() {
   const current = membership.workspace.focus
   const [picked, setPicked] = useState<WorkspaceFocus | undefined>(current)
   const save = useSaveFocus()
-  const dirty = picked !== current
+  const submit = useSaveBarEntry({ enabled: !!picked && picked !== current, pending: save.isPending })
   return (
-    <Sec
+    <SettingsGroup
       id="w-focus"
+      flush
       title={<Trans>What Yuva is for</Trans>}
       description={<Trans>Sets what you see first: the Setup cards, the sidebar and the page Yuva opens on.</Trans>}
-      pill={
-        current && (
-          <Pill tone="muted">
-            {current === "support" ? (
-              <Trans>Support</Trans>
-            ) : current === "mail" ? (
-              <Trans>Team mail</Trans>
-            ) : (
-              <Trans>Both</Trans>
-            )}
-          </Pill>
-        )
-      }
+      onSubmit={() => picked && save.mutate(picked)}
+      className="scroll-mt-4"
+      testId="workspace-focus"
     >
-      <form
-        className={secCard}
-        data-testid="workspace-focus"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (picked) save.mutate(picked)
-        }}
-      >
-        <SecBody>
-          <FocusChoice value={picked} onChange={setPicked} disabled={!canManage} cards />
-        </SecBody>
-        <SecFoot
-          dirty={dirty}
-          pending={save.isPending}
-          saved={save.isSuccess}
-          error={save.error}
-          invalid={!picked}
-          readOnly={canManage ? undefined : <Trans>Only owners and admins can change this.</Trans>}
-          onDiscard={() => {
-            setPicked(current)
-            save.reset()
-          }}
-        />
-      </form>
-    </Sec>
+      <FocusChoice value={picked} onChange={setPicked} disabled={!canManage} ruled />
+      {!canManage && (
+        <p className="m-0 py-3 text-caption text-muted-foreground">
+          <Trans>Only owners and admins can change this.</Trans>
+        </p>
+      )}
+      {save.error ? <ErrorLine error={save.error} className="py-3" /> : null}
+      <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden />
+    </SettingsGroup>
   )
 }

@@ -95,7 +95,7 @@ export function SesStatus({ ses, address }: { ses: EmailSes; address: string }) 
 
   if (!body) return null
   return (
-    <Notice tone={tone} icon={icon} className="text-caption" data-testid="ses-status" data-state={ses.state}>
+    <Notice size="xs" tone={tone} icon={icon} data-testid="ses-status" data-state={ses.state}>
       <p>{body}</p>
     </Notice>
   )

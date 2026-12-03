@@ -48,7 +48,7 @@ export function ScoreMark({ score, className }: { score?: number; className?: st
     >
       <span className="inline-flex gap-px" aria-hidden>
         {[1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={cn("h-2.5 w-1.5 rounded-[2px]", i <= score ? "bg-brand" : "bg-border")} />
+          <span key={i} className={cn("h-2.5 w-1.5 rounded-xs", i <= score ? "bg-brand" : "bg-border")} />
         ))}
       </span>
       <span className="tabular-nums" aria-hidden>
@@ -70,25 +70,6 @@ export const progressClass: Record<FeedbackProgress, string> = {
   in_progress: "bg-brand-wash text-brand",
   done: "bg-success/10 text-success",
   wont_do: "bg-muted text-faint",
-}
-
-export function ProgressChip({ progress, className }: { progress: FeedbackProgress; className?: string }) {
-  const text = useEnumText()
-  const Icon = progressIcons[progress]
-  return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-px text-caption font-medium",
-        progressClass[progress],
-        className
-      )}
-      data-testid="progress-chip"
-      data-progress={progress}
-    >
-      <Icon className="size-3" />
-      {text.progress[progress]}
-    </span>
-  )
 }
 
 export function useFeedbackRows(f: Feedback): [string, string, boolean?][] {
@@ -123,7 +104,7 @@ export function FeedbackDetails({ feedback, inboxId }: { feedback: Feedback; inb
   useHotkeys({ [SHORTCUTS.copyDetails]: () => void copyAll() })
   return (
     <div className="flex items-start gap-2 rounded-xl px-2.5 py-1.5" data-testid="feedback-details">
-      <dl className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-caption sm:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <dl className="grid min-w-0 flex-1 grid-cols-kv gap-x-4 gap-y-1 text-caption sm:grid-cols-kv2">
         {rows.map(([k, v, mono]) => (
           <div key={k} className="contents">
             <dt className="text-faint">{k}</dt>
