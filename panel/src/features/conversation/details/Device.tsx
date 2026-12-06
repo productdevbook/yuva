@@ -2,7 +2,6 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { CopyIcon } from "lucide-react"
 
 import { Facts } from "@/components/Facts"
-import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
 import { formatBytes, useLanguageName } from "@/lib/format"
@@ -41,12 +40,8 @@ export function Device() {
       () => toast(t`Could not copy`)
     )
   return (
-    <Section title={<Trans>Device</Trans>}>
+    <Section title={<Trans>Device</Trans>} edit={{ label: t`Copy device details`, icon: <CopyIcon />, onClick: copy }}>
       <Facts end rows={rows} />
-      <Button variant="outline" size="xs" className="self-start" onClick={copy} aria-label={t`Copy device details`}>
-        <CopyIcon data-icon="inline-start" />
-        <Trans>Copy</Trans>
-      </Button>
     </Section>
   )
 }

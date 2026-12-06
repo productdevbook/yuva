@@ -1,30 +1,36 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 
-import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
+import { Section } from "@/features/conversation/details/Section"
 import type { Open } from "@/features/conversation/open"
 import { useLabels } from "@/lib/workspace"
 
 export function Labels({ onOpen }: { onOpen: (open: Open) => void }) {
+  const { t } = useLingui()
   const { c, editable } = useCurrent()
   const labels = (useLabels().data ?? []).filter((l) => c.labels.includes(l.id))
-  if (!editable && labels.length === 0) return null
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {labels.map((l) => (
-        <span
-          key={l.id}
-          className="inline-flex h-6 max-w-full items-center gap-1.5 rounded-md bg-muted px-2 text-xs font-medium"
-        >
-          <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: l.color }} />
-          <span className="truncate">{l.name}</span>
+    <Section
+      title={<Trans>Labels</Trans>}
+      edit={editable ? { label: t`Labels`, onClick: () => onOpen("labels") } : undefined}
+    >
+      {labels.length === 0 ? (
+        <span className="text-muted-foreground">
+          <Trans>None yet</Trans>
         </span>
-      ))}
-      {editable && (
-        <Button variant="outline" size="xs" onClick={() => onOpen("labels")}>
-          <Trans>Add label</Trans>
-        </Button>
+      ) : (
+        <div className="flex flex-wrap gap-1.5">
+          {labels.map((l) => (
+            <span
+              key={l.id}
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2 text-xs leading-6 font-medium"
+            >
+              <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: l.color }} />
+              <span className="truncate">{l.name}</span>
+            </span>
+          ))}
+        </div>
       )}
-    </div>
+    </Section>
   )
 }

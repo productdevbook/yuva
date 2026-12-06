@@ -258,6 +258,10 @@ msgstr "{count, plural, one {# klasör} other {# klasör}}"
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# posta kutusu} other {# posta kutusu}}"
 
+#: src/features/conversation/header/Facts.tsx
+msgid "{count, plural, one {# message} other {# messages}}"
+msgstr "{count, plural, one {# mesaj} other {# mesaj}}"
+
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {Daha önce giriş yapmış # kişi de bu postayı alır.} other {Daha önce giriş yapmış # kişi de bu postayı alır.}}"
@@ -1716,7 +1720,6 @@ msgstr "Başlık ekle"
 msgid "Add image"
 msgstr "Görsel ekle"
 
-#: src/features/conversation/details/Labels.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
 msgstr "Etiket ekle"
@@ -1794,6 +1797,10 @@ msgstr "Bu ürüne ekle"
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
 msgstr "İmzayı ekle"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "added"
+msgstr "ekledi"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
@@ -2662,6 +2669,7 @@ msgstr "Bülten gönderme izni istedi"
 msgid "Asked to subscribe"
 msgstr "Abone olmak istedi"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
@@ -2691,6 +2699,10 @@ msgstr "Bir ekibe ata"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
 msgstr "Bana ata"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "assign yourself"
+msgstr "kendinizi atayın"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -3173,6 +3185,7 @@ msgstr "Kampanyalar"
 #: src/features/auth/CreateWorkspace.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 msgid "Cancel"
@@ -3607,6 +3620,10 @@ msgstr "Saatler {date} tarihinde değişiyor; gönderim saatleri yerel saatle {s
 #: src/features/linking/IssueDialog.tsx
 msgid "Close"
 msgstr "Kapat"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Close as done"
+msgstr "Bitti olarak kapat"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -4064,7 +4081,6 @@ msgstr "Kopyalandı"
 
 #: src/components/CopyText.tsx
 #: src/features/contact/PersonDevice.tsx
-#: src/features/conversation/details/Device.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Copy"
 msgstr "Kopyala"
@@ -5029,7 +5045,6 @@ msgstr "yapıldı"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/Facts.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -5131,6 +5146,10 @@ msgstr "Taslaklar ve zaman çizelgesi olayları kaldırılamaz."
 #: src/features/migrations/text.ts
 msgid "Drafts, never imported"
 msgstr "Taslaklar, hiç aktarılmaz"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
+msgstr "Dosyayı sürükleyip bırakın. <0>/</0> kayıtlı yanıtlar. <1>{sendKeys}</1> gönderir."
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5272,6 +5291,7 @@ msgstr "Önceki yazışma"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/status/ComponentRow.tsx
@@ -6241,8 +6261,8 @@ msgid "Go to"
 msgstr "Git"
 
 #: src/features/conversation/messages/Timeline.tsx
-msgid "Go to the latest message"
-msgstr "Son mesaja git"
+#~ msgid "Go to the latest message"
+#~ msgstr "Son mesaja git"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
@@ -7308,7 +7328,7 @@ msgstr "{name} için etiket"
 msgid "Label only: its mail comes from All mail, and its conversations get the label."
 msgstr "Yalnızca etiket: e-postaları Tüm postalar'dan gelir, konuşmaları bu etiketi alır."
 
-#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/details/Labels.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -8518,6 +8538,7 @@ msgstr "Bu e-posta çöp kutusuna taşınsın mı?"
 msgid "Move through the list"
 msgstr "Listede gezin"
 
+#: src/features/conversation/details/Product.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -8720,7 +8741,7 @@ msgstr "Oluşturulan yeni kişiler"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Yeni konuşma"
@@ -9374,8 +9395,12 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "Hoş geldin ya da onay e-postası gönderilmez. Her abonelik, beyan ettiğiniz onayı ve geldiği içe aktarmayı saklar."
 
 #: src/features/conversation/details/Settings.tsx
-msgid "Nobody"
-msgstr "Kimse"
+#~ msgid "Nobody"
+#~ msgstr "Kimse"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "Nobody assigned"
+msgstr "Kimse atanmadı"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert them any more."
@@ -9490,6 +9515,10 @@ msgstr "Seçim yoksa anahtar tüm gelen kutularını görür."
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
 msgstr "Bekleyen yok"
+
+#: src/features/conversation/details/Labels.tsx
+msgid "None yet"
+msgstr "Henüz yok"
 
 #: src/lib/enums.ts
 msgid "Normal"
@@ -9795,6 +9824,10 @@ msgstr "Henüz bir şey gönderilmedi."
 msgid "Nothing to pick from yet."
 msgstr "Henüz seçilecek bir şey yok."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Nothing to preview"
+msgstr "Önizlenecek bir şey yok"
+
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
 msgstr "Okunmamış bildirim yok"
@@ -9821,12 +9854,14 @@ msgid "Notices to subscribers"
 msgstr "Abonelere bildirimler"
 
 #: src/app/MemberItems.tsx
+#: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
 msgstr "Bildirim tercihleri"
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
+#: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Notifications"
@@ -10627,6 +10662,7 @@ msgid "Partial outage"
 msgstr "Kısmi kesinti"
 
 #: src/features/conversation/details/Participants.tsx
+#: src/features/conversation/details/People.tsx
 msgid "Participants"
 msgstr "Katılımcılar"
 
@@ -10846,6 +10882,7 @@ msgstr "Gönderim izni"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Person.tsx
 msgid "Person"
 msgstr "Kişi"
 
@@ -11182,6 +11219,7 @@ msgstr "Hazırlanıyor"
 
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignChip.tsx
+#: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -11241,6 +11279,7 @@ msgid "pro, team"
 msgstr "pro, ekip"
 
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Product.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/overview/ProductTable.tsx
@@ -11974,6 +12013,10 @@ msgstr "Bu not kaldırılsın mı?"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Yuva'nın Microsoft'taki erişimini kaldırın"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "removed"
+msgstr "kaldırdı"
+
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Kaldırıldı"
@@ -12039,7 +12082,7 @@ msgstr "Grubu yeniden adlandır"
 msgid "Rename the mailbox"
 msgstr "Posta kutusunun adını değiştir"
 
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Reopen"
@@ -12528,6 +12571,7 @@ msgstr "Cumartesi"
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/ApiKeyDialogs.tsx
@@ -12996,6 +13040,7 @@ msgid "Send analytics events from your servers"
 msgstr "Sunucularınızdan analitik olay gönderme"
 
 #: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 msgid "Send and close"
 msgstr "Gönder ve bitir"
 
@@ -14266,6 +14311,15 @@ msgstr "Başladı"
 msgid "Started {when}"
 msgstr "Başlatıldı: {when}"
 
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation"
+msgstr "konuşmayı başlattı"
+
+#. placeholder {0}: sourceText[source]
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation from {0}"
+msgstr "konuşmayı {0} üzerinden başlattı"
+
 #: src/features/migrations/parts.tsx
 msgid "Starting"
 msgstr "Başlıyor"
@@ -14425,6 +14479,7 @@ msgstr "Alt alan adı bulunamadı"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/settings/rules/text.ts
 msgid "Subject"
 msgstr "Konu"
@@ -16006,7 +16061,6 @@ msgid "This contact has no e-mail address yet."
 msgstr "Bu kişinin henüz bir e-posta adresi yok."
 
 #: src/features/conversation/ConversationView.tsx
-#: src/features/conversation/details/Settings.tsx
 msgid "This conversation"
 msgstr "Bu konuşma"
 
@@ -17368,12 +17422,16 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} bekliyor"
 
 #: src/features/conversation/header/Facts.tsx
-msgid "Waiting for {waited}"
-msgstr "{waited} süredir bekliyor"
+#~ msgid "Waiting for {waited}"
+#~ msgstr "{waited} süredir bekliyor"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
 msgstr "Yanıt bekleyenler"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "Waiting for a reply for {waited}"
+msgstr "{waited} süredir yanıt bekliyor"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17964,6 +18022,18 @@ msgstr "Postanızı yazın…"
 msgid "Written by"
 msgstr "Yazan"
 
+#: src/features/conversation/messages/Said.tsx
+msgid "wrote"
+msgstr "yazdı"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote from {from} on {day}"
+msgstr "{day} tarihinde {from} üzerinden yazdı"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote on {day}"
+msgstr "{day} tarihinde yazdı"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
@@ -17976,6 +18046,7 @@ msgstr "Evet"
 msgid "Yesterday"
 msgstr "Dün"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -18006,6 +18077,14 @@ msgstr "Bunu yapma izniniz yok."
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Henüz bir çalışma alanında değilsiniz"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here when someone mentions you or assigns it to you."
+msgstr "Biri sizden bahsettiğinde ya da bu konuşmayı size atadığında bildirim alırsınız."
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified of every reply here because it is assigned to you."
+msgstr "Bu konuşma size atandığı için her yanıtta bildirim alırsınız."
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."

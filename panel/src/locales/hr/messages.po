@@ -258,6 +258,10 @@ msgstr "{count, plural, one {# mapa} few {# mape} other {# mapa}}"
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# pretinac} few {# pretinca} other {# pretinaca}}"
 
+#: src/features/conversation/header/Facts.tsx
+msgid "{count, plural, one {# message} other {# messages}}"
+msgstr ""
+
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1716,7 +1720,6 @@ msgstr "Dodaj zaglavlje"
 msgid "Add image"
 msgstr "Add image"
 
-#: src/features/conversation/details/Labels.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
 msgstr "Dodaj oznaku"
@@ -1793,6 +1796,10 @@ msgstr ""
 
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
+msgstr ""
+
+#: src/features/conversation/messages/Events.tsx
+msgid "added"
 msgstr ""
 
 #: src/features/broadcasts/lists/import/Imports.tsx
@@ -2662,6 +2669,7 @@ msgstr "Zatražio/la dopuštenje za slanje masovnih poruka"
 msgid "Asked to subscribe"
 msgstr "Pozvan na pretplatu"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
@@ -2691,6 +2699,10 @@ msgstr "Dodijeli timu"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
 msgstr "Dodijeli meni"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "assign yourself"
+msgstr ""
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -3173,6 +3185,7 @@ msgstr "Kampanje"
 #: src/features/auth/CreateWorkspace.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 msgid "Cancel"
@@ -3607,6 +3620,10 @@ msgstr "Satovi se mijenjaju {date}; sati ostaju {start}–{end} po lokalnom vrem
 #: src/features/linking/IssueDialog.tsx
 msgid "Close"
 msgstr "Zatvori"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Close as done"
+msgstr ""
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -4064,7 +4081,6 @@ msgstr "Kopirano"
 
 #: src/components/CopyText.tsx
 #: src/features/contact/PersonDevice.tsx
-#: src/features/conversation/details/Device.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Copy"
 msgstr "Kopiraj"
@@ -5029,7 +5045,6 @@ msgstr "gotovo"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/Facts.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -5131,6 +5146,10 @@ msgstr "Skice i događaji na vremenskoj crti ne mogu se ukloniti."
 #: src/features/migrations/text.ts
 msgid "Drafts, never imported"
 msgstr "Skice, nikad uvezene"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
+msgstr ""
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5272,6 +5291,7 @@ msgstr ""
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/status/ComponentRow.tsx
@@ -6241,8 +6261,8 @@ msgid "Go to"
 msgstr "Idi na"
 
 #: src/features/conversation/messages/Timeline.tsx
-msgid "Go to the latest message"
-msgstr "Idi na najnoviju poruku"
+#~ msgid "Go to the latest message"
+#~ msgstr "Idi na najnoviju poruku"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
@@ -7308,7 +7328,7 @@ msgstr "Oznaka za {name}"
 msgid "Label only: its mail comes from All mail, and its conversations get the label."
 msgstr "Samo oznaka: njegova pošta dolazi iz Sve pošte, a njegovi razgovori dobivaju oznaku."
 
-#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/details/Labels.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -8518,6 +8538,7 @@ msgstr "Premjestiti ovu poruku u smeće?"
 msgid "Move through the list"
 msgstr "Kreći se kroz popis"
 
+#: src/features/conversation/details/Product.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -8720,7 +8741,7 @@ msgstr "Novi kontakti izrađeni"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Novi razgovor"
@@ -9374,7 +9395,11 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "Poruka dobrodošlice ni potvrde se ne šalje. Svaka pretplata zadržava privolu koju ste naveli i uvoz iz kojeg je došla."
 
 #: src/features/conversation/details/Settings.tsx
-msgid "Nobody"
+#~ msgid "Nobody"
+#~ msgstr ""
+
+#: src/features/conversation/details/Settings.tsx
+msgid "Nobody assigned"
 msgstr ""
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -9489,6 +9514,10 @@ msgstr "Ništa odabrano: ključ vidi svaki pretinac."
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
+msgstr ""
+
+#: src/features/conversation/details/Labels.tsx
+msgid "None yet"
 msgstr ""
 
 #: src/lib/enums.ts
@@ -9795,6 +9824,10 @@ msgstr ""
 msgid "Nothing to pick from yet."
 msgstr "Za sada nema ničega za odabir."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Nothing to preview"
+msgstr ""
+
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
 msgstr ""
@@ -9821,12 +9854,14 @@ msgid "Notices to subscribers"
 msgstr "Obavijesti pretplatnicima"
 
 #: src/app/MemberItems.tsx
+#: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
 msgstr ""
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
+#: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Notifications"
@@ -10627,6 +10662,7 @@ msgid "Partial outage"
 msgstr "Djelomičan ispad"
 
 #: src/features/conversation/details/Participants.tsx
+#: src/features/conversation/details/People.tsx
 msgid "Participants"
 msgstr "Sudionici"
 
@@ -10846,6 +10882,7 @@ msgstr "Dopuštenje za slanje"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Person.tsx
 msgid "Person"
 msgstr ""
 
@@ -11182,6 +11219,7 @@ msgstr "Priprema"
 
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignChip.tsx
+#: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -11241,6 +11279,7 @@ msgid "pro, team"
 msgstr "pro, tim"
 
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Product.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/overview/ProductTable.tsx
@@ -11974,6 +12013,10 @@ msgstr "Ukloniti ovu bilješku?"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Ukloni Yuvin pristup u Microsoftu"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "removed"
+msgstr ""
+
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Uklonjeno"
@@ -12039,7 +12082,7 @@ msgstr "Preimenuj grupu"
 msgid "Rename the mailbox"
 msgstr "Preimenuj sandučić"
 
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Reopen"
@@ -12528,6 +12571,7 @@ msgstr "Subota"
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/ApiKeyDialogs.tsx
@@ -12996,6 +13040,7 @@ msgid "Send analytics events from your servers"
 msgstr "Šaljite analitičke događaje sa svojih poslužitelja"
 
 #: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 msgid "Send and close"
 msgstr "Pošalji i zatvori"
 
@@ -14266,6 +14311,15 @@ msgstr "Započeto"
 msgid "Started {when}"
 msgstr "Započeto {when}"
 
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation"
+msgstr ""
+
+#. placeholder {0}: sourceText[source]
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation from {0}"
+msgstr ""
+
 #: src/features/migrations/parts.tsx
 msgid "Starting"
 msgstr "Pokretanje"
@@ -14425,6 +14479,7 @@ msgstr "Poddomena nije pronađena"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/settings/rules/text.ts
 msgid "Subject"
 msgstr "Predmet"
@@ -16006,7 +16061,6 @@ msgid "This contact has no e-mail address yet."
 msgstr ""
 
 #: src/features/conversation/ConversationView.tsx
-#: src/features/conversation/details/Settings.tsx
 msgid "This conversation"
 msgstr "Ovaj razgovor"
 
@@ -17368,11 +17422,15 @@ msgid "Waiting for {spoken}"
 msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
-msgid "Waiting for {waited}"
-msgstr "Čeka {waited}"
+#~ msgid "Waiting for {waited}"
+#~ msgstr "Čeka {waited}"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "Waiting for a reply for {waited}"
 msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
@@ -17964,6 +18022,18 @@ msgstr "Napišite poruku…"
 msgid "Written by"
 msgstr ""
 
+#: src/features/conversation/messages/Said.tsx
+msgid "wrote"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote from {from} on {day}"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote on {day}"
+msgstr ""
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
@@ -17976,6 +18046,7 @@ msgstr "Da"
 msgid "Yesterday"
 msgstr "Jučer"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -18006,6 +18077,14 @@ msgstr "Nemate dopuštenje za ovo."
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Još niste u radnom prostoru"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here when someone mentions you or assigns it to you."
+msgstr ""
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified of every reply here because it is assigned to you."
+msgstr ""
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."

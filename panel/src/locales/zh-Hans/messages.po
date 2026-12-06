@@ -258,6 +258,10 @@ msgstr "{count, plural, other {# 个文件夹}}"
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, other {# 个邮箱}}"
 
+#: src/features/conversation/header/Facts.tsx
+msgid "{count, plural, one {# message} other {# messages}}"
+msgstr ""
+
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1716,7 +1720,6 @@ msgstr "添加请求头"
 msgid "Add image"
 msgstr "Add image"
 
-#: src/features/conversation/details/Labels.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
 msgstr "添加标签"
@@ -1793,6 +1796,10 @@ msgstr ""
 
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
+msgstr ""
+
+#: src/features/conversation/messages/Events.tsx
+msgid "added"
 msgstr ""
 
 #: src/features/broadcasts/lists/import/Imports.tsx
@@ -2662,6 +2669,7 @@ msgstr "申请了发送群发邮件的许可"
 msgid "Asked to subscribe"
 msgstr "已请求订阅"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
@@ -2691,6 +2699,10 @@ msgstr "分配给团队"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
 msgstr "分配给我"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "assign yourself"
+msgstr ""
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -3173,6 +3185,7 @@ msgstr "营销活动"
 #: src/features/auth/CreateWorkspace.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 msgid "Cancel"
@@ -3607,6 +3620,10 @@ msgstr "时钟将在 {date} 调整；发送时段仍为当地时间 {start}–{e
 #: src/features/linking/IssueDialog.tsx
 msgid "Close"
 msgstr "关闭"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Close as done"
+msgstr ""
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -4064,7 +4081,6 @@ msgstr "已复制"
 
 #: src/components/CopyText.tsx
 #: src/features/contact/PersonDevice.tsx
-#: src/features/conversation/details/Device.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Copy"
 msgstr "复制"
@@ -5029,7 +5045,6 @@ msgstr "完成"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/Facts.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -5131,6 +5146,10 @@ msgstr "草稿和时间线事件无法移除。"
 #: src/features/migrations/text.ts
 msgid "Drafts, never imported"
 msgstr "草稿,从不导入"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
+msgstr ""
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5272,6 +5291,7 @@ msgstr ""
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/status/ComponentRow.tsx
@@ -6241,8 +6261,8 @@ msgid "Go to"
 msgstr "前往"
 
 #: src/features/conversation/messages/Timeline.tsx
-msgid "Go to the latest message"
-msgstr "转到最新消息"
+#~ msgid "Go to the latest message"
+#~ msgstr "转到最新消息"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
@@ -7308,7 +7328,7 @@ msgstr "{name} 的标签"
 msgid "Label only: its mail comes from All mail, and its conversations get the label."
 msgstr "仅标签:其邮件来自“所有邮件”,其对话会带上该标签。"
 
-#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/details/Labels.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -8518,6 +8538,7 @@ msgstr "将这封邮件移到垃圾箱？"
 msgid "Move through the list"
 msgstr "在列表中移动"
 
+#: src/features/conversation/details/Product.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -8720,7 +8741,7 @@ msgstr "已创建的新联系人"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "新对话"
@@ -9374,7 +9395,11 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "不会发送欢迎或确认邮件。每个订阅都会保留你声明的同意以及它来自的导入。"
 
 #: src/features/conversation/details/Settings.tsx
-msgid "Nobody"
+#~ msgid "Nobody"
+#~ msgstr ""
+
+#: src/features/conversation/details/Settings.tsx
+msgid "Nobody assigned"
 msgstr ""
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -9489,6 +9514,10 @@ msgstr "未选择:该密钥可看到所有收件箱。"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
+msgstr ""
+
+#: src/features/conversation/details/Labels.tsx
+msgid "None yet"
 msgstr ""
 
 #: src/lib/enums.ts
@@ -9795,6 +9824,10 @@ msgstr ""
 msgid "Nothing to pick from yet."
 msgstr "暂时没有可选的内容。"
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Nothing to preview"
+msgstr ""
+
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
 msgstr ""
@@ -9821,12 +9854,14 @@ msgid "Notices to subscribers"
 msgstr "发给订阅者的通知"
 
 #: src/app/MemberItems.tsx
+#: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
 msgstr ""
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
+#: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Notifications"
@@ -10627,6 +10662,7 @@ msgid "Partial outage"
 msgstr "部分中断"
 
 #: src/features/conversation/details/Participants.tsx
+#: src/features/conversation/details/People.tsx
 msgid "Participants"
 msgstr "参与者"
 
@@ -10846,6 +10882,7 @@ msgstr "发送权限"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Person.tsx
 msgid "Person"
 msgstr ""
 
@@ -11182,6 +11219,7 @@ msgstr "准备中"
 
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignChip.tsx
+#: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -11241,6 +11279,7 @@ msgid "pro, team"
 msgstr "pro、team"
 
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Product.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/overview/ProductTable.tsx
@@ -11974,6 +12013,10 @@ msgstr "移除这条备注？"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "在 Microsoft 中移除 Yuva 的访问权限"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "removed"
+msgstr ""
+
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "已移除"
@@ -12039,7 +12082,7 @@ msgstr "重命名分组"
 msgid "Rename the mailbox"
 msgstr "重命名邮箱"
 
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Reopen"
@@ -12528,6 +12571,7 @@ msgstr "星期六"
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/ApiKeyDialogs.tsx
@@ -12996,6 +13040,7 @@ msgid "Send analytics events from your servers"
 msgstr "从你的服务器发送分析事件"
 
 #: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 msgid "Send and close"
 msgstr "发送并关闭"
 
@@ -14266,6 +14311,15 @@ msgstr "已开始"
 msgid "Started {when}"
 msgstr "{when} 开始"
 
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation"
+msgstr ""
+
+#. placeholder {0}: sourceText[source]
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation from {0}"
+msgstr ""
+
 #: src/features/migrations/parts.tsx
 msgid "Starting"
 msgstr "正在开始"
@@ -14425,6 +14479,7 @@ msgstr "未找到子域名"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/settings/rules/text.ts
 msgid "Subject"
 msgstr "主题"
@@ -16006,7 +16061,6 @@ msgid "This contact has no e-mail address yet."
 msgstr ""
 
 #: src/features/conversation/ConversationView.tsx
-#: src/features/conversation/details/Settings.tsx
 msgid "This conversation"
 msgstr "此对话"
 
@@ -17368,11 +17422,15 @@ msgid "Waiting for {spoken}"
 msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
-msgid "Waiting for {waited}"
-msgstr "已等待 {waited}"
+#~ msgid "Waiting for {waited}"
+#~ msgstr "已等待 {waited}"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "Waiting for a reply for {waited}"
 msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
@@ -17964,6 +18022,18 @@ msgstr "写下你的邮件…"
 msgid "Written by"
 msgstr ""
 
+#: src/features/conversation/messages/Said.tsx
+msgid "wrote"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote from {from} on {day}"
+msgstr ""
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote on {day}"
+msgstr ""
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
@@ -17976,6 +18046,7 @@ msgstr "是"
 msgid "Yesterday"
 msgstr "昨天"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -18006,6 +18077,14 @@ msgstr "你无权执行此操作。"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "你还不在任何工作区中"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here when someone mentions you or assigns it to you."
+msgstr ""
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified of every reply here because it is assigned to you."
+msgstr ""
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."

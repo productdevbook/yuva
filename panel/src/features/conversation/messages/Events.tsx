@@ -1,9 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { SparklesIcon } from "lucide-react"
+import {
+  ActivityIcon,
+  ArrowRightLeftIcon,
+  CircleDotIcon,
+  FlagIcon,
+  SparklesIcon,
+  StarIcon,
+  TagIcon,
+  UserRoundIcon,
+  WandSparklesIcon,
+} from "lucide-react"
 import { Fragment, useState } from "react"
 import { Link } from "react-router"
 
-import { Marker, MarkerContent } from "@/components/ui/marker"
 import {
   Trace,
   TraceCollapsible,
@@ -34,8 +43,6 @@ function EventText({ m, ctx }: Props) {
   const me = useSession().membership.member_id
   const e = m.event
   if (!e) return null
-  const labels = (sign: string, ids?: string[]) =>
-    (ids ?? []).map((id) => `${sign}${ctx.labels.find((l) => l.id === id)?.name ?? "?"}`)
   switch (e.type) {
     case "assigned": {
       if (e.assignee_id === me) return e.auto ? t`Assigned to you automatically` : t`Assigned to you`
@@ -49,8 +56,38 @@ function EventText({ m, ctx }: Props) {
       const status = text.statusOf(e.status ?? "open", ctx.feedback ? "feedback" : undefined)
       return <Trans>Status: {status}</Trans>
     }
-    case "labels_changed":
-      return `${t`Labels`}: ${[...labels("+", e.added_labels), ...labels("−", e.removed_labels)].join(", ")}`
+    case "labels_changed": {
+      const pills = (ids: string[] | undefined, gone: boolean) =>
+        (ids ?? []).map((id) => {
+          const l = ctx.labels.find((x) => x.id === id)
+          return (
+            <span
+              key={id}
+              className={`mx-0.5 inline-flex items-center gap-1.5 rounded-full border bg-background px-2 align-middle text-xs leading-5 font-medium text-foreground ${gone ? "line-through opacity-70" : ""}`}
+            >
+              <span aria-hidden className="size-2 rounded-full" style={{ background: l?.color }} />
+              {l?.name ?? "?"}
+            </span>
+          )
+        })
+      if (!e.removed_labels?.length)
+        return (
+          <>
+            {pills(e.added_labels, false)} {t`added`}
+          </>
+        )
+      if (!e.added_labels?.length)
+        return (
+          <>
+            {pills(e.removed_labels, true)} {t`removed`}
+          </>
+        )
+      return (
+        <>
+          {pills(e.added_labels, false)} {t`added`}, {pills(e.removed_labels, true)} {t`removed`}
+        </>
+      )
+    }
     case "rated":
       return e.rating && <RatingMark rating={e.rating} />
     case "broadcast_reply": {
@@ -95,7 +132,46 @@ function Actor({ m, ctx }: Props) {
   if (m.event?.auto || type === "rule_applied" || type === "broadcast_reply") return null
   if (m.author.type === "system" && !m.rule) return null
   const name = m.author.member_id === me && !m.author.via ? t`You` : author
-  return name.trim() ? `${name} · ` : null
+  return name.trim() ? (
+    <>
+      <span className="font-medium text-foreground">{name}</span>{" "}
+    </>
+  ) : null
+}
+
+const ICONS: Record<string, React.ReactNode> = {
+  assigned: <UserRoundIcon />,
+  unassigned: <UserRoundIcon />,
+  status_changed: <CircleDotIcon />,
+  labels_changed: <TagIcon />,
+  rated: <StarIcon />,
+  feedback_progress: <FlagIcon />,
+  macro_applied: <WandSparklesIcon />,
+  moved: <ArrowRightLeftIcon />,
+}
+
+export function EventRow({
+  icon,
+  children,
+  time,
+  ...props
+}: { icon: React.ReactNode; time?: string } & React.ComponentProps<"div">) {
+  return (
+    <div className="flex items-center gap-3 text-sm text-muted-foreground" {...props}>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full border bg-background text-muted-foreground max-sm:size-6 [&_svg]:size-4 max-sm:[&_svg]:size-3.5">
+        {icon}
+      </span>
+      <span className="min-w-0 leading-6">
+        {children}
+        {time && (
+          <>
+            {" · "}
+            <Time iso={time} />
+          </>
+        )}
+      </span>
+    </div>
+  )
 }
 
 function AutomaticLine({ m, ctx }: Props) {
@@ -123,13 +199,10 @@ export function EventLine({ m, ctx }: Props) {
       </Trace>
     )
   return (
-    <Marker>
-      <MarkerContent>
-        <Actor m={m} ctx={ctx} />
-        <EventText m={m} ctx={ctx} />
-      </MarkerContent>
-      <Time iso={m.created_at} />
-    </Marker>
+    <EventRow icon={ICONS[m.event?.type ?? ""] ?? <ActivityIcon />} time={m.created_at}>
+      <Actor m={m} ctx={ctx} />
+      <EventText m={m} ctx={ctx} />
+    </EventRow>
   )
 }
 
@@ -170,12 +243,11 @@ export function EventLines({ items, ctx }: { items: Message[]; ctx: ThreadContex
     )
   return (
     <div className="flex flex-col gap-2">
-      <Marker render={<button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} />}>
-        <MarkerContent className="truncate">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-start">
+        <EventRow icon={<ActivityIcon />} time={items[items.length - 1].created_at}>
           <Summary items={items} ctx={ctx} />
-        </MarkerContent>
-        <Time iso={items[items.length - 1].created_at} />
-      </Marker>
+        </EventRow>
+      </button>
       {open && lines}
     </div>
   )

@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useContact } from "@/features/contact/queries"
 import { useConversationActions } from "@/features/conversation/actions"
 import { Collision } from "@/features/conversation/Collision"
-import { column } from "@/features/conversation/column"
 import { useComposer, type Composer } from "@/features/conversation/composer/handle"
 import { ReplyBar } from "@/features/conversation/composer/ReplyBar"
 import { CurrentContext, type Current } from "@/features/conversation/current"
@@ -69,8 +68,11 @@ function useOpenRequests(thread: ThreadData, { call }: Composer) {
   }, [target, call])
 }
 
-function unanswered(c: Conversation, last?: Message) {
-  return last && c.last_message_at && last.created_at >= c.last_message_at ? last.created_at : undefined
+function unanswered(c: Conversation, shown: Message[]) {
+  if (c.status !== "open") return undefined
+  const said = shown.filter((m) => m.kind === "message" && !m.draft)
+  const answered = said.findLastIndex((m) => m.direction === "out")
+  return said.slice(answered + 1).find((m) => m.direction === "in")?.created_at
 }
 
 function Loaded({
@@ -94,6 +96,7 @@ function Loaded({
   const letters = c.inbox_purpose === "mail" || (c.channel_kind === "email" && c.kind !== "feedback")
   const current: Current = { c, contact, channel, inbox, name, letters, trashed, editable, actions, changes }
   const thread = useThread(c, contact, channel)
+  const { messages } = thread
   const composer = useComposer()
   const find = useFind(thread.shown)
   const colleagues = useColleagues(c, thread.items, !!thread.messages.data, actions, () =>
@@ -138,24 +141,27 @@ function Loaded({
   useOpenRequests(thread, composer)
   return (
     <CurrentContext value={current}>
-      <div ref={box} className="flex min-h-0 min-w-0 flex-1">
-        <section
-          aria-label={name}
-          className="relative flex min-h-0 min-w-0 flex-1 flex-col"
-          data-conversation-id={c.id}
-          {...drop.props}
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 lg:px-6" data-conversation-id={c.id}>
+        <Header
+          back={back}
+          waiting={unanswered(c, thread.shown)}
+          opening={messages.hasNextPage ? undefined : thread.inbound[0]?.body}
+          count={messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length}
+          open={open}
+          onOpen={setOpen}
+          groups={groups}
+          keys={active}
+        />
+        <div
+          ref={box}
+          className={cn(
+            "grid items-start gap-8",
+            panel.inline && panel.open && "grid-cols-[minmax(0,1fr)_16rem] 2xl:grid-cols-[minmax(0,1fr)_18rem]"
+          )}
         >
-          <Header
-            back={back}
-            waiting={unanswered(c, thread.inbound.at(-1))}
-            open={open}
-            onOpen={setOpen}
-            groups={groups}
-            keys={active}
-          />
-          <Notices />
-          {find.open && <FindBar find={find} />}
-          <div className="min-h-0 flex-1">
+          <section aria-label={name} className="relative flex min-w-0 flex-col" {...drop.props}>
+            <Notices />
+            {find.open && <FindBar find={find} />}
             <Timeline
               thread={thread}
               ctx={ctx}
@@ -168,20 +174,20 @@ function Loaded({
               onEdit={edit}
               onCancel={cancelSchedule}
             />
-          </div>
-          {editable && (
-            <footer className={cn(column, "flex shrink-0 flex-col gap-2 pb-4 md:pb-6")}>
-              <Collision colleagues={colleagues} />
-              <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
-            </footer>
-          )}
-          {drop.dragging && (
-            <div className="pointer-events-none absolute inset-0 flex bg-background/90">
-              <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
-            </div>
-          )}
-        </section>
-        <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
+            {editable && (
+              <footer className="mt-6 flex flex-col gap-2 border-t pt-6">
+                <Collision colleagues={colleagues} />
+                <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
+              </footer>
+            )}
+            {drop.dragging && (
+              <div className="pointer-events-none absolute inset-0 flex bg-background/90">
+                <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
+              </div>
+            )}
+          </section>
+          <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
+        </div>
       </div>
       {changes.dialog}
       <Suspense fallback={null}>

@@ -39,7 +39,7 @@ export function Panel({
       </Suspense>
     )
   return (
-    <aside aria-label={t`Details`} className="flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-s p-5">
+    <aside aria-label={t`Details`} className="flex min-w-0 flex-col gap-4">
       {body}
     </aside>
   )

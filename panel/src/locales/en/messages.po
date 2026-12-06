@@ -252,6 +252,10 @@ msgstr "{count, plural, one {# folder} other {# folders}}"
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# mailbox} other {# mailboxes}}"
 
+#: src/features/conversation/header/Facts.tsx
+msgid "{count, plural, one {# message} other {# messages}}"
+msgstr "{count, plural, one {# message} other {# messages}}"
+
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1710,7 +1714,6 @@ msgstr "Add header"
 msgid "Add image"
 msgstr "Add image"
 
-#: src/features/conversation/details/Labels.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
 msgstr "Add label"
@@ -1788,6 +1791,10 @@ msgstr "Add to this product"
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
 msgstr "Add your signature"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "added"
+msgstr "added"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
@@ -2656,6 +2663,7 @@ msgstr "Asked to be allowed to send broadcasts"
 msgid "Asked to subscribe"
 msgstr "Asked to subscribe"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
@@ -2685,6 +2693,10 @@ msgstr "Assign to a team"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
 msgstr "Assign to me"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "assign yourself"
+msgstr "assign yourself"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -3167,6 +3179,7 @@ msgstr "Campaigns"
 #: src/features/auth/CreateWorkspace.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 msgid "Cancel"
@@ -3601,6 +3614,10 @@ msgstr "Clocks change on {date}; the hours stay {start}–{end} local time."
 #: src/features/linking/IssueDialog.tsx
 msgid "Close"
 msgstr "Close"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Close as done"
+msgstr "Close as done"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -4058,7 +4075,6 @@ msgstr "Copied"
 
 #: src/components/CopyText.tsx
 #: src/features/contact/PersonDevice.tsx
-#: src/features/conversation/details/Device.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Copy"
 msgstr "Copy"
@@ -5023,7 +5039,6 @@ msgstr "done"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/Facts.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -5125,6 +5140,10 @@ msgstr "Drafts and timeline events cannot be removed."
 #: src/features/migrations/text.ts
 msgid "Drafts, never imported"
 msgstr "Drafts, never imported"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
+msgstr "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5266,6 +5285,7 @@ msgstr "Earlier thread"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/status/ComponentRow.tsx
@@ -6235,8 +6255,8 @@ msgid "Go to"
 msgstr "Go to"
 
 #: src/features/conversation/messages/Timeline.tsx
-msgid "Go to the latest message"
-msgstr "Go to the latest message"
+#~ msgid "Go to the latest message"
+#~ msgstr "Go to the latest message"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
@@ -7302,7 +7322,7 @@ msgstr "Label for {name}"
 msgid "Label only: its mail comes from All mail, and its conversations get the label."
 msgstr "Label only: its mail comes from All mail, and its conversations get the label."
 
-#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/details/Labels.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -8512,6 +8532,7 @@ msgstr "Move this mail to the Trash?"
 msgid "Move through the list"
 msgstr "Move through the list"
 
+#: src/features/conversation/details/Product.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -8714,7 +8735,7 @@ msgstr "New contacts created"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "New conversation"
@@ -9368,8 +9389,12 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "No welcome or confirmation mail is sent. Every subscription keeps the consent you declared and the import it came from."
 
 #: src/features/conversation/details/Settings.tsx
-msgid "Nobody"
-msgstr "Nobody"
+#~ msgid "Nobody"
+#~ msgstr "Nobody"
+
+#: src/features/conversation/details/Settings.tsx
+msgid "Nobody assigned"
+msgstr "Nobody assigned"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert them any more."
@@ -9484,6 +9509,10 @@ msgstr "None picked: the key sees every inbox."
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
 msgstr "None waiting"
+
+#: src/features/conversation/details/Labels.tsx
+msgid "None yet"
+msgstr "None yet"
 
 #: src/lib/enums.ts
 msgid "Normal"
@@ -9789,6 +9818,10 @@ msgstr "Nothing sent yet."
 msgid "Nothing to pick from yet."
 msgstr "Nothing to pick from yet."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Nothing to preview"
+msgstr "Nothing to preview"
+
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
 msgstr "Nothing unread"
@@ -9815,12 +9848,14 @@ msgid "Notices to subscribers"
 msgstr "Notices to subscribers"
 
 #: src/app/MemberItems.tsx
+#: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
 msgstr "Notification settings"
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
+#: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Notifications"
@@ -10621,6 +10656,7 @@ msgid "Partial outage"
 msgstr "Partial outage"
 
 #: src/features/conversation/details/Participants.tsx
+#: src/features/conversation/details/People.tsx
 msgid "Participants"
 msgstr "Participants"
 
@@ -10840,6 +10876,7 @@ msgstr "Permission to send"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Person.tsx
 msgid "Person"
 msgstr "Person"
 
@@ -11176,6 +11213,7 @@ msgstr "Preparing"
 
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignChip.tsx
+#: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -11235,6 +11273,7 @@ msgid "pro, team"
 msgstr "pro, team"
 
 #: src/features/contact/PeopleTable.tsx
+#: src/features/conversation/details/Product.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/overview/ProductTable.tsx
@@ -11968,6 +12007,10 @@ msgstr "Remove this note?"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Remove Yuva's access in Microsoft"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "removed"
+msgstr "removed"
+
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Removed"
@@ -12033,7 +12076,7 @@ msgstr "Rename group"
 msgid "Rename the mailbox"
 msgstr "Rename the mailbox"
 
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Reopen"
@@ -12522,6 +12565,7 @@ msgstr "Saturday"
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/ApiKeyDialogs.tsx
@@ -12990,6 +13034,7 @@ msgid "Send analytics events from your servers"
 msgstr "Send analytics events from your servers"
 
 #: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 msgid "Send and close"
 msgstr "Send and close"
 
@@ -14260,6 +14305,15 @@ msgstr "Started"
 msgid "Started {when}"
 msgstr "Started {when}"
 
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation"
+msgstr "started the conversation"
+
+#. placeholder {0}: sourceText[source]
+#: src/features/conversation/messages/Timeline.tsx
+msgid "started the conversation from {0}"
+msgstr "started the conversation from {0}"
+
 #: src/features/migrations/parts.tsx
 msgid "Starting"
 msgstr "Starting"
@@ -14419,6 +14473,7 @@ msgstr "Subdomain not found"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/header/Header.tsx
 #: src/features/settings/rules/text.ts
 msgid "Subject"
 msgstr "Subject"
@@ -16000,7 +16055,6 @@ msgid "This contact has no e-mail address yet."
 msgstr "This contact has no e-mail address yet."
 
 #: src/features/conversation/ConversationView.tsx
-#: src/features/conversation/details/Settings.tsx
 msgid "This conversation"
 msgstr "This conversation"
 
@@ -17362,12 +17416,16 @@ msgid "Waiting for {spoken}"
 msgstr "Waiting for {spoken}"
 
 #: src/features/conversation/header/Facts.tsx
-msgid "Waiting for {waited}"
-msgstr "Waiting for {waited}"
+#~ msgid "Waiting for {waited}"
+#~ msgstr "Waiting for {waited}"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
 msgstr "Waiting for a reply"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "Waiting for a reply for {waited}"
+msgstr "Waiting for a reply for {waited}"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17958,6 +18016,18 @@ msgstr "Write your mail…"
 msgid "Written by"
 msgstr "Written by"
 
+#: src/features/conversation/messages/Said.tsx
+msgid "wrote"
+msgstr "wrote"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote from {from} on {day}"
+msgstr "wrote from {from} on {day}"
+
+#: src/features/conversation/header/Facts.tsx
+msgid "wrote on {day}"
+msgstr "wrote on {day}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
@@ -17970,6 +18040,7 @@ msgstr "Yes"
 msgid "Yesterday"
 msgstr "Yesterday"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -18000,6 +18071,14 @@ msgstr "You are not allowed to do this."
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "You are not in a workspace yet"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here when someone mentions you or assigns it to you."
+msgstr "You are notified here when someone mentions you or assigns it to you."
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified of every reply here because it is assigned to you."
+msgstr "You are notified of every reply here because it is assigned to you."
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."

@@ -4,12 +4,12 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Badge } from "@/components/ui/badge"
-import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContactEntries } from "@/features/contact/entries"
 import { useClearUndeliverable, useContact, useContactPresence } from "@/features/contact/queries"
 import { useCurrent } from "@/features/conversation/current"
+import { Section } from "@/features/conversation/details/Section"
 import { liveFacts } from "@/features/conversation/details/live"
 import type { Contact } from "@/lib/api"
 import { formatRelative, useLanguageName } from "@/lib/format"
@@ -91,18 +91,19 @@ function Seen({ id }: { id: string }) {
 }
 
 function Loaded({ contact }: { contact: Contact }) {
+  const { t } = useLingui()
   const { name } = useCurrent()
   const rows = useRows(contact)
   return (
-    <section className="flex flex-col gap-6 text-sm">
-      <div className="flex items-center gap-3">
-        <PersonAvatar name={name} size="lg" />
+    <Section title={<Trans>Person</Trans>} edit={{ label: t`Open in People`, to: `/contacts/${contact.id}` }}>
+      <div className="flex items-start gap-2.5">
+        <PersonAvatar name={name} size="sm" />
         <div className="flex min-w-0 flex-1 flex-col">
-          <h2 className="truncate text-base font-medium" dir="auto">
+          <span className="truncate font-medium" dir="auto">
             {name}
-          </h2>
-          <Seen id={contact.id} />
+          </span>
           <Addresses contact={contact} name={name} />
+          <Seen id={contact.id} />
         </div>
       </div>
       {contact.blocked && (
@@ -111,15 +112,7 @@ function Loaded({ contact }: { contact: Contact }) {
         </Badge>
       )}
       {rows.length > 0 && <Facts end rows={rows} />}
-      <div className="flex flex-wrap gap-2">
-        <LinkButton variant="outline" size="sm" to={`/contacts/${contact.id}`}>
-          <Trans>Open in People</Trans>
-        </LinkButton>
-        <LinkButton variant="outline" size="sm" to={`/inbox?new=conversation&contact=${contact.id}`}>
-          <Trans>New conversation</Trans>
-        </LinkButton>
-      </div>
-    </section>
+    </Section>
   )
 }
 

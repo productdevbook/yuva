@@ -10,14 +10,18 @@ import { Links } from "@/features/conversation/details/Links"
 import { Media } from "@/features/conversation/details/Media"
 import { Notes } from "@/features/conversation/details/Notes"
 import { Participants } from "@/features/conversation/details/Participants"
+import { People } from "@/features/conversation/details/People"
 import { Person } from "@/features/conversation/details/Person"
-import { Settings } from "@/features/conversation/details/Settings"
+import { Notifications } from "@/features/conversation/details/Notifications"
+import { Product } from "@/features/conversation/details/Product"
+import { Assignee, Priority } from "@/features/conversation/details/Settings"
 import { Sla } from "@/features/conversation/details/Sla"
 import type { Open } from "@/features/conversation/open"
 import { currentRating, RatingMark } from "@/features/conversation/rating"
 import type { Message } from "@/lib/api"
 import { formatDateTime } from "@/lib/format"
 import { sourceOf, useSourceText } from "@/lib/source"
+import { useInboxes } from "@/lib/workspace"
 
 function Origin() {
   const { t, i18n } = useLingui()
@@ -40,20 +44,24 @@ function Origin() {
 
 export function Details({ messages, onOpen }: { messages: Message[]; onOpen: (open: Open) => void }) {
   const { c, editable, letters } = useCurrent()
+  const movable = useInboxes().data?.some((i) => i.id !== c.inbox_id && i.purpose === c.inbox_purpose)
   return (
     <>
-      <Person />
+      <Assignee onOpen={onOpen} />
       <Labels onOpen={onOpen} />
+      <Product onMove={editable && movable ? () => onOpen("move") : undefined} />
+      <Priority onOpen={onOpen} />
+      <Person />
+      <Device />
       <Earlier />
-      {editable && <Settings onOpen={onOpen} />}
+      <Notes />
+      {c.channel_kind === "email" && editable ? <Participants /> : <People messages={messages} />}
       {editable && <Fields />}
       <Sla />
       <Links />
       {letters && <Contents messages={messages} />}
-      {c.channel_kind === "email" && editable && <Participants />}
-      <Notes />
-      <Device />
       <Media messages={messages} />
+      <Notifications />
       <Origin />
     </>
   )

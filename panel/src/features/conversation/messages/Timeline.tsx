@@ -1,23 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowDownIcon } from "lucide-react"
+import { MessageSquareIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-  useMessageScroller,
-} from "@/components/ui/message-scroller"
 import { Skeleton } from "@/components/ui/skeleton"
 import { firstName } from "@/features/conversation/actions"
-import { column } from "@/features/conversation/column"
 import { useCurrent } from "@/features/conversation/current"
 import type { ThreadContext } from "@/features/conversation/messages/context"
+import { EventRow } from "@/features/conversation/messages/Events"
 import { FallbackLine, type ChatFallback } from "@/features/conversation/messages/fallback"
 import { ContactTyping, Sending } from "@/features/conversation/messages/lines"
 import { TimelineRow } from "@/features/conversation/messages/Row"
@@ -28,33 +19,24 @@ import type { ThreadData } from "@/features/conversation/useThread"
 import { useLatest } from "@/hooks/use-latest"
 import type { Message } from "@/lib/api"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
+import { sourceOf, useSourceText } from "@/lib/source"
 
 const PlannedDraft = lazy(() =>
   import("@/features/conversation/messages/PlannedDraft").then((m) => ({ default: m.PlannedDraft }))
 )
 
-function Older({
-  root,
-  loading,
-  onLoad,
-}: {
-  root: React.RefObject<HTMLDivElement | null>
-  loading: boolean
-  onLoad: () => void
-}) {
+function Older({ loading, onLoad }: { loading: boolean; onLoad: () => void }) {
   const self = useRef<HTMLDivElement>(null)
   const load = useLatest(onLoad)
   useEffect(() => {
     const el = self.current
     if (!el || loading || typeof IntersectionObserver === "undefined") return
     const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load.current(), {
-      root: root.current,
       rootMargin: "240px 0px 0px 0px",
     })
     io.observe(el)
     return () => io.disconnect()
-  }, [root, loading, load])
+  }, [loading, load])
   return (
     <div ref={self} className="flex justify-center py-2">
       <Button variant="ghost" size="sm" onClick={onLoad} disabled={loading}>
@@ -64,34 +46,44 @@ function Older({
   )
 }
 
+function scrollToMessage(id: string, behavior: ScrollBehavior = "auto") {
+  document.querySelector(`[data-row-key="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center", behavior })
+}
+
+function scrollToEnd() {
+  const page = document.scrollingElement ?? document.documentElement
+  page.scrollTo({ top: page.scrollHeight })
+}
+
 function useScrolling(thread: ThreadData, queued: number, current?: string) {
   const me = useSession().membership.member_id
-  const { scrollToEnd, scrollToMessage } = useMessageScroller()
   const { shown, focusId } = thread
   const [flashed, setFlashed] = useState<string>()
   const found = !!focusId && shown.some((m) => m.id === focusId)
   useEffect(() => {
     if (!focusId || !found) return
-    scrollToMessage(focusId, { align: "center" })
+    scrollToMessage(focusId)
     const timer = window.setTimeout(() => setFlashed(focusId), 2400)
     return () => window.clearTimeout(timer)
-  }, [focusId, found, scrollToMessage])
+  }, [focusId, found])
   const last = shown.at(-1)
   const lastMine = !!last && (last.sent_by ?? last.author).member_id === me
   const opened = useRef(false)
   useEffect(() => {
-    if (opened.current && (lastMine || queued > 0)) scrollToEnd()
-    if (last?.id) opened.current = true
-  }, [last?.id, lastMine, queued, scrollToEnd])
+    if (!last?.id) return
+    if (!opened.current) {
+      opened.current = true
+      if (!focusId) requestAnimationFrame(scrollToEnd)
+    } else if (lastMine || queued > 0) scrollToEnd()
+  }, [last?.id, lastMine, queued, focusId])
   useEffect(() => {
-    if (current) scrollToMessage(current, { align: "center", behavior: "smooth" })
-  }, [current, scrollToMessage])
+    if (current) scrollToMessage(current, "smooth")
+  }, [current])
   return found && flashed !== focusId ? focusId : undefined
 }
 
 function spacing(row: Row) {
-  if (row.kind !== "message") return "py-3"
-  return row.first ? "pt-5" : "pt-2"
+  return row.kind === "message" ? "pt-4" : "pt-3"
 }
 
 type Props = {
@@ -120,8 +112,9 @@ function Messages({
   onCancel,
 }: Props) {
   const { t } = useLingui()
-  const { c, name, letters } = useCurrent()
-  const viewport = useRef<HTMLDivElement>(null)
+  const { c, name, letters, channel } = useCurrent()
+  const sourceText = useSourceText()
+  const source = sourceOf(c, channel)
   const { shown, planned, messages, focusId } = thread
   const current = base.find?.current
   const queued = usePendingReplies(c.id)
@@ -157,79 +150,74 @@ function Messages({
     ctx.onRemove?.(m)
   }
   return (
-    <MessageScroller>
-      <MessageScrollerViewport ref={viewport} aria-label={t`Messages`}>
-        <MessageScrollerContent className={cn(column, "gap-0 py-6")}>
-          {messages.hasNextPage && (
-            <Older root={viewport} loading={messages.isFetchingNextPage} onLoad={() => void messages.fetchNextPage()} />
-          )}
-          {messages.isPending && (
-            <div className="flex flex-col gap-4">
-              <Skeleton className="h-16 w-2/3" />
-              <Skeleton className="ms-auto h-16 w-2/3" />
-            </div>
-          )}
-          <ErrorAlert error={messages.error} onRetry={() => void messages.refetch()} />
-          {rows.map((r) => (
-            <MessageScrollerItem
-              key={r.key}
-              messageId={r.key}
-              className={spacing(r)}
-              onKeyDown={r.kind === "message" ? onDelete(r.m) : undefined}
-            >
-              <TimelineRow
-                row={r}
-                ctx={ctx}
-                stack={stack}
-                subjects={subjects}
-                latest={latest}
-                feedbackId={feedbackId}
-                onAllOpen={onAllOpen}
-              />
-            </MessageScrollerItem>
-          ))}
-          {planned.map((m) => (
-            <MessageScrollerItem key={m.id} messageId={m.id} className="pt-4">
-              <Suspense fallback={null}>
-                {" "}
-                <PlannedDraft
-                  m={m}
-                  timing={timing === m.id}
-                  onTiming={(open) => onTiming(open ? m.id : null)}
-                  onEdit={() => onEdit(m)}
-                  onCancel={() => onCancel(m)}
-                />
-              </Suspense>
-            </MessageScrollerItem>
-          ))}
-          {sending.map((p) => (
-            <MessageScrollerItem key={p.key} messageId={p.key} className="pt-4">
-              <Sending p={p} />
-            </MessageScrollerItem>
-          ))}
-          {fallback && (
-            <div className="pt-4">
-              <FallbackLine name={name} fallback={fallback} />
-            </div>
-          )}
-          {contactTyping && (
-            <div className="pt-4">
-              <ContactTyping name={firstName(name)} />
-            </div>
-          )}
-        </MessageScrollerContent>
-      </MessageScrollerViewport>
-      <MessageScrollerButton aria-label={t`Go to the latest message`}>
-        <ArrowDownIcon />
-      </MessageScrollerButton>
-    </MessageScroller>
+    <div role="log" aria-label={t`Messages`} className="flex flex-col">
+      {messages.hasNextPage && (
+        <Older loading={messages.isFetchingNextPage} onLoad={() => void messages.fetchNextPage()} />
+      )}
+      {messages.isPending && (
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-16 w-2/3" />
+          <Skeleton className="ms-auto h-16 w-2/3" />
+        </div>
+      )}
+      <ErrorAlert error={messages.error} onRetry={() => void messages.refetch()} />
+      {!messages.hasNextPage && shown[0]?.direction === "in" && (
+        <EventRow icon={<MessageSquareIcon />} time={shown[0].created_at}>
+          <span className="font-medium text-foreground">{name}</span>{" "}
+          {source ? t`started the conversation from ${sourceText[source]}` : t`started the conversation`}
+        </EventRow>
+      )}
+      {rows.map((r) => (
+        <div
+          key={r.key}
+          data-row-key={r.key}
+          className={spacing(r)}
+          onKeyDown={r.kind === "message" ? onDelete(r.m) : undefined}
+        >
+          <TimelineRow
+            row={r}
+            ctx={ctx}
+            stack={stack}
+            subjects={subjects}
+            latest={latest}
+            feedbackId={feedbackId}
+            onAllOpen={onAllOpen}
+          />
+        </div>
+      ))}
+      {planned.map((m) => (
+        <div key={m.id} data-row-key={m.id} className="pt-4">
+          <Suspense fallback={null}>
+            {" "}
+            <PlannedDraft
+              m={m}
+              timing={timing === m.id}
+              onTiming={(open) => onTiming(open ? m.id : null)}
+              onEdit={() => onEdit(m)}
+              onCancel={() => onCancel(m)}
+            />
+          </Suspense>
+        </div>
+      ))}
+      {sending.map((p) => (
+        <div key={p.key} data-row-key={p.key} className="pt-4">
+          <Sending p={p} />
+        </div>
+      ))}
+      {fallback && (
+        <div className="pt-4">
+          <FallbackLine name={name} fallback={fallback} />
+        </div>
+      )}
+      {contactTyping && (
+        <div className="pt-4">
+          <ContactTyping name={firstName(name)} />
+        </div>
+      )}
+    </div>
   )
 }
 
 export function Timeline(props: Props) {
-  return (
-    <MessageScrollerProvider autoScroll defaultScrollPosition="end" scrollPreviousItemPeek={0}>
-      <Messages {...props} />
-    </MessageScrollerProvider>
-  )
+  return <Messages {...props} />
 }

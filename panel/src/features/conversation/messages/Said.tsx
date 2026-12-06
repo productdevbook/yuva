@@ -81,11 +81,20 @@ export function Said({
       >
         <div className={cn("flex min-w-0 items-center gap-2 border-b px-4 py-1.5", HEAD[tint])}>
           {who && <span className="truncate font-medium">{who}</span>}
-          {time && <span className="shrink-0 text-muted-foreground">{time}</span>}
+          {time && (
+            <span className="shrink-0 text-muted-foreground">
+              <Trans>wrote</Trans> · {time}
+            </span>
+          )}
           {label && <span className="min-w-0 truncate text-xs">{label}</span>}
           <span className="ms-auto flex shrink-0 items-center gap-1">
             {(tint === "customer" || tint === "team") && (
-              <span className="rounded-full border px-2 text-xs leading-5 text-muted-foreground">
+              <span
+                className={cn(
+                  "rounded-full border px-2 text-xs leading-5",
+                  team ? "border-primary/25 text-primary" : "text-muted-foreground"
+                )}
+              >
                 {team ? <Trans>Team</Trans> : <Trans>Customer</Trans>}
               </span>
             )}

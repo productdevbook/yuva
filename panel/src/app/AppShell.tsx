@@ -39,7 +39,7 @@ export function AppShell() {
   const inboxLink = useInboxLink()
   const path = useLocation().pathname
   const inInbox = /^\/inbox(\/|$)/.test(path)
-  const pane = /^\/inbox\/[^/]+/.test(path) || /^\/broadcasts\/designs\/[^/]+$/.test(path)
+  const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path)
   const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
   useRealtime(workspaceId, membership.member_id)
   useRegisterPushOnStart()

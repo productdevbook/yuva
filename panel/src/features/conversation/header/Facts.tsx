@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Plural, useLingui } from "@lingui/react/macro"
 import { ClockIcon } from "lucide-react"
 
 import { SlaBadge } from "@/components/SlaBadge"
@@ -28,7 +28,7 @@ function useStateText() {
   return ""
 }
 
-export function Facts({ titled, waiting }: { titled: boolean; waiting?: string }) {
+export function Facts({ waiting, count }: { waiting?: string; count?: number }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const { c, channel, name, inbox, trashed } = useCurrent()
@@ -45,10 +45,10 @@ export function Facts({ titled, waiting }: { titled: boolean; waiting?: string }
   const seconds = waiting ? (now - Date.parse(waiting)) / 1000 : 0
   const waited = !state && c.status === "open" && seconds >= 60 ? formatWait(seconds, i18n.locale) : ""
   const source = sourceOf(c, channel)
-  const place = [several && inbox?.name, source && sourceText[source]].filter(Boolean).join(", ")
-  const person = [titled && name, online && t`Online now`].filter(Boolean).join(" · ")
+  const from = [several && inbox?.name, source && sourceText[source]].filter(Boolean).join(", ")
+  const day = new Intl.DateTimeFormat(i18n.locale, { day: "numeric", month: "short" }).format(new Date(c.created_at))
   const facts = [
-    place,
+    online && t`Online now`,
     assigned && t`With ${assigned}`,
     state,
     (c.priority === "urgent" || c.priority === "high") && text.priority[c.priority],
@@ -65,19 +65,26 @@ export function Facts({ titled, waiting }: { titled: boolean; waiting?: string }
   }[c.status]
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2.5 leading-6 font-medium text-foreground">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2.5 leading-7 font-medium text-foreground">
         <span aria-hidden className={`size-2 rounded-full ${status[1]}`} />
         {status[0]}
       </span>
       {waited && (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-late/30 bg-late/5 px-2.5 leading-6 font-medium text-late">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-late/30 bg-late/10 px-2.5 leading-7 font-medium text-late">
           <ClockIcon aria-hidden className="size-3.5" />
-          {t`Waiting for ${waited}`}
+          {t`Waiting for a reply for ${waited}`}
         </span>
       )}
-      <span className="min-w-0 truncate">
-        {person && <span className="xl:hidden">{`${person} · `}</span>}
-        {facts.join(" · ")}
+      <span className="min-w-0">
+        <span className="font-medium text-foreground">{name}</span>{" "}
+        {from ? t`wrote from ${from} on ${day}` : t`wrote on ${day}`}
+        {count !== undefined && count > 0 && (
+          <>
+            {" · "}
+            <Plural value={count} one="# message" other="# messages" />
+          </>
+        )}
+        {facts.length > 0 && ` · ${facts.join(" · ")}`}
       </span>
       {!trashed && c.sla && <SlaBadge sla={c.sla} />}
     </div>

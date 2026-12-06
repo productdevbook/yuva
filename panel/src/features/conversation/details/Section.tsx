@@ -1,19 +1,50 @@
+import { SettingsIcon } from "lucide-react"
+import { Link } from "react-router"
+
+import { cn } from "@/lib/utils"
+
+type Edit = { label: string; icon?: React.ReactNode } & ({ onClick: () => void } | { to: string })
+
+function EditButton({ edit }: { edit: Edit }) {
+  const className =
+    "-me-1 grid size-6 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5"
+  const icon = edit.icon ?? <SettingsIcon />
+  if ("to" in edit)
+    return (
+      <Link to={edit.to} aria-label={edit.label} title={edit.label} className={className}>
+        {icon}
+      </Link>
+    )
+  return (
+    <button type="button" onClick={edit.onClick} aria-label={edit.label} title={edit.label} className={className}>
+      {icon}
+    </button>
+  )
+}
+
 export function Section({
   title,
   part,
+  edit,
+  className,
   children,
 }: {
   title: React.ReactNode
   part?: string
+  edit?: Edit
+  className?: string
   children: React.ReactNode
 }) {
   return (
     <section
       data-part={part}
       tabIndex={part ? -1 : undefined}
-      className="flex flex-col gap-2 border-t pt-4 text-sm outline-none first:border-t-0 first:pt-0"
+      className={cn("flex flex-col gap-2 border-t pt-4 text-sm outline-none first:border-t-0 first:pt-0", className)}
     >
-      <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
+      <div className="flex min-h-6 items-center justify-between gap-2">
+        <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
+        {edit && <EditButton edit={edit} />}
+      </div>
       {children}
     </section>
   )
