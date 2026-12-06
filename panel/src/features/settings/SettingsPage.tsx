@@ -58,6 +58,7 @@ export function SettingsPage({
   actions,
   meta,
   nav,
+  side,
   list,
   children,
 }: {
@@ -67,6 +68,7 @@ export function SettingsPage({
   actions?: React.ReactNode
   meta?: React.ReactNode
   nav?: React.ReactNode
+  side?: React.ReactNode
   list?: boolean
   children: React.ReactNode
 }) {
@@ -80,6 +82,18 @@ export function SettingsPage({
   if (!area) return <Navigate to="/settings/profile" replace />
   const name = area.parts.find((p) => p.key === part)?.label
   const body = <div className={cn("flex w-full min-w-0 flex-col gap-8", !list && "max-w-[640px]")}>{children}</div>
+  if (back && side)
+    return (
+      <Page
+        title={title ?? t`Settings`}
+        heading={title}
+        actions={actions}
+        tabs={side}
+        back={<BackButton onClick={leave}>{back.label}</BackButton>}
+      >
+        {body}
+      </Page>
+    )
   if (back)
     return (
       <Page
@@ -104,7 +118,7 @@ export function SettingsPage({
       </Page>
     )
   return (
-    <Page title={title ?? name} actions={actions} tabs={<SettingsNav part={part} />}>
+    <Page title={title ?? name} heading={title ?? name} actions={actions} tabs={<SettingsNav part={part} />}>
       {body}
     </Page>
   )

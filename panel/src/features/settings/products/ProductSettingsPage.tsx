@@ -1,21 +1,30 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import {
+  ClockIcon,
+  CodeIcon,
+  MessageSquareIcon,
+  RadioIcon,
+  SendIcon,
+  SettingsIcon,
+  UserRoundCheckIcon,
+  UsersIcon,
+} from "lucide-react"
 import { useState } from "react"
-import { useParams } from "react-router"
+import { useLocation, useParams } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
+import { SideNav } from "@/components/SideNav"
 import { SaveForm } from "@/components/SaveForm"
 import { AssignmentFields } from "@/features/settings/AssignmentFields"
-import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
-import { ChatTab } from "@/features/settings/products/ChatTab"
+import { ChatTab, GeneralTab } from "@/features/settings/products/ChatTab"
 import { Delegates } from "@/features/settings/products/Delegates"
-import { DeveloperParts } from "@/features/settings/products/DeveloperTab"
+import { DangerZone, DeveloperParts } from "@/features/settings/products/DeveloperTab"
 import { changes, draftOf, problems } from "@/features/settings/products/draft"
 import { HoursTab } from "@/features/settings/products/HoursTab"
 import { useInbox, useSaveInbox } from "@/features/settings/products/inboxQueries"
 import { LockedMailbox } from "@/features/settings/products/LockedMailbox"
-import { PageTabs } from "@/features/settings/products/PageTabs"
 import { ProductChannels } from "@/features/settings/products/ProductChannels"
 import { ProductMembers } from "@/features/settings/products/ProductMembers"
 import { SenderTab, SesTenant } from "@/features/settings/products/SenderTab"
@@ -27,7 +36,18 @@ import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
 
-const TABS = ["channels", "chat", "hours", "members", "delegates", "mail", "developer"] as const
+const TABS = ["general", "channels", "chat", "hours", "members", "delegates", "mail", "developer"] as const
+
+const ICONS = {
+  general: SettingsIcon,
+  channels: RadioIcon,
+  chat: MessageSquareIcon,
+  hours: ClockIcon,
+  members: UsersIcon,
+  delegates: UserRoundCheckIcon,
+  mail: SendIcon,
+  developer: CodeIcon,
+}
 
 type Tab = (typeof TABS)[number]
 
@@ -45,18 +65,28 @@ function Editor({ inbox }: { inbox: Inbox }) {
   const canManage = managesInbox(inbox, manager)
   const personal = !!inbox.mailbox
   const back = useBack(inbox)
-  const { params, set: go } = useAddress()
+  const { params } = useAddress()
+  const { pathname } = useLocation()
   const [d, setD] = useState(() => draftOf(inbox))
   const save = useSaveInbox(inbox)
   const body = changes(inbox, d)
   const tabs = TABS.filter((x) =>
-    x === "members" ? !personal : x === "delegates" ? personal : x === "developer" ? canManage : true
+    x === "members"
+      ? !personal
+      : x === "delegates"
+        ? personal
+        : x === "developer"
+          ? canManage
+          : x === "chat"
+            ? d.purpose !== "mail"
+            : true
   )
   const asked = params.get("tab") as Tab | null
-  const tab = asked && tabs.includes(asked) ? asked : "channels"
+  const tab = asked && tabs.includes(asked) ? asked : "general"
   const label: Record<Tab, string> = {
+    general: t({ message: "General", context: "inbox settings tab" }),
     channels: t`Channels`,
-    chat: d.purpose === "mail" ? t({ message: "General", context: "inbox settings tab" }) : t`Chat`,
+    chat: t`Chat`,
     hours: t`Hours`,
     members: t`Members`,
     delegates: t`Delegates`,
@@ -74,6 +104,7 @@ function Editor({ inbox }: { inbox: Inbox }) {
   }
   const bad = problems(d)
   const fields = {
+    general: <GeneralTab {...form} />,
     channels: null,
     delegates: null,
     chat: <ChatTab {...form} />,
@@ -89,31 +120,34 @@ function Editor({ inbox }: { inbox: Inbox }) {
       />
     ),
     mail: <SenderTab {...form} />,
-    developer: (
-      <TextField
-        id="inbox-slug"
-        label={<Trans>Slug</Trans>}
-        hint={<Trans>Used in addresses and the widget</Trans>}
-        error={bad.slug && <Trans>Use lowercase letters, digits and single dashes.</Trans>}
-        maxLength={64}
-        value={d.slug}
-        onChange={(slug) => form.set({ slug })}
-      />
-    ),
+    developer: null,
   }[tab]
   const changed = canManage && Object.keys(body).length > 0
   return (
     <SettingsPage
       part="products"
       back={back}
-      title={inbox.name}
+      title={label[tab]}
       list={tab === "channels"}
-      nav={
-        <PageTabs
+      side={
+        <SideNav
           label={inbox.name}
-          value={tab}
-          tabs={tabs.map((x) => [x, label[x]] as const)}
-          onChange={(x) => go({ tab: x === "channels" ? "" : x })}
+          current={tab}
+          sticky={false}
+          groups={[
+            {
+              label: inbox.name,
+              items: tabs.map((x) => {
+                const Icon = ICONS[x]
+                return {
+                  key: x,
+                  to: x === "general" ? pathname : `${pathname}?tab=${x}`,
+                  label: label[x],
+                  icon: <Icon />,
+                }
+              }),
+            },
+          ]}
         />
       }
       actions={
@@ -147,6 +181,7 @@ function Editor({ inbox }: { inbox: Inbox }) {
         </SaveForm>
       )}
       {tab === "mail" && <SesTenant inbox={inbox} />}
+      {tab === "general" && <DangerZone inbox={inbox} />}
       {tab === "developer" && <DeveloperParts inbox={inbox} />}
     </SettingsPage>
   )

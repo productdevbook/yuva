@@ -4430,6 +4430,10 @@ msgstr "Дневной лимит"
 msgid "Daily limit reached · continues at {limit} {city} time"
 msgstr ""
 
+#: src/features/settings/products/DeveloperTab.tsx
+msgid "Danger zone"
+msgstr ""
+
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -13464,11 +13468,9 @@ msgstr "Настройка арендатора Amazon SES для ящика…"
 msgid "Setting up the tenant…"
 msgstr "Настройка арендатора…"
 
-#: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -14035,7 +14037,7 @@ msgstr "Slack refused the request or did not answer. Try again in a moment."
 msgid "Slack sent a 6-digit code to {who} as a direct message."
 msgstr "Slack sent a 6-digit code to {who} as a direct message."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Slug"
 msgstr "Слаг"
 
@@ -14663,7 +14665,6 @@ msgid "TCP check"
 msgstr "TCP-проверка"
 
 #: src/app/places.ts
-#: src/app/WorkspaceItems.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -17167,7 +17168,7 @@ msgstr "Используйте буквы, цифры, - и _, не более 6
 
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use lowercase letters, digits and single dashes."
 msgstr "Используйте строчные буквы, цифры и одиночные дефисы."
 
@@ -17219,7 +17220,7 @@ msgstr "Используйте пароль GMX или пароль прилож
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "Используется для диалогов, переданных этой команде без участника. Учитываются только участники команды."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Used in addresses and the widget"
 msgstr "Используется в адресах и виджете"
 

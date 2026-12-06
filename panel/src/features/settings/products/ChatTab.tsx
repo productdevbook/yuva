@@ -124,13 +124,9 @@ function ChatPreview({ d }: { d: ProductDraft }) {
   )
 }
 
-export function ChatTab({ d, set, inbox, locked }: TabProps) {
+export function GeneralTab({ d, set, inbox, locked }: TabProps) {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const promise = usePromiseText()
-  const mail = d.purpose === "mail"
-  const promises =
-    d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
   return (
     <>
       {!inbox.mailbox && <PurposeField value={d.purpose} disabled={locked} onChange={(purpose) => set({ purpose })} />}
@@ -143,9 +139,19 @@ export function ChatTab({ d, set, inbox, locked }: TabProps) {
         value={d.name}
         onChange={(name) => set({ name })}
       />
-      {mail && (
+      {d.purpose === "mail" && (
         <ProductChoice name={d.name} value={d.product} disabled={!canManage} onChange={(product) => set({ product })} />
       )}
+      <TextField
+        id="inbox-slug"
+        label={<Trans>Slug</Trans>}
+        hint={<Trans>Used in addresses and the widget</Trans>}
+        error={problems(d).slug && <Trans>Use lowercase letters, digits and single dashes.</Trans>}
+        maxLength={64}
+        disabled={locked}
+        value={d.slug}
+        onChange={(slug) => set({ slug })}
+      />
       <FieldRow id="inbox-language" label={<Trans>Language</Trans>} hint={<Trans>For automatic messages</Trans>}>
         <LanguagePicker
           id="inbox-language"
@@ -161,50 +167,57 @@ export function ChatTab({ d, set, inbox, locked }: TabProps) {
         value={d.color}
         onChange={(color) => set({ color })}
       />
-      {!mail && (
-        <>
-          <AreaField
-            id="inbox-greeting"
-            label={<Trans>Greeting</Trans>}
-            rows={3}
-            maxLength={500}
-            disabled={locked}
-            placeholder={t`Hi! Ask us anything.`}
-            value={d.greeting}
-            onChange={(greeting) => set({ greeting })}
-          />
-          <ModeField value={d.mode} disabled={locked} onChange={(mode) => set({ mode })} />
-          <PickField
-            id="inbox-promise"
-            label={<Trans>Reply time</Trans>}
-            disabled={locked}
-            value={d.promise ? String(d.promise) : "none"}
-            options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
-            onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
-          />
-          <ChatPreview d={d} />
-          <SwitchField
-            id="inbox-rating"
-            label={<Trans>Ask for a rating after closing</Trans>}
-            hint={
-              <Trans>
-                The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail
-                with two links; chat and app contacts are asked in the widget or app.
-              </Trans>
-            }
-            disabled={locked}
-            checked={d.rating}
-            onChange={(rating) => set({ rating })}
-          />
-          <FeedbackCategories
-            list={d.categories}
-            saved={inbox.feedback_categories}
-            locale={d.locale}
-            locked={locked}
-            onChange={(categories) => set({ categories })}
-          />
-        </>
-      )}
+    </>
+  )
+}
+
+export function ChatTab({ d, set, inbox, locked }: TabProps) {
+  const { t } = useLingui()
+  const promise = usePromiseText()
+  const promises =
+    d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
+  return (
+    <>
+      <AreaField
+        id="inbox-greeting"
+        label={<Trans>Greeting</Trans>}
+        rows={3}
+        maxLength={500}
+        disabled={locked}
+        placeholder={t`Hi! Ask us anything.`}
+        value={d.greeting}
+        onChange={(greeting) => set({ greeting })}
+      />
+      <ModeField value={d.mode} disabled={locked} onChange={(mode) => set({ mode })} />
+      <PickField
+        id="inbox-promise"
+        label={<Trans>Reply time</Trans>}
+        disabled={locked}
+        value={d.promise ? String(d.promise) : "none"}
+        options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
+        onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
+      />
+      <ChatPreview d={d} />
+      <SwitchField
+        id="inbox-rating"
+        label={<Trans>Ask for a rating after closing</Trans>}
+        hint={
+          <Trans>
+            The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail with
+            two links; chat and app contacts are asked in the widget or app.
+          </Trans>
+        }
+        disabled={locked}
+        checked={d.rating}
+        onChange={(rating) => set({ rating })}
+      />
+      <FeedbackCategories
+        list={d.categories}
+        saved={inbox.feedback_categories}
+        locale={d.locale}
+        locked={locked}
+        onChange={(categories) => set({ categories })}
+      />
     </>
   )
 }

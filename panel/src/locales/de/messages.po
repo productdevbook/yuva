@@ -4430,6 +4430,10 @@ msgstr "Tageslimit"
 msgid "Daily limit reached · continues at {limit} {city} time"
 msgstr ""
 
+#: src/features/settings/products/DeveloperTab.tsx
+msgid "Danger zone"
+msgstr ""
+
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -13464,11 +13468,9 @@ msgstr "Amazon-SES-Tenant des Postfachs wird eingerichtet …"
 msgid "Setting up the tenant…"
 msgstr "Tenant wird eingerichtet …"
 
-#: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -14035,7 +14037,7 @@ msgstr "Slack hat die Anfrage abgelehnt oder nicht geantwortet. Versuchen Sie es
 msgid "Slack sent a 6-digit code to {who} as a direct message."
 msgstr "Slack hat {who} per Direktnachricht einen 6-stelligen Code gesendet."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -14663,7 +14665,6 @@ msgid "TCP check"
 msgstr "TCP-Prüfung"
 
 #: src/app/places.ts
-#: src/app/WorkspaceItems.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -17167,7 +17168,7 @@ msgstr "Verwenden Sie Buchstaben, Ziffern, - und _, höchstens 64."
 
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use lowercase letters, digits and single dashes."
 msgstr "Verwende Kleinbuchstaben, Ziffern und einzelne Bindestriche."
 
@@ -17219,7 +17220,7 @@ msgstr "Verwenden Sie Ihr GMX-Passwort oder ein App-Passwort, wenn die Zwei-Fakt
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "Wird für Unterhaltungen verwendet, die diesem Team ohne Mitglied zugewiesen werden. Nur Teammitglieder kommen infrage."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Used in addresses and the widget"
 msgstr "Wird in Adressen und im Widget verwendet"
 

@@ -4430,6 +4430,10 @@ msgstr "ദൈനംദിന പരിധി"
 msgid "Daily limit reached · continues at {limit} {city} time"
 msgstr ""
 
+#: src/features/settings/products/DeveloperTab.tsx
+msgid "Danger zone"
+msgstr ""
+
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -13464,11 +13468,9 @@ msgstr "ഇൻബോക്സിന്റെ Amazon SES ടെനന്റ് �
 msgid "Setting up the tenant…"
 msgstr "ടെനന്റ് സജ്ജീകരിക്കുന്നു…"
 
-#: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -14035,7 +14037,7 @@ msgstr "Slack refused the request or did not answer. Try again in a moment."
 msgid "Slack sent a 6-digit code to {who} as a direct message."
 msgstr "Slack sent a 6-digit code to {who} as a direct message."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Slug"
 msgstr "സ്ലഗ്"
 
@@ -14663,7 +14665,6 @@ msgid "TCP check"
 msgstr "TCP പരിശോധന"
 
 #: src/app/places.ts
-#: src/app/WorkspaceItems.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -17167,7 +17168,7 @@ msgstr "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, - , _ എന്�
 
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use lowercase letters, digits and single dashes."
 msgstr "ചെറിയ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഒറ്റ ഹൈഫനുകൾ എന്നിവ ഉപയോഗിക്കുക."
 
@@ -17219,7 +17220,7 @@ msgstr "നിങ്ങളുടെ GMX പാസ്‌വേഡ് ഉപയോ
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "അംഗമില്ലാതെ ഈ ടീമിന് നൽകിയ സംഭാഷണങ്ങൾക്ക് ഉപയോഗിക്കുന്നു. ടീം അംഗങ്ങളെ മാത്രം പരിഗണിക്കുന്നു."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Used in addresses and the widget"
 msgstr "വിലാസങ്ങളിലും വിജറ്റിലും ഉപയോഗിക്കുന്നു"
 

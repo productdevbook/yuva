@@ -64,29 +64,41 @@ function IdentitySecret({ inbox }: { inbox: Inbox }) {
 }
 
 export function DeveloperParts({ inbox }: { inbox: Inbox }) {
+  if (inbox.mailbox) return null
+  return (
+    <>
+      <SettingsPart title={<Trans>Webhooks for this product</Trans>}>
+        <LinkButton variant="outline" className="self-start" to={`/settings/webhooks?inbox=${inbox.id}`}>
+          <Trans>Manage</Trans>
+        </LinkButton>
+      </SettingsPart>
+      <IdentitySecret inbox={inbox} />
+    </>
+  )
+}
+
+export function DangerZone({ inbox }: { inbox: Inbox }) {
   const navigate = useNavigate()
   const [deleting, setDeleting] = useState(false)
   const name = inbox.name
   return (
-    <>
-      {!inbox.mailbox && (
-        <>
-          <SettingsPart title={<Trans>Webhooks for this product</Trans>}>
-            <LinkButton variant="outline" className="self-start" to={`/settings/webhooks?inbox=${inbox.id}`}>
-              <Trans>Manage</Trans>
-            </LinkButton>
-          </SettingsPart>
-          <IdentitySecret inbox={inbox} />
-        </>
-      )}
-      <SettingsPart
-        title={inbox.mailbox ? <Trans>Delete mailbox</Trans> : <Trans>Delete product</Trans>}
-        text={<Trans>Deletes its channels, conversations, messages and attachments. This cannot be undone.</Trans>}
-      >
-        <Button variant="destructive" className="self-start" onClick={() => setDeleting(true)}>
+    <section className="flex flex-col gap-3">
+      <h2 className="font-medium">
+        <Trans>Danger zone</Trans>
+      </h2>
+      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-destructive/40 p-4">
+        <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
+          <span className="text-sm font-medium">
+            {inbox.mailbox ? <Trans>Delete mailbox</Trans> : <Trans>Delete product</Trans>}
+          </span>
+          <span className="text-sm text-muted-foreground">
+            <Trans>Deletes its channels, conversations, messages and attachments. This cannot be undone.</Trans>
+          </span>
+        </div>
+        <Button variant="outline" className="text-destructive" onClick={() => setDeleting(true)}>
           <Trans>Delete {name}…</Trans>
         </Button>
-      </SettingsPart>
+      </div>
       {deleting && (
         <DeleteProduct
           inbox={inbox}
@@ -94,6 +106,6 @@ export function DeveloperParts({ inbox }: { inbox: Inbox }) {
           onClose={() => setDeleting(false)}
         />
       )}
-    </>
+    </section>
   )
 }

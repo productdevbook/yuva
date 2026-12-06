@@ -4430,6 +4430,10 @@ msgstr "ದೈನಂದಿನ ಮಿತಿ"
 msgid "Daily limit reached · continues at {limit} {city} time"
 msgstr ""
 
+#: src/features/settings/products/DeveloperTab.tsx
+msgid "Danger zone"
+msgstr ""
+
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -13464,11 +13468,9 @@ msgstr "ಇನ್‌ಬಾಕ್ಸ್‌ನ Amazon SES ಟೆನೆಂಟ್ �
 msgid "Setting up the tenant…"
 msgstr "ಟೆನೆಂಟ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ…"
 
-#: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -14035,7 +14037,7 @@ msgstr "Slack refused the request or did not answer. Try again in a moment."
 msgid "Slack sent a 6-digit code to {who} as a direct message."
 msgstr "Slack sent a 6-digit code to {who} as a direct message."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Slug"
 msgstr "ಸ್ಲಗ್"
 
@@ -14663,7 +14665,6 @@ msgid "TCP check"
 msgstr "TCP ಪರಿಶೀಲನೆ"
 
 #: src/app/places.ts
-#: src/app/WorkspaceItems.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -17167,7 +17168,7 @@ msgstr "ಅಕ್ಷರಗಳು, ಅಂಕೆಗಳು, - ಮತ್ತು _ ಬ
 
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use lowercase letters, digits and single dashes."
 msgstr "ಸಣ್ಣ ಅಕ್ಷರಗಳು, ಅಂಕೆಗಳು ಮತ್ತು ಒಂಟಿ ಹೈಫನ್‌ಗಳನ್ನು ಬಳಸಿ."
 
@@ -17219,7 +17220,7 @@ msgstr "ನಿಮ್ಮ GMX ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ, ಅಥ�
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "ಸದಸ್ಯರಿಲ್ಲದೆ ಈ ತಂಡಕ್ಕೆ ನೀಡಿದ ಸಂಭಾಷಣೆಗಳಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ. ತಂಡದ ಸದಸ್ಯರನ್ನು ಮಾತ್ರ ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ."
 
-#: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Used in addresses and the widget"
 msgstr "ವಿಳಾಸಗಳು ಮತ್ತು ವಿಜೆಟ್‌ನಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ"
 
