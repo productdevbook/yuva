@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: nb\n"
+
+#: src/features/analytics/text.ts
+msgid "(not set)"
+msgstr "(ikke satt)"
+
+#. placeholder {0}: e.rows
+#: src/features/analytics/settings/Exports.tsx
+msgid "{0, plural, one {# row} other {# rows}}"
+msgstr "{0, plural, one {# rad} other {# rader}}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{agreed} consented, across visits and days"
+msgstr ""
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
+msgstr "{count, plural, one {{site} sendte # besøk, og ingen de 28 foregående dagene.} other {{site} sendte # besøk, og ingen de 28 foregående dagene.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {# conversation per 1,000 views, against {usual} in the 28 days before.} other {# conversations per 1,000 views, against {usual} in the 28 days before.}}"
+msgstr "{count, plural, one {# samtale per 1 000 visninger, mot {usual} de 28 foregående dagene.} other {# samtaler per 1 000 visninger, mot {usual} de 28 foregående dagene.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {Goal “{goal}” had # conversion, against {usual} a day on average in the week before.} other {Goal “{goal}” had # conversions, against {usual} a day on average in the week before.}}"
+msgstr "{count, plural, one {Målet «{goal}» hadde # konvertering, mot {usual} om dagen i gjennomsnitt uken før.} other {Målet «{goal}» hadde # konverteringer, mot {usual} om dagen i gjennomsnitt uken før.}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{count} in this range, none in the compared days."
+msgstr "{count} i dette området, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {count}, none in the compared days."
+msgstr "{dim} {value}: {count}, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} fell {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} falt {change}, {now} mot {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} rose {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} økte {change}, {now} mot {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {metric} {now}, none in the compared days."
+msgstr "{dim} {value}: {metric} {now}, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/Notes.tsx
+msgid "{kind}: {found}"
+msgstr "{kind}: {found}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{lost} left ({lostPart})"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} fell {change}: {now}, against {before} in the compared days."
+msgstr "{metric} falt {change}: {now}, mot {before} i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} rose {change}: {now}, against {before} in the compared days."
+msgstr "{metric} økte {change}: {now}, mot {before} i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric}: {now}, none in the compared days."
+msgstr "{metric}: {now}, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversation} other {# conversations}}"
+msgstr "{n, plural, one {# samtale} other {# samtaler}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversion} other {# conversions}}"
+msgstr "{n, plural, one {# konvertering} other {# konverteringer}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# discussion} other {# discussions}}"
+msgstr "{n, plural, one {# diskusjon} other {# diskusjoner}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# event} other {# events}}"
+msgstr "{n, plural, one {# hendelse} other {# hendelser}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# view} other {# views}}"
+msgstr "{n, plural, one {# visning} other {# visninger}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visit} other {# visits}}"
+msgstr "{n, plural, one {# besøk} other {# besøk}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visitor} other {# visitors}}"
+msgstr "{n, plural, one {# besøkende} other {# besøkende}}"
+
+#: src/features/analytics/Revenue.tsx
+msgid "{n} payments, {avg} on average"
+msgstr "{n} betalinger, {avg} i gjennomsnitt"
+
+#: src/features/analytics/Overview.tsx
+msgid "{n} visitors in the last 30 minutes"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
+msgstr "{name} er ikke en av plattformene til denne propertyen, så serveren avviser hendelsene fra appen. En eier eller admin kan slå den på."
+
+#: src/features/analytics/Overview.tsx
+msgid "{part} of visitors"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
+msgstr "{rate, plural, one {{dim} {value}: # samtale per 1 000 visninger, mot {site} på tvers av alle sider.} other {{dim} {value}: # samtaler per 1 000 visninger, mot {site} på tvers av alle sider.}}"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "{used} of {limit} analytics events used this month. Events over the limit are dropped until the month ends."
+msgstr "{used} av {limit} analytics-hendelser brukt denne måneden. Hendelser over grensen forkastes til måneden er over."
+
+#: src/features/analytics/settings/General.tsx
+msgid "A change applies to new events. Days already counted keep their zone."
+msgstr "En endring gjelder nye hendelser. Dager som allerede er talt, beholder sin sone."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A changed goal is counted again over the days the detailed records are kept."
+msgstr "Et endret mål telles på nytt over dagene de detaljerte postene lagres."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel follows each visit step by step, so it covers at most 90 days at once, or 31 days for a property with more than 10 million events a month. Pick a shorter range."
+msgstr "En trakt følger hvert besøk trinn for trinn, så den dekker høyst 90 dager om gangen, eller 31 dager for en property med mer enn 10 millioner hendelser i måneden. Velg et kortere område."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel is made of two to eight goals in a row. Make at least two goals first."
+msgstr "En trakt består av to til åtte mål på rad. Lag minst to mål først."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are kept since {day}. Earlier days only have totals, so they cannot show a funnel."
+msgstr "En trakt trenger trinnene i hvert besøk, som lagres siden {day}. Tidligere dager har bare totaler, så de kan ikke vise en trakt."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are no longer kept for this range."
+msgstr "En trakt trenger trinnene i hvert besøk, som ikke lenger lagres for dette området."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel shows how many visitors go from one goal to the next within a visit, and where they leave."
+msgstr "En trakt viser hvor mange besøkende som går fra ett mål til det neste i løpet av et besøk, og hvor de faller fra."
+
+#: src/features/analytics/Goals.tsx
+msgid "A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they bring."
+msgstr "Et mål teller de besøkende som ser en side, sender en hendelse eller ruller langt nok, og inntekten de gir."
+
+#: src/features/analytics/alertText.ts
+msgid "A goal’s conversions yesterday were at most half its daily average of the week before."
+msgstr "Konverteringene til et mål i går var høyst halvparten av dagsgjennomsnittet uken før."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "A link shows only its views of this property, read-only, without filters or segments. Revoking or deleting it stops it at once."
+msgstr "En lenke viser bare visningene av denne propertyen, skrivebeskyttet, uten filtre eller segmenter. Å trekke den tilbake eller slette den stopper den med en gang."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A new goal also counts the days the detailed records are kept, not only from today."
+msgstr "Et nytt mål teller også dagene de detaljerte postene lagres, ikke bare fra i dag."
+
+#: src/features/analytics/Notes.tsx
+msgid "A new key was made"
+msgstr "En ny nøkkel ble laget"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A new password signs out everyone who unlocked the link."
+msgstr "Et nytt passord logger ut alle som låste opp lenken."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A path. * stands for one part of it, ** for any number of them."
+msgstr "En bane. * står for én del av den, ** for et hvilket som helst antall."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A prop name has at most 300 characters and does not start with $ or yuva_."
+msgstr "Et prop-navn har høyst 300 tegn og begynner ikke med $ eller yuva_."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A property can have at most 50 share links. Delete one first."
+msgstr "En property kan ha høyst 50 delingslenker. Slett en først."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "A range can be at most 400 days long. Pick a shorter one."
+msgstr "Et område kan være høyst 400 dager langt. Velg et kortere."
+
+#: src/features/analytics/alertText.ts
+msgid "A site sent 10 or more visits yesterday and none in the 28 days before."
+msgstr "Et nettsted sendte 10 eller flere besøk i går og ingen de 28 foregående dagene."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
+msgstr "En besøkendes side- eller skjermvisninger uten pause på 30 minutter, innen én dag."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page views without a gap of 30 minutes, within one day."
+msgstr "En besøkendes sidevisninger uten pause på 30 minutter, innen én dag."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's screen views without a gap of 30 minutes, within one day. Each launch of the app starts a new visit."
+msgstr "En besøkendes skjermvisninger uten pause på 30 minutter, innen én dag. Hver oppstart av appen starter et nytt besøk."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "A year earlier"
+msgstr ""
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Actions for {name}"
+msgstr ""
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Add a note to the chart"
+msgstr "Legg til et notat i diagrammet"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Add a rule"
+msgstr "Legg til en regel"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Add a step"
+msgstr "Legg til et trinn"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Add a website"
+msgstr "Legg til et nettsted"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Add a website or app"
+msgstr "Legg til et nettsted eller en app"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Add and install"
+msgstr "Legg til og installer"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Add note"
+msgstr "Legg til notat"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add the YuvaAnalytics library of the Yuva package and configure it once at launch. .yuvaScreen counts a SwiftUI screen; in UIKit, call YuvaAnalytics.screen when a screen appears. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Legg til biblioteket YuvaAnalytics fra Yuva-pakken og sett det opp én gang ved oppstart. .yuvaScreen teller en SwiftUI-skjerm; i UIKit, kall YuvaAnalytics.screen når en skjerm vises. Uten tilkobling venter hendelsene på enheten i opptil 72 timer og kommer fram med sine egne tidspunkter."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add yuva-analytics from JitPack and configure it once in Application.onCreate. TrackScreen counts a Compose screen. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Legg til yuva-analytics fra JitPack og sett det opp én gang i Application.onCreate. TrackScreen teller en Compose-skjerm. Uten tilkobling venter hendelsene på enheten i opptil 72 timer og kommer fram med sine egne tidspunkter."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Addresses not counted"
+msgstr "Adresser som ikke telles"
+
+#: src/features/analytics/Questions.tsx
+msgid "Agents of the inbox can then see this property’s numbers too."
+msgstr "Agentene i postboksen kan da også se tallene til denne propertyen."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Agents of this inbox can see the numbers."
+msgstr "Agentene i denne postboksen kan se tallene."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Agents of this product can see the numbers."
+msgstr "Agenter for dette produktet kan se tallene."
+
+#: src/features/analytics/text.ts
+msgid "AI assistants"
+msgstr "AI-assistenter"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Alerts and reports"
+msgstr "Varsler og rapporter"
+
+#: src/features/analytics/Box.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/analytics/Events.tsx
+msgid "All events"
+msgstr "Alle hendelser"
+
+#: src/features/analytics/Funnels.tsx
+msgid "All funnels"
+msgstr ""
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "All goals"
+msgstr "Alle mål"
+
+#: src/features/analytics/Questions.tsx
+msgid "An owner or admin can link one in the property’s settings."
+msgstr "En eier eller admin kan koble til én i innstillingene til propertyen."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Android app"
+msgstr "Android-app"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Anyone with the link sees the views you pick, read-only, without signing in."
+msgstr "Alle med lenken ser visningene du velger, skrivebeskyttet, uten å logge inn."
+
+#: src/features/analytics/text.ts
+msgid "App"
+msgstr "App"
+
+#: src/features/analytics/text.ts
+msgid "App version"
+msgstr "Appversjon"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Apps send without a domain, so only the platforms turned on here are counted. Events from your backend need no platform."
+msgstr "Apper sender uten domene, så bare plattformene som er slått på her telles. Hendelser fra backend-en din trenger ingen plattform."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Ask for a password"
+msgstr "Krev passord"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "At least 8 characters"
+msgstr "Minst 8 tegn"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "At most 10 props can be tracked."
+msgstr "Høyst 10 props kan spores."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Audience"
+msgstr "Målgruppe"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Available until {expires}"
+msgstr "Tilgjengelig til {expires}"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Bots"
+msgstr "Roboter"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Bots, rate limits, excluded addresses and paths, the monthly limit or a busy server."
+msgstr "Roboter, hastighetsgrenser, utelatte adresser og baner, månedsgrensen eller en travel server."
+
+#: src/features/analytics/text.ts
+msgid "Bounce rate"
+msgstr "Fluktfrekvens"
+
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/GoalDetail.tsx
+msgid "Breakdown"
+msgstr "Oppdeling"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Broken down by"
+msgstr "Delt opp etter"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Broken events, such as a screen address that does not start with app://, a reserved name or too many props."
+msgstr "Ødelagte hendelser, som en skjermadresse som ikke begynner med app://, et reservert navn eller for mange props."
+
+#: src/features/analytics/text.ts
+msgid "Browser"
+msgstr "Nettleser"
+
+#: src/features/analytics/text.ts
+msgid "Browser version"
+msgstr "Nettleserversjon"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Call it once in the browser. During server rendering it does nothing."
+msgstr "Kall den én gang i nettleseren. Under server-rendering gjør den ingenting."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Change the filters"
+msgstr ""
+
+#: src/features/analytics/Notes.tsx
+msgid "Change this note"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/features/analytics/text.ts
+msgid "Chat opened"
+msgstr "Chat åpnet"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Children"
+msgstr "Barn"
+
+#: src/features/analytics/Questions.tsx
+msgid "Choose an inbox"
+msgstr "Velg en postboks"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Choose children for a site made for children."
+msgstr "Velg barn for et nettsted laget for barn."
+
+#: src/features/analytics/text.ts
+msgid "City"
+msgstr "By"
+
+#: src/features/analytics/Filters.tsx
+msgid "Clear"
+msgstr "Tøm"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts by"
+msgstr "Kohorter etter"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts fill once visitors agree to a persistent id and come back. The numbers are rebuilt every hour."
+msgstr "Kohorter fylles når besøkende godtar en vedvarende ID og kommer tilbake. Tallene bygges på nytt hver time."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Collection"
+msgstr "Samling"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with the days"
+msgstr "Sammenlign med dagene"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Compared days"
+msgstr "Sammenlignede dager"
+
+#: src/features/analytics/text.ts
+msgid "Completions"
+msgstr "Fullføringer"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consent features"
+msgstr "Samtykkefunksjoner"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Consent mode"
+msgstr "Samtykkemodus"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id, and signed-in users are linked to their contact."
+msgstr "Besøkende som har samtykket, beholder en vedvarende ID, og innloggede brukere kobles til kontakten sin."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id."
+msgstr "Besøkende som har samtykket, beholder en vedvarende ID."
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Retention.tsx
+msgid "Consented visitors only"
+msgstr "Bare besøkende som har samtykket"
+
+#: src/features/analytics/text.ts
+msgid "contains"
+msgstr "inneholder"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Content blockers often stop scripts from other domains. Serving the script and its endpoint from your own site keeps those visitors counted. The Yuva server has to trust your proxy’s forwarded address; otherwise all visitors look like one."
+msgstr "Innholdsblokkere stopper ofte skript fra andre domener. Å levere skriptet og endepunktet fra ditt eget nettsted holder disse besøkende med i tallene. Yuva-serveren må stole på den videresendte adressen fra proxyen din; ellers ser alle besøkende ut som én."
+
+#: src/features/analytics/text.ts
+msgid "Conversations"
+msgstr "Samtaler"
+
+#: src/features/analytics/text.ts
+msgid "Conversations per 1,000 views of the page."
+msgstr "Samtaler per 1 000 visninger av siden."
+
+#: src/features/analytics/alertText.ts
+msgid "Conversations per 1,000 views yesterday were at least twice the rate of the 28 days before."
+msgstr "Samtaler per 1 000 visninger i går var minst dobbelt så høye som de 28 foregående dagene."
+
+#: src/features/analytics/text.ts
+msgid "Conversations started on the page, from the chat of the linked inbox."
+msgstr "Samtaler startet på siden, fra chatten i den tilkoblede postboksen."
+
+#: src/features/analytics/Questions.tsx
+msgid "Conversations, feedback, ratings and discussions of the linked inbox show here next to each page’s views. They are counted per page and day; no visitor is ever matched to a contact."
+msgstr "Samtaler, tilbakemeldinger, vurderinger og diskusjoner i den tilkoblede postboksen vises her ved siden av visningene til hver side. De telles per side og dag; ingen besøkende kobles noen gang til en kontakt."
+
+#: src/features/analytics/text.ts
+msgid "Conversion rate"
+msgstr "Konverteringsrate"
+
+#: src/features/analytics/text.ts
+msgid "Conversions"
+msgstr "Konverteringer"
+
+#: src/features/analytics/text.ts
+msgid "Conversions per 100 visitors."
+msgstr "Konverteringer per 100 besøkende."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
+msgstr "Kopier den nå; den vises ikke igjen. Mistede lenker kan bare trekkes tilbake og lages på nytt."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Count my visits again"
+msgstr "Tell besøkene mine igjen"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count visitors, pages, sources, places and devices without cookies and without storing IP addresses."
+msgstr "Tell besøkende, sider, kilder, steder og enheter uten informasjonskapsler og uten å lagre IP-adresser."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count your website’s visitors"
+msgstr "Tell de besøkende på nettstedet ditt"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Counted"
+msgstr "Talt"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Counted as"
+msgstr "Talt som"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Countries"
+msgstr "Land"
+
+#: src/features/analytics/text.ts
+msgid "Country"
+msgstr "Land"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Counts every visitor without asking: nothing is stored on the device and no IP address is kept."
+msgstr "Teller hver besøkende uten å spørre: ingenting lagres på enheten og ingen IP-adresse beholdes."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Counts the visitors who reached each step after the ones before it, within one visit on one day. Numbers are at most ten minutes old."
+msgstr "Teller de besøkende som nådde hvert trinn etter de foregående, innen ett besøk på én dag. Tallene er høyst ti minutter gamle."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Current view"
+msgstr "Gjeldende visning"
+
+#: src/features/analytics/text.ts
+msgid "Custom and built-in events."
+msgstr "Egne og innebygde hendelser."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Custom range…"
+msgstr "Egendefinert område …"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Data"
+msgstr "Data"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "data-outbound counts clicks on links to other sites, data-files downloads of documents and archives, and data-chat each time a visitor opens the chat. track() sends your own events with up to 30 props; e-mail addresses in props are dropped. Make goals from events in the Goals view."
+msgstr "data-outbound teller klikk på lenker til andre nettsteder, data-files nedlastinger av dokumenter og arkiver, og data-chat hver gang en besøkende åpner chatten. track() sender egne hendelser med opptil 30 props; e-postadresser i props fjernes. Lag mål av hendelser i Mål-visningen."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Day"
+msgstr "Dag"
+
+#: src/features/analytics/Retention.tsx
+msgid "Day {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Day by day"
+msgstr "Dag for dag"
+
+#: src/features/analytics/Retention.tsx
+msgid "Days"
+msgstr "Dager"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Days are counted in this time zone"
+msgstr "Dager telles i denne tidssonen"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Days are in the property’s time zone. Their totals are counted again without them."
+msgstr "Dagene er i tidssonen til propertyen. Totalene deres telles på nytt uten dem."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Days waiting to be summed up"
+msgstr "Dager som venter på å bli summert"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete"
+msgstr "Slett"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete {0}?"
+msgstr "Slette {0}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete {name}?"
+msgstr "Slette {name}?"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete a segment"
+msgstr ""
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data"
+msgstr "Slett alle data"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data of {0}?"
+msgstr "Slette alle data for {0}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete days"
+msgstr "Slett dager"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnel"
+msgstr "Slett trakt"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete goal"
+msgstr "Slett mål"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete note"
+msgstr "Slett notat"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete segment"
+msgstr "Slett segment"
+
+#. placeholder {0}: funnel.name
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the funnel “{0}”?"
+msgstr "Slette trakten «{0}»?"
+
+#. placeholder {0}: goal.name
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete the goal “{0}”?"
+msgstr "Slette målet «{0}»?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the property"
+msgstr "Slett propertyen"
+
+#. placeholder {0}: s.name
+#: src/features/analytics/Segments.tsx
+msgid "Delete the segment “{0}”?"
+msgstr "Slette segmentet «{0}»?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the visits and events of {span}?"
+msgstr "Slette besøkene og hendelsene for {span}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete these days"
+msgstr "Slett disse dagene"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete this note?"
+msgstr "Slette dette notatet?"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "deleted {expires}"
+msgstr "slettes {expires}"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Deleting in the background. The numbers update when it is done."
+msgstr "Sletter i bakgrunnen. Tallene oppdateres når det er ferdig."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Depth in %"
+msgstr "Dybde i %"
+
+#: src/features/analytics/text.ts
+msgid "Desktop"
+msgstr "Skrivebord"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Detailed records are kept since {rawDay}."
+msgstr "Detaljerte poster lagres siden {rawDay}."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Detailed records kept since"
+msgstr "Detaljerte poster lagret siden"
+
+#: src/features/analytics/text.ts
+msgid "Device"
+msgstr "Enhet"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Devices"
+msgstr "Enheter"
+
+#: src/features/analytics/text.ts
+msgid "Direct"
+msgstr "Direkte"
+
+#: src/features/analytics/text.ts
+msgid "Direct / none"
+msgstr "Direkte / ingen"
+
+#: src/features/analytics/text.ts
+msgid "Discussion threads started on the page."
+msgstr "Diskusjonstråder startet på siden."
+
+#: src/features/analytics/text.ts
+msgid "Discussions"
+msgstr "Diskusjoner"
+
+#: src/features/analytics/text.ts
+msgid "Distinct visitors per day, added up over the days of the range. Someone who comes back on another day counts again."
+msgstr "Unike besøkende per dag, summert over dagene i området. Den som kommer tilbake en annen dag, telles på nytt."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Do not count my visits"
+msgstr "Ikke tell besøkene mine"
+
+#: src/features/analytics/text.ts
+msgid "does not contain"
+msgstr "inneholder ikke"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Domains"
+msgstr "Domener"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Download"
+msgstr "Last ned"
+
+#: src/features/analytics/CsvButton.tsx
+msgid "Download CSV"
+msgstr "Last ned CSV"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Dropped"
+msgstr "Forkastet"
+
+#: src/features/analytics/text.ts
+msgid "E-mail"
+msgstr "E-post"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Edit"
+msgstr "Rediger"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Edit funnel"
+msgstr "Rediger trakt"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Edit goal"
+msgstr "Rediger mål"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Notes.tsx
+msgid "Edit note"
+msgstr "Rediger notat"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Edit share link"
+msgstr "Rediger delingslenke"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Enter the password you were given with the link."
+msgstr "Skriv inn passordet du fikk sammen med lenken."
+
+#: src/features/analytics/text.ts
+msgid "Entry page"
+msgstr "Inngangsside"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "equal to"
+msgstr "lik"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Event"
+msgstr "Hendelse"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event}"
+msgstr "Hendelse {event}"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event} with {key} = {value}"
+msgstr "Hendelse {event} med {key} = {value}"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/text.ts
+#: src/features/analytics/views.ts
+msgid "Events"
+msgstr "Hendelser"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Events are arriving."
+msgstr "Hendelser kommer inn."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Events count only after the page calls yuva.consent with analytics set to true. Install the script with data-consent=\"required\"."
+msgstr "Hendelser telles først etter at siden kaller yuva.consent med analytics satt til true. Installer skriptet med data-consent=\"required\"."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every event with its visit’s page, source, place and device, as NDJSON. Visits are numbered within the file; there is no visitor id, address or contact. At most 31 days."
+msgstr "Hver hendelse med besøkets side, kilde, sted og enhet, som NDJSON. Besøk nummereres innen filen; det er ingen besøks-ID, adresse eller kontakt. Høyst 31 dager."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Every Monday at 08:00 in {zone}, about the week before."
+msgstr "Hver mandag kl. 08:00 i {zone}, om uken før."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range and the filters you are looking at, without a comparison."
+msgstr "Hver rad i området og filtrene du ser på, uten sammenligning."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range you are looking at, without a comparison."
+msgstr "Hver rad i området du ser på, uten sammenligning."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Every visit, event and total is deleted. The property and its key stay, and counting goes on."
+msgstr "Hvert besøk, hver hendelse og hver total slettes. Propertyen og nøkkelen blir værende, og tellingen fortsetter."
+
+#: src/features/analytics/Segments.tsx
+msgid "Everyone who sees this property can pick it. You, owners and admins can change it."
+msgstr "Alle som ser denne propertyen, kan velge den. Du, eiere og admins kan endre den."
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Everyone who sees this property sees the note, such as a launch or a campaign."
+msgstr "Alle som ser denne propertyen, ser notatet, som en lansering eller en kampanje."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Excluded"
+msgstr "Utelatt"
+
+#: src/features/analytics/text.ts
+msgid "Exit page"
+msgstr "Utgangsside"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expired"
+msgstr "Utløpt"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Expires"
+msgstr "Utløper"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Utløper {expires}"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Export"
+msgstr "Eksporter"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Export progress"
+msgstr "Eksportframdrift"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Exports"
+msgstr "Eksporter"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Failed"
+msgstr "Mislyktes"
+
+#: src/features/analytics/text.ts
+msgid "Feedback"
+msgstr "Tilbakemeldinger"
+
+#: src/features/analytics/Questions.tsx
+msgid "Fewer than 100 views"
+msgstr "Færre enn 100 visninger"
+
+#: src/features/analytics/text.ts
+msgid "File download"
+msgstr "Filnedlasting"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Files are made in the background and deleted seven days later."
+msgstr "Filer lages i bakgrunnen og slettes sju dager senere."
+
+#: src/features/analytics/ViewMenu.tsx
+msgid "Filter"
+msgstr ""
+
+#: src/features/analytics/RowLabel.tsx
+msgid "Filter by this"
+msgstr "Filtrer på dette"
+
+#: src/features/analytics/Filters.tsx
+msgid "Filters"
+msgstr "Filtre"
+
+#: src/features/analytics/Retention.tsx
+msgid "First day"
+msgstr "Første dag"
+
+#: src/features/analytics/Retention.tsx
+msgid "First month"
+msgstr "Første måned"
+
+#: src/features/analytics/text.ts
+msgid "First page or screen"
+msgstr "Første side eller skjerm"
+
+#: src/features/analytics/text.ts
+msgid "First screen"
+msgstr "Første skjerm"
+
+#: src/features/analytics/Retention.tsx
+msgid "First week"
+msgstr "Første uke"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote for iPhone"
+msgstr "For eksempel Fieldnote for iPhone"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote website"
+msgstr "For eksempel nettstedet til Fieldnote"
+
+#: src/features/analytics/settings/General.tsx
+msgid "For revenue, an ISO code like EUR."
+msgstr "For inntekt, en ISO-kode som EUR."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an <0>API key</0> with the analytics:write scope, which stays on your server."
+msgstr "For det bare backend-en din ser, som en registrering eller en betaling. Track videresender adressen og nettleseren til den besøkende, så hendelsen blir med i besøket deres; forespørsler med Do Not Track eller Global Privacy Control sendes ikke. Det trenger en <0>API-nøkkel</0> med scopet analytics:write, som blir på serveren din."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an API key with the analytics:write scope from an owner or admin, which stays on your server."
+msgstr "For det bare backend-en din ser, som en registrering eller en betaling. Track videresender adressen og nettleseren til den besøkende, så hendelsen blir med i besøket deres; forespørsler med Do Not Track eller Global Privacy Control sendes ikke. Det trenger en API-nøkkel med scopet analytics:write fra en eier eller admin, som blir på serveren din."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Format"
+msgstr "Format"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "From"
+msgstr "Fra"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
+msgstr "Fra et nettsted som ikke er ett av domenene, eller fra en app der plattformen ikke er slått på."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "From pricing to signup"
+msgstr "Fra priser til registrering"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/views.ts
+msgid "Funnels"
+msgstr "Trakter"
+
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "General"
+msgstr "Generelt"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Go to goals"
+msgstr "Gå til mål"
+
+#. placeholder {0}: a.text
+#: src/features/analytics/Notes.tsx
+msgid "Goal “{0}” was created"
+msgstr "Målet «{0}» ble opprettet"
+
+#: src/features/analytics/alertText.ts
+msgid "Goal drop"
+msgstr "Målfall"
+
+#: src/features/analytics/Goals.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Goals"
+msgstr "Mål"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Had an address removed"
+msgstr ""
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Health"
+msgstr "Helse"
+
+#: src/features/analytics/text.ts
+msgid "Helpful"
+msgstr "Nyttig"
+
+#: src/features/analytics/Questions.tsx
+msgid "Helpful and not helpful"
+msgstr "Nyttig og ikke nyttig"
+
+#: src/features/analytics/text.ts
+msgid "Helpful ratings out of all ratings."
+msgstr "Nyttige vurderinger av alle vurderinger."
+
+#: src/features/analytics/text.ts
+msgid "Helpful share"
+msgstr "Andel nyttige"
+
+#: src/features/analytics/text.ts
+msgid "Host"
+msgstr "Vert"
+
+#: src/features/analytics/text.ts
+msgid "Host or app"
+msgstr "Vert eller app"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "How to install"
+msgstr "Slik installerer du"
+
+#: src/features/analytics/Events.tsx
+msgid "How to send events"
+msgstr "Slik sender du hendelser"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "I saved it"
+msgstr "Jeg har lagret den"
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Inbox"
+msgstr "Postboks"
+
+#: src/features/analytics/Overview.tsx
+msgid "Includes today so far; the days it is compared with are whole"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "Install"
+msgstr "Installer"
+
+#: src/features/analytics/text.ts
+msgid "Internal"
+msgstr "Intern"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Invalid"
+msgstr "Ugyldig"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Investors"
+msgstr "Investorer"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "iOS app"
+msgstr "iOS-app"
+
+#: src/features/analytics/text.ts
+msgid "is"
+msgstr "er"
+
+#: src/features/analytics/text.ts
+msgid "is not"
+msgstr "er ikke"
+
+#: src/features/analytics/Segments.tsx
+msgid "It is gone for everyone who uses it. The numbers stay."
+msgstr "Den er borte for alle som bruker den. Tallene blir værende."
+
+#: src/features/analytics/SharePage.tsx
+msgid "It may have expired or been revoked. Ask the person who shared it for a new one."
+msgstr "Den kan ha utløpt eller blitt trukket tilbake. Be den som delte den om en ny."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Its goals stay."
+msgstr "Målene blir værende."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Its numbers are deleted too. This cannot be undone."
+msgstr "Tallene slettes også. Dette kan ikke angres."
+
+#: src/features/analytics/Events.tsx
+msgid "Keep only visits with this value"
+msgstr "Behold bare besøk med denne verdien"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Key"
+msgstr "Nøkkel"
+
+#: src/features/analytics/text.ts
+msgid "Language"
+msgstr "Språk"
+
+#: src/features/analytics/text.ts
+msgid "Laptop"
+msgstr "Bærbar"
+
+#: src/features/analytics/text.ts
+msgid "Last 12 months"
+msgstr "Siste 12 måneder"
+
+#: src/features/analytics/text.ts
+msgid "Last 28 days"
+msgstr "Siste 28 dager"
+
+#: src/features/analytics/text.ts
+msgid "Last 30 days"
+msgstr "Siste 30 dager"
+
+#: src/features/analytics/text.ts
+msgid "Last 6 months"
+msgstr "Siste 6 måneder"
+
+#: src/features/analytics/text.ts
+msgid "Last 7 days"
+msgstr "Siste 7 dager"
+
+#: src/features/analytics/text.ts
+msgid "Last 90 days"
+msgstr "Siste 90 dager"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/Health.tsx
+msgid "Last event"
+msgstr "Siste hendelse"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Last event: {last}"
+msgstr "Siste hendelse: {last}"
+
+#: src/features/analytics/text.ts
+msgid "Last month"
+msgstr "Forrige måned"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "last opened {viewed}"
+msgstr "sist åpnet {viewed}"
+
+#: src/features/analytics/text.ts
+msgid "Last page or screen"
+msgstr "Siste side eller skjerm"
+
+#: src/features/analytics/text.ts
+msgid "Last screen"
+msgstr "Siste skjerm"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Leave empty to keep the current one"
+msgstr "La stå tomt for å beholde den nåværende"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link an inbox to see support per page"
+msgstr "Koble til en postboks for å se support per side"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link inbox"
+msgstr "Koble til postboks"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Link signed-in users to their contact"
+msgstr "Koble innloggede brukere til kontakten sin"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Location database"
+msgstr "Stedsdatabase"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Locations"
+msgstr "Steder"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created}"
+msgstr "Laget {created}"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created} by {by}"
+msgstr "Laget {created} av {by}"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key"
+msgstr "Lag en ny nøkkel"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key?"
+msgstr "Lage en ny nøkkel?"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Make link"
+msgstr "Lag lenke"
+
+#: src/features/analytics/text.ts
+msgid "matches"
+msgstr "samsvarer med"
+
+#: src/features/analytics/text.ts
+msgid "Mobile"
+msgstr "Mobil"
+
+#: src/features/analytics/Retention.tsx
+msgid "Month {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Monthly"
+msgstr "Månedlig"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Monthly limit"
+msgstr "Månedsgrense"
+
+#: src/features/analytics/Retention.tsx
+msgid "Months"
+msgstr "Måneder"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move down"
+msgstr "Flytt ned"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move up"
+msgstr "Flytt opp"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Name"
+msgstr "Navn"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs a linked inbox under General: its identity secret signs the tokens."
+msgstr "Trenger en tilkoblet postboks under Generelt: identitetshemmeligheten signerer tokenene."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Needs a linked inbox. {help}"
+msgstr "Trenger en tilkoblet postboks. {help}"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs the persistent id: a visitor is linked through it."
+msgstr "Trenger den vedvarende ID-en: en besøkende kobles gjennom den."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "never opened"
+msgstr "aldri åpnet"
+
+#: src/features/analytics/text.ts
+msgid "New"
+msgstr "Ny"
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value} with {count}, none in the compared days."
+msgstr "Ny {kind}: {value} med {count}, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
+msgstr "Ny {kind}: {value}. {metric}: {now}, ingen i de sammenlignede dagene."
+
+#: src/features/analytics/Overview.tsx
+msgid "New and returning"
+msgstr "Nye og tilbakevendende"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
+msgid "New funnel"
+msgstr "Ny trakt"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/Goals.tsx
+msgid "New goal"
+msgstr "Nytt mål"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "New link"
+msgstr "Ny lenke"
+
+#: src/features/analytics/text.ts
+msgid "New or returning"
+msgstr "Ny eller tilbakevendende"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "New pricing page"
+msgstr "Ny prisside"
+
+#: src/features/analytics/alertText.ts
+msgid "New referrer"
+msgstr "Ny henviser"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "New share link"
+msgstr "Ny delingslenke"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "No comparison"
+msgstr "Ingen sammenligning"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "No consent features are offered."
+msgstr "Ingen samtykkefunksjoner tilbys."
+
+#: src/features/analytics/Questions.tsx
+msgid "No conversations, feedback, ratings or discussions from these pages in this range."
+msgstr "Ingen samtaler, tilbakemeldinger, vurderinger eller diskusjoner fra disse sidene i dette området."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "No event yet."
+msgstr "Ingen hendelse ennå."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "No events yet"
+msgstr "Ingen hendelser ennå"
+
+#: src/features/analytics/Funnels.tsx
+msgid "No funnels yet"
+msgstr "Ingen trakter ennå"
+
+#: src/features/analytics/Goals.tsx
+msgid "No goals yet"
+msgstr "Ingen mål ennå"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "No props are tracked."
+msgstr "Ingen props spores."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "No scheduled reports."
+msgstr "Ingen planlagte rapporter."
+
+#: src/features/analytics/Segments.tsx
+msgid "No segment"
+msgstr "Ingen segment"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "No share links yet. Owners and admins make them."
+msgstr "Ingen delingslenker ennå. Eiere og admins lager dem."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Nobody reached the first step in this range."
+msgstr "Ingen nådde det første trinnet i dette området."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "None"
+msgstr "Ingen"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "None yet"
+msgstr "Ingen ennå"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "None, owners and admins only"
+msgstr "Ingen, bare eiere og admins"
+
+#: src/features/analytics/Box.tsx
+msgid "Not available for this range."
+msgstr "Ikke tilgjengelig for dette området."
+
+#: src/features/analytics/text.ts
+msgid "Not helpful"
+msgstr "Ikke nyttig"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Note"
+msgstr "Notat"
+
+#: src/features/analytics/Notes.tsx
+msgid "Notes"
+msgstr "Notater"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Nothing"
+msgstr "Ingenting"
+
+#: src/features/analytics/Box.tsx
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/EventTable.tsx
+#: src/features/analytics/TimeChart.tsx
+msgid "Nothing counted in this range."
+msgstr "Ingenting talt i dette området."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Notify me"
+msgstr "Varsle meg"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
+msgstr ""
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Off"
+msgstr "Av"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
+msgstr "Tilbys bare besøkende som godtar i samtykkeverktøyet ditt. Alle andre telles akkurat som før, én dag om gangen og uten at noe lagres på enheten."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
+msgstr "Eldre enn 72 timer. Apper beholder hendelser uten tilkobling i høyst så lenge."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On its way to {email}."
+msgstr "På vei til {email}."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
+msgstr "Den 1. i hver måned kl. 08:00 i {zone}, om måneden før."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
+msgstr "Én IP-adresse eller ett område per linje, opptil 50, som kontoret ditt eller en overvåkingstjeneste."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One path per line, up to 50. * stands for one part of the path, ** for any number of them."
+msgstr "Én bane per linje, opptil 50. * står for én del av banen, ** for et hvilket som helst antall."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "One per line, like https://example.com or https://*.example.com. Without any, no other site can show it in a frame."
+msgstr "Én per linje, som https://example.com eller https://*.example.com. Uten noen kan ingen andre nettsteder vise den i en ramme."
+
+#: src/features/analytics/settings/General.tsx
+msgid "One per line. *.example.com covers every subdomain, but not example.com itself."
+msgstr "Én per linje. *.example.com dekker alle underdomener, men ikke example.com selv."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One prop name per line, up to 10, such as plan."
+msgstr "Ett prop-navn per linje, opptil 10, som plan."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "One row per day with visitors, visits, views, bounce rate, durations and scroll depth. At most 400 days."
+msgstr "Én rad per dag med besøkende, besøk, visninger, fluktfrekvens, varigheter og rulledybde. Høyst 400 dager."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Only for you, by e-mail to {email}. Reports are plain numbers, with no images and nothing that tracks opening or clicks."
+msgstr "Bare for deg, på e-post til {email}. Rapporter er rene tall, uten bilder og uten noe som sporer åpninger eller klikk."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Only members see it, to tell links apart."
+msgstr "Bare medlemmer ser det, for å skille lenker fra hverandre."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only the country is kept, never the region or city."
+msgstr "Bare landet lagres, aldri region eller by."
+
+#: src/features/analytics/Realtime.tsx
+msgid "Only totals are shown. There is no list of individual visitors."
+msgstr "Bare totaler vises. Det finnes ingen liste over enkeltbesøkende."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only with consent"
+msgstr "Bare med samtykke"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Only with prop"
+msgstr "Bare med prop"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Open consent features"
+msgstr "Åpne samtykkefunksjoner"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Open report"
+msgstr "Åpne rapport"
+
+#: src/features/analytics/text.ts
+msgid "Operating system"
+msgstr "Operativsystem"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Opt-out link"
+msgstr "Lenke for å reservere seg"
+
+#: src/features/analytics/text.ts
+msgid "Organic search"
+msgstr "Organisk søk"
+
+#: src/features/analytics/text.ts
+msgid "OS version"
+msgstr "OS-versjon"
+
+#: src/features/analytics/text.ts
+msgid "Other"
+msgstr "Annet"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Other days…"
+msgstr ""
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Other drops"
+msgstr "Andre fall"
+
+#: src/features/analytics/Events.tsx
+msgid "Other prop"
+msgstr "Annen prop"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Other sites"
+msgstr "Andre nettsteder"
+
+#: src/features/analytics/text.ts
+msgid "Outbound link"
+msgstr "Utgående lenke"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Overview"
+msgstr "Oversikt"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Own domain"
+msgstr "Eget domene"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
+msgstr "Eiere og admins lager trakter av mål. De vises her med fallet i hvert trinn."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. They show up here with their conversions."
+msgstr "Eiere og admins lager mål. De vises her med konverteringene sine."
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Page"
+msgstr "Side"
+
+#: src/features/analytics/text.ts
+msgid "Page feedback sent from the page."
+msgstr "Tilbakemelding på siden sendt fra siden."
+
+#: src/features/analytics/text.ts
+msgid "Page not found"
+msgstr "Siden finnes ikke"
+
+#: src/features/analytics/text.ts
+msgid "Page or screen"
+msgstr "Side eller skjerm"
+
+#: src/features/analytics/goalText.ts
+msgid "Page view of {path}"
+msgstr "Sidevisning av {path}"
+
+#: src/features/analytics/text.ts
+msgid "Pages"
+msgstr "Sider"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens"
+msgstr "Sider og skjermer"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens viewed."
+msgstr "Viste sider og skjermer."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages not counted"
+msgstr "Sider som ikke telles"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages that match a pattern are counted under one path, so every order page adds up as one. Addresses in a path are always replaced."
+msgstr "Sider som samsvarer med et mønster telles under én bane, så alle bestillingssider summeres som én. Adresser i en bane erstattes alltid."
+
+#: src/features/analytics/text.ts
+msgid "Pages viewed."
+msgstr "Viste sider."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews"
+msgstr "Sidevisninger"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews divided by visits."
+msgstr "Sidevisninger delt på besøk."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews in the last 30 minutes"
+msgstr "Sidevisninger de siste 30 minuttene"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews per minute"
+msgstr "Sidevisninger per minutt"
+
+#: src/features/analytics/text.ts
+msgid "Paid search"
+msgstr "Betalt søk"
+
+#: src/features/analytics/text.ts
+msgid "Paid social"
+msgstr "Betalt sosialt"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/settings/Sharing.tsx
+#: src/features/analytics/Unlock.tsx
+msgid "Password"
+msgstr "Passord"
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Past alerts"
+msgstr "Tidligere varsler"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Path rules"
+msgstr "Baneregler"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pattern"
+msgstr "Mønster"
+
+#: src/features/analytics/Segments.tsx
+msgid "Paying customers from Germany"
+msgstr "Betalende kunder fra Tyskland"
+
+#: src/features/analytics/text.ts
+msgid "Per 1,000 views"
+msgstr "Per 1 000 visninger"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per day"
+msgstr "per dag"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Per day"
+msgstr "Per dag"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per hour"
+msgstr "per time"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per week"
+msgstr "per uke"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Period before"
+msgstr ""
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Persistent id"
+msgstr "Vedvarende ID"
+
+#: src/features/analytics/text.ts
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Pick a goal"
+msgstr "Velg et mål"
+
+#: src/features/analytics/Events.tsx
+msgid "Pick a prop to see the values this event carried."
+msgstr "Velg en prop for å se verdiene denne hendelsen bar med seg."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Pick at least one platform."
+msgstr "Velg minst én plattform."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Pick at least one view."
+msgstr "Velg minst én visning."
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/text.ts
+msgid "Platform"
+msgstr "Plattform"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Platforms"
+msgstr "Plattformer"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Product"
+msgstr "Produkt"
+
+#: src/features/analytics/text.ts
+msgid "Prop"
+msgstr "Prop"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name"
+msgstr "Prop-navn"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name, like plan"
+msgstr "Prop-navn, som plan"
+
+#: src/features/analytics/Events.tsx
+msgid "Properties for children keep no props, only the address of outbound links and downloads."
+msgstr "Properties for barn lagrer ingen props, bare adressen til utgående lenker og nedlastinger."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Properties for children keep no props, so none can be tracked."
+msgstr "Properties for barn lagrer ingen props, så ingen kan spores."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Properties for children never keep an id on the device or link visits to a contact."
+msgstr "Properties for barn lagrer aldri en ID på enheten eller kobler besøk til en kontakt."
+
+#: src/features/analytics/Retention.tsx
+msgid "Properties for children never keep an id on the device, so they have no retention."
+msgstr "Properties for barn lagrer aldri en ID på enheten, så de har ingen oppbevaring."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Property name"
+msgstr "Navn på propertyen"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Props"
+msgstr "Props"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put the script in the head of every page. It counts page views, also when a single-page app changes the address, and stores nothing on the visitor’s device."
+msgstr "Legg skriptet i head på hver side. Det teller sidevisninger, også når en single-page-app endrer adressen, og lagrer ingenting på den besøkendes enhet."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
+msgstr "Legg disse lenkene på personvernsiden din. Å reservere seg er det eneste skriptet lagrer på den besøkendes enhet, og bare når de ber om det. Besøkende med Do Not Track eller Global Privacy Control telles aldri."
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/views.ts
+msgid "Questions"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Range"
+msgstr "Område"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ranked by conversations per 1,000 views; pages with fewer than 100 views come after the others. Counted per page and day, never per visitor or contact."
+msgstr "Rangert etter samtaler per 1 000 visninger; sider med færre enn 100 visninger kommer etter de andre. Talt per side og dag, aldri per besøkende eller kontakt."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Rate limits"
+msgstr "Hastighetsgrenser"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ratings"
+msgstr "Vurderinger"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw events"
+msgstr "Rå hendelser"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw exports cover at most 31 days."
+msgstr "Rå eksporter dekker høyst 31 dager."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Reached when a visitor"
+msgstr "Nådd når en besøkende"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Realtime"
+msgstr "Sanntid"
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour, last at {built}."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour."
+msgstr "Bygges på nytt hver time."
+
+#: src/features/analytics/text.ts
+msgid "Referral"
+msgstr "Henvisning"
+
+#: src/features/analytics/text.ts
+msgid "Referrer"
+msgstr "Henviser"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Refused"
+msgstr "Avvist"
+
+#: src/features/analytics/text.ts
+msgid "Region"
+msgstr "Region"
+
+#: src/features/analytics/Filters.tsx
+msgid "Remove filter"
+msgstr "Fjern filter"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Remove rule"
+msgstr "Fjern regel"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Remove step"
+msgstr "Fjern trinn"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Rename “{0}”…"
+msgstr "Gi «{0}» nytt navn …"
+
+#: src/features/analytics/Segments.tsx
+msgid "Rename segment"
+msgstr "Gi segmentet nytt navn"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Render the component once, in the root layout. It renders nothing; useYuvaAnalytics() gives the methods anywhere below it."
+msgstr "Gjengi komponenten én gang, i rotlayouten. Den gjengir ingenting; useYuvaAnalytics() gir metodene hvor som helst under den."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Report"
+msgstr "Rapport"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Reports"
+msgstr ""
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/views.ts
+msgid "Retention"
+msgstr "Oppbevaring"
+
+#: src/features/analytics/Retention.tsx
+msgid "Retention needs consent features"
+msgstr "Oppbevaring trenger samtykkefunksjoner"
+
+#: src/features/analytics/text.ts
+msgid "Returning"
+msgstr "Tilbakevendende"
+
+#: src/features/analytics/Revenue.tsx
+#: src/features/analytics/text.ts
+msgid "Revenue"
+msgstr "Inntekt"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke"
+msgstr "Trekk tilbake"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke {name}?"
+msgstr "Trekke tilbake {name}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoked"
+msgstr "Trukket tilbake"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Rows"
+msgstr "Rader"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Running"
+msgstr "Kjører"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Save"
+msgstr "Lagre"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Save the changes to “{0}”"
+msgstr "Lagre endringene i «{0}»"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save the filters as a new segment…"
+msgstr "Lagre filtrene som et nytt segment …"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save these filters as a segment"
+msgstr "Lagre disse filtrene som et segment"
+
+#: src/features/analytics/text.ts
+msgid "Screen"
+msgstr "Skjerm"
+
+#: src/features/analytics/text.ts
+msgid "Screen size"
+msgstr "Skjermstørrelse"
+
+#: src/features/analytics/text.ts
+msgid "Screen views"
+msgstr "Skjermvisninger"
+
+#: src/features/analytics/text.ts
+msgid "Screen views divided by visits."
+msgstr "Skjermvisninger delt på besøk."
+
+#: src/features/analytics/text.ts
+msgid "Screen views in the last 30 minutes"
+msgstr "Skjermvisninger de siste 30 minuttene"
+
+#: src/features/analytics/text.ts
+msgid "Screen views per minute"
+msgstr "Skjermvisninger per minutt"
+
+#: src/features/analytics/text.ts
+msgid "Screens"
+msgstr "Skjermer"
+
+#: src/features/analytics/text.ts
+msgid "Screens viewed."
+msgstr "Viste skjermer."
+
+#: src/features/analytics/text.ts
+msgid "Scroll depth"
+msgstr "Rulledybde"
+
+#: src/features/analytics/goalText.ts
+msgid "Scrolled to {pct} on {path}"
+msgstr "Rullet til {pct} på {path}"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Scrolls"
+msgstr "Rulling"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Segment: {0}"
+msgstr ""
+
+#: src/features/analytics/Segments.tsx
+msgid "Segments"
+msgstr "Segmenter"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Send a screen or an event from your app or backend while this page is open, and see whether it reached the server. Refreshes every 5 seconds."
+msgstr "Send en skjerm eller en hendelse fra appen eller backend-en din mens denne siden er åpen, og se om den nådde serveren. Oppdateres hvert 5. sekund."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Send me one now"
+msgstr "Send meg en nå"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Sends an event"
+msgstr "Sender en hendelse"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Separate several with spaces. *.example.com covers every subdomain."
+msgstr "Skill flere med mellomrom. *.example.com dekker alle underdomener."
+
+#: src/features/analytics/text.ts
+msgid "Server"
+msgstr "Server"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Server busy"
+msgstr "Serveren er opptatt"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/views.ts
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Share"
+msgstr "Del"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Share links"
+msgstr "Delingslenker"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Shared with Yuva"
+msgstr "Delt med Yuva"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Sharing"
+msgstr "Deling"
+
+#: src/features/analytics/Events.tsx
+msgid "Show"
+msgstr "Vis"
+
+#: src/features/analytics/FunnelReport.tsx
+#: src/features/analytics/QueryProblem.tsx
+msgid "Show from {day}"
+msgstr "Vis fra {day}"
+
+#: src/features/analytics/Events.tsx
+msgid "Show its props"
+msgstr "Vis propsene"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Show the days"
+msgstr "Vis dagene"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Show the last 30 days"
+msgstr "Vis de siste 30 dagene"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Signed up"
+msgstr "Registrerte seg"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Sites and apps"
+msgstr "Nettsteder og apper"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Sites that may embed it"
+msgstr "Nettsteder som kan bygge den inn"
+
+#: src/features/analytics/text.ts
+msgid "Social"
+msgstr "Sosialt"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Some events were dropped. The reasons are below."
+msgstr "Noen hendelser ble forkastet. Årsakene står under."
+
+#: src/features/analytics/text.ts
+msgid "Source"
+msgstr "Kilde"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Realtime.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Sources"
+msgstr "Kilder"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Start over"
+msgstr "Start på nytt"
+
+#: src/features/analytics/Overview.tsx
+msgid "Started a conversation"
+msgstr "Startet en samtale"
+
+#. placeholder {0}: i + 1
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Step {0}"
+msgstr "Trinn {0}"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Steps"
+msgstr "Trinn"
+
+#: src/features/analytics/alertText.ts
+msgid "Support load"
+msgstr "Supportbelastning"
+
+#: src/features/analytics/Questions.tsx
+msgid "Support numbers can only be filtered by page and host. The other filters are left out here."
+msgstr "Supporttall kan bare filtreres etter side og vert. De andre filtrene er utelatt her."
+
+#: src/features/analytics/text.ts
+msgid "Tablet"
+msgstr "Nettbrett"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Taken and stored. They show up in Realtime within a minute."
+msgstr "Mottatt og lagret. De vises i Sanntid innen et minutt."
+
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Test events"
+msgstr "Testhendelser"
+
+#: src/features/analytics/Unlock.tsx
+msgid "That password is not right."
+msgstr "Det passordet er feil."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "The app’s own website. Events from the app are not checked against it."
+msgstr "Appens eget nettsted. Hendelser fra appen sjekkes ikke mot det."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The current key keeps working for 24 hours, so you can update your pages without losing events. Making another key within that time ends the old one at once."
+msgstr "Den nåværende nøkkelen fortsetter å virke i 24 timer, så du kan oppdatere sidene dine uten å miste hendelser. Å lage en ny nøkkel i den tiden avslutter den gamle med en gang."
+
+#: src/features/analytics/text.ts
+msgid "The deepest point reached on the page, per view."
+msgstr "Det dypeste punktet nådd på siden, per visning."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The export failed on the server."
+msgstr "Eksporten mislyktes på serveren."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The file would be larger than 1 GiB. Export a shorter range."
+msgstr "Filen ville blitt større enn 1 GiB. Eksporter et kortere område."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The files are gone for everyone."
+msgstr ""
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "The first event arrived at {at}."
+msgstr "Den første hendelsen kom {at}."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
+msgstr "Nøkkelen er offentlig, som en chattenøkkel: hver side bærer den, og den virker bare på domenene til propertyen."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The key stops working at once, and all visits, events and totals are deleted. This cannot be undone."
+msgstr "Nøkkelen slutter å virke med en gang, og alle besøk, hendelser og totaler slettes. Dette kan ikke angres."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The last 30 days"
+msgstr "De siste 30 dagene"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and leaves the list."
+msgstr "Lenken slutter å virke med en gang og forsvinner fra listen."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and stays in the list."
+msgstr "Lenken slutter å virke med en gang og blir stående i listen."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
+msgstr "Lenken slutter å virke ved slutten av denne dagen i {timezone}. La stå tomt for å beholde den til den trekkes tilbake."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Lenkene slutter å virke med en gang og forsvinner fra listen."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Lenkene slutter å virke med en gang og blir stående i listen."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
+msgstr "Modulen legger til en klient-plugin og composablen useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY overstyrer nøkkelen under kjøring."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The name does not match. Type it exactly as shown."
+msgstr "Navnet stemmer ikke. Skriv det nøyaktig som vist."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "The name given to track(), or outbound_click, file_download, not_found, chat_open."
+msgstr "Navnet gitt til track(), eller outbound_click, file_download, not_found, chat_open."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The previous key keeps working until {at}. Update every page and app before then."
+msgstr "Den forrige nøkkelen fortsetter å virke til {at}. Oppdater hver side og app før da."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The query could not be run."
+msgstr "Spørringen kunne ikke kjøres."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The range is outside the detailed records."
+msgstr "Området er utenfor de detaljerte postene."
+
+#: src/features/analytics/SharePage.tsx
+msgid "The report could not be loaded"
+msgstr "Rapporten kunne ikke lastes"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The server’s own database"
+msgstr "Serverens egen database"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Målene deres blir værende."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Tallene deres slettes også. Dette kan ikke angres."
+
+#: src/features/analytics/SharePage.tsx
+msgid "Theme and language"
+msgstr ""
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need detailed records that are no longer kept for this range."
+msgstr "Disse filtrene trenger detaljerte poster som ikke lenger lagres for dette området."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need the detailed records, which are kept since {day}. Earlier days only have totals per page, source, place and device."
+msgstr "Disse filtrene trenger de detaljerte postene, som lagres siden {day}. Tidligere dager har bare totaler per side, kilde, sted og enhet."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "This cannot be undone."
+msgstr "Dette kan ikke angres."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal has numbers from {since} on. Days before that show none."
+msgstr "Dette målet har tall fra {since} og utover. Dagene før viser ingen."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
+msgstr "Dette målet er et trinn i en trakt. Ta det ut av trakten, eller slett trakten, først."
+
+#: src/features/analytics/SharePage.tsx
+msgid "This link is not available"
+msgstr "Denne lenken er ikke tilgjengelig"
+
+#: src/features/analytics/text.ts
+msgid "This month"
+msgstr "Denne måneden"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "This property already has a funnel with this name."
+msgstr "Denne propertyen har allerede en trakt med dette navnet."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "This property already has a goal with this name."
+msgstr "Denne propertyen har allerede et mål med dette navnet."
+
+#: src/features/analytics/Segments.tsx
+msgid "This property already has a segment with this name."
+msgstr "Denne propertyen har allerede et segment med dette navnet."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "This range cannot be exported. Pick a shorter one, or one inside the detailed records."
+msgstr "Dette området kan ikke eksporteres. Velg et kortere, eller ett innenfor de detaljerte postene."
+
+#: src/features/analytics/Unlock.tsx
+msgid "This report has a password"
+msgstr "Denne rapporten har et passord"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "This workspace reached its {limit} analytics events for this month. New events are dropped until the month ends."
+msgstr "Dette arbeidsområdet nådde sine {limit} analytics-hendelser for denne måneden. Nye hendelser forkastes til måneden er over."
+
+#: src/features/analytics/text.ts
+msgid "This year"
+msgstr "I år"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Tre eksporter kjører allerede i dette arbeidsområdet. Prøv igjen når en er ferdig."
+
+#: src/features/analytics/text.ts
+msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
+msgstr "Gjennomsnittlig tid fra første til siste hendelse i et besøk. Fluktbesøk teller som null."
+
+#: src/features/analytics/text.ts
+msgid "Time on page"
+msgstr "Tid på siden"
+
+#: src/features/analytics/text.ts
+msgid "Time the page was visible and in focus, per view."
+msgstr "Tiden siden var synlig og i fokus, per visning."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Time zone"
+msgstr "Tidssone"
+
+#: src/features/analytics/text.ts
+msgid "Times the goal was reached, also several times by one visitor."
+msgstr "Antall ganger målet ble nådd, også flere ganger av én besøkende."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated helpful."
+msgstr "Antall ganger siden ble vurdert som nyttig."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated not helpful."
+msgstr "Antall ganger siden ble vurdert som ikke nyttig."
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "To"
+msgstr "Til"
+
+#: src/features/analytics/text.ts
+msgid "Today"
+msgstr "I dag"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Too late"
+msgstr "For sent"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Too many requests from your network. Wait a minute and reload the page."
+msgstr "For mange forespørsler fra nettverket ditt. Vent et minutt og last siden på nytt."
+
+#: src/features/analytics/Unlock.tsx
+msgid "Too many tries. Wait a minute and try again."
+msgstr "For mange forsøk. Vent et minutt og prøv igjen."
+
+#: src/features/analytics/text.ts
+msgid "Top pages"
+msgstr "Mest viste sider"
+
+#: src/features/analytics/text.ts
+msgid "Top pages and screens"
+msgstr "Mest viste sider og skjermer"
+
+#: src/features/analytics/text.ts
+msgid "Top screens"
+msgstr "Mest viste skjermer"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Tracked props"
+msgstr "Sporede props"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Tracking"
+msgstr "Sporing"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic drop"
+msgstr "Trafikkfall"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic spike"
+msgstr "Trafikktopp"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Try again"
+msgstr "Prøv igjen"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Turn on {name} under Platforms in the general settings first. Until then the server refuses the app’s events."
+msgstr "Slå først på {name} under Plattformer i de generelle innstillingene. Inntil da avviser serveren hendelsene fra appen."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Two to eight goals, in the order visitors reach them within one visit."
+msgstr "To til åtte mål, i rekkefølgen besøkende når dem i løpet av ett besøk."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Type the property’s name to delete it and all its data."
+msgstr "Skriv inn navnet på propertyen for å slette den og alle dataene."
+
+#: src/features/analytics/text.ts
+msgid "Unknown"
+msgstr "Ukjent"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Up to 100 events per request, each with the visitor’s IP address and user agent or your own visitor_key. Neither is stored. Events left out as invalid come back in errors with their position; see what arrived under Test events."
+msgstr "Opptil 100 hendelser per forespørsel, hver med IP-adressen og user agent til den besøkende, eller din egen visitor_key. Ingen av dem lagres. Hendelser som utelates som ugyldige, kommer tilbake i errors med posisjonen sin; se hva som kom fram under Testhendelser."
+
+#: src/features/analytics/text.ts
+msgid "UTM campaign"
+msgstr "UTM-kampanje"
+
+#: src/features/analytics/text.ts
+msgid "UTM content"
+msgstr "UTM-innhold"
+
+#: src/features/analytics/text.ts
+msgid "UTM medium"
+msgstr "UTM-medium"
+
+#: src/features/analytics/text.ts
+msgid "UTM source"
+msgstr "UTM-kilde"
+
+#: src/features/analytics/text.ts
+msgid "UTM term"
+msgstr "UTM-term"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/SharePage.tsx
+#: src/features/analytics/text.ts
+msgid "Views"
+msgstr "Visninger"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Views a page"
+msgstr "Viser en side"
+
+#: src/features/analytics/text.ts
+msgid "Views divided by visits."
+msgstr "Visninger delt på besøk."
+
+#: src/features/analytics/alertText.ts
+msgid "Views fell to {now} in two hours, against {usual} usually."
+msgstr "Visninger falt til {now} på to timer, mot {usual} vanligvis."
+
+#: src/features/analytics/text.ts
+msgid "Views in the last 30 minutes"
+msgstr "Visninger de siste 30 minuttene"
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at least three times the same hours of the week before."
+msgstr "Visningene de siste to timene er minst tre ganger så høye som de samme timene uken før."
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at most half the same hours of the week before."
+msgstr "Visningene de siste to timene er høyst halvparten av de samme timene uken før."
+
+#: src/features/analytics/text.ts
+msgid "Views per minute"
+msgstr "Visninger per minutt"
+
+#: src/features/analytics/text.ts
+msgid "Views per visit"
+msgstr "Visninger per besøk"
+
+#: src/features/analytics/alertText.ts
+msgid "Views rose to {now} in two hours, against {usual} usually."
+msgstr "Visninger økte til {now} på to timer, mot {usual} vanligvis."
+
+#: src/features/analytics/text.ts
+msgid "Visit duration"
+msgstr "Besøksvarighet"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/Retention.tsx
+#: src/features/analytics/text.ts
+msgid "Visitors"
+msgstr "Besøkende"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Visitors in the last 30 minutes"
+msgstr "Besøkende de siste 30 minuttene"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Visitors today"
+msgstr "Besøkende i dag"
+
+#: src/features/analytics/Retention.tsx
+msgid "Visitors who came back"
+msgstr "Besøkende som kom tilbake"
+
+#: src/features/analytics/text.ts
+msgid "Visitors who reached the goal, per day, added up over the days of the range."
+msgstr "Besøkende som nådde målet, per dag, summert over dagene i området."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
+msgstr "Besøkende med Do Not Track eller Global Privacy Control sender ingenting, så de telles heller ikke her. Av en forkastet hendelse lagres ikke noe annet enn antallet."
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/text.ts
+msgid "Visits"
+msgstr "Besøk"
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page or screen view and nothing else."
+msgstr "Besøk med én side- eller skjermvisning og ingenting annet."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page view and nothing else."
+msgstr "Besøk med én sidevisning og ingenting annet."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one screen view and nothing else."
+msgstr "Besøk med én skjermvisning og ingenting annet."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Vue, Astro, other"
+msgstr "Vue, Astro, annet"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Waiting"
+msgstr "Venter"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Waiting for events since {at}."
+msgstr "Venter på hendelser siden {at}."
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Waiting for the first event"
+msgstr "Venter på den første hendelsen"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Watch it live"
+msgstr "Se det live"
+
+#: src/features/analytics/text.ts
+msgid "Web"
+msgstr "Web"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Website"
+msgstr "Nettsted"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Website or app"
+msgstr "Nettsted eller app"
+
+#: src/features/analytics/Retention.tsx
+msgid "Week {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Weekly"
+msgstr "Ukentlig"
+
+#: src/features/analytics/Retention.tsx
+msgid "Weeks"
+msgstr "Uker"
+
+#: src/features/analytics/Insights.tsx
+msgid "What changed"
+msgstr "Hva som endret seg"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "What is counted"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
+msgstr "Det målets hendelser bar med seg, per valuta. Valutaer konverteres eller summeres aldri."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "What to export"
+msgstr "Hva som skal eksporteres"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Where conversions come from"
+msgstr "Hvor konverteringene kommer fra"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."
+msgstr "Med data-consent=\"required\" sender skriptet ingenting før samtykkeverktøyet ditt sier at den besøkende har godtatt. Sett også Innsamling til «Bare med samtykke» i de generelle innstillingene, så serveren avviser hendelser uten."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "With yuva.consent and persistent set to true, the device keeps a random id for 13 months. The visitor counts once over several days, is told apart as new or returning, fills retention and is followed across days in funnels. Never under Do Not Track or Global Privacy Control."
+msgstr "Med yuva.consent og persistent satt til true beholder enheten en tilfeldig ID i 13 måneder. Den besøkende telles én gang over flere dager, skilles som ny eller tilbakevendende, fyller oppbevaring og følges på tvers av dager i trakter. Aldri under Do Not Track eller Global Privacy Control."
+
+#: src/features/analytics/text.ts
+msgid "Without consent"
+msgstr "Uten samtykke"
+
+#: src/features/analytics/Retention.tsx
+msgid "Without cookies a visitor is new every day, so nobody can be followed from one day to the next. Only visitors who agree to a persistent id in your consent tool show up here."
+msgstr "Uten informasjonskapsler er en besøkende ny hver dag, så ingen kan følges fra én dag til den neste. Bare besøkende som godtar en vedvarende ID i samtykkeverktøyet ditt, vises her."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Without cookies, for everyone"
+msgstr "Uten informasjonskapsler, for alle"
+
+#: src/features/analytics/text.ts
+msgid "Yesterday"
+msgstr "I går"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Your access ended. Enter the password again to keep reading."
+msgstr "Tilgangen din er avsluttet. Skriv inn passordet igjen for å fortsette å lese."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Your new share link"
+msgstr "Din nye delingslenke"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "yuva.identify with a token from your backend, signed like a chat session, links the visitor’s visits to their contact. They show on the contact’s page under Recent visits. Forged or reused tokens are ignored."
+msgstr "yuva.identify med et token fra backend-en din, signert som en chatteøkt, kobler besøkene til den besøkende til kontakten deres. De vises på kontaktens side under Siste besøk. Forfalskede eller gjenbrukte tokens ignoreres."

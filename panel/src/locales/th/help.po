@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 13:09+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: th\n"
+
+#. placeholder {0}: c.articles
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# article read} other {# articles read}}"
+msgstr "{0, plural, one {# article read} other {# articles read}}"
+
+#. placeholder {0}: c.truncated
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+msgstr "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+
+#. placeholder {0}: c.collections
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr "{0, plural, one {# collection} other {# collections}}"
+
+#. placeholder {0}: c.translations_kept
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+msgstr "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+
+#. placeholder {0}: c.images_failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image failed} other {# images failed}}"
+msgstr "{0, plural, one {# image failed} other {# images failed}}"
+
+#. placeholder {0}: c.images_stored
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image stored} other {# images stored}}"
+msgstr "{0, plural, one {# image stored} other {# images stored}}"
+
+#. placeholder {0}: c.failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# item could not be written} other {# items could not be written}}"
+msgstr "{0, plural, one {# item could not be written} other {# items could not be written}}"
+
+#. placeholder {0}: c.links_rewritten
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
+msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
+
+#. placeholder {0}: c.translations_unchanged
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+
+#: src/features/help/ImportCounts.tsx
+msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
+msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
+
+#: src/features/help/Revisions.tsx
+msgid "A former teammate"
+msgstr "อดีตสมาชิกทีม"
+
+#: src/features/help/CollectionForm.tsx
+msgid "A group of articles. One name is enough to start."
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Accent colour"
+msgstr "สีเน้น"
+
+#: src/features/help/Collections.tsx
+msgid "Add a sub-collection"
+msgstr "เพิ่มคอลเลกชันย่อย"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Add the languages in the settings, then import again."
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "All articles"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "An address, a link or a number"
+msgstr ""
+
+#: src/features/help/Revisions.tsx
+msgid "An API key"
+msgstr "คีย์ API"
+
+#: src/features/help/HelpSettings.tsx
+msgid "An https image."
+msgstr "รูปภาพ https"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Article"
+msgstr "บทความ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article deleted"
+msgstr "ลบบทความแล้ว"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article title"
+msgstr "ชื่อบทความ"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Article views"
+msgstr "จำนวนการดูบทความ"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Articles"
+msgstr "บทความ"
+
+#: src/features/help/Collections.tsx
+msgid "Articles in this collection"
+msgstr "บทความในคอลเลกชันนี้"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Articles that did not help"
+msgstr "บทความที่ไม่ช่วย"
+
+#: src/features/help/HelpPage.tsx
+msgid "Articles your customers read before they write to you."
+msgstr ""
+
+#: src/features/help/CreateCenter.tsx
+msgid "Articles your customers read before they write to you. Nothing is public yet."
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Bell"
+msgstr "กระดิ่ง"
+
+#: src/features/help/text.ts
+msgid "Billing"
+msgstr "การเรียกเก็บเงิน"
+
+#: src/features/help/text.ts
+msgid "Book"
+msgstr "หนังสือ"
+
+#: src/features/help/HelpImport.tsx
+msgid "Bring your articles along"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Cancel import"
+msgstr "Cancel import"
+
+#: src/features/help/importText.ts
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: src/features/help/Articles.tsx
+msgid "Changed"
+msgstr "เปลี่ยนแปลงแล้ว"
+
+#: src/features/help/text.ts
+msgid "Chart"
+msgstr "แผนภูมิ"
+
+#: src/features/help/text.ts
+msgid "Chat"
+msgstr "แชท"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Chat channel"
+msgstr "ช่องทางแชท"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Chats started"
+msgstr "แชทที่เริ่มแล้ว"
+
+#: src/features/help/importText.ts
+msgid "Checking the sign-in"
+msgstr "Checking the sign-in"
+
+#: src/features/help/Articles.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Code"
+msgstr "โค้ด"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/NewArticle.tsx
+msgid "Collection"
+msgstr "คอลเลกชัน"
+
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Collections"
+msgstr "คอลเลกชัน"
+
+#: src/features/help/Collections.tsx
+msgid "Collections group articles so visitors can browse. Articles can stay without one."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Create article"
+msgstr "สร้างบทความ"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Create collection"
+msgstr "สร้างคอลเลกชัน"
+
+#: src/features/help/CreateCenter.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Create help center"
+msgstr "สร้างศูนย์ช่วยเหลือ"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/Collections.tsx
+msgid "Delete"
+msgstr "ลบ"
+
+#: src/features/help/Collections.tsx
+msgid "Delete {name}?"
+msgstr "ลบ {name} หรือไม่"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete article"
+msgstr "ลบบทความ"
+
+#: src/features/help/Collections.tsx
+msgid "Delete collection"
+msgstr "ลบคอลเลกชัน"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Delete help center"
+msgstr "ลบศูนย์ช่วยเหลือ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete the {name} translation?"
+msgstr "ลบคำแปล {name} หรือไม่"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Delete the selected articles ({n})?"
+msgstr "ลบบทความที่เลือก ({n}) ไหม"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this article?"
+msgstr "ลบบทความนี้หรือไม่"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this translation"
+msgstr "ลบคำแปลนี้"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete translation"
+msgstr "ลบคำแปล"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Description"
+msgstr "คำอธิบาย"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs API key"
+msgstr "Docs API key"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs site (optional)"
+msgstr "Docs site (optional)"
+
+#: src/features/help/importText.ts
+msgid "Done"
+msgstr "Done"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Download as CSV"
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Draft"
+msgstr "ฉบับร่าง"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "ส่งฉบับร่างแล้ว เจ้าของหรือผู้ดูแลระบบสามารถเผยแพร่ได้"
+
+#: src/features/help/Articles.tsx
+msgid "Drafts"
+msgstr "ฉบับร่าง"
+
+#: src/features/help/HelpImport.tsx
+msgid "Earlier imports"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Edit"
+msgstr "แก้ไข"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Edit collection"
+msgstr "แก้ไขคอลเลกชัน"
+
+#: src/features/help/Revisions.tsx
+msgid "Empty"
+msgstr "ว่างเปล่า"
+
+#: src/features/help/Articles.tsx
+msgid "Every collection"
+msgstr "ทุกคอลเลกชัน"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Every search found something."
+msgstr "ทุกการค้นหาพบผลลัพธ์"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Every translation, its revisions and its counters are deleted."
+msgstr "คำแปลทั้งหมด การแก้ไข และตัวนับของคำแปลจะถูกลบ"
+
+#: src/features/help/importText.ts
+msgid "Failed"
+msgstr "Failed"
+
+#: src/features/help/HelpImport.tsx
+msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Getting started"
+msgstr "เริ่มต้นใช้งาน"
+
+#: src/features/help/text.ts
+msgid "Globe"
+msgstr "ลูกโลก"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/HelpSettings.tsx
+msgid "Help center"
+msgstr "ศูนย์ช่วยเหลือ"
+
+#: src/features/help/CreateCenter.tsx
+msgid "Help center created"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center deleted"
+msgstr "ลบศูนย์ช่วยเหลือแล้ว"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center settings"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Helpful"
+msgstr "เป็นประโยชน์"
+
+#: src/features/help/NewArticle.tsx
+msgid "How do I reset my password?"
+msgstr "ฉันจะรีเซ็ตรหัสผ่านได้อย่างไร"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Icon"
+msgstr "ไอคอน"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import"
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/StartImport.tsx
+msgid "Import articles"
+msgstr "Import articles"
+
+#: src/features/help/StartImport.tsx
+msgid "Import from"
+msgstr "Import from"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Import from {source}"
+msgstr "Import from {source}"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import progress"
+msgstr "Import progress"
+
+#: src/features/help/StartImport.tsx
+msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Inside"
+msgstr "ภายใน"
+
+#: src/features/help/Collections.tsx
+msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
+msgstr "บทความของคอลเลกชันจะอยู่โดยไม่มีคอลเลกชัน คอลเลกชันย่อยจะกลายเป็นคอลเลกชันระดับบนสุด"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Its draft and revisions are deleted. The other languages stay."
+msgstr "ฉบับร่างและการแก้ไขจะถูกลบ ภาษาอื่นยังอยู่"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/NewArticle.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Language"
+msgstr "ภาษา"
+
+#: src/features/help/StartImport.tsx
+msgid "Language of the articles"
+msgstr "Language of the articles"
+
+#: src/features/help/Articles.tsx
+msgid "Languages"
+msgstr "ภาษา"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Last {d} days"
+msgstr "{d} วันที่ผ่านมา"
+
+#: src/features/help/StartImport.tsx
+msgid "Leave empty to read every site."
+msgstr "Leave empty to read every site."
+
+#: src/features/help/text.ts
+msgid "Lock"
+msgstr "แม่กุญแจ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Logo URL"
+msgstr "URL โลโก้"
+
+#: src/features/help/text.ts
+msgid "Mail"
+msgstr "จดหมาย"
+
+#: src/features/help/HelpAside.tsx
+msgid "Manage collections"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "More for {name}"
+msgstr "เพิ่มเติมสำหรับ {name}"
+
+#: src/features/help/Collections.tsx
+msgid "Move {name}. Drag, or press Alt with the arrow keys."
+msgstr "ย้าย {name} ลากหรือกด Alt พร้อมปุ่มลูกศร"
+
+#: src/features/help/Collections.tsx
+msgid "Move down"
+msgstr "ย้ายลง"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Move to collection"
+msgstr "ย้ายไปยังคอลเลกชัน"
+
+#: src/features/help/Collections.tsx
+msgid "Move up"
+msgstr "ย้ายขึ้น"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved back"
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Name"
+msgstr "ชื่อ"
+
+#: src/features/help/ImportDetail.tsx
+msgid "New address"
+msgstr "New address"
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/NewArticle.tsx
+msgid "New article"
+msgstr "บทความใหม่"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpPage.tsx
+msgid "New collection"
+msgstr "คอลเลกชันใหม่"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article got a “no” in this period."
+msgstr "ไม่มีบทความใดได้รับ “ไม่” ในช่วงนี้"
+
+#: src/features/help/Articles.tsx
+msgid "No article matches."
+msgstr "ไม่มีบทความที่ตรงกัน"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article was read in this period."
+msgstr "ไม่มีบทความที่ถูกอ่านในช่วงนี้"
+
+#: src/features/help/Articles.tsx
+msgid "No articles yet"
+msgstr "ยังไม่มีบทความ"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/NewArticle.tsx
+msgid "No collection"
+msgstr "ไม่มีคอลเลกชัน"
+
+#: src/features/help/Collections.tsx
+msgid "No collections yet"
+msgstr "ยังไม่มีคอลเลกชัน"
+
+#: src/features/help/Revisions.tsx
+msgid "No earlier versions yet."
+msgstr "ยังไม่มีเวอร์ชันก่อนหน้า"
+
+#: src/features/help/StartImport.tsx
+msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Not imported, because the help center does not offer them: {skipped}."
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Not named in every language"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Off, a draft you edited since the last import is kept."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Old address"
+msgstr "Old address"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "One path per line. The chat widget suggests this article there."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Open the drafts"
+msgstr "Open the drafts"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Other words visitors might type, such as synonyms."
+msgstr "คำอื่นที่ผู้เข้าชมอาจพิมพ์ เช่น คำพ้องความหมาย"
+
+#: src/features/help/StartImport.tsx
+msgid "Overwrite edited drafts"
+msgstr "Overwrite edited drafts"
+
+#: src/features/help/text.ts
+msgid "Person"
+msgstr "บุคคล"
+
+#: src/features/help/text.ts
+msgid "Phone"
+msgstr "โทรศัพท์"
+
+#: src/features/help/text.ts
+msgid "Plug"
+msgstr "ปลั๊ก"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Preview of the article"
+msgstr "ตัวอย่างบทความ"
+
+#: src/features/help/HelpPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Publish"
+msgstr "เผยแพร่"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/Revisions.tsx
+msgid "Published"
+msgstr "เผยแพร่แล้ว"
+
+#: src/features/help/text.ts
+msgid "Question mark"
+msgstr "เครื่องหมายคำถาม"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Redirects"
+msgstr "Redirects"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Report period"
+msgstr "ช่วงเวลาของรายงาน"
+
+#: src/features/help/Revisions.tsx
+msgid "Restore this version"
+msgstr "กู้คืนเวอร์ชันนี้"
+
+#: src/features/help/Revisions.tsx
+msgid "Restored"
+msgstr "กู้คืนแล้ว"
+
+#: src/features/help/Revisions.tsx
+msgid "Restoring a version replaces the draft. The published text stays until you publish."
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Results opened"
+msgstr "ผลลัพธ์ที่เปิด"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Revisions.tsx
+msgid "Revisions"
+msgstr "การแก้ไข"
+
+#: src/features/help/importText.ts
+msgid "Rewriting links between articles"
+msgstr "Rewriting links between articles"
+
+#: src/features/help/text.ts
+msgid "Rocket"
+msgstr "จรวด"
+
+#: src/features/help/importText.ts
+msgid "Running"
+msgstr "Running"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Save"
+msgstr "บันทึก"
+
+#: src/features/help/Revisions.tsx
+msgid "Saved"
+msgstr "บันทึกแล้ว"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Search"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "Search articles"
+msgstr ""
+
+#: src/features/help/HelpPage.tsx
+msgid "Search gaps"
+msgstr "ช่องว่างในการค้นหา"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Search words"
+msgstr "คำค้นหา"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Searches"
+msgstr "การค้นหา"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Searches with no result"
+msgstr "การค้นหาที่ไม่มีผลลัพธ์"
+
+#: src/features/help/HelpAside.tsx
+msgid "See the full report"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/text.ts
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: src/features/help/text.ts
+msgid "Shield"
+msgstr "โล่"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Site link"
+msgstr "ลิงก์ไซต์"
+
+#: src/features/help/text.ts
+msgid "Star"
+msgstr "ดาว"
+
+#: src/features/help/StartImport.tsx
+msgid "Start import"
+msgstr "Start import"
+
+#: src/features/help/NewArticle.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Started"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/ImportDetail.tsx
+msgid "Status"
+msgstr "สถานะ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Submit draft"
+msgstr "ส่งฉบับร่าง"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Suggest on pages"
+msgstr "แนะนำในหน้า"
+
+#: src/features/help/text.ts
+msgid "Team"
+msgstr "ทีม"
+
+#: src/features/help/ArticlePage.tsx
+msgid "The page stops working for visitors. The draft stays, and you can publish it again."
+msgstr "หน้าจะหยุดทำงานสำหรับผู้เข้าชม ฉบับร่างยังอยู่และคุณเผยแพร่ใหม่ได้"
+
+#: src/features/help/HelpSettings.tsx
+msgid "The pages offer this chat under “Still need help?”."
+msgstr "หน้าต่าง ๆ เสนอแชทนี้ภายใต้ “ยังต้องการความช่วยเหลืออยู่ไหม”"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "The pages stop working for visitors. The drafts stay, and you can publish them again."
+msgstr "หน้าเหล่านี้จะใช้งานไม่ได้สำหรับผู้เข้าชม ฉบับร่างยังอยู่ และคุณเผยแพร่ใหม่ได้"
+
+#: src/features/help/StartImport.tsx
+msgid "The read-only sign-in of this migration is reused."
+msgstr ""
+
+#: src/features/help/ArticlePage.tsx
+msgid "This help center no longer exists."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Title"
+msgstr "ชื่อเรื่อง"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Top articles"
+msgstr "บทความยอดนิยม"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Top level"
+msgstr "ระดับบนสุด"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Translation deleted"
+msgstr "ลบคำแปลแล้ว"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish"
+msgstr "ยกเลิกการเผยแพร่"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Unpublish the selected translations?"
+msgstr "ยกเลิกการเผยแพร่คำแปลที่เลือกไหม"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish this translation?"
+msgstr "ยกเลิกการเผยแพร่คำแปลนี้หรือไม่"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublished"
+msgstr "ยังไม่เผยแพร่"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Version restored to the draft"
+msgstr "กู้คืนเวอร์ชันไปยังฉบับร่างแล้ว"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Views"
+msgstr "การดู"
+
+#: src/features/help/Articles.tsx
+msgid "Views, 7 days"
+msgstr ""
+
+#: src/features/help/importText.ts
+msgid "Waiting to start"
+msgstr "Waiting to start"
+
+#: src/features/help/SearchGaps.tsx
+msgid "What visitors read"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
+msgstr "คำที่ผู้เข้าชมพิมพ์แล้วไม่พบอะไรเลย การเขียนบทความใหม่สำหรับแต่ละคำเป็นวิธีแก้ที่เร็วที่สุด"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Write"
+msgstr "เขียน"
+
+#: src/features/help/Articles.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "เขียนคำตอบแรกสำหรับคำถามที่ลูกค้าถามอยู่เสมอ"
+
+#: src/features/help/importText.ts
+msgid "Writing articles and images"
+msgstr "Writing articles and images"
+
+#: src/features/help/importText.ts
+msgid "Writing collections"
+msgstr "Writing collections"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Your product."
+msgstr "ผลิตภัณฑ์ของคุณ"
+
+#: src/features/help/StartImport.tsx
+msgid "Zendesk account"
+msgstr "Zendesk account"

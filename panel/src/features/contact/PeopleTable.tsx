@@ -1,0 +1,209 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { ArrowDownIcon } from "lucide-react"
+import { Link } from "react-router"
+
+import { PersonAvatar } from "@/components/PersonAvatar"
+import { ProductMark } from "@/components/ProductMark"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { planOf } from "@/features/contact/directory"
+import { usePersonName } from "@/features/contact/name"
+import type { Selection } from "@/hooks/use-selection"
+import type { Contact } from "@/lib/api"
+import { formatRelative } from "@/lib/format"
+import { productOf, useProducts } from "@/lib/products"
+import { useMinute } from "@/lib/sla"
+import { cn } from "@/lib/utils"
+
+function Products({ contact }: { contact: Contact }) {
+  const products = useProducts()
+  const own = [...new Set(contact.inboxes.map((i) => productOf(products, i.id)))].filter((p) => p !== undefined)
+  if (own.length === 0) return null
+  return (
+    <span className="flex items-center gap-2">
+      <ProductMark inbox={own[0].inbox} size="sm" />
+      <span className="max-w-32 truncate">{own[0].inbox.name}</span>
+      {own.length > 1 && <span className="text-muted-foreground">+{own.length - 1}</span>}
+    </span>
+  )
+}
+
+function Person({ contact, to }: { contact: Contact; to: string }) {
+  const name = usePersonName()(contact)
+  const other = contact.emails[0] ?? contact.external_ids[0]?.external_id
+  return (
+    <span className="flex items-center gap-3">
+      <PersonAvatar name={name} />
+      <span className="flex min-w-0 flex-col">
+        <span className="flex items-center gap-2">
+          <Link
+            to={to}
+            dir="auto"
+            className="max-w-44 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-72"
+          >
+            {name}
+          </Link>
+          {contact.blocked ? (
+            <Badge variant="destructive">
+              <Trans>Blocked</Trans>
+            </Badge>
+          ) : (
+            contact.undeliverable.length > 0 && (
+              <Badge variant="destructive">
+                <Trans>Undeliverable</Trans>
+              </Badge>
+            )
+          )}
+        </span>
+        {other && other !== name && (
+          <span className="max-w-44 truncate text-muted-foreground sm:max-w-72">{other}</span>
+        )}
+      </span>
+    </span>
+  )
+}
+
+export type PeopleSort = "created" | "last_seen"
+
+function SortHead({
+  children,
+  active,
+  onSort,
+  className,
+}: {
+  children: React.ReactNode
+  active?: boolean
+  onSort?: () => void
+  className: string
+}) {
+  const { t } = useLingui()
+  return (
+    <TableHead className={className} aria-sort={active ? "descending" : undefined}>
+      {onSort ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn("-mx-2.5", active ? "text-foreground" : "text-muted-foreground")}
+          onClick={onSort}
+          aria-description={t`Sort by this column`}
+        >
+          {children}
+          {active && <ArrowDownIcon />}
+        </Button>
+      ) : (
+        children
+      )}
+    </TableHead>
+  )
+}
+
+export function PeopleTable({
+  people,
+  selection,
+  cursorId,
+  search,
+  sort,
+  onSort,
+}: {
+  people: Contact[]
+  selection?: Selection
+  cursorId: string | null
+  search: string
+  sort: PeopleSort
+  onSort?: (sort: PeopleSort) => void
+}) {
+  const { t, i18n } = useLingui()
+  const now = useMinute()
+  const name = usePersonName()
+  const number = new Intl.NumberFormat(i18n.locale)
+  const plans = people.some(planOf)
+  const many = (useProducts()?.length ?? 0) > 1
+  return (
+    <Table aria-label={t`People`}>
+      <TableHeader>
+        <TableRow>
+          {selection && (
+            <TableHead className="w-10">
+              <Checkbox
+                aria-label={t`Select everyone shown`}
+                checked={selection.all}
+                indeterminate={selection.count > 0 && !selection.all}
+                onCheckedChange={() => selection.toggleAll()}
+              />
+            </TableHead>
+          )}
+          <TableHead>{t`Person`}</TableHead>
+          {many && <TableHead className="hidden sm:table-cell">{t`Product`}</TableHead>}
+          {plans && <TableHead className="hidden lg:table-cell">{t`Plan`}</TableHead>}
+          <TableHead className="hidden text-end md:table-cell">{t`Conversations`}</TableHead>
+          <SortHead
+            className="hidden text-end sm:table-cell"
+            active={!!onSort && sort === "last_seen"}
+            onSort={onSort && (() => onSort("last_seen"))}
+          >
+            {t`Last seen`}
+          </SortHead>
+          <SortHead
+            className="hidden text-end lg:table-cell"
+            active={!!onSort && sort === "created"}
+            onSort={onSort && (() => onSort("created"))}
+          >
+            {t`First seen`}
+          </SortHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {people.map((c) => {
+          const { open_conversations: open = 0, conversations = 0, last_seen_at: seen } = c.activity ?? {}
+          const person = name(c)
+          const waiting = number.format(open)
+          return (
+            <TableRow
+              key={c.id}
+              data-row-id={c.id}
+              data-state={selection?.has(c.id) ? "selected" : undefined}
+              className={cn("relative", cursorId === c.id && "bg-muted")}
+            >
+              {selection && (
+                <TableCell className="relative z-1">
+                  <Checkbox
+                    aria-label={t`Select ${person}`}
+                    checked={selection.has(c.id)}
+                    onCheckedChange={(_, { event }) =>
+                      selection.toggle(c.id, event instanceof MouseEvent && event.shiftKey)
+                    }
+                  />
+                </TableCell>
+              )}
+              <TableCell>
+                <Person contact={c} to={`/contacts/${c.id}${search}`} />
+              </TableCell>
+              {many && (
+                <TableCell className="hidden sm:table-cell">
+                  <Products contact={c} />
+                </TableCell>
+              )}
+              {plans && <TableCell className="hidden lg:table-cell">{planOf(c)}</TableCell>}
+              <TableCell className="hidden text-end tabular-nums md:table-cell">
+                {open > 0 && (
+                  <span className="me-2 text-warn">
+                    <Trans>{waiting} open</Trans>
+                  </span>
+                )}
+                {number.format(conversations)}
+              </TableCell>
+              <TableCell className="hidden text-end text-muted-foreground sm:table-cell">
+                {seen && formatRelative(seen, i18n.locale, now)}
+              </TableCell>
+              <TableCell className="hidden text-end text-muted-foreground lg:table-cell">
+                {formatRelative(c.created_at, i18n.locale, now)}
+              </TableCell>
+            </TableRow>
+          )
+        })}
+      </TableBody>
+    </Table>
+  )
+}

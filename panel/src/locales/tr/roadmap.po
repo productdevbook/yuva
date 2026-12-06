@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 15:08+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: tr\n"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{linked} linked feedback"
+msgstr "{linked} bağlı geri bildirim"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{pending} posts waiting for approval"
+msgstr "{pending} gönderi onay bekliyor"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{votes} votes"
+msgstr "{votes} oy"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Add a web chat channel"
+msgstr "Web sohbeti kanalı ekle"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Add idea"
+msgstr "Fikir ekle"
+
+#: src/features/roadmap/Columns.tsx
+msgid "All stages"
+msgstr "Tüm aşamalar"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Approve"
+msgstr "Onayla"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Board created"
+msgstr "Pano oluşturuldu"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Board deleted"
+msgstr "Pano silindi"
+
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Chat channel"
+msgstr "Sohbet kanalı"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Create an issue"
+msgstr "Issue oluştur"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Create board"
+msgstr "Pano oluştur"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Customers read it on the public board and vote for it."
+msgstr "Müşteriler bunu herkese açık panoda okur ve oy verir."
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Delete board"
+msgstr "Panoyu sil"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Deletes the board with its ideas, votes, replies and stage history. Linked feedback stays, and its progress too. The public address stops working."
+msgstr "Panoyu fikirleri, oyları, yanıtları ve aşama geçmişiyle birlikte siler. Bağlı geri bildirimler ve ilerleme durumları kalır. Herkese açık adres çalışmaz."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Description"
+msgstr "Açıklama"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Good news: “{title}” has shipped. Thank you for asking for it."
+msgstr "Güzel haber: “{title}” yayında. İstediğiniz için teşekkürler."
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Hide"
+msgstr "Gizle"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Idea added"
+msgstr "Fikir eklendi"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
+msgstr "Fikirler, oylar ve aşamalar; her fikrin arkasındaki geri bildirimle birlikte. Henüz hiçbir şey herkese açık değil."
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Issues"
+msgstr "Issue’lar"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Link an issue"
+msgstr "Issue bağla"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Linked feedback set to {progress}: {set}"
+msgstr "Bağlı geri bildirimler {progress} yapıldı: {set}"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
+msgstr "{progress} ilerlemesini alacak bağlı geri bildirim: {linked} içinden {gets}."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Markdown works."
+msgstr "Markdown kullanabilirsiniz."
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move"
+msgstr "Taşı"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move “{title}”"
+msgstr "“{title}” fikrini taşı"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move {title}"
+msgstr "{title} fikrini taşı"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Move the idea to a stage"
+msgstr "Fikri bir aşamaya taşı"
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the next stage"
+msgstr "Fikri sonraki aşamaya taşı"
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the previous stage"
+msgstr "Fikri önceki aşamaya taşı"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move to"
+msgstr "Şuraya taşı"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move to a stage"
+msgstr "Bir aşamaya taşı"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Moved to {stage}"
+msgstr "{stage} aşamasına taşındı"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "New idea"
+msgstr "Yeni fikir"
+
+#: src/features/roadmap/Columns.tsx
+msgid "No idea matches."
+msgstr "Eşleşen fikir yok."
+
+#: src/features/roadmap/Columns.tsx
+msgid "No ideas yet"
+msgstr "Henüz fikir yok"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Off"
+msgstr "Kapalı"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Optional. Posted as your public reply on the idea. Markdown works."
+msgstr "İsteğe bağlı. Fikrin altında herkese açık yanıtınız olarak yayınlanır. Markdown çalışır."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "Product"
+msgstr "Ürün"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Public pages"
+msgstr "Yayınlar"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published after you approve the author once"
+msgstr "Yazarı bir kez onayladıktan sonra yayınlanır"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published at once"
+msgstr "Hemen yayınlanır"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Roadmap"
+msgstr "Yol haritası"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Roadmap settings"
+msgstr "Yol haritası ayarları"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Search ideas"
+msgstr "Fikirlerde ara"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Show what you plan, let customers vote, and tell them when it ships."
+msgstr "Planladıklarınızı gösterin, müşterileriniz oy versin, yayına çıkınca haber verin."
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Stage"
+msgstr "Aşama"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Stage history"
+msgstr "Aşama geçmişi"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggested by readers"
+msgstr "Okurların önerileri"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Suggestions from readers"
+msgstr "Okurlardan öneriler"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Tell the people who follow it"
+msgstr "Takip edenlere haber ver"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
+msgstr "Bağlı geri bildirimlerin ilerleme durumu değişmez. Bağlı geri bildirim: {linked}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "The public board embeds the product’s web chat, and it has none yet."
+msgstr "Herkese açık pano ürünün web sohbetini kullanır ve ürünün henüz web sohbeti yok."
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "The public board embeds this chat, and ideas your team starts are filed on it."
+msgstr "Herkese açık pano bu sohbeti gömer; ekibinizin başlattığı fikirler bu kanala kaydedilir."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Title"
+msgstr "Başlık"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Unlink {key}"
+msgstr "{key} bağlantısını kaldır"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the public board"
+msgstr "Herkese açık panoda görüntüle"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Votes"
+msgstr "Oylar"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Votes and replies work either way. Authors marked as spam always wait."
+msgstr "Oylar ve yanıtlar her durumda çalışır. Spam olarak işaretlenen yazarlar her zaman bekler."
+
+#: src/features/roadmap/Columns.tsx
+msgid "Write what you might build. Customers vote, and you tell them when it ships."
+msgstr "Neler yapabileceğinizi yazın. Müşterileriniz oy verir, yayına çıkınca haber verirsiniz."

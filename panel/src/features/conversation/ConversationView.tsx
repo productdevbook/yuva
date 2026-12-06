@@ -1,0 +1,227 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { FileUpIcon } from "lucide-react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { useSearchParams } from "react-router"
+
+import { EmptyPage } from "@/components/EmptyPage"
+import { LinkButton } from "@/components/LinkButton"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useContact } from "@/features/contact/queries"
+import { useConversationActions } from "@/features/conversation/actions"
+import { Collision } from "@/features/conversation/Collision"
+import { column } from "@/features/conversation/column"
+import { useComposer, type Composer } from "@/features/conversation/composer/handle"
+import { ReplyBar } from "@/features/conversation/composer/ReplyBar"
+import { CurrentContext, type Current } from "@/features/conversation/current"
+import { Panel } from "@/features/conversation/details/Panel"
+import { usePanel } from "@/features/conversation/details/usePanel"
+import { FindBar } from "@/features/conversation/FindBar"
+import { Header } from "@/features/conversation/header/Header"
+import { useChatFallback } from "@/features/conversation/messages/fallback"
+import { Timeline } from "@/features/conversation/messages/Timeline"
+import { Notices } from "@/features/conversation/Notices"
+import { isLink, isPick, type Open } from "@/features/conversation/open"
+import { useConversation } from "@/features/conversation/queries"
+import { useActions } from "@/features/conversation/useActions"
+import { useChanges } from "@/features/conversation/useChanges"
+import { useColleagues } from "@/features/conversation/useColleagues"
+import { useFileDrop } from "@/features/conversation/useFileDrop"
+import { useFind } from "@/features/conversation/useFind"
+import { useMessageContext } from "@/features/conversation/useMessageContext"
+import { useReadMark } from "@/features/conversation/useReadMark"
+import { useThread, type ThreadData } from "@/features/conversation/useThread"
+import { ApiError, isGone, type Channel, type Contact, type Conversation, type Message } from "@/lib/api"
+import { useErrorText } from "@/lib/errors"
+import { writesMailbox } from "@/lib/mailbox"
+import { usePageActions } from "@/lib/pageActions"
+import { useContactName } from "@/lib/source"
+import { cn } from "@/lib/utils"
+import { useChannel, useChannelMap, useInboxes } from "@/lib/workspace"
+
+const ForwardDialog = lazy(() =>
+  import("@/features/conversation/ForwardDialog").then((m) => ({ default: m.ForwardDialog }))
+)
+const PickDialog = lazy(() => import("@/features/conversation/PickDialog").then((m) => ({ default: m.PickDialog })))
+const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
+
+type Props = {
+  id: string
+  active: boolean
+  back?: string
+  onNext: () => void
+  onReturn: () => void
+  onLeave: () => void
+}
+
+function useOpenRequests(thread: ThreadData, { call }: Composer) {
+  const [params] = useSearchParams()
+  const note = params.get("compose") === "note"
+  const draftId = params.get("draft")
+  const edited = useRef(false)
+  const target = draftId ? thread.items.find((m) => m.id === draftId) : undefined
+  useEffect(() => {
+    if (note) call((h) => h.focus("note"))
+  }, [note, call])
+  useEffect(() => {
+    if (!target || edited.current) return
+    edited.current = true
+    call((h) => h.edit(target))
+  }, [target, call])
+}
+
+function unanswered(c: Conversation, last?: Message) {
+  return last && c.last_message_at && last.created_at >= c.last_message_at ? last.created_at : undefined
+}
+
+function Loaded({
+  c,
+  contact,
+  channel,
+  active,
+  back,
+  onNext,
+  onReturn,
+  onLeave,
+}: Props & { c: Conversation; contact?: Contact; channel?: Channel }) {
+  const { t } = useLingui()
+  const contactName = useContactName()
+  const inbox = useInboxes().data?.find((i) => i.id === c.inbox_id)
+  const name = contact ? contactName(c, channel, contact.name, contact.emails[0]) : "…"
+  const actions = useConversationActions(c, name, onNext, onReturn)
+  const changes = useChanges(c, onNext)
+  const trashed = !!c.trashed_at
+  const editable = !trashed && writesMailbox(inbox)
+  const letters = c.inbox_purpose === "mail" || (c.channel_kind === "email" && c.kind !== "feedback")
+  const current: Current = { c, contact, channel, inbox, name, letters, trashed, editable, actions, changes }
+  const thread = useThread(c, contact, channel)
+  const composer = useComposer()
+  const find = useFind(thread.shown)
+  const colleagues = useColleagues(c, thread.items, !!thread.messages.data, actions, () =>
+    composer.call((h) => h.focus("message"))
+  )
+  const settleRead = useReadMark(c.id, thread.shown.at(-1)?.id, trashed)
+  const fallback = useChatFallback(c, contact, actions.chat, thread.inbound)
+  const [panel, box] = usePanel(letters)
+  const [open, setOpen] = useState<Open>(null)
+  const [timing, setTiming] = useState<string | null>(null)
+  const [expandQuoted, setExpandQuoted] = useState(false)
+  const [allOpen, setAllOpen] = useState(false)
+  const { ctx, edit, cancelSchedule } = useMessageContext({
+    current,
+    thread,
+    composer,
+    find,
+    expandQuoted,
+    onForward: (messageId) => setOpen({ forward: messageId }),
+  })
+  const groups = useActions({
+    current,
+    thread,
+    composer,
+    find,
+    colleagues,
+    onOpen: setOpen,
+    onDetails: panel.toggle,
+    onUnread: () => {
+      settleRead()
+      changes.unread()
+      onLeave()
+    },
+    onQuoted: () => setExpandQuoted((x) => !x),
+    onExpand: () => setAllOpen((x) => !x),
+    onEdit: edit,
+    onCancelSchedule: cancelSchedule,
+    onTiming: setTiming,
+  })
+  usePageActions({ title: t`This conversation`, actions: groups.flat() }, active)
+  const drop = useFileDrop(editable, (files) => composer.call((h) => h.addFiles(files)))
+  useOpenRequests(thread, composer)
+  return (
+    <CurrentContext value={current}>
+      <div ref={box} className="flex min-h-0 min-w-0 flex-1">
+        <section
+          aria-label={name}
+          className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+          data-conversation-id={c.id}
+          {...drop.props}
+        >
+          <Header
+            back={back}
+            waiting={unanswered(c, thread.inbound.at(-1))}
+            open={open}
+            onOpen={setOpen}
+            groups={groups}
+            keys={active}
+          />
+          <Notices />
+          {find.open && <FindBar find={find} />}
+          <div className="min-h-0 flex-1">
+            <Timeline
+              thread={thread}
+              ctx={ctx}
+              allOpen={allOpen}
+              onAllOpen={() => setAllOpen(true)}
+              contactTyping={colleagues.contactTyping}
+              fallback={fallback}
+              timing={timing}
+              onTiming={setTiming}
+              onEdit={edit}
+              onCancel={cancelSchedule}
+            />
+          </div>
+          {editable && (
+            <footer className={cn(column, "flex shrink-0 flex-col gap-2 pb-4 md:pb-6")}>
+              <Collision colleagues={colleagues} />
+              <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
+            </footer>
+          )}
+          {drop.dragging && (
+            <div className="pointer-events-none absolute inset-0 flex bg-background/90">
+              <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
+            </div>
+          )}
+        </section>
+        <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
+      </div>
+      {changes.dialog}
+      <Suspense fallback={null}>
+        {isPick(open) && <PickDialog pick={open} onClose={() => setOpen(null)} />}
+        {isLink(open) && <LinkDialog kind={open} c={c} messages={thread.shown} onClose={() => setOpen(null)} />}
+        {open && typeof open === "object" && (
+          <ForwardDialog c={c} messageId={open.forward} messages={thread.shown} onClose={() => setOpen(null)} />
+        )}
+      </Suspense>
+    </CurrentContext>
+  )
+}
+
+export function ConversationView(props: Props) {
+  const errorText = useErrorText()
+  const conversation = useConversation(props.id)
+  const c = conversation.data
+  const contact = useContact(c?.contact_id)
+  const channels = useChannelMap()
+  const known = c?.channel_id ? channels.get(c.channel_id) : undefined
+  const fetched = useChannel(c?.channel_id && !known ? c.channel_id : undefined).data
+  if (conversation.isPending)
+    return (
+      <div className="flex flex-col gap-3 p-4">
+        <Skeleton className="h-5 w-56" />
+        <Skeleton className="h-4 w-40" />
+        <Skeleton className="mt-6 h-24 w-2/3" />
+      </div>
+    )
+  if (!c || isGone(conversation.error))
+    return (
+      <EmptyPage
+        title={<Trans>This conversation is not available</Trans>}
+        text={errorText(conversation.error ?? new ApiError(404))}
+        action={
+          <LinkButton variant="outline" to={props.back ?? "/inbox"}>
+            <Trans>Back to the list</Trans>
+          </LinkButton>
+        }
+      />
+    )
+  return <Loaded {...props} c={c} contact={contact.data} channel={known ?? fetched} />
+}

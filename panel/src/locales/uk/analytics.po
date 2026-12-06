@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: uk\n"
+
+#: src/features/analytics/text.ts
+msgid "(not set)"
+msgstr "(не задано)"
+
+#. placeholder {0}: e.rows
+#: src/features/analytics/settings/Exports.tsx
+msgid "{0, plural, one {# row} other {# rows}}"
+msgstr "{0, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{agreed} consented, across visits and days"
+msgstr ""
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
+msgstr "{count, plural, one {{site} надіслав # візит, а за попередні 28 днів — жодного.} few {{site} надіслав # візити, а за попередні 28 днів — жодного.} many {{site} надіслав # візитів, а за попередні 28 днів — жодного.} other {{site} надіслав # візиту, а за попередні 28 днів — жодного.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {# conversation per 1,000 views, against {usual} in the 28 days before.} other {# conversations per 1,000 views, against {usual} in the 28 days before.}}"
+msgstr "{count, plural, one {# розмова на 1000 переглядів, проти {usual} за попередні 28 днів.} few {# розмови на 1000 переглядів, проти {usual} за попередні 28 днів.} many {# розмов на 1000 переглядів, проти {usual} за попередні 28 днів.} other {# розмови на 1000 переглядів, проти {usual} за попередні 28 днів.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {Goal “{goal}” had # conversion, against {usual} a day on average in the week before.} other {Goal “{goal}” had # conversions, against {usual} a day on average in the week before.}}"
+msgstr "{count, plural, one {У цілі «{goal}» була # конверсія, проти {usual} на день у середньому за попередній тиждень.} few {У цілі «{goal}» було # конверсії, проти {usual} на день у середньому за попередній тиждень.} many {У цілі «{goal}» було # конверсій, проти {usual} на день у середньому за попередній тиждень.} other {У цілі «{goal}» було # конверсії, проти {usual} на день у середньому за попередній тиждень.}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{count} in this range, none in the compared days."
+msgstr "{count} у цьому періоді, у порівнюваних днях немає."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {count}, none in the compared days."
+msgstr "{dim} {value}: {count}, у порівнюваних днях немає."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} fell {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} знизилося на {change}, {now} проти {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} rose {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} зросло на {change}, {now} проти {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {metric} {now}, none in the compared days."
+msgstr "{dim} {value}: {metric} {now}, у порівнюваних днях немає."
+
+#: src/features/analytics/Notes.tsx
+msgid "{kind}: {found}"
+msgstr "{kind}: {found}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{lost} left ({lostPart})"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} fell {change}: {now}, against {before} in the compared days."
+msgstr "{metric} знизилося на {change}: {now} проти {before} у порівнюваних днях."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} rose {change}: {now}, against {before} in the compared days."
+msgstr "{metric} зросло на {change}: {now} проти {before} у порівнюваних днях."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric}: {now}, none in the compared days."
+msgstr "{metric}: {now}, у порівнюваних днях немає."
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversation} other {# conversations}}"
+msgstr "{n, plural, one {# розмова} few {# розмови} many {# розмов} other {# розмови}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversion} other {# conversions}}"
+msgstr "{n, plural, one {# конверсія} few {# конверсії} many {# конверсій} other {# конверсії}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# discussion} other {# discussions}}"
+msgstr "{n, plural, one {# обговорення} few {# обговорення} many {# обговорень} other {# обговорення}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# event} other {# events}}"
+msgstr "{n, plural, one {# подія} few {# події} many {# подій} other {# події}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# view} other {# views}}"
+msgstr "{n, plural, one {# перегляд} few {# перегляди} many {# переглядів} other {# перегляду}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visit} other {# visits}}"
+msgstr "{n, plural, one {# візит} few {# візити} many {# візитів} other {# візиту}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visitor} other {# visitors}}"
+msgstr "{n, plural, one {# відвідувач} few {# відвідувачі} many {# відвідувачів} other {# відвідувача}}"
+
+#: src/features/analytics/Revenue.tsx
+msgid "{n} payments, {avg} on average"
+msgstr "Платежів: {n}, у середньому {avg}"
+
+#: src/features/analytics/Overview.tsx
+msgid "{n} visitors in the last 30 minutes"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
+msgstr "{name} не входить до платформ цього ресурсу, тож сервер відхиляє події застосунку. Власник або адміністратор може її ввімкнути."
+
+#: src/features/analytics/Overview.tsx
+msgid "{part} of visitors"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
+msgstr "{rate, plural, one {{dim} {value}: # розмова на 1000 переглядів, проти {site} за всіма сторінками.} few {{dim} {value}: # розмови на 1000 переглядів, проти {site} за всіма сторінками.} many {{dim} {value}: # розмов на 1000 переглядів, проти {site} за всіма сторінками.} other {{dim} {value}: # розмови на 1000 переглядів, проти {site} за всіма сторінками.}}"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "{used} of {limit} analytics events used this month. Events over the limit are dropped until the month ends."
+msgstr "Цього місяця використано подій аналітики: {used} із {limit}. Події понад ліміт відкидаються до кінця місяця."
+
+#: src/features/analytics/settings/General.tsx
+msgid "A change applies to new events. Days already counted keep their zone."
+msgstr "Зміна застосовується до нових подій. Уже пораховані дні зберігають свій часовий пояс."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A changed goal is counted again over the days the detailed records are kept."
+msgstr "Змінена ціль перераховується за дні, у які зберігаються докладні записи."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel follows each visit step by step, so it covers at most 90 days at once, or 31 days for a property with more than 10 million events a month. Pick a shorter range."
+msgstr "Воронка простежує кожен візит крок за кроком, тож охоплює щонайбільше 90 днів одразу або 31 день для ресурсу з понад 10 мільйонами подій на місяць. Виберіть коротший період."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel is made of two to eight goals in a row. Make at least two goals first."
+msgstr "Воронка складається з двох–восьми цілей поспіль. Спершу створіть хоча б дві цілі."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are kept since {day}. Earlier days only have totals, so they cannot show a funnel."
+msgstr "Воронці потрібні кроки кожного візиту, які зберігаються з {day}. За ранішні дні є лише підсумки, тож воронку вони показати не можуть."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are no longer kept for this range."
+msgstr "Воронці потрібні кроки кожного візиту, які за цей період більше не зберігаються."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel shows how many visitors go from one goal to the next within a visit, and where they leave."
+msgstr "Воронка показує, скільки відвідувачів переходить від однієї цілі до наступної в межах візиту і де йде."
+
+#: src/features/analytics/Goals.tsx
+msgid "A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they bring."
+msgstr "Ціль рахує відвідувачів, які переглядають сторінку, надсилають подію чи прокручують досить далеко, і дохід, який вони приносять."
+
+#: src/features/analytics/alertText.ts
+msgid "A goal’s conversions yesterday were at most half its daily average of the week before."
+msgstr "Конверсій цілі вчора було не більше половини її середнього денного значення за попередній тиждень."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "A link shows only its views of this property, read-only, without filters or segments. Revoking or deleting it stops it at once."
+msgstr "Посилання показує лише перегляди цього ресурсу, лише для читання, без фільтрів і сегментів. Відкликання або видалення зупиняють його одразу."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A new goal also counts the days the detailed records are kept, not only from today."
+msgstr "Нова ціль рахує й дні, за які зберігаються докладні записи, а не лише від сьогодні."
+
+#: src/features/analytics/Notes.tsx
+msgid "A new key was made"
+msgstr "Створено новий ключ"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A new password signs out everyone who unlocked the link."
+msgstr "Новий пароль розлогінює всіх, хто відкрив посилання."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A path. * stands for one part of it, ** for any number of them."
+msgstr "Шлях. * замінює одну його частину, ** — будь-яку кількість частин."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A prop name has at most 300 characters and does not start with $ or yuva_."
+msgstr "Ім'я параметра — не більше 300 символів і не починається з $ чи yuva_."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A property can have at most 50 share links. Delete one first."
+msgstr "У ресурсу може бути щонайбільше 50 посилань для спільного доступу. Спершу видаліть одне."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "A range can be at most 400 days long. Pick a shorter one."
+msgstr "Період може бути не довшим за 400 днів. Виберіть коротший."
+
+#: src/features/analytics/alertText.ts
+msgid "A site sent 10 or more visits yesterday and none in the 28 days before."
+msgstr "Сайт надіслав учора 10 або більше візитів, а за попередні 28 днів жодного."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
+msgstr "Перегляди сторінок чи екранів відвідувача без перерви в 30 хвилин протягом одного дня."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page views without a gap of 30 minutes, within one day."
+msgstr "Перегляди сторінок відвідувача без перерви в 30 хвилин протягом одного дня."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's screen views without a gap of 30 minutes, within one day. Each launch of the app starts a new visit."
+msgstr "Перегляди екранів відвідувача без перерви в 30 хвилин протягом одного дня. Кожен запуск застосунку починає новий візит."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "A year earlier"
+msgstr ""
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Actions for {name}"
+msgstr ""
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Add a note to the chart"
+msgstr "Додати нотатку на графік"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Add a rule"
+msgstr "Додати правило"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Add a step"
+msgstr "Додати крок"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Add a website"
+msgstr "Додати сайт"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Add a website or app"
+msgstr "Додати сайт або застосунок"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Add and install"
+msgstr "Додати й установити"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Add note"
+msgstr "Додати нотатку"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add the YuvaAnalytics library of the Yuva package and configure it once at launch. .yuvaScreen counts a SwiftUI screen; in UIKit, call YuvaAnalytics.screen when a screen appears. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Додайте бібліотеку YuvaAnalytics із пакета Yuva й налаштуйте її один раз під час запуску. .yuvaScreen рахує екран SwiftUI; в UIKit викликайте YuvaAnalytics.screen, коли з'являється екран. Без з'єднання події чекають на пристрої до 72 годин і надходять зі своїм часом."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add yuva-analytics from JitPack and configure it once in Application.onCreate. TrackScreen counts a Compose screen. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Додайте yuva-analytics із JitPack і налаштуйте один раз в Application.onCreate. TrackScreen рахує екран Compose. Без з'єднання події чекають на пристрої до 72 годин і надходять зі своїм часом."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Addresses not counted"
+msgstr "Адреси не враховуються"
+
+#: src/features/analytics/Questions.tsx
+msgid "Agents of the inbox can then see this property’s numbers too."
+msgstr "Агенти скриньки тоді теж зможуть бачити показники цього ресурсу."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Agents of this inbox can see the numbers."
+msgstr "Агенти цієї скриньки можуть бачити показники."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Agents of this product can see the numbers."
+msgstr "Агенти цього продукту бачать цифри."
+
+#: src/features/analytics/text.ts
+msgid "AI assistants"
+msgstr "ШІ-асистенти"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Alerts and reports"
+msgstr "Сповіщення та звіти"
+
+#: src/features/analytics/Box.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/analytics/Events.tsx
+msgid "All events"
+msgstr "Усі події"
+
+#: src/features/analytics/Funnels.tsx
+msgid "All funnels"
+msgstr ""
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "All goals"
+msgstr "Усі цілі"
+
+#: src/features/analytics/Questions.tsx
+msgid "An owner or admin can link one in the property’s settings."
+msgstr "Власник або адміністратор може прив'язати її в налаштуваннях ресурсу."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Android app"
+msgstr "Застосунок для Android"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Anyone with the link sees the views you pick, read-only, without signing in."
+msgstr "Будь-хто з посиланням бачить вибрані вами подання, лише для читання, без входу."
+
+#: src/features/analytics/text.ts
+msgid "App"
+msgstr "Застосунок"
+
+#: src/features/analytics/text.ts
+msgid "App version"
+msgstr "Версія застосунку"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Apps send without a domain, so only the platforms turned on here are counted. Events from your backend need no platform."
+msgstr "Застосунки надсилають без домену, тож враховуються лише ввімкнені тут платформи. Події вашого бекенду платформи не потребують."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Ask for a password"
+msgstr "Запитувати пароль"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "At least 8 characters"
+msgstr "Не менше 8 символів"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "At most 10 props can be tracked."
+msgstr "Відстежувати можна не більше 10 параметрів."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Audience"
+msgstr "Аудиторія"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Available until {expires}"
+msgstr "Доступно до {expires}"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Bots"
+msgstr "Боти"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Bots, rate limits, excluded addresses and paths, the monthly limit or a busy server."
+msgstr "Боти, обмеження частоти, виключені адреси й шляхи, місячний ліміт або завантажений сервер."
+
+#: src/features/analytics/text.ts
+msgid "Bounce rate"
+msgstr "Показник відмов"
+
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/GoalDetail.tsx
+msgid "Breakdown"
+msgstr "Розбивка"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Broken down by"
+msgstr "Розбито за"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Broken events, such as a screen address that does not start with app://, a reserved name or too many props."
+msgstr "Некоректні події, наприклад адреса екрана, що не починається з app://, зарезервоване ім'я чи забагато параметрів."
+
+#: src/features/analytics/text.ts
+msgid "Browser"
+msgstr "Браузер"
+
+#: src/features/analytics/text.ts
+msgid "Browser version"
+msgstr "Версія браузера"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Call it once in the browser. During server rendering it does nothing."
+msgstr "Викличте один раз у браузері. Під час серверного рендерингу нічого не робить."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Change the filters"
+msgstr ""
+
+#: src/features/analytics/Notes.tsx
+msgid "Change this note"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "Channel"
+msgstr "Канал"
+
+#: src/features/analytics/text.ts
+msgid "Chat opened"
+msgstr "Чат відкрито"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Children"
+msgstr "Діти"
+
+#: src/features/analytics/Questions.tsx
+msgid "Choose an inbox"
+msgstr "Виберіть скриньку"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Choose children for a site made for children."
+msgstr "Виберіть «Діти» для сайту, зробленого для дітей."
+
+#: src/features/analytics/text.ts
+msgid "City"
+msgstr "Місто"
+
+#: src/features/analytics/Filters.tsx
+msgid "Clear"
+msgstr "Очистити"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts by"
+msgstr "Когорти за"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts fill once visitors agree to a persistent id and come back. The numbers are rebuilt every hour."
+msgstr "Когорти заповнюються, коли відвідувачі погоджуються на постійний ID і повертаються. Показники перераховуються щогодини."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Collection"
+msgstr "Колекція"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with the days"
+msgstr "Порівняти з днями"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Compared days"
+msgstr "Порівнювані дні"
+
+#: src/features/analytics/text.ts
+msgid "Completions"
+msgstr "Завершення"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consent features"
+msgstr "Функції згоди"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Consent mode"
+msgstr "Режим згоди"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id, and signed-in users are linked to their contact."
+msgstr "Відвідувачі, що дали згоду, зберігають постійний ID, а користувачі, що ввійшли, зв'язуються зі своїм контактом."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id."
+msgstr "Відвідувачі, що дали згоду, зберігають постійний ID."
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Retention.tsx
+msgid "Consented visitors only"
+msgstr "Лише відвідувачі, що дали згоду"
+
+#: src/features/analytics/text.ts
+msgid "contains"
+msgstr "містить"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Content blockers often stop scripts from other domains. Serving the script and its endpoint from your own site keeps those visitors counted. The Yuva server has to trust your proxy’s forwarded address; otherwise all visitors look like one."
+msgstr "Блокувальники вмісту часто зупиняють скрипти з інших доменів. Якщо віддавати скрипт і його ендпоїнт зі свого сайту, такі відвідувачі й далі враховуються. Сервер Yuva має довіряти пересланій адресі вашого проксі; інакше всі відвідувачі виглядають як один."
+
+#: src/features/analytics/text.ts
+msgid "Conversations"
+msgstr "Розмови"
+
+#: src/features/analytics/text.ts
+msgid "Conversations per 1,000 views of the page."
+msgstr "Розмов на 1000 переглядів сторінки."
+
+#: src/features/analytics/alertText.ts
+msgid "Conversations per 1,000 views yesterday were at least twice the rate of the 28 days before."
+msgstr "Розмов на 1000 переглядів учора було щонайменше вдвічі більше, ніж за попередні 28 днів."
+
+#: src/features/analytics/text.ts
+msgid "Conversations started on the page, from the chat of the linked inbox."
+msgstr "Розмови, розпочаті на сторінці з чату прив'язаної скриньки."
+
+#: src/features/analytics/Questions.tsx
+msgid "Conversations, feedback, ratings and discussions of the linked inbox show here next to each page’s views. They are counted per page and day; no visitor is ever matched to a contact."
+msgstr "Розмови, відгуки, оцінки й обговорення прив'язаної скриньки показуються тут поруч із переглядами кожної сторінки. Вони рахуються за сторінками й днями; жоден відвідувач не зіставляється з контактом."
+
+#: src/features/analytics/text.ts
+msgid "Conversion rate"
+msgstr "Коефіцієнт конверсії"
+
+#: src/features/analytics/text.ts
+msgid "Conversions"
+msgstr "Конверсії"
+
+#: src/features/analytics/text.ts
+msgid "Conversions per 100 visitors."
+msgstr "Конверсій на 100 відвідувачів."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
+msgstr "Скопіюйте зараз; удруге не показується. Загублені посилання можна лише відкликати й створити заново."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Count my visits again"
+msgstr "Знову рахувати мої візити"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count visitors, pages, sources, places and devices without cookies and without storing IP addresses."
+msgstr "Рахуйте відвідувачів, сторінки, джерела, місця й пристрої без cookie та без зберігання IP-адрес."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count your website’s visitors"
+msgstr "Рахуйте відвідувачів вашого сайту"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Counted"
+msgstr "Враховано"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Counted as"
+msgstr "Враховується як"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Countries"
+msgstr "Країни"
+
+#: src/features/analytics/text.ts
+msgid "Country"
+msgstr "Країна"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Counts every visitor without asking: nothing is stored on the device and no IP address is kept."
+msgstr "Рахує кожного відвідувача без запиту: на пристрої нічого не зберігається і IP-адреса не зберігається."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Counts the visitors who reached each step after the ones before it, within one visit on one day. Numbers are at most ten minutes old."
+msgstr "Рахує відвідувачів, що дійшли до кожного кроку після попередніх, у межах одного візиту за один день. Дані не старші за десять хвилин."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Currency"
+msgstr "Валюта"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Current view"
+msgstr "Поточне подання"
+
+#: src/features/analytics/text.ts
+msgid "Custom and built-in events."
+msgstr "Власні та вбудовані події."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Custom range…"
+msgstr "Власний період…"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Data"
+msgstr "Дані"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "data-outbound counts clicks on links to other sites, data-files downloads of documents and archives, and data-chat each time a visitor opens the chat. track() sends your own events with up to 30 props; e-mail addresses in props are dropped. Make goals from events in the Goals view."
+msgstr "data-outbound рахує кліки за посиланнями на інші сайти, data-files — завантаження документів і архівів, а data-chat — кожне відкриття чату відвідувачем. track() надсилає ваші події з до 30 параметрами; адреси електронної пошти в параметрах відкидаються. Створюйте цілі з подій у поданні «Цілі»."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Day"
+msgstr "День"
+
+#: src/features/analytics/Retention.tsx
+msgid "Day {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Day by day"
+msgstr "За днями"
+
+#: src/features/analytics/Retention.tsx
+msgid "Days"
+msgstr "Дні"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Days are counted in this time zone"
+msgstr "Дні рахуються в цьому часовому поясі"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Days are in the property’s time zone. Their totals are counted again without them."
+msgstr "Дні — у часовому поясі ресурсу. Їхні підсумки перераховуються без них."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Days waiting to be summed up"
+msgstr "Днів чекають підсумовування"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete"
+msgstr "Видалити"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete {0}?"
+msgstr "Видалити {0}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete {name}?"
+msgstr "Видалити {name}?"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete a segment"
+msgstr ""
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data"
+msgstr "Видалити всі дані"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data of {0}?"
+msgstr "Видалити всі дані {0}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete days"
+msgstr "Видалити дні"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnel"
+msgstr "Видалити воронку"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete goal"
+msgstr "Видалити ціль"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete note"
+msgstr "Видалити нотатку"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete segment"
+msgstr "Видалити сегмент"
+
+#. placeholder {0}: funnel.name
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the funnel “{0}”?"
+msgstr "Видалити воронку «{0}»?"
+
+#. placeholder {0}: goal.name
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete the goal “{0}”?"
+msgstr "Видалити ціль «{0}»?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the property"
+msgstr "Видалити ресурс"
+
+#. placeholder {0}: s.name
+#: src/features/analytics/Segments.tsx
+msgid "Delete the segment “{0}”?"
+msgstr "Видалити сегмент «{0}»?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the visits and events of {span}?"
+msgstr "Видалити візити й події за {span}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete these days"
+msgstr "Видалити ці дні"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete this note?"
+msgstr "Видалити цю нотатку?"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "deleted {expires}"
+msgstr "видалено {expires}"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Deleting in the background. The numbers update when it is done."
+msgstr "Видалення у фоні. Показники оновляться, коли воно завершиться."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Depth in %"
+msgstr "Глибина у %"
+
+#: src/features/analytics/text.ts
+msgid "Desktop"
+msgstr "Комп'ютер"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Detailed records are kept since {rawDay}."
+msgstr "Докладні записи зберігаються з {rawDay}."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Detailed records kept since"
+msgstr "Докладні записи зберігаються з"
+
+#: src/features/analytics/text.ts
+msgid "Device"
+msgstr "Пристрій"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Devices"
+msgstr "Пристрої"
+
+#: src/features/analytics/text.ts
+msgid "Direct"
+msgstr "Напряму"
+
+#: src/features/analytics/text.ts
+msgid "Direct / none"
+msgstr "Напряму / немає"
+
+#: src/features/analytics/text.ts
+msgid "Discussion threads started on the page."
+msgstr "Гілки обговорень, розпочаті на сторінці."
+
+#: src/features/analytics/text.ts
+msgid "Discussions"
+msgstr "Обговорення"
+
+#: src/features/analytics/text.ts
+msgid "Distinct visitors per day, added up over the days of the range. Someone who comes back on another day counts again."
+msgstr "Унікальні відвідувачі за день, підсумовані за днями періоду. Той, хто повернувся в інший день, рахується знову."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Do not count my visits"
+msgstr "Не рахувати мої візити"
+
+#: src/features/analytics/text.ts
+msgid "does not contain"
+msgstr "не містить"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Domains"
+msgstr "Домени"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Download"
+msgstr "Завантажити"
+
+#: src/features/analytics/CsvButton.tsx
+msgid "Download CSV"
+msgstr "Завантажити CSV"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Dropped"
+msgstr "Відкинуто"
+
+#: src/features/analytics/text.ts
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Edit"
+msgstr "Змінити"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Edit funnel"
+msgstr "Змінити воронку"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Edit goal"
+msgstr "Змінити ціль"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Notes.tsx
+msgid "Edit note"
+msgstr "Змінити нотатку"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Edit share link"
+msgstr "Змінити посилання для спільного доступу"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Enter the password you were given with the link."
+msgstr "Введіть пароль, який вам дали разом із посиланням."
+
+#: src/features/analytics/text.ts
+msgid "Entry page"
+msgstr "Сторінка входу"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "equal to"
+msgstr "дорівнює"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Event"
+msgstr "Подія"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event}"
+msgstr "Подія {event}"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event} with {key} = {value}"
+msgstr "Подія {event} з {key} = {value}"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/text.ts
+#: src/features/analytics/views.ts
+msgid "Events"
+msgstr "Події"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Events are arriving."
+msgstr "Події надходять."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Events count only after the page calls yuva.consent with analytics set to true. Install the script with data-consent=\"required\"."
+msgstr "Події рахуються лише після того, як сторінка викличе yuva.consent з analytics, що дорівнює true. Установіть скрипт із data-consent=\"required\"."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every event with its visit’s page, source, place and device, as NDJSON. Visits are numbered within the file; there is no visitor id, address or contact. At most 31 days."
+msgstr "Кожна подія зі сторінкою, джерелом, місцем і пристроєм її візиту, у форматі NDJSON. Візити нумеруються в межах файлу; ID відвідувача, адреси й контакта немає. Не більше 31 дня."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Every Monday at 08:00 in {zone}, about the week before."
+msgstr "Щопонеділка о 08:00 ({zone}) про підсумки попереднього тижня."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range and the filters you are looking at, without a comparison."
+msgstr "Кожен рядок періоду й фільтрів, які ви дивитеся, без порівняння."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range you are looking at, without a comparison."
+msgstr "Кожен рядок періоду, який ви дивитеся, без порівняння."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Every visit, event and total is deleted. The property and its key stay, and counting goes on."
+msgstr "Кожен візит, подія й підсумок видаляються. Ресурс і його ключ залишаються, а підрахунок триває."
+
+#: src/features/analytics/Segments.tsx
+msgid "Everyone who sees this property can pick it. You, owners and admins can change it."
+msgstr "Його може вибрати кожен, хто бачить цей ресурс. Змінити його можете ви, власники й адміністратори."
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Everyone who sees this property sees the note, such as a launch or a campaign."
+msgstr "Нотатку бачить кожен, хто бачить цей ресурс, наприклад запуск чи кампанію."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Excluded"
+msgstr "Виключено"
+
+#: src/features/analytics/text.ts
+msgid "Exit page"
+msgstr "Сторінка виходу"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expired"
+msgstr "Сплив"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Expires"
+msgstr "Спливає"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Спливає {expires}"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Export"
+msgstr "Експорт"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Export progress"
+msgstr "Перебіг експорту"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Exports"
+msgstr "Експорти"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Failed"
+msgstr "Не вдалося"
+
+#: src/features/analytics/text.ts
+msgid "Feedback"
+msgstr "Відгуки"
+
+#: src/features/analytics/Questions.tsx
+msgid "Fewer than 100 views"
+msgstr "Менше 100 переглядів"
+
+#: src/features/analytics/text.ts
+msgid "File download"
+msgstr "Завантаження файлу"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Files are made in the background and deleted seven days later."
+msgstr "Файли створюються у фоні й видаляються через сім днів."
+
+#: src/features/analytics/ViewMenu.tsx
+msgid "Filter"
+msgstr ""
+
+#: src/features/analytics/RowLabel.tsx
+msgid "Filter by this"
+msgstr "Фільтрувати за цим"
+
+#: src/features/analytics/Filters.tsx
+msgid "Filters"
+msgstr "Фільтри"
+
+#: src/features/analytics/Retention.tsx
+msgid "First day"
+msgstr "Перший день"
+
+#: src/features/analytics/Retention.tsx
+msgid "First month"
+msgstr "Перший місяць"
+
+#: src/features/analytics/text.ts
+msgid "First page or screen"
+msgstr "Перша сторінка або екран"
+
+#: src/features/analytics/text.ts
+msgid "First screen"
+msgstr "Перший екран"
+
+#: src/features/analytics/Retention.tsx
+msgid "First week"
+msgstr "Перший тиждень"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote for iPhone"
+msgstr "Наприклад, Fieldnote для iPhone"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote website"
+msgstr "Наприклад, сайт Fieldnote"
+
+#: src/features/analytics/settings/General.tsx
+msgid "For revenue, an ISO code like EUR."
+msgstr "Для доходу — код ISO, наприклад EUR."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an <0>API key</0> with the analytics:write scope, which stays on your server."
+msgstr "Для того, що бачить лише ваш бекенд, наприклад реєстрації чи платежу. Track пересилає адресу й браузер відвідувача, тож подія приєднується до його візиту; запити з Do Not Track чи Global Privacy Control не надсилаються. Потрібен <0>ключ API</0> з областю analytics:write, який залишається на вашому сервері."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an API key with the analytics:write scope from an owner or admin, which stays on your server."
+msgstr "Для того, що бачить лише ваш бекенд, наприклад реєстрації чи платежу. Track пересилає адресу й браузер відвідувача, тож подія приєднується до його візиту; запити з Do Not Track чи Global Privacy Control не надсилаються. Потрібен ключ API з областю analytics:write від власника або адміністратора, який залишається на вашому сервері."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Format"
+msgstr "Формат"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "From"
+msgstr "Від"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
+msgstr "З сайту, що не входить до доменів, або із застосунку, платформу якого не ввімкнено."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "From pricing to signup"
+msgstr "Від тарифів до реєстрації"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/views.ts
+msgid "Funnels"
+msgstr "Воронки"
+
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "General"
+msgstr "Загальні"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Go to goals"
+msgstr "Перейти до цілей"
+
+#. placeholder {0}: a.text
+#: src/features/analytics/Notes.tsx
+msgid "Goal “{0}” was created"
+msgstr "Ціль «{0}» створено"
+
+#: src/features/analytics/alertText.ts
+msgid "Goal drop"
+msgstr "Падіння цілі"
+
+#: src/features/analytics/Goals.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Goals"
+msgstr "Цілі"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Had an address removed"
+msgstr ""
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Health"
+msgstr "Стан"
+
+#: src/features/analytics/text.ts
+msgid "Helpful"
+msgstr "Корисно"
+
+#: src/features/analytics/Questions.tsx
+msgid "Helpful and not helpful"
+msgstr "Корисно й не допомогло"
+
+#: src/features/analytics/text.ts
+msgid "Helpful ratings out of all ratings."
+msgstr "Оцінки «корисно» від усіх оцінок."
+
+#: src/features/analytics/text.ts
+msgid "Helpful share"
+msgstr "Частка «корисно»"
+
+#: src/features/analytics/text.ts
+msgid "Host"
+msgstr "Хост"
+
+#: src/features/analytics/text.ts
+msgid "Host or app"
+msgstr "Хост або застосунок"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "How to install"
+msgstr "Як установити"
+
+#: src/features/analytics/Events.tsx
+msgid "How to send events"
+msgstr "Як надсилати події"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "I saved it"
+msgstr "Я зберіг(ла)"
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: src/features/analytics/Overview.tsx
+msgid "Includes today so far; the days it is compared with are whole"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "Install"
+msgstr "Установити"
+
+#: src/features/analytics/text.ts
+msgid "Internal"
+msgstr "Внутрішній"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Invalid"
+msgstr "Недійсно"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Investors"
+msgstr "Інвестори"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "iOS app"
+msgstr "Застосунок для iOS"
+
+#: src/features/analytics/text.ts
+msgid "is"
+msgstr "дорівнює"
+
+#: src/features/analytics/text.ts
+msgid "is not"
+msgstr "не дорівнює"
+
+#: src/features/analytics/Segments.tsx
+msgid "It is gone for everyone who uses it. The numbers stay."
+msgstr "Він зник для всіх, хто ним користується. Показники залишаються."
+
+#: src/features/analytics/SharePage.tsx
+msgid "It may have expired or been revoked. Ask the person who shared it for a new one."
+msgstr "Можливо, він сплив або був відкликаний. Попросіть того, хто ним поділився, дати новий."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Its goals stay."
+msgstr "Його цілі залишаються."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Its numbers are deleted too. This cannot be undone."
+msgstr "Його показники теж видаляються. Це неможливо скасувати."
+
+#: src/features/analytics/Events.tsx
+msgid "Keep only visits with this value"
+msgstr "Залишити лише візити з цим значенням"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Key"
+msgstr "Ключ"
+
+#: src/features/analytics/text.ts
+msgid "Language"
+msgstr "Мова"
+
+#: src/features/analytics/text.ts
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: src/features/analytics/text.ts
+msgid "Last 12 months"
+msgstr "Останні 12 місяців"
+
+#: src/features/analytics/text.ts
+msgid "Last 28 days"
+msgstr "Останні 28 днів"
+
+#: src/features/analytics/text.ts
+msgid "Last 30 days"
+msgstr "Останні 30 днів"
+
+#: src/features/analytics/text.ts
+msgid "Last 6 months"
+msgstr "Останні 6 місяців"
+
+#: src/features/analytics/text.ts
+msgid "Last 7 days"
+msgstr "Останні 7 днів"
+
+#: src/features/analytics/text.ts
+msgid "Last 90 days"
+msgstr "Останні 90 днів"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/Health.tsx
+msgid "Last event"
+msgstr "Остання подія"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Last event: {last}"
+msgstr "Остання подія: {last}"
+
+#: src/features/analytics/text.ts
+msgid "Last month"
+msgstr "Минулий місяць"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "last opened {viewed}"
+msgstr "востаннє відкрито {viewed}"
+
+#: src/features/analytics/text.ts
+msgid "Last page or screen"
+msgstr "Остання сторінка або екран"
+
+#: src/features/analytics/text.ts
+msgid "Last screen"
+msgstr "Останній екран"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Leave empty to keep the current one"
+msgstr "Залиште порожнім, щоб зберегти поточний"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link an inbox to see support per page"
+msgstr "Прив'яжіть скриньку, щоб бачити підтримку за сторінками"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link inbox"
+msgstr "Прив'язати скриньку"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Link signed-in users to their contact"
+msgstr "Зв'язувати користувачів, що ввійшли, з їхнім контактом"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Location database"
+msgstr "База місцезнаходжень"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Locations"
+msgstr "Місця"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created}"
+msgstr "Створено {created}"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created} by {by}"
+msgstr "Створено {created}, автор: {by}"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key"
+msgstr "Створити новий ключ"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key?"
+msgstr "Створити новий ключ?"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Make link"
+msgstr "Створити посилання"
+
+#: src/features/analytics/text.ts
+msgid "matches"
+msgstr "відповідає"
+
+#: src/features/analytics/text.ts
+msgid "Mobile"
+msgstr "Мобільний"
+
+#: src/features/analytics/Retention.tsx
+msgid "Month {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Monthly"
+msgstr "Щомісяця"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Monthly limit"
+msgstr "Місячний ліміт"
+
+#: src/features/analytics/Retention.tsx
+msgid "Months"
+msgstr "Місяці"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move down"
+msgstr "Перемістити вниз"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move up"
+msgstr "Перемістити вгору"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Name"
+msgstr "Ім'я"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs a linked inbox under General: its identity secret signs the tokens."
+msgstr "Потрібна прив'язана скринька в «Загальних»: її секрет особи підписує токени."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Needs a linked inbox. {help}"
+msgstr "Потрібна прив'язана скринька. {help}"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs the persistent id: a visitor is linked through it."
+msgstr "Потрібен постійний ID: через нього зв'язується відвідувач."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "never opened"
+msgstr "жодного разу не відкрито"
+
+#: src/features/analytics/text.ts
+msgid "New"
+msgstr "Нове"
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value} with {count}, none in the compared days."
+msgstr "Нове {kind}: {value}, {count}, у порівнюваних днях немає."
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
+msgstr "Нове {kind}: {value}. {metric}: {now}, у порівнюваних днях немає."
+
+#: src/features/analytics/Overview.tsx
+msgid "New and returning"
+msgstr "Нові та ті, що повернулися"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
+msgid "New funnel"
+msgstr "Нова воронка"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/Goals.tsx
+msgid "New goal"
+msgstr "Нова ціль"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "New link"
+msgstr "Нове посилання"
+
+#: src/features/analytics/text.ts
+msgid "New or returning"
+msgstr "Нові або ті, що повернулися"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "New pricing page"
+msgstr "Нова сторінка тарифів"
+
+#: src/features/analytics/alertText.ts
+msgid "New referrer"
+msgstr "Нове джерело переходу"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "New share link"
+msgstr "Нове посилання для спільного доступу"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "No comparison"
+msgstr "Без порівняння"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "No consent features are offered."
+msgstr "Функції згоди не пропонуються."
+
+#: src/features/analytics/Questions.tsx
+msgid "No conversations, feedback, ratings or discussions from these pages in this range."
+msgstr "У цьому періоді немає розмов, відгуків, оцінок чи обговорень із цих сторінок."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "No event yet."
+msgstr "Подій поки немає."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "No events yet"
+msgstr "Подій поки немає"
+
+#: src/features/analytics/Funnels.tsx
+msgid "No funnels yet"
+msgstr "Воронок поки немає"
+
+#: src/features/analytics/Goals.tsx
+msgid "No goals yet"
+msgstr "Цілей поки немає"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "No props are tracked."
+msgstr "Параметри не відстежуються."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "No scheduled reports."
+msgstr "Запланованих звітів немає."
+
+#: src/features/analytics/Segments.tsx
+msgid "No segment"
+msgstr "Без сегмента"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "No share links yet. Owners and admins make them."
+msgstr "Посилань для спільного доступу поки немає. Їх створюють власники й адміністратори."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Nobody reached the first step in this range."
+msgstr "У цьому періоді ніхто не дійшов до першого кроку."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "None"
+msgstr "Немає"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "None yet"
+msgstr "Поки немає"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "None, owners and admins only"
+msgstr "Немає, лише власники й адміністратори"
+
+#: src/features/analytics/Box.tsx
+msgid "Not available for this range."
+msgstr "Недоступно для цього періоду."
+
+#: src/features/analytics/text.ts
+msgid "Not helpful"
+msgstr "Не допомогло"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Note"
+msgstr "Нотатка"
+
+#: src/features/analytics/Notes.tsx
+msgid "Notes"
+msgstr "Нотатки"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Nothing"
+msgstr "Нічого"
+
+#: src/features/analytics/Box.tsx
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/EventTable.tsx
+#: src/features/analytics/TimeChart.tsx
+msgid "Nothing counted in this range."
+msgstr "У цьому періоді нічого не пораховано."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Notify me"
+msgstr "Сповіщати мене"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
+msgstr ""
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Off"
+msgstr "Вимк."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
+msgstr "Пропонується лише відвідувачам, які погоджуються у вашому інструменті згоди. Усі інші рахуються як раніше, по одному дню і без чогось на пристрої."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
+msgstr "Старше за 72 години. Застосунки зберігають події без з'єднання не довше за цей строк."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On its way to {email}."
+msgstr "На шляху до {email}."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
+msgstr "1-го числа кожного місяця о 08:00 ({zone}) про підсумки попереднього місяця."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
+msgstr "Одна IP-адреса або діапазон у рядку, до 50, наприклад вашого офісу чи служби моніторингу."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One path per line, up to 50. * stands for one part of the path, ** for any number of them."
+msgstr "Один шлях у рядку, до 50. * замінює одну частину шляху, ** — будь-яку кількість частин."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "One per line, like https://example.com or https://*.example.com. Without any, no other site can show it in a frame."
+msgstr "По одному в рядку, наприклад https://example.com або https://*.example.com. Без них жоден інший сайт не зможе показувати його у фреймі."
+
+#: src/features/analytics/settings/General.tsx
+msgid "One per line. *.example.com covers every subdomain, but not example.com itself."
+msgstr "По одному в рядку. *.example.com охоплює всі піддомени, але не сам example.com."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One prop name per line, up to 10, such as plan."
+msgstr "Одне ім'я параметра в рядку, до 10, наприклад plan."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "One row per day with visitors, visits, views, bounce rate, durations and scroll depth. At most 400 days."
+msgstr "Один рядок на день: відвідувачі, візити, перегляди, показник відмов, тривалості та глибина прокручування. Не більше 400 днів."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Only for you, by e-mail to {email}. Reports are plain numbers, with no images and nothing that tracks opening or clicks."
+msgstr "Лише для вас, електронною поштою на {email}. Звіти — прості числа, без зображень і без відстеження відкриттів чи кліків."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Only members see it, to tell links apart."
+msgstr "Бачать лише учасники, щоб розрізняти посилання."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only the country is kept, never the region or city."
+msgstr "Зберігається лише країна, ніколи регіон чи місто."
+
+#: src/features/analytics/Realtime.tsx
+msgid "Only totals are shown. There is no list of individual visitors."
+msgstr "Показуються лише підсумки. Списку окремих відвідувачів немає."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only with consent"
+msgstr "Лише зі згодою"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Only with prop"
+msgstr "Лише з параметром"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Open consent features"
+msgstr "Відкрити функції згоди"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Open report"
+msgstr "Відкрити звіт"
+
+#: src/features/analytics/text.ts
+msgid "Operating system"
+msgstr "Операційна система"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Opt-out link"
+msgstr "Посилання для відмови"
+
+#: src/features/analytics/text.ts
+msgid "Organic search"
+msgstr "Органічний пошук"
+
+#: src/features/analytics/text.ts
+msgid "OS version"
+msgstr "Версія ОС"
+
+#: src/features/analytics/text.ts
+msgid "Other"
+msgstr "Інше"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Other days…"
+msgstr ""
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Other drops"
+msgstr "Інші падіння"
+
+#: src/features/analytics/Events.tsx
+msgid "Other prop"
+msgstr "Інший параметр"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Other sites"
+msgstr "Інші сайти"
+
+#: src/features/analytics/text.ts
+msgid "Outbound link"
+msgstr "Зовнішнє посилання"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Overview"
+msgstr "Огляд"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Own domain"
+msgstr "Власний домен"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
+msgstr "Воронки з цілей створюють власники й адміністратори. Вони з'являються тут із відсівом на кожному кроці."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. They show up here with their conversions."
+msgstr "Цілі створюють власники й адміністратори. Вони з'являються тут зі своїми конверсіями."
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Page"
+msgstr "Сторінка"
+
+#: src/features/analytics/text.ts
+msgid "Page feedback sent from the page."
+msgstr "Відгуки про сторінку, надіслані зі сторінки."
+
+#: src/features/analytics/text.ts
+msgid "Page not found"
+msgstr "Сторінку не знайдено"
+
+#: src/features/analytics/text.ts
+msgid "Page or screen"
+msgstr "Сторінка або екран"
+
+#: src/features/analytics/goalText.ts
+msgid "Page view of {path}"
+msgstr "Перегляд сторінки {path}"
+
+#: src/features/analytics/text.ts
+msgid "Pages"
+msgstr "Сторінки"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens"
+msgstr "Сторінки й екрани"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens viewed."
+msgstr "Переглянуті сторінки й екрани."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages not counted"
+msgstr "Сторінки не враховуються"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages that match a pattern are counted under one path, so every order page adds up as one. Addresses in a path are always replaced."
+msgstr "Сторінки, що відповідають шаблону, рахуються під одним шляхом, тож усі сторінки замовлень складаються в одну. Адреси в шляху завжди замінюються."
+
+#: src/features/analytics/text.ts
+msgid "Pages viewed."
+msgstr "Переглянуті сторінки."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews"
+msgstr "Перегляди сторінок"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews divided by visits."
+msgstr "Перегляди сторінок, поділені на візити."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews in the last 30 minutes"
+msgstr "Перегляди сторінок за останні 30 хвилин"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews per minute"
+msgstr "Переглядів сторінок на хвилину"
+
+#: src/features/analytics/text.ts
+msgid "Paid search"
+msgstr "Платний пошук"
+
+#: src/features/analytics/text.ts
+msgid "Paid social"
+msgstr "Платні соцмережі"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/settings/Sharing.tsx
+#: src/features/analytics/Unlock.tsx
+msgid "Password"
+msgstr "Пароль"
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Past alerts"
+msgstr "Минулі сповіщення"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Path rules"
+msgstr "Правила шляхів"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pattern"
+msgstr "Шаблон"
+
+#: src/features/analytics/Segments.tsx
+msgid "Paying customers from Germany"
+msgstr "Клієнти, що платять, з Німеччини"
+
+#: src/features/analytics/text.ts
+msgid "Per 1,000 views"
+msgstr "На 1000 переглядів"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per day"
+msgstr "на день"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Per day"
+msgstr "На день"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per hour"
+msgstr "на годину"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per week"
+msgstr "на тиждень"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Period before"
+msgstr ""
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Persistent id"
+msgstr "Постійний ID"
+
+#: src/features/analytics/text.ts
+msgid "Phone"
+msgstr "Телефон"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Pick a goal"
+msgstr "Виберіть ціль"
+
+#: src/features/analytics/Events.tsx
+msgid "Pick a prop to see the values this event carried."
+msgstr "Виберіть параметр, щоб побачити значення, які несла ця подія."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Pick at least one platform."
+msgstr "Виберіть хоча б одну платформу."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Pick at least one view."
+msgstr "Виберіть хоча б одне подання."
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/text.ts
+msgid "Platform"
+msgstr "Платформа"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Platforms"
+msgstr "Платформи"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Product"
+msgstr "Продукт"
+
+#: src/features/analytics/text.ts
+msgid "Prop"
+msgstr "Параметр"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name"
+msgstr "Ім'я параметра"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name, like plan"
+msgstr "Ім'я параметра, наприклад plan"
+
+#: src/features/analytics/Events.tsx
+msgid "Properties for children keep no props, only the address of outbound links and downloads."
+msgstr "Ресурси для дітей не зберігають параметри, лише адресу зовнішніх посилань і завантажень."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Properties for children keep no props, so none can be tracked."
+msgstr "Ресурси для дітей не зберігають параметри, тож відстежувати їх не можна."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Properties for children never keep an id on the device or link visits to a contact."
+msgstr "Ресурси для дітей ніколи не зберігають ID на пристрої й не зв'язують візити з контактом."
+
+#: src/features/analytics/Retention.tsx
+msgid "Properties for children never keep an id on the device, so they have no retention."
+msgstr "Ресурси для дітей ніколи не зберігають ID на пристрої, тож утримання в них немає."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Property name"
+msgstr "Назва ресурсу"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Props"
+msgstr "Параметри"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put the script in the head of every page. It counts page views, also when a single-page app changes the address, and stores nothing on the visitor’s device."
+msgstr "Помістіть скрипт у head кожної сторінки. Він рахує перегляди сторінок, зокрема коли односторінковий застосунок змінює адресу, і нічого не зберігає на пристрої відвідувача."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
+msgstr "Помістіть ці посилання на сторінку про конфіденційність. Відмова — єдине, що скрипт зберігає на пристрої відвідувача, і лише коли той попросить. Відвідувачі з Do Not Track чи Global Privacy Control ніколи не рахуються."
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/views.ts
+msgid "Questions"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Range"
+msgstr "Період"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ranked by conversations per 1,000 views; pages with fewer than 100 views come after the others. Counted per page and day, never per visitor or contact."
+msgstr "Сортування за розмовами на 1000 переглядів; сторінки з менш ніж 100 переглядами йдуть після решти. Рахується за сторінками й днями, ніколи за відвідувачами чи контактами."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Rate limits"
+msgstr "Обмеження частоти"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ratings"
+msgstr "Оцінки"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw events"
+msgstr "Необроблені події"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw exports cover at most 31 days."
+msgstr "Необроблені експорти охоплюють не більше 31 дня."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Reached when a visitor"
+msgstr "Досягається, коли відвідувач"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Realtime"
+msgstr "У реальному часі"
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour, last at {built}."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour."
+msgstr "Перераховується щогодини."
+
+#: src/features/analytics/text.ts
+msgid "Referral"
+msgstr "Перехід за посиланням"
+
+#: src/features/analytics/text.ts
+msgid "Referrer"
+msgstr "Джерело переходу"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Refused"
+msgstr "Відхилено"
+
+#: src/features/analytics/text.ts
+msgid "Region"
+msgstr "Регіон"
+
+#: src/features/analytics/Filters.tsx
+msgid "Remove filter"
+msgstr "Прибрати фільтр"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Remove rule"
+msgstr "Видалити правило"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Remove step"
+msgstr "Видалити крок"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Rename “{0}”…"
+msgstr "Перейменувати «{0}»…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Rename segment"
+msgstr "Перейменувати сегмент"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Render the component once, in the root layout. It renders nothing; useYuvaAnalytics() gives the methods anywhere below it."
+msgstr "Відобразіть компонент один раз у кореневому макеті. Він нічого не малює; useYuvaAnalytics() дає методи будь-де нижче нього."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Report"
+msgstr "Звіт"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Reports"
+msgstr ""
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/views.ts
+msgid "Retention"
+msgstr "Утримання"
+
+#: src/features/analytics/Retention.tsx
+msgid "Retention needs consent features"
+msgstr "Утриманню потрібні функції згоди"
+
+#: src/features/analytics/text.ts
+msgid "Returning"
+msgstr "Ті, що повернулися"
+
+#: src/features/analytics/Revenue.tsx
+#: src/features/analytics/text.ts
+msgid "Revenue"
+msgstr "Дохід"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke"
+msgstr "Відкликати"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke {name}?"
+msgstr "Відкликати {name}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoked"
+msgstr "Відкликано"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Rows"
+msgstr "Рядки"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Running"
+msgstr "Виконується"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Save"
+msgstr "Зберегти"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Save the changes to “{0}”"
+msgstr "Зберегти зміни в «{0}»"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save the filters as a new segment…"
+msgstr "Зберегти фільтри як новий сегмент…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save these filters as a segment"
+msgstr "Зберегти ці фільтри як сегмент"
+
+#: src/features/analytics/text.ts
+msgid "Screen"
+msgstr "Екран"
+
+#: src/features/analytics/text.ts
+msgid "Screen size"
+msgstr "Розмір екрана"
+
+#: src/features/analytics/text.ts
+msgid "Screen views"
+msgstr "Перегляди екранів"
+
+#: src/features/analytics/text.ts
+msgid "Screen views divided by visits."
+msgstr "Перегляди екранів, поділені на візити."
+
+#: src/features/analytics/text.ts
+msgid "Screen views in the last 30 minutes"
+msgstr "Перегляди екранів за останні 30 хвилин"
+
+#: src/features/analytics/text.ts
+msgid "Screen views per minute"
+msgstr "Переглядів екранів на хвилину"
+
+#: src/features/analytics/text.ts
+msgid "Screens"
+msgstr "Екрани"
+
+#: src/features/analytics/text.ts
+msgid "Screens viewed."
+msgstr "Переглянуті екрани."
+
+#: src/features/analytics/text.ts
+msgid "Scroll depth"
+msgstr "Глибина прокручування"
+
+#: src/features/analytics/goalText.ts
+msgid "Scrolled to {pct} on {path}"
+msgstr "Прокручування до {pct} на {path}"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Scrolls"
+msgstr "Прокручування"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Segment: {0}"
+msgstr ""
+
+#: src/features/analytics/Segments.tsx
+msgid "Segments"
+msgstr "Сегменти"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Send a screen or an event from your app or backend while this page is open, and see whether it reached the server. Refreshes every 5 seconds."
+msgstr "Надішліть екран або подію із застосунку чи бекенду, поки ця сторінка відкрита, і подивіться, чи дійшла вона до сервера. Оновлюється кожні 5 секунд."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Send me one now"
+msgstr "Надішліть мені одну зараз"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Sends an event"
+msgstr "Надсилає подію"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Separate several with spaces. *.example.com covers every subdomain."
+msgstr "Кілька розділяйте пробілами. *.example.com охоплює всі піддомени."
+
+#: src/features/analytics/text.ts
+msgid "Server"
+msgstr "Сервер"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Server busy"
+msgstr "Сервер зайнятий"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/views.ts
+msgid "Settings"
+msgstr "Налаштування"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Share"
+msgstr "Поділитися"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Share links"
+msgstr "Посилання для спільного доступу"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Shared with Yuva"
+msgstr "Передано Yuva"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Sharing"
+msgstr "Спільний доступ"
+
+#: src/features/analytics/Events.tsx
+msgid "Show"
+msgstr "Показати"
+
+#: src/features/analytics/FunnelReport.tsx
+#: src/features/analytics/QueryProblem.tsx
+msgid "Show from {day}"
+msgstr "Показати з {day}"
+
+#: src/features/analytics/Events.tsx
+msgid "Show its props"
+msgstr "Показати його параметри"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Show the days"
+msgstr "Показати дні"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Show the last 30 days"
+msgstr "Показати останні 30 днів"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Signed up"
+msgstr "Зареєструвався"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Sites and apps"
+msgstr "Сайти й застосунки"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Sites that may embed it"
+msgstr "Сайти, які можуть його вбудовувати"
+
+#: src/features/analytics/text.ts
+msgid "Social"
+msgstr "Соцмережі"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Some events were dropped. The reasons are below."
+msgstr "Деякі події відкинуто. Причини нижче."
+
+#: src/features/analytics/text.ts
+msgid "Source"
+msgstr "Джерело"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Realtime.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Sources"
+msgstr "Джерела"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Start over"
+msgstr "Почати заново"
+
+#: src/features/analytics/Overview.tsx
+msgid "Started a conversation"
+msgstr "Розпочали розмову"
+
+#. placeholder {0}: i + 1
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Step {0}"
+msgstr "Крок {0}"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Steps"
+msgstr "Кроки"
+
+#: src/features/analytics/alertText.ts
+msgid "Support load"
+msgstr "Навантаження на підтримку"
+
+#: src/features/analytics/Questions.tsx
+msgid "Support numbers can only be filtered by page and host. The other filters are left out here."
+msgstr "Показники підтримки можна фільтрувати лише за сторінкою та хостом. Решта фільтрів тут не застосовується."
+
+#: src/features/analytics/text.ts
+msgid "Tablet"
+msgstr "Планшет"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Taken and stored. They show up in Realtime within a minute."
+msgstr "Прийняті й збережені. Вони з'являться в реальному часі протягом хвилини."
+
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Test events"
+msgstr "Тестові події"
+
+#: src/features/analytics/Unlock.tsx
+msgid "That password is not right."
+msgstr "Пароль неправильний."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "The app’s own website. Events from the app are not checked against it."
+msgstr "Власний сайт застосунку. Події із застосунку з ним не звіряються."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The current key keeps working for 24 hours, so you can update your pages without losing events. Making another key within that time ends the old one at once."
+msgstr "Поточний ключ продовжує працювати 24 години, тож ви можете оновити сторінки, не втрачаючи подій. Створення ще одного ключа за цей час одразу припиняє дію старого."
+
+#: src/features/analytics/text.ts
+msgid "The deepest point reached on the page, per view."
+msgstr "Найглибша досягнута точка сторінки, на один перегляд."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The export failed on the server."
+msgstr "Експорт не вдався на сервері."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The file would be larger than 1 GiB. Export a shorter range."
+msgstr "Файл був би більшим за 1 ГіБ. Експортуйте коротший період."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The files are gone for everyone."
+msgstr ""
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "The first event arrived at {at}."
+msgstr "Перша подія надійшла о {at}."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
+msgstr "Ключ публічний, як ключ чату: він є на кожній сторінці й працює лише на доменах ресурсу."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The key stops working at once, and all visits, events and totals are deleted. This cannot be undone."
+msgstr "Ключ перестає працювати одразу, а всі візити, події й підсумки видаляються. Це неможливо скасувати."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The last 30 days"
+msgstr "Останні 30 днів"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and leaves the list."
+msgstr "Посилання перестає працювати одразу й зникає зі списку."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and stays in the list."
+msgstr "Посилання перестає працювати одразу й залишається у списку."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
+msgstr "Посилання перестає працювати наприкінці цього дня ({timezone}). Залиште порожнім, щоб воно діяло до відкликання."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Посилання одразу перестають працювати й зникають зі списку."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Посилання одразу перестають працювати й залишаються у списку."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
+msgstr "Модуль додає клієнтський плагін і composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY перевизначає ключ під час виконання."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The name does not match. Type it exactly as shown."
+msgstr "Назва не збігається. Введіть її точно як показано."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "The name given to track(), or outbound_click, file_download, not_found, chat_open."
+msgstr "Ім'я, передане в track(), або outbound_click, file_download, not_found, chat_open."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The previous key keeps working until {at}. Update every page and app before then."
+msgstr "Попередній ключ продовжує працювати до {at}. Оновіть кожну сторінку й застосунок до цього часу."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The query could not be run."
+msgstr "Не вдалося виконати запит."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The range is outside the detailed records."
+msgstr "Період поза докладними записами."
+
+#: src/features/analytics/SharePage.tsx
+msgid "The report could not be loaded"
+msgstr "Не вдалося завантажити звіт"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The server’s own database"
+msgstr "Власна база сервера"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Їхні цілі залишаються."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Їхні показники теж видаляються. Це неможливо скасувати."
+
+#: src/features/analytics/SharePage.tsx
+msgid "Theme and language"
+msgstr ""
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need detailed records that are no longer kept for this range."
+msgstr "Для цих фільтрів потрібні докладні записи, які за цей період більше не зберігаються."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need the detailed records, which are kept since {day}. Earlier days only have totals per page, source, place and device."
+msgstr "Для цих фільтрів потрібні докладні записи, які зберігаються з {day}. Ранішні дні містять лише підсумки за сторінкою, джерелом, місцем і пристроєм."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "This cannot be undone."
+msgstr "Це неможливо скасувати."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal has numbers from {since} on. Days before that show none."
+msgstr "У цієї цілі є показники з {since}. За ранішні дні їх немає."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
+msgstr "Ця ціль — крок воронки. Спершу приберіть її з воронки або видаліть воронку."
+
+#: src/features/analytics/SharePage.tsx
+msgid "This link is not available"
+msgstr "Це посилання недоступне"
+
+#: src/features/analytics/text.ts
+msgid "This month"
+msgstr "Цього місяця"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "This property already has a funnel with this name."
+msgstr "У цього ресурсу вже є воронка з такою назвою."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "This property already has a goal with this name."
+msgstr "У цього ресурсу вже є ціль з такою назвою."
+
+#: src/features/analytics/Segments.tsx
+msgid "This property already has a segment with this name."
+msgstr "У цього ресурсу вже є сегмент з такою назвою."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "This range cannot be exported. Pick a shorter one, or one inside the detailed records."
+msgstr "Цей період не можна експортувати. Виберіть коротший або всередині докладних записів."
+
+#: src/features/analytics/Unlock.tsx
+msgid "This report has a password"
+msgstr "Цей звіт захищено паролем"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "This workspace reached its {limit} analytics events for this month. New events are dropped until the month ends."
+msgstr "Цей робочий простір досяг {limit} подій аналітики за цей місяць. Нові події відкидаються до кінця місяця."
+
+#: src/features/analytics/text.ts
+msgid "This year"
+msgstr "Цього року"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "У цьому робочому просторі вже тривають три експорти. Повторіть, коли один завершиться."
+
+#: src/features/analytics/text.ts
+msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
+msgstr "Середній час від першої до останньої події візиту. Відмови рахуються як нуль."
+
+#: src/features/analytics/text.ts
+msgid "Time on page"
+msgstr "Час на сторінці"
+
+#: src/features/analytics/text.ts
+msgid "Time the page was visible and in focus, per view."
+msgstr "Час, коли сторінка була видима й у фокусі, на перегляд."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Time zone"
+msgstr "Часовий пояс"
+
+#: src/features/analytics/text.ts
+msgid "Times the goal was reached, also several times by one visitor."
+msgstr "Скільки разів ціль було досягнуто, зокрема кілька разів одним відвідувачем."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated helpful."
+msgstr "Скільки разів сторінку оцінили як корисну."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated not helpful."
+msgstr "Скільки разів сторінку оцінили як некорисну."
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "To"
+msgstr "Кому"
+
+#: src/features/analytics/text.ts
+msgid "Today"
+msgstr "Сьогодні"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Too late"
+msgstr "Занадто пізно"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Too many requests from your network. Wait a minute and reload the page."
+msgstr "Забагато запитів з вашої мережі. Зачекайте хвилину й перезавантажте сторінку."
+
+#: src/features/analytics/Unlock.tsx
+msgid "Too many tries. Wait a minute and try again."
+msgstr "Забагато спроб. Зачекайте хвилину й спробуйте знову."
+
+#: src/features/analytics/text.ts
+msgid "Top pages"
+msgstr "Топ сторінок"
+
+#: src/features/analytics/text.ts
+msgid "Top pages and screens"
+msgstr "Топ сторінок і екранів"
+
+#: src/features/analytics/text.ts
+msgid "Top screens"
+msgstr "Топ екранів"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Tracked props"
+msgstr "Відстежувані параметри"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Tracking"
+msgstr "Відстеження"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic drop"
+msgstr "Падіння трафіку"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic spike"
+msgstr "Сплеск трафіку"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Try again"
+msgstr "Повторити"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Turn on {name} under Platforms in the general settings first. Until then the server refuses the app’s events."
+msgstr "Спершу ввімкніть {name} у «Платформах» у загальних налаштуваннях. Доти сервер відхиляє події застосунку."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Two to eight goals, in the order visitors reach them within one visit."
+msgstr "Від двох до восьми цілей у порядку, в якому відвідувачі досягають їх у межах одного візиту."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Type the property’s name to delete it and all its data."
+msgstr "Введіть назву ресурсу, щоб видалити його й усі його дані."
+
+#: src/features/analytics/text.ts
+msgid "Unknown"
+msgstr "Невідомо"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Up to 100 events per request, each with the visitor’s IP address and user agent or your own visitor_key. Neither is stored. Events left out as invalid come back in errors with their position; see what arrived under Test events."
+msgstr "До 100 подій на запит, кожна з IP-адресою та user agent відвідувача або вашим visitor_key. Нічого з цього не зберігається. Події, виключені як недійсні, повертаються в errors зі своєю позицією; дивіться, що дійшло, у «Тестових подіях»."
+
+#: src/features/analytics/text.ts
+msgid "UTM campaign"
+msgstr "Кампанія UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM content"
+msgstr "Вміст UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM medium"
+msgstr "Канал UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM source"
+msgstr "Джерело UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM term"
+msgstr "Ключове слово UTM"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/SharePage.tsx
+#: src/features/analytics/text.ts
+msgid "Views"
+msgstr "Перегляди"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Views a page"
+msgstr "Переглядає сторінку"
+
+#: src/features/analytics/text.ts
+msgid "Views divided by visits."
+msgstr "Перегляди, поділені на візити."
+
+#: src/features/analytics/alertText.ts
+msgid "Views fell to {now} in two hours, against {usual} usually."
+msgstr "Перегляди впали до {now} за дві години, за звичайних {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Views in the last 30 minutes"
+msgstr "Перегляди за останні 30 хвилин"
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at least three times the same hours of the week before."
+msgstr "Переглядів за останні дві години щонайменше втричі більше, ніж у ті самі години минулого тижня."
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at most half the same hours of the week before."
+msgstr "Переглядів за останні дві години щонайбільше половина від тих самих годин минулого тижня."
+
+#: src/features/analytics/text.ts
+msgid "Views per minute"
+msgstr "Переглядів на хвилину"
+
+#: src/features/analytics/text.ts
+msgid "Views per visit"
+msgstr "Переглядів на візит"
+
+#: src/features/analytics/alertText.ts
+msgid "Views rose to {now} in two hours, against {usual} usually."
+msgstr "Перегляди зросли до {now} за дві години, за звичайних {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Visit duration"
+msgstr "Тривалість візиту"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/Retention.tsx
+#: src/features/analytics/text.ts
+msgid "Visitors"
+msgstr "Відвідувачі"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Visitors in the last 30 minutes"
+msgstr "Відвідувачі за останні 30 хвилин"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Visitors today"
+msgstr "Відвідувачі сьогодні"
+
+#: src/features/analytics/Retention.tsx
+msgid "Visitors who came back"
+msgstr "Відвідувачі, що повернулися"
+
+#: src/features/analytics/text.ts
+msgid "Visitors who reached the goal, per day, added up over the days of the range."
+msgstr "Відвідувачі, що досягли цілі, за день, підсумовані за днями періоду."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
+msgstr "Відвідувачі з Do Not Track чи Global Privacy Control нічого не надсилають, тож тут вони теж не рахуються. Про відкинуту подію не зберігається нічого, крім числа."
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/text.ts
+msgid "Visits"
+msgstr "Візити"
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page or screen view and nothing else."
+msgstr "Візити з одним переглядом сторінки чи екрана й нічим іншим."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page view and nothing else."
+msgstr "Візити з одним переглядом сторінки й нічим іншим."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one screen view and nothing else."
+msgstr "Візити з одним переглядом екрана й нічим іншим."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Vue, Astro, other"
+msgstr "Vue, Astro, інше"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Waiting"
+msgstr "Очікування"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Waiting for events since {at}."
+msgstr "Очікування подій з {at}."
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Waiting for the first event"
+msgstr "Очікування першої події"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Watch it live"
+msgstr "Дивитися наживо"
+
+#: src/features/analytics/text.ts
+msgid "Web"
+msgstr "Веб"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Website"
+msgstr "Сайт"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Website or app"
+msgstr "Сайт або застосунок"
+
+#: src/features/analytics/Retention.tsx
+msgid "Week {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Weekly"
+msgstr "Щотижня"
+
+#: src/features/analytics/Retention.tsx
+msgid "Weeks"
+msgstr "Тижні"
+
+#: src/features/analytics/Insights.tsx
+msgid "What changed"
+msgstr "Що змінилося"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "What is counted"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
+msgstr "Що несли події цілі, за валютами. Валюти ніколи не конвертуються й не додаються."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "What to export"
+msgstr "Що експортувати"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Where conversions come from"
+msgstr "Звідки приходять конверсії"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."
+msgstr "З data-consent=\"required\" скрипт нічого не надсилає, доки ваш інструмент згоди не повідомить, що відвідувач погодився. Установіть також «Збір» на «Лише зі згодою» в загальних налаштуваннях, щоб сервер відхиляв події без неї."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "With yuva.consent and persistent set to true, the device keeps a random id for 13 months. The visitor counts once over several days, is told apart as new or returning, fills retention and is followed across days in funnels. Never under Do Not Track or Global Privacy Control."
+msgstr "З yuva.consent і persistent, що дорівнює true, пристрій зберігає випадковий ID 13 місяців. Відвідувач рахується один раз за кілька днів, відрізняється як новий або той, що повернувся, заповнює утримання й простежується за днями у воронках. Ніколи за Do Not Track чи Global Privacy Control."
+
+#: src/features/analytics/text.ts
+msgid "Without consent"
+msgstr "Без згоди"
+
+#: src/features/analytics/Retention.tsx
+msgid "Without cookies a visitor is new every day, so nobody can be followed from one day to the next. Only visitors who agree to a persistent id in your consent tool show up here."
+msgstr "Без cookie відвідувач щодня новий, тож простежити його від одного дня до іншого не можна. Тут з'являються лише відвідувачі, що погодилися на постійний ID у вашому інструменті згоди."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Without cookies, for everyone"
+msgstr "Без cookie, для всіх"
+
+#: src/features/analytics/text.ts
+msgid "Yesterday"
+msgstr "Учора"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Your access ended. Enter the password again to keep reading."
+msgstr "Ваш доступ закінчився. Введіть пароль знову, щоб продовжити читання."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Your new share link"
+msgstr "Ваше нове посилання для спільного доступу"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "yuva.identify with a token from your backend, signed like a chat session, links the visitor’s visits to their contact. They show on the contact’s page under Recent visits. Forged or reused tokens are ignored."
+msgstr "yuva.identify із токеном від вашого бекенду, підписаним як сеанс чату, зв'язує візити відвідувача з його контактом. Вони показуються на сторінці контакта в «Нещодавніх візитах». Підроблені або повторно використані токени ігноруються."

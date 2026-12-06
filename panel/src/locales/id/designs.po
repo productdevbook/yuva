@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: id\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (salinan)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{used} dari {limit}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "{who} menyimpannya {when}, setelah Anda mulai mengedit. Perubahan Anda disimpan di perangkat ini sampai Anda memilih."
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "Tombol butuh tautan."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "Judul yang jelas"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "Desain dapat memuat paling banyak 200 blok."
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "Satu desain hanya bisa memuat satu blok pesan."
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "Bidang tanpa nilai cadangan dapat meninggalkan celah, seperti “Halo ,”."
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "Sekelompok blok dengan latar sendiri"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "Ada bahasa yang disebut dua kali, atau bahasa cadangan bukan salah satu bahasa desain."
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "Tautan yang terlihat seperti tombol"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "Bidang gabungan tidak punya nilai cadangan, jadi bisa kosong untuk sebagian orang."
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "Kolom gabungan dalam desain ini tidak punya nilai cadangan dan kosong untuk orang ini."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "Versi Yuva yang lebih baru membuat desain ini. Anda dapat melihatnya di sini, tetapi tidak mengubahnya."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "Garis tipis di antara bagian"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "Judul dalam tiga ukuran"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "Tersisa terjemahan untuk blok yang sudah tidak punya teks."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "Satu versi disimpan paling sering setiap sepuluh menit saat Anda mengedit, saat Anda menyimpan manual, saat Anda memulihkan satu, dan saat simpanan orang lain menang dalam konflik. 50 terbaru tetap ada."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "Tambah bahasa"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "Tambah tautan"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "Tambahkan blok pesan dulu: ini menandai tempat teks yang ditulis anggota."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "Tambahkan baris Anda sendiri di atas footer wajib"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "Ditambahkan ke setiap email: nama hukum dan alamat pos Anda, alasan orang menerima email, serta tautan berhenti berlangganan dan preferensi."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "Alamat"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "Perataan"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "Juga ditampilkan saat aplikasi email memblokir gambar."
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "Gambar yang diunggah, dengan tautan jika mau"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "GIF animasi paling lebar 1.200 piksel."
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "Pengumuman"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "Terapkan"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "Arsipkan"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "Arsipkan desain yang dipilih ({n})?"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "Arsipkan desain ini?"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "Diarsipkan"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "Seperti dasar"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "Kunci atribut"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "Otomatis"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "Kembali ke desain"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "Latar belakang"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "Dasar"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "Bahasa dasar"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "Blok"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "Blok dan lapisan"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "Tebal"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "Bawah"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "Merek"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "Jelajahi galeri"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "Buat sendiri dari blok"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "Daftar berpoin"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "Tombol"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "Warna tombol"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "Teks tombol"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "Tombol"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "Tengah"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "Diubah di tempat lain"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "Periksa"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "Pemeriksaan"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "Pilih gambar"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "Hapus pemformatan"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "Tutup"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "Kode"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "Warna"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "Warna"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "Kolom {n} · {width}%"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "Kolom"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "Atribut kontak"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "Kontak yang seharusnya menerimanya akan menerima bahasa cadangan."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "Latar isi"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "Salinan dibuat"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "Radius sudut"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "Buat dan edit"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "Saat ini"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "Gelap"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "Mode gelap"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "Dekoratif"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "Default"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "Spasi default"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "Hapus {name}"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "Tetap hapus"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "Hapus blok"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "Hapus gambar yang dipilih ({n})?"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "Hapus gambar ini?"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "Deskripsikan gambar, atau tandai sebagai dekoratif."
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "Deskripsikan gambar ini untuk orang yang tidak dapat melihatnya, atau tandai sebagai dekoratif."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "Deskripsi untuk pembaca layar"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "Desain"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "Desain diarsipkan"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "Nama desain"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "Desain dipulihkan"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "Pengaturan desain"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "Desainer"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "Desain"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "Desktop"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "Rangkuman"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "Arah"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "Pemisah"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "Selesai"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "Unduh JSON"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "Unduh versi saya sebagai JSON"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "Seret {kind}"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "Seret blok ke sini, atau pilih dari daftar."
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "Letakkan blok di sini"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "Duplikat"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "Alamat email"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "Desain email"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "Mudah dibaca: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "Edit"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "Kosong"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "Halaman kosong"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "Ruang kosong di antara blok"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "Akhir"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "Inggris"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "Peristiwa"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "Semua jenis"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "Setiap produk"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "Di mana saja"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "Bahasa cadangan"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "Nama depan"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "Perbaiki"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "Font yang sudah ada di perangkat orang; email tidak memuat font web."
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "Teks footer"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "Untuk kontak tanpa bahasa, atau yang bahasanya tidak punya versi."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "Untuk logo gelap di latar transparan."
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "Nama lengkap"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "Lebar penuh"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "Geometris"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "Jerman"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "Gmail memotong email pada sekitar 102 KB HTML, menyembunyikan tautan berhenti berlangganan."
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "Sulit dibaca: {value}:1, usahakan 4,5:1"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "Ada masalah"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "Ada peringatan"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "Judul"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "Font judul"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "Tinggi"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "Disembunyikan di ponsel"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "Disembunyikan di layar lebar"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "Humanis"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "Warna ikon"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "Ikon"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "Gambar"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "Gambar"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "Gambar paling besar 10 MB."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "Kotak masuk"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "Nama kotak masuk"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "Sisipkan"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "Tidak menambahkan apa pun ke pesan, jadi pembaca layar melewatinya."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "Desain ini hilang dari daftar desain. Versinya tetap disimpan. Draf yang memakainya tetap terkirim, dan Anda dapat memulihkannya dari arsip."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "Disimpan {when} di tab lain atau oleh orang lain, setelah Anda mulai mengedit. Perubahan Anda disimpan di perangkat ini sampai Anda memilih."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "Miring"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "Alamatnya berhenti berfungsi seketika."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "Gambarnya disalin ke gambar ruang kerja Anda. Anda dapat mengubah semuanya sesudahnya."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "Detail pengirimnya mengisi footer wajib."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "Pertahankan milik saya"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "Disimpan dari konflik"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "Jenis"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "Pengaturan bahasa"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "Bahasa"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "Besar"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "Lapisan"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "Tata letak"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "Tata letak dipakai bersama oleh semua bahasa. Beralih ke {language} untuk mengubahnya."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "Kiri"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "Panel kiri"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "Kiri ke kanan"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "Terang"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "Alas terang di mode gelap"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "Garis"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "Tautan"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "Alamat tautan"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "Tautan"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "Tautan diawali https://, http://, mailto:, atau tel:."
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "Tautan ke profil Anda"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "Nama milis"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "Muat milik mereka"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "Memuat gambar…"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "Email"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "Aplikasi email di mode gelap mendapat warna lebih gelap yang dibuat dari warna Anda, dengan teks tetap mudah dibaca. Atur sendiri yang mana pun."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "Buat salinan"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "Buat semuanya dari warna terang"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "Sedang"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "Anggota yang melihat kotak masuk ini bisa mengirim balasan dan surel baru dengan desain ini."
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "Bidang gabungan"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "Bidang gabungan hanya boleh berada di bagian tautan setelah tanda tanya."
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "Pesan"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "Monospace"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "Pindah ke atas"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "Nama"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "Tentukan bahasa dasar sebelum menambahkan bahasa lain."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "Jaringan"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "Desain baru"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "Buletin"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "Tidak ada desain yang cocok."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "Belum ada desain"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "Belum ada gambar. Unggah yang pertama."
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "Tidak ada masalah ditemukan."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "Belum ada versi. Satu disimpan setelah sepuluh menit mengedit."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "Tidak tersimpan: perbaiki blok yang ditandai"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "Tidak tersimpan. Coba lagi"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "Belum diterjemahkan"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "Belum diterjemahkan: teks asli tampil sampai Anda menulis yang ini."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "Jumlah kolom"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "Daftar bernomor"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "Tawarkan di percakapan"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "Offline, disimpan di perangkat ini"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "Offline. Perubahan Anda disimpan di perangkat ini dan tersimpan saat Anda kembali."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "Orientasi"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "Satu desain dengan satu versi per bahasa. Bahasa pertama yang Anda pilih menjadi dasar."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "Bertumpuk di layar sempit."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "Asli ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "Pemilik dan admin membuat desain email dan mengirim siaran massal."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "Latar halaman"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "Paragraf, daftar, dan tautan"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "Ponsel"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "Ponsel"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "Pilih warna"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "Pilih gambar dari pustaka Anda."
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "PNG, JPEG, GIF, atau WebP hingga 10 MB. Unggahan dibuat selebar paling banyak 1.200 piksel dan kehilangan detail lokasi dan kamera. File SVG tidak diizinkan."
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "Tautan preferensi"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "Pratinjau"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "Pratinjau {title}"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "Teks pratinjau"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "Teks pratinjau ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "Produk"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "Baca selengkapnya"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "Ulangi"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "Hapus"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "Hapus {language}"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "Hapus {language} beserta teksnya?"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "Hapus tautan"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "Ganti"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "Dipulihkan"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "Memulihkan menyimpan versi ini sebagai yang terbaru. Anda dapat mengurungkannya."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "Kanan"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "Kanan ke kiri"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "Kanan ke kiri untuk Arab, Ibrani, dan Persia."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "Sama dengan teks"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "Simpan milik saya sebagai salinan"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "Simpan sekarang dan pertahankan versi"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "Simpan versi Anda di atas versi mereka. Versi mereka disimpan di Versi sebagai “Disimpan dari konflik”."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "Tersimpan"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "Disimpan manual"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "Disimpan saat mengedit"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "Tersimpan, dengan versi dipertahankan"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "Dijadwalkan kirim"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "Cari desain"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "Teks sekunder"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "Bagian"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "Pilih {name}"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "Dikirim sebagai uji"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "Serif"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "Bentuk"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "Tampilkan"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "Tampilkan yang diarsipkan"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "Tampilkan sebagai"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "Tampilkan warna gelap"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "Tampilkan di"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "Tampilkan versi mereka. Urungkan mengembalikan versi Anda."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "Ditampilkan setelah subjek di sebagian besar kotak masuk. Siaran massal dapat menetapkan miliknya sendiri."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "Tampil setelah subjek di sebagian besar kotak masuk. Kosong memakai milik bahasa dasar."
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "Ukuran"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "Kecil"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "Tautan sosial"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "Beberapa aplikasi email tetap menampilkan setiap blok."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "Sedikit teks untuk kolom ini."
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "Beberapa teks sulit dibaca di latarnya, pada warna terang atau gelap. Usahakan 4,5:1."
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "Ada yang wajib namun kosong."
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "Spasi"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "Spasi di antara"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "Tumpuk di ponsel"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "Mulai"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "Mulai dari email kosong dengan warna sederhana."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "Coret"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "Sistem"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "Keluarkan dari desain ini dulu, atau arsipkan:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "Bahasa templat"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "Teks"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "Warna teks"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "Font teks"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "Pemformatan teks"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "Teks dalam bahasa Inggris"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "Ukuran teks"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "Lebar kolom harus berjumlah 100."
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "Kotak masuk tidak punya nama hukum atau alamat pos untuk footer. Tambahkan di pengaturan kotak masuk sebelum mengirim."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "Detail pengirim kotak masuk mengisi footer yang didapat setiap email."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "Bahasa yang dipakai untuk menulis blok. Tata letak, gambar, dan tautan berasal darinya."
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "Email kosong. Tambahkan blok untuk memulai."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "Email lebih dari 102 KB, jadi Gmail akan memotongnya dan menyembunyikan tautan berhenti berlangganan. Hapus beberapa blok."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "Email lebih dari 90 KB. Gmail memotong email pada sekitar 102 KB."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "Pesan yang Anda tulis muncul di sini"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "Versi baru dimulai dengan teks bahasa dasar. Tata letak, gambar, dan tautan tetap dipakai bersama; Anda hanya menerjemahkan teks."
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "Footer wajib versi ini berbahasa Inggris: Yuva tidak punya teks footer dalam bahasa ini."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "Teks yang ditulis anggota ada di sini, diikuti kartu artikel bantuan dan tanda tangan. Satu per desain, tidak pernah di dalam kolom."
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "Teks memiliki pemformatan yang tidak dapat dipertahankan email. Hapus pemformatannya dan coba lagi."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "Lebarnya berjumlah {sum}, bukan 100."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "Gambar ruang kerja memakai semua ruang yang diizinkan server ini. Hapus gambar yang tidak lagi dipakai."
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "Alamatnya langsung berhenti berfungsi."
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "Terlalu banyak item di sini."
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "Tidak ada bidang gabungan bernama {field}."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "Baris ini berada di atas footer yang didapat setiap email: nama hukum dan alamat pos kotak masuk, alasan orang menerima email, serta tautan berhenti berlangganan dan preferensi. Atur detail pengirim di pengaturan kotak masuk."
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "Desain keluar dari daftar desain. Versinya tetap disimpan. Draf yang memakainya tetap terkirim, dan Anda dapat memulihkannya dari arsip."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "Ketebalan"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "Blok ini tidak dapat berada di dalam yang ini."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "Blok ini tidak punya teks untuk diterjemahkan."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "Desain ini berubah di tempat lain"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "Desain ini tidak punya blok pesan."
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "Desain ini memakai kolom gabungan yang tidak ada pada surel percakapan (nama daftar atau tautan berhenti berlangganan dan preferensi)."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "Jenis file ini tidak diizinkan. Gunakan PNG, JPEG, GIF, atau WebP; file SVG dapat membawa skrip, jadi ditolak."
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "Blok gambar ini belum punya gambar."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "Gambar ini sedang dipakai"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "Gambar ini terlalu besar. Gunakan yang di bawah 40 megapiksel dan 8.000 piksel per sisi, dan paling tinggi 4.000 piksel saat lebarnya 1.200."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "Gambar ini sudah terkirim dalam siaran massal. Jika dihapus, orang yang membuka email itu melihat gambar rusak."
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "Ini terlalu panjang."
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "Server ini tidak punya templat “{slug}”. Mungkin perlu Yuva yang lebih baru."
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "Teks ini belum diterjemahkan, jadi teks bahasa dasar yang tampil."
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "Teks ini memakai bidang gabungan yang tidak ada."
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "Ini memakai gambar atau tautan milik ruang kerja lain."
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "Nilai ini tidak valid."
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "Versi ini menerimanya dalam bahasa Inggris: Yuva tidak punya teks footer dalam bahasa ini."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "Tiga"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "Teratas"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "Turki"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "Dua"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "Dua blok memiliki ID yang sama."
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "Dua atau tiga kolom yang bertumpuk di ponsel"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "Jenis"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "Garis bawah"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "Urungkan"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "Tautan berhenti berlangganan"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "Desain tanpa judul"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "Memperbarui…"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "Unggah gambar, atau letakkan di sini"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "Mengunggah…"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "Gunakan “{title}”"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "Gunakan default"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "Versi dipulihkan"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "Versi"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "Lihat"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "Situs web"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "Jika kosong, tulis"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "Tempat teks pesan percakapan"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "Seluruh ruang kerja"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "Layar lebar"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "Lebar"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "Lebar dalam persen"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "Tulis judul"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "Tulis sesuatu"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "Tulis terjemahan"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "Tulis apa yang ingin Anda sampaikan kepada pembaca."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "Arah tulisan"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "Anda dapat membalas email ini; setiap jawaban dibaca oleh manusia."
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "Baris Anda sendiri di atas footer wajib"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "Versi Anda menjadi desain baru; yang ini mempertahankan versi mereka."

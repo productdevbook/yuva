@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 17:05+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: bn\n"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "A member who may publish changes the labels of a published post."
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All labels"
+msgstr "সব লেবেল"
+
+#: src/features/changelog/Entries.tsx
+msgid "All languages"
+msgstr "সব ভাষা"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Change"
+msgstr "বদলান"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Change the time"
+msgstr "সময় বদলান"
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "Changelog created"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Changelog deleted"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Choose a picture"
+msgstr "ছবি বেছে নিন"
+
+#: src/features/changelog/Entries.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Create changelog"
+msgstr "চেঞ্জলগ তৈরি করুন"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Create draft broadcast"
+msgstr "ব্রডকাস্টের ড্রাফট তৈরি করুন"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Create post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Date"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete"
+msgstr "মুছুন"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Delete changelog"
+msgstr "চেঞ্জলগ মুছুন"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete the {name} translation?"
+msgstr "{name} অনুবাদ মুছবেন?"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete the selected posts ({n})?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this translation"
+msgstr "এই অনুবাদ মুছুন"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete translation"
+msgstr "অনুবাদ মুছুন"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Draft"
+msgstr "ড্রাফট"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "খসড়া জমা দেওয়া হয়েছে। মালিক বা অ্যাডমিন এটি প্রকাশ করতে পারেন।"
+
+#: src/features/changelog/Entries.tsx
+msgid "Drafts"
+msgstr "ড্রাফট"
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Every translation is deleted. Broadcasts made from it stay."
+msgstr "সব অনুবাদ মুছে যায়। এটি থেকে তৈরি ব্রডকাস্ট থেকে যায়।"
+
+#: src/features/changelog/text.tsx
+msgid "Fixed"
+msgstr "ঠিক করা হয়েছে"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Goes public by itself on {at}."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Improved"
+msgstr "উন্নত করা হয়েছে"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "It disappears from the public page, the feed and the widget. The drafts stay."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "It had no text in the main language."
+msgstr "প্রধান ভাষায় এর কোনো লেখা ছিল না।"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Its draft is deleted. The other languages stay."
+msgstr "এর ড্রাফট মুছে যায়। অন্য ভাষাগুলো থাকে।"
+
+#: src/features/changelog/Entries.tsx
+msgid "Label"
+msgstr "লেবেল"
+
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/LabelPicker.tsx
+#: src/features/changelog/NewEntry.tsx
+msgid "Labels"
+msgstr "লেবেল"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Language"
+msgstr "ভাষা"
+
+#: src/features/changelog/Entries.tsx
+msgid "Languages"
+msgstr "ভাষা"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Lists"
+msgstr "লিস্ট"
+
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Mail this to subscribers"
+msgstr "সাবস্ক্রাইবারদের ইমেইলে পাঠান"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Mailed to subscribers"
+msgstr "সাবস্ক্রাইবারদের পাঠানো হয়েছে"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "New"
+msgstr "নতুন"
+
+#: src/features/changelog/NewEntry.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "New post"
+msgstr "নতুন পোস্ট"
+
+#: src/features/changelog/Entries.tsx
+msgid "No post matches."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Nothing told yet"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Picture"
+msgstr "ছবি"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Post deleted"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Preview of the post"
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish"
+msgstr "প্রকাশ করুন"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Published"
+msgstr "প্রকাশিত"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publishing on schedule failed."
+msgstr "শিডিউল করা প্রকাশ ব্যর্থ হয়েছে।"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Remove"
+msgstr "সরান"
+
+#: src/features/changelog/Entries.tsx
+msgid "Review"
+msgstr "পর্যালোচনা"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule"
+msgstr "শিডিউল করুন"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule again"
+msgstr "আবার সময়সূচি দিন"
+
+#: src/features/changelog/text.tsx
+msgid "Schedule failed"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule this post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Scheduled"
+msgstr "শিডিউল করা হয়েছে"
+
+#: src/features/changelog/Entries.tsx
+msgid "Search posts"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "See it on the page"
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Send through"
+msgstr "যার মাধ্যমে পাঠাবেন"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Settings"
+msgstr "সেটিংস"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Status"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Submit draft"
+msgstr "খসড়া জমা দিন"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Subscribed: {subscribed}"
+msgstr "গ্রাহক: {subscribed}"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Subscribers"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Tell customers what is new, on a public page, in the widget and by mail."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it can no longer publish."
+msgstr "যে API কী এটি শিডিউল করেছিল, সেটি আর প্রকাশ করতে পারে না।"
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it was revoked."
+msgstr "যে API কী এটি শিডিউল করেছিল, সেটি বাতিল করা হয়েছে।"
+
+#: src/features/changelog/text.tsx
+msgid "The member who scheduled it may no longer publish."
+msgstr "যে সদস্য এটি শিডিউল করেছিলেন, তিনি হয়তো আর প্রকাশ করতে পারেন না।"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This changelog no longer exists."
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This post is scheduled. A member who may publish does it."
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "This product has no mailing list yet. Create one under Campaigns."
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Title"
+msgstr "শিরোনাম"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Translation deleted"
+msgstr "অনুবাদ মুছে ফেলা হয়েছে"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish"
+msgstr "প্রকাশ প্রত্যাহার করুন"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublished"
+msgstr "অপ্রকাশিত"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unschedule"
+msgstr "শিডিউল বাতিল করুন"
+
+#: src/features/changelog/ChangelogSettings.tsx
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Updates"
+msgstr "আপডেট"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Updates settings"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "What is new?"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
+msgstr ""

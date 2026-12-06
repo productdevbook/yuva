@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 17:05+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "A member who may publish changes the labels of a published post."
+msgstr "A member who may publish changes the labels of a published post."
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
+msgstr "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
+
+#: src/features/changelog/Entries.tsx
+msgid "All"
+msgstr "All"
+
+#: src/features/changelog/Entries.tsx
+msgid "All labels"
+msgstr "All labels"
+
+#: src/features/changelog/Entries.tsx
+msgid "All languages"
+msgstr "All languages"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Change"
+msgstr "Change"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Change the time"
+msgstr "Change the time"
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "Changelog created"
+msgstr "Changelog created"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Changelog deleted"
+msgstr "Changelog deleted"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Choose a picture"
+msgstr "Choose a picture"
+
+#: src/features/changelog/Entries.tsx
+msgid "Clear the filters"
+msgstr "Clear the filters"
+
+#: src/features/changelog/CreateChangelog.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Create changelog"
+msgstr "Create changelog"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Create draft broadcast"
+msgstr "Create draft broadcast"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Create post"
+msgstr "Create post"
+
+#: src/features/changelog/Entries.tsx
+msgid "Date"
+msgstr "Date"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete"
+msgstr "Delete"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Delete changelog"
+msgstr "Delete changelog"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete post"
+msgstr "Delete post"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete the {name} translation?"
+msgstr "Delete the {name} translation?"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete the selected posts ({n})?"
+msgstr "Delete the selected posts ({n})?"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this post?"
+msgstr "Delete this post?"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this translation"
+msgstr "Delete this translation"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete translation"
+msgstr "Delete translation"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Deleted"
+msgstr "Deleted"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
+msgstr "Deletes its posts and translations. The public address, the feed and the widget part stop."
+
+#: src/features/changelog/text.tsx
+msgid "Draft"
+msgstr "Draft"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "Draft submitted. An owner or admin can publish it."
+
+#: src/features/changelog/Entries.tsx
+msgid "Drafts"
+msgstr "Drafts"
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Every translation is deleted. Broadcasts made from it stay."
+msgstr "Every translation is deleted. Broadcasts made from it stay."
+
+#: src/features/changelog/text.tsx
+msgid "Fixed"
+msgstr "Fixed"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Goes public by itself on {at}."
+msgstr "Goes public by itself on {at}."
+
+#: src/features/changelog/text.tsx
+msgid "Improved"
+msgstr "Improved"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "It disappears from the public page, the feed and the widget. The drafts stay."
+msgstr "It disappears from the public page, the feed and the widget. The drafts stay."
+
+#: src/features/changelog/text.tsx
+msgid "It had no text in the main language."
+msgstr "It had no text in the main language."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Its draft is deleted. The other languages stay."
+msgstr "Its draft is deleted. The other languages stay."
+
+#: src/features/changelog/Entries.tsx
+msgid "Label"
+msgstr "Label"
+
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/LabelPicker.tsx
+#: src/features/changelog/NewEntry.tsx
+msgid "Labels"
+msgstr "Labels"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Language"
+msgstr "Language"
+
+#: src/features/changelog/Entries.tsx
+msgid "Languages"
+msgstr "Languages"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Lists"
+msgstr "Lists"
+
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Mail this to subscribers"
+msgstr "Mail this to subscribers"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Mailed to subscribers"
+msgstr "Mailed to subscribers"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
+msgstr "Makes a draft broadcast and opens it. Nothing is sent until you review it."
+
+#: src/features/changelog/text.tsx
+msgid "New"
+msgstr "New"
+
+#: src/features/changelog/NewEntry.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "New post"
+msgstr "New post"
+
+#: src/features/changelog/Entries.tsx
+msgid "No post matches."
+msgstr "No post matches."
+
+#: src/features/changelog/Entries.tsx
+msgid "Nothing told yet"
+msgstr "Nothing told yet"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Picture"
+msgstr "Picture"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Post"
+msgstr "Post"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Post deleted"
+msgstr "Post deleted"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Preview of the post"
+msgstr "Preview of the post"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Product"
+msgstr "Product"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Public pages"
+msgstr "Public pages"
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish"
+msgstr "Publish"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish changes"
+msgstr "Publish changes"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Published"
+msgstr "Published"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publishing on schedule failed."
+msgstr "Publishing on schedule failed."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Remove"
+msgstr "Remove"
+
+#: src/features/changelog/Entries.tsx
+msgid "Review"
+msgstr "Review"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule"
+msgstr "Schedule"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule again"
+msgstr "Schedule again"
+
+#: src/features/changelog/text.tsx
+msgid "Schedule failed"
+msgstr "Schedule failed"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule this post"
+msgstr "Schedule this post"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Scheduled"
+msgstr "Scheduled"
+
+#: src/features/changelog/Entries.tsx
+msgid "Search posts"
+msgstr "Search posts"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "See it on the page"
+msgstr "See it on the page"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Send through"
+msgstr "Send through"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Settings"
+msgstr "Settings"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Start with a title. You write the text next."
+msgstr "Start with a title. You write the text next."
+
+#: src/features/changelog/Entries.tsx
+msgid "Status"
+msgstr "Status"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Submit draft"
+msgstr "Submit draft"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Subscribed: {subscribed}"
+msgstr "Subscribed: {subscribed}"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Subscribers"
+msgstr "Subscribers"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Tell customers what is new, on a public page, in the widget and by mail."
+msgstr "Tell customers what is new, on a public page, in the widget and by mail."
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it can no longer publish."
+msgstr "The API key that scheduled it can no longer publish."
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it was revoked."
+msgstr "The API key that scheduled it was revoked."
+
+#: src/features/changelog/text.tsx
+msgid "The member who scheduled it may no longer publish."
+msgstr "The member who scheduled it may no longer publish."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This changelog no longer exists."
+msgstr "This changelog no longer exists."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This post is scheduled. A member who may publish does it."
+msgstr "This post is scheduled. A member who may publish does it."
+
+#: src/features/changelog/MailEntry.tsx
+msgid "This product has no mailing list yet. Create one under Campaigns."
+msgstr "This product has no mailing list yet. Create one under Campaigns."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Title"
+msgstr "Title"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Translation deleted"
+msgstr "Translation deleted"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish"
+msgstr "Unpublish"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish this post?"
+msgstr "Unpublish this post?"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublished"
+msgstr "Unpublished"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unschedule"
+msgstr "Unschedule"
+
+#: src/features/changelog/ChangelogSettings.tsx
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Updates"
+msgstr "Updates"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Updates settings"
+msgstr "Updates settings"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View the public page"
+msgstr "View the public page"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "What is new?"
+msgstr "What is new?"
+
+#: src/features/changelog/Entries.tsx
+msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
+msgstr "Write what changed. Customers see it on the page, in the widget and in the apps."

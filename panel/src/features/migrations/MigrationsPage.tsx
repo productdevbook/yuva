@@ -1,0 +1,201 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { useNavigate } from "react-router"
+
+import { Choices } from "@/components/Choices"
+import { EmptyPage } from "@/components/EmptyPage"
+import { ErrorAlert } from "@/components/ErrorAlert"
+import { LinkButton } from "@/components/LinkButton"
+import { ListError } from "@/components/ListError"
+import { RowSkeletons } from "@/components/RowSkeletons"
+import { SelectList } from "@/components/SelectList"
+import { Button } from "@/components/ui/button"
+import { useNumber } from "@/features/broadcasts/numbers"
+import { StateAnnouncement, StateBadge, WaitingLine } from "@/features/migrations/parts"
+import { Note, OutLink } from "@/features/settings/Note"
+import { useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
+import { isWaiting, needsReconnect } from "@/features/migrations/steps"
+import { guideUrl } from "@/features/migrations/text"
+import { useMigrationConfirms } from "@/features/migrations/useMigrationConfirms"
+import { RowMenu } from "@/features/settings/RowMenu"
+import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useAddress } from "@/hooks/use-address"
+import type { Migration } from "@/lib/api"
+import { formatDate } from "@/lib/format"
+import { useSession } from "@/lib/session"
+import { memberName, useInboxes, useMemberMap } from "@/lib/workspace"
+
+const FINISHED: Migration["state"][] = ["completed", "cancelled", "removed"]
+
+function Result() {
+  const result = useAddress().params.get("result")
+  if (result === "expired")
+    return (
+      <Note danger title={<Trans>The sign-in expired</Trans>}>
+        <Trans>A sign-in must come back within 10 minutes and works once. Open the migration and sign in again.</Trans>
+      </Note>
+    )
+  if (result === "admin_consented")
+    return (
+      <Note title={<Trans>Consent granted</Trans>}>
+        <Trans>
+          Yuva may now read your organization's mailboxes over IMAP, each once its owner signs in. Whoever started the
+          migration can open it and sign in with Microsoft again.
+        </Trans>
+      </Note>
+    )
+  return null
+}
+
+function RowText({ m }: { m: Migration }) {
+  const { i18n } = useLingui()
+  const num = useNumber()
+  const inboxes = useInboxes().data ?? []
+  const members = useMemberMap()
+  const presets = usePresets().data ?? []
+  if (m.state === "needs_attention" && m.state_reason) return <span className="text-late">{m.state_reason}</span>
+  if (isWaiting(m)) return <WaitingLine m={m} />
+  const creator = m.member_id ? members.get(m.member_id) : undefined
+  const c = m.counts
+  const imported = num(c.imported)
+  const skipped = num(c.skipped + c.duplicate)
+  const failed = num(c.failed)
+  const route = [
+    presets.find((p) => p.id === m.preset)?.name ?? m.preset,
+    m.inbox_id && inboxes.find((i) => i.id === m.inbox_id)?.name,
+  ]
+  return (
+    <>
+      {route.filter(Boolean).join(" → ")}
+      {" · "}
+      {[creator ? memberName(creator) : m.via, formatDate(m.created_at, i18n.locale)].filter(Boolean).join(", ")}
+      {c.imported + c.failed + c.skipped > 0 && (
+        <>
+          {" · "}
+          <Trans>
+            {imported} imported · {skipped} skipped · {failed} failed
+          </Trans>
+        </>
+      )}
+    </>
+  )
+}
+
+function RowEnd({ m }: { m: Migration }) {
+  const { t } = useLingui()
+  const ask = useMigrationConfirms(m)
+  const pause = useMigrationStep(m.id, "pause")
+  const resume = useMigrationStep(m.id, "resume")
+  const retry = useMigrationStep(m.id, "retry")
+  const can = (a: Migration["actions"][number]) => m.actions.includes(a)
+  const reconnect = needsReconnect(m)
+  return (
+    <span className="flex shrink-0 items-center gap-2">
+      <ErrorAlert error={pause.error ?? resume.error ?? retry.error ?? ask.error} />
+      {reconnect && (
+        <LinkButton size="sm" to={`/migrations/${m.id}/connect`}>
+          {m.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
+        </LinkButton>
+      )}
+      <StateBadge m={m} />
+      <RowMenu
+        name={m.source_address}
+        actions={[
+          can("pause") && { label: t`Pause`, run: () => pause.mutate() },
+          can("resume") && !reconnect && { label: t`Resume`, run: () => resume.mutate() },
+          can("retry") && { label: t`Retry failed items`, run: () => retry.mutate() },
+          can("finish") && { label: t`Finish`, run: ask.finish },
+          can("cancel") && { label: t`Cancel migration`, run: ask.cancel, destructive: true },
+          can("remove_history") && { label: t`Remove imported history`, run: ask.removeHistory, destructive: true },
+          can("delete") && { label: t`Delete`, run: ask.remove, destructive: true },
+        ]}
+      />
+      {ask.dialog}
+    </span>
+  )
+}
+
+export default function MigrationsPage() {
+  const { t } = useLingui()
+  const navigate = useNavigate()
+  const { canManage } = useSession()
+  const { params, set } = useAddress()
+  const list = useMigrations()
+  const all = list.data?.pages.flatMap((p) => p.items) ?? []
+  const asked = params.get("show")
+  const show = asked === "active" || asked === "finished" ? asked : "all"
+  const items = all.filter((m) => show === "all" || (show === "finished") === FINISHED.includes(m.state))
+  return (
+    <SettingsPage
+      part="migrations"
+      list
+      actions={
+        canManage && (
+          <LinkButton to="/migrations/new">
+            <Trans>New import</Trans>
+          </LinkButton>
+        )
+      }
+    >
+      <StateAnnouncement items={all} />
+      <Result />
+      {list.error && all.length === 0 ? (
+        <ListError error={list.error} onRetry={() => void list.refetch()} />
+      ) : list.isPending ? (
+        <RowSkeletons count={3} />
+      ) : all.length === 0 ? (
+        <EmptyPage
+          title={<Trans>No imports yet</Trans>}
+          text={
+            <Trans>
+              Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only
+              reads the source; nothing there is changed.
+            </Trans>
+          }
+          action={
+            <OutLink href={guideUrl("migrate")}>
+              <Trans>Read the guide</Trans>
+            </OutLink>
+          }
+        />
+      ) : (
+        <div className="flex flex-col gap-4">
+          <Choices
+            size="sm"
+            label={t`Show`}
+            value={show}
+            options={[
+              ["all", t`All imports`],
+              ["active", t`Active`],
+              ["finished", t`Finished`],
+            ]}
+            onChange={(v) => set({ show: v === "all" ? "" : v })}
+          />
+          {items.length === 0 ? (
+            <EmptyPage title={<Trans>No imports match this filter.</Trans>} />
+          ) : (
+            <SelectList
+              label={t`Imports`}
+              rows={items.map((m) => ({
+                id: m.id,
+                name: m.source_address,
+                text: <RowText m={m} />,
+                end: <RowEnd m={m} />,
+              }))}
+              onOpen={(id) => void navigate(`/migrations/${id}`)}
+            />
+          )}
+          {list.hasNextPage && (
+            <Button
+              variant="outline"
+              className="self-start"
+              disabled={list.isFetchingNextPage}
+              onClick={() => void list.fetchNextPage()}
+            >
+              <Trans>Show more</Trans>
+            </Button>
+          )}
+        </div>
+      )}
+    </SettingsPage>
+  )
+}

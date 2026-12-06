@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 13:09+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: id\n"
+
+#. placeholder {0}: c.articles
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# article read} other {# articles read}}"
+msgstr "{0, plural, one {# article read} other {# articles read}}"
+
+#. placeholder {0}: c.truncated
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+msgstr "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+
+#. placeholder {0}: c.collections
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr "{0, plural, one {# collection} other {# collections}}"
+
+#. placeholder {0}: c.translations_kept
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+msgstr "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+
+#. placeholder {0}: c.images_failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image failed} other {# images failed}}"
+msgstr "{0, plural, one {# image failed} other {# images failed}}"
+
+#. placeholder {0}: c.images_stored
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image stored} other {# images stored}}"
+msgstr "{0, plural, one {# image stored} other {# images stored}}"
+
+#. placeholder {0}: c.failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# item could not be written} other {# items could not be written}}"
+msgstr "{0, plural, one {# item could not be written} other {# items could not be written}}"
+
+#. placeholder {0}: c.links_rewritten
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
+msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
+
+#. placeholder {0}: c.translations_unchanged
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+
+#: src/features/help/ImportCounts.tsx
+msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
+msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
+
+#: src/features/help/Revisions.tsx
+msgid "A former teammate"
+msgstr "Mantan anggota tim"
+
+#: src/features/help/CollectionForm.tsx
+msgid "A group of articles. One name is enough to start."
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Accent colour"
+msgstr "Warna aksen"
+
+#: src/features/help/Collections.tsx
+msgid "Add a sub-collection"
+msgstr "Tambahkan subkoleksi"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Add the languages in the settings, then import again."
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "All articles"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "An address, a link or a number"
+msgstr ""
+
+#: src/features/help/Revisions.tsx
+msgid "An API key"
+msgstr "Kunci API"
+
+#: src/features/help/HelpSettings.tsx
+msgid "An https image."
+msgstr "Gambar https."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Article"
+msgstr "Artikel"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article deleted"
+msgstr "Artikel dihapus"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article title"
+msgstr "Judul artikel"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Article views"
+msgstr "Tayangan artikel"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Articles"
+msgstr "Artikel"
+
+#: src/features/help/Collections.tsx
+msgid "Articles in this collection"
+msgstr "Artikel dalam koleksi ini"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Articles that did not help"
+msgstr "Artikel yang tidak membantu"
+
+#: src/features/help/HelpPage.tsx
+msgid "Articles your customers read before they write to you."
+msgstr ""
+
+#: src/features/help/CreateCenter.tsx
+msgid "Articles your customers read before they write to you. Nothing is public yet."
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Bell"
+msgstr "Lonceng"
+
+#: src/features/help/text.ts
+msgid "Billing"
+msgstr "Penagihan"
+
+#: src/features/help/text.ts
+msgid "Book"
+msgstr "Buku"
+
+#: src/features/help/HelpImport.tsx
+msgid "Bring your articles along"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Cancel import"
+msgstr "Cancel import"
+
+#: src/features/help/importText.ts
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: src/features/help/Articles.tsx
+msgid "Changed"
+msgstr "Diubah"
+
+#: src/features/help/text.ts
+msgid "Chart"
+msgstr "Grafik"
+
+#: src/features/help/text.ts
+msgid "Chat"
+msgstr "Obrolan"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Chat channel"
+msgstr "Saluran obrolan"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Chats started"
+msgstr "Obrolan yang dimulai"
+
+#: src/features/help/importText.ts
+msgid "Checking the sign-in"
+msgstr "Checking the sign-in"
+
+#: src/features/help/Articles.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Code"
+msgstr "Kode"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/NewArticle.tsx
+msgid "Collection"
+msgstr "Koleksi"
+
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Collections"
+msgstr "Koleksi"
+
+#: src/features/help/Collections.tsx
+msgid "Collections group articles so visitors can browse. Articles can stay without one."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Create article"
+msgstr "Buat artikel"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Create collection"
+msgstr "Buat koleksi"
+
+#: src/features/help/CreateCenter.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Create help center"
+msgstr "Buat pusat bantuan"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/Collections.tsx
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/features/help/Collections.tsx
+msgid "Delete {name}?"
+msgstr "Hapus {name}?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete article"
+msgstr "Hapus artikel"
+
+#: src/features/help/Collections.tsx
+msgid "Delete collection"
+msgstr "Hapus koleksi"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Delete help center"
+msgstr "Hapus pusat bantuan"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete the {name} translation?"
+msgstr "Hapus terjemahan {name}?"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Delete the selected articles ({n})?"
+msgstr "Hapus artikel yang dipilih ({n})?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this article?"
+msgstr "Hapus artikel ini?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this translation"
+msgstr "Hapus terjemahan ini"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete translation"
+msgstr "Hapus terjemahan"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Description"
+msgstr "Deskripsi"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs API key"
+msgstr "Docs API key"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs site (optional)"
+msgstr "Docs site (optional)"
+
+#: src/features/help/importText.ts
+msgid "Done"
+msgstr "Done"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Download as CSV"
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Draft"
+msgstr "Draf"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "Draf dikirim. Pemilik atau admin dapat mempublikasikannya."
+
+#: src/features/help/Articles.tsx
+msgid "Drafts"
+msgstr "Draf"
+
+#: src/features/help/HelpImport.tsx
+msgid "Earlier imports"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Edit"
+msgstr "Edit"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Edit collection"
+msgstr "Edit koleksi"
+
+#: src/features/help/Revisions.tsx
+msgid "Empty"
+msgstr "Kosong"
+
+#: src/features/help/Articles.tsx
+msgid "Every collection"
+msgstr "Semua koleksi"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Every search found something."
+msgstr "Setiap pencarian menemukan sesuatu."
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Every translation, its revisions and its counters are deleted."
+msgstr "Semua terjemahan, revisinya, dan penghitungnya dihapus."
+
+#: src/features/help/importText.ts
+msgid "Failed"
+msgstr "Failed"
+
+#: src/features/help/HelpImport.tsx
+msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Getting started"
+msgstr "Memulai"
+
+#: src/features/help/text.ts
+msgid "Globe"
+msgstr "Dunia"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/HelpSettings.tsx
+msgid "Help center"
+msgstr "Pusat bantuan"
+
+#: src/features/help/CreateCenter.tsx
+msgid "Help center created"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center deleted"
+msgstr "Pusat bantuan dihapus"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center settings"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Helpful"
+msgstr "Membantu"
+
+#: src/features/help/NewArticle.tsx
+msgid "How do I reset my password?"
+msgstr "Bagaimana cara mengatur ulang kata sandi saya?"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Icon"
+msgstr "Ikon"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import"
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/StartImport.tsx
+msgid "Import articles"
+msgstr "Import articles"
+
+#: src/features/help/StartImport.tsx
+msgid "Import from"
+msgstr "Import from"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Import from {source}"
+msgstr "Import from {source}"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import progress"
+msgstr "Import progress"
+
+#: src/features/help/StartImport.tsx
+msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Inside"
+msgstr "Di dalam"
+
+#: src/features/help/Collections.tsx
+msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
+msgstr "Artikelnya tetap ada tanpa koleksi. Subkoleksinya menjadi koleksi tingkat atas."
+
+#: src/features/help/ArticlePage.tsx
+msgid "Its draft and revisions are deleted. The other languages stay."
+msgstr "Draf dan revisinya dihapus. Bahasa lain tetap ada."
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/NewArticle.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Language"
+msgstr "Bahasa"
+
+#: src/features/help/StartImport.tsx
+msgid "Language of the articles"
+msgstr "Language of the articles"
+
+#: src/features/help/Articles.tsx
+msgid "Languages"
+msgstr "Bahasa"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Last {d} days"
+msgstr "{d} hari terakhir"
+
+#: src/features/help/StartImport.tsx
+msgid "Leave empty to read every site."
+msgstr "Leave empty to read every site."
+
+#: src/features/help/text.ts
+msgid "Lock"
+msgstr "Gembok"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Logo URL"
+msgstr "URL logo"
+
+#: src/features/help/text.ts
+msgid "Mail"
+msgstr "Surat"
+
+#: src/features/help/HelpAside.tsx
+msgid "Manage collections"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "More for {name}"
+msgstr "Lainnya untuk {name}"
+
+#: src/features/help/Collections.tsx
+msgid "Move {name}. Drag, or press Alt with the arrow keys."
+msgstr "Pindahkan {name}. Seret, atau tekan Alt dengan tombol panah."
+
+#: src/features/help/Collections.tsx
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Move to collection"
+msgstr "Pindahkan ke koleksi"
+
+#: src/features/help/Collections.tsx
+msgid "Move up"
+msgstr "Pindah ke atas"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved back"
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Name"
+msgstr "Nama"
+
+#: src/features/help/ImportDetail.tsx
+msgid "New address"
+msgstr "New address"
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/NewArticle.tsx
+msgid "New article"
+msgstr "Artikel baru"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpPage.tsx
+msgid "New collection"
+msgstr "Koleksi baru"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article got a “no” in this period."
+msgstr "Tidak ada artikel yang mendapat “tidak” pada periode ini."
+
+#: src/features/help/Articles.tsx
+msgid "No article matches."
+msgstr "Tidak ada artikel yang cocok."
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article was read in this period."
+msgstr "Tidak ada artikel yang dibaca pada periode ini."
+
+#: src/features/help/Articles.tsx
+msgid "No articles yet"
+msgstr "Belum ada artikel"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/NewArticle.tsx
+msgid "No collection"
+msgstr "Tanpa koleksi"
+
+#: src/features/help/Collections.tsx
+msgid "No collections yet"
+msgstr "Belum ada koleksi"
+
+#: src/features/help/Revisions.tsx
+msgid "No earlier versions yet."
+msgstr "Belum ada versi sebelumnya."
+
+#: src/features/help/StartImport.tsx
+msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Not imported, because the help center does not offer them: {skipped}."
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Not named in every language"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Off, a draft you edited since the last import is kept."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Old address"
+msgstr "Old address"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "One path per line. The chat widget suggests this article there."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Open the drafts"
+msgstr "Open the drafts"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Other words visitors might type, such as synonyms."
+msgstr "Kata lain yang mungkin diketik pengunjung, seperti sinonim."
+
+#: src/features/help/StartImport.tsx
+msgid "Overwrite edited drafts"
+msgstr "Overwrite edited drafts"
+
+#: src/features/help/text.ts
+msgid "Person"
+msgstr "Orang"
+
+#: src/features/help/text.ts
+msgid "Phone"
+msgstr "Telepon"
+
+#: src/features/help/text.ts
+msgid "Plug"
+msgstr "Colokan"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Preview of the article"
+msgstr "Pratinjau artikel"
+
+#: src/features/help/HelpPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Publish"
+msgstr "Publikasikan"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/Revisions.tsx
+msgid "Published"
+msgstr "Dipublikasikan"
+
+#: src/features/help/text.ts
+msgid "Question mark"
+msgstr "Tanda tanya"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Redirects"
+msgstr "Redirects"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Report period"
+msgstr "Periode laporan"
+
+#: src/features/help/Revisions.tsx
+msgid "Restore this version"
+msgstr "Pulihkan versi ini"
+
+#: src/features/help/Revisions.tsx
+msgid "Restored"
+msgstr "Dipulihkan"
+
+#: src/features/help/Revisions.tsx
+msgid "Restoring a version replaces the draft. The published text stays until you publish."
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Results opened"
+msgstr "Hasil yang dibuka"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Revisions.tsx
+msgid "Revisions"
+msgstr "Revisi"
+
+#: src/features/help/importText.ts
+msgid "Rewriting links between articles"
+msgstr "Rewriting links between articles"
+
+#: src/features/help/text.ts
+msgid "Rocket"
+msgstr "Roket"
+
+#: src/features/help/importText.ts
+msgid "Running"
+msgstr "Running"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Save"
+msgstr "Simpan"
+
+#: src/features/help/Revisions.tsx
+msgid "Saved"
+msgstr "Disimpan"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Search"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "Search articles"
+msgstr ""
+
+#: src/features/help/HelpPage.tsx
+msgid "Search gaps"
+msgstr "Celah pencarian"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Search words"
+msgstr "Kata pencarian"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Searches"
+msgstr "Pencarian"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Searches with no result"
+msgstr "Pencarian tanpa hasil"
+
+#: src/features/help/HelpAside.tsx
+msgid "See the full report"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Sent"
+msgstr "Terkirim"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/text.ts
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: src/features/help/text.ts
+msgid "Shield"
+msgstr "Perisai"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Site link"
+msgstr "Tautan situs"
+
+#: src/features/help/text.ts
+msgid "Star"
+msgstr "Bintang"
+
+#: src/features/help/StartImport.tsx
+msgid "Start import"
+msgstr "Start import"
+
+#: src/features/help/NewArticle.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Started"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/ImportDetail.tsx
+msgid "Status"
+msgstr "Status"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Submit draft"
+msgstr "Kirim draf"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Suggest on pages"
+msgstr "Sarankan di halaman"
+
+#: src/features/help/text.ts
+msgid "Team"
+msgstr "Tim"
+
+#: src/features/help/ArticlePage.tsx
+msgid "The page stops working for visitors. The draft stays, and you can publish it again."
+msgstr "Halaman berhenti berfungsi bagi pengunjung. Draf tetap ada, dan Anda dapat mempublikasikannya lagi."
+
+#: src/features/help/HelpSettings.tsx
+msgid "The pages offer this chat under “Still need help?”."
+msgstr "Halaman menawarkan obrolan ini di bawah “Masih butuh bantuan?”."
+
+#: src/features/help/ArticleBulk.tsx
+msgid "The pages stop working for visitors. The drafts stay, and you can publish them again."
+msgstr "Halaman berhenti berfungsi bagi pengunjung. Draf tetap ada dan Anda dapat menerbitkannya lagi."
+
+#: src/features/help/StartImport.tsx
+msgid "The read-only sign-in of this migration is reused."
+msgstr ""
+
+#: src/features/help/ArticlePage.tsx
+msgid "This help center no longer exists."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Title"
+msgstr "Judul"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Top articles"
+msgstr "Artikel teratas"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Top level"
+msgstr "Tingkat atas"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Translation deleted"
+msgstr "Terjemahan dihapus"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish"
+msgstr "Batalkan publikasi"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Unpublish the selected translations?"
+msgstr "Batalkan penerbitan terjemahan yang dipilih?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish this translation?"
+msgstr "Batalkan publikasi terjemahan ini?"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublished"
+msgstr "Belum dipublikasikan"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Version restored to the draft"
+msgstr "Versi dipulihkan ke draf"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Views"
+msgstr "Tayangan"
+
+#: src/features/help/Articles.tsx
+msgid "Views, 7 days"
+msgstr ""
+
+#: src/features/help/importText.ts
+msgid "Waiting to start"
+msgstr "Waiting to start"
+
+#: src/features/help/SearchGaps.tsx
+msgid "What visitors read"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
+msgstr "Kata yang diketik pengunjung dan tidak menemukan apa pun. Artikel baru untuk masing-masing adalah perbaikan tercepat."
+
+#: src/features/help/SearchGaps.tsx
+msgid "Write"
+msgstr "Tulis"
+
+#: src/features/help/Articles.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Tulis jawaban pertama untuk pertanyaan yang terus diajukan pelanggan Anda."
+
+#: src/features/help/importText.ts
+msgid "Writing articles and images"
+msgstr "Writing articles and images"
+
+#: src/features/help/importText.ts
+msgid "Writing collections"
+msgstr "Writing collections"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Your product."
+msgstr "Produk Anda."
+
+#: src/features/help/StartImport.tsx
+msgid "Zendesk account"
+msgstr "Zendesk account"

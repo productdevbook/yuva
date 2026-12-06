@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 13:09+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: kn\n"
+
+#. placeholder {0}: c.articles
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# article read} other {# articles read}}"
+msgstr "{0, plural, one {# article read} other {# articles read}}"
+
+#. placeholder {0}: c.truncated
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+msgstr "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+
+#. placeholder {0}: c.collections
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr "{0, plural, one {# collection} other {# collections}}"
+
+#. placeholder {0}: c.translations_kept
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+msgstr "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+
+#. placeholder {0}: c.images_failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image failed} other {# images failed}}"
+msgstr "{0, plural, one {# image failed} other {# images failed}}"
+
+#. placeholder {0}: c.images_stored
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image stored} other {# images stored}}"
+msgstr "{0, plural, one {# image stored} other {# images stored}}"
+
+#. placeholder {0}: c.failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# item could not be written} other {# items could not be written}}"
+msgstr "{0, plural, one {# item could not be written} other {# items could not be written}}"
+
+#. placeholder {0}: c.links_rewritten
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
+msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
+
+#. placeholder {0}: c.translations_unchanged
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+
+#: src/features/help/ImportCounts.tsx
+msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
+msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
+
+#: src/features/help/Revisions.tsx
+msgid "A former teammate"
+msgstr "ತಂಡದ ಮಾಜಿ ಸದಸ್ಯ"
+
+#: src/features/help/CollectionForm.tsx
+msgid "A group of articles. One name is enough to start."
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Accent colour"
+msgstr "ಒತ್ತು ಬಣ್ಣ"
+
+#: src/features/help/Collections.tsx
+msgid "Add a sub-collection"
+msgstr "ಉಪ-ಸಂಗ್ರಹ ಸೇರಿಸಿ"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Add the languages in the settings, then import again."
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "All articles"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "An address, a link or a number"
+msgstr ""
+
+#: src/features/help/Revisions.tsx
+msgid "An API key"
+msgstr "ಒಂದು API ಕೀ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "An https image."
+msgstr "ಒಂದು https ಚಿತ್ರ."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Article"
+msgstr "ಲೇಖನ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article deleted"
+msgstr "ಲೇಖನ ಅಳಿಸಲಾಗಿದೆ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article title"
+msgstr "ಲೇಖನದ ಶೀರ್ಷಿಕೆ"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Article views"
+msgstr "ಲೇಖನ ವೀಕ್ಷಣೆಗಳು"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Articles"
+msgstr "ಲೇಖನಗಳು"
+
+#: src/features/help/Collections.tsx
+msgid "Articles in this collection"
+msgstr "ಈ ಸಂಗ್ರಹದ ಲೇಖನಗಳು"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Articles that did not help"
+msgstr "ಸಹಾಯ ಮಾಡದ ಲೇಖನಗಳು"
+
+#: src/features/help/HelpPage.tsx
+msgid "Articles your customers read before they write to you."
+msgstr ""
+
+#: src/features/help/CreateCenter.tsx
+msgid "Articles your customers read before they write to you. Nothing is public yet."
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Bell"
+msgstr "ಗಂಟೆ"
+
+#: src/features/help/text.ts
+msgid "Billing"
+msgstr "ಬಿಲ್ಲಿಂಗ್"
+
+#: src/features/help/text.ts
+msgid "Book"
+msgstr "ಪುಸ್ತಕ"
+
+#: src/features/help/HelpImport.tsx
+msgid "Bring your articles along"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Cancel import"
+msgstr "Cancel import"
+
+#: src/features/help/importText.ts
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: src/features/help/Articles.tsx
+msgid "Changed"
+msgstr "ಬದಲಾಯಿಸಲಾಗಿದೆ"
+
+#: src/features/help/text.ts
+msgid "Chart"
+msgstr "ಚಾರ್ಟ್"
+
+#: src/features/help/text.ts
+msgid "Chat"
+msgstr "ಚಾಟ್"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Chat channel"
+msgstr "ಚಾಟ್ ಚಾನೆಲ್"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Chats started"
+msgstr "ಪ್ರಾರಂಭವಾದ ಚಾಟ್‌ಗಳು"
+
+#: src/features/help/importText.ts
+msgid "Checking the sign-in"
+msgstr "Checking the sign-in"
+
+#: src/features/help/Articles.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Code"
+msgstr "ಕೋಡ್"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/NewArticle.tsx
+msgid "Collection"
+msgstr "ಸಂಗ್ರಹ"
+
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Collections"
+msgstr "ಸಂಗ್ರಹಗಳು"
+
+#: src/features/help/Collections.tsx
+msgid "Collections group articles so visitors can browse. Articles can stay without one."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Create article"
+msgstr "ಲೇಖನ ರಚಿಸಿ"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Create collection"
+msgstr "ಸಂಗ್ರಹ ರಚಿಸಿ"
+
+#: src/features/help/CreateCenter.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Create help center"
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ ರಚಿಸಿ"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/Collections.tsx
+msgid "Delete"
+msgstr "ಅಳಿಸಿ"
+
+#: src/features/help/Collections.tsx
+msgid "Delete {name}?"
+msgstr "{name} ಅಳಿಸಬೇಕೇ?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete article"
+msgstr "ಲೇಖನ ಅಳಿಸಿ"
+
+#: src/features/help/Collections.tsx
+msgid "Delete collection"
+msgstr "ಸಂಗ್ರಹ ಅಳಿಸಿ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Delete help center"
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ ಅಳಿಸಿ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete the {name} translation?"
+msgstr "{name} ಅನುವಾದ ಅಳಿಸಬೇಕೇ?"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Delete the selected articles ({n})?"
+msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ಲೇಖನಗಳನ್ನು ({n}) ಅಳಿಸಬೇಕೆ?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this article?"
+msgstr "ಈ ಲೇಖನ ಅಳಿಸಬೇಕೇ?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this translation"
+msgstr "ಈ ಅನುವಾದ ಅಳಿಸಿ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete translation"
+msgstr "ಅನುವಾದ ಅಳಿಸಿ"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Description"
+msgstr "ವಿವರಣೆ"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs API key"
+msgstr "Docs API key"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs site (optional)"
+msgstr "Docs site (optional)"
+
+#: src/features/help/importText.ts
+msgid "Done"
+msgstr "Done"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Download as CSV"
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Draft"
+msgstr "ಕರಡು"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "ಕರಡು ಸಲ್ಲಿಸಲಾಗಿದೆ. ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಅದನ್ನು ಪ್ರಕಟಿಸಬಹುದು."
+
+#: src/features/help/Articles.tsx
+msgid "Drafts"
+msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳು"
+
+#: src/features/help/HelpImport.tsx
+msgid "Earlier imports"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Edit"
+msgstr "ಸಂಪಾದಿಸಿ"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Edit collection"
+msgstr "ಸಂಗ್ರಹ ಸಂಪಾದಿಸಿ"
+
+#: src/features/help/Revisions.tsx
+msgid "Empty"
+msgstr "ಖಾಲಿ"
+
+#: src/features/help/Articles.tsx
+msgid "Every collection"
+msgstr "ಪ್ರತಿ ಸಂಗ್ರಹ"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Every search found something."
+msgstr "ಪ್ರತಿ ಹುಡುಕಾಟದಲ್ಲಿ ಏನೋ ಸಿಕ್ಕಿತು."
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Every translation, its revisions and its counters are deleted."
+msgstr "ಎಲ್ಲಾ ಅನುವಾದಗಳು, ಅವುಗಳ ಪರಿಷ್ಕರಣೆಗಳು ಮತ್ತು ಕೌಂಟರ್‌ಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ."
+
+#: src/features/help/importText.ts
+msgid "Failed"
+msgstr "Failed"
+
+#: src/features/help/HelpImport.tsx
+msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Getting started"
+msgstr "ಪ್ರಾರಂಭಿಸುವುದು"
+
+#: src/features/help/text.ts
+msgid "Globe"
+msgstr "ಗ್ಲೋಬ್"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/HelpSettings.tsx
+msgid "Help center"
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ"
+
+#: src/features/help/CreateCenter.tsx
+msgid "Help center created"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center deleted"
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ ಅಳಿಸಲಾಗಿದೆ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center settings"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Helpful"
+msgstr "ಉಪಯುಕ್ತ"
+
+#: src/features/help/NewArticle.tsx
+msgid "How do I reset my password?"
+msgstr "ನನ್ನ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಹೇಗೆ ಮರುಹೊಂದಿಸಲಿ?"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Icon"
+msgstr "ಐಕಾನ್"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import"
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/StartImport.tsx
+msgid "Import articles"
+msgstr "Import articles"
+
+#: src/features/help/StartImport.tsx
+msgid "Import from"
+msgstr "Import from"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Import from {source}"
+msgstr "Import from {source}"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import progress"
+msgstr "Import progress"
+
+#: src/features/help/StartImport.tsx
+msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Inside"
+msgstr "ಒಳಗೆ"
+
+#: src/features/help/Collections.tsx
+msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
+msgstr "ಅದರ ಲೇಖನಗಳು ಸಂಗ್ರಹವಿಲ್ಲದೆ ಉಳಿಯುತ್ತವೆ. ಅದರ ಉಪ-ಸಂಗ್ರಹಗಳು ಉನ್ನತ ಮಟ್ಟದ ಸಂಗ್ರಹಗಳಾಗುತ್ತವೆ."
+
+#: src/features/help/ArticlePage.tsx
+msgid "Its draft and revisions are deleted. The other languages stay."
+msgstr "ಅದರ ಕರಡು ಮತ್ತು ಪರಿಷ್ಕರಣೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇತರ ಭಾಷೆಗಳು ಉಳಿಯುತ್ತವೆ."
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/NewArticle.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Language"
+msgstr "ಭಾಷೆ"
+
+#: src/features/help/StartImport.tsx
+msgid "Language of the articles"
+msgstr "Language of the articles"
+
+#: src/features/help/Articles.tsx
+msgid "Languages"
+msgstr "ಭಾಷೆಗಳು"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Last {d} days"
+msgstr "ಕಳೆದ {d} ದಿನಗಳು"
+
+#: src/features/help/StartImport.tsx
+msgid "Leave empty to read every site."
+msgstr "Leave empty to read every site."
+
+#: src/features/help/text.ts
+msgid "Lock"
+msgstr "ಬೀಗ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Logo URL"
+msgstr "ಲೋಗೋ URL"
+
+#: src/features/help/text.ts
+msgid "Mail"
+msgstr "ಮೇಲ್"
+
+#: src/features/help/HelpAside.tsx
+msgid "Manage collections"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "More for {name}"
+msgstr "{name} ಗಾಗಿ ಇನ್ನಷ್ಟು"
+
+#: src/features/help/Collections.tsx
+msgid "Move {name}. Drag, or press Alt with the arrow keys."
+msgstr "{name} ಸರಿಸಿ. ಎಳೆಯಿರಿ, ಅಥವಾ ಬಾಣ ಕೀಗಳೊಂದಿಗೆ Alt ಒತ್ತಿರಿ."
+
+#: src/features/help/Collections.tsx
+msgid "Move down"
+msgstr "ಕೆಳಗೆ ಸರಿಸಿ"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Move to collection"
+msgstr "ಸಂಗ್ರಹಕ್ಕೆ ಸರಿಸಿ"
+
+#: src/features/help/Collections.tsx
+msgid "Move up"
+msgstr "ಮೇಲೆ ಸರಿಸಿ"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved back"
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Name"
+msgstr "ಹೆಸರು"
+
+#: src/features/help/ImportDetail.tsx
+msgid "New address"
+msgstr "New address"
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/NewArticle.tsx
+msgid "New article"
+msgstr "ಹೊಸ ಲೇಖನ"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpPage.tsx
+msgid "New collection"
+msgstr "ಹೊಸ ಸಂಗ್ರಹ"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article got a “no” in this period."
+msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಲೇಖನಕ್ಕೆ “ಇಲ್ಲ” ಸಿಗಲಿಲ್ಲ."
+
+#: src/features/help/Articles.tsx
+msgid "No article matches."
+msgstr "ಯಾವುದೇ ಲೇಖನ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ."
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article was read in this period."
+msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಲೇಖನ ಓದಲ್ಪಟ್ಟಿಲ್ಲ."
+
+#: src/features/help/Articles.tsx
+msgid "No articles yet"
+msgstr "ಇನ್ನೂ ಲೇಖನಗಳಿಲ್ಲ"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/NewArticle.tsx
+msgid "No collection"
+msgstr "ಸಂಗ್ರಹವಿಲ್ಲ"
+
+#: src/features/help/Collections.tsx
+msgid "No collections yet"
+msgstr "ಇನ್ನೂ ಸಂಗ್ರಹಗಳಿಲ್ಲ"
+
+#: src/features/help/Revisions.tsx
+msgid "No earlier versions yet."
+msgstr "ಇನ್ನೂ ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಿಲ್ಲ."
+
+#: src/features/help/StartImport.tsx
+msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Not imported, because the help center does not offer them: {skipped}."
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Not named in every language"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Off, a draft you edited since the last import is kept."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Old address"
+msgstr "Old address"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "One path per line. The chat widget suggests this article there."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Open the drafts"
+msgstr "Open the drafts"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Other words visitors might type, such as synonyms."
+msgstr "ಸಂದರ್ಶಕರು ಟೈಪ್ ಮಾಡಬಹುದಾದ ಇತರ ಪದಗಳು, ಉದಾ. ಸಮಾನಾರ್ಥಕಗಳು."
+
+#: src/features/help/StartImport.tsx
+msgid "Overwrite edited drafts"
+msgstr "Overwrite edited drafts"
+
+#: src/features/help/text.ts
+msgid "Person"
+msgstr "ವ್ಯಕ್ತಿ"
+
+#: src/features/help/text.ts
+msgid "Phone"
+msgstr "ಫೋನ್"
+
+#: src/features/help/text.ts
+msgid "Plug"
+msgstr "ಪ್ಲಗ್"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Preview of the article"
+msgstr "ಲೇಖನದ ಮುನ್ನೋಟ"
+
+#: src/features/help/HelpPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Publish"
+msgstr "ಪ್ರಕಟಿಸಿ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/Revisions.tsx
+msgid "Published"
+msgstr "ಪ್ರಕಟಿತ"
+
+#: src/features/help/text.ts
+msgid "Question mark"
+msgstr "ಪ್ರಶ್ನಾರ್ಥಕ ಚಿಹ್ನೆ"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Redirects"
+msgstr "Redirects"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Report period"
+msgstr "ವರದಿಯ ಅವಧಿ"
+
+#: src/features/help/Revisions.tsx
+msgid "Restore this version"
+msgstr "ಈ ಆವೃತ್ತಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ"
+
+#: src/features/help/Revisions.tsx
+msgid "Restored"
+msgstr "ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+
+#: src/features/help/Revisions.tsx
+msgid "Restoring a version replaces the draft. The published text stays until you publish."
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Results opened"
+msgstr "ತೆರೆದ ಫಲಿತಾಂಶಗಳು"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Revisions.tsx
+msgid "Revisions"
+msgstr "ಪರಿಷ್ಕರಣೆಗಳು"
+
+#: src/features/help/importText.ts
+msgid "Rewriting links between articles"
+msgstr "Rewriting links between articles"
+
+#: src/features/help/text.ts
+msgid "Rocket"
+msgstr "ರಾಕೆಟ್"
+
+#: src/features/help/importText.ts
+msgid "Running"
+msgstr "Running"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Save"
+msgstr "ಉಳಿಸಿ"
+
+#: src/features/help/Revisions.tsx
+msgid "Saved"
+msgstr "ಉಳಿಸಲಾಗಿದೆ"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Search"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "Search articles"
+msgstr ""
+
+#: src/features/help/HelpPage.tsx
+msgid "Search gaps"
+msgstr "ಹುಡುಕಾಟದ ಕೊರತೆಗಳು"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Search words"
+msgstr "ಹುಡುಕಾಟ ಪದಗಳು"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Searches"
+msgstr "ಹುಡುಕಾಟಗಳು"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Searches with no result"
+msgstr "ಫಲಿತಾಂಶವಿಲ್ಲದ ಹುಡುಕಾಟಗಳು"
+
+#: src/features/help/HelpAside.tsx
+msgid "See the full report"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Sent"
+msgstr "ಕಳುಹಿಸಿದ್ದು"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/text.ts
+msgid "Settings"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+#: src/features/help/text.ts
+msgid "Shield"
+msgstr "ಗುರಾಣಿ"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Site link"
+msgstr "ಸೈಟ್ ಲಿಂಕ್"
+
+#: src/features/help/text.ts
+msgid "Star"
+msgstr "ನಕ್ಷತ್ರ"
+
+#: src/features/help/StartImport.tsx
+msgid "Start import"
+msgstr "Start import"
+
+#: src/features/help/NewArticle.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Started"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/ImportDetail.tsx
+msgid "Status"
+msgstr "ಸ್ಥಿತಿ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Submit draft"
+msgstr "ಕರಡು ಸಲ್ಲಿಸಿ"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Suggest on pages"
+msgstr "ಪುಟಗಳಲ್ಲಿ ಸೂಚಿಸಿ"
+
+#: src/features/help/text.ts
+msgid "Team"
+msgstr "ತಂಡ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "The page stops working for visitors. The draft stays, and you can publish it again."
+msgstr "ಪುಟವು ಸಂದರ್ಶಕರಿಗೆ ಕೆಲಸ ಮಾಡುವುದು ನಿಲ್ಲುತ್ತದೆ. ಕರಡು ಉಳಿಯುತ್ತದೆ, ಮತ್ತು ನೀವು ಅದನ್ನು ಮತ್ತೆ ಪ್ರಕಟಿಸಬಹುದು."
+
+#: src/features/help/HelpSettings.tsx
+msgid "The pages offer this chat under “Still need help?”."
+msgstr "ಪುಟಗಳು ಈ ಚಾಟ್ ಅನ್ನು “ಇನ್ನೂ ಸಹಾಯ ಬೇಕೇ?” ಅಡಿಯಲ್ಲಿ ನೀಡುತ್ತವೆ."
+
+#: src/features/help/ArticleBulk.tsx
+msgid "The pages stop working for visitors. The drafts stay, and you can publish them again."
+msgstr "ಪುಟಗಳು ಸಂದರ್ಶಕರಿಗೆ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತವೆ. ಕರಡುಗಳು ಉಳಿಯುತ್ತವೆ ಮತ್ತು ನೀವು ಅವುಗಳನ್ನು ಮತ್ತೆ ಪ್ರಕಟಿಸಬಹುದು."
+
+#: src/features/help/StartImport.tsx
+msgid "The read-only sign-in of this migration is reused."
+msgstr ""
+
+#: src/features/help/ArticlePage.tsx
+msgid "This help center no longer exists."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Title"
+msgstr "ಶೀರ್ಷಿಕೆ"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Top articles"
+msgstr "ಹೆಚ್ಚು ಓದಿದ ಲೇಖನಗಳು"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Top level"
+msgstr "ಉನ್ನತ ಮಟ್ಟ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Translation deleted"
+msgstr "ಅನುವಾದ ಅಳಿಸಲಾಗಿದೆ"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish"
+msgstr "ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Unpublish the selected translations?"
+msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ಅನುವಾದಗಳ ಪ್ರಕಟಣೆಯನ್ನು ಹಿಂಪಡೆಯಬೇಕೆ?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish this translation?"
+msgstr "ಈ ಅನುವಾದದ ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಬೇಕೇ?"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublished"
+msgstr "ಪ್ರಕಟವಾಗಿಲ್ಲ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Version restored to the draft"
+msgstr "ಆವೃತ್ತಿಯನ್ನು ಕರಡಿಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Views"
+msgstr "ವೀಕ್ಷಣೆಗಳು"
+
+#: src/features/help/Articles.tsx
+msgid "Views, 7 days"
+msgstr ""
+
+#: src/features/help/importText.ts
+msgid "Waiting to start"
+msgstr "Waiting to start"
+
+#: src/features/help/SearchGaps.tsx
+msgid "What visitors read"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
+msgstr "ಸಂದರ್ಶಕರು ಟೈಪ್ ಮಾಡಿ ಏನೂ ಸಿಗದ ಪದಗಳು. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಹೊಸ ಲೇಖನ ವೇಗದ ಪರಿಹಾರ."
+
+#: src/features/help/SearchGaps.tsx
+msgid "Write"
+msgstr "ಬರೆಯಿರಿ"
+
+#: src/features/help/Articles.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "ನಿಮ್ಮ ಗ್ರಾಹಕರು ಮತ್ತೆ ಮತ್ತೆ ಕೇಳುವ ಮೊದಲ ಉತ್ತರವನ್ನು ಬರೆಯಿರಿ."
+
+#: src/features/help/importText.ts
+msgid "Writing articles and images"
+msgstr "Writing articles and images"
+
+#: src/features/help/importText.ts
+msgid "Writing collections"
+msgstr "Writing collections"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Your product."
+msgstr "ನಿಮ್ಮ ಉತ್ಪನ್ನ."
+
+#: src/features/help/StartImport.tsx
+msgid "Zendesk account"
+msgstr "Zendesk account"

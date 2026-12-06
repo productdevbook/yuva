@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: or\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (କପି)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{limit} ମଧ୍ୟରୁ {used}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "ଆପଣ ସମ୍ପାଦନ ଆରମ୍ଭ କରିବା ପରେ {who} ଏହା {when} ସେଭ୍ କଲେ। ଆପଣ ବାଛିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏହି ଡିଭାଇସ୍ରେ ରଖାଯାଏ।"
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "ଏକ ବଟନ୍ ପାଇଁ ଲିଙ୍କ୍ ଦରକାର।"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "ଏକ ସ୍ପଷ୍ଟ ଶୀର୍ଷକ"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "ଏକ ଡିଜାଇନ୍ରେ ସର୍ବାଧିକ 200 ବ୍ଲକ୍ ଥାଇପାରେ।"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "ଗୋଟିଏ ଡିଜାଇନ୍‌ରେ ଗୋଟିଏ ବାର୍ତ୍ତା ବ୍ଲକ୍ ରହିପାରିବ।"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "ଫଲବ୍ୟାକ୍ ବିନା ଫିଲ୍ଡ “ନମସ୍କାର ,” ପରି ଖାଲି ସ୍ଥାନ ଛାଡ଼ିପାରେ।"
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "ନିଜ ପୃଷ୍ଠଭୂମିରେ ବ୍ଲକ୍ର ଏକ ଗୋଷ୍ଠୀ"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "ଗୋଟିଏ ଭାଷା ଦୁଇଥର ଦିଆଯାଇଛି, କିମ୍ବା ବିକଳ୍ପ ଭାଷା ଡିଜାଇନର ଭାଷାଗୁଡ଼ିକ ମଧ୍ୟରୁ ନୁହେଁ।"
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "ବଟନ୍ ପରି ଦେଖାଯାଉଥିବା ଏକ ଲିଙ୍କ୍"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "ଏକ ମର୍ଜ୍ ଫିଲ୍ଡର ଫଲବ୍ୟାକ୍ ନାହିଁ, ତେଣୁ ଏହା କିଛି ଲୋକଙ୍କ ପାଇଁ ଖାଲି ହୋଇପାରେ।"
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "ଏହି ଡିଜାଇନ୍‌ର ମର୍ଜ୍ ଫିଲ୍ଡର ବିକଳ୍ପ ମୂଲ୍ୟ ନାହିଁ ଏବଂ ଏହି ବ୍ୟକ୍ତି ପାଇଁ ଏହା ଖାଲି।"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "Yuva ର ଏକ ନୂଆ ସଂସ୍କରଣ ଏହି ଡିଜାଇନ୍ ତିଆରି କଲା। ଆପଣ ଏହାକୁ ଏଠାରେ ଦେଖିପାରିବେ, କିନ୍ତୁ ବଦଳାଇପାରିବେ ନାହିଁ।"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "ଅଂଶ ମଧ୍ୟରେ ଏକ ପତଳା ରେଖା"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "ତିନି ଆକାରରେ ଏକ ଶୀର୍ଷକ"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "ଆଉ ଲେଖା ନଥିବା ଏକ ବ୍ଲକ୍ ପାଇଁ ଅନୁବାଦ ବାକି ରହିଛି।"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "ଆପଣ ସମ୍ପାଦନ କଲାବେଳେ ସର୍ବାଧିକ ପ୍ରତି ଦଶ ମିନିଟ୍ରେ, ହାତରେ ସେଭ୍ କଲାବେଳେ, ଗୋଟିଏ ପୁନଃସ୍ଥାପନ କଲାବେଳେ ଏବଂ ଅନ୍ୟ କାହାର ସେଭ୍ ସଂଘର୍ଷ ଜିତିଲେ ସଂସ୍କରଣ ରଖାଯାଏ। ନବୀନତମ 50 ରହେ।"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "ଭାଷା ଯୋଗ କରନ୍ତୁ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "ଏକ ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "ପ୍ରଥମେ ବାର୍ତ୍ତା ବ୍ଲକ୍ ଯୋଡନ୍ତୁ: ସଦସ୍ୟ ଲେଖିଥିବା ଲେଖା କେଉଁଠି ଯିବ ତାହା ଏହା ଦେଖାଏ।"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "ଆବଶ୍ୟକ ଫୁଟର୍ ଉପରେ ଆପଣଙ୍କ ନିଜ ଧାଡ଼ି ଯୋଡ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "ପ୍ରତ୍ୟେକ ମେଲ୍ରେ ଯୋଡ଼ାଯାଏ: ଆପଣଙ୍କ ଆଇନଗତ ନାମ ଓ ଡାକ ଠିକଣା, ବ୍ୟକ୍ତି ମେଲ୍ କାହିଁକି ପାଆନ୍ତି, ଏବଂ ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଓ ପସନ୍ଦ ଲିଙ୍କ୍।"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "ଠିକଣା"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "ସଂରେଖଣ"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "ମେଲ୍ ଆପ୍ ଇମେଜ୍ ଅବରୋଧ କଲେ ମଧ୍ୟ ଦେଖାଯାଏ।"
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "ଏକ ଅପଲୋଡ୍ କରାଯାଇଥିବା ଛବି, ଇଚ୍ଛା ହେଲେ ଲିଙ୍କ୍ ସହ"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "ଆନିମେଟେଡ୍ GIF ସର୍ବାଧିକ 1,200 ପିକ୍ସେଲ୍ ଚଉଡ଼ା ହୋଇପାରେ।"
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "ଘୋଷଣା"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "ଲାଗୁ କରନ୍ତୁ"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "ଆର୍କାଇଭ୍ କରନ୍ତୁ"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "ବାଛିଥିବା ଡିଜାଇନ୍ ({n}) ଆର୍କାଇଭ୍ କରିବେ?"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "ଏହି ଡିଜାଇନ୍ ଆର୍କାଇଭ୍ କରିବେ?"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "ଆର୍କାଇଭ୍ ହୋଇଛି"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "ମୂଳ ପରି"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "ଆଟ୍ରିବ୍ୟୁଟ୍ କୀ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "ସ୍ୱୟଂଚାଳିତ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "ଡିଜାଇନ୍କୁ ଫେରନ୍ତୁ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "ପୃଷ୍ଠଭୂମି"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "ମୂଳ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "ମୂଳ ଭାଷା"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "ବ୍ଲକ୍"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "ବ୍ଲକ୍ ଓ ଲେୟାର୍"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "ବୋଲ୍ଡ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "ତଳ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "ବ୍ରାଣ୍ଡ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "ଗ୍ୟାଲେରୀ ଦେଖନ୍ତୁ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "ବ୍ଲକ୍ରୁ ନିଜେ ତିଆରି କରନ୍ତୁ"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "ବୁଲେଟ୍ ତାଲିକା"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "ବଟନ୍"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "ବଟନ୍ ରଙ୍ଗ"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "ବଟନ୍ ଟେକ୍ସଟ୍"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "ବଟନ୍"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "ବାତିଲ"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "କେନ୍ଦ୍ର"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "ଅନ୍ୟତ୍ର ବଦଳିଲା"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "ଯାଞ୍ଚ କରନ୍ତୁ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "ଯାଞ୍ଚ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "ଏକ ଇମେଜ୍ ବାଛନ୍ତୁ"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "ଫର୍ମାଟିଂ ସଫା କରନ୍ତୁ"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "ବନ୍ଦ କରନ୍ତୁ"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "କୋଡ୍"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "ରଙ୍ଗ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "ରଙ୍ଗ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "ସ୍ତମ୍ଭ {n} · {width}%"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "ସ୍ତମ୍ଭ"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "ଯୋଗାଯୋଗ ଆଟ୍ରିବ୍ୟୁଟ୍"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "ଯେଉଁ ସମ୍ପର୍କମାନେ ଏହା ପାଇଥାନ୍ତେ, ସେମାନେ ଏହା ବଦଳରେ ବିକଳ୍ପ ଭାଷା ପାଇବେ।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "ବିଷୟବସ୍ତୁ ପୃଷ୍ଠଭୂମି"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "କପି ତିଆରି ହେଲା"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "କୋଣ ବ୍ୟାସାର୍ଦ୍ଧ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "ତିଆରି ଓ ସମ୍ପାଦନ କରନ୍ତୁ"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "ବର୍ତ୍ତମାନର"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "ଗାଢ଼"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "ଗାଢ଼ ମୋଡ୍"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "ସାଜସଜ୍ଜା"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "ଡିଫଲ୍ଟ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "ଡିଫଲ୍ଟ ବ୍ୟବଧାନ"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "ଡିଲିଟ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "{name} ଡିଲିଟ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "ତଥାପି ଡିଲିଟ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "ବ୍ଲକ୍ ଡିଲିଟ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "ବାଛିଥିବା ଛବି ({n}) ଡିଲିଟ୍ କରିବେ?"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "ଏହି ଇମେଜ୍ ଡିଲିଟ୍ କରିବେ?"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "ଇମେଜ୍ର ବର୍ଣ୍ଣନା କରନ୍ତୁ, କିମ୍ବା ଏହାକୁ ସାଜସଜ୍ଜା ଭାବେ ଚିହ୍ନିତ କରନ୍ତୁ।"
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "ଯେଉଁମାନେ ଦେଖିପାରନ୍ତି ନାହିଁ ସେମାନଙ୍କ ପାଇଁ ଏହି ଇମେଜ୍ର ବର୍ଣ୍ଣନା କରନ୍ତୁ, କିମ୍ବା ଏହାକୁ ସାଜସଜ୍ଜା ଭାବେ ଚିହ୍ନିତ କରନ୍ତୁ।"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "ସ୍କ୍ରିନ୍ ରିଡର୍ ପାଇଁ ବର୍ଣ୍ଣନା"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "ଡିଜାଇନ୍"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "ଡିଜାଇନ୍ ଆର୍କାଇଭ୍ ହେଲା"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "ଡିଜାଇନ୍ ନାମ"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "ଡିଜାଇନ୍ ପୁନଃସ୍ଥାପିତ ହେଲା"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "ଡିଜାଇନ୍ ସେଟିଂସ୍"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "ଡିଜାଇନର୍"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "ଡିଜାଇନ୍"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "ଡେସ୍କଟପ୍"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "ଡାଇଜେଷ୍ଟ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "ଦିଗ"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "ବିଭାଜକ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "ହୋଇଗଲା"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "JSON ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "ମୋ ସଂସ୍କରଣ JSON ଭାବେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "{kind} ଟାଣନ୍ତୁ"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "ଏକ ବ୍ଲକ୍ ଏଠାକୁ ଟାଣନ୍ତୁ, କିମ୍ବା ତାଲିକାରୁ ଗୋଟିଏ ବାଛନ୍ତୁ।"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "ବ୍ଲକ୍ ଏଠାରେ ଛାଡ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "ନକଲ କରନ୍ତୁ"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "ଇମେଲ୍ ଠିକଣା"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "ଇମେଲ୍ ଡିଜାଇନ୍"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "ପଢ଼ିବାକୁ ସହଜ: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "ସମ୍ପାଦନ କରନ୍ତୁ"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "ଖାଲି"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "ଖାଲି ପୃଷ୍ଠା"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "ବ୍ଲକ୍ ମଧ୍ୟରେ ଖାଲି ସ୍ଥାନ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "ଶେଷ"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "ଇଂରାଜୀ"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "ଇଭେଣ୍ଟ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "ସବୁ ପ୍ରକାର"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "ପ୍ରତ୍ୟେକ ଉତ୍ପାଦ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "ସବୁଠାରେ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "ବିକଳ୍ପ ଭାଷା"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "ପ୍ରଥମ ନାମ"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "ସଜାଡ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "ଲୋକଙ୍କ ଡିଭାଇସ୍ରେ ପୂର୍ବରୁ ଥିବା ଫଣ୍ଟ; ମେଲ୍ ୱେବ୍ ଫଣ୍ଟ ଲୋଡ୍ କରେ ନାହିଁ।"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "ଫୁଟର୍ ଟେକ୍ସଟ୍"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "ଭାଷା ନଥିବା, କିମ୍ବା ଯାହାଙ୍କ ଭାଷାର ସଂସ୍କରଣ ନାହିଁ ସେହି ସମ୍ପର୍କମାନଙ୍କ ପାଇଁ।"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "ସ୍ୱଚ୍ଛ ପୃଷ୍ଠଭୂମିରେ ଗାଢ଼ ଲୋଗୋ ପାଇଁ।"
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "ପୂରା ନାମ"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "ପୂର୍ଣ୍ଣ ଚଉଡ଼ା"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "ଜ୍ୟାମିତିକ"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "ଜର୍ମାନ"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "Gmail ପ୍ରାୟ 102 KB HTML ରେ ମେଲ୍ କାଟିଦିଏ, ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଲିଙ୍କ୍ ଲୁଚାଇ।"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "ପଢ଼ିବାକୁ କଷ୍ଟ: {value}:1, 4.5:1 ଲକ୍ଷ୍ୟ ରଖନ୍ତୁ"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "ସମସ୍ୟା ଅଛି"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "ଚେତାବନୀ ଅଛି"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "ଶୀର୍ଷକ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "ଶୀର୍ଷକ ଫଣ୍ଟ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "ଉଚ୍ଚତା"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "ଫୋନ୍ରେ ଲୁଚାଯାଇଛି"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "ଚଉଡ଼ା ସ୍କ୍ରିନ୍ରେ ଲୁଚାଯାଇଛି"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "ମାନବବାଦୀ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "ଆଇକନ୍ ରଙ୍ଗ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "ଆଇକନ୍"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "ଇମେଜ୍"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "ଇମେଜ୍"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "ଇମେଜ୍ ସର୍ବାଧିକ 10 MB ହୋଇପାରେ।"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "ଇନବକ୍ସ"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "ଇନବକ୍ସ ନାମ"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "ଭରନ୍ତୁ"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "ଏହା ସଂଦେଶରେ କିଛି ଯୋଡ଼େ ନାହିଁ, ତେଣୁ ସ୍କ୍ରିନ୍ ରିଡର୍ ଏହାକୁ ଛାଡ଼ିଦିଏ।"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "ଏହା ଡିଜାଇନ୍ ତାଲିକାରୁ ହଟିଯାଏ। ଏହାର ଭର୍ସନ୍ ରହିଥାଏ। ଏହାକୁ ବ୍ୟବହାର କରୁଥିବା ଡ୍ରାଫ୍ଟ ତଥାପି ପଠାଯାଏ, ଏବଂ ଆପଣ ଏହାକୁ ଆର୍କାଇଭ୍ରୁ ପୁନଃସ୍ଥାପନ କରିପାରିବେ।"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "ଆପଣ ସମ୍ପାଦନ ଆରମ୍ଭ କରିବା ପରେ ଏହା {when} ଅନ୍ୟ ଟ୍ୟାବ୍ରେ କିମ୍ବା ଅନ୍ୟ କେହି ସେଭ୍ କଲେ। ଆପଣ ବାଛିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏହି ଡିଭାଇସ୍ରେ ରଖାଯାଏ।"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "ଇଟାଲିକ୍"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "ଏହାର ଠିକଣା ତୁରନ୍ତ କାମ କରିବା ବନ୍ଦ କରେ।"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "ଏହାର ଇମେଜ୍ ଆପଣଙ୍କ ୱାର୍କସ୍ପେସ୍ର ଇମେଜ୍ରେ କପି ହୁଏ। ଆପଣ ପରେ ସବୁ ବଦଳାଇପାରିବେ।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "ଏହାର ପ୍ରେରକ ବିବରଣୀ ଆବଶ୍ୟକ ଫୁଟର୍ ଭରେ।"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "ମୋର ରଖନ୍ତୁ"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "ସଂଘର୍ଷରୁ ରଖାଯାଇଛି"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "ପ୍ରକାର"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "ଭାଷା ସେଟିଂସ୍"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "ଭାଷାଗୁଡ଼ିକ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "ବଡ଼"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "ଲେୟାର୍"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "ଲେଆଉଟ୍"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "ଲେଆଉଟ୍ ସମସ୍ତ ଭାଷାରେ ଅଂଶୀଦାର। ଏହାକୁ ବଦଳାଇବାକୁ {language}କୁ ଯାଆନ୍ତୁ।"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "ବାମ"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "ବାମ ପ୍ୟାନେଲ୍"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "ବାମରୁ ଡାହାଣ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "ହାଲୁକା"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "ଗାଢ଼ ମୋଡ୍ରେ ହାଲୁକା ପ୍ଲେଟ୍"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "ରେଖା"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "ଲିଙ୍କ୍"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "ଲିଙ୍କ୍ ଠିକଣା"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "ଲିଙ୍କ୍"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "ଲିଙ୍କ୍ https://, http://, mailto: କିମ୍ବା tel: ରେ ଆରମ୍ଭ ହୁଏ।"
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ର ଲିଙ୍କ୍"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "ତାଲିକା ନାମ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "ସେମାନଙ୍କରଟି ଲୋଡ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "ଇମେଜ୍ ଲୋଡ୍ ହେଉଛି…"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "ମେଲ୍"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "ଗାଢ଼ ମୋଡ୍ରେ ମେଲ୍ ଆପ୍ ଆପଣଙ୍କ ରଙ୍ଗରୁ ତିଆରି ଗାଢ଼ ରଙ୍ଗ ପାଏ, ଟେକ୍ସଟ୍ ପଢ଼ିବାକୁ ସହଜ ରଖି। ସେଗୁଡ଼ିକ ମଧ୍ୟରୁ ଯେକୌଣସିଟି ନିଜେ ସେଟ୍ କରନ୍ତୁ।"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "ଏକ କପି ତିଆରି କରନ୍ତୁ"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "ସବୁ ହାଲୁକା ରଙ୍ଗରୁ ତିଆରି କରନ୍ତୁ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "ମଧ୍ୟମ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "ଏହି ଇନବକ୍ସ ଦେଖୁଥିବା ସଦସ୍ୟମାନେ ଏହି ଡିଜାଇନ୍‌ରେ ଉତ୍ତର ଓ ନୂଆ ମେଲ୍ ପଠାଇପାରିବେ।"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "ମର୍ଜ୍ ଫିଲ୍ଡ"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "ମର୍ଜ୍ ଫିଲ୍ଡ କେବଳ ଲିଙ୍କ୍ର ପ୍ରଶ୍ନ ଚିହ୍ନ ପରବର୍ତ୍ତୀ ଅଂଶରେ ଯାଇପାରେ।"
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "ସଂଦେଶ"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "ମୋନୋସ୍ପେସ୍"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "ତଳକୁ ଘୁଞ୍ଚାନ୍ତୁ"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "ଉପରକୁ ଘୁଞ୍ଚାନ୍ତୁ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "ନାମ"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "ଅନ୍ୟ ଭାଷା ଯୋଗ କରିବା ପୂର୍ବରୁ ମୂଳ ଭାଷା ଜଣାନ୍ତୁ।"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "ନେଟୱାର୍କ"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "ନୂଆ ଡିଜାଇନ୍"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "ନ୍ୟୁଜଲେଟର"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "କୌଣସି ଡିଜାଇନ୍ ମେଳ ଖାଉନାହିଁ।"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଡିଜାଇନ୍ ନାହିଁ"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଇମେଜ୍ ନାହିଁ। ପ୍ରଥମଟି ଅପଲୋଡ୍ କରନ୍ତୁ।"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "କୌଣସି ସମସ୍ୟା ମିଳିଲା ନାହିଁ।"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସଂସ୍କରଣ ନାହିଁ। ଦଶ ମିନିଟ୍ ସମ୍ପାଦନ ପରେ ଗୋଟିଏ ରଖାଯାଏ।"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "ସେଭ୍ ହୋଇନାହିଁ: ଚିହ୍ନିତ ବ୍ଲକ୍ ଠିକ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "ସେଭ୍ ହୋଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "ଅନୁବାଦ ହୋଇନାହିଁ"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "ଅନୁବାଦ ହୋଇନାହିଁ: ଆପଣ ଏହା ଲେଖିବା ପର୍ଯ୍ୟନ୍ତ ମୂଳ ଲେଖା ଦେଖାଯାଏ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "ସ୍ତମ୍ଭ ସଂଖ୍ୟା"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "କ୍ରମାଙ୍କିତ ତାଲିକା"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "ବାର୍ତ୍ତାଳାପରେ ଦିଅନ୍ତୁ"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "ଅଫଲାଇନ୍, ଏହି ଡିଭାଇସ୍ରେ ରଖାଯାଇଛି"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "ଅଫଲାଇନ୍। ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏହି ଡିଭାଇସ୍ରେ ରଖାଯାଏ ଏବଂ ଆପଣ ଫେରିଲେ ସେଭ୍ ହୁଏ।"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "ଅନବୋର୍ଡିଂ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "ପ୍ରତ୍ୟେକ ଭାଷା ପାଇଁ ଗୋଟିଏ ସଂସ୍କରଣ ଥିବା ଗୋଟିଏ ଡିଜାଇନ୍। ଆପଣ ପ୍ରଥମେ ବାଛିଥିବା ଭାଷା ହିଁ ମୂଳ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "ସଂକୀର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ରେ ଗୋଟିଏ ତଳେ ଗୋଟିଏ।"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "ମୂଳ ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "ମାଲିକ ଓ ଆଡମିନ୍ ଇମେଲ୍ ଡିଜାଇନ୍ ତିଆରି କରନ୍ତି ଓ ବ୍ରଡକାଷ୍ଟ ପଠାନ୍ତି।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "ପୃଷ୍ଠା ପୃଷ୍ଠଭୂମି"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "ଅନୁଚ୍ଛେଦ, ତାଲିକା ଓ ଲିଙ୍କ୍"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "ଫୋନ୍"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "ଫୋନ୍"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "ଏକ ରଙ୍ଗ ବାଛନ୍ତୁ"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରୁ ଏକ ଇମେଜ୍ ବାଛନ୍ତୁ।"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "10 MB ପର୍ଯ୍ୟନ୍ତ PNG, JPEG, GIF କିମ୍ବା WebP। ଅପଲୋଡ୍ ସର୍ବାଧିକ 1,200 ପିକ୍ସେଲ୍ ଚଉଡ଼ାରେ ତିଆରି ହୁଏ ଏବଂ ସେମାନଙ୍କ ସ୍ଥାନ ଓ କ୍ୟାମେରା ବିବରଣୀ ହରାଏ। SVG ଫାଇଲ୍ ଅନୁମତିପ୍ରାପ୍ତ ନୁହେଁ।"
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "ପସନ୍ଦ ଲିଙ୍କ୍"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "ପ୍ରିଭ୍ୟୁ"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "{title} ର ପ୍ରିଭ୍ୟୁ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "ପ୍ରିଭ୍ୟୁ ଟେକ୍ସଟ୍"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "ପୂର୍ବାବଲୋକନ ଲେଖା ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "ଉତ୍ପାଦ"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "ଆହୁରି ପଢ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "ପୁଣି କରନ୍ତୁ"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "ହଟାନ୍ତୁ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "{language} କାଢ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "{language} ଓ ଏହାର ଲେଖା କାଢ଼ିବେ?"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "ଲିଙ୍କ୍ ହଟାନ୍ତୁ"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "ବଦଳାନ୍ତୁ"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "ପୁନଃସ୍ଥାପିତ"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "ପୁନଃସ୍ଥାପନ କଲେ ଏହି ସଂସ୍କରଣ ନବୀନତମ ଭାବେ ସେଭ୍ ହୁଏ। ଆପଣ ଏହାକୁ ପୂର୍ବବତ୍ କରିପାରିବେ।"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "ଡାହାଣ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "ଡାହାଣରୁ ବାମ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "ଆରବୀ, ହିବ୍ରୁ ଓ ପର୍ସିଆନ୍ ପାଇଁ ଡାହାଣରୁ ବାମ।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "ଟେକ୍ସଟ୍ ପରି ସମାନ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "ମୋରଟିକୁ କପି ଭାବେ ସେଭ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "ବର୍ତ୍ତମାନ ସେଭ୍ କରି ଏକ ସଂସ୍କରଣ ରଖନ୍ତୁ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "ଆପଣଙ୍କ ସଂସ୍କରଣକୁ ସେମାନଙ୍କ ଉପରେ ସେଭ୍ କରନ୍ତୁ। ସେମାନଙ୍କରଟି Versions ରେ “ସଂଘର୍ଷରୁ ରଖାଯାଇଛି” ଭାବେ ରଖାଯାଏ।"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "ସେଭ୍ ହେଲା"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "ହାତରେ ସେଭ୍ ହେଲା"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "ସମ୍ପାଦନ ବେଳେ ସେଭ୍ ହେଲା"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "ସେଭ୍ ହେଲା, ସଂସ୍କରଣ ରଖି"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "ସେଭ୍ ହେଉଛି…"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "ପଠାଇବା ପାଇଁ ସିଡ୍ୟୁଲ୍ ହୋଇଛି"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "ଡିଜାଇନ୍ ସନ୍ଧାନ କରନ୍ତୁ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "ଦ୍ୱିତୀୟ ଟେକ୍ସଟ୍"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "ବିଭାଗ"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "{name} ବାଛନ୍ତୁ"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "ଟେଷ୍ଟ ଭାବେ ପଠାଗଲା"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "ସେରିଫ୍"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "ଆକୃତି"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "ଦେଖାନ୍ତୁ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "ଆର୍କାଇଭ୍ ହୋଇଥିବା ଦେଖାନ୍ତୁ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "ଏହି ଭାବେ ଦେଖାନ୍ତୁ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "ଗାଢ଼ ରଙ୍ଗ ଦେଖାନ୍ତୁ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "ଏଥିରେ ଦେଖାନ୍ତୁ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "ସେମାନଙ୍କ ସଂସ୍କରଣ ଦେଖାନ୍ତୁ। ପୂର୍ବବତ୍ କଲେ ଆପଣଙ୍କରଟି ଫେରେ।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "ଅଧିକାଂଶ ଇନବକ୍ସରେ ବିଷୟ ପରେ ଦେଖାଯାଏ। ଏକ ବ୍ରଡକାଷ୍ଟ ନିଜର ସେଟ୍ କରିପାରେ।"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "ଅଧିକାଂଶ ଇନବକ୍ସରେ ବିଷୟ ପରେ ଦେଖାଯାଏ। ଖାଲି ରଖିଲେ ମୂଳ ଭାଷାର ବ୍ୟବହୃତ ହୁଏ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "ଆକାର"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "ଛୋଟ"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "ସୋସିଆଲ୍ ଲିଙ୍କ୍"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "କିଛି ମେଲ୍ ଆପ୍ ତଥାପି ପ୍ରତ୍ୟେକ ବ୍ଲକ୍ ଦେଖାଏ।"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "ଏହି ସ୍ତମ୍ଭ ପାଇଁ କିଛି ଟେକ୍ସଟ୍।"
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "କିଛି ଟେକ୍ସଟ୍ ଏହାର ପୃଷ୍ଠଭୂମିରେ, ହାଲୁକା କିମ୍ବା ଗାଢ଼ ରଙ୍ଗରେ, ପଢ଼ିବାକୁ କଷ୍ଟ। 4.5:1 ଲକ୍ଷ୍ୟ ରଖନ୍ତୁ।"
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "ଆବଶ୍ୟକ କିଛି ଖାଲି ଅଛି।"
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "ବ୍ୟବଧାନ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "ମଝିରେ ବ୍ୟବଧାନ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "ଫୋନ୍ରେ ଷ୍ଟାକ୍ କରନ୍ତୁ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "ଆରମ୍ଭ କରନ୍ତୁ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "ସରଳ ରଙ୍ଗ ସହ ଏକ ଖାଲି ମେଲ୍ରୁ ଆରମ୍ଭ କରନ୍ତୁ।"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "କଟା ଦାଗ"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "ସିଷ୍ଟମ୍"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "ପ୍ରଥମେ ଏହାକୁ ଏହି ଡିଜାଇନ୍ରୁ ବାହାର କରନ୍ତୁ, କିମ୍ବା ସେଗୁଡ଼ିକୁ ଆର୍କାଇଭ୍ କରନ୍ତୁ:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "ଟେମ୍ପଲେଟ୍ ଭାଷା"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "ଟେକ୍ସଟ୍"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "ଟେକ୍ସଟ୍ ରଙ୍ଗ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "ଟେକ୍ସଟ୍ ଫଣ୍ଟ"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "ଟେକ୍ସଟ୍ ଫର୍ମାଟିଂ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "ଇଂରାଜୀରେ ଟେକ୍ସଟ୍"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "ଟେକ୍ସଟ୍ ଆକାର"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "ସ୍ତମ୍ଭର ଚଉଡ଼ାର ସମଷ୍ଟି 100 ହେବା ଜରୁରୀ।"
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "ଇନବକ୍ସର ଫୁଟର୍ ପାଇଁ ଆଇନଗତ ନାମ କିମ୍ବା ଡାକ ଠିକଣା ନାହିଁ। ପଠାଇବା ପୂର୍ବରୁ ଇନବକ୍ସ ସେଟିଂସରେ ଯୋଡ଼ନ୍ତୁ।"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "ଇନବକ୍ସର ପ୍ରେରକ ବିବରଣୀ ପ୍ରତ୍ୟେକ ମେଲ୍ ପାଉଥିବା ଫୁଟର୍ ଭରେ।"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "ଯେଉଁ ଭାଷାରେ ବ୍ଲକଗୁଡ଼ିକ ଲେଖାଯାଇଛି। ଲେଆଉଟ୍, ଛବି ଓ ଲିଙ୍କ ଏଥିରୁ ଆସେ।"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "ମେଲ୍ ଖାଲି ଅଛି। ଆରମ୍ଭ କରିବାକୁ ଏକ ବ୍ଲକ୍ ଯୋଡ଼ନ୍ତୁ।"
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "ମେଲ୍ 102 KB ରୁ ଅଧିକ, ତେଣୁ Gmail ଏହାକୁ କାଟିଦେବ ଏବଂ ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଲିଙ୍କ୍ ଲୁଚାଇବ। କିଛି ବ୍ଲକ୍ ହଟାନ୍ତୁ।"
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "ମେଲ୍ 90 KB ରୁ ଅଧିକ। Gmail ପ୍ରାୟ 102 KB ରେ ମେଲ୍ କାଟିଦିଏ।"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "ଆପଣ ଲେଖୁଥିବା ବାର୍ତ୍ତା ଏଠାରେ ଦେଖାଯାଏ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "ନୂଆ ସଂସ୍କରଣ ମୂଳ ଭାଷାର ଲେଖାରୁ ଆରମ୍ଭ ହୁଏ। ଲେଆଉଟ୍, ଛବି ଓ ଲିଙ୍କ ଅଂଶୀଦାର ରହେ; ଆପଣ କେବଳ ଲେଖା ଅନୁବାଦ କରନ୍ତି।"
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "ଏହି ସଂସ୍କରଣର ବାଧ୍ୟତାମୂଳକ ଫୁଟର ଇଂରାଜୀରେ: Yuva ପାଖରେ ଏହି ଭାଷାରେ ଫୁଟରର ଶବ୍ଦ ନାହିଁ।"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "ସଦସ୍ୟ ଲେଖିଥିବା ଲେଖା ଏଠାରେ ଆସେ, ତା'ପରେ ସହାୟତା ଲେଖା କାର୍ଡ ଓ ସ୍ୱାକ୍ଷର। ପ୍ରତି ଡିଜାଇନ୍‌ରେ ଗୋଟିଏ, କେବେ ସ୍ତମ୍ଭ ଭିତରେ ନୁହେଁ।"
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "ଟେକ୍ସଟ୍ରେ ଇମେଲ୍ ରଖିପାରିବ ନାହିଁ ଏପରି ଫର୍ମାଟିଂ ଅଛି। ଏହାର ଫର୍ମାଟିଂ ସଫା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "ଚଉଡ଼ାର ସମଷ୍ଟି 100 ନୁହେଁ, {sum}।"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "ୱାର୍କସ୍ପେସ୍ର ଇମେଜ୍ ଏହି ସର୍ଭର ଅନୁମତି ଦେଉଥିବା ସମସ୍ତ ସ୍ଥାନ ନେଉଛି। ଆଉ ବ୍ୟବହାର କରୁନଥିବା ଇମେଜ୍ ଡିଲିଟ୍ କରନ୍ତୁ।"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "ସେମାନଙ୍କ ଠିକଣା ତୁରନ୍ତ କାମ କରିବା ବନ୍ଦ କରେ।"
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "ଏଠାରେ ବହୁତ ଆଇଟମ୍ ଅଛି।"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "{field} ନାମର କୌଣସି ମର୍ଜ୍ ଫିଲ୍ଡ ନାହିଁ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "ଏହି ଧାଡ଼ି ପ୍ରତ୍ୟେକ ମେଲ୍ ପାଉଥିବା ଫୁଟର୍ ଉପରେ ଯାଏ: ଇନବକ୍ସର ଆଇନଗତ ନାମ ଓ ଡାକ ଠିକଣା, ବ୍ୟକ୍ତି ମେଲ୍ କାହିଁକି ପାଆନ୍ତି, ଏବଂ ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଓ ପସନ୍ଦ ଲିଙ୍କ୍। ପ୍ରେରକଙ୍କ ବିବରଣୀ ଇନବକ୍ସ ସେଟିଂସରେ ସେଟ୍ କରନ୍ତୁ।"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "ସେଗୁଡ଼ିକ ଡିଜାଇନ୍ ତାଲିକାରୁ ଚାଲିଯାଆନ୍ତି। ସେମାନଙ୍କ ସଂସ୍କରଣ ରଖାଯାଏ। ସେଗୁଡ଼ିକୁ ବ୍ୟବହାର କରୁଥିବା ଖସଡା ତଥାପି ପଠାଯାଏ, ଏବଂ ଆପଣ ଆର୍କାଇଭରୁ ପୁନଃସ୍ଥାପନ କରିପାରିବେ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "ମୋଟେଇ"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "ଏହି ବ୍ଲକ୍ ଏହା ଭିତରେ ବସିପାରିବ ନାହିଁ।"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "ଏହି ବ୍ଲକରେ ଅନୁବାଦ କରିବାକୁ କୌଣସି ଲେଖା ନାହିଁ।"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "ଏହି ଡିଜାଇନ୍ ଅନ୍ୟତ୍ର ବଦଳିଲା"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "ଏହି ଡିଜାଇନ୍‌ରେ ବାର୍ତ୍ତା ବ୍ଲକ୍ ନାହିଁ।"
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "ଏହି ଡିଜାଇନ୍ ବାର୍ତ୍ତାଳାପ ମେଲ୍‌ରେ ନଥିବା ମର୍ଜ୍ ଫିଲ୍ଡ ବ୍ୟବହାର କରେ (ତାଲିକାର ନାମ କିମ୍ବା ସଦସ୍ୟତା ରଦ୍ଦ ଓ ପସନ୍ଦର ଲିଙ୍କ୍)।"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "ଏହି ଫାଇଲ୍ ପ୍ରକାର ଅନୁମତିପ୍ରାପ୍ତ ନୁହେଁ। PNG, JPEG, GIF କିମ୍ବା WebP ବ୍ୟବହାର କରନ୍ତୁ; SVG ଫାଇଲ୍ ସ୍କ୍ରିପ୍ଟ ବହନ କରିପାରେ, ତେଣୁ ପ୍ରତ୍ୟାଖ୍ୟାନ ହୁଏ।"
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "ଏହି ଇମେଜ୍ ବ୍ଲକ୍ରେ ଏପର୍ଯ୍ୟନ୍ତ ଇମେଜ୍ ନାହିଁ।"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "ଏହି ଇମେଜ୍ ବ୍ୟବହାରରେ ଅଛି"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "ଏହି ଇମେଜ୍ ବହୁତ ବଡ଼। 40 ମେଗାପିକ୍ସେଲ୍ ରୁ କମ୍ ଓ ପ୍ରତ୍ୟେକ ପାର୍ଶ୍ୱରେ 8,000 ପିକ୍ସେଲ୍ ରୁ କମ୍ ଥିବାଟି ବ୍ୟବହାର କରନ୍ତୁ, ଏବଂ 1,200 ଚଉଡ଼ା ହେଲେ ସର୍ବାଧିକ 4,000 ପିକ୍ସେଲ୍ ଉଚ୍ଚ।"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "ଏହି ଇମେଜ୍ ଏକ ବ୍ରଡକାଷ୍ଟରେ ଗଲା। ଯଦି ଆପଣ ଏହାକୁ ଡିଲିଟ୍ କରନ୍ତି, ସେହି ମେଲ୍ ଖୋଲୁଥିବା ଲୋକେ ଭଙ୍ଗା ଇମେଜ୍ ଦେଖନ୍ତି।"
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "ଏହା ବହୁତ ଲମ୍ବା।"
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "ଏହି ସର୍ଭରରେ ଟେମ୍ପଲେଟ୍ “{slug}” ନାହିଁ। ଏହାକୁ ନୂଆ Yuva ଦରକାର ହୋଇପାରେ।"
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "ଏହି ଲେଖା ଏପର୍ଯ୍ୟନ୍ତ ଅନୁବାଦ ହୋଇନାହିଁ, ତେଣୁ ମୂଳ ଭାଷାର ଲେଖା ଦେଖାଯାଏ।"
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "ଏହି ଟେକ୍ସଟ୍ ଏପରି ମର୍ଜ୍ ଫିଲ୍ଡ ବ୍ୟବହାର କରେ ଯାହା ନାହିଁ।"
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "ଏହା ଅନ୍ୟ ୱାର୍କସ୍ପେସ୍ର ଇମେଜ୍ କିମ୍ବା ଲିଙ୍କ୍ ବ୍ୟବହାର କରେ।"
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "ଏହି ମୂଲ୍ୟ ବୈଧ ନୁହେଁ।"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "ଏହି ସଂସ୍କରଣ ଏହାକୁ ଇଂରାଜୀରେ ପାଏ: Yuva ପାଖରେ ଏହି ଭାଷାରେ ଫୁଟରର ଶବ୍ଦ ନାହିଁ।"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "ତିନି"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "ଶୀର୍ଷ"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "ତୁର୍କୀ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "ଦୁଇ"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "ଦୁଇ ବ୍ଲକ୍ର ସମାନ ID ଅଛି।"
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "ଦୁଇ କିମ୍ବା ତିନି ସ୍ତମ୍ଭ ଯାହା ଫୋନ୍ରେ ଷ୍ଟାକ୍ ହୁଏ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "ପ୍ରକାର"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "ଅଣ୍ଡରଲାଇନ୍"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "ପୂର୍ବବତ୍ କରନ୍ତୁ"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଲିଙ୍କ୍"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "ଶୀର୍ଷକ ବିହୀନ ଡିଜାଇନ୍"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "ଅପଡେଟ୍ ହେଉଛି…"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "ଇମେଜ୍ ଅପଲୋଡ୍ କରନ୍ତୁ, କିମ୍ବା ଏଠାରେ ଛାଡ଼ନ୍ତୁ"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "ଅପଲୋଡ୍ ହେଉଛି…"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "“{title}” ବ୍ୟବହାର କରନ୍ତୁ"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "ଡିଫଲ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "ସଂସ୍କରଣ ପୁନଃସ୍ଥାପିତ ହେଲା"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "ସଂସ୍କରଣ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "ଦେଖନ୍ତୁ"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "ୱେବସାଇଟ୍"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "ଯେତେବେଳେ ଏହା ଖାଲି ଥାଏ, ଲେଖନ୍ତୁ"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "ବାର୍ତ୍ତାଳାପ ବାର୍ତ୍ତାର ଲେଖା କେଉଁଠି ଆସେ"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "ସମଗ୍ର ୱାର୍କସ୍ପେସ୍"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "ଚଉଡ଼ା ସ୍କ୍ରିନ୍"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "ଚଉଡ଼ା"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "ପ୍ରତିଶତରେ ଚଉଡ଼ା"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "ଏକ ଶୀର୍ଷକ ଲେଖନ୍ତୁ"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "କିଛି ଲେଖନ୍ତୁ"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "ଅନୁବାଦ ଲେଖନ୍ତୁ"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "ଆପଣ ଆପଣଙ୍କ ପାଠକଙ୍କୁ ଯାହା କହିବାକୁ ଚାହାଁନ୍ତି ଲେଖନ୍ତୁ।"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "ଲେଖାର ଦିଗ"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "ଆପଣ ଏହି ମେଲ୍କୁ ଉତ୍ତର ଦେଇପାରିବେ; ପ୍ରତ୍ୟେକ ଉତ୍ତର ଜଣେ ବ୍ୟକ୍ତି ପଢ଼ନ୍ତି।"
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "ଆବଶ୍ୟକ ଫୁଟର୍ ଉପରେ ଆପଣଙ୍କ ନିଜ ଧାଡ଼ି"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "ଆପଣଙ୍କ ସଂସ୍କରଣ ଏକ ନୂଆ ଡିଜାଇନ୍ ହୁଏ; ଏହା ସେମାନଙ୍କରଟି ରଖେ।"

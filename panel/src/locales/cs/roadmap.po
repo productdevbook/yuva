@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 15:08+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: cs\n"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{linked} linked feedback"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{pending} posts waiting for approval"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{votes} votes"
+msgstr "Hlasů: {votes}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Add a web chat channel"
+msgstr "Přidat kanál webového chatu"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Add idea"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "All stages"
+msgstr ""
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Approve"
+msgstr "Schválit"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Board created"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Board deleted"
+msgstr "Nástěnka byla smazána"
+
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Chat channel"
+msgstr "Kanál chatu"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Create an issue"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Create board"
+msgstr "Vytvořit nástěnku"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Customers read it on the public board and vote for it."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Delete board"
+msgstr "Smazat nástěnku"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Deletes the board with its ideas, votes, replies and stage history. Linked feedback stays, and its progress too. The public address stops working."
+msgstr "Smaže nástěnku s jejími nápady, hlasy, odpověďmi a historií fází. Propojená zpětná vazba a její průběh zůstanou. Veřejná adresa přestane fungovat."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Description"
+msgstr "Popis"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Good news: “{title}” has shipped. Thank you for asking for it."
+msgstr "Dobrá zpráva: „{title}“ bylo dodáno. Děkujeme, že jste o to stáli."
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Hide"
+msgstr "Skrýt"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Idea added"
+msgstr ""
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Issues"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Link an issue"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Linked feedback set to {progress}: {set}"
+msgstr "Propojená zpětná vazba nastavena na {progress}: {set}"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
+msgstr "Propojená zpětná vazba, která dostane průběh {progress}: {gets} z {linked}."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Markdown works."
+msgstr "Markdown funguje."
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move"
+msgstr "Přesunout"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move “{title}”"
+msgstr "Přesunout „{title}“"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move {title}"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Move the idea to a stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the next stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the previous stage"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move to"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move to a stage"
+msgstr "Přesunout do fáze"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Moved to {stage}"
+msgstr "Nápad přesunut do fáze {stage}"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "New idea"
+msgstr "Nový nápad"
+
+#: src/features/roadmap/Columns.tsx
+msgid "No idea matches."
+msgstr "Žádný nápad neodpovídá."
+
+#: src/features/roadmap/Columns.tsx
+msgid "No ideas yet"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Off"
+msgstr "Vyp."
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Optional. Posted as your public reply on the idea. Markdown works."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published after you approve the author once"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published at once"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Roadmap"
+msgstr "Plán vývoje"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Roadmap settings"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Search ideas"
+msgstr "Hledat nápady"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Show what you plan, let customers vote, and tell them when it ships."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Stage"
+msgstr "Fáze"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Stage history"
+msgstr "Historie fází"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggested by readers"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Suggestions from readers"
+msgstr "Návrhy od čtenářů"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Tell the people who follow it"
+msgstr ""
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
+msgstr "Průběh propojené zpětné vazby se nemění. Propojená zpětná vazba: {linked}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "The public board embeds the product’s web chat, and it has none yet."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "The public board embeds this chat, and ideas your team starts are filed on it."
+msgstr "Veřejná nástěnka vkládá tento chat a nápady, které založí váš tým, se do něj ukládají."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Title"
+msgstr "Název"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Unlink {key}"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the public board"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Votes"
+msgstr "Hlasy"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Votes and replies work either way. Authors marked as spam always wait."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Write what you might build. Customers vote, and you tell them when it ships."
+msgstr ""

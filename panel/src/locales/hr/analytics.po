@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: hr\n"
+
+#: src/features/analytics/text.ts
+msgid "(not set)"
+msgstr "(nije postavljeno)"
+
+#. placeholder {0}: e.rows
+#: src/features/analytics/settings/Exports.tsx
+msgid "{0, plural, one {# row} other {# rows}}"
+msgstr "{0, plural, one {# redak} few {# retka} other {# redaka}}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{agreed} consented, across visits and days"
+msgstr ""
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
+msgstr "{count, plural, one {{site} je poslao # posjet, a u prethodnih 28 dana nijedan.} few {{site} je poslao # posjeta, a u prethodnih 28 dana nijedan.} other {{site} je poslao # posjeta, a u prethodnih 28 dana nijedan.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {# conversation per 1,000 views, against {usual} in the 28 days before.} other {# conversations per 1,000 views, against {usual} in the 28 days before.}}"
+msgstr "{count, plural, one {# razgovor na 1000 prikaza, naspram {usual} u prethodnih 28 dana.} few {# razgovora na 1000 prikaza, naspram {usual} u prethodnih 28 dana.} other {# razgovora na 1000 prikaza, naspram {usual} u prethodnih 28 dana.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {Goal “{goal}” had # conversion, against {usual} a day on average in the week before.} other {Goal “{goal}” had # conversions, against {usual} a day on average in the week before.}}"
+msgstr "{count, plural, one {Cilj „{goal}” imao je # konverziju, naspram prosječno {usual} dnevno prethodnog tjedna.} few {Cilj „{goal}” imao je # konverzije, naspram prosječno {usual} dnevno prethodnog tjedna.} other {Cilj „{goal}” imao je # konverzija, naspram prosječno {usual} dnevno prethodnog tjedna.}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{count} in this range, none in the compared days."
+msgstr "{count} u ovom rasponu, nijedan u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {count}, none in the compared days."
+msgstr "{dim} {value}: {count}, nijedan u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} fell {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} je palo za {change}, {now} naspram {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} rose {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} je poraslo za {change}, {now} naspram {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {metric} {now}, none in the compared days."
+msgstr "{dim} {value}: {metric} {now}, nijedan u uspoređenim danima."
+
+#: src/features/analytics/Notes.tsx
+msgid "{kind}: {found}"
+msgstr "{kind}: {found}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{lost} left ({lostPart})"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} fell {change}: {now}, against {before} in the compared days."
+msgstr "{metric} je palo za {change}: {now}, naspram {before} u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} rose {change}: {now}, against {before} in the compared days."
+msgstr "{metric} je poraslo za {change}: {now}, naspram {before} u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric}: {now}, none in the compared days."
+msgstr "{metric}: {now}, nijedan u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversation} other {# conversations}}"
+msgstr "{n, plural, one {# razgovor} few {# razgovora} other {# razgovora}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversion} other {# conversions}}"
+msgstr "{n, plural, one {# konverzija} few {# konverzije} other {# konverzija}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# discussion} other {# discussions}}"
+msgstr "{n, plural, one {# rasprava} few {# rasprave} other {# rasprava}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# event} other {# events}}"
+msgstr "{n, plural, one {# događaj} few {# događaja} other {# događaja}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# view} other {# views}}"
+msgstr "{n, plural, one {# prikaz} few {# prikaza} other {# prikaza}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visit} other {# visits}}"
+msgstr "{n, plural, one {# posjet} few {# posjeta} other {# posjeta}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visitor} other {# visitors}}"
+msgstr "{n, plural, one {# posjetitelj} few {# posjetitelja} other {# posjetitelja}}"
+
+#: src/features/analytics/Revenue.tsx
+msgid "{n} payments, {avg} on average"
+msgstr "Plaćanja: {n}, u prosjeku {avg}"
+
+#: src/features/analytics/Overview.tsx
+msgid "{n} visitors in the last 30 minutes"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
+msgstr "{name} nije jedna od platformi ovog svojstva pa poslužitelj odbija događaje aplikacije. Vlasnik ili administrator može je uključiti."
+
+#: src/features/analytics/Overview.tsx
+msgid "{part} of visitors"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
+msgstr "{rate, plural, one {{dim} {value}: # razgovor na 1000 prikaza, naspram {site} na svim stranicama.} few {{dim} {value}: # razgovora na 1000 prikaza, naspram {site} na svim stranicama.} other {{dim} {value}: # razgovora na 1000 prikaza, naspram {site} na svim stranicama.}}"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "{used} of {limit} analytics events used this month. Events over the limit are dropped until the month ends."
+msgstr "Ovaj mjesec iskorišteno {used} od {limit} analitičkih događaja. Događaji preko ograničenja odbacuju se do kraja mjeseca."
+
+#: src/features/analytics/settings/General.tsx
+msgid "A change applies to new events. Days already counted keep their zone."
+msgstr "Promjena vrijedi za nove događaje. Već prebrojani dani zadržavaju svoju zonu."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A changed goal is counted again over the days the detailed records are kept."
+msgstr "Promijenjeni cilj ponovno se broji za dane u kojima se čuvaju detaljni zapisi."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel follows each visit step by step, so it covers at most 90 days at once, or 31 days for a property with more than 10 million events a month. Pick a shorter range."
+msgstr "Lijevak prati svaki posjet korak po korak pa pokriva najviše 90 dana odjednom ili 31 dan za svojstvo s više od 10 milijuna događaja mjesečno. Odaberite kraći raspon."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel is made of two to eight goals in a row. Make at least two goals first."
+msgstr "Lijevak se sastoji od dva do osam ciljeva zaredom. Prvo izradite barem dva cilja."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are kept since {day}. Earlier days only have totals, so they cannot show a funnel."
+msgstr "Lijevak treba korake svakog posjeta, koji se čuvaju od {day}. Raniji dani imaju samo zbrojeve pa ne mogu prikazati lijevak."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are no longer kept for this range."
+msgstr "Lijevak treba korake svakog posjeta, koji se za ovaj raspon više ne čuvaju."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel shows how many visitors go from one goal to the next within a visit, and where they leave."
+msgstr "Lijevak prikazuje koliko posjetitelja unutar posjeta prelazi s jednog cilja na sljedeći i gdje otpadaju."
+
+#: src/features/analytics/Goals.tsx
+msgid "A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they bring."
+msgstr "Cilj broji posjetitelje koji pregledaju stranicu, pošalju događaj ili dovoljno daleko prolistaju, i prihod koji donose."
+
+#: src/features/analytics/alertText.ts
+msgid "A goal’s conversions yesterday were at most half its daily average of the week before."
+msgstr "Konverzije cilja jučer bile su najviše polovica njegova dnevnog prosjeka prethodnog tjedna."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "A link shows only its views of this property, read-only, without filters or segments. Revoking or deleting it stops it at once."
+msgstr "Poveznica prikazuje samo njegove prikaze ovog svojstva, samo za čitanje, bez filtara i segmenata. Opoziv ili brisanje zaustavlja je odmah."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A new goal also counts the days the detailed records are kept, not only from today."
+msgstr "Novi cilj broji i dane u kojima se čuvaju detaljni zapisi, ne samo od danas."
+
+#: src/features/analytics/Notes.tsx
+msgid "A new key was made"
+msgstr "Izrađen je novi ključ"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A new password signs out everyone who unlocked the link."
+msgstr "Nova lozinka odjavljuje sve koji su otključali poveznicu."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A path. * stands for one part of it, ** for any number of them."
+msgstr "Putanja. * označava jedan njezin dio, ** bilo koji broj dijelova."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A prop name has at most 300 characters and does not start with $ or yuva_."
+msgstr "Naziv propa ima najviše 300 znakova i ne počinje s $ ili yuva_."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A property can have at most 50 share links. Delete one first."
+msgstr "Svojstvo može imati najviše 50 poveznica za dijeljenje. Prvo izbrišite jednu."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "A range can be at most 400 days long. Pick a shorter one."
+msgstr "Raspon može biti dug najviše 400 dana. Odaberite kraći."
+
+#: src/features/analytics/alertText.ts
+msgid "A site sent 10 or more visits yesterday and none in the 28 days before."
+msgstr "Web-mjesto je jučer poslalo 10 ili više posjeta, a u prethodnih 28 dana nijedan."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
+msgstr "Prikazi stranica ili zaslona posjetitelja bez pauze od 30 minuta, unutar jednog dana."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page views without a gap of 30 minutes, within one day."
+msgstr "Prikazi stranica posjetitelja bez pauze od 30 minuta, unutar jednog dana."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's screen views without a gap of 30 minutes, within one day. Each launch of the app starts a new visit."
+msgstr "Prikazi zaslona posjetitelja bez pauze od 30 minuta, unutar jednog dana. Svako pokretanje aplikacije započinje novi posjet."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "A year earlier"
+msgstr ""
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Actions for {name}"
+msgstr ""
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Add a note to the chart"
+msgstr "Dodaj bilješku u grafikon"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Add a rule"
+msgstr "Dodaj pravilo"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Add a step"
+msgstr "Dodaj korak"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Add a website"
+msgstr "Dodaj web-mjesto"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Add a website or app"
+msgstr "Dodaj web-stranicu ili aplikaciju"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Add and install"
+msgstr "Dodaj i instaliraj"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Add note"
+msgstr "Dodaj bilješku"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add the YuvaAnalytics library of the Yuva package and configure it once at launch. .yuvaScreen counts a SwiftUI screen; in UIKit, call YuvaAnalytics.screen when a screen appears. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Dodajte biblioteku YuvaAnalytics iz Yuva paketa i jednom je konfigurirajte pri pokretanju. .yuvaScreen broji SwiftUI zaslon; u UIKitu pozovite YuvaAnalytics.screen kad se zaslon pojavi. Bez veze događaji čekaju na uređaju do 72 sata i stižu s vlastitim vremenima."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add yuva-analytics from JitPack and configure it once in Application.onCreate. TrackScreen counts a Compose screen. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Dodajte yuva-analytics iz JitPacka i jednom ga konfigurirajte u Application.onCreate. TrackScreen broji Compose zaslon. Bez veze događaji čekaju na uređaju do 72 sata i stižu s vlastitim vremenima."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Addresses not counted"
+msgstr "Adrese koje se ne broje"
+
+#: src/features/analytics/Questions.tsx
+msgid "Agents of the inbox can then see this property’s numbers too."
+msgstr "Agenti pretinca tada mogu vidjeti i brojke ovog svojstva."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Agents of this inbox can see the numbers."
+msgstr "Agenti ovog pretinca mogu vidjeti brojke."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Agents of this product can see the numbers."
+msgstr "Agenti ovog proizvoda vide brojke."
+
+#: src/features/analytics/text.ts
+msgid "AI assistants"
+msgstr "AI asistenti"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Alerts and reports"
+msgstr "Upozorenja i izvješća"
+
+#: src/features/analytics/Box.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/analytics/Events.tsx
+msgid "All events"
+msgstr "Svi događaji"
+
+#: src/features/analytics/Funnels.tsx
+msgid "All funnels"
+msgstr ""
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "All goals"
+msgstr "Svi ciljevi"
+
+#: src/features/analytics/Questions.tsx
+msgid "An owner or admin can link one in the property’s settings."
+msgstr "Vlasnik ili administrator može jedan povezati u postavkama svojstva."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Android app"
+msgstr "Android aplikacija"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Anyone with the link sees the views you pick, read-only, without signing in."
+msgstr "Svatko s poveznicom vidi prikaze koje odaberete, samo za čitanje, bez prijave."
+
+#: src/features/analytics/text.ts
+msgid "App"
+msgstr "Aplikacija"
+
+#: src/features/analytics/text.ts
+msgid "App version"
+msgstr "Verzija aplikacije"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Apps send without a domain, so only the platforms turned on here are counted. Events from your backend need no platform."
+msgstr "Aplikacije šalju bez domene pa se broje samo ovdje uključene platforme. Događaji iz vaše pozadine ne trebaju platformu."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Ask for a password"
+msgstr "Traži lozinku"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "At least 8 characters"
+msgstr "Barem 8 znakova"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "At most 10 props can be tracked."
+msgstr "Može se pratiti najviše 10 propova."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Audience"
+msgstr "Publika"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Available until {expires}"
+msgstr "Dostupno do {expires}"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Bots"
+msgstr "Botovi"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Bots, rate limits, excluded addresses and paths, the monthly limit or a busy server."
+msgstr "Botovi, ograničenja brzine, izuzete adrese i putanje, mjesečno ograničenje ili zauzet poslužitelj."
+
+#: src/features/analytics/text.ts
+msgid "Bounce rate"
+msgstr "Stopa napuštanja"
+
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/GoalDetail.tsx
+msgid "Breakdown"
+msgstr "Raščlamba"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Broken down by"
+msgstr "Raščlanjeno po"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Broken events, such as a screen address that does not start with app://, a reserved name or too many props."
+msgstr "Neispravni događaji, kao adresa zaslona koja ne počinje s app://, rezervirano ime ili previše propova."
+
+#: src/features/analytics/text.ts
+msgid "Browser"
+msgstr "Preglednik"
+
+#: src/features/analytics/text.ts
+msgid "Browser version"
+msgstr "Verzija preglednika"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Call it once in the browser. During server rendering it does nothing."
+msgstr "Pozovite ovo jednom u pregledniku. Tijekom renderiranja na strani poslužitelja ne radi ništa."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Change the filters"
+msgstr ""
+
+#: src/features/analytics/Notes.tsx
+msgid "Change this note"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/features/analytics/text.ts
+msgid "Chat opened"
+msgstr "Chat otvoren"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Children"
+msgstr "Djeca"
+
+#: src/features/analytics/Questions.tsx
+msgid "Choose an inbox"
+msgstr "Odaberite pretinac"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Choose children for a site made for children."
+msgstr "Odaberite Djeca za web-mjesto namijenjeno djeci."
+
+#: src/features/analytics/text.ts
+msgid "City"
+msgstr "Grad"
+
+#: src/features/analytics/Filters.tsx
+msgid "Clear"
+msgstr "Očisti"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts by"
+msgstr "Kohorte po"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts fill once visitors agree to a persistent id and come back. The numbers are rebuilt every hour."
+msgstr "Kohorte se pune kad posjetitelji pristanu na trajni ID i vrate se. Brojke se ponovno izgrađuju svaki sat."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Collection"
+msgstr "Zbirka"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with the days"
+msgstr "Usporedi s danima"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Compared days"
+msgstr "Uspoređeni dani"
+
+#: src/features/analytics/text.ts
+msgid "Completions"
+msgstr "Dovršetci"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consent features"
+msgstr "Funkcije privole"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Consent mode"
+msgstr "Način privole"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id, and signed-in users are linked to their contact."
+msgstr "Posjetitelji koji su pristali zadržavaju trajni ID, a prijavljeni korisnici povezuju se sa svojim kontaktom."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id."
+msgstr "Posjetitelji koji su pristali zadržavaju trajni ID."
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Retention.tsx
+msgid "Consented visitors only"
+msgstr "Samo posjetitelji koji su pristali"
+
+#: src/features/analytics/text.ts
+msgid "contains"
+msgstr "sadrži"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Content blockers often stop scripts from other domains. Serving the script and its endpoint from your own site keeps those visitors counted. The Yuva server has to trust your proxy’s forwarded address; otherwise all visitors look like one."
+msgstr "Blokatori sadržaja često zaustavljaju skripte s drugih domena. Posluživanje skripte i njezine krajnje točke s vašeg vlastitog web-mjesta zadržava te posjetitelje u brojkama. Yuva poslužitelj mora vjerovati proslijeđenoj adresi vašeg proxyja; inače svi posjetitelji izgledaju kao jedan."
+
+#: src/features/analytics/text.ts
+msgid "Conversations"
+msgstr "Razgovori"
+
+#: src/features/analytics/text.ts
+msgid "Conversations per 1,000 views of the page."
+msgstr "Razgovori na 1000 prikaza stranice."
+
+#: src/features/analytics/alertText.ts
+msgid "Conversations per 1,000 views yesterday were at least twice the rate of the 28 days before."
+msgstr "Razgovori na 1000 prikaza jučer su bili barem dvostruko veći od prethodnih 28 dana."
+
+#: src/features/analytics/text.ts
+msgid "Conversations started on the page, from the chat of the linked inbox."
+msgstr "Razgovori započeti na stranici, iz chata povezanog pretinca."
+
+#: src/features/analytics/Questions.tsx
+msgid "Conversations, feedback, ratings and discussions of the linked inbox show here next to each page’s views. They are counted per page and day; no visitor is ever matched to a contact."
+msgstr "Razgovori, povratne informacije, ocjene i rasprave povezanog pretinca prikazuju se ovdje uz prikaze svake stranice. Broje se po stranici i danu; nijedan posjetitelj nikad se ne povezuje s kontaktom."
+
+#: src/features/analytics/text.ts
+msgid "Conversion rate"
+msgstr "Stopa konverzije"
+
+#: src/features/analytics/text.ts
+msgid "Conversions"
+msgstr "Konverzije"
+
+#: src/features/analytics/text.ts
+msgid "Conversions per 100 visitors."
+msgstr "Konverzije na 100 posjetitelja."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
+msgstr "Kopirajte ga sada; neće se više prikazati. Izgubljene poveznice mogu se samo opozvati i izraditi ponovno."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Count my visits again"
+msgstr "Ponovno broji moje posjete"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count visitors, pages, sources, places and devices without cookies and without storing IP addresses."
+msgstr "Brojite posjetitelje, stranice, izvore, mjesta i uređaje bez kolačića i bez pohrane IP adresa."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count your website’s visitors"
+msgstr "Brojite posjetitelje svog web-mjesta"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Counted"
+msgstr "Prebrojano"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Counted as"
+msgstr "Prebrojano kao"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Countries"
+msgstr "Države"
+
+#: src/features/analytics/text.ts
+msgid "Country"
+msgstr "Država"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Counts every visitor without asking: nothing is stored on the device and no IP address is kept."
+msgstr "Broji svakog posjetitelja bez pitanja: ništa se ne pohranjuje na uređaj i nijedna IP adresa se ne čuva."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Counts the visitors who reached each step after the ones before it, within one visit on one day. Numbers are at most ten minutes old."
+msgstr "Broji posjetitelje koji su stigli do svakog koraka nakon prethodnih, unutar jednog posjeta u jednom danu. Brojke su stare najviše deset minuta."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Current view"
+msgstr "Trenutni prikaz"
+
+#: src/features/analytics/text.ts
+msgid "Custom and built-in events."
+msgstr "Prilagođeni i ugrađeni događaji."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Custom range…"
+msgstr "Prilagođeni raspon…"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Data"
+msgstr "Podaci"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "data-outbound counts clicks on links to other sites, data-files downloads of documents and archives, and data-chat each time a visitor opens the chat. track() sends your own events with up to 30 props; e-mail addresses in props are dropped. Make goals from events in the Goals view."
+msgstr "data-outbound broji klikove na poveznice na druga web-mjesta, data-files preuzimanja dokumenata i arhiva, a data-chat svaki put kad posjetitelj otvori chat. track() šalje vaše vlastite događaje s do 30 propova; e-adrese u propovima se odbacuju. Izradite ciljeve iz događaja u prikazu Ciljevi."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Day"
+msgstr "Dan"
+
+#: src/features/analytics/Retention.tsx
+msgid "Day {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Day by day"
+msgstr "Dan po dan"
+
+#: src/features/analytics/Retention.tsx
+msgid "Days"
+msgstr "Dani"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Days are counted in this time zone"
+msgstr "Dani se broje u ovoj vremenskoj zoni"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Days are in the property’s time zone. Their totals are counted again without them."
+msgstr "Dani su u vremenskoj zoni svojstva. Njihovi zbrojevi ponovno se računaju bez njih."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Days waiting to be summed up"
+msgstr "Dani koji čekaju zbrajanje"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete"
+msgstr "Izbriši"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete {0}?"
+msgstr "Izbrisati {0}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete {name}?"
+msgstr "Izbrisati {name}?"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete a segment"
+msgstr ""
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data"
+msgstr "Izbriši sve podatke"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data of {0}?"
+msgstr "Izbrisati sve podatke {0}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete days"
+msgstr "Izbriši dane"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnel"
+msgstr "Izbriši lijevak"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete goal"
+msgstr "Izbriši cilj"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete note"
+msgstr "Izbriši bilješku"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete segment"
+msgstr "Izbriši segment"
+
+#. placeholder {0}: funnel.name
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the funnel “{0}”?"
+msgstr "Izbrisati lijevak „{0}”?"
+
+#. placeholder {0}: goal.name
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete the goal “{0}”?"
+msgstr "Izbrisati cilj „{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the property"
+msgstr "Izbriši svojstvo"
+
+#. placeholder {0}: s.name
+#: src/features/analytics/Segments.tsx
+msgid "Delete the segment “{0}”?"
+msgstr "Izbrisati segment „{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the visits and events of {span}?"
+msgstr "Izbrisati posjete i događaje za {span}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete these days"
+msgstr "Izbriši ove dane"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete this note?"
+msgstr "Izbrisati ovu bilješku?"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "deleted {expires}"
+msgstr "izbrisano {expires}"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Deleting in the background. The numbers update when it is done."
+msgstr "Brisanje u pozadini. Brojke se ažuriraju kad završi."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Depth in %"
+msgstr "Dubina u %"
+
+#: src/features/analytics/text.ts
+msgid "Desktop"
+msgstr "Računalo"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Detailed records are kept since {rawDay}."
+msgstr "Detaljni zapisi čuvaju se od {rawDay}."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Detailed records kept since"
+msgstr "Detaljni zapisi čuvani od"
+
+#: src/features/analytics/text.ts
+msgid "Device"
+msgstr "Uređaj"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Devices"
+msgstr "Uređaji"
+
+#: src/features/analytics/text.ts
+msgid "Direct"
+msgstr "Izravno"
+
+#: src/features/analytics/text.ts
+msgid "Direct / none"
+msgstr "Izravno / nema"
+
+#: src/features/analytics/text.ts
+msgid "Discussion threads started on the page."
+msgstr "Niti rasprava započete na stranici."
+
+#: src/features/analytics/text.ts
+msgid "Discussions"
+msgstr "Rasprave"
+
+#: src/features/analytics/text.ts
+msgid "Distinct visitors per day, added up over the days of the range. Someone who comes back on another day counts again."
+msgstr "Jedinstveni posjetitelji po danu, zbrojeni kroz dane raspona. Tko se vrati drugog dana broji se ponovno."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Do not count my visits"
+msgstr "Ne broji moje posjete"
+
+#: src/features/analytics/text.ts
+msgid "does not contain"
+msgstr "ne sadrži"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Domains"
+msgstr "Domene"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Download"
+msgstr "Preuzmi"
+
+#: src/features/analytics/CsvButton.tsx
+msgid "Download CSV"
+msgstr "Preuzmi CSV"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Dropped"
+msgstr "Odbačeno"
+
+#: src/features/analytics/text.ts
+msgid "E-mail"
+msgstr "E-pošta"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Edit"
+msgstr "Uredi"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Edit funnel"
+msgstr "Uredi lijevak"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Edit goal"
+msgstr "Uredi cilj"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Notes.tsx
+msgid "Edit note"
+msgstr "Uredi bilješku"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Edit share link"
+msgstr "Uredi poveznicu za dijeljenje"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Enter the password you were given with the link."
+msgstr "Unesite lozinku koju ste dobili s poveznicom."
+
+#: src/features/analytics/text.ts
+msgid "Entry page"
+msgstr "Ulazna stranica"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "equal to"
+msgstr "jednako"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Event"
+msgstr "Događaj"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event}"
+msgstr "Događaj {event}"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event} with {key} = {value}"
+msgstr "Događaj {event} s {key} = {value}"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/text.ts
+#: src/features/analytics/views.ts
+msgid "Events"
+msgstr "Događaji"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Events are arriving."
+msgstr "Događaji stižu."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Events count only after the page calls yuva.consent with analytics set to true. Install the script with data-consent=\"required\"."
+msgstr "Događaji se broje tek nakon što stranica pozove yuva.consent s analytics postavljenim na true. Instalirajte skriptu s data-consent=\"required\"."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every event with its visit’s page, source, place and device, as NDJSON. Visits are numbered within the file; there is no visitor id, address or contact. At most 31 days."
+msgstr "Svaki događaj sa stranicom, izvorom, mjestom i uređajem njegova posjeta, kao NDJSON. Posjeti su numerirani unutar datoteke; nema ID-a posjetitelja, adrese ni kontakta. Najviše 31 dan."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Every Monday at 08:00 in {zone}, about the week before."
+msgstr "Svakog ponedjeljka u 08:00 u {zone}, o prethodnom tjednu."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range and the filters you are looking at, without a comparison."
+msgstr "Svaki redak raspona i filtara koje gledate, bez usporedbe."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range you are looking at, without a comparison."
+msgstr "Svaki redak raspona koji gledate, bez usporedbe."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Every visit, event and total is deleted. The property and its key stay, and counting goes on."
+msgstr "Svaki posjet, događaj i zbroj se briše. Svojstvo i njegov ključ ostaju, a brojanje se nastavlja."
+
+#: src/features/analytics/Segments.tsx
+msgid "Everyone who sees this property can pick it. You, owners and admins can change it."
+msgstr "Svatko tko vidi ovo svojstvo može ga odabrati. Vi, vlasnici i administratori možete ga promijeniti."
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Everyone who sees this property sees the note, such as a launch or a campaign."
+msgstr "Svatko tko vidi ovo svojstvo vidi bilješku, na primjer o lansiranju ili kampanji."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Excluded"
+msgstr "Izuzeto"
+
+#: src/features/analytics/text.ts
+msgid "Exit page"
+msgstr "Izlazna stranica"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expired"
+msgstr "Isteklo"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Expires"
+msgstr "Istječe"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Istječe {expires}"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Export"
+msgstr "Izvezi"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Export progress"
+msgstr "Napredak izvoza"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Exports"
+msgstr "Izvozi"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Failed"
+msgstr "Neuspjelo"
+
+#: src/features/analytics/text.ts
+msgid "Feedback"
+msgstr "Povratne informacije"
+
+#: src/features/analytics/Questions.tsx
+msgid "Fewer than 100 views"
+msgstr "Manje od 100 prikaza"
+
+#: src/features/analytics/text.ts
+msgid "File download"
+msgstr "Preuzimanje datoteke"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Files are made in the background and deleted seven days later."
+msgstr "Datoteke se izrađuju u pozadini i brišu sedam dana poslije."
+
+#: src/features/analytics/ViewMenu.tsx
+msgid "Filter"
+msgstr ""
+
+#: src/features/analytics/RowLabel.tsx
+msgid "Filter by this"
+msgstr "Filtriraj po ovome"
+
+#: src/features/analytics/Filters.tsx
+msgid "Filters"
+msgstr "Filtri"
+
+#: src/features/analytics/Retention.tsx
+msgid "First day"
+msgstr "Prvi dan"
+
+#: src/features/analytics/Retention.tsx
+msgid "First month"
+msgstr "Prvi mjesec"
+
+#: src/features/analytics/text.ts
+msgid "First page or screen"
+msgstr "Prva stranica ili zaslon"
+
+#: src/features/analytics/text.ts
+msgid "First screen"
+msgstr "Prvi zaslon"
+
+#: src/features/analytics/Retention.tsx
+msgid "First week"
+msgstr "Prvi tjedan"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote for iPhone"
+msgstr "Na primjer Fieldnote za iPhone"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote website"
+msgstr "Na primjer web-mjesto Fieldnote"
+
+#: src/features/analytics/settings/General.tsx
+msgid "For revenue, an ISO code like EUR."
+msgstr "Za prihod, ISO kôd poput EUR."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an <0>API key</0> with the analytics:write scope, which stays on your server."
+msgstr "Za ono što vidi samo vaša pozadina, kao registracija ili plaćanje. Track prosljeđuje adresu i preglednik posjetitelja pa se događaj pridružuje njegovu posjetu; zahtjevi s Do Not Track ili Global Privacy Control ne šalju se. Treba <0>API ključ</0> s dosegom analytics:write, koji ostaje na vašem poslužitelju."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an API key with the analytics:write scope from an owner or admin, which stays on your server."
+msgstr "Za ono što vidi samo vaša pozadina, kao registracija ili plaćanje. Track prosljeđuje adresu i preglednik posjetitelja pa se događaj pridružuje njegovu posjetu; zahtjevi s Do Not Track ili Global Privacy Control ne šalju se. Treba API ključ s dosegom analytics:write od vlasnika ili administratora, koji ostaje na vašem poslužitelju."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Format"
+msgstr "Format"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "From"
+msgstr "Od"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
+msgstr "S web-mjesta koje nije jedna od domena ili iz aplikacije čija platforma nije uključena."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "From pricing to signup"
+msgstr "Od cjenika do registracije"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/views.ts
+msgid "Funnels"
+msgstr "Lijevci"
+
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "General"
+msgstr "Općenito"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Go to goals"
+msgstr "Idi na ciljeve"
+
+#. placeholder {0}: a.text
+#: src/features/analytics/Notes.tsx
+msgid "Goal “{0}” was created"
+msgstr "Cilj „{0}” je izrađen"
+
+#: src/features/analytics/alertText.ts
+msgid "Goal drop"
+msgstr "Pad cilja"
+
+#: src/features/analytics/Goals.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Goals"
+msgstr "Ciljevi"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Had an address removed"
+msgstr ""
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Health"
+msgstr "Zdravlje"
+
+#: src/features/analytics/text.ts
+msgid "Helpful"
+msgstr "Korisno"
+
+#: src/features/analytics/Questions.tsx
+msgid "Helpful and not helpful"
+msgstr "Korisno i nekorisno"
+
+#: src/features/analytics/text.ts
+msgid "Helpful ratings out of all ratings."
+msgstr "Korisne ocjene od svih ocjena."
+
+#: src/features/analytics/text.ts
+msgid "Helpful share"
+msgstr "Udio korisnih"
+
+#: src/features/analytics/text.ts
+msgid "Host"
+msgstr "Host"
+
+#: src/features/analytics/text.ts
+msgid "Host or app"
+msgstr "Host ili aplikacija"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "How to install"
+msgstr "Kako instalirati"
+
+#: src/features/analytics/Events.tsx
+msgid "How to send events"
+msgstr "Kako slati događaje"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "I saved it"
+msgstr "Spremio/la sam"
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Inbox"
+msgstr "Pretinac"
+
+#: src/features/analytics/Overview.tsx
+msgid "Includes today so far; the days it is compared with are whole"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "Install"
+msgstr "Instaliraj"
+
+#: src/features/analytics/text.ts
+msgid "Internal"
+msgstr "Interno"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Invalid"
+msgstr "Nevaljano"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Investors"
+msgstr "Investitori"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "iOS app"
+msgstr "iOS aplikacija"
+
+#: src/features/analytics/text.ts
+msgid "is"
+msgstr "je"
+
+#: src/features/analytics/text.ts
+msgid "is not"
+msgstr "nije"
+
+#: src/features/analytics/Segments.tsx
+msgid "It is gone for everyone who uses it. The numbers stay."
+msgstr "Nestaje za sve koji ga koriste. Brojke ostaju."
+
+#: src/features/analytics/SharePage.tsx
+msgid "It may have expired or been revoked. Ask the person who shared it for a new one."
+msgstr "Možda je isteklo ili je opozvano. Zamolite osobu koja ga je podijelila za novo."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Its goals stay."
+msgstr "Njegovi ciljevi ostaju."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Its numbers are deleted too. This cannot be undone."
+msgstr "Brišu se i njegove brojke. Ovo se ne može poništiti."
+
+#: src/features/analytics/Events.tsx
+msgid "Keep only visits with this value"
+msgstr "Zadrži samo posjete s ovom vrijednošću"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Key"
+msgstr "Ključ"
+
+#: src/features/analytics/text.ts
+msgid "Language"
+msgstr "Jezik"
+
+#: src/features/analytics/text.ts
+msgid "Laptop"
+msgstr "Prijenosno računalo"
+
+#: src/features/analytics/text.ts
+msgid "Last 12 months"
+msgstr "Zadnjih 12 mjeseci"
+
+#: src/features/analytics/text.ts
+msgid "Last 28 days"
+msgstr "Zadnjih 28 dana"
+
+#: src/features/analytics/text.ts
+msgid "Last 30 days"
+msgstr "Zadnjih 30 dana"
+
+#: src/features/analytics/text.ts
+msgid "Last 6 months"
+msgstr "Zadnjih 6 mjeseci"
+
+#: src/features/analytics/text.ts
+msgid "Last 7 days"
+msgstr "Zadnjih 7 dana"
+
+#: src/features/analytics/text.ts
+msgid "Last 90 days"
+msgstr "Zadnjih 90 dana"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/Health.tsx
+msgid "Last event"
+msgstr "Zadnji događaj"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Last event: {last}"
+msgstr "Zadnji događaj: {last}"
+
+#: src/features/analytics/text.ts
+msgid "Last month"
+msgstr "Prošli mjesec"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "last opened {viewed}"
+msgstr "zadnji put otvoreno {viewed}"
+
+#: src/features/analytics/text.ts
+msgid "Last page or screen"
+msgstr "Zadnja stranica ili zaslon"
+
+#: src/features/analytics/text.ts
+msgid "Last screen"
+msgstr "Zadnji zaslon"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Leave empty to keep the current one"
+msgstr "Ostavite prazno da zadržite trenutni"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link an inbox to see support per page"
+msgstr "Povežite pretinac da vidite podršku po stranici"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link inbox"
+msgstr "Poveži pretinac"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Link signed-in users to their contact"
+msgstr "Poveži prijavljene korisnike s njihovim kontaktom"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Location database"
+msgstr "Baza lokacija"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Locations"
+msgstr "Lokacije"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created}"
+msgstr "Izrađeno {created}"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created} by {by}"
+msgstr "Izrađeno {created}, autor {by}"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key"
+msgstr "Izradi novi ključ"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key?"
+msgstr "Izraditi novi ključ?"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Make link"
+msgstr "Izradi poveznicu"
+
+#: src/features/analytics/text.ts
+msgid "matches"
+msgstr "odgovara"
+
+#: src/features/analytics/text.ts
+msgid "Mobile"
+msgstr "Mobitel"
+
+#: src/features/analytics/Retention.tsx
+msgid "Month {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Monthly"
+msgstr "Mjesečno"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Monthly limit"
+msgstr "Mjesečno ograničenje"
+
+#: src/features/analytics/Retention.tsx
+msgid "Months"
+msgstr "Mjeseci"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move down"
+msgstr "Pomakni dolje"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move up"
+msgstr "Pomakni gore"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Name"
+msgstr "Naziv"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs a linked inbox under General: its identity secret signs the tokens."
+msgstr "Treba povezani pretinac pod Općenito: njegova tajna identiteta potpisuje tokene."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Needs a linked inbox. {help}"
+msgstr "Treba povezani pretinac. {help}"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs the persistent id: a visitor is linked through it."
+msgstr "Treba trajni ID: posjetitelj se povezuje preko njega."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "never opened"
+msgstr "nikad otvoreno"
+
+#: src/features/analytics/text.ts
+msgid "New"
+msgstr "Novo"
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value} with {count}, none in the compared days."
+msgstr "Novi {kind}: {value} s {count}, nijedan u uspoređenim danima."
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
+msgstr "Novi {kind}: {value}. {metric}: {now}, nijedan u uspoređenim danima."
+
+#: src/features/analytics/Overview.tsx
+msgid "New and returning"
+msgstr "Novi i povratnici"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
+msgid "New funnel"
+msgstr "Novi lijevak"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/Goals.tsx
+msgid "New goal"
+msgstr "Novi cilj"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "New link"
+msgstr "Nova poveznica"
+
+#: src/features/analytics/text.ts
+msgid "New or returning"
+msgstr "Novi ili povratnik"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "New pricing page"
+msgstr "Nova stranica s cjenikom"
+
+#: src/features/analytics/alertText.ts
+msgid "New referrer"
+msgstr "Novi referrer"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "New share link"
+msgstr "Nova poveznica za dijeljenje"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "No comparison"
+msgstr "Bez usporedbe"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "No consent features are offered."
+msgstr "Funkcije privole se ne nude."
+
+#: src/features/analytics/Questions.tsx
+msgid "No conversations, feedback, ratings or discussions from these pages in this range."
+msgstr "U ovom rasponu nema razgovora, povratnih informacija, ocjena ni rasprava s ovih stranica."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "No event yet."
+msgstr "Još nema događaja."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "No events yet"
+msgstr "Još nema događaja"
+
+#: src/features/analytics/Funnels.tsx
+msgid "No funnels yet"
+msgstr "Još nema lijevaka"
+
+#: src/features/analytics/Goals.tsx
+msgid "No goals yet"
+msgstr "Još nema ciljeva"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "No props are tracked."
+msgstr "Ne prate se propovi."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "No scheduled reports."
+msgstr "Nema zakazanih izvješća."
+
+#: src/features/analytics/Segments.tsx
+msgid "No segment"
+msgstr "Bez segmenta"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "No share links yet. Owners and admins make them."
+msgstr "Još nema poveznica za dijeljenje. Izrađuju ih vlasnici i administratori."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Nobody reached the first step in this range."
+msgstr "U ovom rasponu nitko nije stigao do prvog koraka."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "None"
+msgstr "Nema"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "None yet"
+msgstr "Još nijedno"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "None, owners and admins only"
+msgstr "Nema, samo vlasnici i administratori"
+
+#: src/features/analytics/Box.tsx
+msgid "Not available for this range."
+msgstr "Nije dostupno za ovaj raspon."
+
+#: src/features/analytics/text.ts
+msgid "Not helpful"
+msgstr "Nije korisno"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Note"
+msgstr "Bilješka"
+
+#: src/features/analytics/Notes.tsx
+msgid "Notes"
+msgstr "Bilješke"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Nothing"
+msgstr "Ništa"
+
+#: src/features/analytics/Box.tsx
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/EventTable.tsx
+#: src/features/analytics/TimeChart.tsx
+msgid "Nothing counted in this range."
+msgstr "U ovom rasponu ništa nije prebrojano."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Notify me"
+msgstr "Obavijesti me"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
+msgstr ""
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Off"
+msgstr "Isključeno"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
+msgstr "Nudi se samo posjetiteljima koji pristanu u vašem alatu za privolu. Svi ostali broje se točno kao prije, dan po dan i bez ičega pohranjenog na uređaju."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
+msgstr "Starije od 72 sata. Aplikacije čuvaju događaje bez veze najviše toliko dugo."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On its way to {email}."
+msgstr "Na putu na {email}."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
+msgstr "1. u svakom mjesecu u 08:00 u {zone}, o prethodnom mjesecu."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
+msgstr "Jedna IP adresa ili raspon po retku, do 50, na primjer vaš ured ili usluga nadzora."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One path per line, up to 50. * stands for one part of the path, ** for any number of them."
+msgstr "Jedna putanja po retku, do 50. * označava jedan dio putanje, ** bilo koji broj dijelova."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "One per line, like https://example.com or https://*.example.com. Without any, no other site can show it in a frame."
+msgstr "Jedan po retku, kao https://example.com ili https://*.example.com. Bez ijednog nijedno drugo web-mjesto ne može ga prikazati u okviru."
+
+#: src/features/analytics/settings/General.tsx
+msgid "One per line. *.example.com covers every subdomain, but not example.com itself."
+msgstr "Jedan po retku. *.example.com pokriva svaku poddomenu, ali ne i sam example.com."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One prop name per line, up to 10, such as plan."
+msgstr "Jedan naziv propa po retku, do 10, kao plan."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "One row per day with visitors, visits, views, bounce rate, durations and scroll depth. At most 400 days."
+msgstr "Jedan redak po danu s posjetiteljima, posjetima, prikazima, stopom napuštanja, trajanjima i dubinom listanja. Najviše 400 dana."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Only for you, by e-mail to {email}. Reports are plain numbers, with no images and nothing that tracks opening or clicks."
+msgstr "Samo za vas, e-poštom na {email}. Izvješća su gole brojke, bez slika i ičega što prati otvaranja ili klikove."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Only members see it, to tell links apart."
+msgstr "Vide ga samo članovi, da razlikuju poveznice."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only the country is kept, never the region or city."
+msgstr "Čuva se samo država, nikad regija ni grad."
+
+#: src/features/analytics/Realtime.tsx
+msgid "Only totals are shown. There is no list of individual visitors."
+msgstr "Prikazuju se samo zbrojevi. Popisa pojedinačnih posjetitelja nema."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only with consent"
+msgstr "Samo uz privolu"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Only with prop"
+msgstr "Samo s propom"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Open consent features"
+msgstr "Otvori funkcije privole"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Open report"
+msgstr "Otvori izvješće"
+
+#: src/features/analytics/text.ts
+msgid "Operating system"
+msgstr "Operacijski sustav"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Opt-out link"
+msgstr "Poveznica za odbijanje"
+
+#: src/features/analytics/text.ts
+msgid "Organic search"
+msgstr "Organska pretraga"
+
+#: src/features/analytics/text.ts
+msgid "OS version"
+msgstr "Verzija OS-a"
+
+#: src/features/analytics/text.ts
+msgid "Other"
+msgstr "Ostalo"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Other days…"
+msgstr ""
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Other drops"
+msgstr "Ostali padovi"
+
+#: src/features/analytics/Events.tsx
+msgid "Other prop"
+msgstr "Drugi prop"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Other sites"
+msgstr "Druga web-mjesta"
+
+#: src/features/analytics/text.ts
+msgid "Outbound link"
+msgstr "Odlazna poveznica"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Overview"
+msgstr "Pregled"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Own domain"
+msgstr "Vlastita domena"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
+msgstr "Vlasnici i administratori izrađuju lijevke iz ciljeva. Ovdje se prikazuju s otpadom na svakom koraku."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. They show up here with their conversions."
+msgstr "Vlasnici i administratori izrađuju ciljeve. Ovdje se prikazuju sa svojim konverzijama."
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Page"
+msgstr "Stranica"
+
+#: src/features/analytics/text.ts
+msgid "Page feedback sent from the page."
+msgstr "Povratna informacija o stranici poslana sa stranice."
+
+#: src/features/analytics/text.ts
+msgid "Page not found"
+msgstr "Stranica nije pronađena"
+
+#: src/features/analytics/text.ts
+msgid "Page or screen"
+msgstr "Stranica ili zaslon"
+
+#: src/features/analytics/goalText.ts
+msgid "Page view of {path}"
+msgstr "Prikaz stranice {path}"
+
+#: src/features/analytics/text.ts
+msgid "Pages"
+msgstr "Stranice"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens"
+msgstr "Stranice i zasloni"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens viewed."
+msgstr "Pregledane stranice i zasloni."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages not counted"
+msgstr "Stranice koje se ne broje"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages that match a pattern are counted under one path, so every order page adds up as one. Addresses in a path are always replaced."
+msgstr "Stranice koje odgovaraju uzorku broje se pod jednom putanjom pa se svaka stranica narudžbe zbraja kao jedna. Adrese u putanji uvijek se zamjenjuju."
+
+#: src/features/analytics/text.ts
+msgid "Pages viewed."
+msgstr "Pregledane stranice."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews"
+msgstr "Prikazi stranica"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews divided by visits."
+msgstr "Prikazi stranica podijeljeni s posjetima."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews in the last 30 minutes"
+msgstr "Prikazi stranica u zadnjih 30 minuta"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews per minute"
+msgstr "Prikazi stranica u minuti"
+
+#: src/features/analytics/text.ts
+msgid "Paid search"
+msgstr "Plaćena pretraga"
+
+#: src/features/analytics/text.ts
+msgid "Paid social"
+msgstr "Plaćene društvene mreže"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/settings/Sharing.tsx
+#: src/features/analytics/Unlock.tsx
+msgid "Password"
+msgstr "Lozinka"
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Past alerts"
+msgstr "Prošla upozorenja"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Path rules"
+msgstr "Pravila putanja"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pattern"
+msgstr "Uzorak"
+
+#: src/features/analytics/Segments.tsx
+msgid "Paying customers from Germany"
+msgstr "Platiše klijenti iz Njemačke"
+
+#: src/features/analytics/text.ts
+msgid "Per 1,000 views"
+msgstr "Na 1000 prikaza"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per day"
+msgstr "dnevno"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Per day"
+msgstr "Po danu"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per hour"
+msgstr "po satu"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per week"
+msgstr "tjedno"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Period before"
+msgstr ""
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Persistent id"
+msgstr "Trajni ID"
+
+#: src/features/analytics/text.ts
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Pick a goal"
+msgstr "Odaberite cilj"
+
+#: src/features/analytics/Events.tsx
+msgid "Pick a prop to see the values this event carried."
+msgstr "Odaberite prop da vidite vrijednosti koje je ovaj događaj nosio."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Pick at least one platform."
+msgstr "Odaberite barem jednu platformu."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Pick at least one view."
+msgstr "Odaberite barem jedan prikaz."
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/text.ts
+msgid "Platform"
+msgstr "Platforma"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Platforms"
+msgstr "Platforme"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Product"
+msgstr "Proizvod"
+
+#: src/features/analytics/text.ts
+msgid "Prop"
+msgstr "Prop"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name"
+msgstr "Naziv propa"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name, like plan"
+msgstr "Naziv propa, kao plan"
+
+#: src/features/analytics/Events.tsx
+msgid "Properties for children keep no props, only the address of outbound links and downloads."
+msgstr "Svojstva za djecu ne čuvaju propove, samo adresu odlaznih poveznica i preuzimanja."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Properties for children keep no props, so none can be tracked."
+msgstr "Svojstva za djecu ne čuvaju propove pa se nijedan ne može pratiti."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Properties for children never keep an id on the device or link visits to a contact."
+msgstr "Svojstva za djecu nikad ne čuvaju ID na uređaju niti povezuju posjete s kontaktom."
+
+#: src/features/analytics/Retention.tsx
+msgid "Properties for children never keep an id on the device, so they have no retention."
+msgstr "Svojstva za djecu nikad ne čuvaju ID na uređaju pa nemaju zadržavanje."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Property name"
+msgstr "Naziv svojstva"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Props"
+msgstr "Propovi"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put the script in the head of every page. It counts page views, also when a single-page app changes the address, and stores nothing on the visitor’s device."
+msgstr "Stavite skriptu u head svake stranice. Broji prikaze stranica, i kad jednostranična aplikacija promijeni adresu, i ne pohranjuje ništa na uređaj posjetitelja."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
+msgstr "Stavite ove poveznice na svoju stranicu o privatnosti. Odbijanje je jedino što skripta pohranjuje na uređaj posjetitelja, i to samo kad to zatraži. Posjetitelji s Do Not Track ili Global Privacy Control nikad se ne broje."
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/views.ts
+msgid "Questions"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Range"
+msgstr "Raspon"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ranked by conversations per 1,000 views; pages with fewer than 100 views come after the others. Counted per page and day, never per visitor or contact."
+msgstr "Poredano po razgovorima na 1000 prikaza; stranice s manje od 100 prikaza dolaze iza ostalih. Broji se po stranici i danu, nikad po posjetitelju ili kontaktu."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Rate limits"
+msgstr "Ograničenja brzine"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ratings"
+msgstr "Ocjene"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw events"
+msgstr "Sirovi događaji"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw exports cover at most 31 days."
+msgstr "Sirovi izvozi pokrivaju najviše 31 dan."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Reached when a visitor"
+msgstr "Dostiže se kad posjetitelj"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Realtime"
+msgstr "Stvarno vrijeme"
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour, last at {built}."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour."
+msgstr "Ponovno se izgrađuje svaki sat."
+
+#: src/features/analytics/text.ts
+msgid "Referral"
+msgstr "Preporuka"
+
+#: src/features/analytics/text.ts
+msgid "Referrer"
+msgstr "Referrer"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Refused"
+msgstr "Odbijeno"
+
+#: src/features/analytics/text.ts
+msgid "Region"
+msgstr "Regija"
+
+#: src/features/analytics/Filters.tsx
+msgid "Remove filter"
+msgstr "Ukloni filtar"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Remove rule"
+msgstr "Ukloni pravilo"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Remove step"
+msgstr "Ukloni korak"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Rename “{0}”…"
+msgstr "Preimenuj „{0}”…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Rename segment"
+msgstr "Preimenuj segment"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Render the component once, in the root layout. It renders nothing; useYuvaAnalytics() gives the methods anywhere below it."
+msgstr "Renderirajte komponentu jednom, u korijenskom rasporedu. Ništa ne renderira; useYuvaAnalytics() daje metode bilo gdje ispod nje."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Report"
+msgstr "Izvješće"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Reports"
+msgstr ""
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/views.ts
+msgid "Retention"
+msgstr "Zadržavanje"
+
+#: src/features/analytics/Retention.tsx
+msgid "Retention needs consent features"
+msgstr "Zadržavanje treba funkcije privole"
+
+#: src/features/analytics/text.ts
+msgid "Returning"
+msgstr "Povratnik"
+
+#: src/features/analytics/Revenue.tsx
+#: src/features/analytics/text.ts
+msgid "Revenue"
+msgstr "Prihod"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke"
+msgstr "Opozovi"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke {name}?"
+msgstr "Opozvati {name}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoked"
+msgstr "Opozvano"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Rows"
+msgstr "Reci"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Running"
+msgstr "Radi"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Save"
+msgstr "Spremi"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Save the changes to “{0}”"
+msgstr "Spremi promjene u „{0}”"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save the filters as a new segment…"
+msgstr "Spremi filtre kao novi segment…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save these filters as a segment"
+msgstr "Spremi ove filtre kao segment"
+
+#: src/features/analytics/text.ts
+msgid "Screen"
+msgstr "Zaslon"
+
+#: src/features/analytics/text.ts
+msgid "Screen size"
+msgstr "Veličina zaslona"
+
+#: src/features/analytics/text.ts
+msgid "Screen views"
+msgstr "Prikazi zaslona"
+
+#: src/features/analytics/text.ts
+msgid "Screen views divided by visits."
+msgstr "Prikazi zaslona podijeljeni s posjetima."
+
+#: src/features/analytics/text.ts
+msgid "Screen views in the last 30 minutes"
+msgstr "Prikazi zaslona u zadnjih 30 minuta"
+
+#: src/features/analytics/text.ts
+msgid "Screen views per minute"
+msgstr "Prikazi zaslona u minuti"
+
+#: src/features/analytics/text.ts
+msgid "Screens"
+msgstr "Zasloni"
+
+#: src/features/analytics/text.ts
+msgid "Screens viewed."
+msgstr "Pregledani zasloni."
+
+#: src/features/analytics/text.ts
+msgid "Scroll depth"
+msgstr "Dubina listanja"
+
+#: src/features/analytics/goalText.ts
+msgid "Scrolled to {pct} on {path}"
+msgstr "Prelistano do {pct} na {path}"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Scrolls"
+msgstr "Listanja"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Segment: {0}"
+msgstr ""
+
+#: src/features/analytics/Segments.tsx
+msgid "Segments"
+msgstr "Segmenti"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Send a screen or an event from your app or backend while this page is open, and see whether it reached the server. Refreshes every 5 seconds."
+msgstr "Pošaljite zaslon ili događaj iz svoje aplikacije ili pozadine dok je ova stranica otvorena i vidite je li stigao na poslužitelj. Osvježava se svakih 5 sekundi."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Send me one now"
+msgstr "Pošalji mi jedan sada"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Sends an event"
+msgstr "Šalje događaj"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Separate several with spaces. *.example.com covers every subdomain."
+msgstr "Više njih odvojite razmacima. *.example.com obuhvaća sve poddomene."
+
+#: src/features/analytics/text.ts
+msgid "Server"
+msgstr "Poslužitelj"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Server busy"
+msgstr "Poslužitelj zauzet"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/views.ts
+msgid "Settings"
+msgstr "Postavke"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Share"
+msgstr "Podijeli"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Share links"
+msgstr "Poveznice za dijeljenje"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Shared with Yuva"
+msgstr "Podijeljeno s Yuvom"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Sharing"
+msgstr "Dijeljenje"
+
+#: src/features/analytics/Events.tsx
+msgid "Show"
+msgstr "Prikaži"
+
+#: src/features/analytics/FunnelReport.tsx
+#: src/features/analytics/QueryProblem.tsx
+msgid "Show from {day}"
+msgstr "Prikaži od {day}"
+
+#: src/features/analytics/Events.tsx
+msgid "Show its props"
+msgstr "Prikaži njegove propove"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Show the days"
+msgstr "Prikaži dane"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Show the last 30 days"
+msgstr "Prikaži zadnjih 30 dana"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Signed up"
+msgstr "Registrirao/la se"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Sites and apps"
+msgstr "Web-mjesta i aplikacije"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Sites that may embed it"
+msgstr "Web-mjesta koja ga mogu ugraditi"
+
+#: src/features/analytics/text.ts
+msgid "Social"
+msgstr "Društvene mreže"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Some events were dropped. The reasons are below."
+msgstr "Neki događaji su odbačeni. Razlozi su ispod."
+
+#: src/features/analytics/text.ts
+msgid "Source"
+msgstr "Izvor"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Realtime.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Sources"
+msgstr "Izvori"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Start over"
+msgstr "Počni ispočetka"
+
+#: src/features/analytics/Overview.tsx
+msgid "Started a conversation"
+msgstr "Započelo razgovor"
+
+#. placeholder {0}: i + 1
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Step {0}"
+msgstr "Korak {0}"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Steps"
+msgstr "Koraci"
+
+#: src/features/analytics/alertText.ts
+msgid "Support load"
+msgstr "Opterećenje podrške"
+
+#: src/features/analytics/Questions.tsx
+msgid "Support numbers can only be filtered by page and host. The other filters are left out here."
+msgstr "Brojke podrške mogu se filtrirati samo po stranici i hostu. Ostali filtri ovdje su izostavljeni."
+
+#: src/features/analytics/text.ts
+msgid "Tablet"
+msgstr "Tablet"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Taken and stored. They show up in Realtime within a minute."
+msgstr "Primljeno i pohranjeno. Prikazuju se u Stvarnom vremenu unutar minute."
+
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Test events"
+msgstr "Testni događaji"
+
+#: src/features/analytics/Unlock.tsx
+msgid "That password is not right."
+msgstr "Ta lozinka nije ispravna."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "The app’s own website. Events from the app are not checked against it."
+msgstr "Vlastita web-stranica aplikacije. Događaji iz aplikacije ne provjeravaju se prema njoj."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The current key keeps working for 24 hours, so you can update your pages without losing events. Making another key within that time ends the old one at once."
+msgstr "Trenutni ključ radi još 24 sata pa možete ažurirati stranice bez gubitka događaja. Izrada drugog ključa u tom vremenu odmah završava stari."
+
+#: src/features/analytics/text.ts
+msgid "The deepest point reached on the page, per view."
+msgstr "Najdublja točka dosegnuta na stranici, po prikazu."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The export failed on the server."
+msgstr "Izvoz nije uspio na poslužitelju."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The file would be larger than 1 GiB. Export a shorter range."
+msgstr "Datoteka bi bila veća od 1 GiB. Izvezite kraći raspon."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The files are gone for everyone."
+msgstr ""
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "The first event arrived at {at}."
+msgstr "Prvi događaj stigao je {at}."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
+msgstr "Ključ je javan, kao ključ chata: nosi ga svaka stranica i radi samo na domenama svojstva."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The key stops working at once, and all visits, events and totals are deleted. This cannot be undone."
+msgstr "Ključ odmah prestaje raditi, a svi posjeti, događaji i zbrojevi se brišu. Ovo se ne može poništiti."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The last 30 days"
+msgstr "Zadnjih 30 dana"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and leaves the list."
+msgstr "Poveznica odmah prestaje raditi i nestaje s popisa."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and stays in the list."
+msgstr "Poveznica odmah prestaje raditi i ostaje na popisu."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
+msgstr "Poveznica prestaje raditi na kraju ovog dana u {timezone}. Ostavite prazno da vrijedi do opoziva."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Poveznice odmah prestaju raditi i nestaju s popisa."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Poveznice odmah prestaju raditi i ostaju na popisu."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
+msgstr "Modul dodaje klijentski dodatak i composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY nadjačava ključ pri izvođenju."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The name does not match. Type it exactly as shown."
+msgstr "Naziv se ne podudara. Upišite ga točno kako je prikazan."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "The name given to track(), or outbound_click, file_download, not_found, chat_open."
+msgstr "Naziv proslijeđen funkciji track() ili outbound_click, file_download, not_found, chat_open."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The previous key keeps working until {at}. Update every page and app before then."
+msgstr "Prethodni ključ radi do {at}. Do tada ažurirajte svaku stranicu i aplikaciju."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The query could not be run."
+msgstr "Upit se nije mogao izvršiti."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The range is outside the detailed records."
+msgstr "Raspon je izvan detaljnih zapisa."
+
+#: src/features/analytics/SharePage.tsx
+msgid "The report could not be loaded"
+msgstr "Izvješće se nije moglo učitati"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The server’s own database"
+msgstr "Vlastita baza podataka poslužitelja"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Njihovi ciljevi ostaju."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Brišu se i njihove brojke. Ovo se ne može poništiti."
+
+#: src/features/analytics/SharePage.tsx
+msgid "Theme and language"
+msgstr ""
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need detailed records that are no longer kept for this range."
+msgstr "Ovi filtri trebaju detaljne zapise koji se za ovaj raspon više ne čuvaju."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need the detailed records, which are kept since {day}. Earlier days only have totals per page, source, place and device."
+msgstr "Ovi filtri trebaju detaljne zapise, koji se čuvaju od {day}. Raniji dani imaju samo zbrojeve po stranici, izvoru, mjestu i uređaju."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "This cannot be undone."
+msgstr "Ovo se ne može poništiti."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal has numbers from {since} on. Days before that show none."
+msgstr "Ovaj cilj ima brojke od {since}. Dani prije toga ih ne prikazuju."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
+msgstr "Ovaj cilj je korak lijevka. Prvo ga uklonite iz lijevka ili izbrišite lijevak."
+
+#: src/features/analytics/SharePage.tsx
+msgid "This link is not available"
+msgstr "Ova poveznica nije dostupna"
+
+#: src/features/analytics/text.ts
+msgid "This month"
+msgstr "Ovaj mjesec"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "This property already has a funnel with this name."
+msgstr "Ovo svojstvo već ima lijevak s ovim nazivom."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "This property already has a goal with this name."
+msgstr "Ovo svojstvo već ima cilj s ovim nazivom."
+
+#: src/features/analytics/Segments.tsx
+msgid "This property already has a segment with this name."
+msgstr "Ovo svojstvo već ima segment s ovim nazivom."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "This range cannot be exported. Pick a shorter one, or one inside the detailed records."
+msgstr "Ovaj raspon se ne može izvesti. Odaberite kraći ili onaj unutar detaljnih zapisa."
+
+#: src/features/analytics/Unlock.tsx
+msgid "This report has a password"
+msgstr "Ovo izvješće ima lozinku"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "This workspace reached its {limit} analytics events for this month. New events are dropped until the month ends."
+msgstr "Ovaj radni prostor dosegnuo je {limit} analitičkih događaja za ovaj mjesec. Novi događaji odbacuju se do kraja mjeseca."
+
+#: src/features/analytics/text.ts
+msgid "This year"
+msgstr "Ove godine"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "U ovom radnom prostoru već teku tri izvoza. Pokušajte ponovno kad jedan završi."
+
+#: src/features/analytics/text.ts
+msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
+msgstr "Prosječno vrijeme od prvog do zadnjeg događaja posjeta. Napuštanja se računaju kao nula."
+
+#: src/features/analytics/text.ts
+msgid "Time on page"
+msgstr "Vrijeme na stranici"
+
+#: src/features/analytics/text.ts
+msgid "Time the page was visible and in focus, per view."
+msgstr "Vrijeme dok je stranica bila vidljiva i u fokusu, po prikazu."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Time zone"
+msgstr "Vremenska zona"
+
+#: src/features/analytics/text.ts
+msgid "Times the goal was reached, also several times by one visitor."
+msgstr "Koliko je puta cilj ostvaren, i više puta od jednog posjetitelja."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated helpful."
+msgstr "Koliko je puta stranica ocijenjena korisnom."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated not helpful."
+msgstr "Koliko je puta stranica ocijenjena nekorisnom."
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "To"
+msgstr "Prima"
+
+#: src/features/analytics/text.ts
+msgid "Today"
+msgstr "Danas"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Too late"
+msgstr "Prekasno"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Too many requests from your network. Wait a minute and reload the page."
+msgstr "Previše zahtjeva s vaše mreže. Pričekajte minutu i ponovno učitajte stranicu."
+
+#: src/features/analytics/Unlock.tsx
+msgid "Too many tries. Wait a minute and try again."
+msgstr "Previše pokušaja. Pričekajte minutu i pokušajte ponovno."
+
+#: src/features/analytics/text.ts
+msgid "Top pages"
+msgstr "Najposjećenije stranice"
+
+#: src/features/analytics/text.ts
+msgid "Top pages and screens"
+msgstr "Najposjećenije stranice i zasloni"
+
+#: src/features/analytics/text.ts
+msgid "Top screens"
+msgstr "Najposjećeniji zasloni"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Tracked props"
+msgstr "Praćeni propovi"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Tracking"
+msgstr "Praćenje"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic drop"
+msgstr "Pad prometa"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic spike"
+msgstr "Skok prometa"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Try again"
+msgstr "Pokušaj ponovno"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Turn on {name} under Platforms in the general settings first. Until then the server refuses the app’s events."
+msgstr "Prvo uključite {name} pod Platforme u općim postavkama. Do tada poslužitelj odbija događaje aplikacije."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Two to eight goals, in the order visitors reach them within one visit."
+msgstr "Od dva do osam ciljeva, redoslijedom kojim ih posjetitelji ostvaruju unutar jednog posjeta."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Type the property’s name to delete it and all its data."
+msgstr "Upišite naziv svojstva da ga izbrišete sa svim njegovim podacima."
+
+#: src/features/analytics/text.ts
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Up to 100 events per request, each with the visitor’s IP address and user agent or your own visitor_key. Neither is stored. Events left out as invalid come back in errors with their position; see what arrived under Test events."
+msgstr "Do 100 događaja po zahtjevu, svaki s IP adresom i user agentom posjetitelja ili vašim vlastitim visitor_key. Ništa od toga se ne pohranjuje. Događaji izostavljeni kao nevaljani vraćaju se u errors sa svojim položajem; što je stiglo, vidite u Testnim događajima."
+
+#: src/features/analytics/text.ts
+msgid "UTM campaign"
+msgstr "UTM kampanja"
+
+#: src/features/analytics/text.ts
+msgid "UTM content"
+msgstr "UTM sadržaj"
+
+#: src/features/analytics/text.ts
+msgid "UTM medium"
+msgstr "UTM medij"
+
+#: src/features/analytics/text.ts
+msgid "UTM source"
+msgstr "UTM izvor"
+
+#: src/features/analytics/text.ts
+msgid "UTM term"
+msgstr "UTM pojam"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/SharePage.tsx
+#: src/features/analytics/text.ts
+msgid "Views"
+msgstr "Prikazi"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Views a page"
+msgstr "Pregledava stranicu"
+
+#: src/features/analytics/text.ts
+msgid "Views divided by visits."
+msgstr "Prikazi podijeljeni s posjetima."
+
+#: src/features/analytics/alertText.ts
+msgid "Views fell to {now} in two hours, against {usual} usually."
+msgstr "Prikazi su u dva sata pali na {now}, naspram uobičajenih {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Views in the last 30 minutes"
+msgstr "Prikazi u zadnjih 30 minuta"
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at least three times the same hours of the week before."
+msgstr "Prikazi zadnja dva sata barem su tri puta veći od istih sati prethodnog tjedna."
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at most half the same hours of the week before."
+msgstr "Prikazi zadnja dva sata najviše su polovica istih sati prethodnog tjedna."
+
+#: src/features/analytics/text.ts
+msgid "Views per minute"
+msgstr "Prikazi u minuti"
+
+#: src/features/analytics/text.ts
+msgid "Views per visit"
+msgstr "Prikazi po posjetu"
+
+#: src/features/analytics/alertText.ts
+msgid "Views rose to {now} in two hours, against {usual} usually."
+msgstr "Prikazi su u dva sata porasli na {now}, naspram uobičajenih {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Visit duration"
+msgstr "Trajanje posjeta"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/Retention.tsx
+#: src/features/analytics/text.ts
+msgid "Visitors"
+msgstr "Posjetitelji"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Visitors in the last 30 minutes"
+msgstr "Posjetitelji u zadnjih 30 minuta"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Visitors today"
+msgstr "Posjetitelji danas"
+
+#: src/features/analytics/Retention.tsx
+msgid "Visitors who came back"
+msgstr "Posjetitelji koji su se vratili"
+
+#: src/features/analytics/text.ts
+msgid "Visitors who reached the goal, per day, added up over the days of the range."
+msgstr "Posjetitelji koji su ostvarili cilj, po danu, zbrojeni kroz dane raspona."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
+msgstr "Posjetitelji s Do Not Track ili Global Privacy Control ne šalju ništa pa se ni ovdje ne broje. O odbačenom događaju ne čuva se ništa osim njihova broja."
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/text.ts
+msgid "Visits"
+msgstr "Posjeti"
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page or screen view and nothing else."
+msgstr "Posjeti s jednim prikazom stranice ili zaslona i ničim drugim."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page view and nothing else."
+msgstr "Posjeti s jednim prikazom stranice i ničim drugim."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one screen view and nothing else."
+msgstr "Posjeti s jednim prikazom zaslona i ničim drugim."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Vue, Astro, other"
+msgstr "Vue, Astro, ostalo"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Waiting"
+msgstr "Čeka"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Waiting for events since {at}."
+msgstr "Čekanje događaja od {at}."
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Waiting for the first event"
+msgstr "Čekanje prvog događaja"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Watch it live"
+msgstr "Gledaj uživo"
+
+#: src/features/analytics/text.ts
+msgid "Web"
+msgstr "Web"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Website"
+msgstr "Web-stranica"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Website or app"
+msgstr "Web-mjesto ili aplikacija"
+
+#: src/features/analytics/Retention.tsx
+msgid "Week {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Weekly"
+msgstr "Tjedno"
+
+#: src/features/analytics/Retention.tsx
+msgid "Weeks"
+msgstr "Tjedni"
+
+#: src/features/analytics/Insights.tsx
+msgid "What changed"
+msgstr "Što se promijenilo"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "What is counted"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
+msgstr "Što su nosili događaji cilja, po valuti. Valute se nikad ne pretvaraju niti zbrajaju."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "What to export"
+msgstr "Što izvesti"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Where conversions come from"
+msgstr "Odakle dolaze konverzije"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."
+msgstr "S data-consent=\"required\" skripta ne šalje ništa dok vaš alat za privolu ne kaže da je posjetitelj pristao. Postavite i Prikupljanje na „Samo uz privolu” u općim postavkama kako bi poslužitelj odbijao događaje bez nje."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "With yuva.consent and persistent set to true, the device keeps a random id for 13 months. The visitor counts once over several days, is told apart as new or returning, fills retention and is followed across days in funnels. Never under Do Not Track or Global Privacy Control."
+msgstr "S yuva.consent i persistent postavljenim na true uređaj čuva nasumični ID 13 mjeseci. Posjetitelj se broji jednom kroz više dana, razlikuje se kao novi ili povratnik, puni zadržavanje i prati se kroz dane u lijevcima. Nikad pod Do Not Track ili Global Privacy Control."
+
+#: src/features/analytics/text.ts
+msgid "Without consent"
+msgstr "Bez privole"
+
+#: src/features/analytics/Retention.tsx
+msgid "Without cookies a visitor is new every day, so nobody can be followed from one day to the next. Only visitors who agree to a persistent id in your consent tool show up here."
+msgstr "Bez kolačića posjetitelj je svaki dan nov pa nitko ne može biti praćen od jednog dana do sljedećeg. Ovdje se prikazuju samo posjetitelji koji u vašem alatu za privolu pristanu na trajni ID."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Without cookies, for everyone"
+msgstr "Bez kolačića, za sve"
+
+#: src/features/analytics/text.ts
+msgid "Yesterday"
+msgstr "Jučer"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Your access ended. Enter the password again to keep reading."
+msgstr "Vaš je pristup završio. Ponovno unesite lozinku da nastavite čitati."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Your new share link"
+msgstr "Vaša nova poveznica za dijeljenje"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "yuva.identify with a token from your backend, signed like a chat session, links the visitor’s visits to their contact. They show on the contact’s page under Recent visits. Forged or reused tokens are ignored."
+msgstr "yuva.identify s tokenom iz vaše pozadine, potpisanim kao chat sesija, povezuje posjete posjetitelja s njegovim kontaktom. Prikazuju se na stranici kontakta pod Nedavni posjeti. Krivotvoreni ili ponovno korišteni tokeni se zanemaruju."

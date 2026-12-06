@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 13:09+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: tr\n"
+
+#. placeholder {0}: c.articles
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# article read} other {# articles read}}"
+msgstr "{0, plural, one {# makale okundu} other {# makale okundu}}"
+
+#. placeholder {0}: c.truncated
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+msgstr "{0, plural, one {# metin 100.000 karakterde kesildi} other {# metin 100.000 karakterde kesildi}}"
+
+#. placeholder {0}: c.collections
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr "{0, plural, one {# koleksiyon} other {# koleksiyon}}"
+
+#. placeholder {0}: c.translations_kept
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+msgstr "{0, plural, one {düzenlenmiş # taslak korundu} other {düzenlenmiş # taslak korundu}}"
+
+#. placeholder {0}: c.images_failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image failed} other {# images failed}}"
+msgstr "{0, plural, one {# görsel alınamadı} other {# görsel alınamadı}}"
+
+#. placeholder {0}: c.images_stored
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image stored} other {# images stored}}"
+msgstr "{0, plural, one {# görsel saklandı} other {# görsel saklandı}}"
+
+#. placeholder {0}: c.failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# item could not be written} other {# items could not be written}}"
+msgstr "{0, plural, one {# öğe yazılamadı} other {# öğe yazılamadı}}"
+
+#. placeholder {0}: c.links_rewritten
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
+msgstr "{0, plural, one {# bağlantı yeniden yazıldı} other {# bağlantı yeniden yazıldı}}"
+
+#. placeholder {0}: c.translations_unchanged
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+msgstr "{0, plural, one {# çeviri değişmedi} other {# çeviri değişmedi}}"
+
+#: src/features/help/ImportCounts.tsx
+msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
+msgstr "{saved, plural, one {# taslak kaydedildi} other {# taslak kaydedildi}}"
+
+#: src/features/help/Revisions.tsx
+msgid "A former teammate"
+msgstr "Eski bir ekip arkadaşı"
+
+#: src/features/help/CollectionForm.tsx
+msgid "A group of articles. One name is enough to start."
+msgstr "Bir makale grubu. Başlamak için bir ad yeterli."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Accent colour"
+msgstr "Vurgu rengi"
+
+#: src/features/help/Collections.tsx
+msgid "Add a sub-collection"
+msgstr "Alt koleksiyon ekle"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Add the languages in the settings, then import again."
+msgstr "Dilleri ayarlardan ekleyin, sonra yeniden içe aktarın."
+
+#: src/features/help/Articles.tsx
+msgid "All"
+msgstr "Tümü"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "All articles"
+msgstr "Tüm makaleler"
+
+#: src/features/help/SearchGaps.tsx
+msgid "An address, a link or a number"
+msgstr "Bir adres, bağlantı ya da numara"
+
+#: src/features/help/Revisions.tsx
+msgid "An API key"
+msgstr "Bir API anahtarı"
+
+#: src/features/help/HelpSettings.tsx
+msgid "An https image."
+msgstr "Bir https görseli."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Article"
+msgstr "Makale"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article deleted"
+msgstr "Makale silindi"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article title"
+msgstr "Makale başlığı"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Article views"
+msgstr "Makale görüntüleme"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Articles"
+msgstr "Makaleler"
+
+#: src/features/help/Collections.tsx
+msgid "Articles in this collection"
+msgstr "Bu koleksiyondaki makaleler"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Articles that did not help"
+msgstr "Işe yaramayan makaleler"
+
+#: src/features/help/HelpPage.tsx
+msgid "Articles your customers read before they write to you."
+msgstr "Müşterilerinizin size yazmadan önce okuduğu makaleler."
+
+#: src/features/help/CreateCenter.tsx
+msgid "Articles your customers read before they write to you. Nothing is public yet."
+msgstr "Müşterilerinizin size yazmadan önce okuduğu makaleler. Henüz hiçbir şey herkese açık değil."
+
+#: src/features/help/text.ts
+msgid "Bell"
+msgstr "Zil"
+
+#: src/features/help/text.ts
+msgid "Billing"
+msgstr "Faturalandırma"
+
+#: src/features/help/text.ts
+msgid "Book"
+msgstr "Kitap"
+
+#: src/features/help/HelpImport.tsx
+msgid "Bring your articles along"
+msgstr "Makalelerinizi de getirin"
+
+#: src/features/help/StartImport.tsx
+msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
+msgstr "Başka bir yardım merkezinin koleksiyonlarını ve makalelerini taslak olarak getirir. Kaynak yalnızca okunur."
+
+#: src/features/help/HelpImport.tsx
+msgid "Cancel import"
+msgstr "İçe aktarmayı iptal et"
+
+#: src/features/help/importText.ts
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: src/features/help/Articles.tsx
+msgid "Changed"
+msgstr "Değişti"
+
+#: src/features/help/text.ts
+msgid "Chart"
+msgstr "Grafik"
+
+#: src/features/help/text.ts
+msgid "Chat"
+msgstr "Sohbet"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Chat channel"
+msgstr "Sohbet kanalı"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Chats started"
+msgstr "Başlayan sohbetler"
+
+#: src/features/help/importText.ts
+msgid "Checking the sign-in"
+msgstr "Oturum denetleniyor"
+
+#: src/features/help/Articles.tsx
+msgid "Clear the filters"
+msgstr "Filtreleri temizle"
+
+#: src/features/help/text.ts
+msgid "Code"
+msgstr "Kod"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/NewArticle.tsx
+msgid "Collection"
+msgstr "Koleksiyon"
+
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Collections"
+msgstr "Koleksiyonlar"
+
+#: src/features/help/Collections.tsx
+msgid "Collections group articles so visitors can browse. Articles can stay without one."
+msgstr "Koleksiyonlar, ziyaretçiler gezinebilsin diye makaleleri gruplar. Makaleler koleksiyonsuz da kalabilir."
+
+#: src/features/help/NewArticle.tsx
+msgid "Create article"
+msgstr "Makale oluştur"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Create collection"
+msgstr "Koleksiyon oluştur"
+
+#: src/features/help/CreateCenter.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Create help center"
+msgstr "Yardım merkezi oluştur"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/Collections.tsx
+msgid "Delete"
+msgstr "Sil"
+
+#: src/features/help/Collections.tsx
+msgid "Delete {name}?"
+msgstr "{name} silinsin mi?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete article"
+msgstr "Makaleyi sil"
+
+#: src/features/help/Collections.tsx
+msgid "Delete collection"
+msgstr "Koleksiyonu sil"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Delete help center"
+msgstr "Yardım merkezini sil"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete the {name} translation?"
+msgstr "{name} çevirisi silinsin mi?"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Delete the selected articles ({n})?"
+msgstr "Seçili makaleler silinsin mi ({n})?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this article?"
+msgstr "Bu makale silinsin mi?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this translation"
+msgstr "Bu çeviriyi sil"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete translation"
+msgstr "Çeviriyi sil"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Deleted"
+msgstr "Silindi"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
+msgstr "Koleksiyonları, makaleleri, sürümleri ve sayaçları silinir. Herkese açık adres çalışmaz olur."
+
+#: src/features/help/CollectionForm.tsx
+msgid "Description"
+msgstr "Açıklama"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs API key"
+msgstr "Docs API anahtarı"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs site (optional)"
+msgstr "Docs sitesi (isteğe bağlı)"
+
+#: src/features/help/importText.ts
+msgid "Done"
+msgstr "Bitti"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Download as CSV"
+msgstr "CSV olarak indir"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Draft"
+msgstr "Taslak"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "Taslak gönderildi. Bir sahip veya yönetici yayınlayabilir."
+
+#: src/features/help/Articles.tsx
+msgid "Drafts"
+msgstr "Taslaklar"
+
+#: src/features/help/HelpImport.tsx
+msgid "Earlier imports"
+msgstr "Önceki içe aktarmalar"
+
+#: src/features/help/Collections.tsx
+msgid "Edit"
+msgstr "Düzenle"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Edit collection"
+msgstr "Koleksiyonu düzenle"
+
+#: src/features/help/Revisions.tsx
+msgid "Empty"
+msgstr "Boş"
+
+#: src/features/help/Articles.tsx
+msgid "Every collection"
+msgstr "Tüm koleksiyonlar"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Every search found something."
+msgstr "Her arama bir sonuç buldu."
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Every translation, its revisions and its counters are deleted."
+msgstr "Tüm çeviriler, revizyonları ve sayaçları silinir."
+
+#: src/features/help/importText.ts
+msgid "Failed"
+msgstr "Başarısız"
+
+#: src/features/help/HelpImport.tsx
+msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
+msgstr "Bir Zendesk Guide ya da Help Scout Docs sitesinden, çevirileri ve görselleriyle, taslak olarak."
+
+#: src/features/help/CollectionForm.tsx
+msgid "Getting started"
+msgstr "Başlarken"
+
+#: src/features/help/text.ts
+msgid "Globe"
+msgstr "Dünya"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/HelpSettings.tsx
+msgid "Help center"
+msgstr "Yardım merkezi"
+
+#: src/features/help/CreateCenter.tsx
+msgid "Help center created"
+msgstr "Yardım merkezi oluşturuldu"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center deleted"
+msgstr "Yardım merkezi silindi"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center settings"
+msgstr "Yardım merkezi ayarları"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Helpful"
+msgstr "Yararlı"
+
+#: src/features/help/NewArticle.tsx
+msgid "How do I reset my password?"
+msgstr "Parolamı nasıl sıfırlarım?"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Icon"
+msgstr "Simge"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import"
+msgstr "İçe aktar"
+
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/StartImport.tsx
+msgid "Import articles"
+msgstr "Makaleleri içe aktar"
+
+#: src/features/help/StartImport.tsx
+msgid "Import from"
+msgstr "Kaynak"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Import from {source}"
+msgstr "{source} kaynağından içe aktarma"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import progress"
+msgstr "İçe aktarma ilerlemesi"
+
+#: src/features/help/StartImport.tsx
+msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
+msgstr "Help Scout’ta Your Profile’ı, ardından API Keys’i açın. Anahtar, içe aktarma bitince silinir."
+
+#: src/features/help/CollectionForm.tsx
+msgid "Inside"
+msgstr "İçinde"
+
+#: src/features/help/Collections.tsx
+msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
+msgstr "Makaleleri koleksiyonsuz kalır. Alt koleksiyonları üst düzey koleksiyon olur."
+
+#: src/features/help/ArticlePage.tsx
+msgid "Its draft and revisions are deleted. The other languages stay."
+msgstr "Taslağı ve revizyonları silinir. Diğer diller kalır."
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/NewArticle.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Language"
+msgstr "Dil"
+
+#: src/features/help/StartImport.tsx
+msgid "Language of the articles"
+msgstr "Makalelerin dili"
+
+#: src/features/help/Articles.tsx
+msgid "Languages"
+msgstr "Diller"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Last {d} days"
+msgstr "Son {d} gün"
+
+#: src/features/help/StartImport.tsx
+msgid "Leave empty to read every site."
+msgstr "Boş bırakırsanız tüm siteler okunur."
+
+#: src/features/help/text.ts
+msgid "Lock"
+msgstr "Kilit"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Logo URL"
+msgstr "Logo adresi"
+
+#: src/features/help/text.ts
+msgid "Mail"
+msgstr "Posta"
+
+#: src/features/help/HelpAside.tsx
+msgid "Manage collections"
+msgstr "Koleksiyonları yönet"
+
+#: src/features/help/Collections.tsx
+msgid "More for {name}"
+msgstr "{name} için daha fazlası"
+
+#: src/features/help/Collections.tsx
+msgid "Move {name}. Drag, or press Alt with the arrow keys."
+msgstr "{name} öğesini taşıyın. Sürükleyin veya ok tuşlarıyla Alt’a basın."
+
+#: src/features/help/Collections.tsx
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Move to collection"
+msgstr "Koleksiyona taşı"
+
+#: src/features/help/Collections.tsx
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved"
+msgstr "Taşındı"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved back"
+msgstr "Geri taşındı"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Name"
+msgstr "Ad"
+
+#: src/features/help/ImportDetail.tsx
+msgid "New address"
+msgstr "Yeni adres"
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/NewArticle.tsx
+msgid "New article"
+msgstr "Yeni makale"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpPage.tsx
+msgid "New collection"
+msgstr "Yeni koleksiyon"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article got a “no” in this period."
+msgstr "Bu dönemde hiçbir makale “hayır” almadı."
+
+#: src/features/help/Articles.tsx
+msgid "No article matches."
+msgstr "Eşleşen makale yok."
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article was read in this period."
+msgstr "Bu dönemde hiçbir makale okunmadı."
+
+#: src/features/help/Articles.tsx
+msgid "No articles yet"
+msgstr "Henüz makale yok"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/NewArticle.tsx
+msgid "No collection"
+msgstr "Koleksiyon yok"
+
+#: src/features/help/Collections.tsx
+msgid "No collections yet"
+msgstr "Henüz koleksiyon yok"
+
+#: src/features/help/Revisions.tsx
+msgid "No earlier versions yet."
+msgstr "Henüz önceki sürüm yok."
+
+#: src/features/help/StartImport.tsx
+msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
+msgstr "Oturum açmış bir Zendesk hesabı yok. Önce bir sahip ya da yönetici Zendesk taşıması başlatır; salt okunur erişimi burada yeniden kullanılır."
+
+#: src/features/help/ImportDetail.tsx
+msgid "Not imported, because the help center does not offer them: {skipped}."
+msgstr "Yardım merkezi bu dilleri sunmadığı için içe aktarılmadı: {skipped}."
+
+#: src/features/help/Collections.tsx
+msgid "Not named in every language"
+msgstr "Her dilde adı yok"
+
+#: src/features/help/StartImport.tsx
+msgid "Off, a draft you edited since the last import is kept."
+msgstr "Kapalıyken, son içe aktarmadan sonra düzenlediğiniz taslak korunur."
+
+#: src/features/help/ImportDetail.tsx
+msgid "Old address"
+msgstr "Eski adres"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "One path per line. The chat widget suggests this article there."
+msgstr "Her satıra bir yol. Sohbet widget’ı bu makaleyi orada önerir."
+
+#: src/features/help/ImportDetail.tsx
+msgid "Open the drafts"
+msgstr "Taslakları aç"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Other words visitors might type, such as synonyms."
+msgstr "Ziyaretçilerin yazabileceği başka sözcükler, örneğin eş anlamlılar."
+
+#: src/features/help/StartImport.tsx
+msgid "Overwrite edited drafts"
+msgstr "Düzenlenmiş taslakların üzerine yaz"
+
+#: src/features/help/text.ts
+msgid "Person"
+msgstr "Kişi"
+
+#: src/features/help/text.ts
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/features/help/text.ts
+msgid "Plug"
+msgstr "Fiş"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Preview of the article"
+msgstr "Makale önizlemesi"
+
+#: src/features/help/HelpPage.tsx
+msgid "Public pages"
+msgstr "Yayınlar"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Publish"
+msgstr "Yayınla"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Publish changes"
+msgstr "Değişiklikleri yayınla"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/Revisions.tsx
+msgid "Published"
+msgstr "Yayında"
+
+#: src/features/help/text.ts
+msgid "Question mark"
+msgstr "Soru işareti"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Redirects"
+msgstr "Yönlendirmeler"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Report period"
+msgstr "Rapor dönemi"
+
+#: src/features/help/Revisions.tsx
+msgid "Restore this version"
+msgstr "Bu sürümü geri yükle"
+
+#: src/features/help/Revisions.tsx
+msgid "Restored"
+msgstr "Geri yüklendi"
+
+#: src/features/help/Revisions.tsx
+msgid "Restoring a version replaces the draft. The published text stays until you publish."
+msgstr "Bir sürümü geri yüklemek taslağın yerini alır. Yayındaki metin, siz yayınlayana kadar kalır."
+
+#: src/features/help/SearchGaps.tsx
+msgid "Results opened"
+msgstr "Açılan sonuçlar"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Revisions.tsx
+msgid "Revisions"
+msgstr "Revizyonlar"
+
+#: src/features/help/importText.ts
+msgid "Rewriting links between articles"
+msgstr "Makaleler arası bağlantılar yeniden yazılıyor"
+
+#: src/features/help/text.ts
+msgid "Rocket"
+msgstr "Roket"
+
+#: src/features/help/importText.ts
+msgid "Running"
+msgstr "Çalışıyor"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Save"
+msgstr "Kaydet"
+
+#: src/features/help/Revisions.tsx
+msgid "Saved"
+msgstr "Kaydedildi"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Search"
+msgstr "Ara"
+
+#: src/features/help/Articles.tsx
+msgid "Search articles"
+msgstr "Makalelerde ara"
+
+#: src/features/help/HelpPage.tsx
+msgid "Search gaps"
+msgstr "Arama boşlukları"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Search words"
+msgstr "Arama sözcükleri"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Searches"
+msgstr "Aramalar"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Searches with no result"
+msgstr "Sonuçsuz aramalar"
+
+#: src/features/help/HelpAside.tsx
+msgid "See the full report"
+msgstr "Raporun tamamını gör"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Sent"
+msgstr "Gönderilen"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+msgstr "Bunları eski adreste kendiniz kurmalısınız. Yeni adres, makaleyi yayınlayana kadar “bulunamadı” yanıtı verir."
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/text.ts
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/features/help/text.ts
+msgid "Shield"
+msgstr "Kalkan"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Site link"
+msgstr "Site bağlantısı"
+
+#: src/features/help/text.ts
+msgid "Star"
+msgstr "Yıldız"
+
+#: src/features/help/StartImport.tsx
+msgid "Start import"
+msgstr "İçe aktarmayı başlat"
+
+#: src/features/help/NewArticle.tsx
+msgid "Start with a title. You write the text next."
+msgstr "Bir başlıkla başlayın. Metni sonra yazarsınız."
+
+#: src/features/help/HelpImport.tsx
+msgid "Started"
+msgstr "Başladı"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/ImportDetail.tsx
+msgid "Status"
+msgstr "Durum"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Submit draft"
+msgstr "Taslağı gönder"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Suggest on pages"
+msgstr "Sayfalarda öner"
+
+#: src/features/help/text.ts
+msgid "Team"
+msgstr "Ekip"
+
+#: src/features/help/ArticlePage.tsx
+msgid "The page stops working for visitors. The draft stays, and you can publish it again."
+msgstr "Sayfa ziyaretçiler için çalışmayı bırakır. Taslak kalır ve yeniden yayınlayabilirsiniz."
+
+#: src/features/help/HelpSettings.tsx
+msgid "The pages offer this chat under “Still need help?”."
+msgstr "Sayfalar bu sohbeti “Hâlâ yardıma mı ihtiyacınız var?” altında sunar."
+
+#: src/features/help/ArticleBulk.tsx
+msgid "The pages stop working for visitors. The drafts stay, and you can publish them again."
+msgstr "Sayfalar ziyaretçiler için çalışmaz olur. Taslaklar kalır, onları yeniden yayınlayabilirsiniz."
+
+#: src/features/help/StartImport.tsx
+msgid "The read-only sign-in of this migration is reused."
+msgstr "Bu taşımanın salt okunur oturumu yeniden kullanılır."
+
+#: src/features/help/ArticlePage.tsx
+msgid "This help center no longer exists."
+msgstr "Bu yardım merkezi artık yok."
+
+#: src/features/help/NewArticle.tsx
+msgid "Title"
+msgstr "Başlık"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Top articles"
+msgstr "En çok okunan makaleler"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Top level"
+msgstr "Üst düzey"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Translation deleted"
+msgstr "Çeviri silindi"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish"
+msgstr "Yayından kaldır"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Unpublish the selected translations?"
+msgstr "Seçili çeviriler yayından kaldırılsın mı?"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish this translation?"
+msgstr "Bu çeviri yayından kaldırılsın mı?"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublished"
+msgstr "Yayında değil"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Version restored to the draft"
+msgstr "Sürüm taslağa geri yüklendi"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View the public page"
+msgstr "Herkese açık sayfayı görüntüle"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Views"
+msgstr "Görüntüleme"
+
+#: src/features/help/Articles.tsx
+msgid "Views, 7 days"
+msgstr "Görüntülenme, 7 gün"
+
+#: src/features/help/importText.ts
+msgid "Waiting to start"
+msgstr "Başlaması bekleniyor"
+
+#: src/features/help/SearchGaps.tsx
+msgid "What visitors read"
+msgstr "Ziyaretçiler ne okuyor"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
+msgstr "Ziyaretçilerin yazdığı ama hiçbir şey bulamayan sözcükler. Her biri için yeni bir makale en hızlı çözümdür."
+
+#: src/features/help/SearchGaps.tsx
+msgid "Write"
+msgstr "Yaz"
+
+#: src/features/help/Articles.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Müşterilerinizin sürekli sorduğu ilk yanıtı yazın."
+
+#: src/features/help/importText.ts
+msgid "Writing articles and images"
+msgstr "Makaleler ve görseller yazılıyor"
+
+#: src/features/help/importText.ts
+msgid "Writing collections"
+msgstr "Koleksiyonlar yazılıyor"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Your product."
+msgstr "Ürününüz."
+
+#: src/features/help/StartImport.tsx
+msgid "Zendesk account"
+msgstr "Zendesk hesabı"

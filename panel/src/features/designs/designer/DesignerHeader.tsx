@@ -1,0 +1,154 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import {
+  CircleCheckIcon,
+  MonitorIcon,
+  MoonIcon,
+  PencilIcon,
+  Redo2Icon,
+  SendIcon,
+  SmartphoneIcon,
+  TriangleAlertIcon,
+  Undo2Icon,
+} from "lucide-react"
+import { useLocation, useNavigate } from "react-router"
+
+import { Choices } from "@/components/Choices"
+import { IconButton } from "@/components/IconButton"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Toggle } from "@/components/ui/toggle"
+import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import type { SaveStatus } from "@/features/designs/designer/autosave"
+import type { useHistory } from "@/features/designs/designer/history"
+import { SaveState } from "@/features/designs/designer/SaveState"
+import type { EmailDesignIssue } from "@/lib/api"
+import { usePageActions, type PageAction } from "@/lib/pageActions"
+import { mod } from "@/lib/shortcuts"
+
+export type DesignerMode = "edit" | "desktop" | "phone"
+
+export function DesignerHeader({
+  name,
+  onName,
+  onNameDone,
+  readOnly,
+  phone,
+  mode,
+  onMode,
+  dark,
+  onDark,
+  status,
+  issues,
+  history,
+  actions,
+  rest,
+  onChecks,
+  onRetry,
+  onTest,
+}: {
+  name: string
+  onName: (name: string) => void
+  onNameDone: () => void
+  readOnly: boolean
+  phone: boolean
+  mode: DesignerMode
+  onMode: (mode: DesignerMode) => void
+  dark: boolean
+  onDark: () => void
+  status: SaveStatus
+  issues: EmailDesignIssue[]
+  history: ReturnType<typeof useHistory>
+  actions: PageAction[]
+  rest: PageAction[][]
+  onChecks: () => void
+  onRetry: () => void
+  onTest: () => void
+}) {
+  const { t } = useLingui()
+  const navigate = useNavigate()
+  const { search } = useLocation()
+  const test: PageAction = { id: "design-test", label: t`Send a test`, keys: "s", run: onTest }
+  const checks: PageAction = { id: "design-checks", label: t`Checks`, keys: "c", run: onChecks }
+  const back: PageAction = {
+    id: "design-back",
+    label: t`Back to designs`,
+    run: () => void navigate(`/broadcasts/designs${search}`),
+  }
+  usePageActions({
+    title: t`Designer`,
+    actions: [
+      { id: "design-edit", label: t`Edit`, keys: "1", run: () => onMode("edit") },
+      { id: "design-desktop", label: t`Preview on a computer`, keys: "2", run: () => onMode("desktop") },
+      { id: "design-phone", label: t`Preview on a phone`, keys: "3", run: () => onMode("phone") },
+      { id: "design-dark", label: t`Dark mode`, keys: "4", run: onDark },
+      checks,
+      test,
+      ...actions,
+      ...rest.flat(),
+      back,
+    ],
+  })
+  const modes: [DesignerMode, string, React.ReactNode][] = [
+    ["edit", t`Edit`, <PencilIcon key="i" />],
+    ["desktop", t`Desktop`, <MonitorIcon key="i" />],
+    ["phone", t`Phone`, <SmartphoneIcon key="i" />],
+  ]
+  const count = issues.length
+  return (
+    <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
+      <Input
+        aria-label={t`Design name`}
+        className="w-40 flex-1 md:max-w-72"
+        value={name}
+        maxLength={200}
+        readOnly={readOnly}
+        onChange={(e) => onName(e.target.value)}
+        onBlur={onNameDone}
+      />
+      <SaveState status={status} onRetry={onRetry} onChecks={onChecks} />
+      <div className="flex items-center gap-1 md:mx-auto">
+        <Choices
+          label={t`View`}
+          value={mode}
+          options={modes.map(([value, label, icon]) => [
+            value,
+            <span key={value} className="flex items-center gap-1.5" title={label}>
+              {icon}
+              <span className="max-xl:sr-only">{label}</span>
+            </span>,
+          ])}
+          onChange={onMode}
+        />
+        <Toggle pressed={dark} onPressedChange={onDark} aria-label={t`Dark`} title={t`Dark`}>
+          <MoonIcon />
+        </Toggle>
+      </div>
+      <div className="ms-auto flex items-center gap-1 md:ms-0">
+        <IconButton label={`${t`Undo`} (${mod} Z)`} disabled={!history.canUndo || readOnly} onClick={history.undo}>
+          <Undo2Icon />
+        </IconButton>
+        <IconButton label={`${t`Redo`} (⇧ ${mod} Z)`} disabled={!history.canRedo || readOnly} onClick={history.redo}>
+          <Redo2Icon />
+        </IconButton>
+        {!phone && (
+          <>
+            <Button variant="ghost" onClick={onChecks}>
+              {count > 0 ? (
+                <TriangleAlertIcon data-icon="inline-start" className="text-warn" />
+              ) : (
+                <CircleCheckIcon data-icon="inline-start" className="text-good" />
+              )}
+              <Trans>Checks</Trans>
+              {count > 0 && <span className="tabular-nums">{count}</span>}
+            </Button>
+            <Button variant="outline" onClick={onTest}>
+              <SendIcon data-icon="inline-start" />
+              <Trans>Send a test</Trans>
+            </Button>
+          </>
+        )}
+        <ActionMenu keys groups={[phone ? [test, checks] : [], actions, ...rest, [back]]} />
+      </div>
+    </header>
+  )
+}

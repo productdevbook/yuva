@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 15:08+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: sl\n"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{linked} linked feedback"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{pending} posts waiting for approval"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{votes} votes"
+msgstr "Glasov: {votes}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Add a web chat channel"
+msgstr "Dodaj kanal spletnega klepeta"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Add idea"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "All stages"
+msgstr ""
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Approve"
+msgstr "Odobri"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Board created"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Board deleted"
+msgstr "Tabla izbrisana"
+
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Chat channel"
+msgstr "Kanal klepeta"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Create an issue"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Create board"
+msgstr "Ustvari tablo"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Customers read it on the public board and vote for it."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Delete board"
+msgstr "Izbriši tablo"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Deletes the board with its ideas, votes, replies and stage history. Linked feedback stays, and its progress too. The public address stops working."
+msgstr "Izbriše tablo z idejami, glasovi, odgovori in zgodovino faz. Povezane povratne informacije in njihov napredek ostanejo. Javni naslov preneha delovati."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Description"
+msgstr "Opis"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Good news: “{title}” has shipped. Thank you for asking for it."
+msgstr "Dobre novice: »{title}« je dostavljeno. Hvala, da ste to predlagali."
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Hide"
+msgstr "Skrij"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Idea added"
+msgstr ""
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Issues"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Link an issue"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Linked feedback set to {progress}: {set}"
+msgstr "Povezane povratne informacije nastavljene na {progress}: {set}"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
+msgstr "Povezane povratne informacije, ki dobijo napredek {progress}: {gets} od {linked}."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Markdown works."
+msgstr "Markdown deluje."
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move"
+msgstr "Premakni"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move “{title}”"
+msgstr "Premakni »{title}«"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move {title}"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Move the idea to a stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the next stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the previous stage"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move to"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move to a stage"
+msgstr "Premakni v fazo"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Moved to {stage}"
+msgstr "Ideja premaknjena v fazo {stage}"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "New idea"
+msgstr "Nova ideja"
+
+#: src/features/roadmap/Columns.tsx
+msgid "No idea matches."
+msgstr "Nobena ideja se ne ujema."
+
+#: src/features/roadmap/Columns.tsx
+msgid "No ideas yet"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Off"
+msgstr "Izklopljeno"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Optional. Posted as your public reply on the idea. Markdown works."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published after you approve the author once"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published at once"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Roadmap"
+msgstr "Načrt razvoja"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Roadmap settings"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Search ideas"
+msgstr "Išči ideje"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Settings"
+msgstr "Nastavitve"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Show what you plan, let customers vote, and tell them when it ships."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Stage"
+msgstr "Faza"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Stage history"
+msgstr "Zgodovina faz"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggested by readers"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Suggestions from readers"
+msgstr "Predlogi bralcev"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Tell the people who follow it"
+msgstr ""
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
+msgstr "Napredek povezanih povratnih informacij se ne spremeni. Povezane povratne informacije: {linked}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "The public board embeds the product’s web chat, and it has none yet."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "The public board embeds this chat, and ideas your team starts are filed on it."
+msgstr "Javna tabla vdela ta klepet, ideje, ki jih začne vaša ekipa, pa se arhivirajo v njem."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Title"
+msgstr "Naslov"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Unlink {key}"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the public board"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Votes"
+msgstr "Glasovi"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Votes and replies work either way. Authors marked as spam always wait."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Write what you might build. Customers vote, and you tell them when it ships."
+msgstr ""

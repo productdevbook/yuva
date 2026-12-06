@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 13:09+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: el\n"
+
+#. placeholder {0}: c.articles
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# article read} other {# articles read}}"
+msgstr "{0, plural, one {# article read} other {# articles read}}"
+
+#. placeholder {0}: c.truncated
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+msgstr "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
+
+#. placeholder {0}: c.collections
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr "{0, plural, one {# collection} other {# collections}}"
+
+#. placeholder {0}: c.translations_kept
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+msgstr "{0, plural, one {# edited draft kept} other {# edited drafts kept}}"
+
+#. placeholder {0}: c.images_failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image failed} other {# images failed}}"
+msgstr "{0, plural, one {# image failed} other {# images failed}}"
+
+#. placeholder {0}: c.images_stored
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# image stored} other {# images stored}}"
+msgstr "{0, plural, one {# image stored} other {# images stored}}"
+
+#. placeholder {0}: c.failed
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# item could not be written} other {# items could not be written}}"
+msgstr "{0, plural, one {# item could not be written} other {# items could not be written}}"
+
+#. placeholder {0}: c.links_rewritten
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
+msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
+
+#. placeholder {0}: c.translations_unchanged
+#: src/features/help/ImportCounts.tsx
+msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
+
+#: src/features/help/ImportCounts.tsx
+msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
+msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
+
+#: src/features/help/Revisions.tsx
+msgid "A former teammate"
+msgstr "Πρώην μέλος της ομάδας"
+
+#: src/features/help/CollectionForm.tsx
+msgid "A group of articles. One name is enough to start."
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Accent colour"
+msgstr "Χρώμα έμφασης"
+
+#: src/features/help/Collections.tsx
+msgid "Add a sub-collection"
+msgstr "Προσθήκη υποσυλλογής"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Add the languages in the settings, then import again."
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "All articles"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "An address, a link or a number"
+msgstr ""
+
+#: src/features/help/Revisions.tsx
+msgid "An API key"
+msgstr "Ένα κλειδί API"
+
+#: src/features/help/HelpSettings.tsx
+msgid "An https image."
+msgstr "Μια εικόνα https."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Article"
+msgstr "Άρθρο"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article deleted"
+msgstr "Το άρθρο διαγράφηκε"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Article title"
+msgstr "Τίτλος άρθρου"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Article views"
+msgstr "Προβολές άρθρων"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Articles"
+msgstr "Άρθρα"
+
+#: src/features/help/Collections.tsx
+msgid "Articles in this collection"
+msgstr "Άρθρα σε αυτή τη συλλογή"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Articles that did not help"
+msgstr "Άρθρα που δεν βοήθησαν"
+
+#: src/features/help/HelpPage.tsx
+msgid "Articles your customers read before they write to you."
+msgstr ""
+
+#: src/features/help/CreateCenter.tsx
+msgid "Articles your customers read before they write to you. Nothing is public yet."
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Bell"
+msgstr "Καμπανάκι"
+
+#: src/features/help/text.ts
+msgid "Billing"
+msgstr "Χρέωση"
+
+#: src/features/help/text.ts
+msgid "Book"
+msgstr "Βιβλίο"
+
+#: src/features/help/HelpImport.tsx
+msgid "Bring your articles along"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Cancel import"
+msgstr "Cancel import"
+
+#: src/features/help/importText.ts
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: src/features/help/Articles.tsx
+msgid "Changed"
+msgstr "Άλλαξε"
+
+#: src/features/help/text.ts
+msgid "Chart"
+msgstr "Γράφημα"
+
+#: src/features/help/text.ts
+msgid "Chat"
+msgstr "Συνομιλία"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Chat channel"
+msgstr "Κανάλι συνομιλίας"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Chats started"
+msgstr "Συνομιλίες που ξεκίνησαν"
+
+#: src/features/help/importText.ts
+msgid "Checking the sign-in"
+msgstr "Checking the sign-in"
+
+#: src/features/help/Articles.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/help/text.ts
+msgid "Code"
+msgstr "Κώδικας"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/NewArticle.tsx
+msgid "Collection"
+msgstr "Συλλογή"
+
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Collections"
+msgstr "Συλλογές"
+
+#: src/features/help/Collections.tsx
+msgid "Collections group articles so visitors can browse. Articles can stay without one."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Create article"
+msgstr "Δημιουργία άρθρου"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Create collection"
+msgstr "Δημιουργία συλλογής"
+
+#: src/features/help/CreateCenter.tsx
+#: src/features/help/HelpPage.tsx
+msgid "Create help center"
+msgstr "Δημιουργία κέντρου βοήθειας"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/Collections.tsx
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: src/features/help/Collections.tsx
+msgid "Delete {name}?"
+msgstr "Διαγραφή του {name};"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete article"
+msgstr "Διαγραφή άρθρου"
+
+#: src/features/help/Collections.tsx
+msgid "Delete collection"
+msgstr "Διαγραφή συλλογής"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Delete help center"
+msgstr "Διαγραφή κέντρου βοήθειας"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete the {name} translation?"
+msgstr "Διαγραφή της μετάφρασης {name};"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Delete the selected articles ({n})?"
+msgstr "Διαγραφή των επιλεγμένων άρθρων ({n});"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this article?"
+msgstr "Διαγραφή αυτού του άρθρου;"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete this translation"
+msgstr "Διαγραφή αυτής της μετάφρασης"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Delete translation"
+msgstr "Διαγραφή μετάφρασης"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Description"
+msgstr "Περιγραφή"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs API key"
+msgstr "Docs API key"
+
+#: src/features/help/StartImport.tsx
+msgid "Docs site (optional)"
+msgstr "Docs site (optional)"
+
+#: src/features/help/importText.ts
+msgid "Done"
+msgstr "Done"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Download as CSV"
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Draft"
+msgstr "Πρόχειρο"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτης ή διαχειριστής μπορεί να το δημοσιεύσει."
+
+#: src/features/help/Articles.tsx
+msgid "Drafts"
+msgstr "Πρόχειρα"
+
+#: src/features/help/HelpImport.tsx
+msgid "Earlier imports"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Edit collection"
+msgstr "Επεξεργασία συλλογής"
+
+#: src/features/help/Revisions.tsx
+msgid "Empty"
+msgstr "Κενό"
+
+#: src/features/help/Articles.tsx
+msgid "Every collection"
+msgstr "Κάθε συλλογή"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Every search found something."
+msgstr "Κάθε αναζήτηση βρήκε κάτι."
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Every translation, its revisions and its counters are deleted."
+msgstr "Όλες οι μεταφράσεις, οι αναθεωρήσεις και οι μετρητές τους διαγράφονται."
+
+#: src/features/help/importText.ts
+msgid "Failed"
+msgstr "Failed"
+
+#: src/features/help/HelpImport.tsx
+msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Getting started"
+msgstr "Ξεκινώντας"
+
+#: src/features/help/text.ts
+msgid "Globe"
+msgstr "Υδρόγειος"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/HelpSettings.tsx
+msgid "Help center"
+msgstr "Κέντρο βοήθειας"
+
+#: src/features/help/CreateCenter.tsx
+msgid "Help center created"
+msgstr ""
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center deleted"
+msgstr "Το κέντρο βοήθειας διαγράφηκε"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Help center settings"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Helpful"
+msgstr "Χρήσιμο"
+
+#: src/features/help/NewArticle.tsx
+msgid "How do I reset my password?"
+msgstr "Πώς επαναφέρω τον κωδικό μου;"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Icon"
+msgstr "Εικονίδιο"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import"
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+#: src/features/help/HelpPage.tsx
+#: src/features/help/StartImport.tsx
+msgid "Import articles"
+msgstr "Import articles"
+
+#: src/features/help/StartImport.tsx
+msgid "Import from"
+msgstr "Import from"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Import from {source}"
+msgstr "Import from {source}"
+
+#: src/features/help/HelpImport.tsx
+msgid "Import progress"
+msgstr "Import progress"
+
+#: src/features/help/StartImport.tsx
+msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Inside"
+msgstr "Μέσα σε"
+
+#: src/features/help/Collections.tsx
+msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
+msgstr "Τα άρθρα της μένουν χωρίς συλλογή. Οι υποσυλλογές της γίνονται συλλογές ανώτατου επιπέδου."
+
+#: src/features/help/ArticlePage.tsx
+msgid "Its draft and revisions are deleted. The other languages stay."
+msgstr "Το πρόχειρο και οι αναθεωρήσεις της διαγράφονται. Οι άλλες γλώσσες μένουν."
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/NewArticle.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: src/features/help/StartImport.tsx
+msgid "Language of the articles"
+msgstr "Language of the articles"
+
+#: src/features/help/Articles.tsx
+msgid "Languages"
+msgstr "Γλώσσες"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Last {d} days"
+msgstr "Τελευταίες {d} ημέρες"
+
+#: src/features/help/StartImport.tsx
+msgid "Leave empty to read every site."
+msgstr "Leave empty to read every site."
+
+#: src/features/help/text.ts
+msgid "Lock"
+msgstr "Λουκέτο"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Logo URL"
+msgstr "URL λογοτύπου"
+
+#: src/features/help/text.ts
+msgid "Mail"
+msgstr "Αλληλογραφία"
+
+#: src/features/help/HelpAside.tsx
+msgid "Manage collections"
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "More for {name}"
+msgstr "Περισσότερα για {name}"
+
+#: src/features/help/Collections.tsx
+msgid "Move {name}. Drag, or press Alt with the arrow keys."
+msgstr "Μετακίνηση του {name}. Σύρετε ή πατήστε Alt με τα βέλη."
+
+#: src/features/help/Collections.tsx
+msgid "Move down"
+msgstr "Μετακίνηση κάτω"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Move to collection"
+msgstr "Μετακίνηση σε συλλογή"
+
+#: src/features/help/Collections.tsx
+msgid "Move up"
+msgstr "Μετακίνηση πάνω"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Moved back"
+msgstr ""
+
+#: src/features/help/CollectionForm.tsx
+msgid "Name"
+msgstr "Όνομα"
+
+#: src/features/help/ImportDetail.tsx
+msgid "New address"
+msgstr "New address"
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/NewArticle.tsx
+msgid "New article"
+msgstr "Νέο άρθρο"
+
+#: src/features/help/CollectionForm.tsx
+#: src/features/help/Collections.tsx
+#: src/features/help/HelpPage.tsx
+msgid "New collection"
+msgstr "Νέα συλλογή"
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article got a “no” in this period."
+msgstr "Κανένα άρθρο δεν πήρε «όχι» σε αυτή την περίοδο."
+
+#: src/features/help/Articles.tsx
+msgid "No article matches."
+msgstr "Κανένα άρθρο δεν ταιριάζει."
+
+#: src/features/help/SearchGaps.tsx
+msgid "No article was read in this period."
+msgstr "Κανένα άρθρο δεν διαβάστηκε σε αυτή την περίοδο."
+
+#: src/features/help/Articles.tsx
+msgid "No articles yet"
+msgstr "Δεν υπάρχουν ακόμη άρθρα"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/NewArticle.tsx
+msgid "No collection"
+msgstr "Χωρίς συλλογή"
+
+#: src/features/help/Collections.tsx
+msgid "No collections yet"
+msgstr "Δεν υπάρχουν ακόμη συλλογές"
+
+#: src/features/help/Revisions.tsx
+msgid "No earlier versions yet."
+msgstr "Δεν υπάρχουν προηγούμενες εκδόσεις ακόμη."
+
+#: src/features/help/StartImport.tsx
+msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Not imported, because the help center does not offer them: {skipped}."
+msgstr ""
+
+#: src/features/help/Collections.tsx
+msgid "Not named in every language"
+msgstr ""
+
+#: src/features/help/StartImport.tsx
+msgid "Off, a draft you edited since the last import is kept."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Old address"
+msgstr "Old address"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "One path per line. The chat widget suggests this article there."
+msgstr ""
+
+#: src/features/help/ImportDetail.tsx
+msgid "Open the drafts"
+msgstr "Open the drafts"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Other words visitors might type, such as synonyms."
+msgstr "Άλλες λέξεις που μπορεί να πληκτρολογήσουν οι επισκέπτες, όπως συνώνυμα."
+
+#: src/features/help/StartImport.tsx
+msgid "Overwrite edited drafts"
+msgstr "Overwrite edited drafts"
+
+#: src/features/help/text.ts
+msgid "Person"
+msgstr "Άτομο"
+
+#: src/features/help/text.ts
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+#: src/features/help/text.ts
+msgid "Plug"
+msgstr "Βύσμα"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Preview of the article"
+msgstr "Προεπισκόπηση του άρθρου"
+
+#: src/features/help/HelpPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Publish"
+msgstr "Δημοσίευση"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Articles.tsx
+#: src/features/help/ImportDetail.tsx
+#: src/features/help/Revisions.tsx
+msgid "Published"
+msgstr "Δημοσιευμένο"
+
+#: src/features/help/text.ts
+msgid "Question mark"
+msgstr "Ερωτηματικό"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Redirects"
+msgstr "Redirects"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Report period"
+msgstr "Περίοδος αναφοράς"
+
+#: src/features/help/Revisions.tsx
+msgid "Restore this version"
+msgstr "Επαναφορά αυτής της έκδοσης"
+
+#: src/features/help/Revisions.tsx
+msgid "Restored"
+msgstr "Επαναφέρθηκε"
+
+#: src/features/help/Revisions.tsx
+msgid "Restoring a version replaces the draft. The published text stays until you publish."
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Results opened"
+msgstr "Ανοιγμένα αποτελέσματα"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Revisions.tsx
+msgid "Revisions"
+msgstr "Αναθεωρήσεις"
+
+#: src/features/help/importText.ts
+msgid "Rewriting links between articles"
+msgstr "Rewriting links between articles"
+
+#: src/features/help/text.ts
+msgid "Rocket"
+msgstr "Πύραυλος"
+
+#: src/features/help/importText.ts
+msgid "Running"
+msgstr "Running"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: src/features/help/Revisions.tsx
+msgid "Saved"
+msgstr "Αποθηκεύτηκε"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Search"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+msgid "Search articles"
+msgstr ""
+
+#: src/features/help/HelpPage.tsx
+msgid "Search gaps"
+msgstr "Κενά αναζήτησης"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Search words"
+msgstr "Λέξεις αναζήτησης"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Searches"
+msgstr "Αναζητήσεις"
+
+#: src/features/help/HelpAside.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Searches with no result"
+msgstr "Αναζητήσεις χωρίς αποτέλεσμα"
+
+#: src/features/help/HelpAside.tsx
+msgid "See the full report"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Sent"
+msgstr "Απεστάλη"
+
+#: src/features/help/ImportDetail.tsx
+msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
+
+#: src/features/help/HelpPage.tsx
+#: src/features/help/text.ts
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: src/features/help/text.ts
+msgid "Shield"
+msgstr "Ασπίδα"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Site link"
+msgstr "Σύνδεσμος ιστότοπου"
+
+#: src/features/help/text.ts
+msgid "Star"
+msgstr "Αστέρι"
+
+#: src/features/help/StartImport.tsx
+msgid "Start import"
+msgstr "Start import"
+
+#: src/features/help/NewArticle.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/help/HelpImport.tsx
+msgid "Started"
+msgstr ""
+
+#: src/features/help/Articles.tsx
+#: src/features/help/HelpImport.tsx
+#: src/features/help/ImportDetail.tsx
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Submit draft"
+msgstr "Υποβολή προχείρου"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Suggest on pages"
+msgstr "Πρόταση σε σελίδες"
+
+#: src/features/help/text.ts
+msgid "Team"
+msgstr "Ομάδα"
+
+#: src/features/help/ArticlePage.tsx
+msgid "The page stops working for visitors. The draft stays, and you can publish it again."
+msgstr "Η σελίδα παύει να λειτουργεί για τους επισκέπτες. Το πρόχειρο μένει και μπορείτε να το δημοσιεύσετε ξανά."
+
+#: src/features/help/HelpSettings.tsx
+msgid "The pages offer this chat under “Still need help?”."
+msgstr "Οι σελίδες προσφέρουν αυτή τη συνομιλία κάτω από το «Χρειάζεστε ακόμη βοήθεια;»."
+
+#: src/features/help/ArticleBulk.tsx
+msgid "The pages stop working for visitors. The drafts stay, and you can publish them again."
+msgstr "Οι σελίδες παύουν να λειτουργούν για τους επισκέπτες. Τα πρόχειρα παραμένουν και μπορείτε να τα δημοσιεύσετε ξανά."
+
+#: src/features/help/StartImport.tsx
+msgid "The read-only sign-in of this migration is reused."
+msgstr ""
+
+#: src/features/help/ArticlePage.tsx
+msgid "This help center no longer exists."
+msgstr ""
+
+#: src/features/help/NewArticle.tsx
+msgid "Title"
+msgstr "Τίτλος"
+
+#: src/features/help/SearchGaps.tsx
+msgid "Top articles"
+msgstr "Κορυφαία άρθρα"
+
+#: src/features/help/CollectionForm.tsx
+msgid "Top level"
+msgstr "Ανώτατο επίπεδο"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Translation deleted"
+msgstr "Η μετάφραση διαγράφηκε"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish"
+msgstr "Αποδημοσίευση"
+
+#: src/features/help/ArticleBulk.tsx
+msgid "Unpublish the selected translations?"
+msgstr "Αναίρεση δημοσίευσης των επιλεγμένων μεταφράσεων;"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublish this translation?"
+msgstr "Αποδημοσίευση αυτής της μετάφρασης;"
+
+#: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Unpublished"
+msgstr "Αδημοσίευτο"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Version restored to the draft"
+msgstr "Η έκδοση επαναφέρθηκε στο πρόχειρο"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Views"
+msgstr "Προβολές"
+
+#: src/features/help/Articles.tsx
+msgid "Views, 7 days"
+msgstr ""
+
+#: src/features/help/importText.ts
+msgid "Waiting to start"
+msgstr "Waiting to start"
+
+#: src/features/help/SearchGaps.tsx
+msgid "What visitors read"
+msgstr ""
+
+#: src/features/help/SearchGaps.tsx
+msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
+msgstr "Λέξεις που πληκτρολόγησαν οι επισκέπτες και δεν βρήκαν τίποτα. Ένα νέο άρθρο για καθεμία είναι η ταχύτερη λύση."
+
+#: src/features/help/SearchGaps.tsx
+msgid "Write"
+msgstr "Γραφή"
+
+#: src/features/help/Articles.tsx
+msgid "Write the first answer your customers keep asking for."
+msgstr "Γράψτε την πρώτη απάντηση που ζητούν συνέχεια οι πελάτες σας."
+
+#: src/features/help/importText.ts
+msgid "Writing articles and images"
+msgstr "Writing articles and images"
+
+#: src/features/help/importText.ts
+msgid "Writing collections"
+msgstr "Writing collections"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Your product."
+msgstr "Το προϊόν σας."
+
+#: src/features/help/StartImport.tsx
+msgid "Zendesk account"
+msgstr "Zendesk account"

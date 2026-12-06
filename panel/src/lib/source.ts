@@ -1,0 +1,62 @@
+import { useLingui } from "@lingui/react/macro"
+
+import type { Channel, ChannelKind, Conversation } from "@/lib/api"
+
+export type Source = ChannelKind | "feedback"
+
+export function useSourceText(): Record<Source, string> {
+  const { t } = useLingui()
+  return {
+    chat: t`Live chat`,
+    email: t`E-mail`,
+    app: t`App`,
+    api: t`API`,
+    feedback: t`Feedback`,
+  }
+}
+
+export function sourceOf(c: Conversation, channel?: Channel): Source | undefined {
+  if (c.kind === "feedback") return c.kind
+  return c.channel_kind ?? channel?.kind
+}
+
+export function pageOf(c: Pick<Conversation, "page" | "feedback">) {
+  return c.page?.page_url ?? c.feedback?.page_url
+}
+
+export function hostOf(url: string) {
+  try {
+    return new URL(url).host
+  } catch {
+    return url
+  }
+}
+
+export function hostPath(url: string) {
+  try {
+    const u = new URL(url)
+    return u.host + (u.pathname === "/" ? "" : u.pathname)
+  } catch {
+    return url
+  }
+}
+
+export function placeOf(c: Conversation, channel?: Channel) {
+  const page = pageOf(c)
+  if (page) return hostPath(page)
+  return channel?.kind === "chat" || channel?.kind === "app" ? channel.name : undefined
+}
+
+export function isVisitor(name?: string, email?: string) {
+  return !name?.trim() && !email
+}
+
+export function useContactName() {
+  const { t } = useLingui()
+  return (c: Pick<Conversation, "page" | "feedback">, channel: Channel | undefined, name?: string, email?: string) => {
+    if (!isVisitor(name, email)) return name?.trim() || email || ""
+    const page = pageOf(c)
+    const where = page ? hostOf(page) : channel?.kind === "chat" ? channel.name : undefined
+    return where ? t`Visitor · ${where}` : t`Visitor`
+  }
+}

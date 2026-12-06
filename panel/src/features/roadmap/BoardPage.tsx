@@ -1,0 +1,128 @@
+import "@/features/roadmap/i18n"
+
+import { Trans, useLingui } from "@lingui/react/macro"
+import { MapIcon, PlusIcon } from "lucide-react"
+import { useState } from "react"
+
+import { PlaceTabs } from "@/app/PlaceTabs"
+import { Page } from "@/components/Page"
+import { Button } from "@/components/ui/button"
+import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import { PageList } from "@/features/public/PageList"
+import { usePageMenu } from "@/features/public/usePageMenu"
+import { usePublicPage } from "@/features/public/usePublicPage"
+import { BoardSettings } from "@/features/roadmap/BoardSettings"
+import { Columns } from "@/features/roadmap/Columns"
+import { CreateBoard } from "@/features/roadmap/CreateBoard"
+import { NewIdea } from "@/features/roadmap/NewIdea"
+import { useBoards, useUpdateBoard, type Board } from "@/features/roadmap/queries"
+import { Waiting } from "@/features/roadmap/Waiting"
+import { useAddress } from "@/hooks/use-address"
+import type { Inbox } from "@/lib/api"
+import { usePageActions } from "@/lib/pageActions"
+import { useSession } from "@/lib/session"
+
+function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactNode; notice?: React.ReactNode }) {
+  const { t } = useLingui()
+  const [writing, setWriting] = useState(false)
+  const label = t`New idea`
+  usePageActions({
+    title: t`Roadmap`,
+    actions: [{ id: "idea-new", label, keys: "c", run: () => setWriting(true) }],
+  })
+  const button = (
+    <Button title={`${label} (c)`} onClick={() => setWriting(true)}>
+      <PlusIcon data-icon="inline-start" />
+      {label}
+    </Button>
+  )
+  const some = boards.some((b) => Object.values(b.counts).some((n) => n > 0))
+  return (
+    <Page
+      title={t`Public pages`}
+      tabs={<PlaceTabs />}
+      actions={
+        <>
+          {some && button}
+          {menu}
+        </>
+      }
+    >
+      {notice}
+      <Waiting boards={boards} />
+      <Columns boards={boards} create={button} />
+      {writing && <NewIdea boards={boards} onClose={() => setWriting(false)} />}
+    </Page>
+  )
+}
+
+function OneBoard({ board }: { board: Board }) {
+  const { t } = useLingui()
+  const { set } = useAddress()
+  const { canManage } = useSession()
+  const menu = usePageMenu({
+    title: t`Roadmap`,
+    page: board,
+    save: useUpdateBoard(board.id),
+    extra: canManage ? [{ id: "board-settings", label: t`Settings`, run: () => set({ tab: "settings" }) }] : [],
+  })
+  return (
+    <Roadmap
+      boards={[board]}
+      menu={
+        <>
+          {menu.badge}
+          {menu.menu}
+        </>
+      }
+      notice={menu.rest}
+    />
+  )
+}
+
+function ManyBoards({ boards, missing }: { boards: Board[]; missing: Inbox[] }) {
+  const { t } = useLingui()
+  const [creating, setCreating] = useState(false)
+  return (
+    <>
+      <Roadmap
+        boards={boards}
+        menu={
+          missing.length > 0 && (
+            <ActionMenu
+              keys
+              groups={[[{ id: "board-create", label: t`Create board`, run: () => setCreating(true) }]]}
+            />
+          )
+        }
+      />
+      {creating && <CreateBoard inboxes={missing} onClose={() => setCreating(false)} />}
+    </>
+  )
+}
+
+export function BoardPage() {
+  const { t } = useLingui()
+  const { params, set } = useAddress()
+  const { canManage } = useSession()
+  const boards = useBoards()
+  const { pages, current, missing } = usePublicPage(boards.data)
+  if (current) {
+    if (params.get("tab") === "settings" && canManage)
+      return <BoardSettings key={current.id} board={current} onBack={() => set({ tab: "" })} />
+    return <OneBoard key={current.id} board={current} />
+  }
+  if (pages.length > 0) return <ManyBoards boards={pages} missing={missing} />
+  return (
+    <PageList
+      title={t`Roadmap`}
+      icon={<MapIcon />}
+      text={<Trans>Show what you plan, let customers vote, and tell them when it ships.</Trans>}
+      create={t`Create board`}
+      query={boards}
+      pages={pages}
+      missing={missing}
+      dialog={(inboxes, onClose) => <CreateBoard inboxes={inboxes} onClose={onClose} />}
+    />
+  )
+}

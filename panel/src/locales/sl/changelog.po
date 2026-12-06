@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 17:05+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: sl\n"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "A member who may publish changes the labels of a published post."
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All labels"
+msgstr "Vse oznake"
+
+#: src/features/changelog/Entries.tsx
+msgid "All languages"
+msgstr "Vsi jeziki"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Change"
+msgstr "Spremeni"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Change the time"
+msgstr "Spremeni čas"
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "Changelog created"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Changelog deleted"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Choose a picture"
+msgstr "Izberi sliko"
+
+#: src/features/changelog/Entries.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Create changelog"
+msgstr "Ustvari dnevnik sprememb"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Create draft broadcast"
+msgstr "Ustvari osnutek množičnega sporočila"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Create post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Date"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete"
+msgstr "Izbriši"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Delete changelog"
+msgstr "Izbriši dnevnik sprememb"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete the {name} translation?"
+msgstr "Izbrisati prevod {name}?"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete the selected posts ({n})?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this translation"
+msgstr "Izbriši ta prevod"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete translation"
+msgstr "Izbriši prevod"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Draft"
+msgstr "Osnutek"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "Osnutek oddan. Objavi ga lahko lastnik ali skrbnik."
+
+#: src/features/changelog/Entries.tsx
+msgid "Drafts"
+msgstr "Osnutki"
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Every translation is deleted. Broadcasts made from it stay."
+msgstr "Vsi prevodi se izbrišejo. Množična sporočila, narejena iz njega, ostanejo."
+
+#: src/features/changelog/text.tsx
+msgid "Fixed"
+msgstr "Popravljeno"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Goes public by itself on {at}."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Improved"
+msgstr "Izboljšano"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "It disappears from the public page, the feed and the widget. The drafts stay."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "It had no text in the main language."
+msgstr "Ni imel besedila v glavnem jeziku."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Its draft is deleted. The other languages stay."
+msgstr "Njegov osnutek se izbriše. Drugi jeziki ostanejo."
+
+#: src/features/changelog/Entries.tsx
+msgid "Label"
+msgstr "Oznaka"
+
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/LabelPicker.tsx
+#: src/features/changelog/NewEntry.tsx
+msgid "Labels"
+msgstr "Oznake"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Language"
+msgstr "Jezik"
+
+#: src/features/changelog/Entries.tsx
+msgid "Languages"
+msgstr "Jeziki"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Lists"
+msgstr "Seznami"
+
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Mail this to subscribers"
+msgstr "Pošlji naročnikom po e-pošti"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Mailed to subscribers"
+msgstr "Poslano naročnikom"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "New"
+msgstr "Novo"
+
+#: src/features/changelog/NewEntry.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "New post"
+msgstr "Nova objava"
+
+#: src/features/changelog/Entries.tsx
+msgid "No post matches."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Nothing told yet"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Picture"
+msgstr "Slika"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Post deleted"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Preview of the post"
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish"
+msgstr "Objavi"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Published"
+msgstr "Objavljena"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publishing on schedule failed."
+msgstr "Načrtovana objava ni uspela."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Remove"
+msgstr "Odstrani"
+
+#: src/features/changelog/Entries.tsx
+msgid "Review"
+msgstr "Preglej"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule"
+msgstr "Načrtuj"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule again"
+msgstr "Znova načrtuj"
+
+#: src/features/changelog/text.tsx
+msgid "Schedule failed"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule this post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Scheduled"
+msgstr "Načrtovano"
+
+#: src/features/changelog/Entries.tsx
+msgid "Search posts"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "See it on the page"
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Send through"
+msgstr "Pošlji prek"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Settings"
+msgstr "Nastavitve"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Status"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Submit draft"
+msgstr "Oddaj osnutek"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Subscribed: {subscribed}"
+msgstr "Naročniki: {subscribed}"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Subscribers"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Tell customers what is new, on a public page, in the widget and by mail."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it can no longer publish."
+msgstr "Ključ API, ki ga je načrtoval, ne sme več objavljati."
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it was revoked."
+msgstr "Ključ API, ki ga je načrtoval, je bil preklican."
+
+#: src/features/changelog/text.tsx
+msgid "The member who scheduled it may no longer publish."
+msgstr "Član, ki ga je načrtoval, morda ne sme več objavljati."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This changelog no longer exists."
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This post is scheduled. A member who may publish does it."
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "This product has no mailing list yet. Create one under Campaigns."
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Title"
+msgstr "Naslov"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Translation deleted"
+msgstr "Prevod izbrisan"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish"
+msgstr "Umakni"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublished"
+msgstr "Neobjavljena"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unschedule"
+msgstr "Prekliči načrtovanje"
+
+#: src/features/changelog/ChangelogSettings.tsx
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Updates"
+msgstr "Posodobitve"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Updates settings"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "What is new?"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
+msgstr ""

@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pl\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (kopia)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{used} z {limit}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "{who} zapisał(a) to {when}, po tym jak zacząłeś(-aś) edycję. Twoje zmiany są przechowywane na tym urządzeniu, dopóki nie wybierzesz."
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "Przycisk potrzebuje linku."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "Wyraźny nagłówek"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "Projekt może mieć najwyżej 200 bloków."
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "Projekt może mieć jeden blok wiadomości."
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "Pole bez wartości zastępczej może zostawić lukę, jak „Cześć ,”."
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "Grupa bloków na własnym tle"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "Język jest podany dwa razy albo język zapasowy nie należy do języków projektu."
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "Link wyglądający jak przycisk"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "Pole scalania nie ma wartości zastępczej, więc może być puste dla niektórych osób."
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "Pole scalania w tym projekcie nie ma wartości zastępczej i jest puste dla tej osoby."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "Nowsza wersja Yuva stworzyła ten projekt. Możesz go tu obejrzeć, ale nie zmienić."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "Cienka linia między częściami"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "Tytuł w trzech rozmiarach"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "Zostało tłumaczenie bloku, który nie ma już tekstu."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "Wersja jest zachowywana najwyżej co dziesięć minut podczas edycji, gdy zapisujesz ręcznie, gdy przywracasz jedną i gdy czyjś zapis wygrywa konflikt. Najnowszych 50 zostaje."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "Dodaj język"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "Dodaj link"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "Najpierw dodaj blok wiadomości: wskazuje, gdzie trafia tekst napisany przez członka."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "Dodaj własne linie nad wymaganą stopką"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "Dodawane do każdej wiadomości: Twoja nazwa prawna i adres pocztowy, dlaczego osoba dostaje wiadomość oraz linki rezygnacji i preferencji."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "Adres"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "Wyrównanie"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "Pokazywany też wtedy, gdy aplikacja pocztowa blokuje obrazy."
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "Wgrany obraz, z linkiem, jeśli chcesz"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "Animowane GIF-y mogą mieć najwyżej 1200 pikseli szerokości."
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "Ogłoszenie"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "Zastosuj"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "Archiwizuj"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "Zarchiwizować zaznaczone projekty ({n})?"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "Zarchiwizować ten projekt?"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "Zarchiwizowane"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "Jak w bazowym"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "Klucz atrybutu"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "Automatycznie"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "Wróć do projektów"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "Tło"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "Bazowy"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "Język bazowy"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "Bloki"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "Bloki i warstwy"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "Pogrubienie"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "Dół"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "Marka"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "Przeglądaj galerię"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "Zbuduj to sam z bloków"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "Lista punktowana"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "Przycisk"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "Kolor przycisku"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "Tekst przycisku"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "Przyciski"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "Do środka"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "Zmieniono gdzie indziej"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "Sprawdź"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "Sprawdzenia"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "Wybierz obraz"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "Wyczyść formatowanie"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "Zamknij"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "Kod"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "Kolor"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "Kolory"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "Kolumna {n} · {width}%"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "Kolumny"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "Atrybut kontaktu"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "Kontakty, które by ją dostały, dostaną zamiast tego język zapasowy."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "Tło treści"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "Kopia utworzona"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "Promień rogów"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "Twórz i edytuj"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "Bieżąca"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "Ciemny"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "Tryb ciemny"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "Dekoracyjny"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "Domyślny"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "Domyślny odstęp"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "Usuń"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "Usuń {name}"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "Usuń mimo to"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "Usuń blok"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "Usunąć zaznaczone obrazy ({n})?"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "Usunąć ten obraz?"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "Opisz obraz albo oznacz go jako dekoracyjny."
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "Opisz ten obraz dla osób, które go nie widzą, albo oznacz go jako dekoracyjny."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "Opis dla czytników ekranu"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "Projekt"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "Projekt zarchiwizowany"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "Nazwa projektu"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "Projekt przywrócony"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "Ustawienia projektu"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "Projektant"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "Projekty"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "Komputer"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "Zestawienie"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "Kierunek"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "Separator"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "Gotowe"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "Pobierz JSON"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "Pobierz moją wersję jako JSON"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "Przeciągnij {kind}"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "Przeciągnij tu blok albo wybierz jeden z listy."
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "Upuść bloki tutaj"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "Powiel"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "Adres e-mail"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "Projekty e-maili"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "Łatwe do czytania: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "Edytuj"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "Pusty"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "Pusta strona"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "Pusta przestrzeń między blokami"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "Koniec"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "angielski"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "Zdarzenie"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "Każdy rodzaj"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "Każdy produkt"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "Wszędzie"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "Język zapasowy"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "Imię"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "Napraw"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "Czcionki, które ludzie już mają na urządzeniach; wiadomości nie wczytują czcionek internetowych."
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "Tekst stopki"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "Dla kontaktów bez języka lub których język nie ma wersji."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "Dla ciemnych logo na przezroczystym tle."
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "Imię i nazwisko"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "Pełna szerokość"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "Geometryczna"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "niemiecki"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "Gmail obcina wiadomości przy około 102 KB HTML, ukrywając link rezygnacji."
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "Trudne do czytania: {value}:1, dąż do 4,5:1"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "Ma problemy"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "Ma ostrzeżenia"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "Nagłówek"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "Czcionka nagłówka"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "Wysokość"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "Ukryty na telefonach"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "Ukryty na szerokich ekranach"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "Humanistyczna"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "Kolor ikony"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "Ikony"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "Obraz"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "Obrazy"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "Obrazy mogą mieć najwyżej 10 MB."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "Skrzynka"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "Nazwa skrzynki"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "Wstaw"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "Nic nie dodaje do wiadomości, więc czytniki ekranu go pomijają."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "Znika z listy projektów. Jego wersje zostają. Szkice, które go używają, nadal są wysyłane, a projekt można przywrócić z archiwum."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "Zapisano go {when} w innej karcie lub przez kogoś innego, po tym jak zacząłeś(-aś) edycję. Twoje zmiany są przechowywane na tym urządzeniu, dopóki nie wybierzesz."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "Kursywa"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "Jego adres natychmiast przestaje działać."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "Jego obrazy są kopiowane do obrazów Twojego obszaru roboczego. Potem możesz zmienić wszystko."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "Jego dane nadawcy wypełniają wymaganą stopkę."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "Zachowaj moją"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "Zachowano z konfliktu"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "Rodzaj"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "Ustawienia języków"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "Języki"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "Duży"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "Warstwy"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "Układ"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "Układ jest wspólny dla wszystkich języków. Przełącz na {language}, aby go zmienić."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "Lewo"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "Lewy panel"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "Od lewej do prawej"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "Jasny"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "Jasna płyta w trybie ciemnym"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "Linie"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "Link"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "Adres linku"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "Linki"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "Linki zaczynają się od https://, http://, mailto: lub tel:."
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "Linki do Twoich profili"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "Nazwa listy"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "Wczytaj ich"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "Wczytywanie obrazu…"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "Poczta"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "Aplikacje pocztowe w trybie ciemnym dostają ciemniejsze kolory zrobione z Twoich, z tekstem łatwym do czytania. Ustaw dowolny z nich samodzielnie."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "Utwórz kopię"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "Zrób je wszystkie z jasnych kolorów"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "Średni"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "Członkowie, którzy widzą tę skrzynkę, mogą wysyłać odpowiedzi i nowe e-maile w tym projekcie."
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "Pole scalania"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "Pola scalania mogą być tylko w części linku po znaku zapytania."
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "Wiadomość"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "Monospace"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "Nazwa"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "Podaj język bazowy, zanim dodasz inne języki."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "Sieć"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "Nowy projekt"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "Żaden projekt nie pasuje."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "Brak projektów"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "Brak obrazów. Wgraj pierwszy."
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "Nie znaleziono problemów."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "Brak wersji. Jedna jest zachowywana po dziesięciu minutach edycji."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "Niezapisane: popraw zaznaczone bloki"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "Niezapisane. Spróbuj ponownie"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "Nieprzetłumaczone"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "Nieprzetłumaczone: widać oryginał, dopóki nie napiszesz tego tekstu."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "Liczba kolumn"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "Lista numerowana"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "Oferuj w rozmowach"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "Offline, zachowane na tym urządzeniu"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "Offline. Twoje zmiany są przechowywane na tym urządzeniu i zapisane po Twoim powrocie."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "Wdrożenie"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "Jeden projekt z wersją dla każdego języka. Pierwszy wybrany jest bazowy."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "Jeden pod drugim na wąskich ekranach."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "Oryginał ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "Właściciele i administratorzy tworzą projekty e-maili i wysyłają wysyłki masowe."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "Tło strony"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "Akapity, listy i linki"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "Telefony"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "Wybierz kolor"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "Wybierz obraz z biblioteki."
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "PNG, JPEG, GIF lub WebP do 10 MB. Wgrywane obrazy są tworzone o szerokości najwyżej 1200 pikseli i tracą dane o lokalizacji i aparacie. Pliki SVG są niedozwolone."
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "Link preferencji"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "Podgląd"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "Podgląd {title}"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "Tekst podglądu"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "Tekst podglądu ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "Produkt"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "Czytaj dalej"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "Ponów"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "Usuń {language}"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "Usunąć {language} i jego teksty?"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "Usuń link"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "Zamień"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "Przywróć"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "Przywrócono"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "Przywrócenie zapisuje tę wersję jako najnowszą. Możesz to cofnąć."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "Prawo"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "Od prawej do lewej"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "Od prawej do lewej dla arabskiego, hebrajskiego i perskiego."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "Jak tekst"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "Zapisz moją jako kopię"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "Zapisz teraz i zachowaj wersję"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "Zapisz swoją wersję nad ich wersją. Ich wersja jest zachowana w Wersjach jako „Zachowano z konfliktu”."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "Zapisano"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "Zapisano ręcznie"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "Zapisano podczas edycji"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "Zapisano, z zachowaną wersją"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "Zapisywanie…"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "Zaplanowano do wysłania"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "Szukaj projektów"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "Tekst drugorzędny"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "Sekcja"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "Zaznacz: {name}"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "Wysłano jako test"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "Szeryfowa"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "Kształt"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "Pokaż"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "Pokaż zarchiwizowane"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "Pokaż jako"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "Pokaż ciemne kolory"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "Pokaż na"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "Pokaż ich wersję. Cofnij przywraca Twoją."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "Pokazywany po temacie w większości skrzynek. Wysyłka masowa może ustawić własny."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "Widoczny po temacie w większości skrzynek. Puste oznacza tekst języka bazowego."
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "Rozmiar"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "Mały"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "Linki społecznościowe"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "Niektóre aplikacje pocztowe i tak pokazują każdy blok."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "Trochę tekstu do tej kolumny."
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "Część tekstu jest trudna do odczytania na swoim tle, w jasnych lub ciemnych kolorach. Dąż do 4,5:1."
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "Coś wymaganego jest puste."
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "Odstęp"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "Odstęp między"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "Układaj w stos na telefonach"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "Zacznij"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "Zacznij od pustej wiadomości z prostymi kolorami."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "Przekreślenie"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "System"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "Najpierw usuń go z tych projektów albo je zarchiwizuj:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "Język szablonu"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "Tekst"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "Kolor tekstu"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "Czcionka tekstu"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "Formatowanie tekstu"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "Tekst po angielsku"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "Szerokości kolumn muszą sumować się do 100."
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "Skrzynka nie ma nazwy prawnej ani adresu pocztowego do stopki. Dodaj je w ustawieniach skrzynki przed wysłaniem."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "Dane nadawcy skrzynki wypełniają stopkę, którą dostaje każda wiadomość."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "Język, w którym napisano bloki. Układ, obrazy i linki pochodzą z niego."
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "Wiadomość jest pusta. Dodaj blok, aby zacząć."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "Wiadomość ma ponad 102 KB, więc Gmail ją obetnie i ukryje link rezygnacji. Usuń kilka bloków."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "Wiadomość ma ponad 90 KB. Gmail obcina wiadomości przy około 102 KB."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "Tutaj pojawia się napisana przez Ciebie wiadomość"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "Nowa wersja zaczyna się od tekstów języka bazowego. Układ, obrazy i linki pozostają wspólne; tłumaczysz tylko teksty."
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "Obowiązkowa stopka tej wersji jest po angielsku: Yuva nie ma tekstów stopki w tym języku."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "Tu trafia tekst napisany przez członka, a za nim karty artykułów pomocy i podpis. Jeden na projekt, nigdy w kolumnach."
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "Tekst ma formatowanie, którego e-maile nie mogą zachować. Wyczyść jego formatowanie i spróbuj ponownie."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "Szerokości sumują się do {sum}, a nie 100."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "Obrazy obszaru roboczego zajmują całe miejsce, na jakie pozwala ten serwer. Usuń obrazy, których już nie używasz."
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "Ich adresy przestaną działać natychmiast."
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "Jest tu zbyt wiele elementów."
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "Nie ma pola scalania o nazwie {field}."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "Te linie są nad stopką, którą dostaje każda wiadomość: nazwa prawna i adres pocztowy skrzynki, dlaczego osoba dostaje wiadomość oraz linki rezygnacji i preferencji. Ustaw dane nadawcy w ustawieniach skrzynki."
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "Znikną z listy projektów. Ich wersje zostaną zachowane. Szkice, które z nich korzystają, nadal się wyślą, a projekty możesz przywrócić z archiwum."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "Grubość"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "Ten blok nie może być wewnątrz tego."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "Ten blok nie ma tekstu do przetłumaczenia."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "Ten projekt zmienił się gdzie indziej"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "Ten projekt nie ma bloku wiadomości."
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "Ten projekt używa pola scalania, którego nie ma w e-mailu z rozmowy (nazwa listy albo linki do wypisania się i preferencji)."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "Ten typ pliku jest niedozwolony. Użyj PNG, JPEG, GIF lub WebP; pliki SVG mogą zawierać skrypty, więc są odrzucane."
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "Ten blok obrazu nie ma jeszcze obrazu."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "Ten obraz jest używany"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "Ten obraz jest za duży. Użyj obrazu poniżej 40 megapikseli i 8000 pikseli na bok oraz najwyżej 4000 pikseli wysokości, gdy ma 1200 szerokości."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "Ten obraz wyszedł w wysyłce masowej. Jeśli go usuniesz, osoby, które otworzą tę wiadomość, zobaczą uszkodzony obraz."
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "To jest za długie."
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "Ten serwer nie ma szablonu „{slug}”. Może potrzebować nowszej Yuva."
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "Ten tekst nie jest jeszcze przetłumaczony, więc widać tekst języka bazowego."
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "Ten tekst używa pola scalania, które nie istnieje."
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "To używa obrazu lub linku należącego do innego obszaru roboczego."
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "Ta wartość jest nieprawidłowa."
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "Ta wersja dostaje ją po angielsku: Yuva nie ma tekstów stopki w tym języku."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "Trzy"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "Najlepsze"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "turecki"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "Dwie"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "Dwa bloki mają to samo ID."
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "Dwie lub trzy kolumny, które układają się w stos na telefonach"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "Typ"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "Podkreślenie"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "Cofnij"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "Link do rezygnacji"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "Projekt bez nazwy"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "Aktualizowanie…"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "Wgraj obrazy albo upuść je tutaj"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "Wgrywanie…"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "Użyj „{title}”"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "Użyj domyślnego"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "Wersja przywrócona"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "Wersje"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "Widok"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "Witryna"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "Gdy jest puste, napisz"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "Gdzie trafia tekst wiadomości z rozmowy"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "Cały obszar roboczy"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "Szerokie ekrany"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "Szerokość"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "Szerokości w procentach"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "Napisz nagłówek"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "Napisz coś"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "Napisz tłumaczenie"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "Napisz, co chcesz powiedzieć czytelnikom."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "Kierunek pisma"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "Możesz odpowiedzieć na tę wiadomość; każdą odpowiedź czyta człowiek."
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "Twoje własne linie nad wymaganą stopką"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "Twoja wersja staje się nowym projektem; ten zachowuje ich wersję."

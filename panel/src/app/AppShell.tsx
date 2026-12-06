@@ -1,0 +1,94 @@
+import { lazy, Suspense, useEffect, useState } from "react"
+import { Outlet, useLocation, useNavigate } from "react-router"
+
+import { AppHeader } from "@/app/AppHeader"
+import { ConnectionBanner } from "@/app/ConnectionBanner"
+import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
+import { SidebarProvider } from "@/components/ui/sidebar"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { useInboxLink } from "@/features/inbox/address"
+import { useCounts } from "@/features/inbox/queries"
+import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useProduct } from "@/lib/products"
+import { useRegisterPushOnStart } from "@/lib/push"
+import { useRealtime } from "@/lib/realtime"
+import { useSession } from "@/lib/session"
+import { SHORTCUTS } from "@/lib/shortcuts"
+import { cn } from "@/lib/utils"
+
+const CommandMenu = lazy(() => import("@/app/CommandMenu").then((m) => ({ default: m.CommandMenu })))
+const ShortcutSheet = lazy(() => import("@/app/ShortcutSheet").then((m) => ({ default: m.ShortcutSheet })))
+const RequiredFieldsHost = lazy(() =>
+  import("@/features/fields/RequiredFieldsHost").then((m) => ({ default: m.RequiredFieldsHost }))
+)
+
+function Title() {
+  const n = useCounts(undefined, null).data?.all ?? 0
+  useEffect(() => {
+    document.title = n ? `(${n}) Yuva` : "Yuva"
+  }, [n])
+  return null
+}
+
+export function AppShell() {
+  const { workspaceId, membership } = useSession()
+  const navigate = useNavigate()
+  const product = useProduct().id
+  const places = usePlaces()
+  const others = useWorkspacePages()
+  const inboxLink = useInboxLink()
+  const path = useLocation().pathname
+  const inInbox = /^\/inbox(\/|$)/.test(path)
+  const pane = inInbox || /^\/broadcasts\/designs\/[^/]+$/.test(path)
+  const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
+  useRealtime(workspaceId, membership.member_id)
+  useRegisterPushOnStart()
+
+  const pages = [...places.flatMap((p) => p.pages), ...others]
+  useHotkeys({
+    [SHORTCUTS.help]: () => setLayer("keys"),
+    ...(inInbox ? {} : { [SHORTCUTS.search]: () => setLayer("commands") }),
+    [SHORTCUTS.mail]: () => navigate(inboxLink({ kind: "mail" })),
+    [SHORTCUTS.feedback]: () => navigate(inboxLink({ kind: "feedback" })),
+    [SHORTCUTS.mentions]: () => navigate(inboxLink({ view: "mentions" })),
+    [SHORTCUTS.assistants]: () => navigate(inboxLink({ view: "suggested" })),
+    ...Object.fromEntries(
+      pages.flatMap((p) => (p.keys ? [[p.keys, () => navigate(scoped(p.to, product))] as const] : []))
+    ),
+  })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return
+      const key = e.key.toLowerCase()
+      if (key === "k") {
+        e.preventDefault()
+        setLayer((l) => (l === "commands" ? null : "commands"))
+      } else if (key === ",") {
+        e.preventDefault()
+        navigate("/settings")
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [navigate])
+
+  return (
+    <TooltipProvider>
+      <Title />
+      <SidebarProvider defaultOpen={false} className={cn("flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}>
+        <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
+        <main className={cn("flex min-w-0 flex-1 flex-col bg-background", pane && "min-h-0 overflow-hidden")}>
+          <ConnectionBanner />
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
+        </main>
+      </SidebarProvider>
+      <Suspense fallback={null}>
+        {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}
+        {layer === "keys" && <ShortcutSheet onClose={() => setLayer(null)} />}
+        <RequiredFieldsHost />
+      </Suspense>
+    </TooltipProvider>
+  )
+}

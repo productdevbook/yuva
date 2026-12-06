@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pt-PT\n"
+
+#: src/features/analytics/text.ts
+msgid "(not set)"
+msgstr "(não definido)"
+
+#. placeholder {0}: e.rows
+#: src/features/analytics/settings/Exports.tsx
+msgid "{0, plural, one {# row} other {# rows}}"
+msgstr "{0, plural, one {# linha} other {# linhas}}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{agreed} consented, across visits and days"
+msgstr ""
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
+msgstr "{count, plural, one {{site} enviou # visita, e nenhuma nos 28 dias anteriores.} other {{site} enviou # visitas, e nenhuma nos 28 dias anteriores.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {# conversation per 1,000 views, against {usual} in the 28 days before.} other {# conversations per 1,000 views, against {usual} in the 28 days before.}}"
+msgstr "{count, plural, one {# conversa por 1.000 visualizações, contra {usual} nos 28 dias anteriores.} other {# conversas por 1.000 visualizações, contra {usual} nos 28 dias anteriores.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {Goal “{goal}” had # conversion, against {usual} a day on average in the week before.} other {Goal “{goal}” had # conversions, against {usual} a day on average in the week before.}}"
+msgstr "{count, plural, one {A meta “{goal}” teve # conversão, contra {usual} por dia em média na semana anterior.} other {A meta “{goal}” teve # conversões, contra {usual} por dia em média na semana anterior.}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{count} in this range, none in the compared days."
+msgstr "{count} neste período, nenhum nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {count}, none in the compared days."
+msgstr "{dim} {value}: {count}, nenhum nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} fell {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} caiu {change}, {now} contra {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} rose {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} subiu {change}, {now} contra {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {metric} {now}, none in the compared days."
+msgstr "{dim} {value}: {metric} {now}, nenhum nos dias comparados."
+
+#: src/features/analytics/Notes.tsx
+msgid "{kind}: {found}"
+msgstr "{kind}: {found}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{lost} left ({lostPart})"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} fell {change}: {now}, against {before} in the compared days."
+msgstr "{metric} caiu {change}: {now}, contra {before} nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} rose {change}: {now}, against {before} in the compared days."
+msgstr "{metric} subiu {change}: {now}, contra {before} nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric}: {now}, none in the compared days."
+msgstr "{metric}: {now}, nenhum nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversation} other {# conversations}}"
+msgstr "{n, plural, one {# conversa} other {# conversas}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversion} other {# conversions}}"
+msgstr "{n, plural, one {# conversão} other {# conversões}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# discussion} other {# discussions}}"
+msgstr "{n, plural, one {# discussão} other {# discussões}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# event} other {# events}}"
+msgstr "{n, plural, one {# evento} other {# eventos}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# view} other {# views}}"
+msgstr "{n, plural, one {# visualização} other {# visualizações}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visit} other {# visits}}"
+msgstr "{n, plural, one {# visita} other {# visitas}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visitor} other {# visitors}}"
+msgstr "{n, plural, one {# visitante} other {# visitantes}}"
+
+#: src/features/analytics/Revenue.tsx
+msgid "{n} payments, {avg} on average"
+msgstr "{n} pagamentos, {avg} em média"
+
+#: src/features/analytics/Overview.tsx
+msgid "{n} visitors in the last 30 minutes"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
+msgstr "{name} não é uma das plataformas desta propriedade, então o servidor recusa os eventos do app. Um proprietário ou administrador pode ativá-la."
+
+#: src/features/analytics/Overview.tsx
+msgid "{part} of visitors"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
+msgstr "{rate, plural, one {{dim} {value}: # conversa por 1.000 visualizações, contra {site} em todas as páginas.} other {{dim} {value}: # conversas por 1.000 visualizações, contra {site} em todas as páginas.}}"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "{used} of {limit} analytics events used this month. Events over the limit are dropped until the month ends."
+msgstr "{used} de {limit} eventos de analytics usados neste mês. Eventos acima do limite são descartados até o fim do mês."
+
+#: src/features/analytics/settings/General.tsx
+msgid "A change applies to new events. Days already counted keep their zone."
+msgstr "Uma alteração vale para novos eventos. Dias já contados mantêm o fuso."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A changed goal is counted again over the days the detailed records are kept."
+msgstr "Uma meta alterada é contada de novo nos dias em que os registos detalhados são mantidos."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel follows each visit step by step, so it covers at most 90 days at once, or 31 days for a property with more than 10 million events a month. Pick a shorter range."
+msgstr "Um funil acompanha cada visita etapa por etapa, então cobre no máximo 90 dias de uma vez, ou 31 dias para uma propriedade com mais de 10 milhões de eventos por mês. Escolha um período menor."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel is made of two to eight goals in a row. Make at least two goals first."
+msgstr "Um funil é feito de duas a oito metas em sequência. Crie antes pelo menos duas metas."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are kept since {day}. Earlier days only have totals, so they cannot show a funnel."
+msgstr "Um funil precisa das etapas de cada visita, que são mantidas desde {day}. Os dias anteriores só têm totais, então não podem mostrar um funil."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are no longer kept for this range."
+msgstr "Um funil precisa das etapas de cada visita, que não são mais mantidas para este período."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel shows how many visitors go from one goal to the next within a visit, and where they leave."
+msgstr "Um funil mostra quantos visitantes passam de uma meta para a seguinte dentro de uma visita, e onde saem."
+
+#: src/features/analytics/Goals.tsx
+msgid "A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they bring."
+msgstr "Uma meta conta os visitantes que veem uma página, enviam um evento ou rolam o bastante, e a receita que trazem."
+
+#: src/features/analytics/alertText.ts
+msgid "A goal’s conversions yesterday were at most half its daily average of the week before."
+msgstr "As conversões de uma meta ontem foram no máximo metade da média diária da semana anterior."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "A link shows only its views of this property, read-only, without filters or segments. Revoking or deleting it stops it at once."
+msgstr "Um link mostra só as visualizações dele desta propriedade, somente leitura, sem filtros nem segmentos. Revogá-lo ou excluí-lo o interrompe na hora."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A new goal also counts the days the detailed records are kept, not only from today."
+msgstr "Uma meta nova também conta os dias em que os registos detalhados são mantidos, não só a partir de hoje."
+
+#: src/features/analytics/Notes.tsx
+msgid "A new key was made"
+msgstr "Uma nova chave foi criada"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A new password signs out everyone who unlocked the link."
+msgstr "Uma nova palavra-passe desconecta todos que desbloquearam o link."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A path. * stands for one part of it, ** for any number of them."
+msgstr "Um caminho. * representa uma parte dele, ** qualquer quantidade."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A prop name has at most 300 characters and does not start with $ or yuva_."
+msgstr "Um nome de prop tem no máximo 300 caracteres e não começa com $ nem yuva_."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A property can have at most 50 share links. Delete one first."
+msgstr "Uma propriedade pode ter no máximo 50 links de partilha. Elimine um primeiro."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "A range can be at most 400 days long. Pick a shorter one."
+msgstr "Um período pode ter no máximo 400 dias. Escolha um menor."
+
+#: src/features/analytics/alertText.ts
+msgid "A site sent 10 or more visits yesterday and none in the 28 days before."
+msgstr "Um site enviou 10 ou mais visitas ontem e nenhuma nos 28 dias anteriores."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
+msgstr "As visualizações de página ou ecrã de um visitante sem intervalo de 30 minutos, dentro de um dia."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page views without a gap of 30 minutes, within one day."
+msgstr "As visualizações de página de um visitante sem intervalo de 30 minutos, dentro de um dia."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's screen views without a gap of 30 minutes, within one day. Each launch of the app starts a new visit."
+msgstr "As visualizações de ecrã de um visitante sem intervalo de 30 minutos, dentro de um dia. Cada abertura do app inicia uma nova visita."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "A year earlier"
+msgstr ""
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Actions for {name}"
+msgstr ""
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Add a note to the chart"
+msgstr "Adicionar uma nota ao gráfico"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Add a rule"
+msgstr "Adicionar uma regra"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Add a step"
+msgstr "Adicionar uma etapa"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Add a website"
+msgstr "Adicionar um site"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Add a website or app"
+msgstr "Adicionar um site ou uma app"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Add and install"
+msgstr "Adicionar e instalar"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Add note"
+msgstr "Adicionar nota"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add the YuvaAnalytics library of the Yuva package and configure it once at launch. .yuvaScreen counts a SwiftUI screen; in UIKit, call YuvaAnalytics.screen when a screen appears. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Adicione a biblioteca YuvaAnalytics do pacote do Yuva e configure-a uma vez na inicialização. .yuvaScreen conta uma ecrã SwiftUI; no UIKit, chame YuvaAnalytics.screen quando uma ecrã aparecer. Sem ligação, os eventos esperam no dispositivo por até 72 horas e chegam com o horário próprio."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add yuva-analytics from JitPack and configure it once in Application.onCreate. TrackScreen counts a Compose screen. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Adicione yuva-analytics pelo JitPack e configure-o uma vez em Application.onCreate. TrackScreen conta uma ecrã Compose. Sem ligação, os eventos esperam no dispositivo por até 72 horas e chegam com o horário próprio."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Addresses not counted"
+msgstr "Endereços não contados"
+
+#: src/features/analytics/Questions.tsx
+msgid "Agents of the inbox can then see this property’s numbers too."
+msgstr "Os agentes da caixa poderão ver também os números desta propriedade."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Agents of this inbox can see the numbers."
+msgstr "Os agentes desta caixa podem ver os números."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Agents of this product can see the numbers."
+msgstr "Os agentes deste produto podem ver os números."
+
+#: src/features/analytics/text.ts
+msgid "AI assistants"
+msgstr "Assistentes de IA"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Alerts and reports"
+msgstr "Alertas e relatórios"
+
+#: src/features/analytics/Box.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/analytics/Events.tsx
+msgid "All events"
+msgstr "Todos os eventos"
+
+#: src/features/analytics/Funnels.tsx
+msgid "All funnels"
+msgstr ""
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "All goals"
+msgstr "Todas as metas"
+
+#: src/features/analytics/Questions.tsx
+msgid "An owner or admin can link one in the property’s settings."
+msgstr "Um proprietário ou administrador pode vincular uma nas configurações da propriedade."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Android app"
+msgstr "App Android"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Anyone with the link sees the views you pick, read-only, without signing in."
+msgstr "Qualquer pessoa com o link vê as visualizações que você escolher, somente leitura, sem iniciar sessão."
+
+#: src/features/analytics/text.ts
+msgid "App"
+msgstr "App"
+
+#: src/features/analytics/text.ts
+msgid "App version"
+msgstr "Versão do app"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Apps send without a domain, so only the platforms turned on here are counted. Events from your backend need no platform."
+msgstr "Os apps enviam sem domínio, então só as plataformas ativadas aqui são contadas. Eventos do seu backend não precisam de plataforma."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Ask for a password"
+msgstr "Pedir uma palavra-passe"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "At least 8 characters"
+msgstr "Pelo menos 8 caracteres"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "At most 10 props can be tracked."
+msgstr "No máximo 10 props podem ser rastreadas."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Audience"
+msgstr "Público"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Available until {expires}"
+msgstr "Disponível até {expires}"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Bots"
+msgstr "Bots"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Bots, rate limits, excluded addresses and paths, the monthly limit or a busy server."
+msgstr "Bots, limites de taxa, endereços e caminhos excluídos, o limite mensal ou um servidor ocupado."
+
+#: src/features/analytics/text.ts
+msgid "Bounce rate"
+msgstr "Taxa de rejeição"
+
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/GoalDetail.tsx
+msgid "Breakdown"
+msgstr "Detalhamento"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Broken down by"
+msgstr "Detalhado por"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Broken events, such as a screen address that does not start with app://, a reserved name or too many props."
+msgstr "Eventos quebrados, como um endereço de ecrã que não começa com app://, um nome reservado ou props demais."
+
+#: src/features/analytics/text.ts
+msgid "Browser"
+msgstr "Navegador"
+
+#: src/features/analytics/text.ts
+msgid "Browser version"
+msgstr "Versão do navegador"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Call it once in the browser. During server rendering it does nothing."
+msgstr "Chame-o uma vez no navegador. Durante a renderização no servidor, não faz nada."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Change the filters"
+msgstr ""
+
+#: src/features/analytics/Notes.tsx
+msgid "Change this note"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "Channel"
+msgstr "Canal"
+
+#: src/features/analytics/text.ts
+msgid "Chat opened"
+msgstr "Chat aberto"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Children"
+msgstr "Crianças"
+
+#: src/features/analytics/Questions.tsx
+msgid "Choose an inbox"
+msgstr "Escolha uma caixa"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Choose children for a site made for children."
+msgstr "Escolha Crianças para um site feito para crianças."
+
+#: src/features/analytics/text.ts
+msgid "City"
+msgstr "Cidade"
+
+#: src/features/analytics/Filters.tsx
+msgid "Clear"
+msgstr "Limpar"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts by"
+msgstr "Coortes por"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts fill once visitors agree to a persistent id and come back. The numbers are rebuilt every hour."
+msgstr "As coortes se preenchem quando visitantes aceitam um identificador persistente e voltam. Os números são refeitos a cada hora."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Collection"
+msgstr "Coleta"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with the days"
+msgstr "Comparar com os dias"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Compared days"
+msgstr "Dias comparados"
+
+#: src/features/analytics/text.ts
+msgid "Completions"
+msgstr "Conclusões"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consent features"
+msgstr "Funcionalidades de consentimento"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Consent mode"
+msgstr "Modo de consentimento"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id, and signed-in users are linked to their contact."
+msgstr "Visitantes que consentiram mantêm um identificador persistente, e utilizadores ligados são vinculados ao contacto."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id."
+msgstr "Visitantes que consentiram mantêm um identificador persistente."
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Retention.tsx
+msgid "Consented visitors only"
+msgstr "Só visitantes que consentiram"
+
+#: src/features/analytics/text.ts
+msgid "contains"
+msgstr "contém"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Content blockers often stop scripts from other domains. Serving the script and its endpoint from your own site keeps those visitors counted. The Yuva server has to trust your proxy’s forwarded address; otherwise all visitors look like one."
+msgstr "Bloqueadores de conteúdo costumam barrar scripts de outros domínios. Servir o script e o endpoint dele pelo seu próprio site mantém esses visitantes contados. O servidor do Yuva precisa confiar no endereço encaminhado pelo seu proxy; senão todos os visitantes parecem um só."
+
+#: src/features/analytics/text.ts
+msgid "Conversations"
+msgstr "Conversas"
+
+#: src/features/analytics/text.ts
+msgid "Conversations per 1,000 views of the page."
+msgstr "Conversas por 1.000 visualizações da página."
+
+#: src/features/analytics/alertText.ts
+msgid "Conversations per 1,000 views yesterday were at least twice the rate of the 28 days before."
+msgstr "As conversas por 1.000 visualizações ontem foram pelo menos o dobro da taxa dos 28 dias anteriores."
+
+#: src/features/analytics/text.ts
+msgid "Conversations started on the page, from the chat of the linked inbox."
+msgstr "Conversas iniciadas na página, pelo chat da caixa vinculada."
+
+#: src/features/analytics/Questions.tsx
+msgid "Conversations, feedback, ratings and discussions of the linked inbox show here next to each page’s views. They are counted per page and day; no visitor is ever matched to a contact."
+msgstr "Conversas, feedbacks, avaliações e discussões da caixa vinculada aparecem aqui ao lado das visualizações de cada página. São contados por página e dia; nenhum visitante é associado a um contacto."
+
+#: src/features/analytics/text.ts
+msgid "Conversion rate"
+msgstr "Taxa de conversão"
+
+#: src/features/analytics/text.ts
+msgid "Conversions"
+msgstr "Conversões"
+
+#: src/features/analytics/text.ts
+msgid "Conversions per 100 visitors."
+msgstr "Conversões por 100 visitantes."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
+msgstr "Copie agora; ele não é mostrado de novo. Links perdidos só podem ser revogados e refeitos."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Count my visits again"
+msgstr "Contar minhas visitas de novo"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count visitors, pages, sources, places and devices without cookies and without storing IP addresses."
+msgstr "Conte visitantes, páginas, origens, locais e dispositivos sem cookies e sem armazenar endereços IP."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count your website’s visitors"
+msgstr "Conte os visitantes do seu site"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Counted"
+msgstr "Contado"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Counted as"
+msgstr "Contado como"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Countries"
+msgstr "Países"
+
+#: src/features/analytics/text.ts
+msgid "Country"
+msgstr "País"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Counts every visitor without asking: nothing is stored on the device and no IP address is kept."
+msgstr "Conta todo visitante sem perguntar: nada é guardado no dispositivo e nenhum endereço IP é mantido."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Counts the visitors who reached each step after the ones before it, within one visit on one day. Numbers are at most ten minutes old."
+msgstr "Conta os visitantes que chegaram a cada etapa depois das anteriores, dentro de uma visita em um dia. Os números têm no máximo dez minutos."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Currency"
+msgstr "Moeda"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Current view"
+msgstr "Visualização atual"
+
+#: src/features/analytics/text.ts
+msgid "Custom and built-in events."
+msgstr "Eventos personalizados e embutidos."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Custom range…"
+msgstr "Período personalizado…"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Data"
+msgstr "Dados"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "data-outbound counts clicks on links to other sites, data-files downloads of documents and archives, and data-chat each time a visitor opens the chat. track() sends your own events with up to 30 props; e-mail addresses in props are dropped. Make goals from events in the Goals view."
+msgstr "data-outbound conta cliques em links para outros sites, data-files downloads de documentos e ficheiros, e data-chat cada vez que um visitante abre o chat. track() envia seus próprios eventos com até 30 props; endereços de e-mail em props são descartados. Crie metas a partir de eventos na visualização Metas."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Day"
+msgstr "Dia"
+
+#: src/features/analytics/Retention.tsx
+msgid "Day {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Day by day"
+msgstr "Dia a dia"
+
+#: src/features/analytics/Retention.tsx
+msgid "Days"
+msgstr "Dias"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Days are counted in this time zone"
+msgstr "Os dias são contados neste fuso horário"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Days are in the property’s time zone. Their totals are counted again without them."
+msgstr "Os dias estão no fuso horário da propriedade. Os totais deles são recontados sem eles."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Days waiting to be summed up"
+msgstr "Dias a aguardar para serem somados"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete"
+msgstr "Eliminar"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete {0}?"
+msgstr "Eliminar {0}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete {name}?"
+msgstr "Eliminar {name}?"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete a segment"
+msgstr ""
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data"
+msgstr "Eliminar todos os dados"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data of {0}?"
+msgstr "Eliminar todos os dados de {0}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete days"
+msgstr "Eliminar dias"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnel"
+msgstr "Eliminar funil"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete goal"
+msgstr "Eliminar meta"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete note"
+msgstr "Eliminar nota"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete segment"
+msgstr "Eliminar segmento"
+
+#. placeholder {0}: funnel.name
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the funnel “{0}”?"
+msgstr "Eliminar o funil “{0}”?"
+
+#. placeholder {0}: goal.name
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete the goal “{0}”?"
+msgstr "Eliminar a meta “{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the property"
+msgstr "Eliminar a propriedade"
+
+#. placeholder {0}: s.name
+#: src/features/analytics/Segments.tsx
+msgid "Delete the segment “{0}”?"
+msgstr "Eliminar o segmento “{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the visits and events of {span}?"
+msgstr "Eliminar as visitas e eventos de {span}?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete these days"
+msgstr "Eliminar estes dias"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete this note?"
+msgstr "Eliminar esta nota?"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "deleted {expires}"
+msgstr "eliminado {expires}"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Deleting in the background. The numbers update when it is done."
+msgstr "A eliminar em segundo plano. Os números são atualizados quando terminar."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Depth in %"
+msgstr "Profundidade em %"
+
+#: src/features/analytics/text.ts
+msgid "Desktop"
+msgstr "Desktop"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Detailed records are kept since {rawDay}."
+msgstr "Os registos detalhados são mantidos desde {rawDay}."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Detailed records kept since"
+msgstr "Registos detalhados mantidos desde"
+
+#: src/features/analytics/text.ts
+msgid "Device"
+msgstr "Dispositivo"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: src/features/analytics/text.ts
+msgid "Direct"
+msgstr "Direto"
+
+#: src/features/analytics/text.ts
+msgid "Direct / none"
+msgstr "Direto / nenhum"
+
+#: src/features/analytics/text.ts
+msgid "Discussion threads started on the page."
+msgstr "Tópicos de discussão iniciados na página."
+
+#: src/features/analytics/text.ts
+msgid "Discussions"
+msgstr "Discussões"
+
+#: src/features/analytics/text.ts
+msgid "Distinct visitors per day, added up over the days of the range. Someone who comes back on another day counts again."
+msgstr "Visitantes distintos por dia, somados ao longo dos dias do período. Quem volta em outro dia conta de novo."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Do not count my visits"
+msgstr "Não contar minhas visitas"
+
+#: src/features/analytics/text.ts
+msgid "does not contain"
+msgstr "não contém"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Domains"
+msgstr "Domínios"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Download"
+msgstr "Transferir"
+
+#: src/features/analytics/CsvButton.tsx
+msgid "Download CSV"
+msgstr "Transferir CSV"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Dropped"
+msgstr "Descartado"
+
+#: src/features/analytics/text.ts
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Edit"
+msgstr "Editar"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Edit funnel"
+msgstr "Editar funil"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Edit goal"
+msgstr "Editar meta"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Notes.tsx
+msgid "Edit note"
+msgstr "Editar nota"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Edit share link"
+msgstr "Editar link de partilha"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Enter the password you were given with the link."
+msgstr "Introduza a palavra-passe que você recebeu com o link."
+
+#: src/features/analytics/text.ts
+msgid "Entry page"
+msgstr "Página de entrada"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "equal to"
+msgstr "igual a"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Event"
+msgstr "Evento"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event}"
+msgstr "Evento {event}"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event} with {key} = {value}"
+msgstr "Evento {event} com {key} = {value}"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/text.ts
+#: src/features/analytics/views.ts
+msgid "Events"
+msgstr "Eventos"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Events are arriving."
+msgstr "Os eventos estão chegando."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Events count only after the page calls yuva.consent with analytics set to true. Install the script with data-consent=\"required\"."
+msgstr "Os eventos só contam depois que a página chama yuva.consent com analytics true. Instale o script com data-consent=\"required\"."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every event with its visit’s page, source, place and device, as NDJSON. Visits are numbered within the file; there is no visitor id, address or contact. At most 31 days."
+msgstr "Cada evento com a página, origem, local e dispositivo da visita dele, como NDJSON. As visitas são numeradas dentro do ficheiro; não há ID de visitante, endereço nem contacto. No máximo 31 dias."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Every Monday at 08:00 in {zone}, about the week before."
+msgstr "Toda segunda-feira às 08:00 em {zone}, sobre a semana anterior."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range and the filters you are looking at, without a comparison."
+msgstr "Cada linha do período e dos filtros que você está vendo, sem comparação."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range you are looking at, without a comparison."
+msgstr "Cada linha do período que você está vendo, sem comparação."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Every visit, event and total is deleted. The property and its key stay, and counting goes on."
+msgstr "Toda visita, evento e total é eliminado. A propriedade e a chave dela permanecem, e a contagem continua."
+
+#: src/features/analytics/Segments.tsx
+msgid "Everyone who sees this property can pick it. You, owners and admins can change it."
+msgstr "Qualquer pessoa que vê esta propriedade pode escolhê-la. Você, proprietários e administradores podem alterá-la."
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Everyone who sees this property sees the note, such as a launch or a campaign."
+msgstr "Qualquer pessoa que vê esta propriedade vê a nota, como um lançamento ou uma campanha."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Excluded"
+msgstr "Excluído"
+
+#: src/features/analytics/text.ts
+msgid "Exit page"
+msgstr "Página de saída"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expired"
+msgstr "Expirado"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Expires"
+msgstr "Expira"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Expira a {expires}"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Export"
+msgstr "Exportar"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Export progress"
+msgstr "Progresso da exportação"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Exports"
+msgstr "Exportações"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Failed"
+msgstr "Falhou"
+
+#: src/features/analytics/text.ts
+msgid "Feedback"
+msgstr "Feedback"
+
+#: src/features/analytics/Questions.tsx
+msgid "Fewer than 100 views"
+msgstr "Menos de 100 visualizações"
+
+#: src/features/analytics/text.ts
+msgid "File download"
+msgstr "Download de ficheiro"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Files are made in the background and deleted seven days later."
+msgstr "Os ficheiros são feitos em segundo plano e eliminados sete dias depois."
+
+#: src/features/analytics/ViewMenu.tsx
+msgid "Filter"
+msgstr ""
+
+#: src/features/analytics/RowLabel.tsx
+msgid "Filter by this"
+msgstr "Filtrar por isto"
+
+#: src/features/analytics/Filters.tsx
+msgid "Filters"
+msgstr "Filtros"
+
+#: src/features/analytics/Retention.tsx
+msgid "First day"
+msgstr "Primeiro dia"
+
+#: src/features/analytics/Retention.tsx
+msgid "First month"
+msgstr "Primeiro mês"
+
+#: src/features/analytics/text.ts
+msgid "First page or screen"
+msgstr "Primeira página ou ecrã"
+
+#: src/features/analytics/text.ts
+msgid "First screen"
+msgstr "Primeira ecrã"
+
+#: src/features/analytics/Retention.tsx
+msgid "First week"
+msgstr "Primeira semana"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote for iPhone"
+msgstr "Por exemplo Fieldnote para iPhone"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote website"
+msgstr "Por exemplo, site da Fieldnote"
+
+#: src/features/analytics/settings/General.tsx
+msgid "For revenue, an ISO code like EUR."
+msgstr "Para receita, um código ISO como EUR."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an <0>API key</0> with the analytics:write scope, which stays on your server."
+msgstr "Para o que só seu backend vê, como um registo ou um pagamento. O Track encaminha o endereço e o navegador do visitante, então o evento se junta à visita dele; requisições com Do Not Track ou Global Privacy Control não são enviadas. Precisa de uma <0>chave de API</0> com o escopo analytics:write, que fica no seu servidor."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an API key with the analytics:write scope from an owner or admin, which stays on your server."
+msgstr "Para o que só seu backend vê, como um registo ou um pagamento. O Track encaminha o endereço e o navegador do visitante, então o evento se junta à visita dele; requisições com Do Not Track ou Global Privacy Control não são enviadas. Precisa de uma chave de API com o escopo analytics:write de um proprietário ou administrador, que fica no seu servidor."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Format"
+msgstr "Formato"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "From"
+msgstr "De"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
+msgstr "De um site que não é um dos domínios, ou de um app cuja plataforma não está ativada."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "From pricing to signup"
+msgstr "Dos preços ao registo"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/views.ts
+msgid "Funnels"
+msgstr "Funis"
+
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "General"
+msgstr "Geral"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Go to goals"
+msgstr "Ir para as metas"
+
+#. placeholder {0}: a.text
+#: src/features/analytics/Notes.tsx
+msgid "Goal “{0}” was created"
+msgstr "A meta “{0}” foi criada"
+
+#: src/features/analytics/alertText.ts
+msgid "Goal drop"
+msgstr "Queda de meta"
+
+#: src/features/analytics/Goals.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Goals"
+msgstr "Metas"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Had an address removed"
+msgstr ""
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Health"
+msgstr "Saúde"
+
+#: src/features/analytics/text.ts
+msgid "Helpful"
+msgstr "Útil"
+
+#: src/features/analytics/Questions.tsx
+msgid "Helpful and not helpful"
+msgstr "Útil e não útil"
+
+#: src/features/analytics/text.ts
+msgid "Helpful ratings out of all ratings."
+msgstr "Avaliações úteis inicie sessão todas as avaliações."
+
+#: src/features/analytics/text.ts
+msgid "Helpful share"
+msgstr "Proporção de úteis"
+
+#: src/features/analytics/text.ts
+msgid "Host"
+msgstr "Host"
+
+#: src/features/analytics/text.ts
+msgid "Host or app"
+msgstr "Host ou app"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "How to install"
+msgstr "Como instalar"
+
+#: src/features/analytics/Events.tsx
+msgid "How to send events"
+msgstr "Como enviar eventos"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "I saved it"
+msgstr "Já salvei"
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Inbox"
+msgstr "Caixa"
+
+#: src/features/analytics/Overview.tsx
+msgid "Includes today so far; the days it is compared with are whole"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "Install"
+msgstr "Instalar"
+
+#: src/features/analytics/text.ts
+msgid "Internal"
+msgstr "Interno"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Invalid"
+msgstr "Inválido"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Investors"
+msgstr "Investidores"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "iOS app"
+msgstr "App iOS"
+
+#: src/features/analytics/text.ts
+msgid "is"
+msgstr "é"
+
+#: src/features/analytics/text.ts
+msgid "is not"
+msgstr "não é"
+
+#: src/features/analytics/Segments.tsx
+msgid "It is gone for everyone who uses it. The numbers stay."
+msgstr "Ele some para todos que o usam. Os números permanecem."
+
+#: src/features/analytics/SharePage.tsx
+msgid "It may have expired or been revoked. Ask the person who shared it for a new one."
+msgstr "Pode ter expirado ou sido revogado. Peça um novo a quem o compartilhou."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Its goals stay."
+msgstr "Suas metas permanecem."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Its numbers are deleted too. This cannot be undone."
+msgstr "Os números dela também são eliminados. Isso não pode ser desfeito."
+
+#: src/features/analytics/Events.tsx
+msgid "Keep only visits with this value"
+msgstr "Manter só visitas com este valor"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Key"
+msgstr "Chave"
+
+#: src/features/analytics/text.ts
+msgid "Language"
+msgstr "Idioma"
+
+#: src/features/analytics/text.ts
+msgid "Laptop"
+msgstr "Portátil"
+
+#: src/features/analytics/text.ts
+msgid "Last 12 months"
+msgstr "Últimos 12 meses"
+
+#: src/features/analytics/text.ts
+msgid "Last 28 days"
+msgstr "Últimos 28 dias"
+
+#: src/features/analytics/text.ts
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+#: src/features/analytics/text.ts
+msgid "Last 6 months"
+msgstr "Últimos 6 meses"
+
+#: src/features/analytics/text.ts
+msgid "Last 7 days"
+msgstr "Últimos 7 dias"
+
+#: src/features/analytics/text.ts
+msgid "Last 90 days"
+msgstr "Últimos 90 dias"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/Health.tsx
+msgid "Last event"
+msgstr "Último evento"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Last event: {last}"
+msgstr "Último evento: {last}"
+
+#: src/features/analytics/text.ts
+msgid "Last month"
+msgstr "Mês passado"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "last opened {viewed}"
+msgstr "última abertura {viewed}"
+
+#: src/features/analytics/text.ts
+msgid "Last page or screen"
+msgstr "Última página ou ecrã"
+
+#: src/features/analytics/text.ts
+msgid "Last screen"
+msgstr "Última ecrã"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Leave empty to keep the current one"
+msgstr "Deixe vazio para manter a atual"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link an inbox to see support per page"
+msgstr "Vincule uma caixa para ver o suporte por página"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link inbox"
+msgstr "Vincular caixa"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Link signed-in users to their contact"
+msgstr "Vincular utilizadores ligados ao contacto deles"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Location database"
+msgstr "Banco de dados de localização"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Locations"
+msgstr "Locais"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created}"
+msgstr "Criado {created}"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created} by {by}"
+msgstr "Criado {created} por {by}"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key"
+msgstr "Criar uma nova chave"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key?"
+msgstr "Criar uma nova chave?"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Make link"
+msgstr "Criar link"
+
+#: src/features/analytics/text.ts
+msgid "matches"
+msgstr "corresponde a"
+
+#: src/features/analytics/text.ts
+msgid "Mobile"
+msgstr "Telemóvel"
+
+#: src/features/analytics/Retention.tsx
+msgid "Month {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Monthly"
+msgstr "Mensal"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Monthly limit"
+msgstr "Limite mensal"
+
+#: src/features/analytics/Retention.tsx
+msgid "Months"
+msgstr "Meses"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move down"
+msgstr "Mover para baixo"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move up"
+msgstr "Mover para cima"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Name"
+msgstr "Nome"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs a linked inbox under General: its identity secret signs the tokens."
+msgstr "Precisa de uma caixa vinculada em Geral: o segredo de identidade dela assina os tokens."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Needs a linked inbox. {help}"
+msgstr "Precisa de uma caixa vinculada. {help}"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs the persistent id: a visitor is linked through it."
+msgstr "Precisa do identificador persistente: um visitante é vinculado por ele."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "never opened"
+msgstr "nunca aberto"
+
+#: src/features/analytics/text.ts
+msgid "New"
+msgstr "Novo"
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value} with {count}, none in the compared days."
+msgstr "Novo {kind}: {value} com {count}, nenhum nos dias comparados."
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
+msgstr "Novo {kind}: {value}. {metric}: {now}, nenhum nos dias comparados."
+
+#: src/features/analytics/Overview.tsx
+msgid "New and returning"
+msgstr "Novos e recorrentes"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
+msgid "New funnel"
+msgstr "Novo funil"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/Goals.tsx
+msgid "New goal"
+msgstr "Nova meta"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "New link"
+msgstr "Novo link"
+
+#: src/features/analytics/text.ts
+msgid "New or returning"
+msgstr "Novos ou recorrentes"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "New pricing page"
+msgstr "Nova página de preços"
+
+#: src/features/analytics/alertText.ts
+msgid "New referrer"
+msgstr "Novo referenciador"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "New share link"
+msgstr "Novo link de partilha"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "No comparison"
+msgstr "Sem comparação"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "No consent features are offered."
+msgstr "Nenhum recurso de consentimento é oferecido."
+
+#: src/features/analytics/Questions.tsx
+msgid "No conversations, feedback, ratings or discussions from these pages in this range."
+msgstr "Nenhuma conversa, feedback, avaliação ou discussão destas páginas neste período."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "No event yet."
+msgstr "Ainda não há evento."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "No events yet"
+msgstr "Ainda não há eventos"
+
+#: src/features/analytics/Funnels.tsx
+msgid "No funnels yet"
+msgstr "Ainda não há funis"
+
+#: src/features/analytics/Goals.tsx
+msgid "No goals yet"
+msgstr "Ainda não há metas"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "No props are tracked."
+msgstr "Nenhuma prop é rastreada."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "No scheduled reports."
+msgstr "Nenhum relatório agendado."
+
+#: src/features/analytics/Segments.tsx
+msgid "No segment"
+msgstr "Sem segmento"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "No share links yet. Owners and admins make them."
+msgstr "Ainda não há links de partilha. Proprietários e administradores os criam."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Nobody reached the first step in this range."
+msgstr "Ninguém chegou à primeira etapa neste período."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "None"
+msgstr "Nenhum"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "None yet"
+msgstr "Nenhum ainda"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "None, owners and admins only"
+msgstr "Nenhum, só proprietários e administradores"
+
+#: src/features/analytics/Box.tsx
+msgid "Not available for this range."
+msgstr "Não disponível para este período."
+
+#: src/features/analytics/text.ts
+msgid "Not helpful"
+msgstr "Não útil"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Note"
+msgstr "Nota"
+
+#: src/features/analytics/Notes.tsx
+msgid "Notes"
+msgstr "Notas"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Nothing"
+msgstr "Nada"
+
+#: src/features/analytics/Box.tsx
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/EventTable.tsx
+#: src/features/analytics/TimeChart.tsx
+msgid "Nothing counted in this range."
+msgstr "Nada foi contado neste período."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Notify me"
+msgstr "Avisar-me"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
+msgstr ""
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Off"
+msgstr "Desativado"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
+msgstr "Oferecido só a visitantes que aceitam na sua ferramenta de consentimento. Todos os outros são contados exatamente como antes, um dia de cada vez e sem guardar nada no dispositivo."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
+msgstr "Mais de 72 horas. Os apps mantêm eventos sem ligação por no máximo esse tempo."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On its way to {email}."
+msgstr "A caminho de {email}."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
+msgstr "No dia 1 de cada mês às 08:00 em {zone}, sobre o mês anterior."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
+msgstr "Um endereço IP ou intervalo por linha, até 50, como seu escritório ou um serviço de monitoramento."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One path per line, up to 50. * stands for one part of the path, ** for any number of them."
+msgstr "Um caminho por linha, até 50. * representa uma parte do caminho, ** qualquer quantidade."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "One per line, like https://example.com or https://*.example.com. Without any, no other site can show it in a frame."
+msgstr "Um por linha, como https://example.com ou https://*.example.com. Sem nenhum, nenhum outro site pode mostrá-lo em um frame."
+
+#: src/features/analytics/settings/General.tsx
+msgid "One per line. *.example.com covers every subdomain, but not example.com itself."
+msgstr "Um por linha. *.example.com cobre todos os subdomínios, mas não o próprio example.com."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One prop name per line, up to 10, such as plan."
+msgstr "Um nome de prop por linha, até 10, como plan."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "One row per day with visitors, visits, views, bounce rate, durations and scroll depth. At most 400 days."
+msgstr "Uma linha por dia com visitantes, visitas, visualizações, taxa de rejeição, durações e profundidade de rolagem. No máximo 400 dias."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Only for you, by e-mail to {email}. Reports are plain numbers, with no images and nothing that tracks opening or clicks."
+msgstr "Só para você, por e-mail para {email}. Os relatórios são números simples, sem imagens e sem nada que rastreie aberturas ou cliques."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Only members see it, to tell links apart."
+msgstr "Só os membros veem, para distinguir os links."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only the country is kept, never the region or city."
+msgstr "Só o país é guardado, nunca a região nem a cidade."
+
+#: src/features/analytics/Realtime.tsx
+msgid "Only totals are shown. There is no list of individual visitors."
+msgstr "Só totais são mostrados. Não há lista de visitantes individuais."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only with consent"
+msgstr "Só com consentimento"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Only with prop"
+msgstr "Só com a prop"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Open consent features"
+msgstr "Abrir funcionalidades de consentimento"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Open report"
+msgstr "Abrir relatório"
+
+#: src/features/analytics/text.ts
+msgid "Operating system"
+msgstr "Sistema operacional"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Opt-out link"
+msgstr "Link para não participar"
+
+#: src/features/analytics/text.ts
+msgid "Organic search"
+msgstr "Busca orgânica"
+
+#: src/features/analytics/text.ts
+msgid "OS version"
+msgstr "Versão do SO"
+
+#: src/features/analytics/text.ts
+msgid "Other"
+msgstr "Outro"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Other days…"
+msgstr ""
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Other drops"
+msgstr "Outras quedas"
+
+#: src/features/analytics/Events.tsx
+msgid "Other prop"
+msgstr "Outra prop"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Other sites"
+msgstr "Outros sites"
+
+#: src/features/analytics/text.ts
+msgid "Outbound link"
+msgstr "Link de saída"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Overview"
+msgstr "Visão geral"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Own domain"
+msgstr "Domínio próprio"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
+msgstr "Proprietários e administradores criam funis a partir de metas. Eles aparecem aqui com a perda de cada etapa."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. They show up here with their conversions."
+msgstr "Proprietários e administradores criam metas. Elas aparecem aqui com suas conversões."
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Page"
+msgstr "Página"
+
+#: src/features/analytics/text.ts
+msgid "Page feedback sent from the page."
+msgstr "Feedback da página enviado pela página."
+
+#: src/features/analytics/text.ts
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+#: src/features/analytics/text.ts
+msgid "Page or screen"
+msgstr "Página ou ecrã"
+
+#: src/features/analytics/goalText.ts
+msgid "Page view of {path}"
+msgstr "Visualização da página {path}"
+
+#: src/features/analytics/text.ts
+msgid "Pages"
+msgstr "Páginas"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens"
+msgstr "Páginas e ecrãs"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens viewed."
+msgstr "Páginas e ecrãs visualizadas."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages not counted"
+msgstr "Páginas não contadas"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages that match a pattern are counted under one path, so every order page adds up as one. Addresses in a path are always replaced."
+msgstr "Páginas que correspondem a um padrão são contadas sob um único caminho, então toda página de pedido soma como uma só. Endereços em um caminho são sempre substituídos."
+
+#: src/features/analytics/text.ts
+msgid "Pages viewed."
+msgstr "Páginas visualizadas."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews"
+msgstr "Visualizações de página"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews divided by visits."
+msgstr "Visualizações de página divididas pelas visitas."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews in the last 30 minutes"
+msgstr "Visualizações de página nos últimos 30 minutos"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews per minute"
+msgstr "Visualizações de página por minuto"
+
+#: src/features/analytics/text.ts
+msgid "Paid search"
+msgstr "Busca paga"
+
+#: src/features/analytics/text.ts
+msgid "Paid social"
+msgstr "Redes sociais pagas"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/settings/Sharing.tsx
+#: src/features/analytics/Unlock.tsx
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Past alerts"
+msgstr "Alertas passados"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Path rules"
+msgstr "Regras de caminho"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pattern"
+msgstr "Padrão"
+
+#: src/features/analytics/Segments.tsx
+msgid "Paying customers from Germany"
+msgstr "Clientes pagantes da Alemanha"
+
+#: src/features/analytics/text.ts
+msgid "Per 1,000 views"
+msgstr "Por 1.000 visualizações"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per day"
+msgstr "por dia"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Per day"
+msgstr "Por dia"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per hour"
+msgstr "por hora"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per week"
+msgstr "por semana"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Period before"
+msgstr ""
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Persistent id"
+msgstr "Identificador persistente"
+
+#: src/features/analytics/text.ts
+msgid "Phone"
+msgstr "Telemóvel"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Pick a goal"
+msgstr "Escolha uma meta"
+
+#: src/features/analytics/Events.tsx
+msgid "Pick a prop to see the values this event carried."
+msgstr "Escolha uma prop para ver os valores que este evento levava."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Pick at least one platform."
+msgstr "Escolha pelo menos uma plataforma."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Pick at least one view."
+msgstr "Escolha pelo menos uma visualização."
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/text.ts
+msgid "Platform"
+msgstr "Plataforma"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Platforms"
+msgstr "Plataformas"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Product"
+msgstr "Produto"
+
+#: src/features/analytics/text.ts
+msgid "Prop"
+msgstr "Prop"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name"
+msgstr "Nome da prop"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name, like plan"
+msgstr "Nome da prop, como plan"
+
+#: src/features/analytics/Events.tsx
+msgid "Properties for children keep no props, only the address of outbound links and downloads."
+msgstr "Propriedades para crianças não guardam props, só o endereço de links de saída e downloads."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Properties for children keep no props, so none can be tracked."
+msgstr "Propriedades para crianças não guardam props, então nenhuma pode ser rastreada."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Properties for children never keep an id on the device or link visits to a contact."
+msgstr "Propriedades para crianças nunca guardam um identificador no dispositivo nem vinculam visitas a um contacto."
+
+#: src/features/analytics/Retention.tsx
+msgid "Properties for children never keep an id on the device, so they have no retention."
+msgstr "Propriedades para crianças nunca guardam um identificador no dispositivo, então não têm retenção."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Property name"
+msgstr "Nome da propriedade"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Props"
+msgstr "Props"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put the script in the head of every page. It counts page views, also when a single-page app changes the address, and stores nothing on the visitor’s device."
+msgstr "Coloque o script no head de cada página. Ele conta visualizações de página, inclusive quando um app de página única muda o endereço, e não guarda nada no dispositivo do visitante."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
+msgstr "Coloque estes links na sua página de privacidade. Optar por sair é a única coisa que o script guarda no dispositivo do visitante, e só quando ele pede. Visitantes com Do Not Track ou Global Privacy Control nunca são contados."
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/views.ts
+msgid "Questions"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Range"
+msgstr "Período"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ranked by conversations per 1,000 views; pages with fewer than 100 views come after the others. Counted per page and day, never per visitor or contact."
+msgstr "Ordenadas por conversas por 1.000 visualizações; páginas com menos de 100 visualizações vêm depois das outras. Contadas por página e dia, nunca por visitante ou contacto."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Rate limits"
+msgstr "Limites de taxa"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ratings"
+msgstr "Avaliações"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw events"
+msgstr "Eventos brutos"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw exports cover at most 31 days."
+msgstr "Exportações brutas cobrem no máximo 31 dias."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Reached when a visitor"
+msgstr "Alcançada quando um visitante"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Realtime"
+msgstr "Tempo real"
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour, last at {built}."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour."
+msgstr "Refeito a cada hora."
+
+#: src/features/analytics/text.ts
+msgid "Referral"
+msgstr "Indicação"
+
+#: src/features/analytics/text.ts
+msgid "Referrer"
+msgstr "Referenciador"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Refused"
+msgstr "Recusado"
+
+#: src/features/analytics/text.ts
+msgid "Region"
+msgstr "Região"
+
+#: src/features/analytics/Filters.tsx
+msgid "Remove filter"
+msgstr "Remover filtro"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Remove rule"
+msgstr "Remover regra"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Remove step"
+msgstr "Remover etapa"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Rename “{0}”…"
+msgstr "Renomear “{0}”…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Rename segment"
+msgstr "Renomear segmento"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Render the component once, in the root layout. It renders nothing; useYuvaAnalytics() gives the methods anywhere below it."
+msgstr "Renderize o componente uma vez, no layout raiz. Ele não renderiza nada; useYuvaAnalytics() dá os métodos em qualquer lugar abaixo dele."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Report"
+msgstr "Relatório"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Reports"
+msgstr ""
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/views.ts
+msgid "Retention"
+msgstr "Retenção"
+
+#: src/features/analytics/Retention.tsx
+msgid "Retention needs consent features"
+msgstr "A retenção precisa de funcionalidades de consentimento"
+
+#: src/features/analytics/text.ts
+msgid "Returning"
+msgstr "Recorrentes"
+
+#: src/features/analytics/Revenue.tsx
+#: src/features/analytics/text.ts
+msgid "Revenue"
+msgstr "Receita"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke"
+msgstr "Revogar"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke {name}?"
+msgstr "Revogar {name}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoked"
+msgstr "Revogada"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Rows"
+msgstr "Linhas"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Running"
+msgstr "Em execução"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Save"
+msgstr "Guardar"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Save the changes to “{0}”"
+msgstr "Guardar as alterações em “{0}”"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save the filters as a new segment…"
+msgstr "Guardar os filtros como um novo segmento…"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save these filters as a segment"
+msgstr "Guardar estes filtros como um segmento"
+
+#: src/features/analytics/text.ts
+msgid "Screen"
+msgstr "Ecrã"
+
+#: src/features/analytics/text.ts
+msgid "Screen size"
+msgstr "Tamanho da ecrã"
+
+#: src/features/analytics/text.ts
+msgid "Screen views"
+msgstr "Visualizações de ecrã"
+
+#: src/features/analytics/text.ts
+msgid "Screen views divided by visits."
+msgstr "Visualizações de ecrã divididas pelas visitas."
+
+#: src/features/analytics/text.ts
+msgid "Screen views in the last 30 minutes"
+msgstr "Visualizações de ecrã nos últimos 30 minutos"
+
+#: src/features/analytics/text.ts
+msgid "Screen views per minute"
+msgstr "Visualizações de ecrã por minuto"
+
+#: src/features/analytics/text.ts
+msgid "Screens"
+msgstr "Ecrãs"
+
+#: src/features/analytics/text.ts
+msgid "Screens viewed."
+msgstr "Ecrãs visualizadas."
+
+#: src/features/analytics/text.ts
+msgid "Scroll depth"
+msgstr "Profundidade de rolagem"
+
+#: src/features/analytics/goalText.ts
+msgid "Scrolled to {pct} on {path}"
+msgstr "Rolou até {pct} em {path}"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Scrolls"
+msgstr "Rolagens"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Segment: {0}"
+msgstr ""
+
+#: src/features/analytics/Segments.tsx
+msgid "Segments"
+msgstr "Segmentos"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Send a screen or an event from your app or backend while this page is open, and see whether it reached the server. Refreshes every 5 seconds."
+msgstr "Envie uma ecrã ou um evento do seu app ou backend enquanto esta página estiver aberta e veja se chegou ao servidor. Atualiza a cada 5 segundos."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Send me one now"
+msgstr "Enviar um agora"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Sends an event"
+msgstr "Envia um evento"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Separate several with spaces. *.example.com covers every subdomain."
+msgstr "Separe vários com espaços. *.example.com cobre todos os subdomínios."
+
+#: src/features/analytics/text.ts
+msgid "Server"
+msgstr "Servidor"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Server busy"
+msgstr "Servidor ocupado"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/views.ts
+msgid "Settings"
+msgstr "Configurações"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Share"
+msgstr "Partilhar"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Share links"
+msgstr "Links de partilha"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Shared with Yuva"
+msgstr "Compartilhado com o Yuva"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Sharing"
+msgstr "Partilha"
+
+#: src/features/analytics/Events.tsx
+msgid "Show"
+msgstr "Mostrar"
+
+#: src/features/analytics/FunnelReport.tsx
+#: src/features/analytics/QueryProblem.tsx
+msgid "Show from {day}"
+msgstr "Mostrar a partir de {day}"
+
+#: src/features/analytics/Events.tsx
+msgid "Show its props"
+msgstr "Mostrar as props"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Show the days"
+msgstr "Mostrar os dias"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Show the last 30 days"
+msgstr "Mostrar os últimos 30 dias"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Signed up"
+msgstr "Cadastrou-se"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Sites and apps"
+msgstr "Sites e aplicações"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Sites that may embed it"
+msgstr "Sites que podem incorporá-lo"
+
+#: src/features/analytics/text.ts
+msgid "Social"
+msgstr "Redes sociais"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Some events were dropped. The reasons are below."
+msgstr "Alguns eventos foram descartados. Os motivos estão abaixo."
+
+#: src/features/analytics/text.ts
+msgid "Source"
+msgstr "Origem"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Realtime.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Sources"
+msgstr "Origens"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Start over"
+msgstr "Recomeçar"
+
+#: src/features/analytics/Overview.tsx
+msgid "Started a conversation"
+msgstr "Iniciou uma conversa"
+
+#. placeholder {0}: i + 1
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Step {0}"
+msgstr "Etapa {0}"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Steps"
+msgstr "Etapas"
+
+#: src/features/analytics/alertText.ts
+msgid "Support load"
+msgstr "Carga de suporte"
+
+#: src/features/analytics/Questions.tsx
+msgid "Support numbers can only be filtered by page and host. The other filters are left out here."
+msgstr "Os números de suporte só podem ser filtrados por página e host. Os outros filtros ficam de fora aqui."
+
+#: src/features/analytics/text.ts
+msgid "Tablet"
+msgstr "Tablet"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Taken and stored. They show up in Realtime within a minute."
+msgstr "Recebidos e guardados. Aparecem em Tempo real em até um minuto."
+
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Test events"
+msgstr "Eventos de teste"
+
+#: src/features/analytics/Unlock.tsx
+msgid "That password is not right."
+msgstr "Essa palavra-passe não está certa."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "The app’s own website. Events from the app are not checked against it."
+msgstr "O site da própria app. Os eventos da app não são verificados com ele."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The current key keeps working for 24 hours, so you can update your pages without losing events. Making another key within that time ends the old one at once."
+msgstr "A chave atual continua a funcionar por 24 horas, para que você atualize suas páginas sem perder eventos. Criar outra chave nesse tempo encerra a antiga na hora."
+
+#: src/features/analytics/text.ts
+msgid "The deepest point reached on the page, per view."
+msgstr "O ponto mais fundo alcançado na página, por visualização."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The export failed on the server."
+msgstr "A exportação falhou no servidor."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The file would be larger than 1 GiB. Export a shorter range."
+msgstr "O ficheiro ficaria maior que 1 GiB. Exporte um período menor."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The files are gone for everyone."
+msgstr ""
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "The first event arrived at {at}."
+msgstr "O primeiro evento chegou às {at}."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
+msgstr "A chave é pública, como uma chave de chat: toda página a leva, e só funciona nos domínios da propriedade."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The key stops working at once, and all visits, events and totals are deleted. This cannot be undone."
+msgstr "A chave para de funcionar na hora, e todas as visitas, eventos e totais são eliminados. Isso não pode ser desfeito."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The last 30 days"
+msgstr "Os últimos 30 dias"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and leaves the list."
+msgstr "O link para de funcionar na hora e sai da lista."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and stays in the list."
+msgstr "O link para de funcionar na hora e continua na lista."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
+msgstr "O link para de funcionar no fim deste dia em {timezone}. Deixe vazio para mantê-lo até ser revogado."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Os links deixam de funcionar de imediato e saem da lista."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Os links deixam de funcionar de imediato e ficam na lista."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
+msgstr "O módulo adiciona um plugin de cliente e o composable useYuvaAnalytics(). NUXT_PUBLIC_YUVA_ANALYTICS_KEY substitui a chave em tempo de execução."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The name does not match. Type it exactly as shown."
+msgstr "O nome não corresponde. Introduza exatamente como mostrado."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "The name given to track(), or outbound_click, file_download, not_found, chat_open."
+msgstr "O nome dado a track(), ou outbound_click, file_download, not_found, chat_open."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The previous key keeps working until {at}. Update every page and app before then."
+msgstr "A chave anterior continua a funcionar até {at}. Atualize todas as páginas e apps antes disso."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The query could not be run."
+msgstr "Não foi possível executar a consulta."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The range is outside the detailed records."
+msgstr "O período está fora dos registos detalhados."
+
+#: src/features/analytics/SharePage.tsx
+msgid "The report could not be loaded"
+msgstr "Não foi possível carregar o relatório"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The server’s own database"
+msgstr "O banco de dados próprio do servidor"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "As respetivas metas mantêm-se."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Os respetivos números também são eliminados. Não é possível anular."
+
+#: src/features/analytics/SharePage.tsx
+msgid "Theme and language"
+msgstr ""
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need detailed records that are no longer kept for this range."
+msgstr "Estes filtros precisam de registos detalhados que não são mais mantidos para este período."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need the detailed records, which are kept since {day}. Earlier days only have totals per page, source, place and device."
+msgstr "Estes filtros precisam dos registos detalhados, que são mantidos desde {day}. Os dias anteriores só têm totais por página, origem, local e dispositivo."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "This cannot be undone."
+msgstr "Isso não pode ser desfeito."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal has numbers from {since} on. Days before that show none."
+msgstr "Esta meta tem números a partir de {since}. Os dias anteriores não mostram nenhum."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
+msgstr "Esta meta é uma etapa de um funil. Tire-a do funil ou elimine o funil antes."
+
+#: src/features/analytics/SharePage.tsx
+msgid "This link is not available"
+msgstr "Este link não está disponível"
+
+#: src/features/analytics/text.ts
+msgid "This month"
+msgstr "Este mês"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "This property already has a funnel with this name."
+msgstr "Esta propriedade já tem um funil com este nome."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "This property already has a goal with this name."
+msgstr "Esta propriedade já tem uma meta com este nome."
+
+#: src/features/analytics/Segments.tsx
+msgid "This property already has a segment with this name."
+msgstr "Esta propriedade já tem um segmento com este nome."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "This range cannot be exported. Pick a shorter one, or one inside the detailed records."
+msgstr "Este período não pode ser exportado. Escolha um menor, ou um dentro dos registos detalhados."
+
+#: src/features/analytics/Unlock.tsx
+msgid "This report has a password"
+msgstr "Este relatório tem palavra-passe"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "This workspace reached its {limit} analytics events for this month. New events are dropped until the month ends."
+msgstr "Este espaço de trabalho atingiu seus {limit} eventos de analytics deste mês. Novos eventos são descartados até o fim do mês."
+
+#: src/features/analytics/text.ts
+msgid "This year"
+msgstr "Este ano"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Três exportações já estão em andamento neste espaço de trabalho. Tente de novo quando uma terminar."
+
+#: src/features/analytics/text.ts
+msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
+msgstr "Tempo médio inicie sessão o primeiro e o último evento de uma visita. Rejeições contam como zero."
+
+#: src/features/analytics/text.ts
+msgid "Time on page"
+msgstr "Tempo na página"
+
+#: src/features/analytics/text.ts
+msgid "Time the page was visible and in focus, per view."
+msgstr "Tempo em que a página ficou visível e em foco, por visualização."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Time zone"
+msgstr "Fuso horário"
+
+#: src/features/analytics/text.ts
+msgid "Times the goal was reached, also several times by one visitor."
+msgstr "Vezes em que a meta foi atingida, inclusive várias vezes por um visitante."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated helpful."
+msgstr "Vezes em que a página foi avaliada como útil."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated not helpful."
+msgstr "Vezes em que a página foi avaliada como não útil."
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "To"
+msgstr "Para"
+
+#: src/features/analytics/text.ts
+msgid "Today"
+msgstr "Hoje"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Too late"
+msgstr "Tarde demais"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Too many requests from your network. Wait a minute and reload the page."
+msgstr "Requisições demais da sua rede. Espere um minuto e recarregue a página."
+
+#: src/features/analytics/Unlock.tsx
+msgid "Too many tries. Wait a minute and try again."
+msgstr "Tentativas demais. Espere um minuto e tente de novo."
+
+#: src/features/analytics/text.ts
+msgid "Top pages"
+msgstr "Principais páginas"
+
+#: src/features/analytics/text.ts
+msgid "Top pages and screens"
+msgstr "Principais páginas e ecrãs"
+
+#: src/features/analytics/text.ts
+msgid "Top screens"
+msgstr "Principais ecrãs"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Tracked props"
+msgstr "Props rastreadas"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Tracking"
+msgstr "Rastreamento"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic drop"
+msgstr "Queda de tráfego"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic spike"
+msgstr "Pico de tráfego"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Turn on {name} under Platforms in the general settings first. Until then the server refuses the app’s events."
+msgstr "Ative antes {name} em Plataformas nas configurações gerais. Até lá o servidor recusa os eventos do app."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Two to eight goals, in the order visitors reach them within one visit."
+msgstr "De duas a oito metas, na ordem em que os visitantes as alcançam dentro de uma visita."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Type the property’s name to delete it and all its data."
+msgstr "Introduza o nome da propriedade para excluí-la com todos os dados."
+
+#: src/features/analytics/text.ts
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Up to 100 events per request, each with the visitor’s IP address and user agent or your own visitor_key. Neither is stored. Events left out as invalid come back in errors with their position; see what arrived under Test events."
+msgstr "Até 100 eventos por requisição, cada um com o endereço IP e o user agent do visitante ou seu próprio visitor_key. Nenhum dos dois é guardado. Eventos excluídos por inválidos voltam em errors com a posição; veja o que chegou em Eventos de teste."
+
+#: src/features/analytics/text.ts
+msgid "UTM campaign"
+msgstr "Campanha UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM content"
+msgstr "Conteúdo UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM medium"
+msgstr "Meio UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM source"
+msgstr "Origem UTM"
+
+#: src/features/analytics/text.ts
+msgid "UTM term"
+msgstr "Termo UTM"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/SharePage.tsx
+#: src/features/analytics/text.ts
+msgid "Views"
+msgstr "Visualizações"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Views a page"
+msgstr "Vê uma página"
+
+#: src/features/analytics/text.ts
+msgid "Views divided by visits."
+msgstr "Visualizações divididas pelas visitas."
+
+#: src/features/analytics/alertText.ts
+msgid "Views fell to {now} in two hours, against {usual} usually."
+msgstr "As visualizações caíram para {now} em duas horas, contra {usual} normalmente."
+
+#: src/features/analytics/text.ts
+msgid "Views in the last 30 minutes"
+msgstr "Visualizações nos últimos 30 minutos"
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at least three times the same hours of the week before."
+msgstr "As visualizações das últimas duas horas são pelo menos o triplo das mesmas horas da semana anterior."
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at most half the same hours of the week before."
+msgstr "As visualizações das últimas duas horas são no máximo metade das mesmas horas da semana anterior."
+
+#: src/features/analytics/text.ts
+msgid "Views per minute"
+msgstr "Visualizações por minuto"
+
+#: src/features/analytics/text.ts
+msgid "Views per visit"
+msgstr "Visualizações por visita"
+
+#: src/features/analytics/alertText.ts
+msgid "Views rose to {now} in two hours, against {usual} usually."
+msgstr "As visualizações subiram para {now} em duas horas, contra {usual} normalmente."
+
+#: src/features/analytics/text.ts
+msgid "Visit duration"
+msgstr "Duração da visita"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/Retention.tsx
+#: src/features/analytics/text.ts
+msgid "Visitors"
+msgstr "Visitantes"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Visitors in the last 30 minutes"
+msgstr "Visitantes nos últimos 30 minutos"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Visitors today"
+msgstr "Visitantes hoje"
+
+#: src/features/analytics/Retention.tsx
+msgid "Visitors who came back"
+msgstr "Visitantes que voltaram"
+
+#: src/features/analytics/text.ts
+msgid "Visitors who reached the goal, per day, added up over the days of the range."
+msgstr "Visitantes que atingiram a meta, por dia, somados ao longo dos dias do período."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
+msgstr "Visitantes com Do Not Track ou Global Privacy Control não enviam nada, então também não são contados aqui. De um evento descartado só a contagem é guardada."
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/text.ts
+msgid "Visits"
+msgstr "Visitas"
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page or screen view and nothing else."
+msgstr "Visitas com uma só visualização de página ou ecrã e mais nada."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page view and nothing else."
+msgstr "Visitas com uma só visualização de página e mais nada."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one screen view and nothing else."
+msgstr "Visitas com uma só visualização de ecrã e mais nada."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Vue, Astro, other"
+msgstr "Vue, Astro, outro"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Waiting"
+msgstr "A aguardar"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Waiting for events since {at}."
+msgstr "A aguardar eventos desde {at}."
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Waiting for the first event"
+msgstr "A aguardar o primeiro evento"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Watch it live"
+msgstr "Ver ao vivo"
+
+#: src/features/analytics/text.ts
+msgid "Web"
+msgstr "Web"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Website"
+msgstr "Site"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Website or app"
+msgstr "Site ou app"
+
+#: src/features/analytics/Retention.tsx
+msgid "Week {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Weekly"
+msgstr "Semanal"
+
+#: src/features/analytics/Retention.tsx
+msgid "Weeks"
+msgstr "Semanas"
+
+#: src/features/analytics/Insights.tsx
+msgid "What changed"
+msgstr "O que mudou"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "What is counted"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
+msgstr "O que os eventos da meta levavam, por moeda. As moedas nunca são convertidas nem somadas."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "What to export"
+msgstr "O que exportar"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Where conversions come from"
+msgstr "De onde vêm as conversões"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."
+msgstr "Com data-consent=\"required\" o script não envia nada até sua ferramenta de consentimento dizer que o visitante aceitou. Defina também Coleta como “Só com consentimento” nas configurações gerais, para que o servidor recuse eventos sem ele."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "With yuva.consent and persistent set to true, the device keeps a random id for 13 months. The visitor counts once over several days, is told apart as new or returning, fills retention and is followed across days in funnels. Never under Do Not Track or Global Privacy Control."
+msgstr "Com yuva.consent e persistent true, o dispositivo guarda um ID aleatório por 13 meses. O visitante conta uma vez ao longo de vários dias, é distinguido como novo ou recorrente, preenche a retenção e é acompanhado inicie sessão dias nos funis. Nunca com Do Not Track ou Global Privacy Control."
+
+#: src/features/analytics/text.ts
+msgid "Without consent"
+msgstr "Sem consentimento"
+
+#: src/features/analytics/Retention.tsx
+msgid "Without cookies a visitor is new every day, so nobody can be followed from one day to the next. Only visitors who agree to a persistent id in your consent tool show up here."
+msgstr "Sem cookies, um visitante é novo todo dia, então ninguém pode ser acompanhado de um dia para o outro. Só visitantes que aceitam um identificador persistente na sua ferramenta de consentimento aparecem aqui."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Without cookies, for everyone"
+msgstr "Sem cookies, para todos"
+
+#: src/features/analytics/text.ts
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Your access ended. Enter the password again to keep reading."
+msgstr "Seu acesso terminou. Introduza a palavra-passe de novo para continuar lendo."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Your new share link"
+msgstr "Seu novo link de partilha"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "yuva.identify with a token from your backend, signed like a chat session, links the visitor’s visits to their contact. They show on the contact’s page under Recent visits. Forged or reused tokens are ignored."
+msgstr "yuva.identify com um token do seu backend, assinado como uma sessão de chat, vincula as visitas do visitante ao contacto dele. Elas aparecem na página do contacto em Visitas recentes. Tokens falsificados ou reutilizados são ignorados."

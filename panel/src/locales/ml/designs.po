@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ml\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (പകർപ്പ്)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{limit}-ൽ {used}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "നിങ്ങൾ എഡിറ്റിംഗ് തുടങ്ങിയ ശേഷം {who} ഇത് {when} സേവ് ചെയ്തു. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുവരെ നിങ്ങളുടെ മാറ്റങ്ങൾ ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു."
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "ബട്ടണിന് ഒരു ലിങ്ക് വേണം."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "വ്യക്തമായ ഒരു തലക്കെട്ട്"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "ഒരു ഡിസൈനിന് പരമാവധി 200 ബ്ലോക്കുകൾ ഉണ്ടാകാം."
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "ഒരു ഡിസൈനിൽ ഒരു സന്ദേശ ബ്ലോക്ക് മാത്രം ഉണ്ടാകാം."
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "ഫാൾബാക്ക് ഇല്ലാത്ത ഫീൽഡ് “ഹായ് ,” പോലെ വിടവ് ഉണ്ടാക്കാം."
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "സ്വന്തം പശ്ചാത്തലത്തിൽ ബ്ലോക്കുകളുടെ ഒരു കൂട്ടം"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "ഒരു ഭാഷ രണ്ടുതവണ നൽകിയിട്ടുണ്ട്, അല്ലെങ്കിൽ പകരം ഭാഷ ഡിസൈനിന്റെ ഭാഷകളിലൊന്നല്ല."
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "ബട്ടൺ പോലെ തോന്നുന്ന ഒരു ലിങ്ക്"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "ഒരു മെർജ് ഫീൽഡിന് ഫാൾബാക്ക് ഇല്ല, അതിനാൽ ചിലർക്ക് അത് ശൂന്യമായിരിക്കാം."
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "ഈ ഡിസൈനിലെ ലയന ഫീൽഡിന് ബദൽ മൂല്യമില്ല, ഈ വ്യക്തിക്ക് അത് ശൂന്യമാണ്."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "Yuva-യുടെ പുതിയ പതിപ്പ് ഈ ഡിസൈൻ ഉണ്ടാക്കി. നിങ്ങൾക്ക് ഇവിടെ കാണാം, പക്ഷേ മാറ്റാൻ കഴിയില്ല."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "ഭാഗങ്ങൾക്കിടയിൽ ഒരു നേർത്ത വര"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "മൂന്ന് വലുപ്പങ്ങളിലുള്ള തലക്കെട്ട്"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "ഇനി വാചകമില്ലാത്ത ഒരു ബ്ലോക്കിനുള്ള വിവർത്തനം ബാക്കിയുണ്ട്."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "നിങ്ങൾ എഡിറ്റ് ചെയ്യുമ്പോൾ ഓരോ പത്ത് മിനിറ്റിലും പരമാവധി ഒരു പതിപ്പ്, കൈകൊണ്ട് സേവ് ചെയ്യുമ്പോൾ, ഒന്ന് പുനഃസ്ഥാപിക്കുമ്പോൾ, മറ്റൊരാളുടെ സേവ് ഒരു വൈരുദ്ധ്യത്തിൽ ജയിക്കുമ്പോൾ സൂക്ഷിക്കുന്നു. ഏറ്റവും പുതിയ 50 നിലനിൽക്കും."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "ഭാഷ ചേർക്കുക"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "ഒരു ലിങ്ക് ചേർക്കുക"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "ആദ്യം സന്ദേശ ബ്ലോക്ക് ചേർക്കുക: അംഗം എഴുതുന്ന വാചകം എവിടെ വരുമെന്ന് ഇത് കാണിക്കുന്നു."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "ആവശ്യമായ ഫൂട്ടറിന് മുകളിൽ നിങ്ങളുടെ സ്വന്തം വരികൾ ചേർക്കുക"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "ഓരോ മെയിലിലും ചേർക്കുന്നു: നിങ്ങളുടെ നിയമപരമായ പേരും തപാൽ വിലാസവും, വ്യക്തിക്ക് മെയിൽ ലഭിക്കുന്നതിന്റെ കാരണം, അൺസബ്സ്ക്രൈബ്, മുൻഗണനാ ലിങ്കുകൾ."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "വിലാസം"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "വിന്യാസം"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "മെയിൽ ആപ്പ് ചിത്രങ്ങൾ തടയുമ്പോഴും കാണിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "അപ്‌ലോഡ് ചെയ്ത ചിത്രം, വേണമെങ്കിൽ ലിങ്കോടെ"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "ആനിമേറ്റഡ് GIF-കൾക്ക് പരമാവധി 1,200 പിക്സൽ വീതി ഉണ്ടാകാം."
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "അറിയിപ്പ്"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "പ്രയോഗിക്കുക"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "ആർക്കൈവ്"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "തിരഞ്ഞെടുത്ത ഡിസൈനുകൾ ({n}) ആർക്കൈവ് ചെയ്യണോ?"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "ഈ ഡിസൈൻ ആർക്കൈവ് ചെയ്യണോ?"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "ആർക്കൈവ് ചെയ്തു"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "അടിസ്ഥാനം പോലെ"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "ആട്രിബ്യൂട്ട് കീ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "ഓട്ടോമാറ്റിക്"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "ഡിസൈനുകളിലേക്ക് മടങ്ങുക"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "പശ്ചാത്തലം"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "അടിസ്ഥാനം"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "അടിസ്ഥാന ഭാഷ"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "ബ്ലോക്കുകൾ"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "ബ്ലോക്കുകളും ലെയറുകളും"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "കട്ടി"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "താഴെ"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "ബ്രാൻഡ്"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "ഗാലറി കാണുക"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "ബ്ലോക്കുകളിൽ നിന്ന് സ്വയം നിർമ്മിക്കുക"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "ബുള്ളറ്റ് ലിസ്റ്റ്"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "ബട്ടൺ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "ബട്ടൺ നിറം"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "ബട്ടൺ ടെക്സ്റ്റ്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "ബട്ടണുകൾ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "മധ്യം"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "മറ്റൊരിടത്ത് മാറ്റി"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "പരിശോധിക്കുക"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "പരിശോധനകൾ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "ഫോർമാറ്റിംഗ് മായ്ക്കുക"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "അടയ്ക്കുക"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "കോഡ്"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "നിറം"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "നിറങ്ങൾ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "കോളം {n} · {width}%"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "കോളങ്ങൾ"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "കോൺടാക്റ്റ് ആട്രിബ്യൂട്ട്"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "ഇത് ലഭിക്കേണ്ടിയിരുന്ന കോൺടാക്റ്റുകൾക്ക് പകരം ഭാഷ ലഭിക്കും."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "ഉള്ളടക്ക പശ്ചാത്തലം"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "പകർപ്പ് ഉണ്ടാക്കി"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "മൂല ആരം"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "ഉണ്ടാക്കുകയും എഡിറ്റ് ചെയ്യുകയും ചെയ്യുക"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "നിലവിലുള്ളത്"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "ഡാർക്ക്"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "ഡാർക്ക് മോഡ്"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "അലങ്കാരം"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "ഡിഫോൾട്ട്"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "ഡിഫോൾട്ട് അകലം"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "ഇല്ലാതാക്കുക"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "{name} ഇല്ലാതാക്കുക"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "എന്തായാലും ഇല്ലാതാക്കുക"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "ബ്ലോക്ക് ഇല്ലാതാക്കുക"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "തിരഞ്ഞെടുത്ത ചിത്രങ്ങൾ ({n}) ഇല്ലാതാക്കണോ?"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "ഈ ചിത്രം ഇല്ലാതാക്കണോ?"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "ചിത്രം വിവരിക്കുക, അല്ലെങ്കിൽ അലങ്കാരമെന്ന് അടയാളപ്പെടുത്തുക."
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "കാണാൻ കഴിയാത്തവർക്കായി ഈ ചിത്രം വിവരിക്കുക, അല്ലെങ്കിൽ അലങ്കാരമെന്ന് അടയാളപ്പെടുത്തുക."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "സ്ക്രീൻ റീഡറുകൾക്കുള്ള വിവരണം"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "ഡിസൈൻ"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "ഡിസൈൻ ആർക്കൈവ് ചെയ്തു"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "ഡിസൈൻ പേര്"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "ഡിസൈൻ പുനഃസ്ഥാപിച്ചു"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "ഡിസൈൻ ക്രമീകരണങ്ങൾ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "ഡിസൈനർ"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "ഡിസൈനുകൾ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "ഡെസ്ക്ടോപ്പ്"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "ഡൈജസ്റ്റ്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "ദിശ"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "ഡിവൈഡർ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "കഴിഞ്ഞു"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "JSON ഡൗൺലോഡ് ചെയ്യുക"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "എന്റെ പതിപ്പ് JSON ആയി ഡൗൺലോഡ് ചെയ്യുക"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "{kind} വലിച്ചിടുക"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "ഒരു ബ്ലോക്ക് ഇവിടേക്ക് വലിച്ചിടുക, അല്ലെങ്കിൽ ലിസ്റ്റിൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക."
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "ബ്ലോക്കുകൾ ഇവിടെ ഇടുക"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "ഇമെയിൽ വിലാസം"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "ഇമെയിൽ ഡിസൈനുകൾ"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "വായിക്കാൻ എളുപ്പം: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "എഡിറ്റ് ചെയ്യുക"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "ശൂന്യം"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "ശൂന്യ പേജ്"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "ബ്ലോക്കുകൾക്കിടയിൽ ഒഴിഞ്ഞ ഇടം"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "അവസാനം"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "ഇംഗ്ലീഷ്"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "ഇവന്റ്"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "എല്ലാ തരവും"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "ഓരോ ഉൽപ്പന്നവും"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "എല്ലായിടത്തും"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "പകരം ഭാഷ"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "ആദ്യ പേര്"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "ശരിയാക്കുക"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "ആളുകളുടെ ഉപകരണങ്ങളിൽ ഇതിനകം ഉള്ള ഫോണ്ടുകൾ; മെയിലുകൾ വെബ് ഫോണ്ടുകൾ ലോഡ് ചെയ്യുന്നില്ല."
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "ഫൂട്ടർ ടെക്സ്റ്റ്"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "ഭാഷയില്ലാത്ത, അല്ലെങ്കിൽ ഭാഷയ്ക്ക് പതിപ്പില്ലാത്ത കോൺടാക്റ്റുകൾക്ക്."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "സുതാര്യമായ പശ്ചാത്തലത്തിലെ ഇരുണ്ട ലോഗോകൾക്ക്."
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "മുഴുവൻ പേര്"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "പൂർണ്ണ വീതി"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "ജ്യാമിതീയം"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "ജർമ്മൻ"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "Gmail മെയിലുകൾ ഏകദേശം 102 KB HTML-ൽ മുറിക്കുന്നു, അൺസബ്സ്ക്രൈബ് ലിങ്ക് മറയ്ക്കുന്നു."
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "വായിക്കാൻ ബുദ്ധിമുട്ട്: {value}:1, 4.5:1 ലക്ഷ്യമിടുക"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "പ്രശ്നങ്ങളുണ്ട്"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "മുന്നറിയിപ്പുകളുണ്ട്"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "തലക്കെട്ട്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "തലക്കെട്ട് ഫോണ്ട്"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "ഉയരം"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "ഫോണുകളിൽ മറച്ചിരിക്കുന്നു"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "വീതിയുള്ള സ്ക്രീനുകളിൽ മറച്ചിരിക്കുന്നു"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "ഹ്യൂമനിസ്റ്റ്"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "ഐക്കൺ നിറം"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "ഐക്കണുകൾ"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "ചിത്രം"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "ചിത്രങ്ങൾ"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "ചിത്രങ്ങൾക്ക് പരമാവധി 10 MB ഉണ്ടാകാം."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "ഇൻബോക്സ്"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "ഇൻബോക്സ് പേര്"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "ചേർക്കുക"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "ഇത് സന്ദേശത്തിൽ ഒന്നും ചേർക്കുന്നില്ല, അതിനാൽ സ്ക്രീൻ റീഡറുകൾ ഇത് ഒഴിവാക്കുന്നു."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "ഇത് ഡിസൈനുകളുടെ പട്ടികയിൽ നിന്ന് മാറുന്നു. ഇതിന്റെ പതിപ്പുകൾ നിലനിൽക്കും. ഇത് ഉപയോഗിക്കുന്ന ഡ്രാഫ്റ്റുകൾ തുടർന്നും അയയ്ക്കും, ആർക്കൈവിൽ നിന്ന് ഇത് പുനഃസ്ഥാപിക്കാനും കഴിയും."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "നിങ്ങൾ എഡിറ്റിംഗ് തുടങ്ങിയ ശേഷം ഇത് {when} മറ്റൊരു ടാബിലോ മറ്റൊരാളോ സേവ് ചെയ്തു. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുവരെ നിങ്ങളുടെ മാറ്റങ്ങൾ ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "ചരിഞ്ഞ"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "അതിന്റെ വിലാസം ഉടൻ പ്രവർത്തനം നിർത്തുന്നു."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "അതിന്റെ ചിത്രങ്ങൾ നിങ്ങളുടെ വർക്ക്സ്പേസിന്റെ ചിത്രങ്ങളിലേക്ക് പകർത്തുന്നു. പിന്നീട് എല്ലാം മാറ്റാം."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "അതിന്റെ അയയ്ക്കുന്നയാളുടെ വിശദാംശങ്ങൾ ആവശ്യമായ ഫൂട്ടർ പൂരിപ്പിക്കുന്നു."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "എന്റേത് സൂക്ഷിക്കുക"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "വൈരുദ്ധ്യത്തിൽ നിന്ന് സൂക്ഷിച്ചത്"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "തരം"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "ഭാഷാ ക്രമീകരണങ്ങൾ"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "ഭാഷകൾ"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "വലുത്"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "ലെയറുകൾ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "ലേഔട്ട്"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "ലേഔട്ട് എല്ലാ ഭാഷകൾക്കും പൊതുവാണ്. മാറ്റാൻ {language} എന്നതിലേക്ക് മാറുക."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "ഇടത്"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "ഇടത് പാനൽ"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "ഇടത്തുനിന്ന് വലത്തേക്ക്"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "ലൈറ്റ്"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "ഡാർക്ക് മോഡിൽ ഇളം പ്ലേറ്റ്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "വരികൾ"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "ലിങ്ക്"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "ലിങ്ക് വിലാസം"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "ലിങ്കുകൾ"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "ലിങ്കുകൾ https://, http://, mailto: അല്ലെങ്കിൽ tel: കൊണ്ട് തുടങ്ങുന്നു."
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "നിങ്ങളുടെ പ്രൊഫൈലുകളിലേക്കുള്ള ലിങ്കുകൾ"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "ലിസ്റ്റ് പേര്"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "അവരുടേത് ലോഡ് ചെയ്യുക"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "ചിത്രം ലോഡ് ചെയ്യുന്നു…"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "മെയിൽ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "ഡാർക്ക് മോഡിലെ മെയിൽ ആപ്പുകൾക്ക് നിങ്ങളുടെ നിറങ്ങളിൽ നിന്ന് ഉണ്ടാക്കിയ ഇരുണ്ട നിറങ്ങൾ ലഭിക്കുന്നു, ടെക്സ്റ്റ് വായിക്കാൻ എളുപ്പമായി നിലനിർത്തി. ഏതും നിങ്ങൾക്ക് സ്വയം സജ്ജമാക്കാം."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "പകർപ്പ് ഉണ്ടാക്കുക"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "എല്ലാം ഇളം നിറങ്ങളിൽ നിന്ന് ഉണ്ടാക്കുക"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "ഇടത്തരം"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "ഈ ഇൻബോക്സ് കാണുന്ന അംഗങ്ങൾക്ക് ഈ ഡിസൈനിൽ മറുപടികളും പുതിയ മെയിലുകളും അയയ്ക്കാം."
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "മെർജ് ഫീൽഡ്"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "മെർജ് ഫീൽഡുകൾ ലിങ്കിലെ ചോദ്യചിഹ്നത്തിന് ശേഷമുള്ള ഭാഗത്ത് മാത്രമേ വരാൻ പാടുള്ളൂ."
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "സന്ദേശം"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "മോണോസ്പേസ്"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "താഴേക്ക് നീക്കുക"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "മുകളിലേക്ക് നീക്കുക"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "പേര്"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "മറ്റ് ഭാഷകൾ ചേർക്കുന്നതിന് മുമ്പ് അടിസ്ഥാന ഭാഷ വ്യക്തമാക്കുക."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "നെറ്റ്‌വർക്ക്"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "പുതിയ ഡിസൈൻ"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "ന്യൂസ്‌ലെറ്റർ"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "ഒരു ഡിസൈനും പൊരുത്തപ്പെടുന്നില്ല."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "ഇതുവരെ ഡിസൈനുകളില്ല"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "ഇതുവരെ ചിത്രങ്ങളില്ല. ആദ്യത്തേത് അപ്‌ലോഡ് ചെയ്യുക."
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "പ്രശ്നങ്ങളൊന്നും കണ്ടെത്തിയില്ല."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "ഇതുവരെ പതിപ്പുകളില്ല. പത്ത് മിനിറ്റ് എഡിറ്റ് ചെയ്താൽ ഒന്ന് സൂക്ഷിക്കും."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "സേവ് ചെയ്തില്ല: അടയാളപ്പെടുത്തിയ ബ്ലോക്കുകൾ ശരിയാക്കുക"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "സേവ് ചെയ്തില്ല. വീണ്ടും ശ്രമിക്കുക"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "വിവർത്തനം ചെയ്തിട്ടില്ല"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "വിവർത്തനം ചെയ്തിട്ടില്ല: നിങ്ങൾ ഇത് എഴുതുന്നത് വരെ മൂലവാചകം കാണിക്കും."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "കോളങ്ങളുടെ എണ്ണം"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "അക്കമിട്ട ലിസ്റ്റ്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "സംഭാഷണങ്ങളിൽ നൽകുക"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "ഓഫ്‌ലൈൻ, ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചിരിക്കുന്നു"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "ഓഫ്‌ലൈൻ. നിങ്ങളുടെ മാറ്റങ്ങൾ ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുകയും നിങ്ങൾ തിരിച്ചെത്തുമ്പോൾ സേവ് ചെയ്യുകയും ചെയ്യും."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "ഓൺബോർഡിംഗ്"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "ഓരോ ഭാഷയ്ക്കും ഒരു പതിപ്പുള്ള ഒരൊറ്റ ഡിസൈൻ. നിങ്ങൾ ആദ്യം തിരഞ്ഞെടുക്കുന്നതാണ് അടിസ്ഥാനം."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "ഇടുങ്ങിയ സ്ക്രീനുകളിൽ ഒന്നിന് താഴെ മറ്റൊന്ന്."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "മൂലം ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "ഉടമകളും അഡ്മിനുകളും ഇമെയിൽ ഡിസൈനുകൾ ഉണ്ടാക്കുകയും ബ്രോഡ്കാസ്റ്റുകൾ അയയ്ക്കുകയും ചെയ്യുന്നു."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "പേജ് പശ്ചാത്തലം"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "ഖണ്ഡികകൾ, ലിസ്റ്റുകൾ, ലിങ്കുകൾ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "ഫോൺ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "ഫോണുകൾ"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "ഒരു നിറം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "നിങ്ങളുടെ ലൈബ്രറിയിൽ നിന്ന് ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക."
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "10 MB വരെയുള്ള PNG, JPEG, GIF അല്ലെങ്കിൽ WebP. അപ്‌ലോഡുകൾ പരമാവധി 1,200 പിക്സൽ വീതിയിൽ ഉണ്ടാക്കുകയും ലൊക്കേഷൻ, ക്യാമറ വിവരങ്ങൾ നഷ്ടപ്പെടുകയും ചെയ്യുന്നു. SVG ഫയലുകൾ അനുവദനീയമല്ല."
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "മുൻഗണനകളുടെ ലിങ്ക്"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "പ്രിവ്യൂ"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "{title}-ന്റെ പ്രിവ്യൂ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "പ്രിവ്യൂ ടെക്സ്റ്റ്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "പ്രിവ്യൂ വാചകം ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "ഉൽപ്പന്നം"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "കൂടുതൽ വായിക്കുക"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "വീണ്ടും ചെയ്യുക"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "നീക്കം ചെയ്യുക"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "{language} നീക്കം ചെയ്യുക"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "{language}, അതിന്റെ വാചകങ്ങൾ എന്നിവ നീക്കം ചെയ്യണോ?"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "ലിങ്ക് നീക്കം ചെയ്യുക"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "മാറ്റിസ്ഥാപിക്കുക"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "പുനഃസ്ഥാപിക്കുക"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "പുനഃസ്ഥാപിച്ചു"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "പുനഃസ്ഥാപിക്കുന്നത് ഈ പതിപ്പിനെ ഏറ്റവും പുതിയതായി സേവ് ചെയ്യുന്നു. നിങ്ങൾക്ക് അത് പഴയപടിയാക്കാം."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "വലത്"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "വലത്തുനിന്ന് ഇടത്തേക്ക്"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "അറബിക്, ഹീബ്രു, പേർഷ്യൻ എന്നിവയ്ക്ക് വലത്തുനിന്ന് ഇടത്തേക്ക്."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "ടെക്സ്റ്റിന് സമാനം"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "എന്റേത് പകർപ്പായി സേവ് ചെയ്യുക"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "ഇപ്പോൾ സേവ് ചെയ്ത് ഒരു പതിപ്പ് സൂക്ഷിക്കുക"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "നിങ്ങളുടെ പതിപ്പ് അവരുടേതിന് മുകളിൽ സേവ് ചെയ്യുക. അവരുടേത് പതിപ്പുകളിൽ “വൈരുദ്ധ്യത്തിൽ നിന്ന് സൂക്ഷിച്ചത്” എന്ന പേരിൽ സൂക്ഷിക്കുന്നു."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "സേവ് ചെയ്തു"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "കൈകൊണ്ട് സേവ് ചെയ്തത്"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "എഡിറ്റ് ചെയ്യുമ്പോൾ സേവ് ചെയ്തത്"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "സേവ് ചെയ്തു, ഒരു പതിപ്പ് സൂക്ഷിച്ചു"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "സേവ് ചെയ്യുന്നു…"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "അയയ്ക്കാൻ ഷെഡ്യൂൾ ചെയ്തു"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "ഡിസൈനുകൾ തിരയുക"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "ദ്വിതീയ ടെക്സ്റ്റ്"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "വിഭാഗം"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "{name} തിരഞ്ഞെടുക്കുക"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "ടെസ്റ്റായി അയച്ചു"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "സെരിഫ്"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "ആകൃതി"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "കാണിക്കുക"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "ആർക്കൈവ് ചെയ്തവ കാണിക്കുക"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "ഇങ്ങനെ കാണിക്കുക"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "ഇരുണ്ട നിറങ്ങൾ കാണിക്കുക"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "ഇതിൽ കാണിക്കുക"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "അവരുടെ പതിപ്പ് കാണിക്കുക. പഴയപടിയാക്കിയാൽ നിങ്ങളുടേത് തിരികെ വരും."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "മിക്ക ഇൻബോക്സുകളിലും വിഷയത്തിന് ശേഷം കാണിക്കുന്നു. ഒരു ബ്രോഡ്കാസ്റ്റിന് സ്വന്തം സജ്ജമാക്കാം."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "മിക്ക ഇൻബോക്സുകളിലും വിഷയത്തിന് ശേഷം കാണിക്കും. ശൂന്യമെങ്കിൽ അടിസ്ഥാന ഭാഷയുടേത് ഉപയോഗിക്കും."
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "വലുപ്പം"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "ചെറുത്"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "സോഷ്യൽ ലിങ്കുകൾ"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "ചില മെയിൽ ആപ്പുകൾ എന്തായാലും എല്ലാ ബ്ലോക്കും കാണിക്കുന്നു."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "ഈ കോളത്തിനുള്ള കുറച്ച് ടെക്സ്റ്റ്."
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "ചില ടെക്സ്റ്റ് അതിന്റെ പശ്ചാത്തലത്തിൽ, ഇളം അല്ലെങ്കിൽ ഇരുണ്ട നിറങ്ങളിൽ വായിക്കാൻ ബുദ്ധിമുട്ടാണ്. 4.5:1 ലക്ഷ്യമിടുക."
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "ആവശ്യമായ എന്തോ ഒന്ന് ശൂന്യമാണ്."
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "ഇടം"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "ഇടയിലെ ഇടം"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "ഫോണുകളിൽ അടുക്കി വയ്ക്കുക"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "ആരംഭിക്കുക"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "ലളിതമായ നിറങ്ങളുള്ള ശൂന്യ മെയിലിൽ നിന്ന് തുടങ്ങുക."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "സ്ട്രൈക്ക്ത്രൂ"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "സിസ്റ്റം"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "ആദ്യം ഇത് ഈ ഡിസൈനുകളിൽ നിന്ന് എടുത്തുമാറ്റുക, അല്ലെങ്കിൽ അവ ആർക്കൈവ് ചെയ്യുക:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "ടെംപ്ലേറ്റ് ഭാഷ"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "ടെക്സ്റ്റ്"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "ടെക്സ്റ്റ് നിറം"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "ടെക്സ്റ്റ് ഫോണ്ട്"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "ടെക്സ്റ്റ് ഫോർമാറ്റിംഗ്"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "ഇംഗ്ലീഷിലെ ടെക്സ്റ്റ്"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "ടെക്സ്റ്റ് വലുപ്പം"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "കോളം വീതികൾ കൂടി 100 ആകണം."
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "ഇൻബോക്സിന് ഫൂട്ടറിനായി നിയമപരമായ പേരോ തപാൽ വിലാസമോ ഇല്ല. അയയ്ക്കുന്നതിന് മുമ്പ് ഇൻബോക്സ് ക്രമീകരണങ്ങളിൽ ചേർക്കുക."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "ഇൻബോക്സിന്റെ അയയ്ക്കുന്നയാളുടെ വിശദാംശങ്ങൾ ഓരോ മെയിലിനും ലഭിക്കുന്ന ഫൂട്ടർ പൂരിപ്പിക്കുന്നു."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "ബ്ലോക്കുകൾ എഴുതിയ ഭാഷ. ലേഔട്ട്, ചിത്രങ്ങൾ, ലിങ്കുകൾ എന്നിവ ഇതിൽ നിന്നാണ് വരുന്നത്."
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "മെയിൽ ശൂന്യമാണ്. തുടങ്ങാൻ ഒരു ബ്ലോക്ക് ചേർക്കുക."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "മെയിൽ 102 KB-ക്ക് മുകളിലാണ്, അതിനാൽ Gmail അത് മുറിച്ച് അൺസബ്സ്ക്രൈബ് ലിങ്ക് മറയ്ക്കും. ചില ബ്ലോക്കുകൾ നീക്കം ചെയ്യുക."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "മെയിൽ 90 KB-ക്ക് മുകളിലാണ്. Gmail മെയിലുകൾ ഏകദേശം 102 KB-ൽ മുറിക്കുന്നു."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "നിങ്ങൾ എഴുതുന്ന സന്ദേശം ഇവിടെ കാണുന്നു"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "പുതിയ പതിപ്പ് അടിസ്ഥാന ഭാഷയുടെ വാചകങ്ങളോടെ ആരംഭിക്കുന്നു. ലേഔട്ട്, ചിത്രങ്ങൾ, ലിങ്കുകൾ എന്നിവ പൊതുവായി തുടരും; നിങ്ങൾ വാചകങ്ങൾ മാത്രം വിവർത്തനം ചെയ്യുന്നു."
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "ഈ പതിപ്പിന്റെ നിർബന്ധിത ഫൂട്ടർ ഇംഗ്ലീഷിലാണ്: Yuva-യിൽ ഈ ഭാഷയിൽ ഫൂട്ടർ വാക്കുകളില്ല."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "അംഗം എഴുതുന്ന വാചകം ഇവിടെ വരുന്നു, തുടർന്ന് സഹായ ലേഖന കാർഡുകളും ഒപ്പും. ഒരു ഡിസൈനിൽ ഒന്ന്, ഒരിക്കലും കോളങ്ങൾക്കുള്ളിലല്ല."
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "ടെക്സ്റ്റിന് ഇമെയിലുകൾക്ക് നിലനിർത്താൻ കഴിയാത്ത ഫോർമാറ്റിംഗ് ഉണ്ട്. ഫോർമാറ്റിംഗ് മായ്ച്ച് വീണ്ടും ശ്രമിക്കുക."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "വീതികൾ കൂടി {sum} ആകുന്നു, 100 അല്ല."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "വർക്ക്സ്പേസിന്റെ ചിത്രങ്ങൾ ഈ സെർവർ അനുവദിക്കുന്ന എല്ലാ സ്ഥലവും എടുക്കുന്നു. നിങ്ങൾ ഇനി ഉപയോഗിക്കാത്ത ചിത്രങ്ങൾ ഇല്ലാതാക്കുക."
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "അവയുടെ വിലാസങ്ങൾ ഉടൻ പ്രവർത്തനം നിർത്തും."
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "ഇവിടെ വളരെയധികം ഇനങ്ങളുണ്ട്."
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "{field} എന്ന മെർജ് ഫീൽഡ് ഇല്ല."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "ഈ വരികൾ ഓരോ മെയിലിനും ലഭിക്കുന്ന ഫൂട്ടറിന് മുകളിൽ പോകുന്നു: ഇൻബോക്സിന്റെ നിയമപരമായ പേരും തപാൽ വിലാസവും, വ്യക്തിക്ക് മെയിൽ ലഭിക്കുന്നതിന്റെ കാരണം, അൺസബ്സ്ക്രൈബ്, മുൻഗണനാ ലിങ്കുകൾ. ഇൻബോക്സ് ക്രമീകരണങ്ങളിൽ അയയ്ക്കുന്നയാളുടെ വിശദാംശങ്ങൾ സജ്ജമാക്കുക."
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "അവ ഡിസൈനുകളുടെ പട്ടികയിൽ നിന്ന് ഒഴിവാകും. അവയുടെ പതിപ്പുകൾ സൂക്ഷിക്കും. അവ ഉപയോഗിക്കുന്ന ഡ്രാഫ്റ്റുകൾ ഇപ്പോഴും അയയ്ക്കും, നിങ്ങൾക്ക് ആർക്കൈവിൽ നിന്ന് പുനഃസ്ഥാപിക്കാം."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "കനം"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "ഈ ബ്ലോക്കിന് ഇതിനുള്ളിൽ ഇരിക്കാൻ കഴിയില്ല."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "ഈ ബ്ലോക്കിൽ വിവർത്തനം ചെയ്യാൻ വാചകമില്ല."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "ഈ ഡിസൈൻ മറ്റൊരിടത്ത് മാറി"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "ഈ ഡിസൈനിൽ സന്ദേശ ബ്ലോക്ക് ഇല്ല."
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "ഈ ഡിസൈൻ സംഭാഷണ മെയിലിലില്ലാത്ത ലയന ഫീൽഡ് ഉപയോഗിക്കുന്നു (ലിസ്റ്റിന്റെ പേര് അല്ലെങ്കിൽ അൺസബ്സ്ക്രൈബ്, മുൻഗണനാ ലിങ്കുകൾ)."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "ഈ ഫയൽ തരം അനുവദനീയമല്ല. PNG, JPEG, GIF അല്ലെങ്കിൽ WebP ഉപയോഗിക്കുക; SVG ഫയലുകൾക്ക് സ്ക്രിപ്റ്റുകൾ വഹിക്കാൻ കഴിയും, അതിനാൽ അവ നിരസിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "ഈ ചിത്ര ബ്ലോക്കിന് ഇതുവരെ ചിത്രം ഇല്ല."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "ഈ ചിത്രം ഉപയോഗത്തിലാണ്"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "ഈ ചിത്രം വളരെ വലുതാണ്. 40 മെഗാപിക്സലിൽ താഴെയും ഒരു വശത്ത് 8,000 പിക്സലിൽ താഴെയും, 1,200 വീതിയാകുമ്പോൾ പരമാവധി 4,000 പിക്സൽ ഉയരവുമുള്ളത് ഉപയോഗിക്കുക."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "ഈ ചിത്രം ഒരു ബ്രോഡ്കാസ്റ്റിൽ പോയതാണ്. നിങ്ങൾ ഇത് ഇല്ലാതാക്കിയാൽ ആ മെയിൽ തുറക്കുന്നവർക്ക് തകർന്ന ചിത്രം കാണും."
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "ഇത് വളരെ നീണ്ടതാണ്."
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "ഈ സെർവറിന് “{slug}” ടെംപ്ലേറ്റ് ഇല്ല. പുതിയ Yuva വേണ്ടിവന്നേക്കാം."
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "ഈ വാചകം ഇതുവരെ വിവർത്തനം ചെയ്തിട്ടില്ല, അതിനാൽ അടിസ്ഥാന ഭാഷയുടെ വാചകം കാണിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "ഈ ടെക്സ്റ്റ് നിലവിലില്ലാത്ത ഒരു മെർജ് ഫീൽഡ് ഉപയോഗിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "ഇത് മറ്റൊരു വർക്ക്സ്പേസിന്റെ ചിത്രമോ ലിങ്കോ ഉപയോഗിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "ഈ മൂല്യം സാധുവല്ല."
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "ഈ പതിപ്പിന് ഇത് ഇംഗ്ലീഷിൽ ലഭിക്കും: Yuva-യിൽ ഈ ഭാഷയിൽ ഫൂട്ടർ വാക്കുകളില്ല."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "മൂന്ന്"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "മുകളിൽ"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "ടർക്കിഷ്"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "രണ്ട്"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "രണ്ട് ബ്ലോക്കുകൾക്ക് ഒരേ ഐഡി ഉണ്ട്."
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "ഫോണുകളിൽ അടുക്കുന്ന രണ്ടോ മൂന്നോ കോളങ്ങൾ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "തരം"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "അടിവര"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "പഴയപടിയാക്കുക"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "അൺസബ്സ്ക്രൈബ് ലിങ്ക്"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "പേരില്ലാത്ത ഡിസൈൻ"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "അപ്ഡേറ്റ് ചെയ്യുന്നു…"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക, അല്ലെങ്കിൽ ഇവിടെ ഇടുക"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "അപ്‌ലോഡ് ചെയ്യുന്നു…"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "“{title}” ഉപയോഗിക്കുക"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "ഡിഫോൾട്ട് ഉപയോഗിക്കുക"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "പതിപ്പ് പുനഃസ്ഥാപിച്ചു"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "പതിപ്പുകൾ"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "കാണുക"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "വെബ്സൈറ്റ്"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "ശൂന്യമാകുമ്പോൾ, എഴുതുക"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "സംഭാഷണ സന്ദേശത്തിന്റെ വാചകം എവിടെ വരുന്നു"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "മുഴുവൻ വർക്ക്സ്പേസ്"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "വീതിയുള്ള സ്ക്രീനുകൾ"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "വീതി"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "ശതമാനത്തിലുള്ള വീതികൾ"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "ഒരു തലക്കെട്ട് എഴുതുക"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "എന്തെങ്കിലും എഴുതുക"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "വിവർത്തനം എഴുതുക"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "നിങ്ങളുടെ വായനക്കാരോട് പറയാനുള്ളത് എഴുതുക."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "എഴുത്തിന്റെ ദിശ"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "നിങ്ങൾക്ക് ഈ മെയിലിന് മറുപടി നൽകാം; ഓരോ ഉത്തരവും ഒരു വ്യക്തി വായിക്കുന്നു."
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "ആവശ്യമായ ഫൂട്ടറിന് മുകളിൽ നിങ്ങളുടെ സ്വന്തം വരികൾ"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "നിങ്ങളുടെ പതിപ്പ് ഒരു പുതിയ ഡിസൈൻ ആകുന്നു; ഇത് അവരുടേത് നിലനിർത്തുന്നു."

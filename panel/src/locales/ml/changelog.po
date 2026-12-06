@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 17:05+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ml\n"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "A member who may publish changes the labels of a published post."
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "All labels"
+msgstr "എല്ലാ ലേബലുകളും"
+
+#: src/features/changelog/Entries.tsx
+msgid "All languages"
+msgstr "എല്ലാ ഭാഷകളും"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Change"
+msgstr "മാറ്റുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Change the time"
+msgstr "സമയം മാറ്റുക"
+
+#: src/features/changelog/CreateChangelog.tsx
+msgid "Changelog created"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Changelog deleted"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Choose a picture"
+msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/changelog/Entries.tsx
+msgid "Clear the filters"
+msgstr ""
+
+#: src/features/changelog/CreateChangelog.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Create changelog"
+msgstr "ചേഞ്ച്‌ലോഗ് ഉണ്ടാക്കുക"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Create draft broadcast"
+msgstr "ബ്രോഡ്കാസ്റ്റിന്റെ ഡ്രാഫ്റ്റ് ഉണ്ടാക്കുക"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Create post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Date"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete"
+msgstr "ഇല്ലാതാക്കുക"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Delete changelog"
+msgstr "ചേഞ്ച്‌ലോഗ് ഇല്ലാതാക്കുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete the {name} translation?"
+msgstr "{name} വിവർത്തനം ഇല്ലാതാക്കണോ?"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Delete the selected posts ({n})?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete this translation"
+msgstr "ഈ വിവർത്തനം ഇല്ലാതാക്കുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Delete translation"
+msgstr "വിവർത്തനം ഇല്ലാതാക്കുക"
+
+#: src/features/changelog/EntryBulk.tsx
+msgid "Deleted"
+msgstr ""
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Draft"
+msgstr "ഡ്രാഫ്റ്റ്"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Draft submitted. An owner or admin can publish it."
+msgstr "കരട് സമർപ്പിച്ചു. ഉടമയ്ക്കോ അഡ്മിനോ ഇത് പ്രസിദ്ധീകരിക്കാം."
+
+#: src/features/changelog/Entries.tsx
+msgid "Drafts"
+msgstr "ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Every translation is deleted. Broadcasts made from it stay."
+msgstr "എല്ലാ വിവർത്തനങ്ങളും ഇല്ലാതാകും. അതിൽ നിന്ന് ഉണ്ടാക്കിയ ബ്രോഡ്കാസ്റ്റുകൾ നിലനിൽക്കും."
+
+#: src/features/changelog/text.tsx
+msgid "Fixed"
+msgstr "പരിഹരിച്ചു"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Goes public by itself on {at}."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "Improved"
+msgstr "മെച്ചപ്പെടുത്തി"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "It disappears from the public page, the feed and the widget. The drafts stay."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "It had no text in the main language."
+msgstr "പ്രധാന ഭാഷയിൽ ഇതിന് വാചകം ഇല്ലായിരുന്നു."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Its draft is deleted. The other languages stay."
+msgstr "ഇതിന്റെ ഡ്രാഫ്റ്റ് ഇല്ലാതാകും. മറ്റ് ഭാഷകൾ നിലനിൽക്കും."
+
+#: src/features/changelog/Entries.tsx
+msgid "Label"
+msgstr "ലേബൽ"
+
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/LabelPicker.tsx
+#: src/features/changelog/NewEntry.tsx
+msgid "Labels"
+msgstr "ലേബലുകൾ"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Language"
+msgstr "ഭാഷ"
+
+#: src/features/changelog/Entries.tsx
+msgid "Languages"
+msgstr "ഭാഷകൾ"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Lists"
+msgstr "ലിസ്റ്റുകൾ"
+
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/MailEntry.tsx
+msgid "Mail this to subscribers"
+msgstr "സബ്സ്ക്രൈബർമാർക്ക് ഇമെയിൽ വഴി അയയ്ക്കുക"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Mailed to subscribers"
+msgstr "സബ്സ്ക്രൈബർമാർക്ക് അയച്ചു"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "New"
+msgstr "പുതിയത്"
+
+#: src/features/changelog/NewEntry.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "New post"
+msgstr "പുതിയ പോസ്റ്റ്"
+
+#: src/features/changelog/Entries.tsx
+msgid "No post matches."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Nothing told yet"
+msgstr ""
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Picture"
+msgstr "ചിത്രം"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Post"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Post deleted"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Preview of the post"
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish"
+msgstr "പ്രസിദ്ധീകരിക്കുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish changes"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryBulk.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Published"
+msgstr "പ്രസിദ്ധീകരിച്ചത്"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publishing on schedule failed."
+msgstr "ഷെഡ്യൂൾ ചെയ്ത പ്രസിദ്ധീകരണം പരാജയപ്പെട്ടു."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Remove"
+msgstr "നീക്കം ചെയ്യുക"
+
+#: src/features/changelog/Entries.tsx
+msgid "Review"
+msgstr "അവലോകനം ചെയ്യുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule"
+msgstr "ഷെഡ്യൂൾ"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule again"
+msgstr "വീണ്ടും ഷെഡ്യൂൾ ചെയ്യുക"
+
+#: src/features/changelog/text.tsx
+msgid "Schedule failed"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Schedule this post"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/text.tsx
+msgid "Scheduled"
+msgstr "ഷെഡ്യൂൾ ചെയ്തു"
+
+#: src/features/changelog/Entries.tsx
+msgid "Search posts"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "See it on the page"
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Send through"
+msgstr "ഇതിലൂടെ അയയ്ക്കുക"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Settings"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Start with a title. You write the text next."
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Status"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Submit draft"
+msgstr "കരട് സമർപ്പിക്കുക"
+
+#: src/features/changelog/MailEntry.tsx
+msgid "Subscribed: {subscribed}"
+msgstr "സബ്സ്ക്രൈബർമാർ: {subscribed}"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Subscribers"
+msgstr ""
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Tell customers what is new, on a public page, in the widget and by mail."
+msgstr ""
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it can no longer publish."
+msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത API കീയ്ക്ക് ഇനി പ്രസിദ്ധീകരിക്കാൻ കഴിയില്ല."
+
+#: src/features/changelog/text.tsx
+msgid "The API key that scheduled it was revoked."
+msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത API കീ റദ്ദാക്കിയിരിക്കുന്നു."
+
+#: src/features/changelog/text.tsx
+msgid "The member who scheduled it may no longer publish."
+msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത അംഗത്തിന് ഇനി പ്രസിദ്ധീകരിക്കാൻ കഴിഞ്ഞേക്കില്ല."
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This changelog no longer exists."
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "This post is scheduled. A member who may publish does it."
+msgstr ""
+
+#: src/features/changelog/MailEntry.tsx
+msgid "This product has no mailing list yet. Create one under Campaigns."
+msgstr ""
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Title"
+msgstr "ശീർഷകം"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Translation deleted"
+msgstr "വിവർത്തനം ഇല്ലാതാക്കി"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish"
+msgstr "പ്രസിദ്ധീകരണം പിൻവലിക്കുക"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublish this post?"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unpublished"
+msgstr "പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "Unschedule"
+msgstr "ഷെഡ്യൂൾ റദ്ദാക്കുക"
+
+#: src/features/changelog/ChangelogSettings.tsx
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Updates"
+msgstr "അപ്ഡേറ്റുകൾ"
+
+#: src/features/changelog/ChangelogSettings.tsx
+msgid "Updates settings"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View the public page"
+msgstr ""
+
+#: src/features/changelog/EntryPage.tsx
+msgid "What is new?"
+msgstr ""
+
+#: src/features/changelog/Entries.tsx
+msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
+msgstr ""

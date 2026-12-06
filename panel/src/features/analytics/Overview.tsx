@@ -1,0 +1,179 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+
+import { Bars } from "@/components/Bars"
+import { LinkButton } from "@/components/LinkButton"
+import { Stats, type Stat } from "@/components/Stats"
+import { Box } from "@/features/analytics/Box"
+import { offersPersistent, useCurrentProperty } from "@/features/analytics/current"
+import { deviceCard, groupDimensions, type Group } from "@/features/analytics/dimensions"
+import { OverviewInsights } from "@/features/analytics/Insights"
+import { SUPPORT_FILTERS } from "@/features/analytics/insightText"
+import { useAnalytics, useRealtime, useShare } from "@/features/analytics/queries"
+import { scopeOf, useView } from "@/features/analytics/state"
+import { TimeChart } from "@/features/analytics/TimeChart"
+import {
+  formatCompact,
+  formatMetric,
+  lowerIsBetter,
+  num,
+  useAnalyticsText,
+  type NumMetric,
+} from "@/features/analytics/text"
+import { change } from "@/features/overview/data"
+import { openBucket } from "@/lib/openBucket"
+
+const METRICS: NumMetric[] = ["visitors", "visits", "pageviews", "views_per_visit", "bounce_rate", "visit_duration"]
+
+function useFigures() {
+  const { t, i18n } = useLingui()
+  const text = useAnalyticsText()
+  const property = useCurrentProperty()
+  const share = useShare()
+  const { view, setMetric } = useView()
+  const linked = !!property.inbox_id && !share
+  const traffic = useAnalytics(property.id, {
+    metrics: METRICS,
+    range: view.range,
+    ...scopeOf(view),
+    compare: view.compare ?? { with: "previous" },
+  })
+  const support = useAnalytics(
+    property.id,
+    {
+      dataset: "support",
+      metrics: ["conversations"],
+      range: view.range,
+      filters: view.filters.filter((f) => SUPPORT_FILTERS.includes(f.dimension)),
+    },
+    linked
+  )
+  const now = traffic.data?.totals
+  const before = traffic.data?.comparison?.totals
+  const meta = traffic.data?.meta
+  const changeNote =
+    meta && openBucket([meta.to], "day", meta.timezone).partial
+      ? t`Includes today so far; the days it is compared with are whole`
+      : undefined
+  const pick = (m: NumMetric) => ({ picked: view.metric === m, onPick: () => setMetric(m) })
+  const stats: Stat[] = METRICS.map((m) => ({
+    key: m,
+    label: text.metric[m],
+    help: text.metricHelp[m],
+    value: formatMetric(m, num(now, m), i18n.locale),
+    change: change(num(now, m), num(before, m)),
+    goodDown: lowerIsBetter(m),
+    changeNote,
+    ...pick(m),
+  }))
+  const asked = support.data?.totals.conversations
+  if (linked && asked !== undefined) {
+    const visitors = num(now, "visitors") ?? 0
+    const part = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 1 }).format(
+      visitors ? asked / visitors : 0
+    )
+    stats.push({
+      key: "conversations",
+      label: t`Started a conversation`,
+      value: formatMetric("conversations", asked, i18n.locale),
+      note: visitors > 0 && asked > 0 ? t`${part} of visitors` : undefined,
+      ...pick("conversations"),
+    })
+  }
+  return { stats, loading: traffic.isPending }
+}
+
+function Now() {
+  const { i18n } = useLingui()
+  const property = useCurrentProperty()
+  const share = useShare()
+  const live = useRealtime(property.id, !share || share.views.includes("realtime")).data
+  if (!live?.visitors) return null
+  const n = new Intl.NumberFormat(i18n.locale).format(live.visitors)
+  return (
+    <LinkButton
+      variant="link"
+      size="sm"
+      className="self-start px-0"
+      to={share ? `/share/${share.token}/realtime` : `/analytics/${property.id}/realtime`}
+    >
+      <span className="text-good">
+        <Trans>{n} visitors in the last 30 minutes</Trans>
+      </span>
+    </LinkButton>
+  )
+}
+
+function Returning() {
+  const { t, i18n } = useLingui()
+  const text = useAnalyticsText()
+  const property = useCurrentProperty()
+  const { view, addFilter } = useView()
+  const q = useAnalytics(property.id, {
+    metrics: ["visitors"],
+    dimensions: ["visitor_type"],
+    range: view.range,
+    ...scopeOf(view),
+  })
+  const rows = (q.data?.rows ?? []).filter((r) => r.dimensions[0] === "new" || r.dimensions[0] === "returning")
+  if (rows.length === 0) return null
+  return (
+    <section className="flex min-w-0 flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-semibold">
+          <Trans>New and returning</Trans>
+        </h2>
+        <LinkButton variant="ghost" size="sm" to={`/analytics/${property.id}/retention`}>
+          <Trans>Retention</Trans>
+        </LinkButton>
+      </div>
+      <Bars
+        label={t`New and returning`}
+        rows={rows.map((r) => {
+          const value = r.dimensions[0] ?? ""
+          const visitors = num(r.metrics, "visitors") ?? 0
+          return {
+            key: value,
+            label: text.visitorType[value],
+            value: visitors,
+            shown: formatCompact(visitors, i18n.locale),
+            onPick: () => addFilter("visitor_type", value),
+          }
+        })}
+      />
+      <p className="text-xs text-muted-foreground">
+        <Trans>Consented visitors only</Trans>
+      </p>
+    </section>
+  )
+}
+
+export function Overview() {
+  const { t } = useLingui()
+  const text = useAnalyticsText()
+  const property = useCurrentProperty()
+  const share = useShare()
+  const { view } = useView()
+  const { stats, loading } = useFigures()
+  const boxes: { group: Group; title: string; dims: React.ComponentProps<typeof Box>["dims"] }[] = [
+    { group: "pages", title: text.title.top, dims: ["page", "entry_page", "exit_page"] },
+    { group: "sources", title: t`Sources`, dims: ["channel", "source", "utm_campaign"] },
+    { group: "locations", title: t`Locations`, dims: groupDimensions("locations", property) },
+    { group: "devices", title: t`Devices`, dims: deviceCard(property) },
+  ]
+  return (
+    <div className="flex flex-col gap-6">
+      <Now />
+      <Stats stats={stats} loading={loading} />
+      <TimeChart metric={view.metric} />
+      {!share && <OverviewInsights property={property} view={view} />}
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+        {boxes
+          .filter((b) => !share || share.views.includes(b.group))
+          .map((b) => (
+            <Box key={b.group} {...b} />
+          ))}
+        {!share && offersPersistent(property) && <Returning />}
+      </div>
+    </div>
+  )
+}

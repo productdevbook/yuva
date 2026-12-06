@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-20 15:08+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ta\n"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{linked} linked feedback"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{pending} posts waiting for approval"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "{votes} votes"
+msgstr "{votes} வாக்குகள்"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Add a web chat channel"
+msgstr "இணைய அரட்டை சேனலைச் சேர்"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Add idea"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "All stages"
+msgstr ""
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Approve"
+msgstr "ஒப்புதல் அளி"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Board created"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Board deleted"
+msgstr "பலகை நீக்கப்பட்டது"
+
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Chat channel"
+msgstr "அரட்டை சேனல்"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Create an issue"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Create board"
+msgstr "பலகையை உருவாக்கு"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Customers read it on the public board and vote for it."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Delete board"
+msgstr "பலகையை நீக்கு"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Deletes the board with its ideas, votes, replies and stage history. Linked feedback stays, and its progress too. The public address stops working."
+msgstr "பலகையை அதன் யோசனைகள், வாக்குகள், பதில்கள், கட்டங்களின் வரலாறு ஆகியவற்றுடன் நீக்குகிறது. இணைக்கப்பட்ட கருத்துகளும் அவற்றின் முன்னேற்றமும் இருக்கும். பொது முகவரி செயல்படுவதை நிறுத்தும்."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Description"
+msgstr "விளக்கம்"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Good news: “{title}” has shipped. Thank you for asking for it."
+msgstr "நற்செய்தி: “{title}” வெளியிடப்பட்டது. கேட்டதற்கு நன்றி."
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Hide"
+msgstr "மறை"
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Idea added"
+msgstr ""
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Issues"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Link an issue"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Linked feedback set to {progress}: {set}"
+msgstr "இணைக்கப்பட்ட கருத்துகள் {progress} ஆக அமைக்கப்பட்டன: {set}"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
+msgstr "{progress} முன்னேற்றம் பெறும் இணைக்கப்பட்ட கருத்துகள்: {linked} இல் {gets}."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Markdown works."
+msgstr "Markdown வேலை செய்யும்."
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move"
+msgstr "நகர்த்து"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Move “{title}”"
+msgstr "“{title}” ஐ நகர்த்து"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move {title}"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Move the idea to a stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the next stage"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move the idea to the previous stage"
+msgstr ""
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "Move to"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Move to a stage"
+msgstr "ஒரு கட்டத்துக்கு நகர்த்து"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Moved to {stage}"
+msgstr "யோசனை {stage} க்கு நகர்த்தப்பட்டது"
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "New idea"
+msgstr "புதிய யோசனை"
+
+#: src/features/roadmap/Columns.tsx
+msgid "No idea matches."
+msgstr "பொருந்தும் யோசனை எதுவும் இல்லை."
+
+#: src/features/roadmap/Columns.tsx
+msgid "No ideas yet"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Off"
+msgstr "அணை"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Optional. Posted as your public reply on the idea. Markdown works."
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/NewIdea.tsx
+msgid "Product"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Public pages"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published after you approve the author once"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Published at once"
+msgstr ""
+
+#: src/features/roadmap/BoardPage.tsx
+#: src/features/roadmap/BoardSettings.tsx
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaPage.tsx
+msgid "Roadmap"
+msgstr "ரோட்மேப்"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Roadmap settings"
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Search ideas"
+msgstr "யோசனைகளைத் தேடு"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Show what you plan, let customers vote, and tell them when it ships."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Stage"
+msgstr "கட்டம்"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Stage history"
+msgstr "கட்டங்களின் வரலாறு"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggested by readers"
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Suggestions from readers"
+msgstr "வாசகர்களின் பரிந்துரைகள்"
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "Tell the people who follow it"
+msgstr ""
+
+#: src/features/roadmap/MoveDialog.tsx
+msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
+msgstr "இணைக்கப்பட்ட கருத்துகளின் முன்னேற்றம் மாறாது. இணைக்கப்பட்ட கருத்துகள்: {linked}"
+
+#: src/features/roadmap/CreateBoard.tsx
+msgid "The public board embeds the product’s web chat, and it has none yet."
+msgstr ""
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "The public board embeds this chat, and ideas your team starts are filed on it."
+msgstr "பொதுப் பலகை இந்த அரட்டையை உட்பொதிக்கிறது, உங்கள் குழு தொடங்கும் யோசனைகள் அதில் சேமிக்கப்படும்."
+
+#: src/features/roadmap/NewIdea.tsx
+msgid "Title"
+msgstr "தலைப்பு"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Unlink {key}"
+msgstr ""
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the public board"
+msgstr ""
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Votes"
+msgstr "வாக்குகள்"
+
+#: src/features/roadmap/BoardSettings.tsx
+msgid "Votes and replies work either way. Authors marked as spam always wait."
+msgstr ""
+
+#: src/features/roadmap/Columns.tsx
+msgid "Write what you might build. Customers vote, and you tell them when it ships."
+msgstr ""

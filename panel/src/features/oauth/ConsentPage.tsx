@@ -1,0 +1,49 @@
+import { Trans } from "@lingui/react/macro"
+import { useQuery } from "@tanstack/react-query"
+import { Navigate, useLocation, useSearchParams } from "react-router"
+
+import { PersonGate, Unreachable } from "@/features/account/PersonGate"
+import { AuthLayout } from "@/features/auth/AuthLayout"
+import { CreateWorkspace } from "@/features/auth/CreateWorkspace"
+import { Consent } from "@/features/oauth/Consent"
+import { api, ApiError, unwrap, useSignup, type Me } from "@/lib/api"
+import { signInPath } from "@/lib/next"
+
+export function Expired() {
+  return (
+    <AuthLayout
+      title={<Trans>This request has ended</Trans>}
+      description={<Trans>This request expired or was already used. Start connecting again from the app.</Trans>}
+    >
+      {null}
+    </AuthLayout>
+  )
+}
+
+function Request({ id, me }: { id: string; me: Me }) {
+  const signup = useSignup()
+  const request = useQuery({
+    queryKey: ["oauth-request", id],
+    queryFn: () => unwrap(api.GET("/v1/oauth/requests/{oauthRequestId}", { params: { path: { oauthRequestId: id } } })),
+    retry: false,
+    staleTime: Infinity,
+  })
+  if (request.error instanceof ApiError && (request.error.status === 404 || request.error.status === 400))
+    return <Expired />
+  if (request.error) return <Unreachable onRetry={() => void request.refetch()} />
+  if (!request.data) return null
+  if (request.data.workspaces.length === 0 && signup === "open")
+    return <CreateWorkspace me={me} onCreated={() => void request.refetch()} />
+  return <Consent key={request.data.id} req={request.data} email={me.person.email} ended={<Expired />} />
+}
+
+export function ConsentPage() {
+  const location = useLocation()
+  const [params] = useSearchParams()
+  const id = params.get("request")
+  return (
+    <PersonGate signIn={<Navigate to={signInPath(location.pathname, location.search)} replace />}>
+      {(me) => (id ? <Request id={id} me={me} /> : <Expired />)}
+    </PersonGate>
+  )
+}

@@ -1,0 +1,41 @@
+import { useLingui } from "@lingui/react/macro"
+import { useQueryClient } from "@tanstack/react-query"
+
+import { api, unwrap } from "@/lib/api"
+import { useErrorText } from "@/lib/errors"
+import { applyStar } from "@/lib/live"
+import { useSession } from "@/lib/session"
+import { toast } from "@/lib/toast"
+
+export function useStar() {
+  const { t } = useLingui()
+  const errorText = useErrorText()
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const set = (ids: string[], on: boolean) =>
+    Promise.all(
+      ids.map((id) => {
+        applyStar(qc, ws, id, on)
+        const path = { params: { path: { conversationId: id } } }
+        const req = on
+          ? unwrap(api.PUT("/v1/conversations/{conversationId}/star", path))
+          : unwrap(api.DELETE("/v1/conversations/{conversationId}/star", path))
+        return req.catch((err: unknown) => {
+          applyStar(qc, ws, id, !on)
+          throw err
+        })
+      })
+    )
+  return (ids: string[], on: boolean) => {
+    if (ids.length === 0) return
+    const n = ids.length
+    set(ids, on).then(
+      () =>
+        toast(
+          on ? (n === 1 ? t`Starred` : t`${n} starred`) : n === 1 ? t`Star removed` : t`${n} unstarred`,
+          () => void set(ids, !on).catch((e) => toast(errorText(e)))
+        ),
+      (e) => toast(errorText(e))
+    )
+  }
+}

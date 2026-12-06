@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fi\n"
+
+#: src/features/analytics/text.ts
+msgid "(not set)"
+msgstr "(ei asetettu)"
+
+#. placeholder {0}: e.rows
+#: src/features/analytics/settings/Exports.tsx
+msgid "{0, plural, one {# row} other {# rows}}"
+msgstr "{0, plural, one {# rivi} other {# riviä}}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{agreed} consented, across visits and days"
+msgstr ""
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
+msgstr "{count, plural, one {{site} lähetti # käynnin, eikä yhtään edellisten 28 päivän aikana.} other {{site} lähetti # käyntiä, eikä yhtään edellisten 28 päivän aikana.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {# conversation per 1,000 views, against {usual} in the 28 days before.} other {# conversations per 1,000 views, against {usual} in the 28 days before.}}"
+msgstr "{count, plural, one {# keskustelu 1 000 näyttöä kohden, kun edellisten 28 päivän aikana {usual}.} other {# keskustelua 1 000 näyttöä kohden, kun edellisten 28 päivän aikana {usual}.}}"
+
+#: src/features/analytics/alertText.ts
+msgid "{count, plural, one {Goal “{goal}” had # conversion, against {usual} a day on average in the week before.} other {Goal “{goal}” had # conversions, against {usual} a day on average in the week before.}}"
+msgstr "{count, plural, one {Tavoitteella ”{goal}” oli # konversio, kun edellisellä viikolla keskimäärin {usual} päivässä.} other {Tavoitteella ”{goal}” oli # konversiota, kun edellisellä viikolla keskimäärin {usual} päivässä.}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{count} in this range, none in the compared days."
+msgstr "{count} tällä aikavälillä, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {count}, none in the compared days."
+msgstr "{dim} {value}: {count}, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} fell {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} laski {change}, {now} verrattuna lukuun {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {lower} rose {change}, {now} against {before}."
+msgstr "{dim} {value}: {lower} nousi {change}, {now} verrattuna lukuun {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{dim} {value}: {metric} {now}, none in the compared days."
+msgstr "{dim} {value}: {metric} {now}, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/Notes.tsx
+msgid "{kind}: {found}"
+msgstr "{kind}: {found}"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "{lost} left ({lostPart})"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} fell {change}: {now}, against {before} in the compared days."
+msgstr "{metric} laski {change}: {now}, kun verrattuina päivinä {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric} rose {change}: {now}, against {before} in the compared days."
+msgstr "{metric} nousi {change}: {now}, kun verrattuina päivinä {before}."
+
+#: src/features/analytics/insightText.ts
+msgid "{metric}: {now}, none in the compared days."
+msgstr "{metric}: {now}, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversation} other {# conversations}}"
+msgstr "{n, plural, one {# keskustelu} other {# keskustelua}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# conversion} other {# conversions}}"
+msgstr "{n, plural, one {# konversio} other {# konversiota}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# discussion} other {# discussions}}"
+msgstr "{n, plural, one {# keskustelu} other {# keskustelua}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# event} other {# events}}"
+msgstr "{n, plural, one {# tapahtuma} other {# tapahtumaa}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# view} other {# views}}"
+msgstr "{n, plural, one {# näyttö} other {# näyttöä}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visit} other {# visits}}"
+msgstr "{n, plural, one {# käynti} other {# käyntiä}}"
+
+#: src/features/analytics/insightText.ts
+msgid "{n, plural, one {# visitor} other {# visitors}}"
+msgstr "{n, plural, one {# kävijä} other {# kävijää}}"
+
+#: src/features/analytics/Revenue.tsx
+msgid "{n} payments, {avg} on average"
+msgstr "{n} maksua, keskimäärin {avg}"
+
+#: src/features/analytics/Overview.tsx
+msgid "{n} visitors in the last 30 minutes"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
+msgstr "{name} ei ole yksi tämän ominaisuuden alustoista, joten palvelin hylkää sovelluksen tapahtumat. Omistaja tai ylläpitäjä voi ottaa sen käyttöön."
+
+#: src/features/analytics/Overview.tsx
+msgid "{part} of visitors"
+msgstr ""
+
+#: src/features/analytics/insightText.ts
+msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
+msgstr "{rate, plural, one {{dim} {value}: # keskustelu 1 000 näyttöä kohden, kun {site} kaikilla sivuilla.} other {{dim} {value}: # keskustelua 1 000 näyttöä kohden, kun {site} kaikilla sivuilla.}}"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "{used} of {limit} analytics events used this month. Events over the limit are dropped until the month ends."
+msgstr "{used} / {limit} analytiikkatapahtumaa käytetty tässä kuussa. Rajan ylittävät tapahtumat hylätään kuun loppuun asti."
+
+#: src/features/analytics/settings/General.tsx
+msgid "A change applies to new events. Days already counted keep their zone."
+msgstr "Muutos koskee uusia tapahtumia. Jo lasketut päivät säilyttävät vyöhykkeensä."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A changed goal is counted again over the days the detailed records are kept."
+msgstr "Muutettu tavoite lasketaan uudelleen niiden päivien osalta, joiden yksityiskohtaiset tiedot säilytetään."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel follows each visit step by step, so it covers at most 90 days at once, or 31 days for a property with more than 10 million events a month. Pick a shorter range."
+msgstr "Suppilo seuraa jokaista käyntiä vaihe vaiheelta, joten se kattaa enintään 90 päivää kerrallaan tai 31 päivää ominaisuudelle, jolla on yli 10 miljoonaa tapahtumaa kuukaudessa. Valitse lyhyempi aikaväli."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel is made of two to eight goals in a row. Make at least two goals first."
+msgstr "Suppilo koostuu kahdesta kahdeksaan peräkkäisestä tavoitteesta. Luo ensin vähintään kaksi tavoitetta."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are kept since {day}. Earlier days only have totals, so they cannot show a funnel."
+msgstr "Suppilo tarvitsee jokaisen käynnin vaiheet, jotka säilytetään {day} lähtien. Aiemmilla päivillä on vain summat, joten ne eivät voi näyttää suppiloa."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "A funnel needs each visit’s steps, which are no longer kept for this range."
+msgstr "Suppilo tarvitsee jokaisen käynnin vaiheet, joita ei enää säilytetä tälle aikavälille."
+
+#: src/features/analytics/Funnels.tsx
+msgid "A funnel shows how many visitors go from one goal to the next within a visit, and where they leave."
+msgstr "Suppilo näyttää, kuinka moni kävijä etenee yhdestä tavoitteesta seuraavaan käynnin aikana ja missä he poistuvat."
+
+#: src/features/analytics/Goals.tsx
+msgid "A goal counts the visitors who view a page, send an event or scroll far enough, and the revenue they bring."
+msgstr "Tavoite laskee kävijät, jotka katsovat sivun, lähettävät tapahtuman tai vierittävät riittävän pitkälle, sekä heidän tuomansa tulon."
+
+#: src/features/analytics/alertText.ts
+msgid "A goal’s conversions yesterday were at most half its daily average of the week before."
+msgstr "Tavoitteen konversioita oli eilen enintään puolet sen edellisen viikon päiväkeskiarvosta."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "A link shows only its views of this property, read-only, without filters or segments. Revoking or deleting it stops it at once."
+msgstr "Linkki näyttää vain tämän ominaisuuden näkymät, vain luku -tilassa, ilman suodattimia tai segmenttejä. Sen peruminen tai poistaminen pysäyttää sen heti."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A new goal also counts the days the detailed records are kept, not only from today."
+msgstr "Uusi tavoite laskee myös ne päivät, joiden yksityiskohtaiset tiedot säilytetään, ei vain tästä päivästä."
+
+#: src/features/analytics/Notes.tsx
+msgid "A new key was made"
+msgstr "Uusi avain luotiin"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A new password signs out everyone who unlocked the link."
+msgstr "Uusi salasana kirjaa ulos kaikki, jotka avasivat linkin."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "A path. * stands for one part of it, ** for any number of them."
+msgstr "Polku. * tarkoittaa yhtä sen osaa, ** mitä tahansa määrää niitä."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A prop name has at most 300 characters and does not start with $ or yuva_."
+msgstr "Propin nimessä on enintään 300 merkkiä, eikä se ala merkillä $ tai yuva_."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "A property can have at most 50 share links. Delete one first."
+msgstr "Ominaisuudella voi olla enintään 50 jakolinkkiä. Poista ensin yksi."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "A range can be at most 400 days long. Pick a shorter one."
+msgstr "Aikaväli voi olla enintään 400 päivää pitkä. Valitse lyhyempi."
+
+#: src/features/analytics/alertText.ts
+msgid "A site sent 10 or more visits yesterday and none in the 28 days before."
+msgstr "Sivusto lähetti eilen 10 tai useamman käynnin eikä yhtään edellisten 28 päivän aikana."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
+msgstr "Kävijän sivu- tai näyttönäytöt ilman 30 minuutin taukoa, yhden päivän sisällä."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's page views without a gap of 30 minutes, within one day."
+msgstr "Kävijän sivunäytöt ilman 30 minuutin taukoa, yhden päivän sisällä."
+
+#: src/features/analytics/text.ts
+msgid "A visitor's screen views without a gap of 30 minutes, within one day. Each launch of the app starts a new visit."
+msgstr "Kävijän näyttönäytöt ilman 30 minuutin taukoa, yhden päivän sisällä. Jokainen sovelluksen käynnistys aloittaa uuden käynnin."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "A year earlier"
+msgstr ""
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Actions for {name}"
+msgstr ""
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Add a note to the chart"
+msgstr "Lisää muistiinpano kaavioon"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Add a rule"
+msgstr "Lisää sääntö"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Add a step"
+msgstr "Lisää vaihe"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Add a website"
+msgstr "Lisää sivusto"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Add a website or app"
+msgstr "Lisää verkkosivusto tai sovellus"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Add and install"
+msgstr "Lisää ja asenna"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Add note"
+msgstr "Lisää muistiinpano"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add the YuvaAnalytics library of the Yuva package and configure it once at launch. .yuvaScreen counts a SwiftUI screen; in UIKit, call YuvaAnalytics.screen when a screen appears. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Lisää Yuva-paketin YuvaAnalytics-kirjasto ja määritä se kerran käynnistyksessä. .yuvaScreen laskee SwiftUI-näkymän; UIKitissa kutsu YuvaAnalytics.screen, kun näkymä tulee esiin. Ilman yhteyttä tapahtumat odottavat laitteella enintään 72 tuntia ja saapuvat omilla ajoillaan."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Add yuva-analytics from JitPack and configure it once in Application.onCreate. TrackScreen counts a Compose screen. Without a connection, events wait on the device for up to 72 hours and arrive with their own times."
+msgstr "Lisää yuva-analytics JitPackista ja määritä se kerran Application.onCreatessa. TrackScreen laskee Compose-näkymän. Ilman yhteyttä tapahtumat odottavat laitteella enintään 72 tuntia ja saapuvat omilla ajoillaan."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Addresses not counted"
+msgstr "Osoitteet, joita ei lasketa"
+
+#: src/features/analytics/Questions.tsx
+msgid "Agents of the inbox can then see this property’s numbers too."
+msgstr "Postilaatikon agentit näkevät silloin myös tämän ominaisuuden luvut."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Agents of this inbox can see the numbers."
+msgstr "Tämän postilaatikon agentit näkevät luvut."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Agents of this product can see the numbers."
+msgstr "Tämän tuotteen agentit näkevät luvut."
+
+#: src/features/analytics/text.ts
+msgid "AI assistants"
+msgstr "Tekoälyavustajat"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Alerts and reports"
+msgstr "Hälytykset ja raportit"
+
+#: src/features/analytics/Box.tsx
+msgid "All"
+msgstr ""
+
+#: src/features/analytics/Events.tsx
+msgid "All events"
+msgstr "Kaikki tapahtumat"
+
+#: src/features/analytics/Funnels.tsx
+msgid "All funnels"
+msgstr ""
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "All goals"
+msgstr "Kaikki tavoitteet"
+
+#: src/features/analytics/Questions.tsx
+msgid "An owner or admin can link one in the property’s settings."
+msgstr "Omistaja tai ylläpitäjä voi liittää sellaisen ominaisuuden asetuksissa."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Android app"
+msgstr "Android-sovellus"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Anyone with the link sees the views you pick, read-only, without signing in."
+msgstr "Kuka tahansa, jolla on linkki, näkee valitsemasi näkymät vain luku -tilassa ilman kirjautumista."
+
+#: src/features/analytics/text.ts
+msgid "App"
+msgstr "Sovellus"
+
+#: src/features/analytics/text.ts
+msgid "App version"
+msgstr "Sovellusversio"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Apps send without a domain, so only the platforms turned on here are counted. Events from your backend need no platform."
+msgstr "Sovellukset lähettävät ilman verkkotunnusta, joten lasketaan vain täällä käyttöön otetut alustat. Taustajärjestelmäsi tapahtumat eivät tarvitse alustaa."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Ask for a password"
+msgstr "Pyydä salasana"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "At least 8 characters"
+msgstr "Vähintään 8 merkkiä"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "At most 10 props can be tracked."
+msgstr "Enintään 10 propia voidaan seurata."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Audience"
+msgstr "Yleisö"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Available until {expires}"
+msgstr "Saatavilla {expires} asti"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Bots"
+msgstr "Botit"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Bots, rate limits, excluded addresses and paths, the monthly limit or a busy server."
+msgstr "Botit, nopeusrajat, pois jätetyt osoitteet ja polut, kuukausiraja tai kiireinen palvelin."
+
+#: src/features/analytics/text.ts
+msgid "Bounce rate"
+msgstr "Poistumisprosentti"
+
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/GoalDetail.tsx
+msgid "Breakdown"
+msgstr "Erittely"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Broken down by"
+msgstr "Eritelty"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Broken events, such as a screen address that does not start with app://, a reserved name or too many props."
+msgstr "Rikkinäiset tapahtumat, kuten näyttöosoite, joka ei ala merkkijonolla app://, varattu nimi tai liian monta propia."
+
+#: src/features/analytics/text.ts
+msgid "Browser"
+msgstr "Selain"
+
+#: src/features/analytics/text.ts
+msgid "Browser version"
+msgstr "Selainversio"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Call it once in the browser. During server rendering it does nothing."
+msgstr "Kutsu sitä kerran selaimessa. Palvelinpuolen renderöinnin aikana se ei tee mitään."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Change the filters"
+msgstr ""
+
+#: src/features/analytics/Notes.tsx
+msgid "Change this note"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "Channel"
+msgstr "Kanava"
+
+#: src/features/analytics/text.ts
+msgid "Chat opened"
+msgstr "Chat avattu"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Children"
+msgstr "Lapset"
+
+#: src/features/analytics/Questions.tsx
+msgid "Choose an inbox"
+msgstr "Valitse postilaatikko"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Choose children for a site made for children."
+msgstr "Valitse Lapset lapsille tehdylle sivustolle."
+
+#: src/features/analytics/text.ts
+msgid "City"
+msgstr "Kaupunki"
+
+#: src/features/analytics/Filters.tsx
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts by"
+msgstr "Kohortit perusteella"
+
+#: src/features/analytics/Retention.tsx
+msgid "Cohorts fill once visitors agree to a persistent id and come back. The numbers are rebuilt every hour."
+msgstr "Kohortit täyttyvät, kun kävijät suostuvat pysyvään tunnukseen ja palaavat. Luvut rakennetaan uudelleen tunnin välein."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Collection"
+msgstr "Kokoelma"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Compare with the days"
+msgstr "Vertaa päiviin"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Compared days"
+msgstr "Vertailupäivät"
+
+#: src/features/analytics/text.ts
+msgid "Completions"
+msgstr "Suoritukset"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consent features"
+msgstr "Suostumusominaisuudet"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Consent mode"
+msgstr "Suostumustila"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id, and signed-in users are linked to their contact."
+msgstr "Suostuneet kävijät säilyttävät pysyvän tunnuksen, ja kirjautuneet käyttäjät yhdistetään kontaktiinsa."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Consented visitors keep a persistent id."
+msgstr "Suostuneet kävijät säilyttävät pysyvän tunnuksen."
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Retention.tsx
+msgid "Consented visitors only"
+msgstr "Vain suostuneet kävijät"
+
+#: src/features/analytics/text.ts
+msgid "contains"
+msgstr "sisältää"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Content blockers often stop scripts from other domains. Serving the script and its endpoint from your own site keeps those visitors counted. The Yuva server has to trust your proxy’s forwarded address; otherwise all visitors look like one."
+msgstr "Sisällönesto-ohjelmat pysäyttävät usein muiden verkkotunnusten skriptit. Skriptin ja sen päätepisteen tarjoaminen omalta sivustoltasi pitää nämä kävijät laskettuina. Yuva-palvelimen on luotettava välityspalvelimesi välittämään osoitteeseen; muuten kaikki kävijät näyttävät yhdeltä."
+
+#: src/features/analytics/text.ts
+msgid "Conversations"
+msgstr "Keskustelut"
+
+#: src/features/analytics/text.ts
+msgid "Conversations per 1,000 views of the page."
+msgstr "Keskustelut 1 000 sivunäyttöä kohden."
+
+#: src/features/analytics/alertText.ts
+msgid "Conversations per 1,000 views yesterday were at least twice the rate of the 28 days before."
+msgstr "Keskustelut 1 000 näyttöä kohden olivat eilen vähintään kaksinkertaiset edellisten 28 päivän tahtiin verrattuna."
+
+#: src/features/analytics/text.ts
+msgid "Conversations started on the page, from the chat of the linked inbox."
+msgstr "Sivulla aloitetut keskustelut, liitetyn postilaatikon chatista."
+
+#: src/features/analytics/Questions.tsx
+msgid "Conversations, feedback, ratings and discussions of the linked inbox show here next to each page’s views. They are counted per page and day; no visitor is ever matched to a contact."
+msgstr "Liitetyn postilaatikon keskustelut, palaute, arviot ja keskustelut näkyvät tässä jokaisen sivun näyttöjen vieressä. Ne lasketaan sivua ja päivää kohden; kävijää ei koskaan yhdistetä kontaktiin."
+
+#: src/features/analytics/text.ts
+msgid "Conversion rate"
+msgstr "Konversioprosentti"
+
+#: src/features/analytics/text.ts
+msgid "Conversions"
+msgstr "Konversiot"
+
+#: src/features/analytics/text.ts
+msgid "Conversions per 100 visitors."
+msgstr "Konversiot 100 kävijää kohden."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
+msgstr "Kopioi se nyt; sitä ei näytetä uudelleen. Kadonneet linkit voi vain perua ja tehdä uudelleen."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Count my visits again"
+msgstr "Laske käyntini uudelleen"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count visitors, pages, sources, places and devices without cookies and without storing IP addresses."
+msgstr "Laske kävijät, sivut, lähteet, paikat ja laitteet ilman evästeitä ja tallentamatta IP-osoitteita."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Count your website’s visitors"
+msgstr "Laske verkkosivustosi kävijät"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Counted"
+msgstr "Laskettu"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Counted as"
+msgstr "Laskettu nimellä"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Countries"
+msgstr "Maat"
+
+#: src/features/analytics/text.ts
+msgid "Country"
+msgstr "Maa"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Counts every visitor without asking: nothing is stored on the device and no IP address is kept."
+msgstr "Laskee jokaisen kävijän kysymättä: mitään ei tallenneta laitteelle eikä IP-osoitetta säilytetä."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Counts the visitors who reached each step after the ones before it, within one visit on one day. Numbers are at most ten minutes old."
+msgstr "Laskee kävijät, jotka pääsivät kuhunkin vaiheeseen edellisten jälkeen, yhden käynnin aikana yhtenä päivänä. Luvut ovat enintään kymmenen minuuttia vanhoja."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Currency"
+msgstr "Valuutta"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Current view"
+msgstr "Nykyinen näkymä"
+
+#: src/features/analytics/text.ts
+msgid "Custom and built-in events."
+msgstr "Mukautetut ja sisäänrakennetut tapahtumat."
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Custom range…"
+msgstr "Mukautettu aikaväli …"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Data"
+msgstr "Data"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "data-outbound counts clicks on links to other sites, data-files downloads of documents and archives, and data-chat each time a visitor opens the chat. track() sends your own events with up to 30 props; e-mail addresses in props are dropped. Make goals from events in the Goals view."
+msgstr "data-outbound laskee napsautukset linkkeihin muille sivustoille, data-files dokumenttien ja arkistojen lataukset ja data-chat joka kerta, kun kävijä avaa chatin. track() lähettää omia tapahtumiasi enintään 30 propilla; sähköpostiosoitteet propeissa poistetaan. Tee tavoitteita tapahtumista Tavoitteet-näkymässä."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Day"
+msgstr "Päivä"
+
+#: src/features/analytics/Retention.tsx
+msgid "Day {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Day by day"
+msgstr "Päivä päivältä"
+
+#: src/features/analytics/Retention.tsx
+msgid "Days"
+msgstr "Päivät"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Days are counted in this time zone"
+msgstr "Päivät lasketaan tässä aikavyöhykkeessä"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Days are in the property’s time zone. Their totals are counted again without them."
+msgstr "Päivät ovat ominaisuuden aikavyöhykkeessä. Niiden summat lasketaan uudelleen ilman niitä."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Days waiting to be summed up"
+msgstr "Summaamista odottavat päivät"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete"
+msgstr "Poista"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete {0}?"
+msgstr "Poistetaanko {0}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Delete {name}?"
+msgstr "Poistetaanko {name}?"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete a segment"
+msgstr ""
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data"
+msgstr "Poista kaikki data"
+
+#. placeholder {0}: p.name
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete all data of {0}?"
+msgstr "Poistetaanko kohteen {0} kaikki data?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete days"
+msgstr "Poista päiviä"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Delete funnel"
+msgstr "Poista suppilo"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete goal"
+msgstr "Poista tavoite"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete note"
+msgstr "Poista muistiinpano"
+
+#: src/features/analytics/Segments.tsx
+msgid "Delete segment"
+msgstr "Poista segmentti"
+
+#. placeholder {0}: funnel.name
+#: src/features/analytics/Funnels.tsx
+msgid "Delete the funnel “{0}”?"
+msgstr "Poistetaanko suppilo ”{0}”?"
+
+#. placeholder {0}: goal.name
+#: src/features/analytics/GoalDetail.tsx
+msgid "Delete the goal “{0}”?"
+msgstr "Poistetaanko tavoite ”{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the property"
+msgstr "Poista ominaisuus"
+
+#. placeholder {0}: s.name
+#: src/features/analytics/Segments.tsx
+msgid "Delete the segment “{0}”?"
+msgstr "Poistetaanko segmentti ”{0}”?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete the visits and events of {span}?"
+msgstr "Poistetaanko {span} käynnit ja tapahtumat?"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Delete these days"
+msgstr "Poista nämä päivät"
+
+#: src/features/analytics/Notes.tsx
+msgid "Delete this note?"
+msgstr "Poistetaanko tämä muistiinpano?"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "deleted {expires}"
+msgstr "poistuu {expires}"
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Deleting in the background. The numbers update when it is done."
+msgstr "Poistetaan taustalla. Luvut päivittyvät, kun se on valmis."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Depth in %"
+msgstr "Syvyys %"
+
+#: src/features/analytics/text.ts
+msgid "Desktop"
+msgstr "Työpöytä"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Detailed records are kept since {rawDay}."
+msgstr "Yksityiskohtaiset tiedot säilytetään {rawDay} lähtien."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Detailed records kept since"
+msgstr "Yksityiskohtaiset tiedot säilytetty alkaen"
+
+#: src/features/analytics/text.ts
+msgid "Device"
+msgstr "Laite"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Devices"
+msgstr "Laitteet"
+
+#: src/features/analytics/text.ts
+msgid "Direct"
+msgstr "Suora"
+
+#: src/features/analytics/text.ts
+msgid "Direct / none"
+msgstr "Suora / ei mitään"
+
+#: src/features/analytics/text.ts
+msgid "Discussion threads started on the page."
+msgstr "Sivulla aloitetut keskusteluketjut."
+
+#: src/features/analytics/text.ts
+msgid "Discussions"
+msgstr "Keskustelut"
+
+#: src/features/analytics/text.ts
+msgid "Distinct visitors per day, added up over the days of the range. Someone who comes back on another day counts again."
+msgstr "Yksilölliset kävijät päivittäin, summattuna aikavälin päiville. Toisena päivänä palaava lasketaan uudelleen."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Do not count my visits"
+msgstr "Älä laske käyntejäni"
+
+#: src/features/analytics/text.ts
+msgid "does not contain"
+msgstr "ei sisällä"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Domains"
+msgstr "Verkkotunnukset"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Download"
+msgstr "Lataa"
+
+#: src/features/analytics/CsvButton.tsx
+msgid "Download CSV"
+msgstr "Lataa CSV"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Dropped"
+msgstr "Hylätty"
+
+#: src/features/analytics/text.ts
+msgid "E-mail"
+msgstr "Sähköposti"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Edit funnel"
+msgstr "Muokkaa suppiloa"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Edit goal"
+msgstr "Muokkaa tavoitetta"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Notes.tsx
+msgid "Edit note"
+msgstr "Muokkaa muistiinpanoa"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Edit share link"
+msgstr "Muokkaa jakolinkkiä"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Enter the password you were given with the link."
+msgstr "Anna salasana, jonka sait linkin mukana."
+
+#: src/features/analytics/text.ts
+msgid "Entry page"
+msgstr "Tulosivu"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "equal to"
+msgstr "yhtä suuri kuin"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Event"
+msgstr "Tapahtuma"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event}"
+msgstr "Tapahtuma {event}"
+
+#: src/features/analytics/goalText.ts
+msgid "Event {event} with {key} = {value}"
+msgstr "Tapahtuma {event}, jossa {key} = {value}"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/text.ts
+#: src/features/analytics/views.ts
+msgid "Events"
+msgstr "Tapahtumat"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Events are arriving."
+msgstr "Tapahtumia saapuu."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Events count only after the page calls yuva.consent with analytics set to true. Install the script with data-consent=\"required\"."
+msgstr "Tapahtumat lasketaan vasta, kun sivu kutsuu yuva.consent-funktiota arvolla analytics true. Asenna skripti attribuutilla data-consent=\"required\"."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every event with its visit’s page, source, place and device, as NDJSON. Visits are numbered within the file; there is no visitor id, address or contact. At most 31 days."
+msgstr "Jokainen tapahtuma käynnin sivun, lähteen, paikan ja laitteen kanssa, NDJSON-muodossa. Käynnit numeroidaan tiedoston sisällä; kävijätunnusta, osoitetta tai kontaktia ei ole. Enintään 31 päivää."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Every Monday at 08:00 in {zone}, about the week before."
+msgstr "Joka maanantai klo 08.00 vyöhykkeessä {zone}, edellisestä viikosta."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range and the filters you are looking at, without a comparison."
+msgstr "Jokainen katsomasi aikavälin ja suodattimien rivi, ilman vertailua."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Every row of the range you are looking at, without a comparison."
+msgstr "Jokainen katsomasi aikavälin rivi, ilman vertailua."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Every visit, event and total is deleted. The property and its key stay, and counting goes on."
+msgstr "Jokainen käynti, tapahtuma ja summa poistetaan. Ominaisuus ja sen avain säilyvät, ja laskenta jatkuu."
+
+#: src/features/analytics/Segments.tsx
+msgid "Everyone who sees this property can pick it. You, owners and admins can change it."
+msgstr "Kaikki, jotka näkevät tämän ominaisuuden, voivat valita sen. Sinä, omistajat ja ylläpitäjät voitte muuttaa sen."
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Everyone who sees this property sees the note, such as a launch or a campaign."
+msgstr "Kaikki, jotka näkevät tämän ominaisuuden, näkevät muistiinpanon, kuten julkaisun tai kampanjan."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Excluded"
+msgstr "Pois jätetty"
+
+#: src/features/analytics/text.ts
+msgid "Exit page"
+msgstr "Poistumissivu"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expired"
+msgstr "Vanhentunut"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Expires"
+msgstr "Vanhenee"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Expires {expires}"
+msgstr "Vanhenee {expires}"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Export"
+msgstr "Vie"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Export progress"
+msgstr "Viennin edistyminen"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Exports"
+msgstr "Viennit"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Failed"
+msgstr "Epäonnistui"
+
+#: src/features/analytics/text.ts
+msgid "Feedback"
+msgstr "Palaute"
+
+#: src/features/analytics/Questions.tsx
+msgid "Fewer than 100 views"
+msgstr "Alle 100 näyttöä"
+
+#: src/features/analytics/text.ts
+msgid "File download"
+msgstr "Tiedoston lataus"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Files are made in the background and deleted seven days later."
+msgstr "Tiedostot tehdään taustalla ja poistetaan seitsemän päivää myöhemmin."
+
+#: src/features/analytics/ViewMenu.tsx
+msgid "Filter"
+msgstr ""
+
+#: src/features/analytics/RowLabel.tsx
+msgid "Filter by this"
+msgstr "Suodata tällä"
+
+#: src/features/analytics/Filters.tsx
+msgid "Filters"
+msgstr "Suodattimet"
+
+#: src/features/analytics/Retention.tsx
+msgid "First day"
+msgstr "Ensimmäinen päivä"
+
+#: src/features/analytics/Retention.tsx
+msgid "First month"
+msgstr "Ensimmäinen kuukausi"
+
+#: src/features/analytics/text.ts
+msgid "First page or screen"
+msgstr "Ensimmäinen sivu tai näkymä"
+
+#: src/features/analytics/text.ts
+msgid "First screen"
+msgstr "Ensimmäinen näkymä"
+
+#: src/features/analytics/Retention.tsx
+msgid "First week"
+msgstr "Ensimmäinen viikko"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote for iPhone"
+msgstr "Esimerkiksi Fieldnote iPhonelle"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "For example Fieldnote website"
+msgstr "Esimerkiksi Fieldnoten verkkosivusto"
+
+#: src/features/analytics/settings/General.tsx
+msgid "For revenue, an ISO code like EUR."
+msgstr "Tulolle ISO-koodi, kuten EUR."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an <0>API key</0> with the analytics:write scope, which stays on your server."
+msgstr "Sille, minkä vain taustajärjestelmäsi näkee, kuten rekisteröityminen tai maksu. Track välittää kävijän osoitteen ja selaimen, joten tapahtuma liittyy heidän käyntiinsä; pyyntöjä, joissa on Do Not Track tai Global Privacy Control, ei lähetetä. Se tarvitsee <0>API-avaimen</0>, jolla on scope analytics:write ja joka pysyy palvelimellasi."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "For what only your backend sees, such as a signup or a payment. Track forwards the visitor’s address and browser, so the event joins their visit; requests with Do Not Track or Global Privacy Control are not sent. It needs an API key with the analytics:write scope from an owner or admin, which stays on your server."
+msgstr "Sille, minkä vain taustajärjestelmäsi näkee, kuten rekisteröityminen tai maksu. Track välittää kävijän osoitteen ja selaimen, joten tapahtuma liittyy heidän käyntiinsä; pyyntöjä, joissa on Do Not Track tai Global Privacy Control, ei lähetetä. Se tarvitsee API-avaimen, jolla on scope analytics:write ja jonka antaa omistaja tai ylläpitäjä ja joka pysyy palvelimellasi."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Format"
+msgstr "Muoto"
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "From"
+msgstr "Lähettäjä"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
+msgstr "Sivustolta, joka ei ole yksi verkkotunnuksista, tai sovelluksesta, jonka alustaa ei ole otettu käyttöön."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "From pricing to signup"
+msgstr "Hinnoittelusta rekisteröitymiseen"
+
+#: src/features/analytics/Funnels.tsx
+#: src/features/analytics/views.ts
+msgid "Funnels"
+msgstr "Suppilot"
+
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "General"
+msgstr "Yleiset"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Go to goals"
+msgstr "Siirry tavoitteisiin"
+
+#. placeholder {0}: a.text
+#: src/features/analytics/Notes.tsx
+msgid "Goal “{0}” was created"
+msgstr "Tavoite ”{0}” luotiin"
+
+#: src/features/analytics/alertText.ts
+msgid "Goal drop"
+msgstr "Tavoitteen lasku"
+
+#: src/features/analytics/Goals.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Goals"
+msgstr "Tavoitteet"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Had an address removed"
+msgstr ""
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Health"
+msgstr "Terveys"
+
+#: src/features/analytics/text.ts
+msgid "Helpful"
+msgstr "Hyödyllinen"
+
+#: src/features/analytics/Questions.tsx
+msgid "Helpful and not helpful"
+msgstr "Hyödyllinen ja ei hyödyllinen"
+
+#: src/features/analytics/text.ts
+msgid "Helpful ratings out of all ratings."
+msgstr "Hyödylliset arviot kaikista arvioista."
+
+#: src/features/analytics/text.ts
+msgid "Helpful share"
+msgstr "Hyödyllisten osuus"
+
+#: src/features/analytics/text.ts
+msgid "Host"
+msgstr "Isäntä"
+
+#: src/features/analytics/text.ts
+msgid "Host or app"
+msgstr "Isäntä tai sovellus"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "How to install"
+msgstr "Näin asennat"
+
+#: src/features/analytics/Events.tsx
+msgid "How to send events"
+msgstr "Näin lähetät tapahtumia"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "I saved it"
+msgstr "Tallensin sen"
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "Inbox"
+msgstr "Postilaatikko"
+
+#: src/features/analytics/Overview.tsx
+msgid "Includes today so far; the days it is compared with are whole"
+msgstr ""
+
+#: src/features/analytics/settings/Install.tsx
+#: src/features/analytics/settings/Settings.tsx
+msgid "Install"
+msgstr "Asenna"
+
+#: src/features/analytics/text.ts
+msgid "Internal"
+msgstr "Sisäinen"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Invalid"
+msgstr "Virheellinen"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Investors"
+msgstr "Sijoittajat"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "iOS app"
+msgstr "iOS-sovellus"
+
+#: src/features/analytics/text.ts
+msgid "is"
+msgstr "on"
+
+#: src/features/analytics/text.ts
+msgid "is not"
+msgstr "ei ole"
+
+#: src/features/analytics/Segments.tsx
+msgid "It is gone for everyone who uses it. The numbers stay."
+msgstr "Se on poissa kaikilta, jotka käyttävät sitä. Luvut säilyvät."
+
+#: src/features/analytics/SharePage.tsx
+msgid "It may have expired or been revoked. Ask the person who shared it for a new one."
+msgstr "Se on voinut vanhentua tai se on voitu perua. Pyydä uusi sen jakaneelta."
+
+#: src/features/analytics/Funnels.tsx
+msgid "Its goals stay."
+msgstr "Sen tavoitteet säilyvät."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Its numbers are deleted too. This cannot be undone."
+msgstr "Sen luvut poistetaan myös. Tätä ei voi perua."
+
+#: src/features/analytics/Events.tsx
+msgid "Keep only visits with this value"
+msgstr "Säilytä vain käynnit, joilla on tämä arvo"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Key"
+msgstr "Avain"
+
+#: src/features/analytics/text.ts
+msgid "Language"
+msgstr "Kieli"
+
+#: src/features/analytics/text.ts
+msgid "Laptop"
+msgstr "Kannettava"
+
+#: src/features/analytics/text.ts
+msgid "Last 12 months"
+msgstr "Viimeiset 12 kuukautta"
+
+#: src/features/analytics/text.ts
+msgid "Last 28 days"
+msgstr "Viimeiset 28 päivää"
+
+#: src/features/analytics/text.ts
+msgid "Last 30 days"
+msgstr "Viimeiset 30 päivää"
+
+#: src/features/analytics/text.ts
+msgid "Last 6 months"
+msgstr "Viimeiset 6 kuukautta"
+
+#: src/features/analytics/text.ts
+msgid "Last 7 days"
+msgstr "Viimeiset 7 päivää"
+
+#: src/features/analytics/text.ts
+msgid "Last 90 days"
+msgstr "Viimeiset 90 päivää"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/settings/Health.tsx
+msgid "Last event"
+msgstr "Viimeisin tapahtuma"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Last event: {last}"
+msgstr "Viimeisin tapahtuma: {last}"
+
+#: src/features/analytics/text.ts
+msgid "Last month"
+msgstr "Viime kuukausi"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "last opened {viewed}"
+msgstr "viimeksi avattu {viewed}"
+
+#: src/features/analytics/text.ts
+msgid "Last page or screen"
+msgstr "Viimeinen sivu tai näkymä"
+
+#: src/features/analytics/text.ts
+msgid "Last screen"
+msgstr "Viimeinen näkymä"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Leave empty to keep the current one"
+msgstr "Jätä tyhjäksi säilyttääksesi nykyisen"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link an inbox to see support per page"
+msgstr "Liitä postilaatikko nähdäksesi tuen sivukohtaisesti"
+
+#: src/features/analytics/Questions.tsx
+msgid "Link inbox"
+msgstr "Liitä postilaatikko"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Link signed-in users to their contact"
+msgstr "Yhdistä kirjautuneet käyttäjät kontaktiinsa"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Location database"
+msgstr "Sijaintitietokanta"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Locations"
+msgstr "Sijainnit"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created}"
+msgstr "Tehty {created}"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Made {created} by {by}"
+msgstr "Tehty {created}, tekijä {by}"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key"
+msgstr "Tee uusi avain"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Make a new key?"
+msgstr "Tehdäänkö uusi avain?"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Make link"
+msgstr "Tee linkki"
+
+#: src/features/analytics/text.ts
+msgid "matches"
+msgstr "vastaa"
+
+#: src/features/analytics/text.ts
+msgid "Mobile"
+msgstr "Mobiili"
+
+#: src/features/analytics/Retention.tsx
+msgid "Month {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Monthly"
+msgstr "Kuukausittain"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Monthly limit"
+msgstr "Kuukausiraja"
+
+#: src/features/analytics/Retention.tsx
+msgid "Months"
+msgstr "Kuukaudet"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move down"
+msgstr "Siirrä alas"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/General.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Name"
+msgstr "Nimi"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs a linked inbox under General: its identity secret signs the tokens."
+msgstr "Tarvitsee liitetyn postilaatikon kohdassa Yleiset: sen identiteettisalaisuus allekirjoittaa tokenit."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Needs a linked inbox. {help}"
+msgstr "Tarvitsee liitetyn postilaatikon. {help}"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Needs the persistent id: a visitor is linked through it."
+msgstr "Tarvitsee pysyvän tunnuksen: kävijä yhdistetään sen kautta."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "never opened"
+msgstr "ei koskaan avattu"
+
+#: src/features/analytics/text.ts
+msgid "New"
+msgstr "Uusi"
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value} with {count}, none in the compared days."
+msgstr "Uusi {kind}: {value}, {count}, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/insightText.ts
+msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
+msgstr "Uusi {kind}: {value}. {metric}: {now}, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/Overview.tsx
+msgid "New and returning"
+msgstr "Uudet ja palaavat"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
+msgid "New funnel"
+msgstr "Uusi suppilo"
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/Goals.tsx
+msgid "New goal"
+msgstr "Uusi tavoite"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "New link"
+msgstr "Uusi linkki"
+
+#: src/features/analytics/text.ts
+msgid "New or returning"
+msgstr "Uusi tai palaava"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "New pricing page"
+msgstr "Uusi hinnoittelusivu"
+
+#: src/features/analytics/alertText.ts
+msgid "New referrer"
+msgstr "Uusi viittaaja"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "New share link"
+msgstr "Uusi jakolinkki"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "No comparison"
+msgstr "Ei vertailua"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "No consent features are offered."
+msgstr "Suostumusominaisuuksia ei tarjota."
+
+#: src/features/analytics/Questions.tsx
+msgid "No conversations, feedback, ratings or discussions from these pages in this range."
+msgstr "Ei keskusteluja, palautetta, arvioita tai keskusteluja näiltä sivuilta tällä aikavälillä."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "No event yet."
+msgstr "Ei vielä tapahtumaa."
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "No events yet"
+msgstr "Ei vielä tapahtumia"
+
+#: src/features/analytics/Funnels.tsx
+msgid "No funnels yet"
+msgstr "Ei vielä suppiloita"
+
+#: src/features/analytics/Goals.tsx
+msgid "No goals yet"
+msgstr "Ei vielä tavoitteita"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "No props are tracked."
+msgstr "Propeja ei seurata."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "No scheduled reports."
+msgstr "Ei ajastettuja raportteja."
+
+#: src/features/analytics/Segments.tsx
+msgid "No segment"
+msgstr "Ei segmenttiä"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "No share links yet. Owners and admins make them."
+msgstr "Ei vielä jakolinkkejä. Omistajat ja ylläpitäjät tekevät niitä."
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Nobody reached the first step in this range."
+msgstr "Kukaan ei päässyt ensimmäiseen vaiheeseen tällä aikavälillä."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "None"
+msgstr "Ei mitään"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "None yet"
+msgstr "Ei vielä yhtään"
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/settings/General.tsx
+msgid "None, owners and admins only"
+msgstr "Ei mitään, vain omistajat ja ylläpitäjät"
+
+#: src/features/analytics/Box.tsx
+msgid "Not available for this range."
+msgstr "Ei saatavilla tälle aikavälille."
+
+#: src/features/analytics/text.ts
+msgid "Not helpful"
+msgstr "Ei hyödyllinen"
+
+#: src/features/analytics/NoteDialog.tsx
+msgid "Note"
+msgstr "Muistiinpano"
+
+#: src/features/analytics/Notes.tsx
+msgid "Notes"
+msgstr "Muistiinpanot"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Nothing"
+msgstr "Ei mitään"
+
+#: src/features/analytics/Box.tsx
+#: src/features/analytics/Breakdown.tsx
+#: src/features/analytics/EventTable.tsx
+#: src/features/analytics/TimeChart.tsx
+msgid "Nothing counted in this range."
+msgstr "Mitään ei laskettu tällä aikavälillä."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Notify me"
+msgstr "Ilmoita minulle"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
+msgstr ""
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Off"
+msgstr "Pois"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
+msgstr "Tarjotaan vain kävijöille, jotka suostuvat suostumustyökalussasi. Kaikki muut lasketaan täsmälleen kuten ennenkin, yksi päivä kerrallaan ja ilman, että mitään tallennetaan laitteelle."
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
+msgstr "Yli 72 tuntia vanha. Sovellukset säilyttävät tapahtumia ilman yhteyttä enintään niin kauan."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On its way to {email}."
+msgstr "Matkalla osoitteeseen {email}."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
+msgstr "Jokaisen kuukauden 1. päivä klo 08.00 vyöhykkeessä {zone}, edellisestä kuukaudesta."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
+msgstr "Yksi IP-osoite tai alue per rivi, enintään 50, kuten toimistosi tai valvontapalvelu."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One path per line, up to 50. * stands for one part of the path, ** for any number of them."
+msgstr "Yksi polku per rivi, enintään 50. * tarkoittaa polun yhtä osaa, ** mitä tahansa määrää niitä."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "One per line, like https://example.com or https://*.example.com. Without any, no other site can show it in a frame."
+msgstr "Yksi per rivi, kuten https://example.com tai https://*.example.com. Ilman yhtään mikään muu sivusto ei voi näyttää sitä kehyksessä."
+
+#: src/features/analytics/settings/General.tsx
+msgid "One per line. *.example.com covers every subdomain, but not example.com itself."
+msgstr "Yksi per rivi. *.example.com kattaa jokaisen aliverkkotunnuksen, mutta ei itse example.comia."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "One prop name per line, up to 10, such as plan."
+msgstr "Yksi propin nimi per rivi, enintään 10, kuten plan."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "One row per day with visitors, visits, views, bounce rate, durations and scroll depth. At most 400 days."
+msgstr "Yksi rivi per päivä, jossa kävijät, käynnit, näytöt, poistumisprosentti, kestot ja vierityssyvyys. Enintään 400 päivää."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Only for you, by e-mail to {email}. Reports are plain numbers, with no images and nothing that tracks opening or clicks."
+msgstr "Vain sinulle, sähköpostitse osoitteeseen {email}. Raportit ovat pelkkiä lukuja, ilman kuvia ja ilman mitään, mikä seuraa avauksia tai napsautuksia."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Only members see it, to tell links apart."
+msgstr "Vain jäsenet näkevät sen, erottaakseen linkit toisistaan."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only the country is kept, never the region or city."
+msgstr "Vain maa säilytetään, ei koskaan aluetta tai kaupunkia."
+
+#: src/features/analytics/Realtime.tsx
+msgid "Only totals are shown. There is no list of individual visitors."
+msgstr "Vain summat näytetään. Yksittäisten kävijöiden listaa ei ole."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Only with consent"
+msgstr "Vain suostumuksella"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Only with prop"
+msgstr "Vain propilla"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Open consent features"
+msgstr "Avaa suostumusominaisuudet"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Open report"
+msgstr "Avaa raportti"
+
+#: src/features/analytics/text.ts
+msgid "Operating system"
+msgstr "Käyttöjärjestelmä"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Opt-out link"
+msgstr "Kieltäytymislinkki"
+
+#: src/features/analytics/text.ts
+msgid "Organic search"
+msgstr "Orgaaninen haku"
+
+#: src/features/analytics/text.ts
+msgid "OS version"
+msgstr "Käyttöjärjestelmän versio"
+
+#: src/features/analytics/text.ts
+msgid "Other"
+msgstr "Muu"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Other days…"
+msgstr ""
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Other drops"
+msgstr "Muut laskut"
+
+#: src/features/analytics/Events.tsx
+msgid "Other prop"
+msgstr "Toinen prop"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Other sites"
+msgstr "Muut sivustot"
+
+#: src/features/analytics/text.ts
+msgid "Outbound link"
+msgstr "Ulkoinen linkki"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Overview"
+msgstr "Yleiskatsaus"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Own domain"
+msgstr "Oma verkkotunnus"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
+msgstr "Omistajat ja ylläpitäjät tekevät suppiloita tavoitteista. Ne näkyvät tässä kunkin vaiheen poistumisen kanssa."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. They show up here with their conversions."
+msgstr "Omistajat ja ylläpitäjät tekevät tavoitteita. Ne näkyvät tässä konversioineen."
+
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/text.ts
+msgid "Page"
+msgstr "Sivu"
+
+#: src/features/analytics/text.ts
+msgid "Page feedback sent from the page."
+msgstr "Sivun palaute lähetetty sivulta."
+
+#: src/features/analytics/text.ts
+msgid "Page not found"
+msgstr "Sivua ei löydy"
+
+#: src/features/analytics/text.ts
+msgid "Page or screen"
+msgstr "Sivu tai näkymä"
+
+#: src/features/analytics/goalText.ts
+msgid "Page view of {path}"
+msgstr "Sivunäyttö: {path}"
+
+#: src/features/analytics/text.ts
+msgid "Pages"
+msgstr "Sivut"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens"
+msgstr "Sivut ja näkymät"
+
+#: src/features/analytics/text.ts
+msgid "Pages and screens viewed."
+msgstr "Katsotut sivut ja näkymät."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages not counted"
+msgstr "Sivut, joita ei lasketa"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pages that match a pattern are counted under one path, so every order page adds up as one. Addresses in a path are always replaced."
+msgstr "Mallia vastaavat sivut lasketaan yhden polun alle, joten jokainen tilaussivu summautuu yhdeksi. Polun osoitteet korvataan aina."
+
+#: src/features/analytics/text.ts
+msgid "Pages viewed."
+msgstr "Katsotut sivut."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews"
+msgstr "Sivunäytöt"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews divided by visits."
+msgstr "Sivunäytöt jaettuna käynneillä."
+
+#: src/features/analytics/text.ts
+msgid "Pageviews in the last 30 minutes"
+msgstr "Sivunäytöt viimeisen 30 minuutin aikana"
+
+#: src/features/analytics/text.ts
+msgid "Pageviews per minute"
+msgstr "Sivunäytöt minuutissa"
+
+#: src/features/analytics/text.ts
+msgid "Paid search"
+msgstr "Maksettu haku"
+
+#: src/features/analytics/text.ts
+msgid "Paid social"
+msgstr "Maksettu some"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/settings/Sharing.tsx
+#: src/features/analytics/Unlock.tsx
+msgid "Password"
+msgstr "Salasana"
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Past alerts"
+msgstr "Aiemmat hälytykset"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Path rules"
+msgstr "Polkusäännöt"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Pattern"
+msgstr "Malli"
+
+#: src/features/analytics/Segments.tsx
+msgid "Paying customers from Germany"
+msgstr "Maksavat asiakkaat Saksasta"
+
+#: src/features/analytics/text.ts
+msgid "Per 1,000 views"
+msgstr "1 000 näyttöä kohden"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per day"
+msgstr "päivässä"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Per day"
+msgstr "Päivää kohden"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per hour"
+msgstr "tunnissa"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "per week"
+msgstr "viikossa"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Period before"
+msgstr ""
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Persistent id"
+msgstr "Pysyvä tunnus"
+
+#: src/features/analytics/text.ts
+msgid "Phone"
+msgstr "Puhelin"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Pick a goal"
+msgstr "Valitse tavoite"
+
+#: src/features/analytics/Events.tsx
+msgid "Pick a prop to see the values this event carried."
+msgstr "Valitse prop nähdäksesi arvot, joita tämä tapahtuma kantoi."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Pick at least one platform."
+msgstr "Valitse vähintään yksi alusta."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Pick at least one view."
+msgstr "Valitse vähintään yksi näkymä."
+
+#: src/features/analytics/AddProperty.tsx
+#: src/features/analytics/text.ts
+msgid "Platform"
+msgstr "Alusta"
+
+#: src/features/analytics/settings/General.tsx
+msgid "Platforms"
+msgstr "Alustat"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Product"
+msgstr "Tuote"
+
+#: src/features/analytics/text.ts
+msgid "Prop"
+msgstr "Prop"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name"
+msgstr "Propin nimi"
+
+#: src/features/analytics/Events.tsx
+msgid "Prop name, like plan"
+msgstr "Propin nimi, kuten plan"
+
+#: src/features/analytics/Events.tsx
+msgid "Properties for children keep no props, only the address of outbound links and downloads."
+msgstr "Lapsille tarkoitetut ominaisuudet eivät säilytä propeja, vain ulkoisten linkkien ja latausten osoitteen."
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Properties for children keep no props, so none can be tracked."
+msgstr "Lapsille tarkoitetut ominaisuudet eivät säilytä propeja, joten mitään ei voi seurata."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "Properties for children never keep an id on the device or link visits to a contact."
+msgstr "Lapsille tarkoitetut ominaisuudet eivät koskaan säilytä tunnusta laitteella tai yhdistä käyntejä kontaktiin."
+
+#: src/features/analytics/Retention.tsx
+msgid "Properties for children never keep an id on the device, so they have no retention."
+msgstr "Lapsille tarkoitetut ominaisuudet eivät koskaan säilytä tunnusta laitteella, joten niillä ei ole säilytystä."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Property name"
+msgstr "Ominaisuuden nimi"
+
+#: src/features/analytics/Events.tsx
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Props"
+msgstr "Propit"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put the script in the head of every page. It counts page views, also when a single-page app changes the address, and stores nothing on the visitor’s device."
+msgstr "Laita skripti jokaisen sivun headiin. Se laskee sivunäytöt, myös kun single-page-sovellus vaihtaa osoitetta, eikä tallenna mitään kävijän laitteelle."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
+msgstr "Laita nämä linkit tietosuojasivullesi. Kieltäytyminen on ainoa asia, jonka skripti tallentaa kävijän laitteelle, ja vain kun he sitä pyytävät. Kävijöitä, joilla on Do Not Track tai Global Privacy Control, ei koskaan lasketa."
+
+#: src/features/analytics/Questions.tsx
+#: src/features/analytics/views.ts
+msgid "Questions"
+msgstr ""
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Range"
+msgstr "Aikaväli"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ranked by conversations per 1,000 views; pages with fewer than 100 views come after the others. Counted per page and day, never per visitor or contact."
+msgstr "Järjestetty keskustelujen mukaan 1 000 näyttöä kohden; sivut, joilla on alle 100 näyttöä, tulevat muiden jälkeen. Lasketaan sivua ja päivää kohden, ei koskaan kävijää tai kontaktia kohden."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Rate limits"
+msgstr "Nopeusrajat"
+
+#: src/features/analytics/Questions.tsx
+msgid "Ratings"
+msgstr "Arviot"
+
+#: src/features/analytics/settings/Exports.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw events"
+msgstr "Raakatapahtumat"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Raw exports cover at most 31 days."
+msgstr "Raakaviennit kattavat enintään 31 päivää."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Reached when a visitor"
+msgstr "Saavutetaan, kun kävijä"
+
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Realtime"
+msgstr "Reaaliaika"
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour, last at {built}."
+msgstr ""
+
+#: src/features/analytics/Retention.tsx
+msgid "Rebuilt every hour."
+msgstr "Rakennetaan uudelleen tunnin välein."
+
+#: src/features/analytics/text.ts
+msgid "Referral"
+msgstr "Viittaus"
+
+#: src/features/analytics/text.ts
+msgid "Referrer"
+msgstr "Viittaaja"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Refused"
+msgstr "Hylätty"
+
+#: src/features/analytics/text.ts
+msgid "Region"
+msgstr "Alue"
+
+#: src/features/analytics/Filters.tsx
+msgid "Remove filter"
+msgstr "Poista suodatin"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Remove rule"
+msgstr "Poista sääntö"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Remove step"
+msgstr "Poista vaihe"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Rename “{0}”…"
+msgstr "Nimeä ”{0}” uudelleen …"
+
+#: src/features/analytics/Segments.tsx
+msgid "Rename segment"
+msgstr "Nimeä segmentti uudelleen"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Render the component once, in the root layout. It renders nothing; useYuvaAnalytics() gives the methods anywhere below it."
+msgstr "Renderöi komponentti kerran juuriasettelussa. Se ei renderöi mitään; useYuvaAnalytics() antaa metodit missä tahansa sen alapuolella."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Report"
+msgstr "Raportti"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+msgid "Reports"
+msgstr ""
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/views.ts
+msgid "Retention"
+msgstr "Säilyvyys"
+
+#: src/features/analytics/Retention.tsx
+msgid "Retention needs consent features"
+msgstr "Säilyvyys tarvitsee suostumusominaisuudet"
+
+#: src/features/analytics/text.ts
+msgid "Returning"
+msgstr "Palaava"
+
+#: src/features/analytics/Revenue.tsx
+#: src/features/analytics/text.ts
+msgid "Revenue"
+msgstr "Tulo"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke"
+msgstr "Peru"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoke {name}?"
+msgstr "Perutaanko {name}?"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Revoked"
+msgstr "Peruttu"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Rows"
+msgstr "Rivit"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Running"
+msgstr "Käynnissä"
+
+#: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/GoalDialog.tsx
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/Segments.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Save"
+msgstr "Tallenna"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Save the changes to “{0}”"
+msgstr "Tallenna muutokset kohteeseen ”{0}”"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save the filters as a new segment…"
+msgstr "Tallenna suodattimet uudeksi segmentiksi …"
+
+#: src/features/analytics/Segments.tsx
+msgid "Save these filters as a segment"
+msgstr "Tallenna nämä suodattimet segmentiksi"
+
+#: src/features/analytics/text.ts
+msgid "Screen"
+msgstr "Näyttö"
+
+#: src/features/analytics/text.ts
+msgid "Screen size"
+msgstr "Näytön koko"
+
+#: src/features/analytics/text.ts
+msgid "Screen views"
+msgstr "Näyttönäytöt"
+
+#: src/features/analytics/text.ts
+msgid "Screen views divided by visits."
+msgstr "Näyttönäytöt jaettuna käynneillä."
+
+#: src/features/analytics/text.ts
+msgid "Screen views in the last 30 minutes"
+msgstr "Näyttönäytöt viimeisen 30 minuutin aikana"
+
+#: src/features/analytics/text.ts
+msgid "Screen views per minute"
+msgstr "Näyttönäytöt minuutissa"
+
+#: src/features/analytics/text.ts
+msgid "Screens"
+msgstr "Näytöt"
+
+#: src/features/analytics/text.ts
+msgid "Screens viewed."
+msgstr "Katsotut näytöt."
+
+#: src/features/analytics/text.ts
+msgid "Scroll depth"
+msgstr "Vierityssyvyys"
+
+#: src/features/analytics/goalText.ts
+msgid "Scrolled to {pct} on {path}"
+msgstr "Vieritetty kohtaan {pct} sivulla {path}"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Scrolls"
+msgstr "Vierittämiset"
+
+#. placeholder {0}: current.name
+#: src/features/analytics/Segments.tsx
+msgid "Segment: {0}"
+msgstr ""
+
+#: src/features/analytics/Segments.tsx
+msgid "Segments"
+msgstr "Segmentit"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Send a screen or an event from your app or backend while this page is open, and see whether it reached the server. Refreshes every 5 seconds."
+msgstr "Lähetä näkymä tai tapahtuma sovelluksestasi tai taustajärjestelmästäsi tämän sivun ollessa auki ja katso, saavuttiko se palvelimen. Päivittyy 5 sekunnin välein."
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Send me one now"
+msgstr "Lähetä minulle yksi nyt"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Sends an event"
+msgstr "Lähettää tapahtuman"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Separate several with spaces. *.example.com covers every subdomain."
+msgstr "Erota useampi välilyönnein. *.example.com kattaa kaikki aliverkkotunnukset."
+
+#: src/features/analytics/text.ts
+msgid "Server"
+msgstr "Palvelin"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Server busy"
+msgstr "Palvelin kiireinen"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/views.ts
+msgid "Settings"
+msgstr "Asetukset"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Share"
+msgstr "Jaa"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Share links"
+msgstr "Jakolinkit"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Shared with Yuva"
+msgstr "Jaettu Yuvan kanssa"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Sharing"
+msgstr "Jakaminen"
+
+#: src/features/analytics/Events.tsx
+msgid "Show"
+msgstr "Näytä"
+
+#: src/features/analytics/FunnelReport.tsx
+#: src/features/analytics/QueryProblem.tsx
+msgid "Show from {day}"
+msgstr "Näytä {day} alkaen"
+
+#: src/features/analytics/Events.tsx
+msgid "Show its props"
+msgstr "Näytä sen propit"
+
+#: src/features/analytics/PeriodPicker.tsx
+msgid "Show the days"
+msgstr "Näytä päivät"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "Show the last 30 days"
+msgstr "Näytä viimeiset 30 päivää"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Signed up"
+msgstr "Rekisteröityi"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Sites and apps"
+msgstr "Sivustot ja sovellukset"
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "Sites that may embed it"
+msgstr "Sivustot, jotka voivat upottaa sen"
+
+#: src/features/analytics/text.ts
+msgid "Social"
+msgstr "Sosiaalinen"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Some events were dropped. The reasons are below."
+msgstr "Joitakin tapahtumia hylättiin. Syyt ovat alla."
+
+#: src/features/analytics/text.ts
+msgid "Source"
+msgstr "Lähde"
+
+#: src/features/analytics/Overview.tsx
+#: src/features/analytics/Realtime.tsx
+#: src/features/analytics/shareText.ts
+#: src/features/analytics/views.ts
+msgid "Sources"
+msgstr "Lähteet"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Start over"
+msgstr "Aloita alusta"
+
+#: src/features/analytics/Overview.tsx
+msgid "Started a conversation"
+msgstr "Aloitti keskustelun"
+
+#. placeholder {0}: i + 1
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Step {0}"
+msgstr "Vaihe {0}"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Steps"
+msgstr "Vaiheet"
+
+#: src/features/analytics/alertText.ts
+msgid "Support load"
+msgstr "Tuen kuormitus"
+
+#: src/features/analytics/Questions.tsx
+msgid "Support numbers can only be filtered by page and host. The other filters are left out here."
+msgstr "Tuen lukuja voi suodattaa vain sivun ja isännän mukaan. Muut suodattimet jätetään tässä pois."
+
+#: src/features/analytics/text.ts
+msgid "Tablet"
+msgstr "Tabletti"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Taken and stored. They show up in Realtime within a minute."
+msgstr "Vastaanotettu ja tallennettu. Ne näkyvät Reaaliajassa minuutin sisällä."
+
+#: src/features/analytics/settings/Settings.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Test events"
+msgstr "Testitapahtumat"
+
+#: src/features/analytics/Unlock.tsx
+msgid "That password is not right."
+msgstr "Tuo salasana ei ole oikein."
+
+#: src/features/analytics/AddProperty.tsx
+msgid "The app’s own website. Events from the app are not checked against it."
+msgstr "Sovelluksen oma verkkosivusto. Sovelluksen tapahtumia ei tarkisteta sitä vasten."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The current key keeps working for 24 hours, so you can update your pages without losing events. Making another key within that time ends the old one at once."
+msgstr "Nykyinen avain toimii vielä 24 tuntia, jotta voit päivittää sivusi menettämättä tapahtumia. Toisen avaimen tekeminen sinä aikana päättää vanhan heti."
+
+#: src/features/analytics/text.ts
+msgid "The deepest point reached on the page, per view."
+msgstr "Syvin sivulla saavutettu kohta, näyttöä kohden."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The export failed on the server."
+msgstr "Vienti epäonnistui palvelimella."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The file would be larger than 1 GiB. Export a shorter range."
+msgstr "Tiedosto olisi suurempi kuin 1 GiB. Vie lyhyempi aikaväli."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The files are gone for everyone."
+msgstr ""
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "The first event arrived at {at}."
+msgstr "Ensimmäinen tapahtuma saapui {at}."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
+msgstr "Avain on julkinen, kuten chat-avain: jokainen sivu kantaa sitä, ja se toimii vain ominaisuuden verkkotunnuksilla."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The key stops working at once, and all visits, events and totals are deleted. This cannot be undone."
+msgstr "Avain lakkaa toimimasta heti, ja kaikki käynnit, tapahtumat ja summat poistetaan. Tätä ei voi perua."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The last 30 days"
+msgstr "Viimeiset 30 päivää"
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and leaves the list."
+msgstr "Linkki lakkaa toimimasta heti ja poistuu listalta."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The link stops working at once and stays in the list."
+msgstr "Linkki lakkaa toimimasta heti ja pysyy listalla."
+
+#: src/features/analytics/settings/ShareDialog.tsx
+msgid "The link stops working at the end of this day in {timezone}. Leave empty to keep it until revoked."
+msgstr "Linkki lakkaa toimimasta tämän päivän lopussa vyöhykkeessä {timezone}. Jätä tyhjäksi säilyttääksesi sen perumiseen asti."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and leave the list."
+msgstr "Linkit lakkaavat toimimasta heti ja poistuvat listalta."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "The links stop working at once and stay in the list."
+msgstr "Linkit lakkaavat toimimasta heti ja pysyvät listalla."
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "The module adds a client plugin and the useYuvaAnalytics() composable. NUXT_PUBLIC_YUVA_ANALYTICS_KEY overrides the key at runtime."
+msgstr "Moduuli lisää asiakasliitännäisen ja useYuvaAnalytics()-composablen. NUXT_PUBLIC_YUVA_ANALYTICS_KEY ohittaa avaimen ajon aikana."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "The name does not match. Type it exactly as shown."
+msgstr "Nimi ei täsmää. Kirjoita se täsmälleen kuten näytetään."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "The name given to track(), or outbound_click, file_download, not_found, chat_open."
+msgstr "Nimi, joka annettiin funktiolle track(), tai outbound_click, file_download, not_found, chat_open."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "The previous key keeps working until {at}. Update every page and app before then."
+msgstr "Edellinen avain toimii {at} asti. Päivitä jokainen sivu ja sovellus ennen sitä."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The query could not be run."
+msgstr "Kyselyä ei voitu ajaa."
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "The range is outside the detailed records."
+msgstr "Aikaväli on yksityiskohtaisten tietojen ulkopuolella."
+
+#: src/features/analytics/SharePage.tsx
+msgid "The report could not be loaded"
+msgstr "Raporttia ei voitu ladata"
+
+#: src/features/analytics/settings/Health.tsx
+msgid "The server’s own database"
+msgstr "Palvelimen oma tietokanta"
+
+#: src/features/analytics/Funnels.tsx
+msgid "Their goals stay."
+msgstr "Niiden tavoitteet säilyvät."
+
+#: src/features/analytics/Goals.tsx
+msgid "Their numbers are deleted too. This cannot be undone."
+msgstr "Niiden luvut poistetaan myös. Tätä ei voi perua."
+
+#: src/features/analytics/SharePage.tsx
+msgid "Theme and language"
+msgstr ""
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need detailed records that are no longer kept for this range."
+msgstr "Nämä suodattimet tarvitsevat yksityiskohtaisia tietoja, joita ei enää säilytetä tälle aikavälille."
+
+#: src/features/analytics/QueryProblem.tsx
+msgid "These filters need the detailed records, which are kept since {day}. Earlier days only have totals per page, source, place and device."
+msgstr "Nämä suodattimet tarvitsevat yksityiskohtaiset tiedot, jotka säilytetään {day} lähtien. Aiemmilla päivillä on vain summat sivua, lähdettä, paikkaa ja laitetta kohden."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "This cannot be undone."
+msgstr "Tätä ei voi perua."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal has numbers from {since} on. Days before that show none."
+msgstr "Tällä tavoitteella on lukuja {since} alkaen. Sitä aiemmat päivät eivät näytä mitään."
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
+msgstr "Tämä tavoite on suppilon vaihe. Poista se ensin suppilosta tai poista suppilo."
+
+#: src/features/analytics/SharePage.tsx
+msgid "This link is not available"
+msgstr "Tämä linkki ei ole saatavilla"
+
+#: src/features/analytics/text.ts
+msgid "This month"
+msgstr "Tässä kuussa"
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "This property already has a funnel with this name."
+msgstr "Tällä ominaisuudella on jo suppilo tällä nimellä."
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "This property already has a goal with this name."
+msgstr "Tällä ominaisuudella on jo tavoite tällä nimellä."
+
+#: src/features/analytics/Segments.tsx
+msgid "This property already has a segment with this name."
+msgstr "Tällä ominaisuudella on jo segmentti tällä nimellä."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "This range cannot be exported. Pick a shorter one, or one inside the detailed records."
+msgstr "Tätä aikaväliä ei voi viedä. Valitse lyhyempi tai yksityiskohtaisten tietojen sisällä oleva."
+
+#: src/features/analytics/Unlock.tsx
+msgid "This report has a password"
+msgstr "Tällä raportilla on salasana"
+
+#: src/features/analytics/UsageNotice.tsx
+msgid "This workspace reached its {limit} analytics events for this month. New events are dropped until the month ends."
+msgstr "Tämä työtila saavutti tämän kuun {limit} analytiikkatapahtumaa. Uudet tapahtumat hylätään kuun loppuun asti."
+
+#: src/features/analytics/text.ts
+msgid "This year"
+msgstr "Tänä vuonna"
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Tässä työtilassa on jo kolme vientiä käynnissä. Yritä uudelleen, kun yksi valmistuu."
+
+#: src/features/analytics/text.ts
+msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
+msgstr "Käynnin ensimmäisen ja viimeisen tapahtuman välinen aika keskimäärin. Poistumiset lasketaan nollaksi."
+
+#: src/features/analytics/text.ts
+msgid "Time on page"
+msgstr "Aika sivulla"
+
+#: src/features/analytics/text.ts
+msgid "Time the page was visible and in focus, per view."
+msgstr "Aika, jonka sivu oli näkyvissä ja kohdistettuna, näyttöä kohden."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Time zone"
+msgstr "Aikavyöhyke"
+
+#: src/features/analytics/text.ts
+msgid "Times the goal was reached, also several times by one visitor."
+msgstr "Kuinka monta kertaa tavoite saavutettiin, myös useita kertoja yhdellä kävijällä."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated helpful."
+msgstr "Kuinka monta kertaa sivu arvioitiin hyödylliseksi."
+
+#: src/features/analytics/text.ts
+msgid "Times the page was rated not helpful."
+msgstr "Kuinka monta kertaa sivu arvioitiin ei hyödylliseksi."
+
+#: src/features/analytics/NoteDialog.tsx
+#: src/features/analytics/settings/DeleteData.tsx
+#: src/features/analytics/settings/NewExport.tsx
+msgid "To"
+msgstr "Vastaanottaja"
+
+#: src/features/analytics/text.ts
+msgid "Today"
+msgstr "Tänään"
+
+#: src/features/analytics/settings/Health.tsx
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Too late"
+msgstr "Liian myöhään"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Too many requests from your network. Wait a minute and reload the page."
+msgstr "Verkostasi tuli liian monta pyyntöä. Odota minuutti ja lataa sivu uudelleen."
+
+#: src/features/analytics/Unlock.tsx
+msgid "Too many tries. Wait a minute and try again."
+msgstr "Liian monta yritystä. Odota minuutti ja yritä uudelleen."
+
+#: src/features/analytics/text.ts
+msgid "Top pages"
+msgstr "Suosituimmat sivut"
+
+#: src/features/analytics/text.ts
+msgid "Top pages and screens"
+msgstr "Suosituimmat sivut ja näkymät"
+
+#: src/features/analytics/text.ts
+msgid "Top screens"
+msgstr "Suosituimmat näkymät"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "Tracked props"
+msgstr "Seuratut propit"
+
+#: src/features/analytics/settings/Settings.tsx
+msgid "Tracking"
+msgstr "Seuranta"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic drop"
+msgstr "Liikenteen lasku"
+
+#: src/features/analytics/alertText.ts
+msgid "Traffic spike"
+msgstr "Liikenteen piikki"
+
+#: src/features/analytics/SharePage.tsx
+msgid "Try again"
+msgstr "Yritä uudelleen"
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Turn on {name} under Platforms in the general settings first. Until then the server refuses the app’s events."
+msgstr "Ota ensin {name} käyttöön yleisissä asetuksissa kohdassa Alustat. Siihen asti palvelin hylkää sovelluksen tapahtumat."
+
+#: src/features/analytics/FunnelDialog.tsx
+msgid "Two to eight goals, in the order visitors reach them within one visit."
+msgstr "Kahdesta kahdeksaan tavoitetta siinä järjestyksessä, jossa kävijät saavuttavat ne yhden käynnin aikana."
+
+#: src/features/analytics/settings/DeleteData.tsx
+msgid "Type the property’s name to delete it and all its data."
+msgstr "Kirjoita ominaisuuden nimi poistaaksesi sen ja kaikki sen tiedot."
+
+#: src/features/analytics/text.ts
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "Up to 100 events per request, each with the visitor’s IP address and user agent or your own visitor_key. Neither is stored. Events left out as invalid come back in errors with their position; see what arrived under Test events."
+msgstr "Enintään 100 tapahtumaa pyyntöä kohden, kussakin kävijän IP-osoite ja user agent tai oma visitor_key. Kumpaakaan ei tallenneta. Virheellisinä pois jätetyt tapahtumat palaavat errors-kentässä sijainteineen; katso, mitä saapui, kohdasta Testitapahtumat."
+
+#: src/features/analytics/text.ts
+msgid "UTM campaign"
+msgstr "UTM-kampanja"
+
+#: src/features/analytics/text.ts
+msgid "UTM content"
+msgstr "UTM-sisältö"
+
+#: src/features/analytics/text.ts
+msgid "UTM medium"
+msgstr "UTM-medium"
+
+#: src/features/analytics/text.ts
+msgid "UTM source"
+msgstr "UTM-lähde"
+
+#: src/features/analytics/text.ts
+msgid "UTM term"
+msgstr "UTM-termi"
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/settings/ShareDialog.tsx
+#: src/features/analytics/SharePage.tsx
+#: src/features/analytics/text.ts
+msgid "Views"
+msgstr "Näytöt"
+
+#: src/features/analytics/GoalDialog.tsx
+msgid "Views a page"
+msgstr "Katsoo sivun"
+
+#: src/features/analytics/text.ts
+msgid "Views divided by visits."
+msgstr "Näytöt jaettuna käynneillä."
+
+#: src/features/analytics/alertText.ts
+msgid "Views fell to {now} in two hours, against {usual} usually."
+msgstr "Näytöt laskivat kahdessa tunnissa lukuun {now}, kun tavallisesti {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Views in the last 30 minutes"
+msgstr "Näytöt viimeisen 30 minuutin aikana"
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at least three times the same hours of the week before."
+msgstr "Viimeisen kahden tunnin näytöt ovat vähintään kolminkertaiset edellisen viikon samoihin tunteihin verrattuna."
+
+#: src/features/analytics/alertText.ts
+msgid "Views of the last two hours are at most half the same hours of the week before."
+msgstr "Viimeisen kahden tunnin näytöt ovat enintään puolet edellisen viikon samoista tunneista."
+
+#: src/features/analytics/text.ts
+msgid "Views per minute"
+msgstr "Näytöt minuutissa"
+
+#: src/features/analytics/text.ts
+msgid "Views per visit"
+msgstr "Näytöt käyntiä kohden"
+
+#: src/features/analytics/alertText.ts
+msgid "Views rose to {now} in two hours, against {usual} usually."
+msgstr "Näytöt nousivat kahdessa tunnissa lukuun {now}, kun tavallisesti {usual}."
+
+#: src/features/analytics/text.ts
+msgid "Visit duration"
+msgstr "Käynnin kesto"
+
+#: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/Retention.tsx
+#: src/features/analytics/text.ts
+msgid "Visitors"
+msgstr "Kävijät"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Visitors in the last 30 minutes"
+msgstr "Kävijät viimeisen 30 minuutin aikana"
+
+#: src/features/analytics/PropertiesPage.tsx
+msgid "Visitors today"
+msgstr "Kävijät tänään"
+
+#: src/features/analytics/Retention.tsx
+msgid "Visitors who came back"
+msgstr "Kävijät, jotka palasivat"
+
+#: src/features/analytics/text.ts
+msgid "Visitors who reached the goal, per day, added up over the days of the range."
+msgstr "Kävijät, jotka saavuttivat tavoitteen, päivittäin, summattuna aikavälin päiville."
+
+#: src/features/analytics/settings/Health.tsx
+msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
+msgstr "Kävijät, joilla on Do Not Track tai Global Privacy Control, eivät lähetä mitään, joten heitä ei lasketa täälläkään. Hylätystä tapahtumasta ei säilytetä muuta kuin sen määrä."
+
+#: src/features/analytics/PropertyPage.tsx
+#: src/features/analytics/text.ts
+msgid "Visits"
+msgstr "Käynnit"
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page or screen view and nothing else."
+msgstr "Käynnit, joissa on yksi sivu- tai näyttönäyttö eikä muuta."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one page view and nothing else."
+msgstr "Käynnit, joissa on yksi sivunäyttö eikä muuta."
+
+#: src/features/analytics/text.ts
+msgid "Visits with one screen view and nothing else."
+msgstr "Käynnit, joissa on yksi näyttönäyttö eikä muuta."
+
+#: src/features/analytics/settings/Install.tsx
+msgid "Vue, Astro, other"
+msgstr "Vue, Astro, muu"
+
+#: src/features/analytics/settings/Exports.tsx
+msgid "Waiting"
+msgstr "Odottaa"
+
+#: src/features/analytics/settings/TestEvents.tsx
+msgid "Waiting for events since {at}."
+msgstr "Odotetaan tapahtumia {at} lähtien."
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Waiting for the first event"
+msgstr "Odotetaan ensimmäistä tapahtumaa"
+
+#: src/features/analytics/FirstEvent.tsx
+msgid "Watch it live"
+msgstr "Seuraa livenä"
+
+#: src/features/analytics/text.ts
+msgid "Web"
+msgstr "Web"
+
+#: src/features/analytics/AddProperty.tsx
+msgid "Website"
+msgstr "Verkkosivusto"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Website or app"
+msgstr "Verkkosivusto tai sovellus"
+
+#: src/features/analytics/Retention.tsx
+msgid "Week {i}"
+msgstr ""
+
+#: src/features/analytics/settings/Alerts.tsx
+msgid "Weekly"
+msgstr "Viikoittain"
+
+#: src/features/analytics/Retention.tsx
+msgid "Weeks"
+msgstr "Viikot"
+
+#: src/features/analytics/Insights.tsx
+msgid "What changed"
+msgstr "Mikä muuttui"
+
+#: src/features/analytics/settings/Tracking.tsx
+msgid "What is counted"
+msgstr ""
+
+#: src/features/analytics/text.ts
+msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
+msgstr "Mitä tavoitteen tapahtumat kantoivat, valuutoittain. Valuuttoja ei koskaan muunneta tai summata."
+
+#: src/features/analytics/settings/NewExport.tsx
+msgid "What to export"
+msgstr "Mitä viedään"
+
+#: src/features/analytics/GoalDetail.tsx
+msgid "Where conversions come from"
+msgstr "Mistä konversiot tulevat"
+
+#: src/features/analytics/settings/SnippetHint.tsx
+msgid "With data-consent=\"required\" the script sends nothing until your consent tool says the visitor agreed. Set Collection to “Only with consent” in the general settings too, so the server refuses events without it."
+msgstr "Kun data-consent=\"required\", skripti ei lähetä mitään, ennen kuin suostumustyökalusi kertoo kävijän suostuneen. Aseta myös Keräys-asetukseksi ”Vain suostumuksella” yleisissä asetuksissa, jotta palvelin hylkää tapahtumat ilman sitä."
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "With yuva.consent and persistent set to true, the device keeps a random id for 13 months. The visitor counts once over several days, is told apart as new or returning, fills retention and is followed across days in funnels. Never under Do Not Track or Global Privacy Control."
+msgstr "Kun yuva.consent ja persistent true, laite säilyttää satunnaisen tunnuksen 13 kuukautta. Kävijä lasketaan kerran usean päivän yli, erotetaan uutena tai palaavana, täyttää säilyvyyden ja häntä seurataan päivien yli suppiloissa. Ei koskaan Do Not Trackin tai Global Privacy Controlin alaisena."
+
+#: src/features/analytics/text.ts
+msgid "Without consent"
+msgstr "Ilman suostumusta"
+
+#: src/features/analytics/Retention.tsx
+msgid "Without cookies a visitor is new every day, so nobody can be followed from one day to the next. Only visitors who agree to a persistent id in your consent tool show up here."
+msgstr "Ilman evästeitä kävijä on uusi joka päivä, joten ketään ei voi seurata päivästä toiseen. Täällä näkyvät vain kävijät, jotka suostuvat pysyvään tunnukseen suostumustyökalussasi."
+
+#: src/features/analytics/settings/General.tsx
+msgid "Without cookies, for everyone"
+msgstr "Ilman evästeitä, kaikille"
+
+#: src/features/analytics/text.ts
+msgid "Yesterday"
+msgstr "Eilen"
+
+#: src/features/analytics/Unlock.tsx
+msgid "Your access ended. Enter the password again to keep reading."
+msgstr "Pääsysi päättyi. Anna salasana uudelleen jatkaaksesi lukemista."
+
+#: src/features/analytics/settings/Sharing.tsx
+msgid "Your new share link"
+msgstr "Uusi jakolinkkisi"
+
+#: src/features/analytics/settings/ConsentFeatures.tsx
+msgid "yuva.identify with a token from your backend, signed like a chat session, links the visitor’s visits to their contact. They show on the contact’s page under Recent visits. Forged or reused tokens are ignored."
+msgstr "yuva.identify taustajärjestelmäsi tokenilla, allekirjoitettuna kuten chat-istunto, yhdistää kävijän käynnit hänen kontaktiinsa. Ne näkyvät kontaktin sivulla kohdassa Viimeaikaiset käynnit. Väärennetyt tai uudelleenkäytetyt tokenit ohitetaan."

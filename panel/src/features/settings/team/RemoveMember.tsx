@@ -1,0 +1,83 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { useState } from "react"
+import { useNavigate } from "react-router"
+
+import { LinkForm } from "@/features/linking/LinkForm"
+import { PickField } from "@/features/settings/inputs"
+import { useChange } from "@/features/settings/queries"
+import { api, unwrap, type MailboxOnLeave, type Member } from "@/lib/api"
+import { formatBytes } from "@/lib/format"
+import { keys } from "@/lib/keys"
+import { useSession } from "@/lib/session"
+import { memberName, useAllInboxes, useMembers } from "@/lib/workspace"
+
+const DELETE = "delete"
+
+export function RemoveMember({ member, onClose }: { member: Member; onClose: () => void }) {
+  const { t, i18n } = useLingui()
+  const navigate = useNavigate()
+  const { workspaceId: ws } = useSession()
+  const inboxes = useAllInboxes()
+  const owned = (inboxes.data ?? []).filter((i) => i.owner_member_id === member.id)
+  const others = (useMembers().data ?? []).filter((m) => m.id !== member.id)
+  const [to, setTo] = useState<Record<string, string>>({})
+  const name = member.name || member.email
+  const remove = useChange(
+    () => {
+      const mailboxes: MailboxOnLeave[] = owned.map((i) =>
+        to[i.id] === DELETE
+          ? { inbox_id: i.id, action: "delete" }
+          : { inbox_id: i.id, action: "hand_over", to_member_id: to[i.id] }
+      )
+      return unwrap(
+        api.DELETE("/v1/members/{memberId}", {
+          params: { path: { memberId: member.id } },
+          ...(mailboxes.length > 0 ? { body: { mailboxes } } : {}),
+        })
+      )
+    },
+    keys.members(ws),
+    keys.inboxes(ws)
+  )
+  return (
+    <LinkForm
+      title={<Trans>Remove {name}?</Trans>}
+      description={
+        owned.length > 0 ? (
+          <Trans>
+            {name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to
+            another member. You do not read them either way.
+          </Trans>
+        ) : (
+          <Trans>Their conversations stay; they lose access at once.</Trans>
+        )
+      }
+      submit={<Trans>Remove {name}</Trans>}
+      destructive
+      busy={remove.isPending}
+      ready={!!inboxes.data && owned.every((i) => to[i.id])}
+      error={remove.error}
+      onSubmit={() => remove.mutate(undefined, { onSuccess: () => navigate("/team", { replace: true }) })}
+      onClose={onClose}
+    >
+      {owned.map((i) => (
+        <PickField
+          key={i.id}
+          id={`mailbox-${i.id}`}
+          label={i.name}
+          hint={[...(i.mailbox?.addresses ?? []), formatBytes(i.mailbox?.storage_bytes ?? 0, i18n.locale)].join(" · ")}
+          value={to[i.id] ?? ""}
+          placeholder={t`Choose what happens`}
+          options={[
+            ...others.map((m) => {
+              const who = memberName(m)
+              return [m.id, t`Hand over to ${who}`] as const
+            }),
+            [DELETE, t`Delete with everything in it`],
+          ]}
+          onChange={(v) => setTo({ ...to, [i.id]: v })}
+        />
+      ))}
+    </LinkForm>
+  )
+}

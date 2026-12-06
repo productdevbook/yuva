@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ar\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (نسخة)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{used} من {limit}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "حفظها {who} {when}، بعد أن بدأت التعديل. تبقى تغييراتك على هذا الجهاز حتى تختار."
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "الزر يحتاج إلى رابط."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "عنوان واضح"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "يمكن أن يحتوي التصميم على 200 كتلة كحد أقصى."
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "يمكن أن يحتوي التصميم على كتلة رسالة واحدة."
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "الحقل بلا قيمة بديلة قد يترك فراغًا، مثل «مرحبًا ،»."
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "مجموعة كتل على خلفيتها الخاصة"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "ذُكرت لغة مرتين، أو أن اللغة الاحتياطية ليست من لغات التصميم."
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "رابط يبدو كزر"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "الحقل الدمجي بلا قيمة بديلة، فقد يكون فارغًا لدى بعض الأشخاص."
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "حقل الدمج في هذا التصميم بلا قيمة بديلة وهو فارغ لهذا الشخص."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "أنشأ إصدار أحدث من Yuva هذا التصميم. يمكنك الاطلاع عليه هنا، لكن لا تعديله."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "خط رفيع بين الأجزاء"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "عنوان بثلاثة أحجام"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "بقيت ترجمة لكتلة لم يعد فيها نص."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "يُحفظ إصدار مرة كل عشر دقائق كحد أقصى أثناء التعديل، وعند الحفظ يدويًا، وعند استعادة إصدار، وعندما يفوز حفظ شخص آخر في تعارض. يبقى أحدث 50."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "إضافة لغة"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "إضافة رابط"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "أضف كتلة رسالة أولًا: تحدد مكان النص الذي يكتبه العضو."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "أضف أسطرك الخاصة فوق التذييل المطلوب"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "يُضاف إلى كل رسالة: اسمك القانوني وعنوانك البريدي، وسبب تلقي الشخص للرسالة، وروابط إلغاء الاشتراك والتفضيلات."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "العنوان"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "المحاذاة"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "تظهر أيضًا عندما يحجب تطبيق البريد الصور"
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "صورة مرفوعة، مع رابط إن شئت"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "يمكن أن يصل عرض ملفات GIF المتحركة إلى 1,200 بكسل كحد أقصى."
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "إعلان"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "تطبيق"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "أرشفة"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "أرشفة التصاميم المحددة ({n})؟"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "أرشفة هذا التصميم؟"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "مؤرشف"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "مثل الأساسية"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "مفتاح الخاصية"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "العودة إلى التصاميم"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "الخلفية"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "أساسية"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "اللغة الأساسية"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "الكتل"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "الكتل والطبقات"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "غامق"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "أسفل"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "تصفّح المعرض"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "ابنِه بنفسك من الكتل"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "قائمة نقطية"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "زر"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "لون الزر"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "نص الزر"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "الأزرار"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "الوسط"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "تغيّر في مكان آخر"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "تحقق"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "الفحوص"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "اختيار صورة"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "مسح التنسيق"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "إغلاق"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "الرمز"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "اللون"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "الألوان"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "العمود {n} · {width}%"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "الأعمدة"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "خاصية جهة الاتصال"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "جهات الاتصال التي كانت ستتلقاها تتلقى اللغة الاحتياطية بدلًا منها."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "خلفية المحتوى"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "تم إنشاء النسخة"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "نصف قطر الزاوية"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "إنشاء وتعديل"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "الحالي"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "داكن"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "الوضع الداكن"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "زخرفي"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "الافتراضي"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "التباعد الافتراضي"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "حذف"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "حذف {name}"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "حذف على أي حال"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "حذف الكتلة"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "حذف الصور المحددة ({n})؟"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "حذف هذه الصورة؟"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "صف الصورة، أو علّمها كزخرفية."
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "صف هذه الصورة لمن لا يستطيعون رؤيتها، أو علّمها كزخرفية."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "وصف لقارئات الشاشة"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "التصميم"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "تمت أرشفة التصميم"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "اسم التصميم"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "تمت استعادة التصميم"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "إعدادات التصميم"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "المصمّم"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "التصاميم"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "الملخص الدوري"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "فاصل"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "تم"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "تنزيل JSON"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "تنزيل نسختي بصيغة JSON"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "اسحب {kind}"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "اسحب كتلة إلى هنا، أو اختر واحدة من القائمة."
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "أفلت الكتل هنا"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "تكرار"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "تصاميم البريد الإلكتروني"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "سهل القراءة: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "تعديل"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "فارغ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "صفحة فارغة"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "مساحة فارغة بين الكتل"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "النهاية"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "الإنجليزية"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "الحدث"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "كل الأنواع"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "كل منتج"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "في كل مكان"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "اللغة الاحتياطية"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "الاسم الأول"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "إصلاح"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "خطوط موجودة بالفعل على أجهزة الناس؛ لا تحمّل الرسائل خطوط ويب."
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "نص التذييل"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "لجهات الاتصال التي ليس لها لغة، أو التي ليس للغتها نسخة."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "للشعارات الداكنة على خلفية شفافة."
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "العرض الكامل"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "هندسي"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "الألمانية"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "يقتطع Gmail الرسائل عند نحو 102 كيلوبايت من HTML، فيخفي رابط إلغاء الاشتراك."
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "صعب القراءة: {value}:1، استهدف 4.5:1"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "فيه مشكلات"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "فيه تحذيرات"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "العنوان"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "خط العناوين"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "الارتفاع"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "مخفي على الهواتف"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "مخفي على الشاشات العريضة"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "إنساني"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "لون الأيقونة"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "الأيقونات"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "الصورة"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "الصور"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "يمكن أن يصل حجم الصور إلى 10 ميجابايت كحد أقصى."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "اسم صندوق الوارد"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "إدراج"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "لا يضيف شيئًا إلى الرسالة، لذا تتخطاه قارئات الشاشة."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "يختفي من قائمة التصاميم. تبقى إصداراته محفوظة. تظل المسودات التي تستخدمه تُرسَل، ويمكنك استعادته من الأرشيف."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "حُفظ {when} في علامة تبويب أخرى أو بواسطة شخص آخر، بعد أن بدأت التعديل. تبقى تغييراتك على هذا الجهاز حتى تختار."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "مائل"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "يتوقف عنوانه عن العمل فورًا."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "تُنسخ صوره إلى صور مساحة عملك. يمكنك تغيير كل شيء بعد ذلك."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "تفاصيل مرسِله تملأ التذييل المطلوب."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "الإبقاء على نسختي"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "محفوظ من تعارض"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "النوع"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "إعدادات اللغات"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "اللغات"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "كبير"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "الطبقات"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "التخطيط"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "التخطيط مشترك بين كل اللغات. انتقل إلى {language} لتغييره."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "يسار"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "اللوحة اليسرى"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "من اليسار إلى اليمين"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "فاتح"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "خلفية فاتحة في الوضع الداكن"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "الخطوط"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "الرابط"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "عنوان الرابط"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "الروابط"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "تبدأ الروابط بـ https:// أو http:// أو mailto: أو tel:."
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "روابط إلى ملفاتك الشخصية"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "اسم القائمة"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "تحميل نسختهم"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "جارٍ تحميل الصورة…"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "البريد"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "تحصل تطبيقات البريد في الوضع الداكن على ألوان أغمق مشتقة من ألوانك، مع إبقاء النص سهل القراءة. اضبط أيًّا منها بنفسك."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "إنشاء نسخة"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "اجعلها كلها من الألوان الفاتحة"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "متوسط"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "يمكن للأعضاء الذين يرون هذا الصندوق إرسال الردود والرسائل الجديدة بهذا التصميم."
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "حقل دمج"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "يمكن وضع حقول الدمج فقط في جزء الرابط بعد علامة الاستفهام."
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "الرسالة"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "أحادي المسافة"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "الاسم"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "حدّد اللغة الأساسية قبل إضافة لغات أخرى."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "الشبكة"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "تصميم جديد"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "النشرة البريدية"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "لا تصاميم مطابقة."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "لا تصاميم بعد"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "لا صور بعد. ارفع الأولى."
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "لم تُعثر على مشكلات."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "لا إصدارات بعد. يُحفظ واحد بعد عشر دقائق من التعديل."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "لم يُحفظ: أصلح الكتل المعلَّمة"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "لم يُحفظ. حاول مجددًا"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "غير مترجم"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "غير مترجم: يظهر الأصل حتى تكتب هذا النص."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "عدد الأعمدة"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "قائمة مرقمة"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "عرض في المحادثات"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "غير متصل، محفوظ على هذا الجهاز"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "غير متصل. تبقى تغييراتك على هذا الجهاز وتُحفظ عند عودتك."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "الإعداد الأولي"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "تصميم واحد بنسخة لكل لغة. أول لغة تختارها هي الأساسية."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "واحد تحت الآخر على الشاشات الضيقة."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "الأصل ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "ينشئ المالكون والمسؤولون تصاميم البريد الإلكتروني ويرسلون الرسائل الجماعية."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "خلفية الصفحة"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "فقرات وقوائم وروابط"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "الهاتف"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "الهواتف"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "اختر لونًا"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "اختر صورة من مكتبتك."
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "PNG أو JPEG أو GIF أو WebP حتى 10 ميجابايت. تُنشأ المرفوعات بعرض 1,200 بكسل كحد أقصى وتفقد بيانات موقعها والكاميرا. ملفات SVG غير مسموح بها."
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "رابط التفضيلات"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "معاينة"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "معاينة {title}"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "نص المعاينة"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "نص المعاينة ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "المنتج"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "إعادة"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "إزالة"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "إزالة {language}"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "هل تريد إزالة {language} ونصوصها؟"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "إزالة الرابط"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "استبدال"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "استعادة"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "تمت الاستعادة"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "تحفظ الاستعادة هذا الإصدار كأحدث إصدار. يمكنك التراجع عنها."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "يمين"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "من اليمين إلى اليسار"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "من اليمين إلى اليسار للعربية والعبرية والفارسية."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "مثل النص"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "حفظ نسختي كنسخة"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "حفظ الآن والاحتفاظ بنسخة"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "احفظ نسختك فوق نسختهم. تُحفظ نسختهم في الإصدارات باسم «محفوظ من تعارض»."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "تم الحفظ"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "حُفظ يدويًا"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "حُفظ أثناء التعديل"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "تم الحفظ، مع إبقاء إصدار"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "مجدولة للإرسال"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "البحث في التصاميم"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "النص الثانوي"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "قسم"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "تحديد {name}"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "أُرسل كاختبار"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "بخطوط تزيينية (Serif)"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "الشكل"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "إظهار"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "إظهار المؤرشف"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "إظهار كـ"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "إظهار الألوان الداكنة"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "إظهار على"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "إظهار نسختهم. يعيد التراجع نسختك."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "يظهر بعد الموضوع في معظم صناديق الوارد. يمكن للرسالة الجماعية أن تضبط نصها الخاص."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "يظهر بعد الموضوع في معظم صناديق البريد. إذا تُرك فارغًا يُستخدم نص اللغة الأساسية."
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "الحجم"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "صغير"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "روابط التواصل الاجتماعي"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "تعرض بعض تطبيقات البريد كل كتلة على أي حال."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "نص ما لهذا العمود."
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "بعض النصوص صعبة القراءة على خلفيتها، في الألوان الفاتحة أو الداكنة. استهدف 4.5:1."
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "شيء مطلوب فارغ."
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "مسافة"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "مسافة بين"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "تكديس على الهواتف"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "بدء"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "ابدأ من رسالة فارغة بألوان بسيطة."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "النظام"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "أخرجه من هذه التصاميم أولًا، أو أرشفها:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "لغة القالب"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "النص"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "لون النص"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "خط النص"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "تنسيق النص"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "النص بالإنجليزية"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "حجم النص"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "يجب أن يبلغ مجموع عروض الأعمدة 100."
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "ليس لصندوق الوارد اسم قانوني أو عنوان بريدي للتذييل. أضفهما في إعدادات صندوق الوارد قبل الإرسال."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "تفاصيل مرسِل صندوق الوارد تملأ التذييل الذي تحصل عليه كل رسالة."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "اللغة المكتوبة بها الكتل. التخطيط والصور والروابط تأتي منها."
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "الرسالة فارغة. أضف كتلة للبدء."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "الرسالة تتجاوز 102 كيلوبايت، لذا سيقتطعها Gmail ويخفي رابط إلغاء الاشتراك. أزل بعض الكتل."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "الرسالة تتجاوز 90 كيلوبايت. يقتطع Gmail الرسائل عند نحو 102 كيلوبايت."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "تظهر هنا الرسالة التي تكتبها"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "تبدأ النسخة الجديدة بنصوص اللغة الأساسية. يبقى التخطيط والصور والروابط مشتركة؛ وتترجم النصوص فقط."
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "التذييل الإلزامي لهذه النسخة بالإنجليزية: لا تتوفر لدى Yuva نصوص التذييل بهذه اللغة."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "يوضع هنا النص الذي يكتبه العضو يليه بطاقات مقالات المساعدة والتوقيع. واحدة لكل تصميم وليس داخل الأعمدة."
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "في النص تنسيق لا تستطيع الرسائل الإلكترونية الاحتفاظ به. امسح تنسيقه وحاول مجددًا."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "مجموع العروض {sum}، لا 100."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "صور مساحة العمل تستهلك كل المساحة التي يسمح بها هذا الخادم. احذف الصور التي لم تعد تستخدمها."
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "تتوقف عناوينها عن العمل فورًا."
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "هناك عناصر كثيرة جدًا هنا."
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "لا يوجد حقل دمج باسم {field}."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "تأتي هذه الأسطر فوق التذييل الذي تحصل عليه كل رسالة: الاسم القانوني لصندوق الوارد وعنوانه البريدي، وسبب تلقي الشخص للرسالة، وروابط إلغاء الاشتراك والتفضيلات. عيّن تفاصيل المرسِل في إعدادات صندوق الوارد."
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "تخرج من قائمة التصاميم. تُحفظ نسخها. تظل المسودات التي تستخدمها تُرسل، ويمكنك استعادتها من الأرشيف."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "السماكة"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "لا يمكن لهذه الكتلة أن تكون داخل هذه."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "لا تحتوي هذه الكتلة على نص للترجمة."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "تغيّر هذا التصميم في مكان آخر"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "ليس في هذا التصميم كتلة رسالة."
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "يستخدم هذا التصميم حقل دمج غير موجود في رسائل المحادثات (اسم القائمة أو رابطا إلغاء الاشتراك والتفضيلات)."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "نوع الملف هذا غير مسموح. استخدم PNG أو JPEG أو GIF أو WebP؛ فملفات SVG قد تحمل سكربتات، لذا تُرفض."
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "كتلة الصورة هذه بلا صورة بعد."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "هذه الصورة قيد الاستخدام"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "هذه الصورة كبيرة جدًا. استخدم صورة أقل من 40 ميجابكسل و8,000 بكسل في أي ضلع، وبارتفاع 4,000 بكسل كحد أقصى عندما يبلغ عرضها 1,200."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "خرجت هذه الصورة في رسالة جماعية. إذا حذفتها، فسيرى من يفتحون تلك الرسالة صورة معطوبة."
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "هذا طويل جدًا."
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "ليس لدى هذا الخادم القالب «{slug}». قد يحتاج إلى إصدار أحدث من Yuva."
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "هذا النص غير مترجم بعد، لذا يظهر نص اللغة الأساسية."
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "يستخدم هذا النص حقل دمج غير موجود."
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "يستخدم هذا صورة أو رابطًا يعود إلى مساحة عمل أخرى."
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "هذه القيمة غير صالحة."
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "تتلقى هذه النسخة التذييل بالإنجليزية: لا تتوفر لدى Yuva نصوص التذييل بهذه اللغة."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "ثلاثة"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "الأعلى"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "التركية"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "اثنان"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "كتلتان لهما المعرّف نفسه."
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "عمودان أو ثلاثة تتكدس على الهواتف"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "النوع"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "تسطير"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "تراجع"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "رابط إلغاء الاشتراك"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "تصميم بلا عنوان"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "جارٍ التحديث…"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "ارفع الصور، أو أفلتها هنا"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "جارٍ الرفع…"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "استخدام «{title}»"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "استخدام الافتراضي"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "تمت استعادة الإصدار"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "الإصدارات"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "عرض"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "الموقع"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "عندما يكون فارغًا، اكتب"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "مكان نص رسالة المحادثة"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "مساحة العمل كلها"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "الشاشات العريضة"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "العرض"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "العروض بالنسبة المئوية"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "اكتب عنوانًا"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "اكتب شيئًا"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "اكتب الترجمة"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "اكتب ما تريد إخباره لقرائك."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "اتجاه الكتابة"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "يمكنك الرد على هذه الرسالة؛ يقرأ شخص كل إجابة."
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "أسطرك الخاصة فوق التذييل المطلوب"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "تصبح نسختك تصميمًا جديدًا؛ ويحتفظ هذا بنسختهم."

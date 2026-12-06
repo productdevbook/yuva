@@ -1,0 +1,1597 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-07 10:11+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fi\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
+msgstr ""
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "{name} (copy)"
+msgstr "{name} (kopio)"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "{used} of {limit}"
+msgstr "{used} / {limit}"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "{who} saved it {when}, after you started editing. Your changes are kept on this device until you choose."
+msgstr "{who} tallensi sen {when}, kun olit aloittanut muokkaamisen. Muutoksesi säilytetään tällä laitteella, kunnes valitset."
+
+#: src/features/designs/designer/controls.tsx
+msgid "A button needs a link."
+msgstr "Painike tarvitsee linkin."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A clear heading"
+msgstr "Selkeä otsikko"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "A design can hold at most 200 blocks."
+msgstr "Ulkoasussa voi olla enintään 200 lohkoa."
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/useDesign.ts
+#: src/features/designs/text.ts
+msgid "A design can hold one message block."
+msgstr "Pohjassa voi olla yksi viestilohko."
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "A field without a fallback can leave a gap, like “Hi ,”."
+msgstr "Kenttä ilman varaarvoa voi jättää aukon, kuten ”Hei ,”."
+
+#: src/features/designs/text.ts
+msgid "A group of blocks on its own background"
+msgstr "Ryhmä lohkoja omalla taustallaan"
+
+#: src/features/designs/text.ts
+msgid "A language is named twice, or the fallback language is not one of the design’s languages."
+msgstr "Kieli on mainittu kahdesti, tai varakieli ei ole yksi suunnittelun kielistä."
+
+#: src/features/designs/text.ts
+msgid "A link that looks like a button"
+msgstr "Linkki, joka näyttää painikkeelta"
+
+#: src/features/designs/text.ts
+msgid "A merge field has no fallback, so it can be empty for some people."
+msgstr "Yhdistämiskentällä ei ole varaarvoa, joten se voi olla tyhjä joillekin."
+
+#: src/features/designs/text.ts
+msgid "A merge field in this design has no fallback and is empty for this person."
+msgstr "Tämän pohjan yhdistämiskentällä ei ole varaarvoa ja se on tälle henkilölle tyhjä."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "A newer version of Yuva made this design. You can look at it here, but not change it."
+msgstr "Uudempi Yuva-versio teki tämän ulkoasun. Voit katsoa sitä täällä, mutta et muuttaa sitä."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "A thin line between parts"
+msgstr "Ohut viiva osien välissä"
+
+#: src/features/designs/text.ts
+msgid "A title in three sizes"
+msgstr "Otsikko kolmessa koossa"
+
+#: src/features/designs/text.ts
+msgid "A translation is left for a block that no longer has text."
+msgstr "Jäljellä on käännös lohkolle, jossa ei enää ole tekstiä."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
+msgstr "Versio säilytetään enintään kymmenen minuutin välein muokatessasi, kun tallennat käsin, kun palautat yhden ja kun jonkun toisen tallennus voittaa ristiriidan. Uusimmat 50 säilyvät."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Add a block"
+msgstr ""
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Add a language"
+msgstr "Lisää kieli"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Add a link"
+msgstr "Lisää linkki"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Add a message block first: it marks where the text a member writes goes."
+msgstr "Lisää ensin viestilohko: se osoittaa, mihin jäsenen kirjoittama teksti tulee."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Add your own lines above the required footer"
+msgstr "Lisää omia rivejäsi pakollisen alatunnisteen yläpuolelle"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Added to every mail: your legal name and postal address, why the person gets the mail, and the unsubscribe and preference links."
+msgstr "Lisätään jokaiseen viestiin: virallinen nimesi ja postiosoitteesi, miksi henkilö saa viestin sekä poistumis- ja asetuslinkit."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Address"
+msgstr "Osoite"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Alignment"
+msgstr "Tasaus"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Also shown when a mail app blocks images."
+msgstr "Näytetään myös, kun sähköpostisovellus estää kuvat."
+
+#: src/features/designs/text.ts
+msgid "An uploaded picture, with a link if you like"
+msgstr "Ladattu kuva, halutessasi linkillä"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Animated GIFs can be at most 1,200 pixels wide."
+msgstr "Animoidut GIF-kuvat voivat olla enintään 1 200 pikseliä leveitä."
+
+#: src/features/designs/text.ts
+msgid "Announcement"
+msgstr "Tiedote"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Apply"
+msgstr "Käytä"
+
+#: src/features/designs/ArchiveDesigns.tsx
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive"
+msgstr "Arkistoi"
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "Archive the selected designs ({n})?"
+msgstr "Arkistoidaanko valitut mallit ({n})?"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Archive this design?"
+msgstr "Arkistoidaanko tämä ulkoasu?"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Archived"
+msgstr "Arkistoitu"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "As the base"
+msgstr "Kuten pohja"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Attribute key"
+msgstr "Attribuuttiavain"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Back to designs"
+msgstr "Takaisin ulkoasuihin"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Background"
+msgstr "Tausta"
+
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Base"
+msgstr "Pohja"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Base language"
+msgstr "Pohjakieli"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks"
+msgstr "Lohkot"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Blocks and layers"
+msgstr "Lohkot ja tasot"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bold"
+msgstr "Lihavoitu"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Bottom"
+msgstr "Alareuna"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Brand"
+msgstr "Brändi"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Browse the gallery"
+msgstr "Selaa galleriaa"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Build it yourself from blocks"
+msgstr "Rakenna itse lohkoista"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Bulleted list"
+msgstr "Luettelo"
+
+#: src/features/designs/text.ts
+msgid "Button"
+msgstr "Painike"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Button colour"
+msgstr "Painikkeen väri"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Button text"
+msgstr "Painikkeen teksti"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Buttons"
+msgstr "Painikkeet"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Campaigns"
+msgstr ""
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Cancelled. {name} stays where it was."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Centre"
+msgstr "Keskitetty"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Changed elsewhere"
+msgstr "Muutettu muualla"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Check"
+msgstr "Tarkista"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Checks"
+msgstr "Tarkistukset"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Choose"
+msgstr ""
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Choose an image"
+msgstr "Valitse kuva"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Clear formatting"
+msgstr "Tyhjennä muotoilu"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Close"
+msgstr "Sulje"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Code"
+msgstr "Koodi"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Colour"
+msgstr "Väri"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Colours"
+msgstr "Värit"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Column {n}"
+msgstr ""
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Column {n} · {width}%"
+msgstr "Sarake {n} · {width} %"
+
+#: src/features/designs/text.ts
+msgid "Columns"
+msgstr "Sarakkeet"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Contact attribute"
+msgstr "Kontaktin attribuutti"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Contacts who would get it get the fallback language instead."
+msgstr "Yhteystiedot, jotka saisivat sen, saavat sen sijaan varakielen."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Content background"
+msgstr "Sisällön tausta"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Copy made"
+msgstr "Kopio tehty"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Corner radius"
+msgstr "Kulmien pyöristys"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Create and edit"
+msgstr "Luo ja muokkaa"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Current"
+msgstr "Nykyinen"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Dark"
+msgstr "Tumma"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Dark mode"
+msgstr "Tumma tila"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Decorative"
+msgstr "Koriste"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default"
+msgstr "Oletus"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Default spacing"
+msgstr "Oletusvälit"
+
+#: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete"
+msgstr "Poista"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete {name}"
+msgstr "Poista {name}"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete anyway"
+msgstr "Poista silti"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Delete block"
+msgstr "Poista lohko"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Delete the selected images ({n})?"
+msgstr "Poistetaanko valitut kuvat ({n})?"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Delete this image?"
+msgstr "Poistetaanko tämä kuva?"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Describe the image, or mark it as decorative."
+msgstr "Kuvaile kuva tai merkitse se koristeeksi."
+
+#: src/features/designs/text.ts
+msgid "Describe this image for people who cannot see it, or mark it as decorative."
+msgstr "Kuvaile tämä kuva ihmisille, jotka eivät näe sitä, tai merkitse se koristeeksi."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Description for screen readers"
+msgstr "Kuvaus ruudunlukijoille"
+
+#: src/features/designs/designer/DesignerPage.tsx
+msgid "Design"
+msgstr "Ulkoasu"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Design archived"
+msgstr "Ulkoasu arkistoitu"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Design name"
+msgstr "Ulkoasun nimi"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Design restored"
+msgstr "Ulkoasu palautettu"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Design settings"
+msgstr "Ulkoasun asetukset"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Designer"
+msgstr "Suunnittelija"
+
+#: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+msgid "Designs"
+msgstr "Ulkoasut"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Desktop"
+msgstr "Työpöytä"
+
+#: src/features/designs/text.ts
+msgid "Digest"
+msgstr "Koonti"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Direction"
+msgstr "Suunta"
+
+#: src/features/designs/text.ts
+msgid "Divider"
+msgstr "Erotin"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Done"
+msgstr "Valmis"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Download JSON"
+msgstr "Lataa JSON"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Download my version as JSON"
+msgstr "Lataa versioni JSON-muodossa"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag {kind}"
+msgstr "Vedä {kind}"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drag a block here, or pick one from the list."
+msgstr "Vedä lohko tähän tai valitse yksi luettelosta."
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
+msgstr ""
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Drop blocks here"
+msgstr "Pudota lohkot tähän"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Dropped {name}."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Duplicate"
+msgstr "Monista"
+
+#: src/features/designs/text.ts
+msgid "E-mail address"
+msgstr "Sähköpostiosoite"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "E-mail designs"
+msgstr "Sähköpostiulkoasut"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Easy to read: {value}:1"
+msgstr "Helppolukuinen: {value}:1"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Empty"
+msgstr "Tyhjä"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Empty page"
+msgstr "Tyhjä sivu"
+
+#: src/features/designs/text.ts
+msgid "Empty room between blocks"
+msgstr "Tyhjä tila lohkojen välissä"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "End"
+msgstr "Loppu"
+
+#: src/features/designs/text.ts
+msgid "English"
+msgstr "englanti"
+
+#: src/features/designs/text.ts
+msgid "Event"
+msgstr "Tapahtuma"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Every kind"
+msgstr "Kaikki lajit"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Every product"
+msgstr "Jokainen tuote"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Everywhere"
+msgstr "Kaikkialla"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Fallback language"
+msgstr "Varakieli"
+
+#: src/features/designs/text.ts
+msgid "First name"
+msgstr "Etunimi"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Fix"
+msgstr "Korjaa"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Fonts already on people’s devices; mails load no web fonts."
+msgstr "Fontit, jotka ovat jo ihmisten laitteilla; viestit eivät lataa verkkofontteja."
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Footer text"
+msgstr "Alatunnisteen teksti"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "For contacts without a language, or whose language has no version."
+msgstr "Yhteystiedoille, joilla ei ole kieltä tai joiden kielellä ei ole versiota."
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "For dark logos on a transparent background."
+msgstr "Tummille logoille läpinäkyvällä taustalla."
+
+#: src/features/designs/text.ts
+msgid "Full name"
+msgstr "Koko nimi"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Full width"
+msgstr "Koko leveys"
+
+#: src/features/designs/text.ts
+msgid "Geometric"
+msgstr "Geometrinen"
+
+#: src/features/designs/text.ts
+msgid "German"
+msgstr "saksa"
+
+#: src/features/designs/designer/Checks.tsx
+msgid "Gmail cuts mails off at about 102 KB of HTML, hiding the unsubscribe link."
+msgstr "Gmail katkaisee viestit noin 102 kt:n HTML:ssä ja piilottaa poistumislinkin."
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Hard to read: {value}:1, aim for 4.5:1"
+msgstr "Vaikealukuinen: {value}:1, tavoittele 4,5:1"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has problems"
+msgstr "Sisältää ongelmia"
+
+#: src/features/designs/designer/Layers.tsx
+msgid "Has warnings"
+msgstr "Sisältää varoituksia"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/text.ts
+msgid "Heading"
+msgstr "Otsikko"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Heading font"
+msgstr "Otsikkofontti"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Height"
+msgstr "Korkeus"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on phones"
+msgstr "Piilotettu puhelimissa"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Hidden on wide screens"
+msgstr "Piilotettu leveillä näytöillä"
+
+#: src/features/designs/text.ts
+msgid "Humanist"
+msgstr "Humanistinen"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icon colour"
+msgstr "Kuvakkeen väri"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Icons"
+msgstr "Kuvakkeet"
+
+#: src/features/designs/text.ts
+msgid "Image"
+msgstr "Kuva"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Images"
+msgstr "Kuvat"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "Images can be at most 10 MB."
+msgstr "Kuvat voivat olla enintään 10 Mt."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "In use"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/TestDesign.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Inbox"
+msgstr "Postilaatikko"
+
+#: src/features/designs/text.ts
+msgid "Inbox name"
+msgstr "Postilaatikon nimi"
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Insert"
+msgstr "Lisää"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "It adds nothing to the message, so screen readers skip it."
+msgstr "Se ei lisää viestiin mitään, joten ruudunlukijat ohittavat sen."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive."
+msgstr "Se poistuu ulkoasujen luettelosta. Sen versiot säilyvät. Sitä käyttävät luonnokset lähtevät silti, ja voit palauttaa sen arkistosta."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "It was saved {when} in another tab or by someone else, after you started editing. Your changes are kept on this device until you choose."
+msgstr "Se tallennettiin {when} toisessa välilehdessä tai jonkun toisen toimesta, kun olit aloittanut muokkaamisen. Muutoksesi säilytetään tällä laitteella, kunnes valitset."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Italic"
+msgstr "Kursivoitu"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Its address stops working at once."
+msgstr "Sen osoite lakkaa toimimasta heti."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Its images are copied into your workspace’s images. You can change everything after."
+msgstr "Sen kuvat kopioidaan työtilasi kuviin. Voit muuttaa kaiken jälkeenpäin."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Its sender details fill the required footer."
+msgstr "Sen lähettäjän tiedot täyttävät pakollisen alatunnisteen."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Keep mine"
+msgstr "Säilytä omani"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Kept from a conflict"
+msgstr "Säilytetty ristiriidasta"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Kind"
+msgstr "Tyyppi"
+
+#: src/features/designs/designer/LanguageBar.tsx
+msgid "Language settings"
+msgstr "Kieliasetukset"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+#: src/features/designs/designer/LanguageBar.tsx
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Languages"
+msgstr "Kielet"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Large"
+msgstr "Suuri"
+
+#: src/features/designs/designer/Blocks.tsx
+#: src/features/designs/designer/Layers.tsx
+msgid "Layers"
+msgstr "Tasot"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Layout"
+msgstr "Asettelu"
+
+#: src/features/designs/designer/LayoutNote.tsx
+#: src/features/designs/designer/useDesign.ts
+msgid "Layout is shared by all languages. Switch to {language} to change it."
+msgstr "Asettelu on yhteinen kaikille kielille. Vaihda kieleen {language} muuttaaksesi sitä."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Left"
+msgstr "Vasen"
+
+#: src/features/designs/designer/Blocks.tsx
+msgid "Left panel"
+msgstr "Vasen paneeli"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Left to right"
+msgstr "Vasemmalta oikealle"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Light"
+msgstr "Vaalea"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Light plate in dark mode"
+msgstr "Vaalea alusta tummassa tilassa"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Lines"
+msgstr "Viivat"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link"
+msgstr "Linkki"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Link address"
+msgstr "Linkin osoite"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Links"
+msgstr "Linkit"
+
+#: src/features/designs/designer/controls.tsx
+#: src/features/designs/designer/LinkPicker.tsx
+#: src/features/designs/text.ts
+msgid "Links start with https://, http://, mailto: or tel:."
+msgstr "Linkit alkavat merkkijonolla https://, http://, mailto: tai tel:."
+
+#: src/features/designs/text.ts
+msgid "Links to your profiles"
+msgstr "Linkit profiileihisi"
+
+#: src/features/designs/text.ts
+msgid "List name"
+msgstr "Listan nimi"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Load theirs"
+msgstr "Lataa heidän"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Loading the image…"
+msgstr "Ladataan kuvaa …"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail"
+msgstr "Viesti"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Mail apps in dark mode get darker colours made from yours, with text kept easy to read. Set any of them yourself."
+msgstr "Tummassa tilassa olevat sähköpostisovellukset saavat sinun väreistäsi tehdyt tummemmat värit, joissa teksti pysyy helppolukuisena. Aseta mikä tahansa niistä itse."
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Make a copy"
+msgstr "Tee kopio"
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Make a draft"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Make them all from the light colours"
+msgstr "Tee kaikki vaaleista väreistä"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Medium"
+msgstr "Keskikokoinen"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Members who see this inbox can send replies and new mail in this design."
+msgstr "Jäsenet, jotka näkevät tämän postilaatikon, voivat lähettää vastauksia ja uusia viestejä tällä pohjalla."
+
+#: src/features/designs/designer/MergePicker.tsx
+msgid "Merge field"
+msgstr "Yhdistämiskenttä"
+
+#: src/features/designs/text.ts
+msgid "Merge fields can only go in the part of a link after the question mark."
+msgstr "Yhdistämiskentät voivat olla vain linkin kysymysmerkin jälkeisessä osassa."
+
+#: src/features/designs/text.ts
+msgid "Message"
+msgstr "Viesti"
+
+#: src/features/designs/text.ts
+msgid "Monospace"
+msgstr "Tasalevyinen"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move down"
+msgstr "Siirrä alas"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Move the block"
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Name"
+msgstr "Nimi"
+
+#: src/features/designs/text.ts
+msgid "Name the base language before adding other languages."
+msgstr "Kerro pohjakieli ennen kuin lisäät muita kieliä."
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Network"
+msgstr "Verkko"
+
+#: src/features/designs/DesignsPage.tsx
+#: src/features/designs/GalleryPage.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "New design"
+msgstr "Uusi ulkoasu"
+
+#: src/features/designs/text.ts
+msgid "Newsletter"
+msgstr "Uutiskirje"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Next language"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs match."
+msgstr "Mikään ulkoasu ei täsmää."
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No designs yet"
+msgstr "Ei vielä ulkoasuja"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "No images yet. Upload the first one."
+msgstr "Ei vielä kuvia. Lataa ensimmäinen."
+
+#: src/features/designs/designer/Checks.tsx
+msgid "No problems found."
+msgstr "Ongelmia ei löytynyt."
+
+#: src/features/designs/designer/Versions.tsx
+msgid "No versions yet. One is kept after ten minutes of editing."
+msgstr "Ei vielä versioita. Yksi säilytetään kymmenen minuutin muokkauksen jälkeen."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved: fix the marked blocks"
+msgstr "Ei tallennettu: korjaa merkityt lohkot"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Not saved. Try again"
+msgstr "Ei tallennettu. Yritä uudelleen"
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "Not translated"
+msgstr "Kääntämättä"
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Not translated: the original shows until you write this one."
+msgstr "Kääntämättä: alkuperäinen näkyy, kunnes kirjoitat tämän."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Number of columns"
+msgstr "Sarakkeiden määrä"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Numbered list"
+msgstr "Numeroitu luettelo"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Offer in conversations"
+msgstr "Tarjoa keskusteluissa"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline, kept on this device"
+msgstr "Offline, säilytetty tällä laitteella"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Offline. Your changes are kept on this device and saved when you are back."
+msgstr "Offline. Muutoksesi säilytetään tällä laitteella ja tallennetaan, kun olet takaisin."
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
+msgstr ""
+
+#: src/features/designs/text.ts
+msgid "Onboarding"
+msgstr "Perehdytys"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "One design with a version per language. The first one you pick is the base."
+msgstr "Yksi suunnittelu, jossa on versio kullekin kielelle. Ensimmäinen valitsemasi on pohja."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "One under the other on narrow screens."
+msgstr "Päällekkäin kapeilla näytöillä."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "Original ({language})"
+msgstr "Alkuperäinen ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make e-mail designs and send broadcasts."
+msgstr "Omistajat ja ylläpitäjät tekevät sähköpostiulkoasuja ja lähettävät joukkolähetyksiä."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Page background"
+msgstr "Sivun tausta"
+
+#: src/features/designs/text.ts
+msgid "Paragraphs, lists and links"
+msgstr "Kappaleet, luettelot ja linkit"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Phone"
+msgstr "Puhelin"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Phones"
+msgstr "Puhelimet"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Pick a colour"
+msgstr "Valitse väri"
+
+#: src/features/designs/text.ts
+msgid "Pick an image from your library."
+msgstr "Valitse kuva kirjastostasi."
+
+#: src/features/designs/designer/useDragging.ts
+msgid "Picked up {name}."
+msgstr ""
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
+msgstr "PNG, JPEG, GIF tai WebP, enintään 10 Mt. Lataukset tehdään enintään 1 200 pikseliä leveiksi ja ne menettävät sijainti- ja kameratietonsa. SVG-tiedostot eivät ole sallittuja."
+
+#: src/features/designs/text.ts
+msgid "Preferences link"
+msgstr "Asetuslinkki"
+
+#: src/features/designs/designer/Preview.tsx
+#: src/features/designs/designer/Versions.tsx
+msgid "Preview"
+msgstr "Esikatselu"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Preview of {name}"
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Preview of {title}"
+msgstr "Esikatselu: {title}"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a computer"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Preview on a phone"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text"
+msgstr "Esikatseluteksti"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Preview text ({language})"
+msgstr "Esikatseluteksti ({language})"
+
+#: src/features/designs/text.ts
+msgid "Product"
+msgstr "Tuote"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Read more"
+msgstr "Lue lisää"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Redo"
+msgstr "Tee uudelleen"
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Remove"
+msgstr "Poista"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language}"
+msgstr "Poista {language}"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Remove {language} and its texts?"
+msgstr "Poistetaanko {language} ja sen tekstit?"
+
+#: src/features/designs/designer/LinkPicker.tsx
+msgid "Remove link"
+msgstr "Poista linkki"
+
+#: src/features/designs/designer/ImageFields.tsx
+msgid "Replace"
+msgstr "Korvaa"
+
+#: src/features/designs/designer/Versions.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Restore"
+msgstr "Palauta"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restored"
+msgstr "Palautettu"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Restoring saves this version as the newest one. You can undo it."
+msgstr "Palauttaminen tallentaa tämän version uusimmaksi. Voit kumota sen."
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Right"
+msgstr "Oikea"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left"
+msgstr "Oikealta vasemmalle"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Right to left for Arabic, Hebrew and Persian."
+msgstr "Oikealta vasemmalle arabialle, heprealle ja persialle."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Same as the text"
+msgstr "Sama kuin teksti"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save mine as a copy"
+msgstr "Tallenna omani kopiona"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Save now and keep a version"
+msgstr "Tallenna nyt ja säilytä versio"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
+msgstr "Tallenna versiosi heidän päälleen. Heidän säilytetään Versioissa nimellä ”Säilytetty ristiriidasta”."
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saved"
+msgstr "Tallennettu"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved by hand"
+msgstr "Tallennettu käsin"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Saved while editing"
+msgstr "Tallennettu muokatessa"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Saved, with a version kept"
+msgstr "Tallennettu, versio säilytetty"
+
+#: src/features/designs/designer/SaveState.tsx
+msgid "Saving…"
+msgstr "Tallennetaan …"
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Scheduled to send"
+msgstr "Ajastettu lähetettäväksi"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Search designs"
+msgstr "Hae ulkoasuja"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Secondary text"
+msgstr "Toissijainen teksti"
+
+#: src/features/designs/text.ts
+msgid "Section"
+msgstr "Osio"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+#: src/features/designs/DesignGrid.tsx
+msgid "Select {name}"
+msgstr "Valitse {name}"
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all"
+msgstr ""
+
+#: src/features/designs/DesignGrid.tsx
+msgid "Select all designs shown"
+msgstr ""
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Select the design under the cursor"
+msgstr ""
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#: src/features/designs/designer/TestDesign.tsx
+msgid "Send a test"
+msgstr ""
+
+#: src/features/designs/designer/Versions.tsx
+msgid "Sent as a test"
+msgstr "Lähetetty testinä"
+
+#: src/features/designs/text.ts
+msgid "Serif"
+msgstr "Serif"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Settings"
+msgstr ""
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shape"
+msgstr "Muoto"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show"
+msgstr "Näytä"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show archived"
+msgstr "Näytä arkistoidut"
+
+#: src/features/designs/designer/SocialFields.tsx
+msgid "Show as"
+msgstr "Näytä muodossa"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Show dark colours"
+msgstr "Näytä tummat värit"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Show on"
+msgstr "Näytä laitteella"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+#~ msgid "Show or hide the sidebar"
+#~ msgstr ""
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Show their version. Undo brings yours back."
+msgstr "Näytä heidän versionsa. Kumoa tuo omasi takaisin."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. A broadcast can set its own."
+msgstr "Näytetään aiheen jälkeen useimmissa postilaatikoissa. Joukkolähetys voi asettaa omansa."
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Shown after the subject in most inboxes. Empty uses the base language’s."
+msgstr "Näkyy aiheen jälkeen useimmissa saapuneissa. Tyhjänä käytetään pohjakielen tekstiä."
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/Checks.tsx
+msgid "Size"
+msgstr "Koko"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Small"
+msgstr "Pieni"
+
+#: src/features/designs/text.ts
+msgid "Social links"
+msgstr "Sosiaaliset linkit"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Some mail apps show every block anyway."
+msgstr "Jotkin sähköpostisovellukset näyttävät jokaisen lohkon silti."
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Some text for this column."
+msgstr "Hieman tekstiä tähän sarakkeeseen."
+
+#: src/features/designs/text.ts
+msgid "Some text is hard to read on its background, in the light or dark colours. Aim for 4.5:1."
+msgstr "Jokin teksti on vaikealukuinen taustaansa vasten, vaaleissa tai tummissa väreissä. Tavoittele 4,5:1."
+
+#: src/features/designs/text.ts
+msgid "Something required is empty."
+msgstr "Jokin pakollinen on tyhjä."
+
+#: src/features/designs/text.ts
+msgid "Space"
+msgstr "Väli"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Space between"
+msgstr "Väli välissä"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Stack on phones"
+msgstr "Pinoa puhelimissa"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Start"
+msgstr "Aloita"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Start from an empty mail with simple colours."
+msgstr "Aloita tyhjästä viestistä, jossa on yksinkertaiset värit."
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Strikethrough"
+msgstr "Yliviivattu"
+
+#: src/features/designs/text.ts
+msgid "System"
+msgstr "Järjestelmä"
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "Take it out of these designs first, or archive them:"
+msgstr "Poista se ensin näistä ulkoasuista tai arkistoi ne:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template language"
+msgstr "Mallin kieli"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/designer/SocialFields.tsx
+#: src/features/designs/text.ts
+msgid "Text"
+msgstr "Teksti"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text colour"
+msgstr "Tekstin väri"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Text font"
+msgstr "Tekstin fontti"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Text formatting"
+msgstr "Tekstin muotoilu"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Text in English"
+msgstr "Teksti englanniksi"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Text size"
+msgstr "Tekstin koko"
+
+#: src/features/designs/text.ts
+msgid "The column widths must add up to 100."
+msgstr "Sarakkeiden leveyksien summan on oltava 100."
+
+#: src/features/designs/text.ts
+msgid "The inbox has no legal name or postal address for the footer. Add them in the inbox settings before sending."
+msgstr "Postilaatikolla ei ole virallista nimeä tai postiosoitetta alatunnistetta varten. Lisää ne postilaatikon asetuksissa ennen lähettämistä."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "The inbox’s sender details fill the footer every mail gets."
+msgstr "Postilaatikon lähettäjän tiedot täyttävät jokaisen viestin alatunnisteen."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The language the blocks are written in. Layout, images and links come from it."
+msgstr "Kieli, jolla lohkot on kirjoitettu. Asettelu, kuvat ja linkit tulevat siitä."
+
+#: src/features/designs/designer/Layers.tsx
+msgid "The mail is empty. Add a block to start."
+msgstr "Viesti on tyhjä. Lisää lohko aloittaaksesi."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 102 KB, so Gmail will cut it off and hide the unsubscribe link. Remove some blocks."
+msgstr "Viesti on yli 102 kt, joten Gmail katkaisee sen ja piilottaa poistumislinkin. Poista joitakin lohkoja."
+
+#: src/features/designs/text.ts
+msgid "The mail is over 90 KB. Gmail cuts mails off at about 102 KB."
+msgstr "Viesti on yli 90 kt. Gmail katkaisee viestit noin 102 kt:n kohdalla."
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "The message you write appears here"
+msgstr "Tähän tulee kirjoittamasi viesti"
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+msgstr "Uusi versio alkaa pohjakielen teksteillä. Asettelu, kuvat ja linkit pysyvät yhteisinä; käännät vain tekstit."
+
+#: src/features/designs/text.ts
+msgid "The required footer of this version is in English: Yuva has no footer words in this language."
+msgstr "Tämän version pakollinen alatunniste on englanniksi: Yuvalla ei ole alatunnisteen tekstejä tällä kielellä."
+
+#: src/features/designs/designer/TestDesign.tsx
+msgid "The test is sent from this inbox."
+msgstr ""
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
+msgstr "Tähän tulee jäsenen kirjoittama teksti, sen jälkeen ohjeartikkelikortit ja allekirjoitus. Yksi pohjaa kohden, ei koskaan sarakkeiden sisällä."
+
+#: src/features/designs/text.ts
+msgid "The text has formatting e-mails cannot keep. Clear its formatting and try again."
+msgstr "Tekstissä on muotoilua, jota sähköpostit eivät voi säilyttää. Tyhjennä sen muotoilu ja yritä uudelleen."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "The widths add up to {sum}, not 100."
+msgstr "Leveydet summautuvat arvoon {sum}, ei 100."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "The workspace’s images take all the room this server allows. Delete images you no longer use."
+msgstr "Työtilan kuvat vievät kaiken tämän palvelimen salliman tilan. Poista kuvat, joita et enää käytä."
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Their addresses stop working at once."
+msgstr "Niiden osoitteet lakkaavat toimimasta heti."
+
+#: src/features/designs/text.ts
+msgid "There are too many items here."
+msgstr "Täällä on liian monta kohdetta."
+
+#: src/features/designs/designer/mergeField.tsx
+#: src/features/designs/text.ts
+msgid "There is no merge field called {field}."
+msgstr "Yhdistämiskenttää nimeltä {field} ei ole."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "These lines go above the footer every mail gets: the inbox’s legal name and postal address, why the person gets the mail, and the unsubscribe and preference links. Set the sender’s details in the inbox settings."
+msgstr "Nämä rivit tulevat jokaisen viestin alatunnisteen yläpuolelle: postilaatikon virallinen nimi ja postiosoite, miksi henkilö saa viestin sekä poistumis- ja asetuslinkit. Aseta lähettäjän tiedot postilaatikon asetuksissa."
+
+#: src/features/designs/ArchiveDesigns.tsx
+msgid "They leave the list of designs. Their versions are kept. Drafts that use them still send, and you can restore them from the archive."
+msgstr "Ne poistuvat mallien luettelosta. Niiden versiot säilyvät. Niitä käyttävät luonnokset lähtevät silti, ja voit palauttaa mallit arkistosta."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Thickness"
+msgstr "Paksuus"
+
+#: src/features/designs/text.ts
+msgid "This block cannot sit inside this one."
+msgstr "Tämä lohko ei voi olla tämän sisällä."
+
+#: src/features/designs/designer/TranslationFields.tsx
+msgid "This block has no text to translate."
+msgstr "Tässä lohkossa ei ole käännettävää tekstiä."
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "This design changed somewhere else"
+msgstr "Tämä ulkoasu muuttui jossain muualla"
+
+#: src/features/designs/text.ts
+msgid "This design has no message block."
+msgstr "Tässä pohjassa ei ole viestilohkoa."
+
+#: src/features/designs/text.ts
+msgid "This design uses a merge field that conversation mail does not have (the list name or the unsubscribe and preference links)."
+msgstr "Tämä pohja käyttää yhdistämiskenttää, jota keskusteluviesteissä ei ole (listan nimi tai peruutus- ja asetuslinkit)."
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This file type is not allowed. Use PNG, JPEG, GIF or WebP; SVG files can carry scripts, so they are refused."
+msgstr "Tämä tiedostotyyppi ei ole sallittu. Käytä PNG-, JPEG-, GIF- tai WebP-muotoa; SVG-tiedostot voivat sisältää skriptejä, joten ne hylätään."
+
+#: src/features/designs/text.ts
+msgid "This image block has no image yet."
+msgstr "Tällä kuvalohkolla ei vielä ole kuvaa."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image is in use"
+msgstr "Tämä kuva on käytössä"
+
+#: src/features/designs/designer/imageErrors.ts
+msgid "This image is too large. Use one under 40 megapixels and 8,000 pixels on a side, and at most 4,000 pixels tall once it is 1,200 wide."
+msgstr "Tämä kuva on liian suuri. Käytä kuvaa, jossa on alle 40 megapikseliä ja 8 000 pikseliä per sivu ja enintään 4 000 pikseliä korkea, kun se on 1 200 leveä."
+
+#: src/features/designs/designer/DeleteImage.tsx
+msgid "This image went out in a broadcast. If you delete it, people who open that mail see a broken image."
+msgstr "Tämä kuva lähti joukkolähetyksessä. Jos poistat sen, viestin avaavat näkevät rikkinäisen kuvan."
+
+#: src/features/designs/text.ts
+msgid "This is too long."
+msgstr "Tämä on liian pitkä."
+
+#: src/features/designs/designer/PhoneTexts.tsx
+msgid "This mail has no text yet."
+msgstr ""
+
+#: src/features/designs/GalleryPage.tsx
+msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
+msgstr "Tällä palvelimella ei ole mallia ”{slug}”. Se saattaa tarvita uudemman Yuvan."
+
+#: src/features/designs/text.ts
+msgid "This text is not translated yet, so the base language’s text shows."
+msgstr "Tätä tekstiä ei ole vielä käännetty, joten pohjakielen teksti näkyy."
+
+#: src/features/designs/text.ts
+msgid "This text uses a merge field that does not exist."
+msgstr "Tämä teksti käyttää yhdistämiskenttää, jota ei ole."
+
+#: src/features/designs/text.ts
+msgid "This uses an image or link that belongs to another workspace."
+msgstr "Tämä käyttää kuvaa tai linkkiä, joka kuuluu toiselle työtilalle."
+
+#: src/features/designs/text.ts
+msgid "This value is not valid."
+msgstr "Tämä arvo ei ole kelvollinen."
+
+#: src/features/designs/designer/Canvas.tsx
+msgid "This version gets it in English: Yuva has no footer words in its language."
+msgstr "Tämä versio saa sen englanniksi: Yuvalla ei ole alatunnisteen tekstejä tällä kielellä."
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Three"
+msgstr "Kolme"
+
+#: src/features/designs/designer/useDragging.ts
+msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
+msgstr ""
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Top"
+msgstr "Kärki"
+
+#: src/features/designs/text.ts
+msgid "Turkish"
+msgstr "turkki"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Two"
+msgstr "Kaksi"
+
+#: src/features/designs/text.ts
+msgid "Two blocks have the same id."
+msgstr "Kahdella lohkolla on sama tunnus."
+
+#: src/features/designs/text.ts
+msgid "Two or three columns that stack on phones"
+msgstr "Kaksi tai kolme saraketta, jotka pinoutuvat puhelimissa"
+
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Type"
+msgstr "Tyyppi"
+
+#: src/features/designs/designer/TextTools.tsx
+msgid "Underline"
+msgstr "Alleviivattu"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Undo"
+msgstr "Kumoa"
+
+#: src/features/designs/text.ts
+msgid "Unsubscribe link"
+msgstr "Poistumislinkki"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Untitled design"
+msgstr "Nimetön ulkoasu"
+
+#: src/features/designs/designer/Preview.tsx
+msgid "Updating…"
+msgstr "Päivitetään …"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Upload images, or drop them here"
+msgstr "Lataa kuvia tai pudota ne tähän"
+
+#: src/features/designs/designer/ImageLibrary.tsx
+msgid "Uploading…"
+msgstr "Ladataan …"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Use “{title}”"
+msgstr "Käytä ”{title}”"
+
+#: src/features/designs/designer/ColorField.tsx
+msgid "Use the default"
+msgstr "Käytä oletusta"
+
+#: src/features/designs/designer/useDesignActions.ts
+msgid "Version restored"
+msgstr "Versio palautettu"
+
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Versions"
+msgstr "Versiot"
+
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "View"
+msgstr "Näytä"
+
+#: src/features/designs/text.ts
+msgid "Website"
+msgstr "Verkkosivusto"
+
+#: src/features/designs/designer/FallbackField.tsx
+msgid "When it is empty, write"
+msgstr "Kun se on tyhjä, kirjoita"
+
+#: src/features/designs/text.ts
+msgid "Where the text of a conversation message goes"
+msgstr "Mihin keskusteluviestin teksti tulee"
+
+#: src/features/designs/designer/MailSettings.tsx
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Whole workspace"
+msgstr "Koko työtila"
+
+#: src/features/designs/designer/BlockSettings.tsx
+msgid "Wide screens"
+msgstr "Leveät näytöt"
+
+#: src/features/designs/designer/BlockFields.tsx
+#: src/features/designs/designer/ImageFields.tsx
+#: src/features/designs/designer/MailSettings.tsx
+msgid "Width"
+msgstr "Leveys"
+
+#: src/features/designs/designer/BlockFields.tsx
+msgid "Widths in percent"
+msgstr "Leveydet prosentteina"
+
+#: src/features/designs/designer/BlockBody.tsx
+msgid "Write a heading"
+msgstr "Kirjoita otsikko"
+
+#: src/features/designs/designer/BlockBody.tsx
+#: src/features/designs/designer/TextField.tsx
+msgid "Write something"
+msgstr "Kirjoita jotain"
+
+#: src/features/designs/designer/TextField.tsx
+msgid "Write the translation"
+msgstr "Kirjoita käännös"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "Write what you want to tell your readers."
+msgstr "Kirjoita, mitä haluat kertoa lukijoillesi."
+
+#: src/features/designs/designer/LanguagesDialog.tsx
+msgid "Writing direction"
+msgstr "Kirjoitussuunta"
+
+#: src/features/designs/designer/useDesign.ts
+msgid "You can reply to this mail; a person reads every answer."
+msgstr "Voit vastata tähän viestiin; ihminen lukee jokaisen vastauksen."
+
+#: src/features/designs/text.ts
+msgid "Your own lines above the required footer"
+msgstr "Omat rivisi pakollisen alatunnisteen yläpuolella"
+
+#: src/features/designs/designer/ConflictDialog.tsx
+msgid "Your version becomes a new design; this one keeps theirs."
+msgstr "Versiostasi tulee uusi ulkoasu; tämä säilyttää heidän versionsa."

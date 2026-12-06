@@ -1,0 +1,52 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { ClockIcon } from "lucide-react"
+import { lazy, Suspense, useState } from "react"
+
+import { MenuButton } from "@/components/MenuButton"
+import { Button } from "@/components/ui/button"
+import { useCurrent } from "@/features/conversation/current"
+import { formatWhen } from "@/lib/format"
+import { SHORTCUTS } from "@/lib/shortcuts"
+
+const PickTimeDialog = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.PickTimeDialog })))
+const SnoozeItems = lazy(() =>
+  import("@/features/conversation/header/SnoozeItems").then((m) => ({ default: m.SnoozeItems }))
+)
+
+export function SnoozeMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { t, i18n } = useLingui()
+  const { actions } = useCurrent()
+  const [custom, setCustom] = useState(false)
+  return (
+    <>
+      <MenuButton
+        open={open}
+        onOpenChange={onOpenChange}
+        align="end"
+        className="w-64"
+        button={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t`Snooze`}
+            title={`${t`Snooze`} (${SHORTCUTS.snooze.toUpperCase()})`}
+          >
+            <ClockIcon />
+          </Button>
+        }
+      >
+        <SnoozeItems onCustom={() => setCustom(true)} />
+      </MenuButton>
+      {custom && (
+        <Suspense fallback={null}>
+          <PickTimeDialog
+            title={<Trans>Snooze</Trans>}
+            confirm={<Trans>Snooze</Trans>}
+            onPick={(at) => void actions.snooze(at, formatWhen(at, i18n.locale))}
+            onClose={() => setCustom(false)}
+          />
+        </Suspense>
+      )}
+    </>
+  )
+}
