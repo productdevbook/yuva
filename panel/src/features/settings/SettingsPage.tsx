@@ -19,7 +19,7 @@ function SettingsNav({ part }: { part: string }) {
       current={part}
       groups={areas.map((a) => ({
         label: a.parts.length > 1 || a.parts[0].label !== a.label ? a.label : undefined,
-        items: a.parts.map((p) => ({ key: p.key, to: p.to, label: p.label })),
+        items: a.parts.map((p) => ({ key: p.key, to: p.to, label: p.label, icon: <p.icon /> })),
       }))}
     />
   )

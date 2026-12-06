@@ -14,6 +14,7 @@ import { ScopeChip } from "@/components/ScopeChip"
 import { Skeleton } from "@/components/ui/skeleton"
 import { change, rate, type Home } from "@/features/overview/data"
 import { useHome } from "@/features/overview/queries"
+import { periodTitle, SummaryTop } from "@/features/reports/SummaryTop"
 import { formatSpan } from "@/lib/format"
 import { productOf, useProduct, useProducts, type Product } from "@/lib/products"
 import { isSupport } from "@/lib/workspace"
@@ -135,13 +136,21 @@ export function SummaryPage() {
     },
   ]
   return (
-    <Page title={t`Reports`} tabs={<PlaceTabs />}>
+    <Page title={t`Reports`} heading={home.data && periodTitle(home.data, i18n.locale)} tabs={<PlaceTabs />}>
       <ScopeChip />
       <ErrorAlert error={!home.data && home.error} onRetry={() => void home.refetch()} />
       {products?.length === 0 ? (
         <EmptyPage icon={<PackageIcon />} title={<Trans>No products yet</Trans>} />
       ) : (
         <>
+          {home.data && (
+            <SummaryTop
+              home={home.data}
+              visitors={
+                properties?.length ? properties.flatMap((x) => x.days).reduce((n, d) => n + d.visitors, 0) : undefined
+              }
+            />
+          )}
           {home.data ? <Headline home={home.data} /> : home.isPending && <Skeleton className="h-80 w-full" />}
           <DataTable
             label={t`Products`}

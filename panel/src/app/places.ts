@@ -1,6 +1,15 @@
 import { useLingui } from "@lingui/react/macro"
 import {
+  ActivityIcon,
+  BookOpenIcon,
+  ChartLineIcon,
   ChartNoAxesColumnIcon,
+  FileTextIcon,
+  HeadsetIcon,
+  LayoutTemplateIcon,
+  MapIcon,
+  SparklesIcon,
+  ZapIcon,
   GlobeIcon,
   InboxIcon,
   LayoutDashboardIcon,
@@ -11,7 +20,7 @@ import {
 
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-type Page = { to: string; label: string; keys?: string }
+type Page = { to: string; label: string; keys?: string; icon?: LucideIcon }
 
 export type Place = { key: string; to: string; label: string; icon: LucideIcon; pages: Page[] }
 
@@ -45,10 +54,10 @@ export function usePlaces(): Place[] {
       label: t`Campaigns`,
       icon: MegaphoneIcon,
       pages: [
-        { to: "/broadcasts", label: t`Broadcasts`, keys: SHORTCUTS.broadcasts },
-        { to: "/broadcasts/triggered", label: t`Triggered` },
-        { to: "/broadcasts/lists", label: t`Lists` },
-        { to: "/broadcasts/designs", label: t`Designs` },
+        { to: "/broadcasts", label: t`Broadcasts`, keys: SHORTCUTS.broadcasts, icon: MegaphoneIcon },
+        { to: "/broadcasts/triggered", label: t`Triggered`, icon: ZapIcon },
+        { to: "/broadcasts/lists", label: t`Lists`, icon: UsersIcon },
+        { to: "/broadcasts/designs", label: t`Designs`, icon: LayoutTemplateIcon },
       ],
     },
     {
@@ -57,11 +66,11 @@ export function usePlaces(): Place[] {
       label: t`Public pages`,
       icon: GlobeIcon,
       pages: [
-        { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter },
-        { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates },
-        { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap },
-        { to: "/status", label: t`Status`, keys: SHORTCUTS.status },
-        { to: "/docs", label: t`Docs`, keys: SHORTCUTS.docs },
+        { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
+        { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
+        { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },
+        { to: "/status", label: t`Status`, keys: SHORTCUTS.status, icon: ActivityIcon },
+        { to: "/docs", label: t`Docs`, keys: SHORTCUTS.docs, icon: FileTextIcon },
       ],
     },
     {
@@ -70,9 +79,9 @@ export function usePlaces(): Place[] {
       label: t`Reports`,
       icon: ChartNoAxesColumnIcon,
       pages: [
-        { to: "/insights", label: t`Summary` },
-        { to: "/analytics", label: t`Visitors`, keys: SHORTCUTS.analytics },
-        { to: "/reports", label: t`Support`, keys: SHORTCUTS.reports },
+        { to: "/insights", label: t`Summary`, icon: LayoutDashboardIcon },
+        { to: "/analytics", label: t`Visitors`, keys: SHORTCUTS.analytics, icon: ChartLineIcon },
+        { to: "/reports", label: t`Support`, keys: SHORTCUTS.reports, icon: HeadsetIcon },
       ],
     },
   ]

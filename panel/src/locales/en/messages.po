@@ -1996,6 +1996,10 @@ msgstr "All of this moves from {gone} to {kept}, and {gone} is deleted. This can
 msgid "All parts arrived. Reading the file…"
 msgstr "All parts arrived. Reading the file…"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "All people"
+msgstr "All people"
+
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/ProductMenu.tsx
@@ -2946,6 +2950,7 @@ msgstr "Block"
 msgid "Block contact"
 msgstr "Block contact"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
@@ -5883,6 +5888,10 @@ msgstr "First reply after {reply}."
 msgid "First reply, 90th percentile"
 msgstr "First reply, 90th percentile"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "First reply, median"
+msgstr "First reply, median"
+
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "First rows of the file"
 msgstr "First rows of the file"
@@ -8723,6 +8732,7 @@ msgid "new conversations"
 msgstr "new conversations"
 
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
@@ -9408,6 +9418,7 @@ msgstr "Nobody is waiting for your reply."
 
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/overview/Headline.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Nobody is waiting."
 msgstr "Nobody is waiting."
 
@@ -10543,6 +10554,7 @@ msgstr "over cap"
 
 #: src/app/places.ts
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Overview"
 msgstr "Overview"
@@ -17259,6 +17271,7 @@ msgstr "Visitor · {where}"
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Visitors"
 msgstr "Visitors"
 
@@ -17336,6 +17349,10 @@ msgstr "waiting"
 msgid "Waiting"
 msgstr "Waiting"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting by product"
+msgstr "Waiting by product"
+
 #: src/features/migrations/CopyStep.tsx
 msgid "Waiting for {provider}'s limit; continues at {waiting}."
 msgstr "Waiting for {provider}'s limit; continues at {waiting}."
@@ -17348,9 +17365,9 @@ msgstr "Waiting for {spoken}"
 msgid "Waiting for {waited}"
 msgstr "Waiting for {waited}"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Waiting for a reply"
-#~ msgstr "Waiting for a reply"
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting for a reply"
+msgstr "Waiting for a reply"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17428,6 +17445,7 @@ msgid "Waiting for you"
 msgstr "Waiting for you"
 
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/reports/SummaryTop.tsx
 msgid "Waiting longest"
 msgstr "Waiting longest"
 
@@ -17798,6 +17816,10 @@ msgstr "Windows-1254 (Turkish Excel)"
 #: src/features/conversation/header/Facts.tsx
 msgid "With {assigned}"
 msgstr "With {assigned}"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "With an open conversation"
+msgstr "With an open conversation"
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"

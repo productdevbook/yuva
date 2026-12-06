@@ -20,7 +20,16 @@ export function PlaceTabs() {
     <SideNav
       label={t`${place.label} pages`}
       current={page?.to ?? null}
-      groups={[{ items: place.pages.map((p) => ({ key: p.to, to: scoped(p.to, product), label: p.label })) }]}
+      groups={[
+        {
+          items: place.pages.map((p) => ({
+            key: p.to,
+            to: scoped(p.to, product),
+            label: p.label,
+            icon: p.icon && <p.icon />,
+          })),
+        },
+      ]}
     />
   )
 }

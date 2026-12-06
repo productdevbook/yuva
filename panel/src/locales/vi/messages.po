@@ -2002,6 +2002,10 @@ msgstr ""
 msgid "All parts arrived. Reading the file…"
 msgstr "Đã nhận đủ các phần. Đang đọc tệp…"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "All people"
+msgstr ""
+
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/ProductMenu.tsx
@@ -2952,6 +2956,7 @@ msgstr ""
 msgid "Block contact"
 msgstr "Chặn liên hệ"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
@@ -5889,6 +5894,10 @@ msgstr ""
 msgid "First reply, 90th percentile"
 msgstr "Phản hồi đầu tiên, phân vị thứ 90"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "First reply, median"
+msgstr ""
+
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "First rows of the file"
 msgstr "Các dòng đầu của tệp"
@@ -8729,6 +8738,7 @@ msgid "new conversations"
 msgstr ""
 
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
@@ -9414,6 +9424,7 @@ msgstr ""
 
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/overview/Headline.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
 
@@ -10549,6 +10560,7 @@ msgstr "vượt giới hạn"
 
 #: src/app/places.ts
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Overview"
 msgstr "Tổng quan"
@@ -17265,6 +17277,7 @@ msgstr "Khách truy cập · {where}"
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Visitors"
 msgstr "Khách truy cập"
 
@@ -17342,6 +17355,10 @@ msgstr ""
 msgid "Waiting"
 msgstr "Đang chờ"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting by product"
+msgstr ""
+
 #: src/features/migrations/CopyStep.tsx
 msgid "Waiting for {provider}'s limit; continues at {waiting}."
 msgstr "Đang chờ giới hạn của {provider}; tiếp tục lúc {waiting}."
@@ -17354,9 +17371,9 @@ msgstr ""
 msgid "Waiting for {waited}"
 msgstr "Đã chờ {waited}"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Waiting for a reply"
-#~ msgstr ""
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting for a reply"
+msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17434,6 +17451,7 @@ msgid "Waiting for you"
 msgstr ""
 
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/reports/SummaryTop.tsx
 msgid "Waiting longest"
 msgstr "Chờ lâu nhất"
 
@@ -17804,6 +17822,10 @@ msgstr "Windows-1254 (Excel Thổ Nhĩ Kỳ)"
 #: src/features/conversation/header/Facts.tsx
 msgid "With {assigned}"
 msgstr "Với {assigned}"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "With an open conversation"
+msgstr ""
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"

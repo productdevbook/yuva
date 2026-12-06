@@ -4,6 +4,7 @@ import { Link } from "react-router"
 
 import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
+import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useArchiveList, useGrowth } from "@/features/broadcasts/listQueries"
 import { useNumber } from "@/features/broadcasts/numbers"
@@ -57,73 +58,75 @@ export function ListsTable({
   const products = useProducts()
   const many = (products?.length ?? 0) > 1
   return (
-    <Table aria-label={t`Lists`}>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{t`List`}</TableHead>
-          <TableHead className="text-end">{t`Subscribed`}</TableHead>
-          {!archived && (
-            <>
-              <TableHead className="hidden text-end sm:table-cell">{t`New this month`}</TableHead>
-              <TableHead className="hidden text-end md:table-cell">{t`Unsubscribed`}</TableHead>
-            </>
-          )}
-          {archived && canManage && (
-            <TableHead>
-              <span className="sr-only">{t`Restore`}</span>
-            </TableHead>
-          )}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((l) => {
-          const product = many ? productOf(products, l.inbox_id) : undefined
-          return (
-            <TableRow key={l.id} data-row-id={l.id} className={cn("relative", cursorId === l.id && "bg-muted")}>
-              <TableCell>
-                <span className="flex items-center gap-3">
-                  {product && <ProductMark inbox={product.inbox} size="sm" />}
-                  <span className="flex min-w-0 flex-col">
-                    <Link
-                      to={to(l.id)}
-                      dir="auto"
-                      className="max-w-48 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-96"
-                    >
-                      {l.name}
-                    </Link>
-                    {!l.sender_ready && !archived ? (
-                      <span className="flex items-center gap-1.5 text-warn">
-                        <TriangleAlertIcon className="size-3.5" />
-                        <Trans>Needs a sender</Trans>
-                      </span>
-                    ) : (
-                      <span className="max-w-48 truncate text-muted-foreground sm:max-w-96" dir="auto">
-                        {l.description || (l.public ? t`Public` : t`Private`)}
-                      </span>
-                    )}
+    <TableBox>
+      <Table aria-label={t`Lists`}>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t`List`}</TableHead>
+            <TableHead className="text-end">{t`Subscribed`}</TableHead>
+            {!archived && (
+              <>
+                <TableHead className="hidden text-end sm:table-cell">{t`New this month`}</TableHead>
+                <TableHead className="hidden text-end md:table-cell">{t`Unsubscribed`}</TableHead>
+              </>
+            )}
+            {archived && canManage && (
+              <TableHead>
+                <span className="sr-only">{t`Restore`}</span>
+              </TableHead>
+            )}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((l) => {
+            const product = many ? productOf(products, l.inbox_id) : undefined
+            return (
+              <TableRow key={l.id} data-row-id={l.id} className={cn("relative", cursorId === l.id && "bg-muted")}>
+                <TableCell>
+                  <span className="flex items-center gap-3">
+                    {product && <ProductMark inbox={product.inbox} size="sm" />}
+                    <span className="flex min-w-0 flex-col">
+                      <Link
+                        to={to(l.id)}
+                        dir="auto"
+                        className="max-w-48 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-96"
+                      >
+                        {l.name}
+                      </Link>
+                      {!l.sender_ready && !archived ? (
+                        <span className="flex items-center gap-1.5 text-warn">
+                          <TriangleAlertIcon className="size-3.5" />
+                          <Trans>Needs a sender</Trans>
+                        </span>
+                      ) : (
+                        <span className="max-w-48 truncate text-muted-foreground sm:max-w-96" dir="auto">
+                          {l.description || (l.public ? t`Public` : t`Private`)}
+                        </span>
+                      )}
+                    </span>
                   </span>
-                </span>
-              </TableCell>
-              <TableCell className="text-end tabular-nums">{num(l.counts.subscribed)}</TableCell>
-              {!archived && (
-                <>
-                  <TableCell className="hidden text-end tabular-nums sm:table-cell">
-                    <New list={l} />
-                  </TableCell>
-                  <TableCell className="hidden text-end tabular-nums md:table-cell">
-                    {l.counts.unsubscribed > 0 && num(l.counts.unsubscribed)}
-                  </TableCell>
-                </>
-              )}
-              {archived && canManage && (
-                <TableCell className="text-end">
-                  <Restore list={l} />
                 </TableCell>
-              )}
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+                <TableCell className="text-end tabular-nums">{num(l.counts.subscribed)}</TableCell>
+                {!archived && (
+                  <>
+                    <TableCell className="hidden text-end tabular-nums sm:table-cell">
+                      <New list={l} />
+                    </TableCell>
+                    <TableCell className="hidden text-end tabular-nums md:table-cell">
+                      {l.counts.unsubscribed > 0 && num(l.counts.unsubscribed)}
+                    </TableCell>
+                  </>
+                )}
+                {archived && canManage && (
+                  <TableCell className="text-end">
+                    <Restore list={l} />
+                  </TableCell>
+                )}
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
+    </TableBox>
   )
 }

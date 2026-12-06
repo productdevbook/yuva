@@ -3,6 +3,7 @@ import { Link } from "react-router"
 
 import { ProductMark } from "@/components/ProductMark"
 import { Checkbox } from "@/components/ui/checkbox"
+import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { deletable } from "@/features/broadcasts/state"
@@ -42,81 +43,83 @@ export function BroadcastTable({
   const products = useProducts()
   const many = (products?.length ?? 0) > 1
   return (
-    <Table aria-label={label}>
-      <TableHeader>
-        <TableRow>
-          {selection && (
-            <TableHead className="w-10">
-              <Checkbox
-                aria-label={t`Select all shown`}
-                checked={selection.all}
-                indeterminate={selection.count > 0 && !selection.all}
-                onCheckedChange={selection.toggleAll}
-              />
-            </TableHead>
-          )}
-          <TableHead>{t`Name`}</TableHead>
-          <TableHead>{t`Status`}</TableHead>
-          {figures.map((f) => (
-            <TableHead key={f.key} title={f.help} className={cn("text-end", f.from && FROM[f.from])}>
-              {f.head}
-            </TableHead>
-          ))}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((b) => {
-          const { name } = b
-          const product = many ? productOf(products, b.inbox_id) : undefined
-          return (
-            <TableRow
-              key={b.id}
-              data-row-id={b.id}
-              data-state={selection?.has(b.id) ? "selected" : undefined}
-              className={cn("relative", cursorId === b.id && "bg-muted")}
-            >
-              {selection && (
-                <TableCell className="relative z-1">
-                  {deletable(b) && (
-                    <Checkbox
-                      aria-label={t`Select ${name}`}
-                      checked={selection.has(b.id)}
-                      onCheckedChange={(_, { event }) =>
-                        selection.toggle(b.id, event instanceof MouseEvent && event.shiftKey)
-                      }
-                    />
-                  )}
-                </TableCell>
-              )}
-              <TableCell>
-                <span className="flex items-center gap-3">
-                  {product && <ProductMark inbox={product.inbox} size="sm" />}
-                  <span className="flex min-w-0 flex-col">
-                    <Link
-                      to={to(b)}
-                      dir="auto"
-                      className="max-w-40 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-80"
-                    >
-                      {name}
-                    </Link>
-                    <span className="max-w-40 truncate text-muted-foreground sm:max-w-80" dir="auto">
-                      <About b={b} />
+    <TableBox>
+      <Table aria-label={label}>
+        <TableHeader>
+          <TableRow>
+            {selection && (
+              <TableHead className="w-10">
+                <Checkbox
+                  aria-label={t`Select all shown`}
+                  checked={selection.all}
+                  indeterminate={selection.count > 0 && !selection.all}
+                  onCheckedChange={selection.toggleAll}
+                />
+              </TableHead>
+            )}
+            <TableHead>{t`Name`}</TableHead>
+            <TableHead>{t`Status`}</TableHead>
+            {figures.map((f) => (
+              <TableHead key={f.key} title={f.help} className={cn("text-end", f.from && FROM[f.from])}>
+                {f.head}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((b) => {
+            const { name } = b
+            const product = many ? productOf(products, b.inbox_id) : undefined
+            return (
+              <TableRow
+                key={b.id}
+                data-row-id={b.id}
+                data-state={selection?.has(b.id) ? "selected" : undefined}
+                className={cn("relative", cursorId === b.id && "bg-muted")}
+              >
+                {selection && (
+                  <TableCell className="relative z-1">
+                    {deletable(b) && (
+                      <Checkbox
+                        aria-label={t`Select ${name}`}
+                        checked={selection.has(b.id)}
+                        onCheckedChange={(_, { event }) =>
+                          selection.toggle(b.id, event instanceof MouseEvent && event.shiftKey)
+                        }
+                      />
+                    )}
+                  </TableCell>
+                )}
+                <TableCell>
+                  <span className="flex items-center gap-3">
+                    {product && <ProductMark inbox={product.inbox} size="sm" />}
+                    <span className="flex min-w-0 flex-col">
+                      <Link
+                        to={to(b)}
+                        dir="auto"
+                        className="max-w-40 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-80"
+                      >
+                        {name}
+                      </Link>
+                      <span className="max-w-40 truncate text-muted-foreground sm:max-w-80" dir="auto">
+                        <About b={b} />
+                      </span>
                     </span>
                   </span>
-                </span>
-              </TableCell>
-              <TableCell>
-                <BroadcastState b={b} />
-              </TableCell>
-              {figures.map((f) => (
-                <TableCell key={f.key} className={cn("text-end tabular-nums", f.from && FROM[f.from])}>
-                  {f.cell(b)}
                 </TableCell>
-              ))}
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+                <TableCell>
+                  <BroadcastState b={b} />
+                </TableCell>
+                {figures.map((f) => (
+                  <TableCell key={f.key} className={cn("text-end tabular-nums", f.from && FROM[f.from])}>
+                    {f.cell(b)}
+                  </TableCell>
+                ))}
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
+    </TableBox>
   )
 }

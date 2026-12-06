@@ -2002,6 +2002,10 @@ msgstr ""
 msgid "All parts arrived. Reading the file…"
 msgstr "అన్ని భాగాలు వచ్చాయి. ఫైల్‌ను చదువుతోంది…"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "All people"
+msgstr ""
+
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/ProductMenu.tsx
@@ -2952,6 +2956,7 @@ msgstr ""
 msgid "Block contact"
 msgstr "కాంటాక్ట్‌ను బ్లాక్ చేయండి"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
@@ -5889,6 +5894,10 @@ msgstr ""
 msgid "First reply, 90th percentile"
 msgstr "మొదటి సమాధానం, 90వ పర్సంటైల్"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "First reply, median"
+msgstr ""
+
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "First rows of the file"
 msgstr "ఫైల్ మొదటి అడ్డు వరుసలు"
@@ -8729,6 +8738,7 @@ msgid "new conversations"
 msgstr ""
 
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
@@ -9414,6 +9424,7 @@ msgstr ""
 
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/overview/Headline.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Nobody is waiting."
 msgstr "ఎవరూ వేచి లేరు."
 
@@ -10549,6 +10560,7 @@ msgstr "పరిమితి మించింది"
 
 #: src/app/places.ts
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SummaryTop.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Overview"
 msgstr "అవలోకనం"
@@ -17265,6 +17277,7 @@ msgstr "సందర్శకుడు · {where}"
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
+#: src/features/reports/SummaryTop.tsx
 msgid "Visitors"
 msgstr "సందర్శకులు"
 
@@ -17342,6 +17355,10 @@ msgstr ""
 msgid "Waiting"
 msgstr "వేచి ఉంది"
 
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting by product"
+msgstr ""
+
 #: src/features/migrations/CopyStep.tsx
 msgid "Waiting for {provider}'s limit; continues at {waiting}."
 msgstr "{provider} పరిమితి కోసం వేచి ఉంది; {waiting} న కొనసాగుతుంది."
@@ -17354,9 +17371,9 @@ msgstr ""
 msgid "Waiting for {waited}"
 msgstr "{waited}గా వేచి ఉంది"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Waiting for a reply"
-#~ msgstr ""
+#: src/features/reports/SummaryTop.tsx
+msgid "Waiting for a reply"
+msgstr ""
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17434,6 +17451,7 @@ msgid "Waiting for you"
 msgstr ""
 
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/reports/SummaryTop.tsx
 msgid "Waiting longest"
 msgstr "ఎక్కువ సేపు వేచి ఉన్నవి"
 
@@ -17804,6 +17822,10 @@ msgstr "Windows-1254 (టర్కిష్ Excel)"
 #: src/features/conversation/header/Facts.tsx
 msgid "With {assigned}"
 msgstr "{assigned} తో"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "With an open conversation"
+msgstr ""
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"

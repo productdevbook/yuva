@@ -7,6 +7,7 @@ import { ProductMark } from "@/components/ProductMark"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { planOf } from "@/features/contact/directory"
 import { usePersonName } from "@/features/contact/name"
@@ -121,89 +122,91 @@ export function PeopleTable({
   const plans = people.some(planOf)
   const many = (useProducts()?.length ?? 0) > 1
   return (
-    <Table aria-label={t`People`}>
-      <TableHeader>
-        <TableRow>
-          {selection && (
-            <TableHead className="w-10">
-              <Checkbox
-                aria-label={t`Select everyone shown`}
-                checked={selection.all}
-                indeterminate={selection.count > 0 && !selection.all}
-                onCheckedChange={() => selection.toggleAll()}
-              />
-            </TableHead>
-          )}
-          <TableHead>{t`Person`}</TableHead>
-          {many && <TableHead className="hidden sm:table-cell">{t`Product`}</TableHead>}
-          {plans && <TableHead className="hidden lg:table-cell">{t`Plan`}</TableHead>}
-          <TableHead className="hidden text-end md:table-cell">{t`Conversations`}</TableHead>
-          <SortHead
-            className="hidden text-end sm:table-cell"
-            active={!!onSort && sort === "last_seen"}
-            onSort={onSort && (() => onSort("last_seen"))}
-          >
-            {t`Last seen`}
-          </SortHead>
-          <SortHead
-            className="hidden text-end lg:table-cell"
-            active={!!onSort && sort === "created"}
-            onSort={onSort && (() => onSort("created"))}
-          >
-            {t`First seen`}
-          </SortHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {people.map((c) => {
-          const { open_conversations: open = 0, conversations = 0, last_seen_at: seen } = c.activity ?? {}
-          const person = name(c)
-          const waiting = number.format(open)
-          return (
-            <TableRow
-              key={c.id}
-              data-row-id={c.id}
-              data-state={selection?.has(c.id) ? "selected" : undefined}
-              className={cn("relative", cursorId === c.id && "bg-muted")}
+    <TableBox>
+      <Table aria-label={t`People`}>
+        <TableHeader>
+          <TableRow>
+            {selection && (
+              <TableHead className="w-10">
+                <Checkbox
+                  aria-label={t`Select everyone shown`}
+                  checked={selection.all}
+                  indeterminate={selection.count > 0 && !selection.all}
+                  onCheckedChange={() => selection.toggleAll()}
+                />
+              </TableHead>
+            )}
+            <TableHead>{t`Person`}</TableHead>
+            {many && <TableHead className="hidden sm:table-cell">{t`Product`}</TableHead>}
+            {plans && <TableHead className="hidden lg:table-cell">{t`Plan`}</TableHead>}
+            <TableHead className="hidden text-end md:table-cell">{t`Conversations`}</TableHead>
+            <SortHead
+              className="hidden text-end sm:table-cell"
+              active={!!onSort && sort === "last_seen"}
+              onSort={onSort && (() => onSort("last_seen"))}
             >
-              {selection && (
-                <TableCell className="relative z-1">
-                  <Checkbox
-                    aria-label={t`Select ${person}`}
-                    checked={selection.has(c.id)}
-                    onCheckedChange={(_, { event }) =>
-                      selection.toggle(c.id, event instanceof MouseEvent && event.shiftKey)
-                    }
-                  />
-                </TableCell>
-              )}
-              <TableCell>
-                <Person contact={c} to={`/contacts/${c.id}${search}`} />
-              </TableCell>
-              {many && (
-                <TableCell className="hidden sm:table-cell">
-                  <Products contact={c} />
-                </TableCell>
-              )}
-              {plans && <TableCell className="hidden lg:table-cell">{planOf(c)}</TableCell>}
-              <TableCell className="hidden text-end tabular-nums md:table-cell">
-                {open > 0 && (
-                  <span className="me-2 text-warn">
-                    <Trans>{waiting} open</Trans>
-                  </span>
+              {t`Last seen`}
+            </SortHead>
+            <SortHead
+              className="hidden text-end lg:table-cell"
+              active={!!onSort && sort === "created"}
+              onSort={onSort && (() => onSort("created"))}
+            >
+              {t`First seen`}
+            </SortHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {people.map((c) => {
+            const { open_conversations: open = 0, conversations = 0, last_seen_at: seen } = c.activity ?? {}
+            const person = name(c)
+            const waiting = number.format(open)
+            return (
+              <TableRow
+                key={c.id}
+                data-row-id={c.id}
+                data-state={selection?.has(c.id) ? "selected" : undefined}
+                className={cn("relative", cursorId === c.id && "bg-muted")}
+              >
+                {selection && (
+                  <TableCell className="relative z-1">
+                    <Checkbox
+                      aria-label={t`Select ${person}`}
+                      checked={selection.has(c.id)}
+                      onCheckedChange={(_, { event }) =>
+                        selection.toggle(c.id, event instanceof MouseEvent && event.shiftKey)
+                      }
+                    />
+                  </TableCell>
                 )}
-                {number.format(conversations)}
-              </TableCell>
-              <TableCell className="hidden text-end text-muted-foreground sm:table-cell">
-                {seen && formatRelative(seen, i18n.locale, now)}
-              </TableCell>
-              <TableCell className="hidden text-end text-muted-foreground lg:table-cell">
-                {formatRelative(c.created_at, i18n.locale, now)}
-              </TableCell>
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+                <TableCell>
+                  <Person contact={c} to={`/contacts/${c.id}${search}`} />
+                </TableCell>
+                {many && (
+                  <TableCell className="hidden sm:table-cell">
+                    <Products contact={c} />
+                  </TableCell>
+                )}
+                {plans && <TableCell className="hidden lg:table-cell">{planOf(c)}</TableCell>}
+                <TableCell className="hidden text-end tabular-nums md:table-cell">
+                  {open > 0 && (
+                    <span className="me-2 text-warn">
+                      <Trans>{waiting} open</Trans>
+                    </span>
+                  )}
+                  {number.format(conversations)}
+                </TableCell>
+                <TableCell className="hidden text-end text-muted-foreground sm:table-cell">
+                  {seen && formatRelative(seen, i18n.locale, now)}
+                </TableCell>
+                <TableCell className="hidden text-end text-muted-foreground lg:table-cell">
+                  {formatRelative(c.created_at, i18n.locale, now)}
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
+    </TableBox>
   )
 }

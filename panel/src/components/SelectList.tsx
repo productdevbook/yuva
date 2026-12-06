@@ -105,13 +105,13 @@ export function SelectList({
           </IconButton>
         </div>
       )}
-      <ul aria-label={label} className="text-sm">
+      <ul aria-label={label} className="overflow-hidden rounded-lg border text-sm">
         {rows.map((r) => (
           <li
             key={r.id}
             data-row-id={r.id}
             className={cn(
-              "flex items-center gap-3 border-b py-3 last:border-b-0",
+              "flex items-center gap-3 border-b px-4 py-3 last:border-b-0",
               (cursorId === r.id || selection.has(r.id)) && "bg-muted"
             )}
           >

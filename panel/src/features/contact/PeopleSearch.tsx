@@ -16,7 +16,7 @@ export function PeopleSearch({
 }) {
   const { t } = useLingui()
   return (
-    <InputGroup className="w-full sm:w-72">
+    <InputGroup className="w-full sm:w-auto sm:min-w-64 sm:flex-1">
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 
 export function Page({
   title,
+  heading: named,
   note,
   actions,
   meta,
@@ -15,6 +16,7 @@ export function Page({
   children,
 }: {
   title: React.ReactNode
+  heading?: React.ReactNode
   note?: React.ReactNode
   actions?: React.ReactNode
   meta?: React.ReactNode
@@ -27,7 +29,7 @@ export function Page({
   children: React.ReactNode
 }) {
   const here = usePlacePage().page
-  const heading = tabs && here ? here.label : title
+  const heading = named ?? (tabs && here ? here.label : title)
   const body = aside ? (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_296px]">
       <div className="flex min-w-0 flex-col gap-4 lg:gap-6">{children}</div>
@@ -54,7 +56,7 @@ export function Page({
     </div>
   ) : (
     <>
-      <header className={cn("flex flex-wrap items-center gap-2", tabs && "min-h-11 border-b pb-3")}>
+      <header className="flex min-h-9 flex-wrap items-center gap-2">
         <h1 className="min-w-0 truncate text-xl font-medium" dir="auto">
           {heading}
           {note !== undefined && (

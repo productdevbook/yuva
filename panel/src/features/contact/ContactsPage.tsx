@@ -1,17 +1,26 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon, UsersIcon } from "lucide-react"
+import {
+  BanIcon,
+  ClockIcon,
+  CopyIcon,
+  GlobeIcon,
+  InboxIcon,
+  PlusIcon,
+  UserRoundCheckIcon,
+  UsersIcon,
+} from "lucide-react"
 import { lazy, Suspense, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 
-import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
+import { SideNav } from "@/components/SideNav"
 import { Button } from "@/components/ui/button"
 import { DeletePeople } from "@/features/contact/DeletePeople"
-import { TABS, useDirectory, type PeopleTab } from "@/features/contact/directory"
+import { useDirectory, type PeopleTab } from "@/features/contact/directory"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
 import { PeopleSearch } from "@/features/contact/PeopleSearch"
 import { PeopleTable } from "@/features/contact/PeopleTable"
@@ -50,6 +59,16 @@ export function ContactsPage() {
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const listing = tab !== "duplicates"
+  const here = new URLSearchParams(search)
+  const at = (change: Record<string, string>) => {
+    const next = new URLSearchParams()
+    const product = here.get("product")
+    if (product) next.set("product", product)
+    for (const [k, v] of Object.entries(change)) next.set(k, v)
+    const out = next.toString()
+    return out ? `/contacts?${out}` : "/contacts"
+  }
+  const current = here.get("open") === "1" ? "open" : here.get("blocked") === "1" ? "blocked" : tab
   const open = (id: string) => void navigate(`/contacts/${id}${search}`)
   const { cursorId, moveCursor, openCursor } = useListCursor(people, null, open, listing, scroller, true, true)
   const selection = useSelection(canManage ? people.map((c) => c.id) : [], `${tab}${directory.q}`)
@@ -73,7 +92,44 @@ export function ContactsPage() {
   return (
     <Page
       title={t`People`}
+      heading={
+        current === "open"
+          ? t`With an open conversation`
+          : current === "blocked"
+            ? t`Blocked`
+            : tab === "all"
+              ? t`All people`
+              : names[tab]
+      }
       scroller={scroller}
+      tabs={
+        <SideNav
+          label={t`People`}
+          current={current}
+          groups={[
+            {
+              items: [
+                { key: "all", to: at({}), label: t`All people`, icon: <UsersIcon /> },
+                {
+                  key: "customers",
+                  to: at({ tab: "customers" }),
+                  label: names.customers,
+                  icon: <UserRoundCheckIcon />,
+                },
+                { key: "visitors", to: at({ tab: "visitors" }), label: names.visitors, icon: <GlobeIcon /> },
+                { key: "open", to: at({ open: "1" }), label: t`With an open conversation`, icon: <InboxIcon /> },
+                { key: "recent", to: at({ tab: "recent" }), label: names.recent, icon: <ClockIcon /> },
+                { key: "blocked", to: at({ blocked: "1" }), label: t`Blocked`, icon: <BanIcon /> },
+              ],
+            },
+            {
+              items: [
+                { key: "duplicates", to: at({ tab: "duplicates" }), label: names.duplicates, icon: <CopyIcon /> },
+              ],
+            },
+          ]}
+        />
+      }
       actions={
         <>
           <Button onClick={() => setAdding(true)}>
@@ -107,12 +163,6 @@ export function ContactsPage() {
               onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
             />
           )}
-          <Choices<PeopleTab>
-            label={t`People`}
-            value={tab}
-            options={[...TABS, ...(listing && tab !== "recent" ? [] : [tab])].map((v) => [v, names[v]] as const)}
-            onChange={(v) => set({ tab: v === "all" ? "" : v })}
-          />
           {listing && <PeopleFilter directory={directory} />}
         </div>
       )}
@@ -126,18 +176,20 @@ export function ContactsPage() {
       ) : query.isPending ? (
         <RowSkeletons />
       ) : people.length > 0 ? (
-        <PeopleTable
-          people={people}
-          cursorId={cursorId}
-          selection={canManage ? selection : undefined}
-          search={search}
-          sort={directory.recent ? "last_seen" : "created"}
-          onSort={
-            directory.q
-              ? undefined
-              : (next) => set({ sort: next === "last_seen" ? next : "", ...(tab === "recent" ? { tab: "" } : {}) })
-          }
-        />
+        <section>
+          <PeopleTable
+            people={people}
+            cursorId={cursorId}
+            selection={canManage ? selection : undefined}
+            search={search}
+            sort={directory.recent ? "last_seen" : "created"}
+            onSort={
+              directory.q
+                ? undefined
+                : (next) => set({ sort: next === "last_seen" ? next : "", ...(tab === "recent" ? { tab: "" } : {}) })
+            }
+          />
+        </section>
       ) : directory.narrowed ? (
         <EmptyPage
           title={directory.partly ? <Trans>Nobody found so far</Trans> : <Trans>Nobody found</Trans>}

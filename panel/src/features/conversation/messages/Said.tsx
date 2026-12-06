@@ -66,7 +66,7 @@ export function Said({
       <span
         aria-hidden
         className={cn(
-          "mt-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium",
+          "mt-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium max-sm:hidden",
           team ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
         )}
       >
