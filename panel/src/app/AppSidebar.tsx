@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { MenuIcon, SettingsIcon } from "lucide-react"
+import { MenuIcon } from "lucide-react"
 import { useEffect } from "react"
 import { Link, useLocation } from "react-router"
 
@@ -90,7 +90,6 @@ export function AppSidebar({ onKeys }: { onKeys: () => void }) {
   const product = useProduct().id
   const total = useCounts(undefined, null).data?.all ?? 0
   const current = placeAt(places, pathname)
-  const settings = /^\/(settings|team|setup|migrations)(\/|$)/.test(pathname)
   useCloseOnNavigate()
   return (
     <Sheet open={shown} onOpenChange={show}>
@@ -133,15 +132,6 @@ export function AppSidebar({ onKeys }: { onKeys: () => void }) {
         </SidebarContent>
         <SidebarFooter className="border-t">
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                isActive={settings}
-                render={<Link to="/settings" aria-current={settings ? "page" : undefined} />}
-              >
-                <SettingsIcon className={settings ? "text-primary" : undefined} />
-                <span>{t`Settings`}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
             <MemberMenu
               row
               onKeys={() => {

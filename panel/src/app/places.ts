@@ -14,6 +14,7 @@ import {
   InboxIcon,
   LayoutDashboardIcon,
   MegaphoneIcon,
+  SettingsIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -22,7 +23,7 @@ import { SHORTCUTS } from "@/lib/shortcuts"
 
 type Page = { to: string; label: string; keys?: string; icon?: LucideIcon }
 
-export type Place = { key: string; to: string; label: string; icon: LucideIcon; pages: Page[] }
+export type Place = { key: string; to: string; label: string; icon: LucideIcon; pages: Page[]; also?: string[] }
 
 export function usePlaces(): Place[] {
   const { t } = useLingui()
@@ -84,13 +85,20 @@ export function usePlaces(): Place[] {
         { to: "/reports", label: t`Support`, keys: SHORTCUTS.reports, icon: HeadsetIcon },
       ],
     },
+    {
+      key: "settings",
+      to: "/settings",
+      label: t`Settings`,
+      icon: SettingsIcon,
+      pages: [{ to: "/settings", label: t`Settings` }],
+      also: ["/team", "/setup", "/migrations"],
+    },
   ]
 }
 
 export function useWorkspacePages(): Page[] {
   const { t } = useLingui()
   return [
-    { to: "/settings", label: t`Settings` },
     { to: "/team", label: t`Team`, keys: SHORTCUTS.team },
     { to: "/setup", label: t`Setup` },
   ]
@@ -101,7 +109,9 @@ function within(pathname: string, root: string) {
 }
 
 export function placeAt(places: Place[], pathname: string) {
-  return places.find((p) => p.pages.some((page) => within(pathname, page.to)))
+  return places.find(
+    (p) => p.pages.some((page) => within(pathname, page.to)) || p.also?.some((root) => within(pathname, root))
+  )
 }
 
 export function pageAt(pages: Page[], pathname: string) {

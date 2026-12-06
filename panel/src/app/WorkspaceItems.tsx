@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { CompassIcon, PlusIcon, SettingsIcon, UsersIcon } from "lucide-react"
+import { CompassIcon, PlusIcon } from "lucide-react"
 import { useNavigate } from "react-router"
 
 import {
@@ -31,23 +31,17 @@ export function WorkspaceItems() {
           </DropdownMenuRadioItem>
         ))}
       </DropdownMenuRadioGroup>
-      <DropdownMenuSeparator />
-      <DropdownMenuGroup>
-        <DropdownMenuItem onClick={() => void navigate("/settings")}>
-          <SettingsIcon />
-          <Trans>Settings</Trans>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => void navigate("/team")}>
-          <UsersIcon />
-          <Trans>Team</Trans>
-        </DropdownMenuItem>
-        {canManage && (
-          <DropdownMenuItem onClick={() => void navigate("/setup")}>
-            <CompassIcon />
-            <Trans>Setup</Trans>
-          </DropdownMenuItem>
-        )}
-      </DropdownMenuGroup>
+      {canManage && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            <DropdownMenuItem onClick={() => void navigate("/setup")}>
+              <CompassIcon />
+              <Trans>Setup</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </>
+      )}
       {open && (
         <>
           <DropdownMenuSeparator />
