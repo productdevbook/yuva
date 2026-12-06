@@ -36,7 +36,7 @@ export function Box({ group, title, dims }: { group: Group; title: string; dims:
   return (
     <section className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center gap-2">
-        <h2 className="me-auto font-semibold">{title}</h2>
+        <h2 className="me-auto font-medium">{title}</h2>
         {dims.length > 1 && (
           <div className="w-36">
             <PickSelect

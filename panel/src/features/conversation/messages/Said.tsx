@@ -1,5 +1,6 @@
-import { Bubble, BubbleContent } from "@/components/ui/bubble"
-import { Message as MessageFrame, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message"
+import { Trans } from "@lingui/react/macro"
+
+import { initials } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 export const bubbleTint = {
@@ -8,6 +9,22 @@ export const bubbleTint = {
   note: "*:data-[slot=bubble-content]:bg-note",
   draft: undefined,
   failed: undefined,
+}
+
+const BOX = {
+  customer: "",
+  team: "border-primary/20 bg-team",
+  note: "border-warn/30 bg-note",
+  draft: "border-dashed",
+  failed: "border-destructive/50",
+}
+
+const HEAD = {
+  customer: "bg-band",
+  team: "border-primary/15 bg-team-head",
+  note: "border-warn/20",
+  draft: "bg-band",
+  failed: "bg-destructive/5",
 }
 
 export function Said({
@@ -37,44 +54,52 @@ export function Said({
   text?: React.ReactNode
   children?: React.ReactNode
 }) {
+  const name = typeof who === "string" ? who : ""
   return (
-    <MessageFrame
+    <div
       role="article"
       tabIndex={-1}
-      align={team ? "end" : "start"}
-      className={cn("outline-none", faded && "opacity-60")}
+      data-slot="message"
       data-message-id={id}
+      className={cn("flex w-full min-w-0 gap-3 outline-none", faded && "opacity-60")}
     >
-      <MessageContent className="gap-1.5">
-        {who && (
-          <MessageHeader className="gap-1.5">
-            <span className="truncate text-foreground">{who}</span>
-            {label && <span className="shrink-0">{label}</span>}
-            {time}
-          </MessageHeader>
+      <span
+        aria-hidden
+        className={cn(
+          "mt-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium",
+          team ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
         )}
-        {(text || menu) && (
-          <div className={cn("flex w-full min-w-0 items-center gap-1", team && "flex-row-reverse")}>
-            {text && (
-              <Bubble
-                variant={tint === "draft" ? "outline" : tint === "failed" ? "destructive" : "muted"}
-                align={team ? "end" : "start"}
-                className={bubbleTint[tint]}
-              >
-                <BubbleContent
-                  dir="auto"
-                  className={cn("text-[15px] leading-relaxed whitespace-pre-wrap", found && "ring-2 ring-ring")}
-                >
-                  {text}
-                </BubbleContent>
-              </Bubble>
+      >
+        {name ? initials(name) : null}
+      </span>
+      <div
+        className={cn(
+          "min-w-0 flex-1 overflow-hidden rounded-lg border text-sm",
+          BOX[tint],
+          found && "ring-2 ring-ring"
+        )}
+      >
+        <div className={cn("flex min-w-0 items-center gap-2 border-b px-4 py-1.5", HEAD[tint])}>
+          {who && <span className="truncate font-medium">{who}</span>}
+          {time && <span className="shrink-0 text-muted-foreground">{time}</span>}
+          {label && <span className="min-w-0 truncate text-xs">{label}</span>}
+          <span className="ms-auto flex shrink-0 items-center gap-1">
+            {(tint === "customer" || tint === "team") && (
+              <span className="rounded-full border px-2 text-xs leading-5 text-muted-foreground">
+                {team ? <Trans>Team</Trans> : <Trans>Customer</Trans>}
+              </span>
             )}
             {menu}
+          </span>
+        </div>
+        {text && (
+          <div dir="auto" className="px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap">
+            {text}
           </div>
         )}
-        {children}
-        {footer && <MessageFooter className="gap-1">{footer}</MessageFooter>}
-      </MessageContent>
-    </MessageFrame>
+        {children && <div className="flex flex-col gap-2 px-4 pb-3 empty:hidden">{children}</div>}
+        {footer && <div className="px-4 pb-2 text-xs text-muted-foreground">{footer}</div>}
+      </div>
+    </div>
   )
 }

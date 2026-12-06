@@ -136,7 +136,7 @@ export function SendingBanner({ b }: { b: Broadcast }) {
         {closed ? (
           <Waits b={b} now={now} />
         ) : (
-          <p className="text-lg font-semibold">
+          <p className="text-lg font-medium">
             {triggered ? <Trans>Starts on {local}</Trans> : <Trans>Sends on {local}</Trans>}
           </p>
         )}

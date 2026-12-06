@@ -13,7 +13,7 @@ export function WorkspaceMark({ name }: { name: string }) {
   return (
     <span
       aria-hidden
-      className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground"
+      className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-sm font-medium text-primary-foreground"
     >
       {[...name.trim()][0]?.toLocaleUpperCase()}
     </span>
@@ -27,7 +27,7 @@ export function WorkspaceMenu() {
   const face = (
     <>
       <WorkspaceMark name={name} />
-      <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-semibold")}>{name}</span>
+      <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>
     </>
   )
   const look = "h-9 gap-2 px-1.5"

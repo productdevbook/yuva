@@ -22,7 +22,7 @@ export function ProductMark({
     <span
       aria-hidden
       title={inbox?.name}
-      className={cn("grid shrink-0 place-items-center font-semibold", SIZES[size], className)}
+      className={cn("grid shrink-0 place-items-center font-medium", SIZES[size], className)}
       style={{
         background: `color-mix(in oklab, ${color} 20%, var(--background))`,
         color: `color-mix(in oklab, ${color} 60%, var(--foreground))`,

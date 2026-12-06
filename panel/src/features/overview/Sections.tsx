@@ -36,7 +36,7 @@ function Section({
     <section className={cn("flex min-w-0 flex-col rounded-lg border", wide && "md:col-span-2")}>
       <header className="flex items-center gap-2 border-b px-4 py-2.5">
         <Icon aria-hidden className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <h2 className="text-sm font-medium">{title}</h2>
         <Link to={to} className="ms-auto text-xs text-muted-foreground hover:text-foreground hover:underline">
           <Trans>All</Trans> →
         </Link>
@@ -50,7 +50,7 @@ function Figure({ value, label, delta }: { value: string; label: React.ReactNode
   return (
     <div className="flex flex-col">
       <span className="flex items-baseline gap-2">
-        <span className="text-2xl font-semibold tabular-nums">{value}</span>
+        <span className="text-2xl font-medium tabular-nums">{value}</span>
         {delta}
       </span>
       <span className="text-muted-foreground">{label}</span>

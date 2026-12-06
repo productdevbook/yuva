@@ -11,7 +11,7 @@ import { validUrl } from "@/features/designs/doc"
 export function Part({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4 border-t px-4 py-5 first:border-t-0">
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h3 className="text-sm font-medium">{title}</h3>
       <FieldGroup>{children}</FieldGroup>
     </section>
   )

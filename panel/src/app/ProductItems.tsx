@@ -43,7 +43,7 @@ export function ProductItems({
             <ProductMark inbox={p.inbox} size="sm" />
             <span className="truncate">{p.inbox.name}</span>
             {waiting(p.id) > 0 && (
-              <span className="ms-auto ps-3 text-xs font-semibold text-late tabular-nums">{waiting(p.id)}</span>
+              <span className="ms-auto ps-3 text-xs font-medium text-late tabular-nums">{waiting(p.id)}</span>
             )}
           </DropdownMenuRadioItem>
         ))}

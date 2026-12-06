@@ -96,7 +96,7 @@ export function Breakdown({ group, all }: { group: Group; all?: boolean }) {
       <div className="flex flex-wrap items-center gap-2">
         {all && (
           <>
-            <h2 className="font-semibold">
+            <h2 className="font-medium">
               <Trans>Breakdown</Trans>
             </h2>
             <AllBreakdowns group={group} dim={dim} />

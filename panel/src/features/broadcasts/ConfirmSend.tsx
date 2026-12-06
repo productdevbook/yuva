@@ -62,7 +62,7 @@ export function ConfirmSend({
   return (
     <>
       <div className="flex flex-col gap-3 text-sm">
-        <p className="text-base font-semibold">
+        <p className="text-base font-medium">
           {!triggered ? (
             <Plural value={count} one="It goes to # recipient." other="It goes to # recipients." />
           ) : count === 0 ? (

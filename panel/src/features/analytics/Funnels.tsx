@@ -46,7 +46,7 @@ function Funnel({ funnel, goals, onBack }: { funnel: AnalyticsFunnel; goals: Ana
         </BackButton>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto text-lg font-semibold">{funnel.name}</h2>
+        <h2 className="me-auto text-lg font-medium">{funnel.name}</h2>
         {canManage && (
           <>
             <Button variant="outline" onClick={() => setEditing(true)}>

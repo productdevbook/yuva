@@ -56,7 +56,7 @@ export function Review({
   return (
     <div className="flex flex-col gap-5">
       <Steps step={3} />
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>What the import will do</Trans>
       </h2>
       <Counts

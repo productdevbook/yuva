@@ -7,7 +7,6 @@ import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
-import { ItemGroup } from "@/components/ui/item"
 import { useAuthorLabel } from "@/features/inbox/authors"
 import type { ListProps } from "@/features/inbox/ConversationList"
 import { ListHead } from "@/features/inbox/ListHead"
@@ -16,7 +15,7 @@ import { MoreButton } from "@/features/inbox/MoreButton"
 import { useMarkAllMentionsSeen, useMarkMentionSeen, useMentions } from "@/features/inbox/queries"
 import { Row } from "@/features/inbox/Row"
 
-export function MentionList({ address, onRows }: ListProps) {
+export function MentionList({ address, views, onRows }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { id, scope, href, params } = address
@@ -50,8 +49,8 @@ export function MentionList({ address, onRows }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} />
-      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-2">
+      <ListHead address={address} views={views} />
+      <div ref={scroller} className="flex flex-col gap-3">
         {items.some((m) => !m.seen) && (
           <Button variant="ghost" className="ms-auto" disabled={markAll.isPending} onClick={() => markAll.mutate()}>
             <Trans>Mark all as read</Trans>
@@ -66,7 +65,7 @@ export function MentionList({ address, onRows }: ListProps) {
             text={<Trans>When a teammate writes @ and your name in a note, the note shows up here.</Trans>}
           />
         )}
-        <ItemGroup className="gap-0!" aria-label={t`Mentions`}>
+        <div role="list" aria-label={t`Mentions`} className="overflow-hidden rounded-lg border empty:hidden">
           {items.map((m) => (
             <Row
               key={m.note.id}
@@ -87,7 +86,7 @@ export function MentionList({ address, onRows }: ListProps) {
               cursor={m.note.id === cursorId}
             />
           ))}
-        </ItemGroup>
+        </div>
         <MoreButton query={mentions} />
       </div>
     </>

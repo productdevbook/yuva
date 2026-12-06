@@ -59,7 +59,7 @@ function ComesFrom({ goal }: { goal: AnalyticsGoal }) {
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold">
+        <h2 className="font-medium">
           <Trans>Where conversions come from</Trans>
         </h2>
         <div className="w-40">
@@ -120,7 +120,7 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
       </BackButton>
       <div className="flex flex-wrap items-start gap-2">
         <div className="me-auto flex min-w-0 flex-col">
-          <h2 className="text-lg font-semibold">{goal.name}</h2>
+          <h2 className="text-lg font-medium">{goal.name}</h2>
           <p className="text-sm wrap-anywhere text-muted-foreground" dir="auto">
             {describe(goal)}
           </p>

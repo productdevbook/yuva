@@ -49,7 +49,7 @@ function EventDetail({ name }: { name: string }) {
       <BackButton onClick={() => set({ event: "", prop: "" })}>
         <Trans>All events</Trans>
       </BackButton>
-      <h2 className="text-lg font-semibold" dir="auto">
+      <h2 className="text-lg font-medium" dir="auto">
         {valueText(text, "event", name, i18n.locale)}
       </h2>
       <QueryProblem error={totals.error} />

@@ -32,7 +32,7 @@ export function ProductMenu() {
           {product ? (
             <>
               <ProductMark inbox={product.inbox} size="sm" />
-              <span className="truncate font-semibold">{product.inbox.name}</span>
+              <span className="truncate font-medium">{product.inbox.name}</span>
             </>
           ) : (
             <span className="font-normal text-muted-foreground">

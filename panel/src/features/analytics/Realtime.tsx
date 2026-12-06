@@ -24,7 +24,7 @@ function Top({
   if (items.length === 0) return null
   return (
     <section className="flex min-w-0 flex-col gap-2">
-      <h2 className="font-semibold">{title}</h2>
+      <h2 className="font-medium">{title}</h2>
       <Bars
         label={title}
         rows={items.map((it) => ({
@@ -53,7 +53,7 @@ export function Realtime() {
         <span className="text-sm text-muted-foreground">
           <Trans>Visitors in the last 30 minutes</Trans>
         </span>
-        <span className="text-4xl font-semibold tracking-tight tabular-nums">{fmt.format(r.visitors)}</span>
+        <span className="text-4xl font-medium tracking-tight tabular-nums">{fmt.format(r.visitors)}</span>
       </p>
       <ChartBlock
         title={text.title.perMinute}

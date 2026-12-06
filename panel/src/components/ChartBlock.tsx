@@ -42,7 +42,7 @@ export function ChartBlock({
   return (
     <section className="flex min-w-0 flex-col gap-3" aria-busy={loading}>
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto font-semibold">{title}</h2>
+        <h2 className="me-auto font-medium">{title}</h2>
         {actions}
         <IconButton
           label={table ? t`Show as a chart` : t`Show as a table`}

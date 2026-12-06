@@ -86,7 +86,7 @@ export function ConsentRecord({ events, agreedAt }: { events: ConsentEvent[]; ag
   return (
     <>
       <section className="flex flex-col gap-3">
-        <h3 className="font-semibold">
+        <h3 className="font-medium">
           <Trans>Consent record</Trans>
         </h3>
         {proof ? (
@@ -99,7 +99,7 @@ export function ConsentRecord({ events, agreedAt }: { events: ConsentEvent[]; ag
       </section>
       {events.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h3 className="font-semibold">
+          <h3 className="font-medium">
             <Trans>What happened</Trans>
           </h3>
           <ol className="flex flex-col gap-4">

@@ -19,7 +19,7 @@ export function Waiting({ boards }: { boards: Board[] }) {
   if (ideas.length === 0) return null
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Suggested by readers</Trans>
       </h2>
       <ItemGroup className="gap-2!">

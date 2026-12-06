@@ -8,7 +8,6 @@ import { ListError } from "@/components/ListError"
 import { PickSelect } from "@/components/PickSelect"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
-import { ItemGroup } from "@/components/ui/item"
 import { useAuthorLabel } from "@/features/inbox/authors"
 import type { ListProps } from "@/features/inbox/ConversationList"
 import { ListHead } from "@/features/inbox/ListHead"
@@ -20,7 +19,7 @@ import type { DraftAuthorKind, DraftItem } from "@/lib/api"
 
 const AUTHORS: readonly string[] = ["bot", "assistant", "member"]
 
-export function DraftList({ address, onRows }: ListProps) {
+export function DraftList({ address, views, onRows }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const label = useAuthorLabel()
@@ -61,8 +60,8 @@ export function DraftList({ address, onRows }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} />
-      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-2">
+      <ListHead address={address} views={views} />
+      <div ref={scroller} className="flex flex-col gap-3">
         {!mine && (
           <div className="px-1 pb-2">
             <PickSelect
@@ -99,7 +98,7 @@ export function DraftList({ address, onRows }: ListProps) {
             }
           />
         )}
-        <ItemGroup className="gap-0!" aria-label={t`Drafts`}>
+        <div role="list" aria-label={t`Drafts`} className="overflow-hidden rounded-lg border empty:hidden">
           {items.map((x) => {
             const d = x.draft
             const who = x.conversation.contact.name || x.conversation.contact.email || t`Unknown sender`
@@ -130,7 +129,7 @@ export function DraftList({ address, onRows }: ListProps) {
               />
             )
           })}
-        </ItemGroup>
+        </div>
         <MoreButton query={list} />
       </div>
     </>

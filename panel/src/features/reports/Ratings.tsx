@@ -68,7 +68,7 @@ function Comments({ period }: { period: ReportPeriod }) {
   return (
     <section className="flex flex-col gap-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto text-base font-semibold">
+        <h2 className="me-auto text-base font-medium">
           <Trans>What people wrote</Trans>
         </h2>
         {written.length > 0 && (
@@ -135,7 +135,7 @@ export function Ratings({ period }: { period: ReportPeriod }) {
           <Trans>Satisfied</Trans>
         </span>
         <span className="flex items-baseline gap-3">
-          <span className="text-4xl font-semibold tracking-tight tabular-nums">
+          <span className="text-4xl font-medium tracking-tight tabular-nums">
             {new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 }).format(share)}
           </span>
           <Change value={Math.round((moved(share, ratingShare(before.data?.totals), true) ?? 0) * 100) / 100} />

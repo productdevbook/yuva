@@ -12,7 +12,6 @@ export function ChatMessage({
   m,
   ctx,
   name,
-  first,
   latest,
 }: {
   m: Message
@@ -29,7 +28,7 @@ export function ChatMessage({
     <Said
       id={m.id}
       team={team}
-      who={first && who}
+      who={who}
       time={<Time iso={m.created_at} />}
       menu={<MessageMenu m={m} ctx={ctx} />}
       found={ctx.find?.current === m.id}

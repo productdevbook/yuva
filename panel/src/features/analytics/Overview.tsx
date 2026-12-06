@@ -119,7 +119,7 @@ function Returning() {
   return (
     <section className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">
+        <h2 className="font-medium">
           <Trans>New and returning</Trans>
         </h2>
         <LinkButton variant="ghost" size="sm" to={`/analytics/${property.id}/retention`}>

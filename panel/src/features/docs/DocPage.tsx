@@ -43,7 +43,7 @@ function Conversations({ inboxId, page, kind }: { inboxId: string; page: string;
   if (items.length === 0) return <ErrorAlert error={list.error} />
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-semibold">{kind === "feedback" ? <Trans>Feedback</Trans> : <Trans>Conversations</Trans>}</h2>
+      <h2 className="font-medium">{kind === "feedback" ? <Trans>Feedback</Trans> : <Trans>Conversations</Trans>}</h2>
       <ItemGroup className="gap-0! divide-y">
         {items.map((c) => (
           <ConversationItem key={c.id} c={c} to={`/inbox/${c.id}`}>

@@ -26,7 +26,7 @@ export function ProductList({ rows }: { rows: ProductRow[] }) {
               <ProductMark inbox={inbox} size="sm" />
               <span className="min-w-0 flex-1 truncate">{inbox.name}</span>
               {home.waiting > 0 ? (
-                <span className="font-semibold text-late tabular-nums">{number.format(home.waiting)}</span>
+                <span className="font-medium text-late tabular-nums">{number.format(home.waiting)}</span>
               ) : (
                 <span className="text-muted-foreground" aria-label={t`None waiting`}>
                   —

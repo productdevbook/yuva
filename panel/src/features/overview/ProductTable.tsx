@@ -35,7 +35,7 @@ export function ProductTable({ rows }: { rows: ProductRow[] }) {
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" })
   return (
     <section className="flex flex-col items-start gap-2">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Products</Trans>
       </h2>
       <Table>
@@ -90,7 +90,7 @@ export function ProductTable({ rows }: { rows: ProductRow[] }) {
                   {home.waiting > 0 ? (
                     <span className="inline-flex items-center gap-2">
                       {home.waiting_since && <Wait since={home.waiting_since} />}
-                      <span className="font-semibold">{number.format(home.waiting)}</span>
+                      <span className="font-medium">{number.format(home.waiting)}</span>
                     </span>
                   ) : (
                     <None />

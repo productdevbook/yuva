@@ -46,7 +46,7 @@ export function EventTable({
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold" dir="auto">
+        <h2 className="font-medium" dir="auto">
           {title}
         </h2>
         <CsvButton run={() => downloadCsv(property.id, body, csvName)} />

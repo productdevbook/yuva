@@ -20,7 +20,7 @@ export function Part({
   return (
     <section className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="font-medium">{title}</h2>
         {text && <p className="text-sm text-muted-foreground">{text}</p>}
       </div>
       {children}

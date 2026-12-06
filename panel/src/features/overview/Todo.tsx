@@ -92,7 +92,7 @@ export function Todo({ home, products, productId = "" }: { home: Home; products:
   const tasks = useTasks(home, products, productId)
   return (
     <section className="overflow-hidden rounded-lg border">
-      <h2 className="border-b bg-muted/50 px-4 py-2.5 text-sm font-semibold">
+      <h2 className="border-b bg-muted/50 px-4 py-2.5 text-sm font-medium">
         <Trans>Waiting for you</Trans>
         {tasks.length > 0 && (
           <span className="ms-2 font-normal text-muted-foreground tabular-nums">{tasks.length}</span>
@@ -119,7 +119,7 @@ export function Todo({ home, products, productId = "" }: { home: Home; products:
                 <task.icon aria-hidden className="size-4" />
               </span>
               <span className="flex min-w-0 flex-1 basis-56 flex-col">
-                <span className="font-semibold">{task.title}</span>
+                <span className="font-medium">{task.title}</span>
                 <span className="truncate text-sm text-muted-foreground">{task.text}</span>
               </span>
               <LinkButton to={task.to} variant={i === 0 ? "default" : "outline"} className="max-sm:ms-11">

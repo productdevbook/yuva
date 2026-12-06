@@ -40,7 +40,7 @@ function Headline({ home }: { home: Home }) {
           {counted ? <Trans>Visitors, last 7 days</Trans> : <Trans>New conversations, last 7 days</Trans>}
         </span>
         <span className="flex items-baseline gap-3">
-          <span className="text-4xl font-semibold tracking-tight tabular-nums">{number.format(total)}</span>
+          <span className="text-4xl font-medium tracking-tight tabular-nums">{number.format(total)}</span>
           {!counted && (
             <Change
               value={Math.round((change(total, home.activity.previous.conversations) ?? 0) * 100) / 100}

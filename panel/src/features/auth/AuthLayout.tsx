@@ -23,7 +23,7 @@ export function AuthLayout({
       <img src="/favicon.svg" alt="Yuva" className="size-10" />
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold">
+          <CardTitle className="text-lg font-medium">
             <h1>{title}</h1>
           </CardTitle>
           {description && <CardDescription>{description}</CardDescription>}

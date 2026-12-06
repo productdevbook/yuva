@@ -18,7 +18,7 @@ function Longest({ since }: { since: string }) {
 
 function Sentence({ children, more }: { children: React.ReactNode; more: React.ReactNode }) {
   return (
-    <p className="text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl">
+    <p className="text-3xl leading-tight font-medium tracking-tight text-balance md:text-4xl">
       {children}
       <span className="block text-muted-foreground">{more}</span>
     </p>

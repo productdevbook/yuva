@@ -73,7 +73,7 @@ export function FunnelReport({ report, consented }: { report: AnalyticsFunnelRep
   return (
     <div className="flex flex-col gap-5">
       <p className="flex flex-col gap-1">
-        <span className="text-4xl font-semibold tracking-tight tabular-nums">{overall}</span>
+        <span className="text-4xl font-medium tracking-tight tabular-nums">{overall}</span>
         <span className="text-sm text-muted-foreground">
           <Trans>
             of the visitors who reached the first step also reached the last, {from} – {to}

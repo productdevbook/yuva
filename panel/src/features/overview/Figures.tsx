@@ -50,7 +50,7 @@ export function Figures({ home }: { home: Home }) {
       {figures.map((f) => (
         <div key={f.label} className="grid content-start gap-1">
           <dt className="text-sm text-muted-foreground">{f.label}</dt>
-          <dd className="text-xl font-semibold whitespace-nowrap tabular-nums">{f.value}</dd>
+          <dd className="text-xl font-medium whitespace-nowrap tabular-nums">{f.value}</dd>
           <dd className="flex items-center justify-between gap-3">
             <Change
               value={Math.round((f.change ?? 0) * 100) / 100}

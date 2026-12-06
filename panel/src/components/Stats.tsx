@@ -23,7 +23,7 @@ function Value({ stat, loading }: { stat: Stat; loading?: boolean }) {
         <Skeleton className="h-7 w-16" />
       ) : (
         <span className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-xl font-semibold tabular-nums">{stat.value}</span>
+          <span className="text-xl font-medium tabular-nums">{stat.value}</span>
           <Change value={Math.round((stat.change ?? 0) * 100) / 100} goodDown={stat.goodDown} title={stat.changeNote} />
         </span>
       )}
@@ -41,7 +41,7 @@ function FocalStats({ main, rest, loading }: { main: Stat; rest: Stat[]; loading
           <Skeleton className="h-10 w-28" />
         ) : (
           <span className="flex items-baseline gap-3">
-            <span className="text-4xl font-semibold tracking-tight tabular-nums">{main.value}</span>
+            <span className="text-4xl font-medium tracking-tight tabular-nums">{main.value}</span>
             <Change
               value={Math.round((main.change ?? 0) * 100) / 100}
               goodDown={main.goodDown}
@@ -59,7 +59,7 @@ function FocalStats({ main, rest, loading }: { main: Stat; rest: Stat[]; loading
                 <Skeleton className="h-4 w-10" />
               ) : (
                 <>
-                  <span className="font-semibold tabular-nums">{s.value}</span>
+                  <span className="font-medium tabular-nums">{s.value}</span>
                   <Change value={Math.round((s.change ?? 0) * 100) / 100} goodDown={s.goodDown} title={s.changeNote} />
                 </>
               )}

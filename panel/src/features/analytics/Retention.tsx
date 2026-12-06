@@ -109,7 +109,7 @@ export function Retention() {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">
+        <h2 className="font-medium">
           <Trans>Visitors who came back</Trans>
         </h2>
         <Choices

@@ -100,7 +100,7 @@ function Account() {
           <>
             <header className="flex flex-wrap items-center gap-2">
               <div className="flex min-w-40 flex-1 flex-col">
-                <h1 className="truncate text-2xl font-semibold tracking-tight">{a.name || t`Your account`}</h1>
+                <h1 className="truncate text-2xl font-medium tracking-tight">{a.name || t`Your account`}</h1>
                 <span className="truncate text-sm text-muted-foreground">{a.email}</span>
               </div>
               {a.member && (

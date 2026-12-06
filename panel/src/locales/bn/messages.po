@@ -2702,6 +2702,8 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee}-কে অ্যাসাইন করা হয়েছে, নামে রাখা হয়েছে"
 
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Assigned to you"
 msgstr "আপনাকে দেওয়া হয়েছে"
@@ -4370,6 +4372,10 @@ msgstr "কাস্টম ফিল্ড"
 msgid "Custom range…"
 msgstr ""
 
+#: src/features/conversation/messages/Said.tsx
+msgid "Customer"
+msgstr ""
+
 #: src/features/contact/ContactsPage.tsx
 msgid "Customers"
 msgstr "গ্রাহক"
@@ -5017,6 +5023,7 @@ msgstr "সম্পন্ন"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
@@ -6826,6 +6833,7 @@ msgstr "Zoho Mail-এ Settings › Mail accounts › IMAP access খুলুন
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/overview/Sections.tsx
@@ -7853,6 +7861,10 @@ msgstr "সিঙ্গল সাইন-অন ঐচ্ছিক করেছ�
 msgid "Made single sign-on required"
 msgstr "সিঙ্গল সাইন-অন বাধ্যতামূলক করেছেন"
 
+#: src/features/inbox/InboxNav.tsx
+msgid "Mail"
+msgstr ""
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Mail arrives here; add a reply account when you are ready"
 msgstr "মেইল এখানে আসে; প্রস্তুত হলে উত্তরের অ্যাকাউন্ট যোগ করুন"
@@ -8700,6 +8712,7 @@ msgstr "নতুন কনট্যাক্ট তৈরি হয়েছে
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "নতুন কথোপকথন"
 
@@ -8795,7 +8808,6 @@ msgid "New macro"
 msgstr "নতুন ম্যাক্রো"
 
 #: src/features/compose/MailForm.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/lib/alerts.ts
 msgid "New message"
 msgstr "নতুন বার্তা"
@@ -9035,8 +9047,8 @@ msgid "No confirmation"
 msgstr "কোনো নিশ্চিতকরণ নেই"
 
 #: src/features/inbox/InboxPage.tsx
-msgid "No conversation is open"
-msgstr ""
+#~ msgid "No conversation is open"
+#~ msgstr ""
 
 #: src/features/contact/PersonConversations.tsx
 msgid "No conversations here."
@@ -10157,6 +10169,7 @@ msgstr ""
 
 #: src/features/account/AccountLists.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -11248,6 +11261,7 @@ msgstr "প্রোডাকশন ব্যাকএন্ড"
 #: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
@@ -12582,6 +12596,7 @@ msgstr "সংরক্ষিত"
 msgid "Saved replies"
 msgstr "সংরক্ষিত উত্তর"
 
+#: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Saved views"
 msgstr "সংরক্ষিত ভিউ"
@@ -13991,6 +14006,7 @@ msgstr "{time} স্নুজ করুন"
 msgid "Snoozed"
 msgstr "স্নুজ করা হয়েছে"
 
+#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -14293,6 +14309,7 @@ msgstr "বন্ধ হলে অবস্থা"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Sections.tsx
@@ -14580,6 +14597,7 @@ msgstr "TCP পরীক্ষা"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
+#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -17213,6 +17231,10 @@ msgstr "অনেক বড় মেলবক্স? Google Takeout ফাই�
 msgid "via {app}"
 msgstr ""
 
+#: src/features/inbox/ListHead.tsx
+msgid "View options"
+msgstr ""
+
 #: src/features/public/usePageMenu.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
@@ -17312,6 +17334,7 @@ msgstr ""
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx

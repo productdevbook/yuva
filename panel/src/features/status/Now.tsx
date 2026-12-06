@@ -19,7 +19,7 @@ export function Now({ page }: { page: StatusPage }) {
   const { state } = page
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-2 text-xl font-semibold">
+      <h2 className="flex items-center gap-2 text-xl font-medium">
         {state === "operational" ? (
           <CircleCheckIcon className="size-5 text-good" />
         ) : state === "maintenance" ? (

@@ -98,7 +98,7 @@ function Loaded({ contact }: { contact: Contact }) {
       <div className="flex items-center gap-3">
         <PersonAvatar name={name} size="lg" />
         <div className="flex min-w-0 flex-1 flex-col">
-          <h2 className="truncate text-base font-semibold" dir="auto">
+          <h2 className="truncate text-base font-medium" dir="auto">
             {name}
           </h2>
           <Seen id={contact.id} />

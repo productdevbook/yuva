@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { ClockIcon } from "lucide-react"
 
 import { SlaBadge } from "@/components/SlaBadge"
 import { useContactPresence } from "@/features/contact/queries"
@@ -50,16 +51,31 @@ export function Facts({ titled, waiting }: { titled: boolean; waiting?: string }
     place,
     assigned && t`With ${assigned}`,
     state,
-    waited && t`Waiting for ${waited}`,
     (c.priority === "urgent" || c.priority === "high") && text.priority[c.priority],
     ...watchers.map((w) => {
       const who = firstName(w.name)
       return w.typing ? t`${who} is typing…` : t`${who} is looking`
     }),
   ].filter(Boolean)
+  const status = {
+    open: [t`Open`, "bg-good"],
+    pending: [t`Waiting`, "bg-warn"],
+    snoozed: [t({ message: "Snoozed", context: "mail folder" }), "bg-muted-foreground"],
+    closed: [t`Done`, "bg-primary"],
+  }[c.status]
   return (
-    <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
-      <span className="truncate">
+    <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2.5 leading-6 font-medium text-foreground">
+        <span aria-hidden className={`size-2 rounded-full ${status[1]}`} />
+        {status[0]}
+      </span>
+      {waited && (
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-late/30 bg-late/5 px-2.5 leading-6 font-medium text-late">
+          <ClockIcon aria-hidden className="size-3.5" />
+          {t`Waiting for ${waited}`}
+        </span>
+      )}
+      <span className="min-w-0 truncate">
         {person && <span className="xl:hidden">{`${person} · `}</span>}
         {facts.join(" · ")}
       </span>

@@ -16,7 +16,7 @@ export function Checks({ monitor }: { monitor: StatusMonitor }) {
   const list = useMonitorChecks(monitor.page_id, monitor.id)
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-semibold">{t`Recent checks`}</h2>
+      <h2 className="font-medium">{t`Recent checks`}</h2>
       <ErrorAlert error={list.error} />
       <DataTable
         label={t`Recent checks`}

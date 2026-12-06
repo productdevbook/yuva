@@ -4,13 +4,14 @@ import { useNavigate } from "react-router"
 
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { ItemGroup } from "@/components/ui/item"
-import type { InboxAddress } from "@/features/inbox/address"
+import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { ConversationRow } from "@/features/inbox/ConversationRow"
 import { EmptyList } from "@/features/inbox/EmptyList"
 import { ListHead } from "@/features/inbox/ListHead"
+import { StatusTabs } from "@/features/inbox/StatusTabs"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useConversations } from "@/features/inbox/queries"
+import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import { autoOpen } from "@/lib/autoOpen"
@@ -22,31 +23,31 @@ const EmptyTrash = lazy(() => import("@/features/inbox/bulk/EmptyTrash").then((m
 
 export type ListProps = {
   address: InboxAddress
+  views: ViewActions
   split: boolean
   onRows: (ids: string[]) => void
   onSelecting: (selecting: boolean) => void
 }
 
-function useNearEnd(scroller: React.RefObject<HTMLElement | null>, sentinel: React.RefObject<HTMLElement | null>) {
+function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
   const [near, setNear] = useState(false)
   useEffect(() => {
     if (!sentinel.current) return
     const io = new IntersectionObserver((entries) => setNear(entries.some((e) => e.isIntersecting)), {
-      root: scroller.current,
       rootMargin: "400px",
     })
     io.observe(sentinel.current)
     return () => io.disconnect()
-  }, [scroller, sentinel])
+  }, [sentinel])
   return near
 }
 
-export function ConversationList({ address, split, onRows, onSelecting }: ListProps) {
+export function ConversationList({ address, views, split, onRows, onSelecting }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { canManage } = useSession()
   const { id, view, filters, href, unread, ready } = address
-  const scroller = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLElement>(null)
   const sentinel = useRef<HTMLDivElement>(null)
   const list = useConversations(filters, ready)
   const pinnedList = useConversations({ ...filters, pinned: true }, ready)
@@ -67,7 +68,7 @@ export function ConversationList({ address, split, onRows, onSelecting }: ListPr
   useEffect(() => onSelecting(selecting), [onSelecting, selecting])
   useEffect(() => () => onSelecting(false), [onSelecting])
   useEffect(() => {
-    scroller.current?.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0 })
   }, [scope])
 
   const first = rows[0]?.id
@@ -75,7 +76,7 @@ export function ConversationList({ address, split, onRows, onSelecting }: ListPr
     if (split && !id && !list.isPending && first) void navigate(href({}, first), autoOpen)
   }, [split, id, list.isPending, first, href, navigate])
 
-  const nearEnd = useNearEnd(scroller, sentinel)
+  const nearEnd = useNearEnd(sentinel)
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = list
   useEffect(() => {
     if (nearEnd && hasNextPage && !isFetchingNextPage && !isFetchNextPageError) void fetchNextPage()
@@ -93,6 +94,7 @@ export function ConversationList({ address, split, onRows, onSelecting }: ListPr
     <>
       <ListHead
         address={address}
+        views={views}
         onSelect={rows.length > 0 ? sel.start : undefined}
         bulk={
           selecting && (
@@ -107,9 +109,14 @@ export function ConversationList({ address, split, onRows, onSelecting }: ListPr
           <EmptyTrash />
         </Suspense>
       )}
-      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-2 pb-4">
-        <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
-        <ItemGroup className="gap-0!" aria-label={t`Conversations`} aria-busy={list.isPending}>
+      <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
+      <section ref={scroller} className="overflow-hidden rounded-lg border">
+        {(STATUS_VIEWS as readonly string[]).includes(view) && !address.saved && (
+          <div className="flex items-center gap-4 border-b bg-band px-4 py-2.5 text-sm">
+            <StatusTabs address={address} />
+          </div>
+        )}
+        <div role="list" aria-label={t`Conversations`} aria-busy={list.isPending}>
           {list.isPending ? (
             <RowSkeletons />
           ) : (
@@ -125,11 +132,11 @@ export function ConversationList({ address, split, onRows, onSelecting }: ListPr
               />
             ))
           )}
-        </ItemGroup>
+        </div>
         {list.data && rows.length === 0 && !hasNextPage && <EmptyList address={address} />}
         {isFetchingNextPage && <RowSkeletons count={2} />}
-        <div ref={sentinel} className="h-px shrink-0" />
-      </div>
+      </section>
+      <div ref={sentinel} className="h-px shrink-0" />
     </>
   )
 }

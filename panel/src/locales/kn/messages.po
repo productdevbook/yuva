@@ -2702,6 +2702,8 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee} ಅವರಿಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ, ಹೆಸರಿನಿಂದ ಉಳಿಸಲಾಗಿದೆ"
 
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Assigned to you"
 msgstr "ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
@@ -4370,6 +4372,10 @@ msgstr "ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರ"
 msgid "Custom range…"
 msgstr ""
 
+#: src/features/conversation/messages/Said.tsx
+msgid "Customer"
+msgstr ""
+
 #: src/features/contact/ContactsPage.tsx
 msgid "Customers"
 msgstr "ಗ್ರಾಹಕರು"
@@ -5017,6 +5023,7 @@ msgstr "ಮುಗಿದಿದೆ"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/PersonConversations.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/docs/ConnectSite.tsx
@@ -6826,6 +6833,7 @@ msgstr "Zoho Mail ನಲ್ಲಿ, Settings › Mail accounts › IMAP access �
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/overview/Sections.tsx
@@ -7853,6 +7861,10 @@ msgstr "ಸಿಂಗಲ್ ಸೈನ್-ಆನ್ ಅನ್ನು ಐಚ್ಛ�
 msgid "Made single sign-on required"
 msgstr "ಸಿಂಗಲ್ ಸೈನ್-ಆನ್ ಅನ್ನು ಕಡ್ಡಾಯಗೊಳಿಸಿದರು"
 
+#: src/features/inbox/InboxNav.tsx
+msgid "Mail"
+msgstr ""
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Mail arrives here; add a reply account when you are ready"
 msgstr "ಮೇಲ್ ಇಲ್ಲಿಗೆ ಬರುತ್ತದೆ; ನೀವು ಸಿದ್ಧರಾದಾಗ ಉತ್ತರ ಖಾತೆ ಸೇರಿಸಿ"
@@ -8700,6 +8712,7 @@ msgstr "ಹೊಸ ಸಂಪರ್ಕಗಳನ್ನು ರಚಿಸಲಾಗಿ�
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "ಹೊಸ ಸಂಭಾಷಣೆ"
 
@@ -8795,7 +8808,6 @@ msgid "New macro"
 msgstr "ಹೊಸ ಮ್ಯಾಕ್ರೋ"
 
 #: src/features/compose/MailForm.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/lib/alerts.ts
 msgid "New message"
 msgstr "ಹೊಸ ಸಂದೇಶ"
@@ -9035,8 +9047,8 @@ msgid "No confirmation"
 msgstr "ದೃಢೀಕರಣವಿಲ್ಲ"
 
 #: src/features/inbox/InboxPage.tsx
-msgid "No conversation is open"
-msgstr ""
+#~ msgid "No conversation is open"
+#~ msgstr ""
 
 #: src/features/contact/PersonConversations.tsx
 msgid "No conversations here."
@@ -10157,6 +10169,7 @@ msgstr ""
 
 #: src/features/account/AccountLists.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -11248,6 +11261,7 @@ msgstr "ಪ್ರೊಡಕ್ಷನ್ ಬ್ಯಾಕೆಂಡ್"
 #: src/app/AppSidebar.tsx
 #: src/app/CommandMenu.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
@@ -12582,6 +12596,7 @@ msgstr "ಉಳಿಸಲಾಗಿದೆ"
 msgid "Saved replies"
 msgstr "ಉಳಿಸಿದ ಉತ್ತರಗಳು"
 
+#: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Saved views"
 msgstr "ಉಳಿಸಿದ ವೀಕ್ಷಣೆಗಳು"
@@ -13991,6 +14006,7 @@ msgstr "{time} ಸ್ನೂಜ್ ಮಾಡಿ"
 msgid "Snoozed"
 msgstr "ಸ್ನೂಜ್ ಮಾಡಲಾಗಿದೆ"
 
+#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -14293,6 +14309,7 @@ msgstr "ಸ್ಥಗಿತಗೊಂಡಾಗ ಸ್ಥಿತಿ"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Sections.tsx
@@ -14580,6 +14597,7 @@ msgstr "TCP ಪರಿಶೀಲನೆ"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
+#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -17213,6 +17231,10 @@ msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್? Google Take
 msgid "via {app}"
 msgstr ""
 
+#: src/features/inbox/ListHead.tsx
+msgid "View options"
+msgstr ""
+
 #: src/features/public/usePageMenu.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
@@ -17312,6 +17334,7 @@ msgstr ""
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
+#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx

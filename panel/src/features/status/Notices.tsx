@@ -48,7 +48,7 @@ export function Notices({ pageId, notices }: { pageId: string; notices: StatusNo
       .join(" · ")
   return (
     <section className="flex flex-col gap-2 text-sm">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Notices to subscribers</Trans>
       </h2>
       <ul className="flex flex-col gap-3">

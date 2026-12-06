@@ -1,14 +1,13 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { MessagesSquareIcon } from "lucide-react"
+import { useLingui } from "@lingui/react/macro"
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { useInboxAddress } from "@/features/inbox/address"
 import { ConversationList } from "@/features/inbox/ConversationList"
+import { InboxNav } from "@/features/inbox/InboxNav"
+import { useViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
-import { useMediaQuery } from "@/hooks/use-media-query"
 import { autoOpen, useAutoOpened } from "@/lib/autoOpen"
 import { useViewing } from "@/lib/realtime"
 
@@ -24,7 +23,7 @@ export function InboxPage() {
   const navigate = useNavigate()
   const address = useInboxAddress()
   const { id, view, href, params } = address
-  const split = useMediaQuery("(min-width: 768px)")
+  const views = useViewActions(address)
   const [selecting, setSelecting] = useState(false)
   const rows = useRef<string[]>([])
   const spot = useRef(0)
@@ -58,44 +57,44 @@ export function InboxPage() {
       at < 0
         ? (rows.current[spot.current] ?? rows.current[spot.current - 1])
         : (rows.current[at + 1] ?? rows.current[at - 1])
-    void navigate(href({}, split && to !== id ? to : null), { state: autoOpen.state })
+    void navigate(href({}, to !== id ? to : null), { state: autoOpen.state })
   }
-  useHotkeys({ Escape: toList }, opened && !selecting && !split)
+  useHotkeys({ Escape: toList }, opened && !selecting)
   const List =
     view === "mentions" ? MentionList : view === "drafts" || view === "suggested" ? DraftList : ConversationList
-  return (
-    <div className="flex min-h-0 flex-1">
-      {(split || !opened) && (
-        <section
-          aria-label={t`Conversations`}
-          className={split ? "flex min-h-0 w-80 shrink-0 flex-col border-e" : "flex min-h-0 min-w-0 flex-1 flex-col"}
-        >
-          <Suspense fallback={null}>
-            <List key={view} address={address} split={split && !composing} onRows={onRows} onSelecting={setSelecting} />
-          </Suspense>
-        </section>
-      )}
-      {(split || opened) && (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <Suspense fallback={null}>
-            {composing ? (
-              <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
-            ) : id ? (
+  if (opened)
+    return (
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <Suspense fallback={null}>
+          {composing ? (
+            <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
+          ) : (
+            id && (
               <ConversationView
                 key={id}
                 id={id}
                 active={!selecting}
-                back={split ? undefined : href()}
+                back={href()}
                 onNext={next}
                 onReturn={() => here.current && void navigate(href({}, id))}
                 onLeave={toList}
               />
-            ) : (
-              <EmptyPage icon={<MessagesSquareIcon />} title={<Trans>No conversation is open</Trans>} />
-            )}
+            )
+          )}
+        </Suspense>
+      </div>
+    )
+  return (
+    <div className="mx-auto w-full max-w-7xl p-4 lg:p-6">
+      <div className="grid items-start gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
+        <InboxNav address={address} views={views} />
+        <section aria-label={t`Conversations`} className="flex min-w-0 flex-col gap-4">
+          <Suspense fallback={null}>
+            <List key={view} address={address} views={views} split={false} onRows={onRows} onSelecting={setSelecting} />
           </Suspense>
-        </div>
-      )}
+        </section>
+      </div>
+      {views.dialogs}
     </div>
   )
 }

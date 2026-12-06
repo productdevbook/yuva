@@ -55,7 +55,7 @@ export function Page({
   ) : (
     <>
       <header className={cn("flex flex-wrap items-center gap-2", tabs && "min-h-11 border-b pb-3")}>
-        <h1 className="min-w-0 truncate text-xl font-semibold" dir="auto">
+        <h1 className="min-w-0 truncate text-xl font-medium" dir="auto">
           {heading}
           {note !== undefined && (
             <span className="ms-2 text-base font-normal text-muted-foreground tabular-nums">{note}</span>

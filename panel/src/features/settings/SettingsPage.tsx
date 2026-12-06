@@ -33,7 +33,7 @@ export function SettingsIndex() {
       <div className="-mx-4 flex flex-col gap-6">
         {areas.map((a) => (
           <nav key={a.key} aria-label={a.label} className="flex flex-col">
-            <h2 className="px-4 pb-2 text-xs font-semibold text-muted-foreground">{a.label}</h2>
+            <h2 className="px-4 pb-2 text-xs font-medium text-muted-foreground">{a.label}</h2>
             {a.parts.map((p) => (
               <Link
                 key={p.key}

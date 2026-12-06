@@ -117,7 +117,7 @@ export function Result({ listId, imp, onAnother }: { listId: string; imp: ListIm
         </Alert>
       ) : (
         <>
-          <h2 className="font-semibold">
+          <h2 className="font-medium">
             {imp.state === "cancelled" ? (
               <Trans>Cancelled. What was added before stays.</Trans>
             ) : (

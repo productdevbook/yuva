@@ -77,7 +77,7 @@ function ButtonBody({ block }: { block: BlockOf<"button"> }) {
   return (
     <div style={{ textAlign: alignOf(block) }}>
       <span
-        className={cn("font-semibold", block.full_width ? "block text-center" : "inline-block")}
+        className={cn("font-medium", block.full_width ? "block text-center" : "inline-block")}
         style={{
           background,
           color: textOn(background, block.text_color),

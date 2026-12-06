@@ -19,7 +19,7 @@ function SeenBy({ m }: { m: StatusMonitor }) {
   const median = summary?.p50_ms === undefined ? "" : formatMs(summary.p50_ms, i18n.locale)
   return (
     <section className="flex flex-col gap-1 text-sm">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Seen by the monitor</Trans>
       </h2>
       <Link to={at(`/status/monitors/${m.page_id}/${m.id}`)} className="underline underline-offset-4">
@@ -60,7 +60,7 @@ export function IncidentAside({
       <Facts rows={rows} />
       {i.components.length > 0 && (
         <section className="flex flex-col gap-2 text-sm">
-          <h2 className="font-semibold">
+          <h2 className="font-medium">
             <Trans>Components</Trans>
           </h2>
           <Facts

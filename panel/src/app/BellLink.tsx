@@ -18,7 +18,7 @@ export function BellLink() {
       className={cn(buttonVariants({ variant: "outline" }), "gap-1.5 px-2.5")}
     >
       <BellIcon />
-      {unread > 0 && <span className="text-xs font-semibold tabular-nums">{count}</span>}
+      {unread > 0 && <span className="text-xs font-medium tabular-nums">{count}</span>}
     </Link>
   )
 }

@@ -32,7 +32,7 @@ function Issues({ idea }: { idea: Discussion }) {
   })
   return (
     <section className="flex flex-col items-start gap-2 text-sm">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Issues</Trans>
       </h2>
       {issues.length > 0 && (
@@ -100,7 +100,7 @@ function History({ idea }: { idea: Discussion }) {
   if (!data?.length) return null
   return (
     <section className="flex flex-col gap-2 text-sm">
-      <h2 className="font-semibold">
+      <h2 className="font-medium">
         <Trans>Stage history</Trans>
       </h2>
       <ol className="flex flex-col gap-3">

@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BotIcon, MegaphoneIcon, PinIcon, StarIcon } from "lucide-react"
 
+import { LabelPill } from "@/components/LabelPill"
 import { SlaBadge } from "@/components/SlaBadge"
 import { Wait } from "@/components/Wait"
 import { Badge } from "@/components/ui/badge"
@@ -12,7 +13,7 @@ import { useFeedbackCategories } from "@/lib/categories"
 import { usePreviewText } from "@/lib/enums"
 import { useContactName } from "@/lib/source"
 import { useTyping } from "@/lib/typing"
-import { useChannelMap } from "@/lib/workspace"
+import { useChannelMap, useLabels } from "@/lib/workspace"
 
 function Snippet({ c, current }: { c: ConversationListItem; current: boolean }) {
   const { t } = useLingui()
@@ -67,6 +68,7 @@ export function ConversationRow({
   const channel = useChannelMap().get(c.channel_id ?? "")
   const contactName = useContactName()
   const feedback = c.kind === "feedback"
+  const labels = useLabels().data ?? []
   const mark = "size-3 shrink-0 self-center text-muted-foreground"
   return (
     <Row
@@ -75,6 +77,14 @@ export function ConversationRow({
       name={contactName(c, channel, c.contact.name, c.contact.email)}
       inboxId={c.inbox_id}
       at={waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : c.last_activity_at}
+      meta={
+        channel && (
+          <>
+            <span aria-hidden>·</span>
+            <span className="truncate">{channel.name}</span>
+          </>
+        )
+      }
       text={<Snippet c={c} current={current} />}
       unread={c.unread}
       marks={
@@ -86,6 +96,10 @@ export function ConversationRow({
       }
       trail={
         <>
+          {c.labels.map((id) => {
+            const l = labels.find((x) => x.id === id)
+            return l ? <LabelPill key={id} name={l.name} color={l.color} /> : null
+          })}
           {feedback && <Category c={c} />}
           {c.sla && <SlaBadge sla={c.sla} />}
         </>

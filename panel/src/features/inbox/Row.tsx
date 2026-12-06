@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "react-router"
 
-import { ProductMark } from "@/components/ProductMark"
 import { Checkbox } from "@/components/ui/checkbox"
 import { formatDateTime, formatShort } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
@@ -13,11 +12,7 @@ export type RowPick = { checked: boolean; selecting: boolean; onToggle: (range: 
 function RowTime({ at }: { at: string }) {
   const { i18n } = useLingui()
   return (
-    <time
-      dateTime={at}
-      title={formatDateTime(at, i18n.locale)}
-      className="shrink-0 text-xs text-muted-foreground tabular-nums"
-    >
+    <time dateTime={at} title={formatDateTime(at, i18n.locale)} className="tabular-nums">
       {formatShort(at, i18n.locale)}
     </time>
   )
@@ -30,6 +25,7 @@ export function Row({
   name,
   at,
   text,
+  meta,
   marks,
   trail,
   unread,
@@ -44,6 +40,7 @@ export function Row({
   name: string
   at: string | React.ReactElement
   text?: React.ReactNode
+  meta?: React.ReactNode
   marks?: React.ReactNode
   trail?: React.ReactNode
   unread?: boolean
@@ -56,7 +53,7 @@ export function Row({
   const inboxes = useInboxes().data
   const inbox = productOf(useProducts(), inboxId)?.inbox ?? inboxes?.find((i) => i.id === inboxId)
   return (
-    <div role="listitem" className="group/row relative" data-row-id={id}>
+    <div role="listitem" className="group/row relative border-t first:border-t-0" data-row-id={id}>
       <Link
         to={to}
         aria-current={current ? "true" : undefined}
@@ -67,41 +64,34 @@ export function Row({
           } else onOpen?.()
         }}
         className={cn(
-          "flex gap-3 rounded-lg p-2.5 outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:md:bg-primary/8",
-          cursor && "bg-muted"
+          "flex items-start gap-2.5 py-2.5 pe-4 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          pick ? "ps-11" : "ps-4",
+          cursor && "bg-muted/70"
         )}
       >
-        <ProductMark
-          inbox={inbox}
-          className={cn(
-            pick &&
-              "group-has-[[data-slot=checkbox]:focus-visible]/row:invisible pointer-fine:group-hover/row:invisible",
-            pick?.selecting && "invisible"
-          )}
+        <span
+          role={unread ? "img" : undefined}
+          aria-label={unread ? t`Unread` : undefined}
+          className={cn("mt-2 size-2 shrink-0 rounded-full", unread ? "bg-primary" : "bg-transparent")}
         />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-baseline gap-2">
-            <span className={cn("truncate", unread ? "font-semibold" : "font-medium")}>{name}</span>
-            {unread && (
-              <span role="img" aria-label={t`Unread`} className="size-2 shrink-0 self-center rounded-full bg-primary" />
-            )}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="min-w-0 truncate font-medium">{text}</span>
             {marks}
-            <span className="ml-auto flex shrink-0">{typeof at === "string" ? <RowTime at={at} /> : at}</span>
+            {trail}
           </span>
-          <span className={cn("line-clamp-2 text-sm", unread ? "text-foreground" : "text-muted-foreground")}>
-            {text}
+          <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+            <span className="truncate">{name}</span>
+            {inbox && <span aria-hidden>·</span>}
+            {inbox && <span className="truncate">{inbox.name}</span>}
+            {meta}
+            <span aria-hidden>·</span>
+            {typeof at === "string" ? <RowTime at={at} /> : at}
           </span>
-          <span className="flex flex-wrap gap-1.5 pt-1 empty:hidden">{trail}</span>
         </span>
       </Link>
       {pick && (
-        <div
-          className={cn(
-            "absolute start-4.5 top-4.5 flex",
-            !pick.selecting &&
-              "opacity-0 focus-within:opacity-100 pointer-coarse:hidden pointer-fine:group-hover/row:opacity-100"
-          )}
-        >
+        <div className="absolute start-4 top-3 flex">
           <Checkbox
             checked={pick.checked}
             aria-label={t`Select ${name}`}

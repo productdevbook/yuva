@@ -43,7 +43,7 @@ export function Traffic({ scope, page, ratings }: { scope: DocsScope; page: stri
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <h2 className="me-auto font-semibold">
+        <h2 className="me-auto font-medium">
           <Trans>Visits</Trans>
         </h2>
         <LinkButton variant="ghost" size="sm" to={viewLink(property.id, "pages", `?${search}`)}>

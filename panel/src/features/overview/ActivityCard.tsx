@@ -17,7 +17,7 @@ export function ActivityCard({ activity, wide }: { activity: Home["activity"]; w
   return (
     <section className={cn("flex min-w-0 flex-col gap-4 border-t pt-5", wide ? "xl:col-span-5" : "xl:col-span-3")}>
       <header className="flex flex-col gap-0.5">
-        <h2 className="text-base font-semibold">
+        <h2 className="text-base font-medium">
           <Trans>Are we keeping up?</Trans>
         </h2>
         <p className="text-sm text-muted-foreground">

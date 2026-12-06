@@ -51,28 +51,29 @@ export function Header({
   const subject = c.kind === "feedback" ? "" : c.subject.trim()
   const title = subject || name
   return (
-    <header className="flex shrink-0 items-center gap-3 border-b px-4 py-3 md:px-6">
+    <header className="flex shrink-0 flex-col gap-2 border-b px-4 pt-4 pb-4 md:px-6">
       {back && (
-        <LinkButton variant="ghost" size="icon" to={back} aria-label={t`Back to the list`}>
-          <ArrowLeftIcon className="rtl:rotate-180" />
+        <LinkButton variant="link" to={back} className="h-auto self-start p-0 text-muted-foreground">
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+          {t`Back to the list`}
         </LinkButton>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h2 className="truncate text-base font-semibold" title={title} dir="auto">
+      <div className="flex min-w-0 flex-wrap items-start gap-3">
+        <h1 className="min-w-0 flex-1 text-2xl leading-tight font-normal break-words md:text-[28px]" dir="auto">
           {title}
-        </h2>
-        <Facts titled={!!subject} waiting={waiting} />
+        </h1>
+        <div role="toolbar" aria-label={t`Conversation actions`} className="flex shrink-0 items-center gap-1">
+          {editable && (
+            <>
+              {takers.any && <AssignMenu open={open === "assign"} onOpenChange={(o) => onOpen(o ? "assign" : null)} />}
+              <SnoozeMenu open={open === "snooze"} onOpenChange={(o) => onOpen(o ? "snooze" : null)} />
+              <DoneButton />
+            </>
+          )}
+          <ActionMenu groups={groups} keys={keys} />
+        </div>
       </div>
-      <div role="toolbar" aria-label={t`Conversation actions`} className="flex shrink-0 items-center gap-1">
-        {editable && (
-          <>
-            {takers.any && <AssignMenu open={open === "assign"} onOpenChange={(o) => onOpen(o ? "assign" : null)} />}
-            <SnoozeMenu open={open === "snooze"} onOpenChange={(o) => onOpen(o ? "snooze" : null)} />
-            <DoneButton />
-          </>
-        )}
-        <ActionMenu groups={groups} keys={keys} />
-      </div>
+      <Facts titled={!!subject} waiting={waiting} />
     </header>
   )
 }

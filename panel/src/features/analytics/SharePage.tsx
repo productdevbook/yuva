@@ -102,7 +102,7 @@ function SharedLayout({ scope, expiresAt }: { scope: ShareScope; expiresAt?: str
   return (
     <Frame footer={expires && <Trans>Available until {expires}</Trans>}>
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="min-w-0 text-2xl font-semibold tracking-tight break-words" dir="auto">
+        <h1 className="min-w-0 text-2xl font-medium tracking-tight break-words" dir="auto">
           {property.name}
         </h1>
         <span className="text-sm text-muted-foreground" title={t`Days are counted in this time zone`}>

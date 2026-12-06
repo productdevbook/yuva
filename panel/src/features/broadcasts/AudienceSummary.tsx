@@ -51,7 +51,7 @@ export function AudienceSummary({
   return (
     <div className="flex flex-col gap-4 rounded-lg border p-4">
       <p className="flex items-baseline gap-2" aria-live="polite">
-        <span className="text-2xl font-semibold tabular-nums">{num(count.recipients)}</span>
+        <span className="text-2xl font-medium tabular-nums">{num(count.recipients)}</span>
         <span className="text-sm text-muted-foreground">
           <Plural value={count.recipients} one="recipient" other="recipients" />
         </span>

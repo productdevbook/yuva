@@ -73,7 +73,7 @@ export function LinkedConversations({
         </Notice>
       )}
       <header className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto font-semibold">
+        <h2 className="me-auto font-medium">
           {title}
           {items.length > 0 && (
             <span className="ms-2 font-normal text-muted-foreground tabular-nums">{items.length}</span>

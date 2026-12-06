@@ -230,7 +230,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-0">
           {draft && !readOnly && review.data && review.data.items.some((it) => it.status !== "ok") && (
             <section className="flex flex-col gap-3">
-              <h2 className="font-semibold">
+              <h2 className="font-medium">
                 <Trans>Before you send</Trans>
               </h2>
               <Checklist b={b} review={review.data} onFix={fix} />

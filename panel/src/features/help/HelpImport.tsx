@@ -38,7 +38,7 @@ export function HelpImport({ center, onBack }: { center: HelpCenter; onBack: () 
       <ErrorAlert error={list.error ?? cancel.error} />
       {active ? (
         <section className="flex flex-col gap-4">
-          <h2 className="font-semibold">
+          <h2 className="font-medium">
             {SOURCE_NAMES[active.source]} · {active.state === "queued" ? text.state.queued : text.phase[active.phase]}
           </h2>
           <Progress value={null} aria-label={t`Import progress`} />

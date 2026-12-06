@@ -36,7 +36,7 @@ export function Unlock({
         unlock.mutate()
       }}
     >
-      <h1 className="text-2xl font-semibold tracking-tight">
+      <h1 className="text-2xl font-medium tracking-tight">
         <Trans>This report has a password</Trans>
       </h1>
       <Field data-invalid={wrong || undefined}>

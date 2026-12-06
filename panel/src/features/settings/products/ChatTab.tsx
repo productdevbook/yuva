@@ -114,7 +114,7 @@ function ChatPreview({ d }: { d: ProductDraft }) {
   return (
     <div aria-hidden className="overflow-hidden rounded-lg border text-sm">
       <div className="flex flex-col px-4 py-3 text-white" style={{ background: d.color }}>
-        <span className="truncate font-semibold">{d.name}</span>
+        <span className="truncate font-medium">{d.name}</span>
         <span>{d.mode === "live" ? t`Online now` : d.promise ? promise(d.promise) : t`Replies when available`}</span>
       </div>
       <p className="m-4 w-fit max-w-[85%] rounded-lg bg-muted px-3 py-2" dir="auto">

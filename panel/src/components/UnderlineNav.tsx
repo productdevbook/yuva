@@ -89,7 +89,7 @@ export function UnderlineNav({
     <nav ref={box} aria-label={label} className={cn("relative flex min-w-0 items-center", className)}>
       <div ref={ruler} aria-hidden className="invisible absolute flex h-0 gap-1 overflow-hidden">
         {items.map((i) => (
-          <span key={i.key} className={cn(item, "font-semibold")}>
+          <span key={i.key} className={cn(item, "font-medium")}>
             <Entry item={i} current={false} />
           </span>
         ))}
@@ -106,7 +106,7 @@ export function UnderlineNav({
                 className={cn(
                   item,
                   "outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-                  here && "font-semibold"
+                  here && "font-medium"
                 )}
               >
                 <Entry item={i} current={here} />

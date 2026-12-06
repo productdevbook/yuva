@@ -119,7 +119,7 @@ export function BlockSettings({ block }: { block: Block }) {
     <div className="flex flex-col">
       <header className="flex h-12 shrink-0 items-center gap-1 px-4">
         <BlockIcon type={block.type} />
-        <h2 className="ms-1 me-auto truncate font-semibold">{names[block.type]}</h2>
+        <h2 className="ms-1 me-auto truncate font-medium">{names[block.type]}</h2>
         {!d.locked && (
           <>
             {tool(t`Move up`, `${alt} ↑`, <ArrowUpIcon />, (id) => d.nudge(id, -1))}

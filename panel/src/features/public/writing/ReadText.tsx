@@ -56,7 +56,7 @@ export function OriginalText({ source, language }: { source?: { title: string; b
       </p>
       {source ? (
         <>
-          <h2 dir="auto" className="text-lg font-semibold">
+          <h2 dir="auto" className="text-lg font-medium">
             {source.title}
           </h2>
           <div dir="auto" className="leading-relaxed wrap-anywhere whitespace-pre-wrap">

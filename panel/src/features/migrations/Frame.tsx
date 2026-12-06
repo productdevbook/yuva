@@ -53,7 +53,7 @@ export function Frame({
         </Tabs>
       )}
       <header className="flex flex-col gap-1">
-        <h2 ref={heading} tabIndex={-1} className="text-lg font-semibold outline-none">
+        <h2 ref={heading} tabIndex={-1} className="text-lg font-medium outline-none">
           {title}
         </h2>
         {text && <p className="text-sm text-muted-foreground">{text}</p>}

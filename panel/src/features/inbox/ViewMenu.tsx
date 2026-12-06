@@ -24,7 +24,7 @@ export function ViewMenu({ address, onSelect }: { address: InboxAddress; onSelec
         <MenuButton
           className="w-64"
           button={
-            <Button variant="ghost" className="max-w-full gap-2 px-1.5 text-lg font-semibold">
+            <Button variant="ghost" className="max-w-full gap-2 px-1.5 text-lg font-medium">
               <span className="truncate">{saved ? saved.view?.name : names[view]}</span>
               {counted && (
                 <span className="font-normal text-muted-foreground tabular-nums">

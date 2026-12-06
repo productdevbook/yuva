@@ -34,7 +34,7 @@ export function ProductVisitors({ visitors: { property, many, days } }: { visito
           <Skeleton className="h-10 w-28" />
         ) : (
           <span className="flex items-baseline gap-3">
-            <span className="text-4xl font-semibold tracking-tight tabular-nums">{number.format(now)}</span>
+            <span className="text-4xl font-medium tracking-tight tabular-nums">{number.format(now)}</span>
             <Change
               value={Math.round((change(now, before) ?? 0) * 100) / 100}
               title={partial ? t`Includes today so far; the days it is compared with are whole` : undefined}
@@ -64,7 +64,7 @@ export function ProductSources({ visitors: { property, sources } }: { visitors: 
   return (
     <section className="flex min-w-0 flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">
+        <h2 className="font-medium">
           <Trans>Where they come from</Trans>
         </h2>
         <LinkButton variant="ghost" size="sm" to={`/analytics/${property.id}/sources?period=7d`}>

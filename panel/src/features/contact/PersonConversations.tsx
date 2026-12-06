@@ -82,7 +82,7 @@ export function PersonConversations({ contact }: { contact: Contact }) {
   return (
     <section className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="font-semibold">
+        <h2 className="font-medium">
           <Trans>Conversations</Trans>
           <span className="ms-2 text-muted-foreground tabular-nums">{contact.activity?.conversations}</span>
         </h2>

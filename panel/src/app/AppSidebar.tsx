@@ -105,7 +105,7 @@ export function AppSidebar({ onKeys }: { onKeys: () => void }) {
       >
         <SheetHeader className="h-14 flex-row items-center gap-2 border-b px-4 py-0 pe-12">
           <WorkspaceMark name={name} />
-          <SheetTitle className="truncate font-semibold">{name}</SheetTitle>
+          <SheetTitle className="truncate font-medium">{name}</SheetTitle>
         </SheetHeader>
         <SidebarContent className="py-2">
           <SidebarGroup>

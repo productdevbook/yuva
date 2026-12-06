@@ -19,7 +19,7 @@ export function InsightList({ items }: { items: AnalyticsInsight[] }) {
   if (shown.length === 0) return null
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-semibold">{t`What changed`}</h2>
+      <h2 className="font-medium">{t`What changed`}</h2>
       <ul className="flex flex-col gap-1.5 text-sm">
         {shown.map((x, i) => {
           const Icon = iconOf(x)
