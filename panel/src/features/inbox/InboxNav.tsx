@@ -108,5 +108,5 @@ export function InboxNav({ address, views }: { address: InboxAddress; views: Vie
         icon: <ListFilterIcon />,
       })),
     })
-  return <SideNav label={t`Inbox`} groups={groups} current={useInboxNavKey(address)} />
+  return <SideNav label={t`Inbox`} groups={groups} current={useInboxNavKey(address)} sticky={false} />
 }

@@ -12,11 +12,24 @@ export type SideNavItem = {
 
 export type SideNavGroup = { label?: string; items: SideNavItem[] }
 
-export function SideNav({ label, groups, current }: { label: string; groups: SideNavGroup[]; current: string | null }) {
+export function SideNav({
+  label,
+  groups,
+  current,
+  sticky = true,
+}: {
+  label: string
+  groups: SideNavGroup[]
+  current: string | null
+  sticky?: boolean
+}) {
   return (
     <nav
       aria-label={label}
-      className="flex flex-col gap-3 max-md:-mx-4 max-md:flex-row max-md:overflow-x-auto max-md:border-b max-md:px-4 max-md:pb-2 max-md:[scrollbar-width:none] md:sticky md:top-6"
+      className={cn(
+        "flex flex-col gap-3 max-md:-mx-4 max-md:flex-row max-md:overflow-x-auto max-md:border-b max-md:px-4 max-md:pb-2 max-md:[scrollbar-width:none]",
+        sticky && "md:sticky md:top-6"
+      )}
     >
       {groups.map((g, n) => (
         <div
