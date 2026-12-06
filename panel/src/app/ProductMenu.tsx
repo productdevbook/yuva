@@ -39,7 +39,7 @@ export function ProductMenu() {
               <Trans>All products</Trans>
             </span>
           )}
-          <ChevronDownIcon className="text-muted-foreground" />
+          <ChevronDownIcon className="size-3! text-muted-foreground" />
         </Button>
       }
     >

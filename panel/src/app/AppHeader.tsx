@@ -12,7 +12,6 @@ import { WorkspaceMenu } from "@/app/WorkspaceMenu"
 import { IconButton } from "@/components/IconButton"
 import { UnderlineNav, type NavItem } from "@/components/UnderlineNav"
 import { Button } from "@/components/ui/button"
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { useCounts } from "@/features/inbox/queries"
 import { useProduct } from "@/lib/products"
 import { mod } from "@/lib/shortcuts"
@@ -44,8 +43,8 @@ export function AppHeader({ onSearch, onKeys }: { onSearch: () => void; onKeys: 
   const search = t`Search or jump to…`
   return (
     <header className="shrink-0 border-b bg-sidebar">
-      <div className="flex h-14 items-center gap-2 px-4">
-        <div className="flex min-w-0 items-center gap-1.5 md:flex-1">
+      <div className="flex items-center gap-2 px-4 pt-4 pb-2">
+        <div className="flex min-w-0 items-center gap-1">
           <AppSidebar onKeys={onKeys} />
           <WorkspaceMenu />
           <span className="flex min-w-0 items-center gap-0.5 max-sm:hidden">
@@ -55,24 +54,21 @@ export function AppHeader({ onSearch, onKeys }: { onSearch: () => void; onKeys: 
             <ProductMenu />
           </span>
         </div>
-        <div className="flex min-w-0 flex-1 justify-end md:justify-center">
+        <div className="flex min-w-0 flex-1 justify-end">
           <Button
             variant="outline"
             onClick={onSearch}
-            className="w-full max-w-sm justify-start text-muted-foreground max-md:hidden"
+            className="w-full max-w-[340px] justify-start gap-2 px-2 text-muted-foreground max-md:hidden"
           >
-            <SearchIcon data-icon="inline-start" />
+            <SearchIcon />
             <span className="truncate font-normal">{search}</span>
-            <KbdGroup className="ms-auto">
-              <Kbd>{mod}</Kbd>
-              <Kbd>K</Kbd>
-            </KbdGroup>
+            <kbd className="ms-auto rounded-sm border px-1 font-sans text-xs font-normal">{mod} K</kbd>
           </Button>
           <IconButton label={search} size="icon" onClick={onSearch} className="md:hidden">
             <SearchIcon />
           </IconButton>
         </div>
-        <div className="flex items-center justify-end gap-1 md:flex-1">
+        <div className="flex items-center gap-2">
           <span className="flex max-sm:hidden">
             <NewMenu />
           </span>

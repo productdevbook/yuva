@@ -36,7 +36,7 @@ function Entry({ item, current }: { item: NavItem; current: boolean }) {
       {item.count !== undefined && (
         <span
           className={cn(
-            "rounded-full bg-muted px-1.5 text-xs leading-5 font-medium text-muted-foreground tabular-nums",
+            "rounded-full bg-foreground/5 px-1.5 text-xs leading-5 font-medium text-foreground tabular-nums",
             current && "bg-foreground/10 text-foreground"
           )}
         >
