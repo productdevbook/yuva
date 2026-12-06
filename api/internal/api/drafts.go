@@ -455,9 +455,21 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 	}
 	var cc, bcc copyList
 	var from *string
+	var macroID *uuid.UUID
+	var then *oas.ConversationUpdate
 	if req.Body != nil {
 		cc, bcc = copiesOf(req.Body.Cc), copiesOf(req.Body.Bcc)
 		from = (*string)(req.Body.FromAddress)
+		macroID, then = req.Body.MacroId, req.Body.Then
+	}
+	changes := macroID != nil || then != nil
+	if changes {
+		if req.Body.SendAt != nil {
+			return nil, errValidation("macro_id and then are applied when a message is sent, not when it is scheduled")
+		}
+		if err := requireScope(p, oas.ConversationsWrite); err != nil {
+			return nil, err
+		}
 	}
 	if req.Body != nil && req.Body.SendAt != nil {
 		return s.scheduleDraft(ctx, p, req.MessageId, *req.Body.SendAt, cc, bcc, from)
@@ -466,16 +478,26 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if from != nil {
 			return nil, errValidation("a forward goes from the channel's address and takes no from_address")
 		}
+		if changes {
+			return nil, errValidation("a forward takes neither macro_id nor then")
+		}
 		return s.sendForwardDraft(ctx, p, req)
 	}
 	var out oas.Message
 	var inbox uuid.UUID
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := lockThenTeam(ctx, q, p.workspaceID, then); err != nil {
+			return err
+		}
 		c, err := lockDraft(ctx, q, p, req.MessageId)
 		if err != nil {
 			return err
 		}
 		inbox = c.InboxID
+		macro, err := macroToApply(ctx, q, p, macroID)
+		if err != nil {
+			return err
+		}
 		from, stored := from, false
 		if from == nil {
 			if from, err = q.GetDraftFrom(ctx, store.GetDraftFromParams{WorkspaceID: p.workspaceID, ID: req.MessageId}); err != nil {
@@ -569,7 +591,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 				return err
 			}
 		}
-		return nil
+		return s.applyAfterMessage(ctx, q, events, p, c, macro, then, now)
 	})
 	if err != nil {
 		return nil, err

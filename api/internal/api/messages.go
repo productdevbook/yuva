@@ -670,10 +670,8 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		created = true
 	)
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if in.then != nil && in.then.TeamId.IsSpecified() && !in.then.TeamId.IsNull() {
-			if err := shareLockTeam(ctx, q, p.workspaceID, in.then.TeamId.MustGet()); err != nil {
-				return err
-			}
+		if err := lockThenTeam(ctx, q, p.workspaceID, in.then); err != nil {
+			return err
 		}
 		c, err := visibleConversation(ctx, q, p, req.ConversationId, true)
 		if err != nil {
@@ -700,16 +698,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
-		var macro *store.Macro
-		if in.macroID != nil {
-			m, err := q.GetMacroFor(ctx, store.GetMacroForParams{WorkspaceID: p.workspaceID, ID: *in.macroID, MemberID: p.memberRef()})
-			if store.IsNotFound(err) {
-				return errMacroGone
-			}
-			if err != nil {
-				return err
-			}
-			macro = &m
+		macro, err := macroToApply(ctx, q, p, in.macroID)
+		if err != nil {
+			return err
 		}
 		now := s.now()
 		outgoing := in.kind == string(oas.MessageKindMessage) && in.direction == string(oas.Out)

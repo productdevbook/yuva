@@ -113,6 +113,17 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 		URL:         s.auth.PublicURL + conversationPath(ws, c.ID),
 		SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
 	}
+	if a.Breached {
+		var to []uuid.UUID
+		for _, r := range candidates {
+			if containsID(who, r.ID) {
+				to = append(to, r.ID)
+			}
+		}
+		if err := recordFeed(ctx, s.st.Queries, ws, oas.FeedSlaBreached, to, c.ID, nil, "", now); err != nil {
+			return err
+		}
+	}
 	var jobs []river.InsertManyParams
 	var mails []mail.Message
 	for _, r := range candidates {

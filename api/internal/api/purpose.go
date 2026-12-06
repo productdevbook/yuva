@@ -20,6 +20,8 @@ const (
 	eventConversationStar = "conversation.star"
 )
 
+var errNotProductMail = errPurposeMismatch("only a mail inbox belongs to a product")
+
 func errPurposeMismatch(detail string) *apiError {
 	return problem(http.StatusConflict, "purpose_mismatch", detail)
 }
@@ -36,6 +38,24 @@ func supportInbox(ctx context.Context, q *store.Queries, workspaceID, inboxID uu
 		return errPurposeMismatch("a mail inbox cannot have " + what)
 	}
 	return nil
+}
+
+func productInbox(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) error {
+	if _, err := visibleInbox(ctx, q, p, id); err != nil {
+		return err
+	}
+	return supportInbox(ctx, q, p.workspaceID, id, "mail inboxes belonging to it")
+}
+
+func productInboxIDs(ctx context.Context, q *store.Queries, p principal, id *uuid.UUID) ([]uuid.UUID, error) {
+	if id == nil {
+		return nil, nil
+	}
+	ids, err := q.ListProductInboxIDs(ctx, store.ListProductInboxIDsParams{WorkspaceID: p.workspaceID, ProductInboxID: *id, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	if err == nil && len(ids) == 0 {
+		err = errInboxGone
+	}
+	return ids, err
 }
 
 func ratingSince(in store.Inbox) *time.Time {
@@ -67,7 +87,7 @@ func mailBlockers(ctx context.Context, q *store.Queries, workspaceID, inboxID uu
 	for _, b := range []struct {
 		on   bool
 		what string
-	}{{l.HelpCenter, "a help center"}, {l.StatusPage, "a status page"}, {l.RoadmapBoard, "a roadmap board"}, {l.WhatsNew, "a What's new"}, {l.SlaPolicy, "an SLA policy naming it"}} {
+	}{{l.HelpCenter, "a help center"}, {l.StatusPage, "a status page"}, {l.RoadmapBoard, "a roadmap board"}, {l.WhatsNew, "a What's new"}, {l.SlaPolicy, "an SLA policy naming it"}, {l.ProductMail, "mail inboxes belonging to it"}} {
 		if b.on {
 			blocks = append(blocks, b.what)
 		}

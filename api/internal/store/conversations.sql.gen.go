@@ -102,10 +102,11 @@ WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $3::uuid))
   AND conversation_visible_to(c.draft_of, $4::uuid)
-  AND ($5::text[] IS NULL OR c.kind = ANY($5::text[]))
-  AND ($6::text IS NULL OR EXISTS (
+  AND ($5::uuid[] IS NULL OR c.inbox_id = ANY($5::uuid[]))
+  AND ($6::text[] IS NULL OR c.kind = ANY($6::text[]))
+  AND ($7::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $6::text))
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
 GROUP BY 1, 2, 3, 4, 5
 `
 
@@ -114,6 +115,7 @@ type CountOpenConversationsParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
+	InboxIds       []uuid.UUID
 	Kinds          []string
 	Purpose        *string
 }
@@ -133,6 +135,7 @@ func (q *Queries) CountOpenConversations(ctx context.Context, arg CountOpenConve
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
+		arg.InboxIds,
 		arg.Kinds,
 		arg.Purpose,
 	)
@@ -170,10 +173,11 @@ WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL AND NOT
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $3::uuid))
   AND conversation_visible_to(c.draft_of, $4::uuid)
-  AND ($5::text[] IS NULL OR c.kind = ANY($5::text[]))
-  AND ($6::text IS NULL OR EXISTS (
+  AND ($5::uuid[] IS NULL OR c.inbox_id = ANY($5::uuid[]))
+  AND ($6::text[] IS NULL OR c.kind = ANY($6::text[]))
+  AND ($7::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $6::text))
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
 GROUP BY cl.label_id
 ORDER BY cl.label_id
 `
@@ -183,6 +187,7 @@ type CountOpenConversationsByLabelParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
+	InboxIds       []uuid.UUID
 	Kinds          []string
 	Purpose        *string
 }
@@ -198,6 +203,7 @@ func (q *Queries) CountOpenConversationsByLabel(ctx context.Context, arg CountOp
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
+		arg.InboxIds,
 		arg.Kinds,
 		arg.Purpose,
 	)
@@ -227,10 +233,11 @@ WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL AND NOT
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $3::uuid))
   AND conversation_visible_to(c.draft_of, $4::uuid)
-  AND ($5::text[] IS NULL OR c.kind = ANY($5::text[]))
-  AND ($6::text IS NULL OR EXISTS (
+  AND ($5::uuid[] IS NULL OR c.inbox_id = ANY($5::uuid[]))
+  AND ($6::text[] IS NULL OR c.kind = ANY($6::text[]))
+  AND ($7::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $6::text))
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
 GROUP BY 1
 ORDER BY 1
 `
@@ -240,6 +247,7 @@ type CountOpenFeedbackParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
+	InboxIds       []uuid.UUID
 	Kinds          []string
 	Purpose        *string
 }
@@ -255,6 +263,7 @@ func (q *Queries) CountOpenFeedback(ctx context.Context, arg CountOpenFeedbackPa
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
+		arg.InboxIds,
 		arg.Kinds,
 		arg.Purpose,
 	)
@@ -284,10 +293,11 @@ WHERE c.workspace_id = $2 AND c.status = 'open' AND c.trashed_at IS NULL AND NOT
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $4::uuid))
   AND conversation_visible_to(c.draft_of, $5::uuid)
-  AND ($6::text[] IS NULL OR c.kind = ANY($6::text[]))
-  AND ($7::text IS NULL OR EXISTS (
+  AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
+  AND ($7::text[] IS NULL OR c.kind = ANY($7::text[]))
+  AND ($8::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $8::text))
 `
 
 type CountStarredConversationsParams struct {
@@ -296,6 +306,7 @@ type CountStarredConversationsParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
+	InboxIds       []uuid.UUID
 	Kinds          []string
 	Purpose        *string
 }
@@ -307,12 +318,72 @@ func (q *Queries) CountStarredConversations(ctx context.Context, arg CountStarre
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
+		arg.InboxIds,
 		arg.Kinds,
 		arg.Purpose,
 	)
 	var count int64
 	err := row.Scan(&count)
 	return count, err
+}
+
+const countWaitingConversations = `-- name: CountWaitingConversations :many
+SELECT c.status, count(*) AS n
+FROM conversations c
+WHERE c.workspace_id = $1 AND c.status IN ('pending', 'snoozed') AND c.trashed_at IS NULL AND NOT c.spam
+  AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $3::uuid))
+  AND conversation_visible_to(c.draft_of, $4::uuid)
+  AND ($5::uuid[] IS NULL OR c.inbox_id = ANY($5::uuid[]))
+  AND ($6::text[] IS NULL OR c.kind = ANY($6::text[]))
+  AND ($7::text IS NULL OR EXISTS (
+      SELECT 1 FROM inboxes pi
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
+GROUP BY c.status
+`
+
+type CountWaitingConversationsParams struct {
+	WorkspaceID    uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+	InboxIds       []uuid.UUID
+	Kinds          []string
+	Purpose        *string
+}
+
+type CountWaitingConversationsRow struct {
+	Status string
+	N      int64
+}
+
+func (q *Queries) CountWaitingConversations(ctx context.Context, arg CountWaitingConversationsParams) ([]CountWaitingConversationsRow, error) {
+	rows, err := q.db.Query(ctx, countWaitingConversations,
+		arg.WorkspaceID,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.ViewerMemberID,
+		arg.InboxIds,
+		arg.Kinds,
+		arg.Purpose,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []CountWaitingConversationsRow
+	for rows.Next() {
+		var i CountWaitingConversationsRow
+		if err := rows.Scan(&i.Status, &i.N); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const createConversation = `-- name: CreateConversation :one
@@ -861,83 +932,88 @@ LEFT JOIN LATERAL (
     WHERE $1::uuid IS NOT NULL AND sm.workspace_id = c.workspace_id
       AND sm.scheduled_by = $1::uuid AND sm.conversation_id = c.id AND sm.scheduled_at IS NOT NULL
     ORDER BY sm.scheduled_at LIMIT 1) sched ON true
-WHERE c.workspace_id = $2
-  AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+LEFT JOIN (
+    SELECT u.id, ($2::timestamptz[])[u.ord]::timestamptz AS since
+    FROM unnest($3::uuid[]) WITH ORDINALITY AS u(id, ord)
+    WHERE $4::bool) wait ON wait.id = c.id
+WHERE c.workspace_id = $5
+  AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $4))
-  AND conversation_visible_to(c.draft_of, $5::uuid)
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7))
+  AND conversation_visible_to(c.draft_of, $8::uuid)
   AND ($1::uuid IS NULL OR sched.at IS NOT NULL)
-  AND ($6::uuid IS NULL OR c.inbox_id = $6::uuid)
-  AND ($7::uuid IS NULL OR c.contact_id = $7::uuid)
-  AND ($8::uuid IS NULL OR c.broadcast_id = $8::uuid)
-  AND ($9::bool IS NULL OR $9::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
-  AND ($10::bool IS NULL OR c.spam = $10::bool)
-  AND (c.trashed_at IS NOT NULL) = $11::bool
-  AND (NOT $11::bool OR NOT EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal AND ti.owner_member_id IS DISTINCT FROM $12::uuid))
-  AND (NOT $13::bool OR EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal))
-  AND ($14::text[] IS NULL OR c.kind = ANY($14::text[]))
-  AND ($15::text[] IS NULL OR c.channel_kind = ANY($15::text[]))
-  AND ($16::text IS NULL OR left(c.page_url, length($16::text) + 1) = $16::text || '/')
-  AND ($17::text IS NULL OR c.feedback->>'category' = $17::text)
-  AND ($18::text IS NULL OR c.page_url = $18::text)
-  AND ($19::text[] IS NULL OR c.status = ANY($19::text[]))
-  AND ($20::uuid IS NULL OR EXISTS (
+  AND ($9::uuid IS NULL OR c.inbox_id = $9::uuid)
+  AND ($10::uuid[] IS NULL OR c.inbox_id = ANY($10::uuid[]))
+  AND ($11::uuid IS NULL OR c.contact_id = $11::uuid)
+  AND ($12::uuid IS NULL OR c.broadcast_id = $12::uuid)
+  AND ($13::bool IS NULL OR $13::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
+  AND ($14::bool IS NULL OR c.spam = $14::bool)
+  AND (c.trashed_at IS NOT NULL) = $15::bool
+  AND (NOT $15::bool OR NOT EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal AND ti.owner_member_id IS DISTINCT FROM $16::uuid))
+  AND (NOT $17::bool OR EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal))
+  AND ($18::text[] IS NULL OR c.kind = ANY($18::text[]))
+  AND ($19::text[] IS NULL OR c.channel_kind = ANY($19::text[]))
+  AND ($20::text IS NULL OR left(c.page_url, length($20::text) + 1) = $20::text || '/')
+  AND ($21::text IS NULL OR c.feedback->>'category' = $21::text)
+  AND ($22::text IS NULL OR c.page_url = $22::text)
+  AND ($23::text[] IS NULL OR c.status = ANY($23::text[]))
+  AND ($24::uuid IS NULL OR EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
-      WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = $20::uuid))
-  AND (NOT $21::bool OR (c.kind = 'feedback' AND NOT EXISTS (
+      WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = $24::uuid))
+  AND (NOT $25::bool OR (c.kind = 'feedback' AND NOT EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
       WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id)))
-  AND (NOT $22::bool OR c.assignee_id IS NULL)
-  AND ($23::uuid IS NULL OR c.assignee_id = $23::uuid)
-  AND ($24::uuid IS NULL OR c.team_id = $24::uuid)
-  AND ($25::uuid IS NULL OR c.team_id IN (
+  AND (NOT $26::bool OR c.assignee_id IS NULL)
+  AND ($27::uuid IS NULL OR c.assignee_id = $27::uuid)
+  AND ($28::uuid IS NULL OR c.team_id = $28::uuid)
+  AND ($29::uuid IS NULL OR c.team_id IN (
       SELECT tm.team_id FROM team_members tm
-      WHERE tm.workspace_id = c.workspace_id AND tm.member_id = $25::uuid))
-  AND ($26::uuid IS NULL OR EXISTS (
+      WHERE tm.workspace_id = c.workspace_id AND tm.member_id = $29::uuid))
+  AND ($30::uuid IS NULL OR EXISTS (
       SELECT 1 FROM conversation_labels cl
-      WHERE cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id AND cl.label_id = $26::uuid))
-  AND ($27::jsonb IS NULL OR c.fields @> $27::jsonb)
-  AND ($28::bool IS NULL OR $28::bool = EXISTS (
+      WHERE cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id AND cl.label_id = $30::uuid))
+  AND ($31::jsonb IS NULL OR c.fields @> $31::jsonb)
+  AND ($32::bool IS NULL OR $32::bool = EXISTS (
       SELECT 1 FROM conversation_member_states s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id
-        AND s.member_id = $29::uuid AND s.pinned_at IS NOT NULL))
-  AND ($30::text IS NULL OR EXISTS (
+        AND s.member_id = $33::uuid AND s.pinned_at IS NOT NULL))
+  AND ($34::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $30::text))
-  AND ($31::bool IS NULL OR $31::bool = EXISTS (
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $34::text))
+  AND ($35::bool IS NULL OR $35::bool = EXISTS (
       SELECT 1 FROM conversation_stars st
-      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $32::uuid))
-  AND ($33::uuid IS NULL OR EXISTS (
+      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $36::uuid))
+  AND ($37::uuid IS NULL OR EXISTS (
       SELECT 1 FROM messages sm
       WHERE sm.workspace_id = c.workspace_id AND sm.conversation_id = c.id AND sm.kind = 'message' AND sm.direction = 'out'
-        AND NOT sm.draft AND (sm.author_member_id = $33::uuid OR sm.sent_by_member_id = $33::uuid)))
-  AND ($34::text IS NULL OR (
-      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($34::text, 'İı', 'ii'))
+        AND NOT sm.draft AND (sm.author_member_id = $37::uuid OR sm.sent_by_member_id = $37::uuid)))
+  AND ($38::text IS NULL OR (
+      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii'))
       OR EXISTS (
           SELECT 1 FROM messages m
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
-            AND m.search @@ websearch_to_tsquery('simple', translate($34::text, 'İı', 'ii')))
+            AND m.search @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii')))
       OR EXISTS (
           SELECT 1 FROM contacts ct
           WHERE ct.workspace_id = c.workspace_id AND ct.id = c.contact_id
-            AND ct.search @@ websearch_to_tsquery('simple', translate($34::text, 'İı', 'ii')))))
-  AND ($35::text IS NULL OR NOT (
-      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($35::text, 'İı', 'ii'))
+            AND ct.search @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii')))))
+  AND ($39::text IS NULL OR NOT (
+      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($39::text, 'İı', 'ii'))
       OR EXISTS (
           SELECT 1 FROM messages m
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
-            AND m.search @@ websearch_to_tsquery('simple', translate($35::text, 'İı', 'ii')))
+            AND m.search @@ websearch_to_tsquery('simple', translate($39::text, 'İı', 'ii')))
       OR EXISTS (
           SELECT 1 FROM contacts ct
           WHERE ct.workspace_id = c.workspace_id AND ct.id = c.contact_id
-            AND ct.search @@ websearch_to_tsquery('simple', translate($35::text, 'İı', 'ii')))))
-  AND NOT $36::bool
-  AND (NOT $37::bool OR c.id = ANY($38::uuid[]))
-  AND NOT (c.id = ANY(coalesce($39::uuid[], '{}')))
-  AND (coalesce(cardinality($40::text[]), 0) = 0 OR NOT EXISTS (
+            AND ct.search @@ websearch_to_tsquery('simple', translate($39::text, 'İı', 'ii')))))
+  AND NOT $40::bool
+  AND (NOT $41::bool OR c.id = ANY($42::uuid[]))
+  AND NOT (c.id = ANY(coalesce($43::uuid[], '{}')))
+  AND (coalesce(cardinality($44::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($40::text[])[i] AS v, ($41::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($40::text[])) AS i) o
+          SELECT ($44::text[])[i] AS v, ($45::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($44::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           LEFT JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
@@ -953,113 +1029,121 @@ WHERE c.workspace_id = $2
                   SELECT 1 FROM members mb JOIN people pe ON pe.id = mb.person_id
                   WHERE mb.workspace_id = m.workspace_id AND mb.id = m.author_member_id
                     AND (pe.name ILIKE o.v OR pe.email ILIKE o.v)))))))
-  AND (coalesce(cardinality($42::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($46::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($42::text[])[i] AS v, ($43::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($42::text[])) AS i) o
+          SELECT ($46::text[])[i] AS v, ($47::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($46::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
             AND address_text(me.to_addresses) ILIKE o.v)))
-  AND (coalesce(cardinality($44::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($48::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($44::text[])[i] AS v, ($45::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($44::text[])) AS i) o
+          SELECT ($48::text[])[i] AS v, ($49::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($48::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
             AND address_text(me.cc_addresses) ILIKE o.v)))
-  AND (coalesce(cardinality($46::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($50::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($46::text[])[i] AS v, ($47::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($46::text[])) AS i) o
+          SELECT ($50::text[])[i] AS v, ($51::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($50::text[])) AS i) o
       WHERE o.neg = to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate(o.v, 'İı', 'ii'))))
-  AND (($48::timestamptz IS NULL AND $49::timestamptz IS NULL) OR EXISTS (
+  AND (($52::timestamptz IS NULL AND $53::timestamptz IS NULL) OR EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
-        AND ($48::timestamptz IS NULL OR m.created_at >= $48::timestamptz)
-        AND ($49::timestamptz IS NULL OR m.created_at < $49::timestamptz)))
-  AND ($50::timestamptz IS NULL OR NOT EXISTS (
-      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at >= $50::timestamptz))
-  AND ($51::timestamptz IS NULL OR NOT EXISTS (
-      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at < $51::timestamptz))
-  AND ($52::bool IS NULL OR $52::bool = EXISTS (
+        AND ($52::timestamptz IS NULL OR m.created_at >= $52::timestamptz)
+        AND ($53::timestamptz IS NULL OR m.created_at < $53::timestamptz)))
+  AND ($54::timestamptz IS NULL OR NOT EXISTS (
+      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at >= $54::timestamptz))
+  AND ($55::timestamptz IS NULL OR NOT EXISTS (
+      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at < $55::timestamptz))
+  AND ($56::bool IS NULL OR $56::bool = EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
-        AND (m.author_member_id = $5::uuid OR m.sent_by_member_id = $5::uuid OR m.on_behalf_of_member_id = $5::uuid)))
-  AND ($53::bool IS NULL OR $53::bool = EXISTS (
+        AND (m.author_member_id = $8::uuid OR m.sent_by_member_id = $8::uuid OR m.on_behalf_of_member_id = $8::uuid)))
+  AND ($57::bool IS NULL OR $57::bool = EXISTS (
       SELECT 1 FROM messages m
       JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
         AND me.to_addresses && ARRAY(
             SELECT pe.email FROM members mb JOIN people pe ON pe.id = mb.person_id
-            WHERE mb.workspace_id = $2 AND mb.id = $5::uuid
+            WHERE mb.workspace_id = $5 AND mb.id = $8::uuid
             UNION
             SELECT ma.address FROM member_addresses ma
-            WHERE ma.workspace_id = $2 AND ma.member_id = $5::uuid AND ma.verified_at IS NOT NULL)))
-  AND ($54::bool IS NULL OR $54::bool = EXISTS (
+            WHERE ma.workspace_id = $5 AND ma.member_id = $8::uuid AND ma.verified_at IS NOT NULL)))
+  AND ($58::bool IS NULL OR $58::bool = EXISTS (
       SELECT 1 FROM attachments a JOIN messages m ON m.workspace_id = a.workspace_id AND m.id = a.message_id
       WHERE a.workspace_id = c.workspace_id AND a.conversation_id = c.id AND NOT a.inline
         AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')))
-  AND ($55::bool IS NULL OR $55::bool = EXISTS (
+  AND ($59::bool IS NULL OR $59::bool = EXISTS (
       SELECT 1 FROM conversation_stars st
-      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $5::uuid))
-  AND ($56::bool IS NULL OR $56::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $8::uuid))
+  AND ($60::bool IS NULL OR $60::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM conversation_stars st
-      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $5::uuid)))
-  AND ($57::bool IS NULL OR $57::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'open' AND c.trashed_at IS NULL))
-  AND ($58::bool IS NULL OR $58::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'snoozed' AND c.trashed_at IS NULL))
-  AND ($59::bool IS NULL OR $59::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'closed' AND c.trashed_at IS NULL))
-  AND ($60::bool IS NULL OR $60::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.trashed_at IS NOT NULL))
-  AND ($61::bool IS NULL OR $61::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $8::uuid)))
+  AND ($61::bool IS NULL OR $61::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'open' AND c.trashed_at IS NULL))
+  AND ($62::bool IS NULL OR $62::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'snoozed' AND c.trashed_at IS NULL))
+  AND ($63::bool IS NULL OR $63::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'closed' AND c.trashed_at IS NULL))
+  AND ($64::bool IS NULL OR $64::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.trashed_at IS NOT NULL))
+  AND ($65::bool IS NULL OR $65::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'out'
-        AND NOT m.draft AND (m.author_member_id = $5::uuid OR m.sent_by_member_id = $5::uuid OR m.on_behalf_of_member_id = $5::uuid))))
-  AND ($62::bool IS NULL OR $62::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+        AND NOT m.draft AND (m.author_member_id = $8::uuid OR m.sent_by_member_id = $8::uuid OR m.on_behalf_of_member_id = $8::uuid))))
+  AND ($66::bool IS NULL OR $66::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.draft AND m.scheduled_at IS NULL
-        AND m.author_type = 'member' AND m.author_member_id = $5::uuid)))
-  AND ($63::bool IS NULL OR $63::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+        AND m.author_type = 'member' AND m.author_member_id = $8::uuid)))
+  AND ($67::bool IS NULL OR $67::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id
-        AND m.scheduled_by = $5::uuid AND m.scheduled_at IS NOT NULL)))
-  AND ($64::text[] IS NULL OR EXISTS (
+        AND m.scheduled_by = $8::uuid AND m.scheduled_at IS NOT NULL)))
+  AND ($68::text[] IS NULL OR EXISTS (
       SELECT 1 FROM conversation_sla s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
         AND (CASE
-            WHEN c.sla_due_at IS NOT NULL AND c.sla_due_at <= $65::timestamptz THEN 'breached'
+            WHEN c.sla_due_at IS NOT NULL AND c.sla_due_at <= $69::timestamptz THEN 'breached'
             WHEN c.sla_due_at IS NOT NULL AND s.warn_minutes > 0
-                AND c.sla_due_at - s.warn_minutes * interval '1 minute' <= $65::timestamptz THEN 'due_soon'
+                AND c.sla_due_at - s.warn_minutes * interval '1 minute' <= $69::timestamptz THEN 'due_soon'
             WHEN c.sla_due_at IS NOT NULL THEN 'on_track'
             WHEN s.paused_at IS NOT NULL THEN 'paused'
             WHEN s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL THEN 'breached'
             WHEN (s.first_reply_target_s IS NOT NULL AND s.first_reply_met_at IS NOT NULL)
                 OR (s.next_reply_target_s IS NOT NULL AND s.next_reply_met_at IS NOT NULL)
                 OR (s.resolution_target_s IS NOT NULL AND s.resolution_met_at IS NOT NULL) THEN 'met'
-            ELSE 'on_track' END) = ANY ($64::text[])))
-  AND ($66::timestamptz IS NULL OR CASE
-      WHEN $1::uuid IS NOT NULL THEN sched.at > $67::timestamptz
-          OR (sched.at = $67::timestamptz
-              AND (c.last_activity_at, c.id) < ($66::timestamptz, $68::uuid))
-      WHEN NOT $69::bool THEN (c.last_activity_at, c.id) < ($66::timestamptz, $68::uuid)
-      WHEN $67::timestamptz IS NULL THEN c.sla_due_at IS NULL
-          AND (c.last_activity_at, c.id) < ($66::timestamptz, $68::uuid)
-      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $67::timestamptz
-          OR (c.sla_due_at = $67::timestamptz
-              AND (c.last_activity_at, c.id) < ($66::timestamptz, $68::uuid)) END)
-ORDER BY CASE WHEN $69::bool THEN c.sla_due_at END ASC NULLS LAST, sched.at ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
-LIMIT $70
+            ELSE 'on_track' END) = ANY ($68::text[])))
+  AND ($70::timestamptz IS NULL OR CASE
+      WHEN $4::bool THEN coalesce(wait.since, 'infinity') > coalesce($71::timestamptz, 'infinity')
+          OR (coalesce(wait.since, 'infinity') = coalesce($71::timestamptz, 'infinity')
+              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid))
+      WHEN $1::uuid IS NOT NULL THEN sched.at > $71::timestamptz
+          OR (sched.at = $71::timestamptz
+              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid))
+      WHEN NOT $73::bool THEN (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)
+      WHEN $71::timestamptz IS NULL THEN c.sla_due_at IS NULL
+          AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)
+      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $71::timestamptz
+          OR (c.sla_due_at = $71::timestamptz
+              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)) END)
+ORDER BY CASE WHEN $73::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
+    CASE WHEN NOT $4::bool THEN sched.at END ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
+LIMIT $74
 `
 
 type ListConversationsParams struct {
 	ScheduledBy     *uuid.UUID
+	WaitingSince    []time.Time
+	WaitingIds      []uuid.UUID
+	ByWaiting       bool
 	WorkspaceID     uuid.UUID
 	AllInboxes      bool
 	ViewerID        uuid.UUID
 	ViewerMemberID  *uuid.UUID
 	InboxID         *uuid.UUID
+	InboxIds        []uuid.UUID
 	ContactID       *uuid.UUID
 	BroadcastID     *uuid.UUID
 	Outbound        *bool
@@ -1134,11 +1218,15 @@ type ListConversationsRow struct {
 func (q *Queries) ListConversations(ctx context.Context, arg ListConversationsParams) ([]ListConversationsRow, error) {
 	rows, err := q.db.Query(ctx, listConversations,
 		arg.ScheduledBy,
+		arg.WaitingSince,
+		arg.WaitingIds,
+		arg.ByWaiting,
 		arg.WorkspaceID,
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.ContactID,
 		arg.BroadcastID,
 		arg.Outbound,
@@ -2381,4 +2469,75 @@ func (q *Queries) UpdateConversation(ctx context.Context, arg UpdateConversation
 		&i.ClientInfoAt,
 	)
 	return i, err
+}
+
+const waitingConversations = `-- name: WaitingConversations :many
+SELECT c.id, c.inbox_id, w.since
+FROM conversations c
+CROSS JOIN LATERAL (
+    SELECT min(m.created_at)::timestamptz AS since FROM messages m
+    WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'in'
+      AND m.created_at > coalesce((
+          SELECT max(r.created_at) FROM messages r
+          WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id AND r.kind = 'message' AND r.direction = 'out'
+            AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
+) w
+WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL AND w.since IS NOT NULL
+  AND ($2::uuid[] IS NULL OR c.id = ANY($2::uuid[]))
+  AND ($3::uuid IS NULL OR c.inbox_id = $3::uuid)
+  AND ($4::uuid[] IS NULL OR c.inbox_id = ANY($4::uuid[]))
+  AND (NOT $5::bool OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))
+  AND conversation_visible_to(c.draft_of, $8::uuid)
+ORDER BY w.since, c.id
+`
+
+type WaitingConversationsParams struct {
+	WorkspaceID    uuid.UUID
+	Ids            []uuid.UUID
+	InboxID        *uuid.UUID
+	InboxIds       []uuid.UUID
+	ProductsOnly   bool
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+}
+
+type WaitingConversationsRow struct {
+	ID      uuid.UUID
+	InboxID uuid.UUID
+	Since   time.Time
+}
+
+// The one definition of a contact who waits for a reply: an open conversation, not spam or trashed, with a
+// contact message after the last reply of a member or bot; since is the first such message.
+func (q *Queries) WaitingConversations(ctx context.Context, arg WaitingConversationsParams) ([]WaitingConversationsRow, error) {
+	rows, err := q.db.Query(ctx, waitingConversations,
+		arg.WorkspaceID,
+		arg.Ids,
+		arg.InboxID,
+		arg.InboxIds,
+		arg.ProductsOnly,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.ViewerMemberID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []WaitingConversationsRow
+	for rows.Next() {
+		var i WaitingConversationsRow
+		if err := rows.Scan(&i.ID, &i.InboxID, &i.Since); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

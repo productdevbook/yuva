@@ -24,6 +24,9 @@ const (
 type homeScope struct {
 	p                     principal
 	inbox                 *uuid.UUID
+	product               *uuid.UUID
+	productOfInbox        map[uuid.UUID]uuid.UUID
+	productInboxes        []uuid.UUID
 	days                  int
 	tz                    string
 	loc                   *time.Location
@@ -39,12 +42,27 @@ func (s *Server) GetHome(ctx context.Context, req oas.GetHomeRequestObject) (oas
 		return nil, err
 	}
 	out := oas.GetHome200JSONResponse{Period: oas.HomePeriod{Days: sc.days, Timezone: sc.tz, Since: sc.since, Until: sc.now.In(sc.loc), PreviousSince: sc.prevSince}}
-	if out.Inbox, err = s.homeInbox(ctx, sc); err != nil {
+	waiting, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{
+		WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, ProductsOnly: sc.productInboxes == nil,
+		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
+	})
+	if err != nil {
+		return nil, err
+	}
+	if out.Inbox, err = s.homeInbox(ctx, sc, waiting); err != nil {
 		return nil, err
 	}
 	products, err := s.homeOpenLoad(ctx, sc, &out)
 	if err != nil {
 		return nil, err
+	}
+	for _, w := range waiting {
+		if pr := products[sc.productOf(w.InboxID)]; pr != nil {
+			pr.Waiting++
+			if pr.WaitingSince == nil {
+				pr.WaitingSince = &w.Since
+			}
+		}
 	}
 	if out.Activity, err = s.homeActivity(ctx, sc, products); err != nil {
 		return nil, err
@@ -82,8 +100,26 @@ func (s *Server) GetHome(ctx context.Context, req oas.GetHomeRequestObject) (oas
 	return out, nil
 }
 
+func (sc homeScope) pageInbox() *uuid.UUID {
+	if sc.inbox != nil && sc.product != nil && !slices.Contains(sc.productInboxes, *sc.inbox) {
+		none := uuid.Nil()
+		return &none
+	}
+	if sc.inbox != nil {
+		return sc.inbox
+	}
+	return sc.product
+}
+
+func (sc homeScope) productOf(inbox uuid.UUID) uuid.UUID {
+	if p, ok := sc.productOfInbox[inbox]; ok {
+		return p
+	}
+	return inbox
+}
+
 func (s *Server) homeScope(ctx context.Context, p principal, prm oas.GetHomeParams) (homeScope, error) {
-	sc := homeScope{p: p, days: int(oas.HomeDays14), tz: "UTC", inbox: prm.InboxId}
+	sc := homeScope{productOfInbox: map[uuid.UUID]uuid.UUID{}, p: p, days: int(oas.HomeDays14), tz: "UTC", inbox: prm.InboxId}
 	if prm.Days != nil {
 		if !prm.Days.Valid() {
 			return sc, errValidation("days must be 7, 14 or 30")
@@ -101,6 +137,13 @@ func (s *Server) homeScope(ctx context.Context, p principal, prm oas.GetHomePara
 			return sc, err
 		}
 	}
+	if prm.ProductInboxId != nil {
+		ids, err := productInboxIDs(ctx, s.st.Queries, p, prm.ProductInboxId)
+		if err != nil {
+			return sc, err
+		}
+		sc.product, sc.productInboxes = prm.ProductInboxId, ids
+	}
 	sc.loc, _ = time.LoadLocation(sc.tz)
 	sc.now = s.now()
 	local := sc.now.In(sc.loc)
@@ -115,16 +158,17 @@ func (s *Server) homeScope(ctx context.Context, p principal, prm oas.GetHomePara
 	return sc, nil
 }
 
-func (s *Server) homeInbox(ctx context.Context, sc homeScope) (oas.HomeInbox, error) {
+func (s *Server) homeInbox(ctx context.Context, sc homeScope, waiting []store.WaitingConversationsRow) (oas.HomeInbox, error) {
 	p := sc.p
-	rows, err := s.st.HomeInbox(ctx, store.HomeInboxParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), WaitingLimit: homeWaitingShown})
+	ids, since := waitingArrays(waiting[:min(len(waiting), homeWaitingShown)])
+	rows, err := s.st.HomeInbox(ctx, store.HomeInboxParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), WaitingIds: ids, WaitingSince: since})
 	if err != nil {
 		return oas.HomeInbox{}, err
 	}
-	out := oas.HomeInbox{WaitingConversations: []oas.HomeWaitingConversation{}}
+	out := oas.HomeInbox{Waiting: int64(len(waiting)), WaitingConversations: []oas.HomeWaitingConversation{}}
 	for i, r := range rows {
 		if i == 0 {
-			out.Open, out.Unassigned, out.Waiting = r.Open, r.Unassigned, r.Waiting
+			out.Open, out.Unassigned = r.Open, r.Unassigned
 		}
 		if r.OldestID == nil || r.OldestContactID == nil {
 			continue
@@ -149,7 +193,7 @@ func (s *Server) homeInbox(ctx context.Context, sc homeScope) (oas.HomeInbox, er
 
 func (s *Server) homeOpenLoad(ctx context.Context, sc homeScope, out *oas.GetHome200JSONResponse) (map[uuid.UUID]*oas.HomeProduct, error) {
 	p := sc.p
-	rows, err := s.st.HomeOpenLoad(ctx, store.HomeOpenLoadParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
+	rows, err := s.st.HomeOpenLoad(ctx, store.HomeOpenLoadParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
 	}
@@ -157,13 +201,18 @@ func (s *Server) homeOpenLoad(ctx context.Context, sc homeScope, out *oas.GetHom
 	index := map[uuid.UUID]int{}
 	perMember := map[uuid.UUID]int64{}
 	for _, r := range rows {
-		i, ok := index[r.InboxID]
-		if !ok {
-			i = len(out.Products)
-			index[r.InboxID] = i
-			out.Products = append(out.Products, oas.HomeProduct{InboxId: r.InboxID})
+		if r.ProductVisible {
+			sc.productOfInbox[r.InboxID] = r.ProductID
+			i, ok := index[r.ProductID]
+			if !ok {
+				i = len(out.Products)
+				index[r.ProductID] = i
+				out.Products = append(out.Products, oas.HomeProduct{InboxId: r.ProductID})
+			}
+			out.Products[i].Open += r.N
+		} else {
+			sc.productOfInbox[r.InboxID] = uuid.Nil()
 		}
-		out.Products[i].Open += r.N
 		if r.Feedback {
 			out.Inbox.Feedback += r.N
 		}
@@ -198,7 +247,7 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 		return nil
 	}
 	conversations, err := s.st.HomeConversationsByDay(ctx, store.HomeConversationsByDayParams{
-		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
+		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 	})
 	if err != nil {
 		return out, err
@@ -216,13 +265,30 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 			at.Conversations += r.N
 			at.Inboxes = append(at.Inboxes, oas.HomeInboxConversations{InboxId: r.InboxID, Conversations: r.N})
 			out.Conversations += r.N
-			if pr := products[r.InboxID]; pr != nil {
+			if pr := products[sc.productOf(r.InboxID)]; pr != nil {
 				pr.Conversations += r.N
 			}
 		}
 	}
+	closed, err := s.st.HomeClosedByDay(ctx, store.HomeClosedByDayParams{
+		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+	})
+	if err != nil {
+		return out, err
+	}
+	for _, r := range closed {
+		d := r.Day.Format(homeDayFormat)
+		if d < sc.sinceDay {
+			out.Previous.Closed += r.N
+			continue
+		}
+		if at := day(d); at != nil {
+			at.Closed += r.N
+			out.Closed += r.N
+		}
+	}
 	ratings, err := s.st.HomeRatingsByDay(ctx, store.HomeRatingsByDayParams{
-		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return out, err
@@ -244,20 +310,22 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 		if at := day(d); at != nil {
 			count(&at.Good, &at.Bad)
 			count(&out.Good, &out.Bad)
-			if pr := products[r.InboxID]; pr != nil {
+			if pr := products[sc.productOf(r.InboxID)]; pr != nil {
 				count(&pr.Good, &pr.Bad)
 			}
 		}
 	}
-	firsts, err := s.st.StatsFirstReplies(ctx, store.StatsFirstRepliesParams{
-		WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+	firsts, err := s.st.HomeFirstReplies(ctx, store.HomeFirstRepliesParams{
+		WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return out, err
 	}
 	var previous, current []store.StatsFirstRepliesRow
 	perDay := make([][]store.StatsFirstRepliesRow, sc.days)
-	for _, r := range firsts {
+	perProduct := map[*oas.HomeProduct][]store.StatsFirstRepliesRow{}
+	for _, f := range firsts {
+		r := store.StatsFirstRepliesRow{AskedAt: f.AskedAt, RepliedAt: f.RepliedAt}
 		if r.RepliedAt.Before(sc.since) {
 			previous = append(previous, r)
 			continue
@@ -265,6 +333,9 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 		if i, ok := sc.dayIndex[r.RepliedAt.In(sc.loc).Format(homeDayFormat)]; ok {
 			current = append(current, r)
 			perDay[i] = append(perDay[i], r)
+			if pr := products[sc.productOf(f.InboxID)]; pr != nil {
+				perProduct[pr] = append(perProduct[pr], r)
+			}
 		}
 	}
 	median := func(rows []store.StatsFirstRepliesRow) (int64, *int64) {
@@ -275,6 +346,9 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 	}
 	out.FirstReplies, out.MedianFirstReplySeconds = median(current)
 	out.Previous.FirstReplies, out.Previous.MedianFirstReplySeconds = median(previous)
+	for pr, rows := range perProduct {
+		_, pr.MedianFirstReplySeconds = median(rows)
+	}
 	for i, rows := range perDay {
 		out.Days[i].FirstReplies, out.Days[i].MedianFirstReplySeconds = median(rows)
 	}
@@ -283,7 +357,7 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 
 func (s *Server) homeStatusPages(ctx context.Context, sc homeScope) ([]oas.HomeStatusPage, error) {
 	p := sc.p
-	rows, err := s.st.HomeStatusComponents(ctx, store.HomeStatusComponentsParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	rows, err := s.st.HomeStatusComponents(ctx, store.HomeStatusComponentsParams{WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -360,7 +434,7 @@ func homeStatusDays(days []uptimeDay) []oas.PublicStatusDay {
 
 func (s *Server) homeIdeas(ctx context.Context, sc homeScope) ([]oas.HomeIdea, error) {
 	p := sc.p
-	rows, err := s.st.HomeIdeas(ctx, store.HomeIdeasParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), Lim: homeIdeasShown})
+	rows, err := s.st.HomeIdeas(ctx, store.HomeIdeasParams{WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), Lim: homeIdeasShown})
 	if err != nil {
 		return nil, err
 	}
@@ -375,7 +449,7 @@ func (s *Server) homeUpcoming(ctx context.Context, sc homeScope) ([]oas.HomeUpco
 	p := sc.p
 	rows, err := s.st.HomeUpcoming(ctx, store.HomeUpcomingParams{
 		WithBroadcasts: s.broadcastMode() != broadcastsOff, WithWhatsNew: !s.changelog.Off, Lim: homeUpcomingShown,
-		WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return nil, err
@@ -402,8 +476,8 @@ func (s *Server) homeAnalytics(ctx context.Context, sc homeScope) (*oas.HomeAnal
 	if err != nil {
 		return nil, err
 	}
-	if sc.inbox != nil {
-		props = slices.DeleteFunc(props, func(prop store.AnalyticsProperty) bool { return prop.InboxID == nil || *prop.InboxID != *sc.inbox })
+	if in := sc.pageInbox(); in != nil {
+		props = slices.DeleteFunc(props, func(prop store.AnalyticsProperty) bool { return prop.InboxID == nil || *prop.InboxID != *in })
 	}
 	if len(props) == 0 && !p.seesAllInboxes() {
 		return nil, nil
@@ -442,7 +516,7 @@ func (s *Server) homeAnalytics(ctx context.Context, sc homeScope) (*oas.HomeAnal
 
 func (s *Server) homeBroadcasts(ctx context.Context, sc homeScope) (*oas.HomeBroadcasts, error) {
 	p := sc.p
-	b, err := s.st.HomeLastBroadcast(ctx, store.HomeLastBroadcastParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	b, err := s.st.HomeLastBroadcast(ctx, store.HomeLastBroadcastParams{WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if store.IsNotFound(err) {
 		return &oas.HomeBroadcasts{}, nil
 	}

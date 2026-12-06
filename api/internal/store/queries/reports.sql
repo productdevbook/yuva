@@ -149,7 +149,7 @@ SELECT date_trunc(@grain::text, r.bucket AT TIME ZONE @timezone::text)::date AS 
         ELSE '' END)::text AS grp,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r
-JOIN inboxes i ON i.workspace_id = @workspace_id AND i.id = r.inbox_id AND i.purpose = 'support'
+JOIN inboxes i ON i.workspace_id = @workspace_id AND i.id = r.inbox_id AND (i.purpose = 'support' OR sqlc.narg(inbox_ids)::uuid[] IS NOT NULL)
 LEFT JOIN teams t ON t.workspace_id = @workspace_id AND t.id = r.team_id
 LEFT JOIN members mb ON mb.workspace_id = @workspace_id AND mb.id = r.member_id
 LEFT JOIN labels l ON l.workspace_id = @workspace_id AND l.id = r.label_id
@@ -157,6 +157,7 @@ WHERE (r.label_id IS NOT NULL) = @by_label::bool AND (r.label_id IS NULL OR l.id
   AND r.metric = ANY (@metrics::text[])
   AND (sqlc.narg(label_id)::uuid IS NULL OR r.label_id = sqlc.narg(label_id)::uuid)
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR r.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR r.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(channel_kind)::text IS NULL OR r.channel_kind = sqlc.narg(channel_kind)::text)
   AND (sqlc.narg(team_id)::uuid IS NULL OR t.id = sqlc.narg(team_id)::uuid)
   AND (sqlc.narg(member_id)::uuid IS NULL OR mb.id = sqlc.narg(member_id)::uuid)

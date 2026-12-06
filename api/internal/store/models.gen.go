@@ -1486,6 +1486,7 @@ type Inbox struct {
 	SignatureImageIds    []uuid.UUID
 	OwnerMemberID        *uuid.UUID
 	Personal             bool
+	ProductInboxID       *uuid.UUID
 }
 
 type InboxMailOptout struct {
@@ -1743,6 +1744,18 @@ type MemberAddress struct {
 	CodeAttempts  int32
 	CodeSentAt    *time.Time
 	CreatedAt     time.Time
+}
+
+type MemberFeed struct {
+	ID             uuid.UUID
+	WorkspaceID    uuid.UUID
+	MemberID       uuid.UUID
+	Event          string
+	ConversationID uuid.UUID
+	MessageID      *uuid.UUID
+	Actor          string
+	CreatedAt      time.Time
+	ReadAt         *time.Time
 }
 
 type MemberInboxAccess struct {

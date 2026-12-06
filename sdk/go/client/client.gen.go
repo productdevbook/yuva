@@ -4002,6 +4002,36 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for FeedEvent.
+const (
+	FeedAssignedToMe        FeedEvent = "assigned_to_me"
+	FeedForwardAnswer       FeedEvent = "forward_answer"
+	FeedMailForwarded       FeedEvent = "mail_forwarded"
+	FeedMentioned           FeedEvent = "mentioned"
+	FeedScheduledSendFailed FeedEvent = "scheduled_send_failed"
+	FeedSlaBreached         FeedEvent = "sla_breached"
+)
+
+// Valid indicates whether the value is a known member of the FeedEvent enum.
+func (e FeedEvent) Valid() bool {
+	switch e {
+	case FeedAssignedToMe:
+		return true
+	case FeedForwardAnswer:
+		return true
+	case FeedMailForwarded:
+		return true
+	case FeedMentioned:
+		return true
+	case FeedScheduledSendFailed:
+		return true
+	case FeedSlaBreached:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeedbackProgress.
 const (
 	FeedbackProgressDone       FeedbackProgress = "done"
@@ -8479,6 +8509,7 @@ func (e ListConversationsParamsScheduled) Valid() bool {
 const (
 	ListConversationsSortLastActivity ListConversationsParamsSort = "last_activity"
 	ListConversationsSortSlaDue       ListConversationsParamsSort = "sla_due"
+	ListConversationsSortWaiting      ListConversationsParamsSort = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the ListConversationsParamsSort enum.
@@ -8487,6 +8518,8 @@ func (e ListConversationsParamsSort) Valid() bool {
 	case ListConversationsSortLastActivity:
 		return true
 	case ListConversationsSortSlaDue:
+		return true
+	case ListConversationsSortWaiting:
 		return true
 	default:
 		return false
@@ -14999,7 +15032,7 @@ type ConversationContact struct {
 	Name  string    `json:"name"`
 }
 
-// ConversationCounts Open conversations in the inboxes the caller can see.
+// ConversationCounts Open conversations in the inboxes the caller can see, and how many are pending and snoozed.
 type ConversationCounts struct {
 	All int64 `json:"all"`
 
@@ -15029,6 +15062,12 @@ type ConversationCounts struct {
 	// OutboundInboxes Open conversations that answer mail the team sent, per inbox id; inboxes without any are left out.
 	OutboundInboxes []CountByID `json:"outbound_inboxes"`
 
+	// Pending Conversations with status `pending`, spam left out.
+	Pending int64 `json:"pending"`
+
+	// Snoozed Conversations with status `snoozed`, spam left out.
+	Snoozed int64 `json:"snoozed"`
+
 	// Spam Open conversations flagged as spam (not included in the other counts).
 	Spam int64 `json:"spam"`
 
@@ -15039,7 +15078,7 @@ type ConversationCounts struct {
 	Teams []CountByID `json:"teams"`
 
 	// Trash Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-	// `kind` or `purpose`: the number `POST /v1/conversations/trash/empty` takes as
+	// `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
 	// `confirm_count`. `0` for callers who see no trash.
 	Trash      int64 `json:"trash"`
 	Unassigned int64 `json:"unassigned"`
@@ -15365,6 +15404,12 @@ type ConversationListItem struct {
 	// member's read cursor, or the member marked it unread. Always `false` for API keys.
 	Unread    bool      `json:"unread"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
+	// from a member or bot. Absent when nobody waits, and when the conversation is not
+	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// `sort=waiting` orders by it.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // ConversationMove defines model for ConversationMove.
@@ -17720,6 +17765,55 @@ type ExternalId struct {
 	InboxId    uuid.UUID `json:"inbox_id"`
 }
 
+// FeedEvent defines model for FeedEvent.
+type FeedEvent string
+
+// FeedItem defines model for FeedItem.
+type FeedItem struct {
+	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+	Actor *string `json:"actor,omitempty"`
+
+	// Conversation Enough of a conversation to show where an item belongs.
+	Conversation ConversationSummary `json:"conversation"`
+	CreatedAt    time.Time           `json:"created_at"`
+	Event        FeedEvent           `json:"event"`
+	Id           uuid.UUID           `json:"id"`
+
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Read      bool       `json:"read"`
+
+	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+	Text *string `json:"text,omitempty"`
+}
+
+// FeedPage defines model for FeedPage.
+type FeedPage struct {
+	Items []FeedItem `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// Unread Unread items over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedRead defines model for FeedRead.
+type FeedRead struct {
+	// Marked Items that were unread and are marked now.
+	Marked int64 `json:"marked"`
+
+	// Unread Unread items left over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedReadRequest defines model for FeedReadRequest.
+type FeedReadRequest struct {
+	All            *bool        `json:"all,omitempty"`
+	ConversationId *uuid.UUID   `json:"conversation_id,omitempty"`
+	Ids            *[]uuid.UUID `json:"ids,omitempty"`
+}
+
 // Feedback What a `feedback` conversation was sent with. Absent fields were not sent.
 type Feedback struct {
 	// AllowEmail The contact allowed replies by e-mail.
@@ -18769,6 +18863,9 @@ type Home struct {
 type HomeActivity struct {
 	Bad int64 `json:"bad"`
 
+	// Closed Times a conversation was closed, by anyone.
+	Closed int64 `json:"closed"`
+
 	// Conversations Conversations started in the period, spam left out.
 	Conversations int64 `json:"conversations"`
 
@@ -18782,7 +18879,10 @@ type HomeActivity struct {
 
 // HomeActivityDay defines model for HomeActivityDay.
 type HomeActivityDay struct {
-	Bad           int64              `json:"bad"`
+	Bad int64 `json:"bad"`
+
+	// Closed Times a conversation was closed, by anyone.
+	Closed        int64              `json:"closed"`
 	Conversations int64              `json:"conversations"`
 	Day           openapi_types.Date `json:"day"`
 	FirstReplies  int64              `json:"first_replies"`
@@ -18796,6 +18896,9 @@ type HomeActivityDay struct {
 // HomeActivityTotals defines model for HomeActivityTotals.
 type HomeActivityTotals struct {
 	Bad int64 `json:"bad"`
+
+	// Closed Times a conversation was closed, by anyone.
+	Closed int64 `json:"closed"`
 
 	// Conversations Conversations started, spam left out.
 	Conversations int64 `json:"conversations"`
@@ -18925,8 +19028,17 @@ type HomeProduct struct {
 	Good    int64     `json:"good"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
+	// MedianFirstReplySeconds Median time to the first replies of the period; absent without first replies.
+	MedianFirstReplySeconds *int64 `json:"median_first_reply_seconds,omitempty"`
+
 	// Open Open conversations, spam left out.
 	Open int64 `json:"open"`
+
+	// Waiting Open conversations whose contact waits for a reply.
+	Waiting int64 `json:"waiting"`
+
+	// WaitingSince Since when the one that has waited longest waits; absent when none waits.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // HomeProperty defines model for HomeProperty.
@@ -19159,6 +19271,13 @@ type Inbox struct {
 	// get `404` or nothing, as for an inbox they cannot see. Set on creation only.
 	OwnerMemberId nullable.Nullable[uuid.UUID] `json:"owner_member_id"`
 
+	// ProductInboxId The support inbox whose product this `mail` inbox belongs to; `null` for a support inbox
+	// and for a mail inbox of no product. It only groups the two (`product_inbox_id` on
+	// `GET /v1/conversations`) and gives nobody access: who sees a mailbox is decided per
+	// inbox, so it may name an inbox the caller cannot see. Cleared when the support inbox is
+	// deleted.
+	ProductInboxId nullable.Nullable[uuid.UUID] `json:"product_inbox_id"`
+
 	// Purpose `support` (the default, and every inbox made before purposes existed) or `mail`, a team
 	// mailbox. A `mail` inbox has only `email` channels and the support features are off for it:
 	// it asks no rating, sends no greeting auto-reply, assigns nothing automatically
@@ -19262,6 +19381,11 @@ type InboxCreate struct {
 
 	// OwnerMemberId Makes the inbox this member's personal mailbox (see `POST /v1/inboxes`).
 	OwnerMemberId *uuid.UUID `json:"owner_member_id,omitempty"`
+
+	// ProductInboxId The support inbox whose product the mail inbox belongs to. Owners, admins and API keys;
+	// an inbox the caller cannot see answers `404`, a `mail` one, or one given for a `support`
+	// inbox, `409 purpose_mismatch`.
+	ProductInboxId *uuid.UUID `json:"product_inbox_id,omitempty"`
 
 	// Purpose Defaults to `support`, or `mail` with `owner_member_id`. A `mail` inbox with an `assignment_mode` other than `off` answers `409 purpose_mismatch`.
 	Purpose *InboxPurpose `json:"purpose,omitempty"`
@@ -19570,12 +19694,17 @@ type InboxUpdate struct {
 	Mode *InboxMode `json:"mode,omitempty"`
 	Name *string    `json:"name,omitempty"`
 
+	// ProductInboxId The support inbox whose product the mail inbox belongs to; `null` clears it. Rules as on
+	// creation. An agent who owns a personal mailbox gets `403 forbidden`.
+	ProductInboxId nullable.Nullable[uuid.UUID] `json:"product_inbox_id,omitempty"`
+
 	// Purpose `mail` to `support` is always allowed. `support` to `mail` answers `409
 	// purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
 	// channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
 	// left by a deleted channel), a help center, status page, roadmap board or What's new, or
 	// is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
-	// off` in the same request). Teams granted the inbox do not block it. Conversations of
+	// off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
+	// mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
 	// the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
 	Purpose *InboxPurpose `json:"purpose,omitempty"`
 
@@ -21098,7 +21227,7 @@ type MessageRedactedBy struct {
 	MemberId *uuid.UUID `json:"member_id,omitempty"`
 }
 
-// MessageSend Recipients of a draft's e-mail; see `createMessage`.
+// MessageSend Recipients of a draft's e-mail and what happens to its conversation; see `createMessage`.
 type MessageSend struct {
 	// Bcc E-mailed replies only, hidden recipients. See `createMessage`.
 	Bcc *[]Email `json:"bcc,omitempty"`
@@ -21113,10 +21242,16 @@ type MessageSend struct {
 	// message only. See `createMessage`.
 	FromAddress *Email `json:"from_address,omitempty"`
 
+	// MacroId A macro whose actions are applied with the send; see `sendMessage`.
+	MacroId *uuid.UUID `json:"macro_id,omitempty"`
+
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
+
+	// Then Changes to the conversation applied with the send; see `sendMessage`.
+	Then *ConversationUpdate `json:"then,omitempty"`
 }
 
 // MessageSendError Why a scheduled draft could not be sent; shown to its author. Absent otherwise, and cleared
@@ -24628,6 +24763,12 @@ type StatusIncidentConversation struct {
 	// member's read cursor, or the member marked it unread. Always `false` for API keys.
 	Unread    bool      `json:"unread"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
+	// from a member or bot. Absent when nobody waits, and when the conversation is not
+	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// `sort=waiting` orders by it.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // StatusIncidentConversationPage defines model for StatusIncidentConversationPage.
@@ -26814,6 +26955,12 @@ type OAuthRequestId = uuid.UUID
 // PasskeyId defines model for PasskeyId.
 type PasskeyId = uuid.UUID
 
+// ProductInboxFilter defines model for ProductInboxFilter.
+type ProductInboxFilter = uuid.UUID
+
+// ProductInboxScope defines model for ProductInboxScope.
+type ProductInboxScope = uuid.UUID
+
 // PushDeviceId defines model for PushDeviceId.
 type PushDeviceId = uuid.UUID
 
@@ -28084,8 +28231,14 @@ type ListContactsParams struct {
 
 	// InboxId Only contacts with a conversation (any status, spam included) or an external id in this
 	// inbox. An inbox that does not exist, or that the caller cannot access, answers `404`.
-	InboxId *uuid.UUID              `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
-	Sort    *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope      `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+	Sort           *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -28253,6 +28406,11 @@ type ListContactVisitsParams struct {
 type ListConversationsParams struct {
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only conversations of this product: of this support inbox and of the mail inboxes that
+	// belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// ContactId Only this contact's conversations. A contact of another workspace answers `404`.
 	ContactId *uuid.UUID `form:"contact_id,omitempty" json:"contact_id,omitempty"`
 
@@ -28341,12 +28499,14 @@ type ListConversationsParams struct {
 
 	// Scheduled `mine` lists only the conversations holding a message the calling member scheduled, the
 	// Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-	// `sort=sla_due`). Member sessions only (`400 validation_failed` for API keys).
+	// `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
 	Scheduled *ListConversationsParamsScheduled `form:"scheduled,omitempty" json:"scheduled,omitempty"`
 
 	// Sort `last_activity` (the default): most recent activity first. `sla_due`: conversations
 	// with a running SLA target first, the earliest `sla.due_at` first (so breached ones
-	// lead), then the others by most recent activity. A cursor continues only the order it
+	// lead), then the others by most recent activity. `waiting`: conversations whose contact
+	// waits for a reply first, the earliest `waiting_since` first, then the others by most
+	// recent activity. A cursor continues only the order it
 	// came from (`400 validation_failed` otherwise).
 	Sort *ListConversationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
@@ -28412,6 +28572,11 @@ type GetConversationCountsParams struct {
 
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
+
+	// ProductInboxId Only conversations of this product: of this support inbox and of the mail inboxes that
+	// belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -29417,6 +29582,12 @@ type GetHomeParams struct {
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// Timezone IANA time zone that defines the days of the period.
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
 
@@ -29866,6 +30037,33 @@ type VerifyMyAddressParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListFeedParams defines parameters for ListFeed.
+type ListFeedParams struct {
+	// Unread Only unread items.
+	Unread *bool `form:"unread,omitempty" json:"unread,omitempty"`
+
+	// Event Only items of these events.
+	Event *[]FeedEvent `form:"event,omitempty" json:"event,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// MarkFeedReadParams defines parameters for MarkFeedRead.
+type MarkFeedReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMentionsParams defines parameters for ListMentions.
 type ListMentionsParams struct {
 	// Cursor The `next_cursor` of the previous page.
@@ -30295,6 +30493,12 @@ type GetReportParams struct {
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// ChannelKind Only conversations that started on a channel of this kind.
 	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
 
@@ -30340,6 +30544,12 @@ type ExportReportParams struct {
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
 	// ChannelKind Only conversations that started on a channel of this kind.
 	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
@@ -32163,6 +32373,9 @@ type AddMyAddressJSONRequestBody = MemberAddressCreate
 
 // VerifyMyAddressJSONRequestBody defines body for VerifyMyAddress for application/json ContentType.
 type VerifyMyAddressJSONRequestBody = MemberAddressVerify
+
+// MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
+type MarkFeedReadJSONRequestBody = FeedReadRequest
 
 // UpdateNotificationSettingsJSONRequestBody defines body for UpdateNotificationSettings for application/json ContentType.
 type UpdateNotificationSettingsJSONRequestBody = NotificationSettingsUpdate
@@ -40801,6 +41014,8 @@ type ClientInterface interface {
 	// With `sort=last_seen`, a contact who becomes active while you page moves above the pages
 	// already read and does not appear on the later ones; no contact appears twice.
 	// Each item carries `activity`, counted over the inboxes the caller can see.
+	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+	// belong to it; `inbox_id` stays one inbox.
 	//
 	// Scope: `contacts:read`.
 	//
@@ -41084,7 +41299,7 @@ type ClientInterface interface {
 
 	// ListConversations List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -41219,7 +41434,11 @@ type ClientInterface interface {
 	// `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-	// that purpose: the panel's Mail section sends `purpose=mail`.
+	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+	// the inboxes of that product.
+	//
+	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+	// spam left out; every other count is of open conversations.
 	//
 	// `starred` counts the open conversations the calling member starred (`0` for API keys),
 	// spam left out.
@@ -44136,7 +44355,12 @@ type ClientInterface interface {
 	//
 	// `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
 	// same number of days before that as the previous period. `inbox_id` narrows every block
-	// except `setup` to one inbox (`404` when the caller cannot see it).
+	// except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+	// narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+	// count the mail inboxes with the support inbox (which is the product's `products` entry),
+	// the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+	// counted with it with or without the filter, so a product's `products` entry is the same
+	// either way; mail inboxes of no product stay out of every number.
 	//
 	// - `period`: the period and the previous one.
 	// - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -44145,12 +44369,14 @@ type ClientInterface interface {
 	//   longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 	//   contact's last message has no reply from a member or bot after it; `since` is the
 	//   contact's first message after the last reply.
-	// - `activity` (every member): conversations started, first replies with their median time,
-	//   and ratings, for the period, the previous period and each day of the period, with the
-	//   conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
-	//   ratings.
-	// - `products` (every member): each inbox the member can see, by name, with its open
-	//   conversations and the conversations and ratings of the period.
+	// - `activity` (every member): conversations started and closed, first replies with their
+	//   median time, and ratings, for the period, the previous period and each day of the period,
+	//   with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
+	//   conversations, first replies and ratings.
+	// - `products` (every member): each support inbox the member can see, by name, with its open
+	//   and waiting conversations, since when the longest waits, and the conversations, ratings
+	//   and median first reply of the period, those of the mail inboxes that belong to it
+	//   included.
 	// - `team` (every member): open conversations per assignee in those inboxes; members with
 	//   none are left out. Names and presence are `GET /v1/members`.
 	// - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -44232,7 +44458,9 @@ type ClientInterface interface {
 	// DeleteInbox Delete an inbox
 	//
 	// Owners, admins and API keys. Deletes its channels, conversations,
-	// messages and attachments, and its Amazon SES tenant, when the server manages one.
+	// messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+	// inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+	// `inbox.updated` event.
 	//
 	// A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
 	// who delete it without reading it; API keys and other members get `404`. Audited as
@@ -44261,7 +44489,7 @@ type ClientInterface interface {
 	// inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 	//
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-	// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
 	// Scope: `inboxes:manage`.
@@ -44277,7 +44505,7 @@ type ClientInterface interface {
 	// inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 	//
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-	// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
 	// Scope: `inboxes:manage`.
@@ -45412,6 +45640,51 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddress(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListFeed Your notifications
+	//
+	// What happened that concerns the calling member, newest first, in conversations the member
+	// can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
+	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+	// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
+	// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+	// but an item is kept whatever the member's notification settings, availability or open
+	// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+	//
+	// An item is read once the member reads its conversation past it (`POST
+	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
+	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
+	// gets focus or a minute has passed. Member sessions only.
+	//
+	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
+	ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkFeedReadWithBody Mark notifications read
+	//
+	// Marks the calling member's notifications read: the ones in `ids`, those of one
+	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+	// Exactly one of the three. It changes the notifications only, not the conversations' read
+	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+	MarkFeedReadWithBody(ctx context.Context, params *MarkFeedReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkFeedRead Mark notifications read
+	//
+	// Marks the calling member's notifications read: the ones in `ids`, those of one
+	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+	// Exactly one of the three. It changes the notifications only, not the conversations' read
+	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+	MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListMentions Notes that mention you
 	//
 	// Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -45992,6 +46265,11 @@ type ClientInterface interface {
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
 	//
+	// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+	// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
+	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
 	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
@@ -46039,6 +46317,11 @@ type ClientInterface interface {
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
+	//
+	// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+	// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -46863,6 +47146,9 @@ type ClientInterface interface {
 	// the one it had when its period was last rolled up; periods rolled up before origins were
 	// kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
 	// as `support`.
+	//
+	// Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+	// together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
 	//
 	// Scope: `reports:read`.
 	//
@@ -55347,6 +55633,8 @@ func (c *Client) VerifyEmailChannel(ctx context.Context, channelId ChannelId, pa
 // With `sort=last_seen`, a contact who becomes active while you page moves above the pages
 // already read and does not appear on the later ones; no contact appears twice.
 // Each item carries `activity`, counted over the inboxes the caller can see.
+// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+// belong to it; `inbox_id` stays one inbox.
 //
 // Scope: `contacts:read`.
 //
@@ -55870,7 +56158,7 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 
 // ListConversations List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -56055,7 +56343,11 @@ func (c *Client) BulkUpdateConversations(ctx context.Context, params *BulkUpdate
 // `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-// that purpose: the panel's Mail section sends `purpose=mail`.
+// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+// the inboxes of that product.
+//
+// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+// spam left out; every other count is of open conversations.
 //
 // `starred` counts the open conversations the calling member starred (`0` for API keys),
 // spam left out.
@@ -60542,7 +60834,12 @@ func (c *Client) SearchHelpArticles(ctx context.Context, centerId HelpCenterId, 
 //
 // `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
 // same number of days before that as the previous period. `inbox_id` narrows every block
-// except `setup` to one inbox (`404` when the caller cannot see it).
+// except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+// narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+// count the mail inboxes with the support inbox (which is the product's `products` entry),
+// the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+// counted with it with or without the filter, so a product's `products` entry is the same
+// either way; mail inboxes of no product stay out of every number.
 //
 //   - `period`: the period and the previous one.
 //   - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -60551,12 +60848,14 @@ func (c *Client) SearchHelpArticles(ctx context.Context, centerId HelpCenterId, 
 //     longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 //     contact's last message has no reply from a member or bot after it; `since` is the
 //     contact's first message after the last reply.
-//   - `activity` (every member): conversations started, first replies with their median time,
-//     and ratings, for the period, the previous period and each day of the period, with the
-//     conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
-//     ratings.
-//   - `products` (every member): each inbox the member can see, by name, with its open
-//     conversations and the conversations and ratings of the period.
+//   - `activity` (every member): conversations started and closed, first replies with their
+//     median time, and ratings, for the period, the previous period and each day of the period,
+//     with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
+//     conversations, first replies and ratings.
+//   - `products` (every member): each support inbox the member can see, by name, with its open
+//     and waiting conversations, since when the longest waits, and the conversations, ratings
+//     and median first reply of the period, those of the mail inboxes that belong to it
+//     included.
 //   - `team` (every member): open conversations per assignee in those inboxes; members with
 //     none are left out. Names and presence are `GET /v1/members`.
 //   - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -60678,7 +60977,9 @@ func (c *Client) CreateInbox(ctx context.Context, params *CreateInboxParams, bod
 // DeleteInbox Delete an inbox
 //
 // Owners, admins and API keys. Deletes its channels, conversations,
-// messages and attachments, and its Amazon SES tenant, when the server manages one.
+// messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+// inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+// `inbox.updated` event.
 //
 // A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
 // who delete it without reading it; API keys and other members get `404`. Audited as
@@ -60727,7 +61028,7 @@ func (c *Client) GetInbox(ctx context.Context, inboxId InboxId, params *GetInbox
 // inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 //
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
 // Scope: `inboxes:manage`.
@@ -60753,7 +61054,7 @@ func (c *Client) UpdateInboxWithBody(ctx context.Context, inboxId InboxId, param
 // inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 //
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
 // Scope: `inboxes:manage`.
@@ -62708,6 +63009,81 @@ func (c *Client) VerifyMyAddress(ctx context.Context, memberAddressId MemberAddr
 	return c.Client.Do(req)
 }
 
+// ListFeed Your notifications
+//
+// What happened that concerns the calling member, newest first, in conversations the member
+// can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
+// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
+// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+// but an item is kept whatever the member's notification settings, availability or open
+// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+//
+// An item is read once the member reads its conversation past it (`POST
+// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
+// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
+// gets focus or a minute has passed. Member sessions only.
+//
+// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
+func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFeedRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkFeedReadWithBody Mark notifications read
+//
+// Marks the calling member's notifications read: the ones in `ids`, those of one
+// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+// Exactly one of the three. It changes the notifications only, not the conversations' read
+// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+func (c *Client) MarkFeedReadWithBody(ctx context.Context, params *MarkFeedReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkFeedReadRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkFeedRead Mark notifications read
+//
+// Marks the calling member's notifications read: the ones in `ids`, those of one
+// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+// Exactly one of the three. It changes the notifications only, not the conversations' read
+// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+func (c *Client) MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkFeedReadRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListMentions Notes that mention you
 //
 // Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -63758,6 +64134,11 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
 //
+// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
+//
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
 // `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
@@ -63815,6 +64196,11 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
+//
+// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -65049,6 +65435,9 @@ func (c *Client) GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEdi
 // the one it had when its period was last rolled up; periods rolled up before origins were
 // kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
 // as `support`.
+//
+// Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+// together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
 //
 // Scope: `reports:read`.
 //
@@ -79397,6 +79786,18 @@ func NewListContactsRequest(server string, params *ListContactsParams) (*http.Re
 
 		}
 
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sort != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -80667,6 +81068,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 
 		}
 
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ContactId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "contact_id", *params.ContactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -81207,6 +81620,18 @@ func NewGetConversationCountsRequest(server string, params *GetConversationCount
 		if params.Purpose != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "purpose", *params.Purpose, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -89096,6 +89521,18 @@ func NewGetHomeRequest(server string, params *GetHomeParams) (*http.Request, err
 
 		}
 
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Timezone != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -92882,6 +93319,177 @@ func NewVerifyMyAddressRequestWithBody(server string, memberAddressId MemberAddr
 	return req, nil
 }
 
+// NewListFeedRequest constructs an http.Request for the ListFeed method
+func NewListFeedRequest(server string, params *ListFeedParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/feed")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Unread != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unread", *params.Unread, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Event != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "event", *params.Event, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewMarkFeedReadRequest calls the generic MarkFeedRead builder with application/json body
+func NewMarkFeedReadRequest(server string, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarkFeedReadRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewMarkFeedReadRequestWithBody constructs an http.Request for the MarkFeedRead method, with any body, and a specified content type
+func NewMarkFeedReadRequestWithBody(server string, params *MarkFeedReadParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/feed/read")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListMentionsRequest constructs an http.Request for the ListMentions method
 func NewListMentionsRequest(server string, params *ListMentionsParams) (*http.Request, error) {
 	var err error
@@ -96615,6 +97223,18 @@ func NewGetReportRequest(server string, params *GetReportParams) (*http.Request,
 
 		}
 
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ChannelKind != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channel_kind", *params.ChannelKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -96799,6 +97419,18 @@ func NewExportReportRequest(server string, params *ExportReportParams) (*http.Re
 		if params.InboxId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", *params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -107253,6 +107885,8 @@ type ClientWithResponsesInterface interface {
 	// With `sort=last_seen`, a contact who becomes active while you page moves above the pages
 	// already read and does not appear on the later ones; no contact appears twice.
 	// Each item carries `activity`, counted over the inboxes the caller can see.
+	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+	// belong to it; `inbox_id` stays one inbox.
 	//
 	// Scope: `contacts:read`.
 	//
@@ -107564,7 +108198,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListConversationsWithResponse List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -107701,7 +108335,11 @@ type ClientWithResponsesInterface interface {
 	// `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-	// that purpose: the panel's Mail section sends `purpose=mail`.
+	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+	// the inboxes of that product.
+	//
+	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+	// spam left out; every other count is of open conversations.
 	//
 	// `starred` counts the open conversations the calling member starred (`0` for API keys),
 	// spam left out.
@@ -110752,7 +111390,12 @@ type ClientWithResponsesInterface interface {
 	//
 	// `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
 	// same number of days before that as the previous period. `inbox_id` narrows every block
-	// except `setup` to one inbox (`404` when the caller cannot see it).
+	// except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+	// narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+	// count the mail inboxes with the support inbox (which is the product's `products` entry),
+	// the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+	// counted with it with or without the filter, so a product's `products` entry is the same
+	// either way; mail inboxes of no product stay out of every number.
 	//
 	// - `period`: the period and the previous one.
 	// - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -110761,12 +111404,14 @@ type ClientWithResponsesInterface interface {
 	//   longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 	//   contact's last message has no reply from a member or bot after it; `since` is the
 	//   contact's first message after the last reply.
-	// - `activity` (every member): conversations started, first replies with their median time,
-	//   and ratings, for the period, the previous period and each day of the period, with the
-	//   conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
-	//   ratings.
-	// - `products` (every member): each inbox the member can see, by name, with its open
-	//   conversations and the conversations and ratings of the period.
+	// - `activity` (every member): conversations started and closed, first replies with their
+	//   median time, and ratings, for the period, the previous period and each day of the period,
+	//   with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
+	//   conversations, first replies and ratings.
+	// - `products` (every member): each support inbox the member can see, by name, with its open
+	//   and waiting conversations, since when the longest waits, and the conversations, ratings
+	//   and median first reply of the period, those of the mail inboxes that belong to it
+	//   included.
 	// - `team` (every member): open conversations per assignee in those inboxes; members with
 	//   none are left out. Names and presence are `GET /v1/members`.
 	// - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -110852,7 +111497,9 @@ type ClientWithResponsesInterface interface {
 	// DeleteInboxWithResponse Delete an inbox
 	//
 	// Owners, admins and API keys. Deletes its channels, conversations,
-	// messages and attachments, and its Amazon SES tenant, when the server manages one.
+	// messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+	// inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+	// `inbox.updated` event.
 	//
 	// A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
 	// who delete it without reading it; API keys and other members get `404`. Audited as
@@ -110885,7 +111532,7 @@ type ClientWithResponsesInterface interface {
 	// inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 	//
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-	// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
 	// Scope: `inboxes:manage`.
@@ -110901,7 +111548,7 @@ type ClientWithResponsesInterface interface {
 	// inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 	//
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-	// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
 	// Scope: `inboxes:manage`.
@@ -112108,6 +112755,53 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddressWithResponse(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyMyAddressResponse, error)
 
+	// ListFeedWithResponse Your notifications
+	//
+	// What happened that concerns the calling member, newest first, in conversations the member
+	// can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
+	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+	// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
+	// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+	// but an item is kept whatever the member's notification settings, availability or open
+	// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+	//
+	// An item is read once the member reads its conversation past it (`POST
+	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
+	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
+	// gets focus or a minute has passed. Member sessions only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
+	ListFeedWithResponse(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*ListFeedResponse, error)
+
+	// MarkFeedReadWithBodyWithResponse Mark notifications read
+	//
+	// Marks the calling member's notifications read: the ones in `ids`, those of one
+	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+	// Exactly one of the three. It changes the notifications only, not the conversations' read
+	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+	MarkFeedReadWithBodyWithResponse(ctx context.Context, params *MarkFeedReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error)
+
+	// MarkFeedReadWithResponse Mark notifications read
+	//
+	// Marks the calling member's notifications read: the ones in `ids`, those of one
+	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+	// Exactly one of the three. It changes the notifications only, not the conversations' read
+	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+	MarkFeedReadWithResponse(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error)
+
 	// ListMentionsWithResponse Notes that mention you
 	//
 	// Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -112742,6 +113436,11 @@ type ClientWithResponsesInterface interface {
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
 	//
+	// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+	// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
+	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
 	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
@@ -112789,6 +113488,11 @@ type ClientWithResponsesInterface interface {
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
+	//
+	// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+	// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -113655,6 +114359,9 @@ type ClientWithResponsesInterface interface {
 	// the one it had when its period was last rolled up; periods rolled up before origins were
 	// kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
 	// as `support`.
+	//
+	// Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+	// together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
 	//
 	// Scope: `reports:read`.
 	//
@@ -129503,6 +130210,8 @@ type GetConversationCountsResponse struct {
 	ApplicationproblemJSON401 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -129518,6 +130227,11 @@ func (r GetConversationCountsResponse) GetApplicationproblemJSON401() *Problem {
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
 func (r GetConversationCountsResponse) GetApplicationproblemJSON403() *Problem {
 	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetConversationCountsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
 }
 
 // GetBody returns the raw response body bytes
@@ -137475,6 +138189,8 @@ type CreateInboxResponse struct {
 	ApplicationproblemJSON401 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
 }
@@ -137497,6 +138213,11 @@ func (r CreateInboxResponse) GetApplicationproblemJSON401() *Problem {
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
 func (r CreateInboxResponse) GetApplicationproblemJSON403() *Problem {
 	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateInboxResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
@@ -141679,6 +142400,130 @@ func (r VerifyMyAddressResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r VerifyMyAddressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFeedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFeedResponse) GetJSON200() *FeedPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListFeedResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListFeedResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListFeedResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFeedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFeedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFeedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFeedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarkFeedReadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedRead
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarkFeedReadResponse) GetJSON200() *FeedRead {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r MarkFeedReadResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r MarkFeedReadResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r MarkFeedReadResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r MarkFeedReadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkFeedReadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkFeedReadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarkFeedReadResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -158508,6 +159353,8 @@ func (c *ClientWithResponses) VerifyEmailChannelWithResponse(ctx context.Context
 // With `sort=last_seen`, a contact who becomes active while you page moves above the pages
 // already read and does not appear on the later ones; no contact appears twice.
 // Each item carries `activity`, counted over the inboxes the caller can see.
+// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+// belong to it; `inbox_id` stays one inbox.
 //
 // Scope: `contacts:read`.
 //
@@ -158963,7 +159810,7 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 
 // ListConversationsWithResponse List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -159130,7 +159977,11 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithResponse(ctx context.Co
 // `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-// that purpose: the panel's Mail section sends `purpose=mail`.
+// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+// the inboxes of that product.
+//
+// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+// spam left out; every other count is of open conversations.
 //
 // `starred` counts the open conversations the calling member starred (`0` for API keys),
 // spam left out.
@@ -163123,7 +163974,12 @@ func (c *ClientWithResponses) SearchHelpArticlesWithResponse(ctx context.Context
 //
 // `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
 // same number of days before that as the previous period. `inbox_id` narrows every block
-// except `setup` to one inbox (`404` when the caller cannot see it).
+// except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+// narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+// count the mail inboxes with the support inbox (which is the product's `products` entry),
+// the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+// counted with it with or without the filter, so a product's `products` entry is the same
+// either way; mail inboxes of no product stay out of every number.
 //
 //   - `period`: the period and the previous one.
 //   - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -163132,12 +163988,14 @@ func (c *ClientWithResponses) SearchHelpArticlesWithResponse(ctx context.Context
 //     longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 //     contact's last message has no reply from a member or bot after it; `since` is the
 //     contact's first message after the last reply.
-//   - `activity` (every member): conversations started, first replies with their median time,
-//     and ratings, for the period, the previous period and each day of the period, with the
-//     conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
-//     ratings.
-//   - `products` (every member): each inbox the member can see, by name, with its open
-//     conversations and the conversations and ratings of the period.
+//   - `activity` (every member): conversations started and closed, first replies with their
+//     median time, and ratings, for the period, the previous period and each day of the period,
+//     with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
+//     conversations, first replies and ratings.
+//   - `products` (every member): each support inbox the member can see, by name, with its open
+//     and waiting conversations, since when the longest waits, and the conversations, ratings
+//     and median first reply of the period, those of the mail inboxes that belong to it
+//     included.
 //   - `team` (every member): open conversations per assignee in those inboxes; members with
 //     none are left out. Names and presence are `GET /v1/members`.
 //   - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -163247,7 +164105,9 @@ func (c *ClientWithResponses) CreateInboxWithResponse(ctx context.Context, param
 // DeleteInboxWithResponse Delete an inbox
 //
 // Owners, admins and API keys. Deletes its channels, conversations,
-// messages and attachments, and its Amazon SES tenant, when the server manages one.
+// messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+// inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+// `inbox.updated` event.
 //
 // A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
 // who delete it without reading it; API keys and other members get `404`. Audited as
@@ -163292,7 +164152,7 @@ func (c *ClientWithResponses) GetInboxWithResponse(ctx context.Context, inboxId 
 // inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 //
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
 // Scope: `inboxes:manage`.
@@ -163314,7 +164174,7 @@ func (c *ClientWithResponses) UpdateInboxWithBodyWithResponse(ctx context.Contex
 // inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 //
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-// for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
 // Scope: `inboxes:manage`.
@@ -165013,6 +165873,71 @@ func (c *ClientWithResponses) VerifyMyAddressWithResponse(ctx context.Context, m
 	return ParseVerifyMyAddressResponse(rsp)
 }
 
+// ListFeedWithResponse Your notifications
+//
+// What happened that concerns the calling member, newest first, in conversations the member
+// can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
+// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
+// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+// but an item is kept whatever the member's notification settings, availability or open
+// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+//
+// An item is read once the member reads its conversation past it (`POST
+// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
+// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
+// gets focus or a minute has passed. Member sessions only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
+func (c *ClientWithResponses) ListFeedWithResponse(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*ListFeedResponse, error) {
+	rsp, err := c.ListFeed(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFeedResponse(rsp)
+}
+
+// MarkFeedReadWithBodyWithResponse Mark notifications read
+//
+// Marks the calling member's notifications read: the ones in `ids`, those of one
+// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+// Exactly one of the three. It changes the notifications only, not the conversations' read
+// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+func (c *ClientWithResponses) MarkFeedReadWithBodyWithResponse(ctx context.Context, params *MarkFeedReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error) {
+	rsp, err := c.MarkFeedReadWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkFeedReadResponse(rsp)
+}
+
+// MarkFeedReadWithResponse Mark notifications read
+//
+// Marks the calling member's notifications read: the ones in `ids`, those of one
+// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+// Exactly one of the three. It changes the notifications only, not the conversations' read
+// cursors. Ids of items that are not the member's, or already read, are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
+func (c *ClientWithResponses) MarkFeedReadWithResponse(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error) {
+	rsp, err := c.MarkFeedRead(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkFeedReadResponse(rsp)
+}
+
 // ListMentionsWithResponse Notes that mention you
 //
 // Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -165929,6 +166854,11 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
 //
+// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
+//
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
 // `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
@@ -165982,6 +166912,11 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
+//
+// `macro_id` and `then` change the conversation in the same transaction as the send, under the
+// rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -167094,6 +168029,9 @@ func (c *ClientWithResponses) GetVapidPublicKeyWithResponse(ctx context.Context,
 // the one it had when its period was last rolled up; periods rolled up before origins were
 // kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
 // as `support`.
+//
+// Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+// together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
 //
 // Scope: `reports:read`.
 //
@@ -180885,6 +181823,13 @@ func ParseGetConversationCountsResponse(rsp *http.Response) (*GetConversationCou
 		}
 		response.ApplicationproblemJSON403 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	}
 
 	return response, nil
@@ -187191,6 +188136,13 @@ func ParseCreateInboxResponse(rsp *http.Response) (*CreateInboxResponse, error) 
 		}
 		response.ApplicationproblemJSON403 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -190482,6 +191434,100 @@ func ParseVerifyMyAddressResponse(rsp *http.Response) (*VerifyMyAddressResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFeedResponse parses an HTTP response from a ListFeedWithResponse call
+func ParseListFeedResponse(rsp *http.Response) (*ListFeedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFeedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarkFeedReadResponse parses an HTTP response from a MarkFeedReadWithResponse call
+func ParseMarkFeedReadResponse(rsp *http.Response) (*MarkFeedReadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkFeedReadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedRead
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 

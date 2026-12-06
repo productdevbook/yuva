@@ -1653,6 +1653,89 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/me/feed:
+    get:
+      operationId: listFeed
+      summary: Your notifications
+      description: |
+        What happened that concerns the calling member, newest first, in conversations the member
+        can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+        that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
+        SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+        theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
+        (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+        but an item is kept whatever the member's notification settings, availability or open
+        panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+
+        An item is read once the member reads its conversation past it (`POST
+        /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
+        Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
+        gets focus or a minute has passed. Member sessions only.
+      tags: [notifications]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: unread
+          in: query
+          description: Only unread items.
+          schema:
+            type: boolean
+        - name: event
+          in: query
+          description: Only items of these events.
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/FeedEvent"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of notifications.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/me/feed/read:
+    post:
+      operationId: markFeedRead
+      summary: Mark notifications read
+      description: |
+        Marks the calling member's notifications read: the ones in `ids`, those of one
+        conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
+        Exactly one of the three. It changes the notifications only, not the conversations' read
+        cursors. Ids of items that are not the member's, or already read, are ignored. Member
+        sessions only.
+      tags: [notifications]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedReadRequest"
+      responses:
+        "200":
+          description: How many were marked.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedRead"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
   /v1/account:
     get:
       operationId: getReaderAccount
@@ -2822,6 +2905,8 @@ paths:
           $ref: "#/components/responses/Problem"
         "403":
           $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
   /v1/inboxes/{inboxId}:
@@ -2859,7 +2944,7 @@ paths:
         inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
 
         A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-        for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+        for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
         and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 
         Scope: `inboxes:manage`.
@@ -2895,7 +2980,9 @@ paths:
       summary: Delete an inbox
       description: |
         Owners, admins and API keys. Deletes its channels, conversations,
-        messages and attachments, and its Amazon SES tenant, when the server manages one.
+        messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+        inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+        `inbox.updated` event.
 
         A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
         who delete it without reading it; API keys and other members get `404`. Audited as
@@ -4253,6 +4340,8 @@ paths:
         With `sort=last_seen`, a contact who becomes active while you page moves above the pages
         already read and does not appear on the later ones; no contact appears twice.
         Each item carries `activity`, counted over the inboxes the caller can see.
+        `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+        belong to it; `inbox_id` stays one inbox.
 
         Scope: `contacts:read`.
       tags: [contacts]
@@ -4280,6 +4369,7 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: "#/components/parameters/ProductInboxScope"
         - name: sort
           in: query
           schema:
@@ -4888,7 +4978,7 @@ paths:
       operationId: listConversations
       summary: List conversations
       description: |
-        Most recent activity (message or note) first, or by SLA due time (`sort`), in the inboxes the caller can see. `q` is a
+        Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
         full-text search over the subject, the messages and notes, and the contact; a negated term
         (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
         Conversations in the trash are listed only with `trashed=true`.
@@ -4927,6 +5017,7 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: "#/components/parameters/ProductInboxFilter"
         - name: contact_id
           in: query
           description: Only this contact's conversations. A contact of another workspace answers `404`.
@@ -5082,7 +5173,7 @@ paths:
           description: |
             `mine` lists only the conversations holding a message the calling member scheduled, the
             Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-            `sort=sla_due`). Member sessions only (`400 validation_failed` for API keys).
+            `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
           schema:
             type: string
             enum: [mine]
@@ -5092,13 +5183,15 @@ paths:
           description: |
             `last_activity` (the default): most recent activity first. `sla_due`: conversations
             with a running SLA target first, the earliest `sla.due_at` first (so breached ones
-            lead), then the others by most recent activity. A cursor continues only the order it
+            lead), then the others by most recent activity. `waiting`: conversations whose contact
+            waits for a reply first, the earliest `waiting_since` first, then the others by most
+            recent activity. A cursor continues only the order it
             came from (`400 validation_failed` otherwise).
           schema:
             type: string
-            enum: [last_activity, sla_due]
+            enum: [last_activity, sla_due, waiting]
             default: last_activity
-            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue]
+            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue, ListConversationsSortWaiting]
         - name: sla_state
           in: query
           description: |
@@ -5319,7 +5412,11 @@ paths:
         `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
         the panel's Conversations view sends `kind=conversation`, its Feedback section
         `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-        that purpose: the panel's Mail section sends `purpose=mail`.
+        that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+        the inboxes of that product.
+
+        `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+        spam left out; every other count is of open conversations.
 
         `starred` counts the open conversations the calling member starred (`0` for API keys),
         spam left out.
@@ -5336,6 +5433,7 @@ paths:
         - $ref: "#/components/parameters/WorkspaceHeader"
         - $ref: "#/components/parameters/ConversationKinds"
         - $ref: "#/components/parameters/InboxPurposeFilter"
+        - $ref: "#/components/parameters/ProductInboxFilter"
       responses:
         "200":
           description: The counts.
@@ -5346,6 +5444,8 @@ paths:
         "401":
           $ref: "#/components/responses/Problem"
         "403":
+          $ref: "#/components/responses/Problem"
+        "404":
           $ref: "#/components/responses/Problem"
   /v1/home:
     get:
@@ -5360,7 +5460,12 @@ paths:
 
         `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
         same number of days before that as the previous period. `inbox_id` narrows every block
-        except `setup` to one inbox (`404` when the caller cannot see it).
+        except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+        narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+        count the mail inboxes with the support inbox (which is the product's `products` entry),
+        the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+        counted with it with or without the filter, so a product's `products` entry is the same
+        either way; mail inboxes of no product stay out of every number.
 
         - `period`: the period and the previous one.
         - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -5369,12 +5474,14 @@ paths:
           longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
           contact's last message has no reply from a member or bot after it; `since` is the
           contact's first message after the last reply.
-        - `activity` (every member): conversations started, first replies with their median time,
-          and ratings, for the period, the previous period and each day of the period, with the
-          conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
-          ratings.
-        - `products` (every member): each inbox the member can see, by name, with its open
-          conversations and the conversations and ratings of the period.
+        - `activity` (every member): conversations started and closed, first replies with their
+          median time, and ratings, for the period, the previous period and each day of the period,
+          with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
+          conversations, first replies and ratings.
+        - `products` (every member): each support inbox the member can see, by name, with its open
+          and waiting conversations, since when the longest waits, and the conversations, ratings
+          and median first reply of the period, those of the mail inboxes that belong to it
+          included.
         - `team` (every member): open conversations per assignee in those inboxes; members with
           none are left out. Names and presence are `GET /v1/members`.
         - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -5411,6 +5518,7 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: "#/components/parameters/ProductInboxScope"
         - name: timezone
           in: query
           description: IANA time zone that defines the days of the period.
@@ -5596,6 +5704,9 @@ paths:
         kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
         as `support`.
 
+        Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+        together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
+
         Scope: `reports:read`.
       tags: [reports]
       parameters:
@@ -5607,6 +5718,7 @@ paths:
         - $ref: "#/components/parameters/ReportMetrics"
         - $ref: "#/components/parameters/ReportGroupBy"
         - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ReportChannelKind"
         - $ref: "#/components/parameters/ReportLabelId"
         - $ref: "#/components/parameters/ReportTeamId"
@@ -5657,6 +5769,7 @@ paths:
         - $ref: "#/components/parameters/ReportMetrics"
         - $ref: "#/components/parameters/ReportGroupBy"
         - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ReportChannelKind"
         - $ref: "#/components/parameters/ReportLabelId"
         - $ref: "#/components/parameters/ReportTeamId"
@@ -7049,6 +7162,11 @@ paths:
         Members always may, their own drafts and those written with an API key (another member's
         draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
         workspace's `bots_may_send` (`403 bot_sending_disabled`).
+
+        `macro_id` and `then` change the conversation in the same transaction as the send, under the
+        rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+        is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+        and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 
         `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
         sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -22182,6 +22300,27 @@ components:
       description: Only conversations of inboxes with this `purpose`; without it, every inbox.
       schema:
         $ref: "#/components/schemas/InboxPurpose"
+    ProductInboxFilter:
+      name: product_inbox_id
+      in: query
+      description: |
+        Only conversations of this product: of this support inbox and of the mail inboxes that
+        belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+        whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+      schema:
+        type: string
+        format: uuid
+    ProductInboxScope:
+      name: product_inbox_id
+      in: query
+      description: |
+        Only this product: this support inbox and the mail inboxes that belong to it
+        (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+        counted like the support inbox. An id none of whose inboxes the caller can see answers
+        `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+      schema:
+        type: string
+        format: uuid
     ConversationKinds:
       name: kind
       in: query
@@ -24124,7 +24263,7 @@ components:
           maxLength: 500
     Inbox:
       type: object
-      required: [id, name, slug, purpose, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
+      required: [id, name, slug, purpose, product_inbox_id, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
       properties:
         id:
           type: string
@@ -24135,6 +24274,15 @@ components:
           $ref: "#/components/schemas/Slug"
         purpose:
           $ref: "#/components/schemas/InboxPurpose"
+        product_inbox_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The support inbox whose product this `mail` inbox belongs to; `null` for a support inbox
+            and for a mail inbox of no product. It only groups the two (`product_inbox_id` on
+            `GET /v1/conversations`) and gives nobody access: who sees a mailbox is decided per
+            inbox, so it may name an inbox the caller cannot see. Cleared when the support inbox is
+            deleted.
         owner_member_id:
           type: [string, "null"]
           format: uuid
@@ -24343,7 +24491,13 @@ components:
           type: string
           format: uuid
           description: Makes the inbox this member's personal mailbox (see `POST /v1/inboxes`).
-
+        product_inbox_id:
+          type: string
+          format: uuid
+          description: |
+            The support inbox whose product the mail inbox belongs to. Owners, admins and API keys;
+            an inbox the caller cannot see answers `404`, a `mail` one, or one given for a `support`
+            inbox, `409 purpose_mismatch`.
         branding:
           $ref: "#/components/schemas/InboxBranding"
         default_locale:
@@ -24387,8 +24541,15 @@ components:
             channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
             left by a deleted channel), a help center, status page, roadmap board or What's new, or
             is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
-            off` in the same request). Teams granted the inbox do not block it. Conversations of
+            off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
+            mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
             the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
+        product_inbox_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The support inbox whose product the mail inbox belongs to; `null` clears it. Rules as on
+            creation. An agent who owns a personal mailbox gets `403 forbidden`.
         branding:
           $ref: "#/components/schemas/InboxBranding"
         default_locale:
@@ -26693,6 +26854,14 @@ components:
               type: string
               format: date-time
               description: When the calling member pinned it; absent when they did not, and for API keys.
+            waiting_since:
+              type: string
+              format: date-time
+              description: |
+                Since when the contact waits for a reply: their first message after the last reply
+                from a member or bot. Absent when nobody waits, and when the conversation is not
+                open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+                `sort=waiting` orders by it.
             scheduled_at:
               type: string
               format: date-time
@@ -26768,6 +26937,77 @@ components:
           type: integer
           format: int64
           description: Unseen mentions over all pages.
+    FeedEvent:
+      type: string
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded]
+    FeedItem:
+      type: object
+      required: [id, event, conversation, created_at, read]
+      properties:
+        id:
+          type: string
+          format: uuid
+        event:
+          $ref: "#/components/schemas/FeedEvent"
+        conversation:
+          $ref: "#/components/schemas/ConversationSummary"
+        message_id:
+          type: string
+          format: uuid
+          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+        actor:
+          type: string
+          description: Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+        text:
+          type: string
+          description: For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+        created_at:
+          type: string
+          format: date-time
+        read:
+          type: boolean
+    FeedPage:
+      type: object
+      required: [items, unread]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeedItem"
+        next_cursor:
+          type: string
+          description: Absent on the last page.
+        unread:
+          type: integer
+          format: int64
+          description: Unread items over all pages.
+    FeedReadRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+            format: uuid
+        conversation_id:
+          type: string
+          format: uuid
+        all:
+          type: boolean
+    FeedRead:
+      type: object
+      required: [marked, unread]
+      properties:
+        marked:
+          type: integer
+          format: int64
+          description: Items that were unread and are marked now.
+        unread:
+          type: integer
+          format: int64
+          description: Unread items left over all pages.
     MentionsSeen:
       type: object
       required: [marked, unseen]
@@ -27064,15 +27304,15 @@ components:
           format: int64
     ConversationCounts:
       type: object
-      description: Open conversations in the inboxes the caller can see.
-      required: [all, mine, unassigned, spam, inboxes, labels, assignees, feedback, feedback_categories, teams, mine_teams, starred, trash, outbound, outbound_inboxes, unassigned_inboxes]
+      description: Open conversations in the inboxes the caller can see, and how many are pending and snoozed.
+      required: [all, pending, snoozed, mine, unassigned, spam, inboxes, labels, assignees, feedback, feedback_categories, teams, mine_teams, starred, trash, outbound, outbound_inboxes, unassigned_inboxes]
       properties:
         trash:
           type: integer
           format: int64
           description: |
             Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-            `kind` or `purpose`: the number `POST /v1/conversations/trash/empty` takes as
+            `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
             `confirm_count`. `0` for callers who see no trash.
         feedback:
           type: integer
@@ -27086,6 +27326,14 @@ components:
         all:
           type: integer
           format: int64
+        pending:
+          type: integer
+          format: int64
+          description: Conversations with status `pending`, spam left out.
+        snoozed:
+          type: integer
+          format: int64
+          description: Conversations with status `snoozed`, spam left out.
         spam:
           type: integer
           format: int64
@@ -27339,12 +27587,16 @@ components:
           description: The contact's first address, when it has one.
     HomeActivityTotals:
       type: object
-      required: [conversations, first_replies, good, bad]
+      required: [conversations, closed, first_replies, good, bad]
       properties:
         conversations:
           type: integer
           format: int64
           description: Conversations started, spam left out.
+        closed:
+          type: integer
+          format: int64
+          description: Times a conversation was closed, by anyone.
         first_replies:
           type: integer
           format: int64
@@ -27361,12 +27613,16 @@ components:
           format: int64
     HomeActivity:
       type: object
-      required: [conversations, first_replies, good, bad, previous, days]
+      required: [conversations, closed, first_replies, good, bad, previous, days]
       properties:
         conversations:
           type: integer
           format: int64
           description: Conversations started in the period, spam left out.
+        closed:
+          type: integer
+          format: int64
+          description: Times a conversation was closed, by anyone.
         first_replies:
           type: integer
           format: int64
@@ -27388,7 +27644,7 @@ components:
             $ref: "#/components/schemas/HomeActivityDay"
     HomeActivityDay:
       type: object
-      required: [day, conversations, first_replies, good, bad, inboxes]
+      required: [day, conversations, closed, first_replies, good, bad, inboxes]
       properties:
         day:
           type: string
@@ -27396,6 +27652,10 @@ components:
         conversations:
           type: integer
           format: int64
+        closed:
+          type: integer
+          format: int64
+          description: Times a conversation was closed, by anyone.
         first_replies:
           type: integer
           format: int64
@@ -27425,7 +27685,7 @@ components:
           format: int64
     HomeProduct:
       type: object
-      required: [inbox_id, open, conversations, good, bad]
+      required: [inbox_id, open, waiting, conversations, good, bad]
       properties:
         inbox_id:
           type: string
@@ -27434,6 +27694,18 @@ components:
           type: integer
           format: int64
           description: Open conversations, spam left out.
+        waiting:
+          type: integer
+          format: int64
+          description: Open conversations whose contact waits for a reply.
+        waiting_since:
+          type: string
+          format: date-time
+          description: Since when the one that has waited longest waits; absent when none waits.
+        median_first_reply_seconds:
+          type: integer
+          format: int64
+          description: Median time to the first replies of the period; absent without first replies.
         conversations:
           type: integer
           format: int64
@@ -28332,7 +28604,7 @@ components:
           description: Whether their files were included.
     MessageSend:
       type: object
-      description: Recipients of a draft's e-mail; see `createMessage`.
+      description: Recipients of a draft's e-mail and what happens to its conversation; see `createMessage`.
       properties:
         cc:
           type: array
@@ -28363,6 +28635,13 @@ components:
             Member sessions only: schedule the draft instead of sending it now, at least 1 minute
             and at most 366 days ahead (`400 invalid_send_at`); `cc`, `bcc` and `from_address` are
             kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
+        macro_id:
+          type: string
+          format: uuid
+          description: A macro whose actions are applied with the send; see `sendMessage`.
+        then:
+          $ref: "#/components/schemas/ConversationUpdate"
+          description: Changes to the conversation applied with the send; see `sendMessage`.
     ComposeMail:
       type: object
       required: [inbox_id, to, subject]

@@ -100,6 +100,10 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 			return rq, err
 		}
 	}
+	productInboxes, err := productInboxIDs(ctx, s.st.Queries, p, prm.ProductInboxId)
+	if err != nil {
+		return rq, err
+	}
 	if prm.LabelId != nil {
 		if _, err := s.st.GetLabel(ctx, store.GetLabelParams{WorkspaceID: p.workspaceID, ID: *prm.LabelId}); store.IsNotFound(err) {
 			return rq, errLabelGone
@@ -137,7 +141,7 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 	rq.arg = store.ReportRowsParams{
 		Grain: string(rq.grain), Timezone: rq.tz, GroupBy: group, WorkspaceID: p.workspaceID,
 		ByLabel: group == string(oas.ReportGroupByLabel) || prm.LabelId != nil, Metrics: stored,
-		LabelID: prm.LabelId, InboxID: prm.InboxId, TeamID: prm.TeamId, MemberID: prm.MemberId,
+		LabelID: prm.LabelId, InboxID: prm.InboxId, InboxIds: productInboxes, TeamID: prm.TeamId, MemberID: prm.MemberId,
 		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), Since: rq.since, Until: rq.until, Built: rq.since,
 	}
 	if prm.ChannelKind != nil {

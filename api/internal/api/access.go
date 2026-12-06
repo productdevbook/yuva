@@ -311,16 +311,21 @@ func encodeCursor(t time.Time, id uuid.UUID) string {
 	return base64.RawURLEncoding.EncodeToString([]byte(strconv.FormatInt(t.UnixMicro(), 10) + "." + id.String()))
 }
 
-// encodeSLACursor continues sort=sla_due: the due time ("-" when none), then the activity and id.
-func encodeSLACursor(due *time.Time, t time.Time, id uuid.UUID) string {
+const (
+	slaCursor     = "s"
+	waitingCursor = "w"
+)
+
+// encodeDueCursor continues sort=sla_due and sort=waiting: the order's time ("-" when none), then the activity and id.
+func encodeDueCursor(order string, due *time.Time, t time.Time, id uuid.UUID) string {
 	d := "-"
 	if due != nil {
 		d = strconv.FormatInt(due.UnixMicro(), 10)
 	}
-	return base64.RawURLEncoding.EncodeToString([]byte("s." + d + "." + strconv.FormatInt(t.UnixMicro(), 10) + "." + id.String()))
+	return base64.RawURLEncoding.EncodeToString([]byte(order + "." + d + "." + strconv.FormatInt(t.UnixMicro(), 10) + "." + id.String()))
 }
 
-func decodeSLACursor(s *string) (*time.Time, *time.Time, *uuid.UUID, error) {
+func decodeDueCursor(order string, s *string) (*time.Time, *time.Time, *uuid.UUID, error) {
 	if s == nil || *s == "" {
 		return nil, nil, nil, nil
 	}
@@ -329,7 +334,7 @@ func decodeSLACursor(s *string) (*time.Time, *time.Time, *uuid.UUID, error) {
 		return nil, nil, nil, errInvalidCursor
 	}
 	parts := strings.SplitN(string(raw), ".", 4)
-	if len(parts) != 4 || parts[0] != "s" {
+	if len(parts) != 4 || parts[0] != order {
 		return nil, nil, nil, errInvalidCursor
 	}
 	var due *time.Time

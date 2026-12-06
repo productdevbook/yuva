@@ -1,11 +1,11 @@
 -- name: CreateInbox :one
 INSERT INTO inboxes (id, workspace_id, name, slug, purpose, branding, default_locale, timezone, mode,
                      expected_reply_minutes, business_hours, identity_secret, ask_for_rating, rating_since,
-                     assignment_mode, assignment_cap, owner_member_id, personal, created_at, updated_at)
+                     assignment_mode, assignment_cap, owner_member_id, personal, product_inbox_id, created_at, updated_at)
 VALUES (@id, @workspace_id, @name, @slug, @purpose, @branding, @default_locale, @timezone, @mode,
         @expected_reply_minutes, @business_hours, @identity_secret, coalesce(sqlc.narg(ask_for_rating)::bool, false),
         CASE WHEN sqlc.narg(ask_for_rating)::bool THEN @now::timestamptz END, @assignment_mode, @assignment_cap,
-        sqlc.narg(owner_member_id), sqlc.narg(owner_member_id)::uuid IS NOT NULL, @now, @now)
+        sqlc.narg(owner_member_id), sqlc.narg(owner_member_id)::uuid IS NOT NULL, sqlc.narg(product_inbox_id), @now, @now)
 RETURNING *;
 
 -- name: GetInbox :one
@@ -25,11 +25,24 @@ WHERE i.workspace_id = @workspace_id
       WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = @viewer_id))
 ORDER BY i.name, i.id;
 
+-- name: ListProductInboxIDs :many
+SELECT i.id FROM inboxes i
+WHERE i.workspace_id = @workspace_id AND (i.id = @product_inbox_id OR i.product_inbox_id = @product_inbox_id)
+  AND ((@all_inboxes::bool AND NOT i.personal) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = @viewer_id))
+ORDER BY i.id;
+
+-- name: UnlinkProductInboxes :many
+UPDATE inboxes SET product_inbox_id = NULL, updated_at = @now
+WHERE workspace_id = @workspace_id AND product_inbox_id = @product_inbox_id::uuid
+RETURNING *;
+
 -- name: UpdateInbox :one
 UPDATE inboxes SET name = @name, slug = @slug, purpose = @purpose, branding = @branding, default_locale = @default_locale,
     timezone = @timezone, mode = @mode, expected_reply_minutes = @expected_reply_minutes,
     business_hours = @business_hours, ask_for_rating = @ask_for_rating,
-    assignment_mode = @assignment_mode, assignment_cap = @assignment_cap,
+    assignment_mode = @assignment_mode, assignment_cap = @assignment_cap, product_inbox_id = sqlc.narg(product_inbox_id),
     rating_since = CASE WHEN NOT @ask_for_rating::bool THEN NULL WHEN ask_for_rating THEN rating_since ELSE @now::timestamptz END,
     updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
@@ -205,7 +218,8 @@ SELECT
     EXISTS (SELECT 1 FROM status_pages sp WHERE sp.workspace_id = @workspace_id AND sp.inbox_id = @inbox_id)::bool AS status_page,
     EXISTS (SELECT 1 FROM roadmap_boards rb WHERE rb.workspace_id = @workspace_id AND rb.inbox_id = @inbox_id)::bool AS roadmap_board,
     EXISTS (SELECT 1 FROM changelogs cl WHERE cl.workspace_id = @workspace_id AND cl.inbox_id = @inbox_id)::bool AS whats_new,
-    EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = @workspace_id AND @inbox_id::uuid = ANY (p.inbox_ids))::bool AS sla_policy;
+    EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = @workspace_id AND @inbox_id::uuid = ANY (p.inbox_ids))::bool AS sla_policy,
+    EXISTS (SELECT 1 FROM inboxes m WHERE m.workspace_id = @workspace_id AND m.product_inbox_id = @inbox_id)::bool AS product_mail;
 
 -- name: ListInboxSLAConversations :many
 SELECT s.conversation_id FROM conversation_sla s

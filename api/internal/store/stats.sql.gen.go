@@ -12,6 +12,80 @@ import (
 	"uuid"
 )
 
+const homeFirstReplies = `-- name: HomeFirstReplies :many
+SELECT ac.inbox_id, a.asked_at::timestamptz AS asked_at, min(o.created_at)::timestamptz AS replied_at
+FROM (
+    SELECT i.conversation_id, min(i.created_at) AS asked_at
+    FROM messages i
+    WHERE i.workspace_id = $1 AND i.kind = 'message' AND i.direction = 'in' AND i.imported_at IS NULL
+      AND i.conversation_id IN (
+          SELECT m.conversation_id
+          FROM messages m
+          JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+          WHERE m.workspace_id = $1 AND m.created_at >= $2 AND m.created_at <= $3
+            AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND m.imported_at IS NULL
+            AND (m.author_type = 'member' OR m.sent_by_member_id IS NOT NULL)
+            AND ($4::uuid IS NULL OR c.inbox_id = $4::uuid) AND c.trashed_at IS NULL
+            AND ($5::uuid[] IS NULL OR c.inbox_id = ANY($5::uuid[]))
+            AND ($5::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+            AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+                SELECT 1 FROM inbox_viewers iv
+                WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid)))
+    GROUP BY i.conversation_id
+) a
+JOIN conversations ac ON ac.workspace_id = $1 AND ac.id = a.conversation_id
+JOIN messages o ON o.workspace_id = $1 AND o.conversation_id = a.conversation_id
+    AND o.kind = 'message' AND o.direction = 'out' AND NOT o.draft AND o.imported_at IS NULL
+    AND (o.author_type = 'member' OR o.sent_by_member_id IS NOT NULL)
+    AND o.created_at > a.asked_at
+GROUP BY a.conversation_id, ac.inbox_id, a.asked_at
+HAVING min(o.created_at) >= $2 AND min(o.created_at) <= $3
+`
+
+type HomeFirstRepliesParams struct {
+	WorkspaceID uuid.UUID
+	Since       time.Time
+	Until       time.Time
+	InboxID     *uuid.UUID
+	InboxIds    []uuid.UUID
+	AllInboxes  bool
+	ViewerID    uuid.UUID
+}
+
+type HomeFirstRepliesRow struct {
+	InboxID   uuid.UUID
+	AskedAt   time.Time
+	RepliedAt time.Time
+}
+
+func (q *Queries) HomeFirstReplies(ctx context.Context, arg HomeFirstRepliesParams) ([]HomeFirstRepliesRow, error) {
+	rows, err := q.db.Query(ctx, homeFirstReplies,
+		arg.WorkspaceID,
+		arg.Since,
+		arg.Until,
+		arg.InboxID,
+		arg.InboxIds,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []HomeFirstRepliesRow
+	for rows.Next() {
+		var i HomeFirstRepliesRow
+		if err := rows.Scan(&i.InboxID, &i.AskedAt, &i.RepliedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const statsClosed = `-- name: StatsClosed :many
 SELECT m.author_member_id, count(*) AS n
 FROM messages m

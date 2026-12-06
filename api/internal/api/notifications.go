@@ -459,6 +459,17 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			return err
 		}
 	}
+	if fe, ok := feedEventOf[ev]; ok {
+		var to []uuid.UUID
+		for _, r := range candidates {
+			if containsID(only, r.ID) && (m.AuthorMemberID == nil || *m.AuthorMemberID != r.ID) {
+				to = append(to, r.ID)
+			}
+		}
+		if err := recordFeed(ctx, s.st.Queries, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt); err != nil {
+			return err
+		}
+	}
 	mine := ev == oas.MessageInMyConversation || ev == oas.AssignedToMe || ev == oas.Mentioned || ev == oas.ForwardAnswer
 	grouped := c.BroadcastID != nil && (ev == oas.NewLiveConversation || ev == oas.NewAsyncConversation)
 	now := s.now()

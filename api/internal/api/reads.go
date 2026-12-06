@@ -68,6 +68,10 @@ func (s *Server) moveReadCursor(ctx context.Context, q *store.Queries, events *e
 		return out, err
 	}
 	out.LastReadMessageId = &read.LastReadMessageID
+	now := s.now()
+	if err := q.MarkFeedReadUpTo(ctx, store.MarkFeedReadUpToParams{Now: &now, WorkspaceID: workspaceID, MemberID: memberID, ConversationID: c.ID, UpTo: read.LastReadAt}); err != nil {
+		return out, err
+	}
 	cleared, err := q.ClearMarkedUnread(ctx, store.ClearMarkedUnreadParams{WorkspaceID: workspaceID, MemberID: memberID, ConversationID: c.ID})
 	if err != nil {
 		return out, err

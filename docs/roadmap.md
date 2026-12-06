@@ -796,6 +796,34 @@ no page defines its own header, list row, property row or back bar; on a 390px p
 one column with the tab bar, two-pane pages go list → detail and back, and nothing scrolls
 sideways; light and dark both pass.
 
+## M44 — One inbox
+
+Status: built, not released. Spec `docs/specs/one-inbox.md`; it replaces the structure of M41 to M43.
+
+- **M44.1 Inbox:** chat, support mail, team mail and feedback in one list at `/inbox`; views follow
+  whose turn it is and live in the address.
+- **M44.2 Conversation:** one view for every kind; the separate chat and mail screens are removed.
+- **M44.3 Places:** Inbox, People, Campaigns, Public pages and Insights; the product chosen in the
+  sidebar scopes all of them.
+- **M44.4 API:** a mail inbox can belong to a product (`product_inbox_id`); counts for every view;
+  a stored draft is sent together with what happens next.
+- **M44.5 Settings:** six pages instead of 22.
+
+Accept: §7 of the spec.
+
+## M45 — New panel
+
+Status: in progress. Spec `docs/specs/new-panel.md`; the panel in `panel/` replaces `web/` when M45.6 is done.
+
+- **M45.1** to **M45.5**: the steps of §6 of the spec.
+- **M45.6** All languages, notifications and the installed app; the server then ships `panel/`.
+- **Notification feed:** `GET /v1/me/feed` and `POST /v1/me/feed/read` (`member_feed`, migration
+  00150); the header bell shows the unread count and leads to `/notifications`.
+
+Accept: §6 of the spec; the feed lists assignments, mentions, forward answers, SLA misses, failed
+scheduled sends and filter forwards, without the caller's own actions, and reading the conversation
+reads its items.
+
 ## Later
 
 - M10, native apps for members (#18, #19): not scheduled; not part of 0.1.0.

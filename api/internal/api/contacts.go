@@ -389,13 +389,17 @@ func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestOb
 			return nil, err
 		}
 	}
+	productInboxes, err := productInboxIDs(ctx, s.st.Queries, p, prm.ProductInboxId)
+	if err != nil {
+		return nil, err
+	}
 	var viewer *uuid.UUID
 	if !p.seesAllInboxes() {
 		id := p.viewerID()
 		viewer = &id
 	}
 	arg := store.ListContactsParams{
-		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: q, Prefix: prefixQuery(q), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen, InboxID: prm.InboxId,
+		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: q, Prefix: prefixQuery(q), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen, InboxID: prm.InboxId, InboxIds: productInboxes,
 		PersonalViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	}
 	var (

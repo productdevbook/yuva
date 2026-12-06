@@ -15,12 +15,12 @@ import (
 const createInbox = `-- name: CreateInbox :one
 INSERT INTO inboxes (id, workspace_id, name, slug, purpose, branding, default_locale, timezone, mode,
                      expected_reply_minutes, business_hours, identity_secret, ask_for_rating, rating_since,
-                     assignment_mode, assignment_cap, owner_member_id, personal, created_at, updated_at)
+                     assignment_mode, assignment_cap, owner_member_id, personal, product_inbox_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
         $10, $11, $12, coalesce($13::bool, false),
         CASE WHEN $13::bool THEN $14::timestamptz END, $15, $16,
-        $17, $17::uuid IS NOT NULL, $14, $14)
-RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal
+        $17, $17::uuid IS NOT NULL, $18, $14, $14)
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
 `
 
 type CreateInboxParams struct {
@@ -41,6 +41,7 @@ type CreateInboxParams struct {
 	AssignmentMode       string
 	AssignmentCap        *int32
 	OwnerMemberID        *uuid.UUID
+	ProductInboxID       *uuid.UUID
 }
 
 func (q *Queries) CreateInbox(ctx context.Context, arg CreateInboxParams) (Inbox, error) {
@@ -62,6 +63,7 @@ func (q *Queries) CreateInbox(ctx context.Context, arg CreateInboxParams) (Inbox
 		arg.AssignmentMode,
 		arg.AssignmentCap,
 		arg.OwnerMemberID,
+		arg.ProductInboxID,
 	)
 	var i Inbox
 	err := row.Scan(
@@ -92,6 +94,7 @@ func (q *Queries) CreateInbox(ctx context.Context, arg CreateInboxParams) (Inbox
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -162,7 +165,7 @@ func (q *Queries) DeleteMailboxDelegate(ctx context.Context, arg DeleteMailboxDe
 }
 
 const getInbox = `-- name: GetInbox :one
-SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal FROM inboxes WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id FROM inboxes WHERE workspace_id = $1 AND id = $2
 `
 
 type GetInboxParams struct {
@@ -201,6 +204,7 @@ func (q *Queries) GetInbox(ctx context.Context, arg GetInboxParams) (Inbox, erro
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -261,7 +265,8 @@ SELECT
     EXISTS (SELECT 1 FROM status_pages sp WHERE sp.workspace_id = $1 AND sp.inbox_id = $2)::bool AS status_page,
     EXISTS (SELECT 1 FROM roadmap_boards rb WHERE rb.workspace_id = $1 AND rb.inbox_id = $2)::bool AS roadmap_board,
     EXISTS (SELECT 1 FROM changelogs cl WHERE cl.workspace_id = $1 AND cl.inbox_id = $2)::bool AS whats_new,
-    EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = $1 AND $2::uuid = ANY (p.inbox_ids))::bool AS sla_policy
+    EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = $1 AND $2::uuid = ANY (p.inbox_ids))::bool AS sla_policy,
+    EXISTS (SELECT 1 FROM inboxes m WHERE m.workspace_id = $1 AND m.product_inbox_id = $2)::bool AS product_mail
 `
 
 type InboxSupportLinksParams struct {
@@ -277,6 +282,7 @@ type InboxSupportLinksRow struct {
 	RoadmapBoard      bool
 	WhatsNew          bool
 	SlaPolicy         bool
+	ProductMail       bool
 }
 
 func (q *Queries) InboxSupportLinks(ctx context.Context, arg InboxSupportLinksParams) (InboxSupportLinksRow, error) {
@@ -290,6 +296,7 @@ func (q *Queries) InboxSupportLinks(ctx context.Context, arg InboxSupportLinksPa
 		&i.RoadmapBoard,
 		&i.WhatsNew,
 		&i.SlaPolicy,
+		&i.ProductMail,
 	)
 	return i, err
 }
@@ -544,7 +551,7 @@ func (q *Queries) ListInboxStorageKeys(ctx context.Context, arg ListInboxStorage
 }
 
 const listInboxes = `-- name: ListInboxes :many
-SELECT i.id, i.workspace_id, i.name, i.slug, i.branding, i.default_locale, i.timezone, i.mode, i.expected_reply_minutes, i.business_hours, i.identity_secret, i.created_at, i.updated_at, i.ask_for_rating, i.rating_since, i.sender_legal_name, i.sender_postal_address, i.sender_registration, i.sender_contact, i.feedback_categories, i.assignment_mode, i.assignment_cap, i.purpose, i.signature, i.signature_image_ids, i.owner_member_id, i.personal FROM inboxes i
+SELECT i.id, i.workspace_id, i.name, i.slug, i.branding, i.default_locale, i.timezone, i.mode, i.expected_reply_minutes, i.business_hours, i.identity_secret, i.created_at, i.updated_at, i.ask_for_rating, i.rating_since, i.sender_legal_name, i.sender_postal_address, i.sender_registration, i.sender_contact, i.feedback_categories, i.assignment_mode, i.assignment_cap, i.purpose, i.signature, i.signature_image_ids, i.owner_member_id, i.personal, i.product_inbox_id FROM inboxes i
 WHERE i.workspace_id = $1
   AND (($2::bool AND ($3::bool OR NOT i.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
@@ -601,6 +608,7 @@ func (q *Queries) ListInboxes(ctx context.Context, arg ListInboxesParams) ([]Inb
 			&i.SignatureImageIds,
 			&i.OwnerMemberID,
 			&i.Personal,
+			&i.ProductInboxID,
 		); err != nil {
 			return nil, err
 		}
@@ -613,7 +621,7 @@ func (q *Queries) ListInboxes(ctx context.Context, arg ListInboxesParams) ([]Inb
 }
 
 const listInboxesByID = `-- name: ListInboxesByID :many
-SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal FROM inboxes WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id FROM inboxes WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
 type ListInboxesByIDParams struct {
@@ -658,6 +666,7 @@ func (q *Queries) ListInboxesByID(ctx context.Context, arg ListInboxesByIDParams
 			&i.SignatureImageIds,
 			&i.OwnerMemberID,
 			&i.Personal,
+			&i.ProductInboxID,
 		); err != nil {
 			return nil, err
 		}
@@ -812,6 +821,47 @@ func (q *Queries) ListPersonalInboxes(ctx context.Context, arg ListPersonalInbox
 	return items, nil
 }
 
+const listProductInboxIDs = `-- name: ListProductInboxIDs :many
+SELECT i.id FROM inboxes i
+WHERE i.workspace_id = $1 AND (i.id = $2 OR i.product_inbox_id = $2)
+  AND (($3::bool AND NOT i.personal) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = $4))
+ORDER BY i.id
+`
+
+type ListProductInboxIDsParams struct {
+	WorkspaceID    uuid.UUID
+	ProductInboxID uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+}
+
+func (q *Queries) ListProductInboxIDs(ctx context.Context, arg ListProductInboxIDsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listProductInboxIDs,
+		arg.WorkspaceID,
+		arg.ProductInboxID,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listViewerInboxIDs = `-- name: ListViewerInboxIDs :many
 SELECT DISTINCT inbox_id FROM inbox_viewers WHERE workspace_id = $1 AND viewer_id = $2
 `
@@ -842,7 +892,7 @@ func (q *Queries) ListViewerInboxIDs(ctx context.Context, arg ListViewerInboxIDs
 }
 
 const lockInbox = `-- name: LockInbox :one
-SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockInboxParams struct {
@@ -881,6 +931,7 @@ func (q *Queries) LockInbox(ctx context.Context, arg LockInboxParams) (Inbox, er
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -1014,7 +1065,7 @@ func (q *Queries) RevokeInboxAccess(ctx context.Context, arg RevokeInboxAccessPa
 const setInboxFeedbackCategories = `-- name: SetInboxFeedbackCategories :one
 UPDATE inboxes SET feedback_categories = $1, updated_at = $2
 WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
 `
 
 type SetInboxFeedbackCategoriesParams struct {
@@ -1060,6 +1111,7 @@ func (q *Queries) SetInboxFeedbackCategories(ctx context.Context, arg SetInboxFe
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -1092,7 +1144,7 @@ func (q *Queries) SetInboxIdentitySecret(ctx context.Context, arg SetInboxIdenti
 const setInboxSignature = `-- name: SetInboxSignature :one
 UPDATE inboxes SET signature = $1, signature_image_ids = $2::uuid[], updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
 `
 
 type SetInboxSignatureParams struct {
@@ -1140,6 +1192,7 @@ func (q *Queries) SetInboxSignature(ctx context.Context, arg SetInboxSignaturePa
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -1181,7 +1234,7 @@ func (q *Queries) SetMailboxDelegateAccess(ctx context.Context, arg SetMailboxDe
 const setMailboxOwner = `-- name: SetMailboxOwner :one
 UPDATE inboxes SET owner_member_id = $1::uuid, updated_at = $2
 WHERE workspace_id = $3 AND id = $4 AND personal
-RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
 `
 
 type SetMailboxOwnerParams struct {
@@ -1227,12 +1280,13 @@ func (q *Queries) SetMailboxOwner(ctx context.Context, arg SetMailboxOwnerParams
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
 
 const shareInbox = `-- name: ShareInbox :one
-SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR SHARE
+SELECT id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR SHARE
 `
 
 type ShareInboxParams struct {
@@ -1271,6 +1325,7 @@ func (q *Queries) ShareInbox(ctx context.Context, arg ShareInboxParams) (Inbox, 
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }
@@ -1307,15 +1362,76 @@ func (q *Queries) ShareInboxPurpose(ctx context.Context, arg ShareInboxPurposePa
 	return purpose, err
 }
 
+const unlinkProductInboxes = `-- name: UnlinkProductInboxes :many
+UPDATE inboxes SET product_inbox_id = NULL, updated_at = $1
+WHERE workspace_id = $2 AND product_inbox_id = $3::uuid
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
+`
+
+type UnlinkProductInboxesParams struct {
+	Now            time.Time
+	WorkspaceID    uuid.UUID
+	ProductInboxID uuid.UUID
+}
+
+func (q *Queries) UnlinkProductInboxes(ctx context.Context, arg UnlinkProductInboxesParams) ([]Inbox, error) {
+	rows, err := q.db.Query(ctx, unlinkProductInboxes, arg.Now, arg.WorkspaceID, arg.ProductInboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Inbox
+	for rows.Next() {
+		var i Inbox
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.Name,
+			&i.Slug,
+			&i.Branding,
+			&i.DefaultLocale,
+			&i.Timezone,
+			&i.Mode,
+			&i.ExpectedReplyMinutes,
+			&i.BusinessHours,
+			&i.IdentitySecret,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.AskForRating,
+			&i.RatingSince,
+			&i.SenderLegalName,
+			&i.SenderPostalAddress,
+			&i.SenderRegistration,
+			&i.SenderContact,
+			&i.FeedbackCategories,
+			&i.AssignmentMode,
+			&i.AssignmentCap,
+			&i.Purpose,
+			&i.Signature,
+			&i.SignatureImageIds,
+			&i.OwnerMemberID,
+			&i.Personal,
+			&i.ProductInboxID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const updateInbox = `-- name: UpdateInbox :one
 UPDATE inboxes SET name = $1, slug = $2, purpose = $3, branding = $4, default_locale = $5,
     timezone = $6, mode = $7, expected_reply_minutes = $8,
     business_hours = $9, ask_for_rating = $10,
-    assignment_mode = $11, assignment_cap = $12,
-    rating_since = CASE WHEN NOT $10::bool THEN NULL WHEN ask_for_rating THEN rating_since ELSE $13::timestamptz END,
-    updated_at = $13
-WHERE workspace_id = $14 AND id = $15
-RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal
+    assignment_mode = $11, assignment_cap = $12, product_inbox_id = $13,
+    rating_since = CASE WHEN NOT $10::bool THEN NULL WHEN ask_for_rating THEN rating_since ELSE $14::timestamptz END,
+    updated_at = $14
+WHERE workspace_id = $15 AND id = $16
+RETURNING id, workspace_id, name, slug, branding, default_locale, timezone, mode, expected_reply_minutes, business_hours, identity_secret, created_at, updated_at, ask_for_rating, rating_since, sender_legal_name, sender_postal_address, sender_registration, sender_contact, feedback_categories, assignment_mode, assignment_cap, purpose, signature, signature_image_ids, owner_member_id, personal, product_inbox_id
 `
 
 type UpdateInboxParams struct {
@@ -1331,6 +1447,7 @@ type UpdateInboxParams struct {
 	AskForRating         bool
 	AssignmentMode       string
 	AssignmentCap        *int32
+	ProductInboxID       *uuid.UUID
 	Now                  time.Time
 	WorkspaceID          uuid.UUID
 	ID                   uuid.UUID
@@ -1350,6 +1467,7 @@ func (q *Queries) UpdateInbox(ctx context.Context, arg UpdateInboxParams) (Inbox
 		arg.AskForRating,
 		arg.AssignmentMode,
 		arg.AssignmentCap,
+		arg.ProductInboxID,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -1383,6 +1501,7 @@ func (q *Queries) UpdateInbox(ctx context.Context, arg UpdateInboxParams) (Inbox
 		&i.SignatureImageIds,
 		&i.OwnerMemberID,
 		&i.Personal,
+		&i.ProductInboxID,
 	)
 	return i, err
 }

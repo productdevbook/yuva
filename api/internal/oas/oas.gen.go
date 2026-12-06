@@ -4004,6 +4004,36 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for FeedEvent.
+const (
+	FeedAssignedToMe        FeedEvent = "assigned_to_me"
+	FeedForwardAnswer       FeedEvent = "forward_answer"
+	FeedMailForwarded       FeedEvent = "mail_forwarded"
+	FeedMentioned           FeedEvent = "mentioned"
+	FeedScheduledSendFailed FeedEvent = "scheduled_send_failed"
+	FeedSlaBreached         FeedEvent = "sla_breached"
+)
+
+// Valid indicates whether the value is a known member of the FeedEvent enum.
+func (e FeedEvent) Valid() bool {
+	switch e {
+	case FeedAssignedToMe:
+		return true
+	case FeedForwardAnswer:
+		return true
+	case FeedMailForwarded:
+		return true
+	case FeedMentioned:
+		return true
+	case FeedScheduledSendFailed:
+		return true
+	case FeedSlaBreached:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeedbackProgress.
 const (
 	FeedbackProgressDone       FeedbackProgress = "done"
@@ -8433,6 +8463,7 @@ func (e ListConversationsParamsScheduled) Valid() bool {
 const (
 	ListConversationsSortLastActivity ListConversationsParamsSort = "last_activity"
 	ListConversationsSortSlaDue       ListConversationsParamsSort = "sla_due"
+	ListConversationsSortWaiting      ListConversationsParamsSort = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the ListConversationsParamsSort enum.
@@ -8441,6 +8472,8 @@ func (e ListConversationsParamsSort) Valid() bool {
 	case ListConversationsSortLastActivity:
 		return true
 	case ListConversationsSortSlaDue:
+		return true
+	case ListConversationsSortWaiting:
 		return true
 	default:
 		return false
@@ -14953,7 +14986,7 @@ type ConversationContact struct {
 	Name  string    `json:"name"`
 }
 
-// ConversationCounts Open conversations in the inboxes the caller can see.
+// ConversationCounts Open conversations in the inboxes the caller can see, and how many are pending and snoozed.
 type ConversationCounts struct {
 	All int64 `json:"all"`
 
@@ -14983,6 +15016,12 @@ type ConversationCounts struct {
 	// OutboundInboxes Open conversations that answer mail the team sent, per inbox id; inboxes without any are left out.
 	OutboundInboxes []CountByID `json:"outbound_inboxes"`
 
+	// Pending Conversations with status `pending`, spam left out.
+	Pending int64 `json:"pending"`
+
+	// Snoozed Conversations with status `snoozed`, spam left out.
+	Snoozed int64 `json:"snoozed"`
+
 	// Spam Open conversations flagged as spam (not included in the other counts).
 	Spam int64 `json:"spam"`
 
@@ -14993,7 +15032,7 @@ type ConversationCounts struct {
 	Teams []CountByID `json:"teams"`
 
 	// Trash Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-	// `kind` or `purpose`: the number `POST /v1/conversations/trash/empty` takes as
+	// `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
 	// `confirm_count`. `0` for callers who see no trash.
 	Trash      int64 `json:"trash"`
 	Unassigned int64 `json:"unassigned"`
@@ -15319,6 +15358,12 @@ type ConversationListItem struct {
 	// member's read cursor, or the member marked it unread. Always `false` for API keys.
 	Unread    bool      `json:"unread"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
+	// from a member or bot. Absent when nobody waits, and when the conversation is not
+	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// `sort=waiting` orders by it.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // ConversationMove defines model for ConversationMove.
@@ -17674,6 +17719,55 @@ type ExternalId struct {
 	InboxId    uuid.UUID `json:"inbox_id"`
 }
 
+// FeedEvent defines model for FeedEvent.
+type FeedEvent string
+
+// FeedItem defines model for FeedItem.
+type FeedItem struct {
+	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+	Actor *string `json:"actor,omitempty"`
+
+	// Conversation Enough of a conversation to show where an item belongs.
+	Conversation ConversationSummary `json:"conversation"`
+	CreatedAt    time.Time           `json:"created_at"`
+	Event        FeedEvent           `json:"event"`
+	Id           uuid.UUID           `json:"id"`
+
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Read      bool       `json:"read"`
+
+	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+	Text *string `json:"text,omitempty"`
+}
+
+// FeedPage defines model for FeedPage.
+type FeedPage struct {
+	Items []FeedItem `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// Unread Unread items over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedRead defines model for FeedRead.
+type FeedRead struct {
+	// Marked Items that were unread and are marked now.
+	Marked int64 `json:"marked"`
+
+	// Unread Unread items left over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedReadRequest defines model for FeedReadRequest.
+type FeedReadRequest struct {
+	All            *bool        `json:"all,omitempty"`
+	ConversationId *uuid.UUID   `json:"conversation_id,omitempty"`
+	Ids            *[]uuid.UUID `json:"ids,omitempty"`
+}
+
 // Feedback What a `feedback` conversation was sent with. Absent fields were not sent.
 type Feedback struct {
 	// AllowEmail The contact allowed replies by e-mail.
@@ -18723,6 +18817,9 @@ type Home struct {
 type HomeActivity struct {
 	Bad int64 `json:"bad"`
 
+	// Closed Times a conversation was closed, by anyone.
+	Closed int64 `json:"closed"`
+
 	// Conversations Conversations started in the period, spam left out.
 	Conversations int64 `json:"conversations"`
 
@@ -18736,7 +18833,10 @@ type HomeActivity struct {
 
 // HomeActivityDay defines model for HomeActivityDay.
 type HomeActivityDay struct {
-	Bad           int64              `json:"bad"`
+	Bad int64 `json:"bad"`
+
+	// Closed Times a conversation was closed, by anyone.
+	Closed        int64              `json:"closed"`
 	Conversations int64              `json:"conversations"`
 	Day           openapi_types.Date `json:"day"`
 	FirstReplies  int64              `json:"first_replies"`
@@ -18750,6 +18850,9 @@ type HomeActivityDay struct {
 // HomeActivityTotals defines model for HomeActivityTotals.
 type HomeActivityTotals struct {
 	Bad int64 `json:"bad"`
+
+	// Closed Times a conversation was closed, by anyone.
+	Closed int64 `json:"closed"`
 
 	// Conversations Conversations started, spam left out.
 	Conversations int64 `json:"conversations"`
@@ -18879,8 +18982,17 @@ type HomeProduct struct {
 	Good    int64     `json:"good"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
+	// MedianFirstReplySeconds Median time to the first replies of the period; absent without first replies.
+	MedianFirstReplySeconds *int64 `json:"median_first_reply_seconds,omitempty"`
+
 	// Open Open conversations, spam left out.
 	Open int64 `json:"open"`
+
+	// Waiting Open conversations whose contact waits for a reply.
+	Waiting int64 `json:"waiting"`
+
+	// WaitingSince Since when the one that has waited longest waits; absent when none waits.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // HomeProperty defines model for HomeProperty.
@@ -19113,6 +19225,13 @@ type Inbox struct {
 	// get `404` or nothing, as for an inbox they cannot see. Set on creation only.
 	OwnerMemberId nullable.Nullable[uuid.UUID] `json:"owner_member_id"`
 
+	// ProductInboxId The support inbox whose product this `mail` inbox belongs to; `null` for a support inbox
+	// and for a mail inbox of no product. It only groups the two (`product_inbox_id` on
+	// `GET /v1/conversations`) and gives nobody access: who sees a mailbox is decided per
+	// inbox, so it may name an inbox the caller cannot see. Cleared when the support inbox is
+	// deleted.
+	ProductInboxId nullable.Nullable[uuid.UUID] `json:"product_inbox_id"`
+
 	// Purpose `support` (the default, and every inbox made before purposes existed) or `mail`, a team
 	// mailbox. A `mail` inbox has only `email` channels and the support features are off for it:
 	// it asks no rating, sends no greeting auto-reply, assigns nothing automatically
@@ -19216,6 +19335,11 @@ type InboxCreate struct {
 
 	// OwnerMemberId Makes the inbox this member's personal mailbox (see `POST /v1/inboxes`).
 	OwnerMemberId *uuid.UUID `json:"owner_member_id,omitempty"`
+
+	// ProductInboxId The support inbox whose product the mail inbox belongs to. Owners, admins and API keys;
+	// an inbox the caller cannot see answers `404`, a `mail` one, or one given for a `support`
+	// inbox, `409 purpose_mismatch`.
+	ProductInboxId *uuid.UUID `json:"product_inbox_id,omitempty"`
 
 	// Purpose Defaults to `support`, or `mail` with `owner_member_id`. A `mail` inbox with an `assignment_mode` other than `off` answers `409 purpose_mismatch`.
 	Purpose *InboxPurpose `json:"purpose,omitempty"`
@@ -19524,12 +19648,17 @@ type InboxUpdate struct {
 	Mode *InboxMode `json:"mode,omitempty"`
 	Name *string    `json:"name,omitempty"`
 
+	// ProductInboxId The support inbox whose product the mail inbox belongs to; `null` clears it. Rules as on
+	// creation. An agent who owns a personal mailbox gets `403 forbidden`.
+	ProductInboxId nullable.Nullable[uuid.UUID] `json:"product_inbox_id,omitempty"`
+
 	// Purpose `mail` to `support` is always allowed. `support` to `mail` answers `409
 	// purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
 	// channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
 	// left by a deleted channel), a help center, status page, roadmap board or What's new, or
 	// is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
-	// off` in the same request). Teams granted the inbox do not block it. Conversations of
+	// off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
+	// mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
 	// the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
 	Purpose *InboxPurpose `json:"purpose,omitempty"`
 
@@ -21052,7 +21181,7 @@ type MessageRedactedBy struct {
 	MemberId *uuid.UUID `json:"member_id,omitempty"`
 }
 
-// MessageSend Recipients of a draft's e-mail; see `createMessage`.
+// MessageSend Recipients of a draft's e-mail and what happens to its conversation; see `createMessage`.
 type MessageSend struct {
 	// Bcc E-mailed replies only, hidden recipients. See `createMessage`.
 	Bcc *[]Email `json:"bcc,omitempty"`
@@ -21067,10 +21196,16 @@ type MessageSend struct {
 	// message only. See `createMessage`.
 	FromAddress *Email `json:"from_address,omitempty"`
 
+	// MacroId A macro whose actions are applied with the send; see `sendMessage`.
+	MacroId *uuid.UUID `json:"macro_id,omitempty"`
+
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
+
+	// Then Changes to the conversation applied with the send; see `sendMessage`.
+	Then *ConversationUpdate `json:"then,omitempty"`
 }
 
 // MessageSendError Why a scheduled draft could not be sent; shown to its author. Absent otherwise, and cleared
@@ -24582,6 +24717,12 @@ type StatusIncidentConversation struct {
 	// member's read cursor, or the member marked it unread. Always `false` for API keys.
 	Unread    bool      `json:"unread"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
+	// from a member or bot. Absent when nobody waits, and when the conversation is not
+	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// `sort=waiting` orders by it.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // StatusIncidentConversationPage defines model for StatusIncidentConversationPage.
@@ -26768,6 +26909,12 @@ type OAuthRequestId = uuid.UUID
 // PasskeyId defines model for PasskeyId.
 type PasskeyId = uuid.UUID
 
+// ProductInboxFilter defines model for ProductInboxFilter.
+type ProductInboxFilter = uuid.UUID
+
+// ProductInboxScope defines model for ProductInboxScope.
+type ProductInboxScope = uuid.UUID
+
 // PushDeviceId defines model for PushDeviceId.
 type PushDeviceId = uuid.UUID
 
@@ -27984,8 +28131,14 @@ type ListContactsParams struct {
 
 	// InboxId Only contacts with a conversation (any status, spam included) or an external id in this
 	// inbox. An inbox that does not exist, or that the caller cannot access, answers `404`.
-	InboxId *uuid.UUID              `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
-	Sort    *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope      `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+	Sort           *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -28153,6 +28306,11 @@ type ListContactVisitsParams struct {
 type ListConversationsParams struct {
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only conversations of this product: of this support inbox and of the mail inboxes that
+	// belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// ContactId Only this contact's conversations. A contact of another workspace answers `404`.
 	ContactId *uuid.UUID `form:"contact_id,omitempty" json:"contact_id,omitempty"`
 
@@ -28241,12 +28399,14 @@ type ListConversationsParams struct {
 
 	// Scheduled `mine` lists only the conversations holding a message the calling member scheduled, the
 	// Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-	// `sort=sla_due`). Member sessions only (`400 validation_failed` for API keys).
+	// `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
 	Scheduled *ListConversationsParamsScheduled `form:"scheduled,omitempty" json:"scheduled,omitempty"`
 
 	// Sort `last_activity` (the default): most recent activity first. `sla_due`: conversations
 	// with a running SLA target first, the earliest `sla.due_at` first (so breached ones
-	// lead), then the others by most recent activity. A cursor continues only the order it
+	// lead), then the others by most recent activity. `waiting`: conversations whose contact
+	// waits for a reply first, the earliest `waiting_since` first, then the others by most
+	// recent activity. A cursor continues only the order it
 	// came from (`400 validation_failed` otherwise).
 	Sort *ListConversationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
@@ -28312,6 +28472,11 @@ type GetConversationCountsParams struct {
 
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
+
+	// ProductInboxId Only conversations of this product: of this support inbox and of the mail inboxes that
+	// belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -29317,6 +29482,12 @@ type GetHomeParams struct {
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// Timezone IANA time zone that defines the days of the period.
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
 
@@ -29766,6 +29937,33 @@ type VerifyMyAddressParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListFeedParams defines parameters for ListFeed.
+type ListFeedParams struct {
+	// Unread Only unread items.
+	Unread *bool `form:"unread,omitempty" json:"unread,omitempty"`
+
+	// Event Only items of these events.
+	Event *[]FeedEvent `form:"event,omitempty" json:"event,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// MarkFeedReadParams defines parameters for MarkFeedRead.
+type MarkFeedReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMentionsParams defines parameters for ListMentions.
 type ListMentionsParams struct {
 	// Cursor The `next_cursor` of the previous page.
@@ -30195,6 +30393,12 @@ type GetReportParams struct {
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// ChannelKind Only conversations that started on a channel of this kind.
 	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
 
@@ -30240,6 +30444,12 @@ type ExportReportParams struct {
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
 	// ChannelKind Only conversations that started on a channel of this kind.
 	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
@@ -32048,6 +32258,9 @@ type AddMyAddressJSONRequestBody = MemberAddressCreate
 
 // VerifyMyAddressJSONRequestBody defines body for VerifyMyAddress for application/json ContentType.
 type VerifyMyAddressJSONRequestBody = MemberAddressVerify
+
+// MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
+type MarkFeedReadJSONRequestBody = FeedReadRequest
 
 // UpdateNotificationSettingsJSONRequestBody defines body for UpdateNotificationSettings for application/json ContentType.
 type UpdateNotificationSettingsJSONRequestBody = NotificationSettingsUpdate
@@ -37646,6 +37859,12 @@ type ServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(w http.ResponseWriter, r *http.Request, memberAddressId MemberAddressId, params VerifyMyAddressParams)
+	// ListFeed Your notifications
+	// (GET /v1/me/feed)
+	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
+	// MarkFeedRead Mark notifications read
+	// (POST /v1/me/feed/read)
+	MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(w http.ResponseWriter, r *http.Request, params ListMentionsParams)
@@ -47340,6 +47559,19 @@ func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.R
 		return
 	}
 
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "sort" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "sort", r.URL.Query(), &params.Sort, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -48506,6 +48738,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 		return
 	}
 
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "contact_id" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "contact_id", r.URL.Query(), &params.ContactId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
@@ -49053,6 +49298,19 @@ func (siw *ServerInterfaceWrapper) GetConversationCounts(w http.ResponseWriter, 
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "purpose"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "purpose", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
 		}
 		return
 	}
@@ -56476,6 +56734,19 @@ func (siw *ServerInterfaceWrapper) GetHome(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "timezone" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "timezone", r.URL.Query(), &params.Timezone, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -60005,6 +60276,159 @@ func (siw *ServerInterfaceWrapper) VerifyMyAddress(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// ListFeed operation middleware
+func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListFeedParams
+
+	// ------------- Optional query parameter "unread" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "unread", r.URL.Query(), &params.Unread, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "unread"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "unread", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "event" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "event", r.URL.Query(), &params.Event, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "event"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "event", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFeed(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MarkFeedRead operation middleware
+func (siw *ServerInterfaceWrapper) MarkFeedRead(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MarkFeedReadParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MarkFeedRead(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListMentions operation middleware
 func (siw *ServerInterfaceWrapper) ListMentions(w http.ResponseWriter, r *http.Request) {
 
@@ -63433,6 +63857,19 @@ func (siw *ServerInterfaceWrapper) GetReport(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "channel_kind" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "channel_kind", r.URL.Query(), &params.ChannelKind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -63626,6 +64063,19 @@ func (siw *ServerInterfaceWrapper) ExportReport(w http.ResponseWriter, r *http.R
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
 		}
 		return
 	}
@@ -69513,6 +69963,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/mentions", wrapper.ListMentions)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/mentions/seen", wrapper.MarkMentionsSeen)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/mentions/{noteId}/seen", wrapper.MarkMentionSeen)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/feed", wrapper.ListFeed)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/read", wrapper.MarkFeedRead)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/account", wrapper.GetReaderAccount)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/account", wrapper.UpdateReaderAccount)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/account/reader-tokens", wrapper.CreateReaderToken)
@@ -89906,6 +90358,20 @@ func (response GetConversationCounts403ApplicationProblemPlusJSONResponse) Visit
 	return err
 }
 
+type GetConversationCounts404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetConversationCounts404ApplicationProblemPlusJSONResponse) VisitGetConversationCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteConversationsRequestObject struct {
 	Params DeleteConversationsParams
 	Body   *DeleteConversationsJSONRequestBody
@@ -99534,6 +100000,20 @@ func (response CreateInbox403ApplicationProblemPlusJSONResponse) VisitCreateInbo
 	return err
 }
 
+type CreateInbox404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateInbox404ApplicationProblemPlusJSONResponse) VisitCreateInboxResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CreateInbox409ApplicationProblemPlusJSONResponse Problem
 
 func (response CreateInbox409ApplicationProblemPlusJSONResponse) VisitCreateInboxResponse(w http.ResponseWriter) error {
@@ -104472,6 +104952,139 @@ func (response VerifyMyAddress409ApplicationProblemPlusJSONResponse) VisitVerify
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListFeedRequestObject struct {
+	Params ListFeedParams
+}
+
+type ListFeedResponseObject interface {
+	VisitListFeedResponse(w http.ResponseWriter) error
+}
+
+type ListFeed200JSONResponse FeedPage
+
+func (response ListFeed200JSONResponse) VisitListFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListFeed400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListFeed400ApplicationProblemPlusJSONResponse) VisitListFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListFeed401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListFeed401ApplicationProblemPlusJSONResponse) VisitListFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListFeed403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListFeed403ApplicationProblemPlusJSONResponse) VisitListFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedReadRequestObject struct {
+	Params MarkFeedReadParams
+	Body   *MarkFeedReadJSONRequestBody
+}
+
+type MarkFeedReadResponseObject interface {
+	VisitMarkFeedReadResponse(w http.ResponseWriter) error
+}
+
+type MarkFeedRead200JSONResponse FeedRead
+
+func (response MarkFeedRead200JSONResponse) VisitMarkFeedReadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedRead400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MarkFeedRead400ApplicationProblemPlusJSONResponse) VisitMarkFeedReadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedRead401ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedRead401ApplicationProblemPlusJSONResponse) VisitMarkFeedReadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedRead403ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedRead403ApplicationProblemPlusJSONResponse) VisitMarkFeedReadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -118304,6 +118917,12 @@ type StrictServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(ctx context.Context, request VerifyMyAddressRequestObject) (VerifyMyAddressResponseObject, error)
+	// ListFeed Your notifications
+	// (GET /v1/me/feed)
+	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
+	// MarkFeedRead Mark notifications read
+	// (POST /v1/me/feed/read)
+	MarkFeedRead(ctx context.Context, request MarkFeedReadRequestObject) (MarkFeedReadResponseObject, error)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(ctx context.Context, request ListMentionsRequestObject) (ListMentionsResponseObject, error)
@@ -130083,6 +130702,65 @@ func (sh *strictHandler) VerifyMyAddress(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(VerifyMyAddressResponseObject); ok {
 		if err := validResponse.VisitVerifyMyAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListFeed operation middleware
+func (sh *strictHandler) ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams) {
+	var request ListFeedRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListFeed(ctx, request.(ListFeedRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListFeed")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListFeedResponseObject); ok {
+		if err := validResponse.VisitListFeedResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// MarkFeedRead operation middleware
+func (sh *strictHandler) MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams) {
+	var request MarkFeedReadRequestObject
+
+	request.Params = params
+
+	var body MarkFeedReadJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MarkFeedRead(ctx, request.(MarkFeedReadRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MarkFeedRead")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MarkFeedReadResponseObject); ok {
+		if err := validResponse.VisitMarkFeedReadResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

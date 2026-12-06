@@ -175,6 +175,14 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 	for _, id := range attRows {
 		withAtts[id] = true
 	}
+	waitingRows, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{WorkspaceID: p.workspaceID, Ids: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
+	if err != nil {
+		return nil, err
+	}
+	waiting := make(map[uuid.UUID]*time.Time, len(waitingRows))
+	for _, w := range waitingRows {
+		waiting[w.ID] = &w.Since
+	}
 	bodies := make([]oas.Conversation, len(rows))
 	refs := make([]*oas.Conversation, len(rows))
 	for i, r := range rows {
@@ -208,7 +216,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 			Status: c.Status, SnoozeUntil: c.SnoozeUntil, Priority: c.Priority, Spam: c.Spam, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
-			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], PinnedAt: pinned[r.ID],
+			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
 			TrashedAt: c.TrashedAt, TrashedBy: c.TrashedBy, DeletesAt: c.DeletesAt, Fields: c.Fields, Sla: c.Sla,
 		}
 	}
@@ -430,17 +438,29 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 	if err != nil {
 		return nil, err
 	}
-	if arg.BySla || arg.ScheduledBy != nil {
-		arg.CursorDue, arg.CursorAt, arg.CursorID, err = decodeSLACursor(prm.Cursor)
-	} else {
+	switch {
+	case arg.ByWaiting:
+		arg.CursorDue, arg.CursorAt, arg.CursorID, err = decodeDueCursor(waitingCursor, prm.Cursor)
+	case arg.BySla || arg.ScheduledBy != nil:
+		arg.CursorDue, arg.CursorAt, arg.CursorID, err = decodeDueCursor(slaCursor, prm.Cursor)
+	default:
 		arg.CursorAt, arg.CursorID, err = decodeCursor(prm.Cursor)
 	}
 	if err != nil {
 		return nil, err
 	}
+	if arg.ByWaiting {
+		waiting, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{
+			WorkspaceID: p.workspaceID, InboxID: arg.InboxID, InboxIds: arg.InboxIds, AllInboxes: arg.AllInboxes, ViewerID: arg.ViewerID, ViewerMemberID: arg.ViewerMemberID,
+		})
+		if err != nil {
+			return nil, err
+		}
+		arg.WaitingIds, arg.WaitingSince = waitingArrays(waiting)
+	}
 	arg.Lim = lim + 1
 	list := s.st.ListConversations
-	if arg.HasOperators() {
+	if arg.ByWaiting || arg.HasOperators() {
 		list = s.st.ListConversationsPlanned
 	}
 	rows, err := list(ctx, arg)
@@ -453,10 +473,16 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 		last := rows[lim-1].Conversation
 		c := encodeCursor(last.LastActivityAt, last.ID)
 		switch {
+		case arg.ByWaiting:
+			var since *time.Time
+			if i := slices.Index(arg.WaitingIds, last.ID); i >= 0 {
+				since = &arg.WaitingSince[i]
+			}
+			c = encodeDueCursor(waitingCursor, since, last.LastActivityAt, last.ID)
 		case arg.ScheduledBy != nil:
-			c = encodeSLACursor(rows[lim-1].NextScheduledAt, last.LastActivityAt, last.ID)
+			c = encodeDueCursor(slaCursor, rows[lim-1].NextScheduledAt, last.LastActivityAt, last.ID)
 		case arg.BySla:
-			c = encodeSLACursor(last.SlaDueAt, last.LastActivityAt, last.ID)
+			c = encodeDueCursor(slaCursor, last.SlaDueAt, last.LastActivityAt, last.ID)
 		}
 		next = &c
 	}
@@ -474,6 +500,14 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 		}
 	}
 	return oas.ListConversations200JSONResponse{Items: items, NextCursor: next}, nil
+}
+
+func waitingArrays(rows []store.WaitingConversationsRow) ([]uuid.UUID, []time.Time) {
+	ids, since := make([]uuid.UUID, len(rows)), make([]time.Time, len(rows))
+	for i, r := range rows {
+		ids[i], since[i] = r.ID, r.Since
+	}
+	return ids, since
 }
 
 // listFilter is a parsed list query; addresses are the from:, to: and cc: operators of q that
@@ -521,13 +555,13 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	}
 	pos, neg := splitSearch(search)
 	if prm.Sort != nil && !prm.Sort.Valid() {
-		return none, onParam("sort", errValidation("sort must be last_activity or sla_due"))
+		return none, onParam("sort", errValidation("sort must be last_activity, sla_due or waiting"))
 	}
 	arg := store.ListConversationsParams{
 		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, LabelID: prm.LabelId, Q: pos, QNot: neg,
 		Spam: prm.Spam, Trashed: prm.Trashed != nil && *prm.Trashed,
-		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, SlaNow: s.now(),
+		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting, SlaNow: s.now(),
 	}
 	if arg.SlaStates, err = enumList(prm.SlaState, "sla_state must be on_track, due_soon, breached, met or paused"); err != nil {
 		return none, onParam("sla_state", err)
@@ -578,6 +612,12 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 		if _, err := visibleInbox(ctx, q, p, *prm.InboxId); err != nil {
 			return none, onParam("inbox_id", err)
 		}
+	}
+	if arg.InboxIds, err = productInboxIDs(ctx, q, p, prm.ProductInboxId); err != nil {
+		return none, onParam("product_inbox_id", err)
+	}
+	if len(arg.InboxIds) == 1 && arg.InboxID == nil {
+		arg.InboxID, arg.InboxIds = &arg.InboxIds[0], nil
 	}
 	if prm.Page != nil {
 		page, _, err := pageURL(*prm.Page)
@@ -717,26 +757,34 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 		}
 		purpose = new(string(*req.Params.Purpose))
 	}
+	inboxes, err := productInboxIDs(ctx, s.st.Queries, p, req.Params.ProductInboxId)
+	if err != nil {
+		return nil, err
+	}
 	var member *uuid.UUID
 	if !p.isKey() {
 		member = &p.memberID
 	}
-	rows, err := s.st.CountOpenConversations(ctx, store.CountOpenConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), Kinds: kinds, Purpose: purpose})
+	rows, err := s.st.CountOpenConversations(ctx, store.CountOpenConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
-	byLabel, err := s.st.CountOpenConversationsByLabel(ctx, store.CountOpenConversationsByLabelParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), Kinds: kinds, Purpose: purpose})
+	byLabel, err := s.st.CountOpenConversationsByLabel(ctx, store.CountOpenConversationsByLabelParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
-	feedback, err := s.st.CountOpenFeedback(ctx, store.CountOpenFeedbackParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), Kinds: kinds, Purpose: purpose})
+	feedback, err := s.st.CountOpenFeedback(ctx, store.CountOpenFeedbackParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
+	if err != nil {
+		return nil, err
+	}
+	waiting, err := s.st.CountWaitingConversations(ctx, store.CountWaitingConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
 	var starred int64
 	if member != nil {
 		if starred, err = s.st.CountStarredConversations(ctx, store.CountStarredConversationsParams{
-			WorkspaceID: p.workspaceID, MemberID: *member, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), Kinds: kinds, Purpose: purpose,
+			WorkspaceID: p.workspaceID, MemberID: *member, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose,
 		}); err != nil {
 			return nil, err
 		}
@@ -750,6 +798,13 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 	out := oas.GetConversationCounts200JSONResponse{
 		Inboxes: []oas.CountByID{}, Assignees: []oas.CountByID{}, Teams: []oas.CountByID{}, Labels: make([]oas.CountByID, 0, len(byLabel)), FeedbackCategories: make([]oas.FeedbackCount, 0, len(feedback)),
 		OutboundInboxes: []oas.CountByID{}, UnassignedInboxes: []oas.CountByID{}, Starred: starred,
+	}
+	for _, r := range waiting {
+		if r.Status == string(oas.ConversationStatusPending) {
+			out.Pending = r.N
+		} else {
+			out.Snoozed = r.N
+		}
 	}
 	for _, r := range feedback {
 		out.Feedback += r.N

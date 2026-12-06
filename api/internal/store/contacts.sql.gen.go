@@ -740,10 +740,13 @@ WHERE c.workspace_id = $1
   AND ($8::uuid IS NULL
        OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::timestamptz IS NULL
-       OR (c.created_at, c.id) < ($9::timestamptz, $10::uuid))
+  AND ($9::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
+  AND ($10::timestamptz IS NULL
+       OR (c.created_at, c.id) < ($10::timestamptz, $11::uuid))
 ORDER BY c.created_at DESC, c.id DESC
-LIMIT $11
+LIMIT $12
 `
 
 type ListContactsParams struct {
@@ -755,6 +758,7 @@ type ListContactsParams struct {
 	Kind             *string
 	HasOpen          *bool
 	InboxID          *uuid.UUID
+	InboxIds         []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -782,6 +786,7 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 		arg.Kind,
 		arg.HasOpen,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -851,10 +856,13 @@ WHERE c.workspace_id = $1
   AND ($8::uuid IS NULL
        OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::timestamptz IS NULL
-       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($9::timestamptz, $10::uuid))
+  AND ($9::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
+  AND ($10::timestamptz IS NULL
+       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($10::timestamptz, $11::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
-LIMIT $11
+LIMIT $12
 `
 
 type ListContactsByActivityParams struct {
@@ -866,6 +874,7 @@ type ListContactsByActivityParams struct {
 	Kind             *string
 	HasOpen          *bool
 	InboxID          *uuid.UUID
+	InboxIds         []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -894,6 +903,7 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 		arg.Kind,
 		arg.HasOpen,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,

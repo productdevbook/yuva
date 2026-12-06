@@ -38,6 +38,10 @@ func inboxBody(in store.Inbox) oas.Inbox {
 	if in.OwnerMemberID != nil {
 		out.OwnerMemberId = nullable.NewNullableWithValue(*in.OwnerMemberID)
 	}
+	out.ProductInboxId = nullable.NewNullNullable[uuid.UUID]()
+	if in.ProductInboxID != nil {
+		out.ProductInboxId = nullable.NewNullableWithValue(*in.ProductInboxID)
+	}
 	out.FeedbackCategories = inboxCategories(in)
 	_ = json.Unmarshal(in.Branding, &out.Branding)
 	_ = json.Unmarshal(in.BusinessHours, &out.BusinessHours)
@@ -271,6 +275,11 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 	} else if err := s.mayOwnMailbox(ctx, p, *b.OwnerMemberId); err != nil {
 		return nil, err
 	}
+	if b.ProductInboxId != nil {
+		if err := requireManagerOrKey(p); err != nil {
+			return nil, err
+		}
+	}
 	f := inboxFields{
 		name: b.Name, slug: b.Slug, purpose: purposeSupport, locale: "en", timezone: "UTC", mode: string(oas.Async),
 		hours: oas.BusinessHours{Intervals: []oas.BusinessHoursInterval{}}, replyMinutes: b.ExpectedReplyMinutes,
@@ -306,6 +315,9 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 	if err := f.validate(); err != nil {
 		return nil, err
 	}
+	if b.ProductInboxId != nil && f.purpose != purposeMail {
+		return nil, errNotProductMail
+	}
 	id := newID()
 	plain, sealed := s.sealIdentitySecret(p.workspaceID, id)
 	var in store.Inbox
@@ -315,12 +327,18 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 				return err
 			}
 		}
+		if b.ProductInboxId != nil {
+			if err := productInbox(ctx, q, p, *b.ProductInboxId); err != nil {
+				return err
+			}
+		}
 		var err error
 		in, err = q.CreateInbox(ctx, store.CreateInboxParams{
 			ID: id, WorkspaceID: p.workspaceID, Name: f.name, Slug: f.slug, Purpose: f.purpose, Branding: mustJSON(f.branding),
 			DefaultLocale: f.locale, Timezone: f.timezone, Mode: f.mode, ExpectedReplyMinutes: f.replyMinutes,
 			BusinessHours: mustJSON(f.hours), IdentitySecret: sealed, AskForRating: b.AskForRating,
-			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, OwnerMemberID: b.OwnerMemberId, Now: s.now(),
+			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, OwnerMemberID: b.OwnerMemberId,
+			ProductInboxID: b.ProductInboxId, Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errSlugTaken
@@ -427,10 +445,22 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 	if meta && (b.Slug != nil || b.Purpose != nil || b.DefaultLocale != nil || b.Timezone != nil || b.Mode != nil ||
 		b.Branding != nil || b.BusinessHours != nil || b.AskForRating != nil || b.ExpectedReplyMinutes.IsSpecified() ||
 		b.AssignmentMode != nil || b.AssignmentCap != nil || b.FeedbackCategories != nil || b.Sender != nil || b.Signature != nil) {
-		return nil, errPersonalMailbox("owners and admins change only the name of another member's personal mailbox")
+		return nil, errPersonalMailbox("owners and admins change only the name and product of another member's personal mailbox")
 	}
 	if pre.Personal && b.Purpose != nil && *b.Purpose != oas.InboxPurposeMail {
 		return nil, errPersonalMailbox("a personal mailbox stays a mail inbox")
+	}
+	var product *uuid.UUID
+	if b.ProductInboxId.IsSpecified() {
+		if err := requireManagerOrKey(p); err != nil {
+			return nil, err
+		}
+		if !b.ProductInboxId.IsNull() {
+			product = new(b.ProductInboxId.MustGet())
+		}
+		if product != nil && *product == req.InboxId {
+			return nil, errPurposeMismatch("an inbox cannot belong to itself")
+		}
 	}
 	var out oas.Inbox
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
@@ -441,6 +471,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 				return err
 			}
 			if err := lockSLAConversations(ctx, q, p.workspaceID, early); err != nil {
+				return err
+			}
+		}
+		if product != nil {
+			if err := productInbox(ctx, q, p, *product); err != nil {
 				return err
 			}
 		}
@@ -497,6 +532,16 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		if err := f.validate(); err != nil {
 			return err
 		}
+		belongsTo := cur.ProductInboxID
+		if b.ProductInboxId.IsSpecified() {
+			belongsTo = product
+		}
+		if f.purpose != purposeMail {
+			if product != nil {
+				return errNotProductMail
+			}
+			belongsTo = nil
+		}
 		toMail := f.purpose == purposeMail && cur.Purpose != purposeMail
 		var unSLA []uuid.UUID
 		if toMail {
@@ -514,7 +559,7 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Slug: f.slug, Purpose: f.purpose, Branding: mustJSON(f.branding),
 			DefaultLocale: f.locale, Timezone: f.timezone, Mode: f.mode, ExpectedReplyMinutes: f.replyMinutes,
 			BusinessHours: mustJSON(f.hours), AskForRating: ask,
-			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, Now: s.now(),
+			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, ProductInboxID: belongsTo, Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errSlugTaken
@@ -649,6 +694,17 @@ func (s *Server) deleteInboxTx(ctx context.Context, q *store.Queries, events *ev
 	}
 	if err := s.scrubSlackInbox(ctx, q, events, p.workspaceID, in.ID); err != nil {
 		return nil, err
+	}
+	unlinked, err := q.UnlinkProductInboxes(ctx, store.UnlinkProductInboxesParams{WorkspaceID: p.workspaceID, ProductInboxID: in.ID, Now: s.now()})
+	if err != nil {
+		return nil, err
+	}
+	for _, m := range unlinked {
+		body, err := memberInbox(ctx, q, m)
+		if err != nil {
+			return nil, err
+		}
+		events.add(realtime.InboxUpdated, &body.Id, nil, body)
 	}
 	if _, err = q.DeleteInbox(ctx, store.DeleteInboxParams{WorkspaceID: p.workspaceID, ID: in.ID}); err != nil {
 		return nil, err

@@ -32,6 +32,30 @@ UPDATE conversations SET
     updated_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id;
 
+-- name: WaitingConversations :many
+-- The one definition of a contact who waits for a reply: an open conversation, not spam or trashed, with a
+-- contact message after the last reply of a member or bot; since is the first such message.
+SELECT c.id, c.inbox_id, w.since
+FROM conversations c
+CROSS JOIN LATERAL (
+    SELECT min(m.created_at)::timestamptz AS since FROM messages m
+    WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'in'
+      AND m.created_at > coalesce((
+          SELECT max(r.created_at) FROM messages r
+          WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id AND r.kind = 'message' AND r.direction = 'out'
+            AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
+) w
+WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL AND w.since IS NOT NULL
+  AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
+  AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
+  AND (NOT @products_only::bool OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
+  AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+ORDER BY w.since, c.id;
+
 -- name: ListConversations :many
 SELECT sqlc.embed(c), sched.at AS next_scheduled_at FROM conversations c
 LEFT JOIN LATERAL (
@@ -39,6 +63,10 @@ LEFT JOIN LATERAL (
     WHERE sqlc.narg(scheduled_by)::uuid IS NOT NULL AND sm.workspace_id = c.workspace_id
       AND sm.scheduled_by = sqlc.narg(scheduled_by)::uuid AND sm.conversation_id = c.id AND sm.scheduled_at IS NOT NULL
     ORDER BY sm.scheduled_at LIMIT 1) sched ON true
+LEFT JOIN (
+    SELECT u.id, (@waiting_since::timestamptz[])[u.ord]::timestamptz AS since
+    FROM unnest(@waiting_ids::uuid[]) WITH ORDINALITY AS u(id, ord)
+    WHERE @by_waiting::bool) wait ON wait.id = c.id
 WHERE c.workspace_id = @workspace_id
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
@@ -46,6 +74,7 @@ WHERE c.workspace_id = @workspace_id
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(scheduled_by)::uuid IS NULL OR sched.at IS NOT NULL)
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(contact_id)::uuid IS NULL OR c.contact_id = sqlc.narg(contact_id)::uuid)
   AND (sqlc.narg(broadcast_id)::uuid IS NULL OR c.broadcast_id = sqlc.narg(broadcast_id)::uuid)
   AND (sqlc.narg(outbound)::bool IS NULL OR sqlc.narg(outbound)::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
@@ -218,6 +247,9 @@ WHERE c.workspace_id = @workspace_id
                 OR (s.resolution_target_s IS NOT NULL AND s.resolution_met_at IS NOT NULL) THEN 'met'
             ELSE 'on_track' END) = ANY (sqlc.narg(sla_states)::text[])))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL OR CASE
+      WHEN @by_waiting::bool THEN coalesce(wait.since, 'infinity') > coalesce(sqlc.narg(cursor_due)::timestamptz, 'infinity')
+          OR (coalesce(wait.since, 'infinity') = coalesce(sqlc.narg(cursor_due)::timestamptz, 'infinity')
+              AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
       WHEN sqlc.narg(scheduled_by)::uuid IS NOT NULL THEN sched.at > sqlc.narg(cursor_due)::timestamptz
           OR (sched.at = sqlc.narg(cursor_due)::timestamptz
               AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
@@ -227,7 +259,8 @@ WHERE c.workspace_id = @workspace_id
       ELSE c.sla_due_at IS NULL OR c.sla_due_at > sqlc.narg(cursor_due)::timestamptz
           OR (c.sla_due_at = sqlc.narg(cursor_due)::timestamptz
               AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)) END)
-ORDER BY CASE WHEN @by_sla::bool THEN c.sla_due_at END ASC NULLS LAST, sched.at ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
+ORDER BY CASE WHEN @by_sla::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
+    CASE WHEN NOT @by_waiting::bool THEN sched.at END ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
 LIMIT @lim;
 
 -- name: ListFromMatchConversations :many
@@ -304,6 +337,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
@@ -319,6 +353,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
@@ -334,6 +369,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
@@ -349,10 +385,26 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text));
+
+-- name: CountWaitingConversations :many
+SELECT c.status, count(*) AS n
+FROM conversations c
+WHERE c.workspace_id = @workspace_id AND c.status IN ('pending', 'snoozed') AND c.trashed_at IS NULL AND NOT c.spam
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
+  AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
+  AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
+      SELECT 1 FROM inboxes pi
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
+GROUP BY c.status;
 
 -- name: GetFirstPublicMessage :one
 SELECT id FROM messages

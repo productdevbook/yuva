@@ -17,11 +17,17 @@ func (p ListConversationsParams) HasOperators() bool {
 }
 
 // JIT is off because the planner prices the operator subqueries high enough to compile them, which costs more than the query.
+// sort=waiting always plans for its own arrays: a generic plan expects ten waiting conversations and loops over them for every row.
 func (s *Store) ListConversationsPlanned(ctx context.Context, arg ListConversationsParams) ([]ListConversationsRow, error) {
 	var rows []ListConversationsRow
 	err := pgx.BeginTxFunc(ctx, s.Pool, pgx.TxOptions{AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, "SELECT set_config('jit', 'off', true)"); err != nil {
 			return err
+		}
+		if arg.ByWaiting {
+			if _, err := tx.Exec(ctx, "SELECT set_config('plan_cache_mode', 'force_custom_plan', true)"); err != nil {
+				return err
+			}
 		}
 		var err error
 		rows, err = New(tx).ListConversations(ctx, arg)

@@ -792,6 +792,9 @@ for API keys other than the draft's author and for OAuth tokens. A draft is
 discarded with `DELETE /v1/messages/{id}`; both answer `409 not_a_draft` for anything else.
 `POST /v1/messages/{id}/send` delivers it: the message becomes a normal outgoing message with the
 send time as its time, `sent_by` the member who sent it, and the draft author kept as author.
+`macro_id` and `then` on it change the conversation in the same transaction, through the code and
+under the rules of a new reply (see Macros): a refused change leaves the draft unsent. They are refused
+with `send_at`, as on a new scheduled reply, and on a forward, which takes neither when it is new.
 Events: `draft.created`, `draft.updated`, `draft.deleted` on realtime and as webhook types an
 endpoint subscribes to; sending emits the usual `message.created`.
 `GET /v1/drafts` lists the drafts waiting in the conversations the caller can see, newest first,
@@ -1847,18 +1850,20 @@ never does) and a host-only cookie is expired once a domain is known. `<html lan
 shells use logical Tailwind utilities (`ms`, `pe`, `start`, `end`, `rtl:`). Dates, numbers and
 relative times format with the active locale.
 
-Home and setup (M17): the panel has no home page (removed in M43; no redirect, `/home` falls to the
-catch-all) and opens on New, the unassigned triage view. Agents open the inbox at `/`, owners and
-admins at `/conversations`, to which `/` redirects. The setup checklist is read from one request, `GET /v1/home` (member sessions
+Structure (M44, `docs/specs/one-inbox.md`): everyone opens on `/inbox`, one list for every kind of
+conversation. The address holds the view, product, kind, assignee and search; the addresses from
+before M44 redirect. Every route is loaded on first use.
+
+Home and setup (M17): the panel has no home page. The setup checklist is read from one request, `GET /v1/home` (member sessions
 only), for a period of `days` (7, 14 or 30, by default 14) ending today in `timezone`, optionally
 narrowed to one inbox with `inbox_id` (`404` for an inbox the member cannot see). It answers the
 period and the previous one of the same length; inbox counts, open feedback and the five
 conversations that have waited longest (open, not spam, with a contact message after the last reply
 from a member or bot; notes and automatic replies are not replies), with their contact, channel kind
-and last contact message; the period's activity (conversations started, first replies with their
+and last contact message; the period's activity (conversations started and closed, first replies with their
 median time and ratings, counted as `GET /v1/stats` counts them) in total, for the previous period
-and per day, each day's conversations split per inbox; per inbox its open conversations and the
-period's conversations and ratings; open conversations per assignee; each status page with its
+and per day, each day's conversations split per inbox; per inbox its open and waiting conversations,
+since when the longest waits, and the period's conversations, ratings and median first reply; open conversations per assignee; each status page with its
 state and its visible components' worst state and uptime per day of the period; the five published
 ideas with the most votes that are not shipped or closed; the next five of scheduled broadcasts,
 open incidents, maintenance not completed and scheduled what's new entries; visitors today, in the
@@ -1866,7 +1871,7 @@ last 30 minutes and per day for seven days for each property the member may see;
 broadcast's recipients, sent, clicked and replied (there is no open tracking); and, for owners and
 admins, the setup checklist, which `inbox_id` does not narrow. Every block is gated like the
 endpoint it mirrors: only the inboxes the member can see, and ideas, broadcasts, what's new and
-analytics only when the server has them. At most fourteen queries whatever the workspace's size,
+analytics only when the server has them. At most sixteen queries whatever the workspace's size,
 each bounded by the open backlog, the period or the workspace's configuration, never by its
 history: conversations started are found through the activity index, ratings through the rated
 index, first replies through the messages' time index, uptime from the status component spans. It
@@ -1880,6 +1885,16 @@ the MCP `get_setup_state` tool returns. `/setup` is one hub of cards (live chat,
 app, documentation pages, analytics, newsletter); a card that is set up links to its place, one that
 is not runs its flow inside the setup layout, and `/analytics/new` opens the same analytics flow. The
 panel no longer jumps to `/setup` on its own; the sidebar's Setup item (with the done count, for example 1/4) shows what is left.
+
+Counts per view (M44.4). `GET /v1/conversations/counts` adds `pending` and `snoozed`, spam and trash left
+out, under the same `kind`, `purpose` and `product_inbox_id` filters; every other count stays one of open
+conversations, and closed ones are not counted. They are one grouped read of the partial covering index
+`conversations_waiting_idx` (migration 00149), so their cost follows what is waiting, not the history.
+
+Waiting has one definition, the `WaitingConversations` query: `GET /v1/home` counts it, and
+`GET /v1/conversations` answers it as `waiting_since` and orders by it with `sort=waiting` (longest
+first, then the conversations where nobody waits, by last activity). Nothing is stored for it; its cost
+follows the open backlog.
 
 Home data added in M41.2. `GET /v1/conversations/counts` adds `unassigned_inboxes`: `unassigned`
 per inbox, read from the same grouped query as `outbound_inboxes`, so no extra query; MCP
@@ -2231,6 +2246,20 @@ unseen ones over all pages. Mentions belong to a member, so the list needs a mem
 OAuth tokens get `403 member_session_required`. A partial GIN index on `messages.mentions` for notes
 serves it. A client keeps it current from `message.created` (a note whose `mentions` holds the
 member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
+
+The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
+assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
+assigned to them, their scheduled message not sent, and mail a filter forwarded to them. An item is
+written when the event happens, for each member it concerns except the one who caused it, whatever
+their push and e-mail settings. Items carry the conversation and, where there is one, the message;
+the list shows only conversations the member can see now. An item is read when the member reads or
+writes in its conversation past it (the same cursor as `unread`; one already read past when it is
+written is stored read), when the member marks it with `POST /v1/me/feed/read` (some ids, one
+conversation or all), or, for an SLA miss or a failed scheduled send, when the member next reads
+that conversation. `unread` counts all unread items. A repeated SLA miss in a conversation adds no
+second item while the first is unread. The feed needs a member session, like mentions. Items are
+deleted after 90 days. There is no realtime event for it: the panel polls the unread count every
+minute and on focus, and refreshes it on `conversation.read`.
 
 Web Push follows RFC 8030, 8291 and 8292 through `webpush-go`, with the server's VAPID keys
 (`YUVA_VAPID_PUBLIC_KEY`, `YUVA_VAPID_PRIVATE_KEY`, `YUVA_VAPID_SUBJECT`; `yuva vapid-keys` makes
@@ -4775,6 +4804,31 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
   channels, and the support features stay off for it: ratings, SLA policies, automatic assignment,
   greetings, status, help, roadmap and What's new, support stats and reports. `closed` reads Archived.
   Starred is per member, Trash is a state emptied after 30 days.
+- **A mail inbox can belong to a product (M44.4, migration 00148).** `inboxes.product_inbox_id` names
+  a support inbox of the workspace (composite FK, `ON DELETE SET NULL (product_inbox_id)`), only on
+  `mail` inboxes and only to a `support` one, so there are no chains. The API refuses anything else with
+  `409 purpose_mismatch` (a support inbox with mail inboxes cannot become `mail`; a mail inbox that
+  becomes `support` leaves its product). A check and a trigger on `purpose` keep the same in the
+  database, clearing the link instead of refusing, so that a release that does not know the column can
+  still change a purpose. Owners, admins and API keys set it on `POST` and `PATCH /v1/inboxes`; on
+  another member's personal mailbox owners and admins change it like the name, and an agent does not
+  set it on their own. It groups and grants nothing: access stays per inbox, personal mailboxes
+  included, so the field may name an inbox its reader cannot see. Deleting the support inbox emits
+  `inbox.updated` for each mail inbox it unlinks.
+  `product_inbox_id=<id>` on `GET /v1/conversations` (saved views too) and `/v1/conversations/counts`
+  keeps the support inbox and its mail inboxes. It is first resolved to those of them the caller reads
+  (`ListProductInboxIDs`); none is `404`, as for an unknown id, and the queries' own inbox check still
+  applies. A mail inbox's id stands for that inbox alone. `inbox_id` means one inbox, as before.
+  `GET /v1/contacts` takes it too (contacts with a conversation or an external id in any of those
+  inboxes), and so do `GET /v1/reports`, `GET /v1/reports/export` and `GET /v1/home`: with it, the
+  mail inboxes of the product count like its support inbox. Reports otherwise leave mail inboxes out
+  (changing that would alter team reports of workspaces with linked mailboxes). Home counts a mail
+  inbox that belongs to a product with its support inbox, filtered or not: the `products` entry of a
+  product, and the totals, include their open conversations, new conversations, first replies and
+  ratings; mail inboxes of no product stay out. A `products` entry is left out when the caller cannot
+  open its support inbox (their totals still count the mail inbox), entries are ordered by the product's
+  name, and `inbox_id` with `product_inbox_id` shows the blocks of that inbox only when it belongs to the
+  product. `GET /v1/stats` is unchanged.
 - **Personal mailboxes are private.** A personal mailbox (`owner_member_id`) is read only by its owner
   and the members they delegate to. Owners and admins see that it exists, its address, size and usage,
   never its content; API keys and webhooks never reach it, and assistants only through the owner's own

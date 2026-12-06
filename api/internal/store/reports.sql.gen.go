@@ -347,16 +347,16 @@ const reportRows = `-- name: ReportRows :many
 WITH r AS (
     SELECT rr.bucket, rr.inbox_id, rr.channel_kind, rr.team_id, rr.member_id, rr.label_id, rr.outbound, rr.metric, rr.bin, rr.n
     FROM report_rollups rr
-    WHERE rr.workspace_id = $4 AND rr.bucket >= $15::timestamptz AND rr.bucket < $16::timestamptz
-      AND rr.bucket < $17::timestamptz
+    WHERE rr.workspace_id = $4 AND rr.bucket >= $16::timestamptz AND rr.bucket < $17::timestamptz
+      AND rr.bucket < $18::timestamptz
     UNION ALL
     SELECT t.bucket, t.inbox_id, NULLIF(t.channel_kind, ''), NULLIF(t.team_id, '')::uuid, NULLIF(t.member_id, '')::uuid,
         NULLIF(t.label_id, '')::uuid, t.outbound, t.metric, t.bin, t.n
     FROM (
-        SELECT unnest($18::timestamptz[]) AS bucket, unnest($19::uuid[]) AS inbox_id,
-            unnest($20::text[]) AS channel_kind, unnest($21::text[]) AS team_id,
-            unnest($22::text[]) AS member_id, unnest($23::text[]) AS label_id, unnest($24::bool[]) AS outbound,
-            unnest($25::text[]) AS metric, unnest($26::smallint[]) AS bin, unnest($27::integer[]) AS n
+        SELECT unnest($19::timestamptz[]) AS bucket, unnest($20::uuid[]) AS inbox_id,
+            unnest($21::text[]) AS channel_kind, unnest($22::text[]) AS team_id,
+            unnest($23::text[]) AS member_id, unnest($24::text[]) AS label_id, unnest($25::bool[]) AS outbound,
+            unnest($26::text[]) AS metric, unnest($27::smallint[]) AS bin, unnest($28::integer[]) AS n
     ) t
 )
 SELECT date_trunc($1::text, r.bucket AT TIME ZONE $2::text)::date AS period,
@@ -369,21 +369,22 @@ SELECT date_trunc($1::text, r.bucket AT TIME ZONE $2::text)::date AS period,
         ELSE '' END)::text AS grp,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r
-JOIN inboxes i ON i.workspace_id = $4 AND i.id = r.inbox_id AND i.purpose = 'support'
+JOIN inboxes i ON i.workspace_id = $4 AND i.id = r.inbox_id AND (i.purpose = 'support' OR $5::uuid[] IS NOT NULL)
 LEFT JOIN teams t ON t.workspace_id = $4 AND t.id = r.team_id
 LEFT JOIN members mb ON mb.workspace_id = $4 AND mb.id = r.member_id
 LEFT JOIN labels l ON l.workspace_id = $4 AND l.id = r.label_id
-WHERE (r.label_id IS NOT NULL) = $5::bool AND (r.label_id IS NULL OR l.id IS NOT NULL)
-  AND r.metric = ANY ($6::text[])
-  AND ($7::uuid IS NULL OR r.label_id = $7::uuid)
-  AND ($8::uuid IS NULL OR r.inbox_id = $8::uuid)
-  AND ($9::text IS NULL OR r.channel_kind = $9::text)
-  AND ($10::uuid IS NULL OR t.id = $10::uuid)
-  AND ($11::uuid IS NULL OR mb.id = $11::uuid)
-  AND ($12::bool IS NULL OR r.outbound = $12::bool)
-  AND (($13::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = $4 AND pmb.id = r.inbox_id AND pmb.personal)) OR EXISTS (
+WHERE (r.label_id IS NOT NULL) = $6::bool AND (r.label_id IS NULL OR l.id IS NOT NULL)
+  AND r.metric = ANY ($7::text[])
+  AND ($8::uuid IS NULL OR r.label_id = $8::uuid)
+  AND ($9::uuid IS NULL OR r.inbox_id = $9::uuid)
+  AND ($5::uuid[] IS NULL OR r.inbox_id = ANY($5::uuid[]))
+  AND ($10::text IS NULL OR r.channel_kind = $10::text)
+  AND ($11::uuid IS NULL OR t.id = $11::uuid)
+  AND ($12::uuid IS NULL OR mb.id = $12::uuid)
+  AND ($13::bool IS NULL OR r.outbound = $13::bool)
+  AND (($14::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = $4 AND pmb.id = r.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = $4 AND iv.inbox_id = r.inbox_id AND iv.viewer_id = $14::uuid))
+      WHERE iv.workspace_id = $4 AND iv.inbox_id = r.inbox_id AND iv.viewer_id = $15::uuid))
 GROUP BY 1, 2, 3, 4
 `
 
@@ -392,6 +393,7 @@ type ReportRowsParams struct {
 	Timezone     string
 	GroupBy      string
 	WorkspaceID  uuid.UUID
+	InboxIds     []uuid.UUID
 	ByLabel      bool
 	Metrics      []string
 	LabelID      *uuid.UUID
@@ -434,6 +436,7 @@ func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]Repor
 		arg.Timezone,
 		arg.GroupBy,
 		arg.WorkspaceID,
+		arg.InboxIds,
 		arg.ByLabel,
 		arg.Metrics,
 		arg.LabelID,

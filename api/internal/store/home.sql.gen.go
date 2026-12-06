@@ -12,17 +12,79 @@ import (
 	"uuid"
 )
 
+const homeClosedByDay = `-- name: HomeClosedByDay :many
+SELECT (m.created_at AT TIME ZONE $1::text)::date AS day, count(*) AS n
+FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = $2 AND m.created_at >= $3::timestamptz AND m.created_at <= $4::timestamptz
+  AND m.kind = 'event' AND m.event->>'type' = 'status_changed' AND m.event->>'status' = 'closed' AND m.imported_at IS NULL
+  AND c.trashed_at IS NULL
+  AND ($5::uuid IS NULL OR c.inbox_id = $5::uuid)
+  AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
+  AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $8::uuid))
+GROUP BY 1
+`
+
+type HomeClosedByDayParams struct {
+	Timezone    string
+	WorkspaceID uuid.UUID
+	Since       time.Time
+	Until       time.Time
+	InboxID     *uuid.UUID
+	InboxIds    []uuid.UUID
+	AllInboxes  bool
+	ViewerID    uuid.UUID
+}
+
+type HomeClosedByDayRow struct {
+	Day time.Time
+	N   int64
+}
+
+func (q *Queries) HomeClosedByDay(ctx context.Context, arg HomeClosedByDayParams) ([]HomeClosedByDayRow, error) {
+	rows, err := q.db.Query(ctx, homeClosedByDay,
+		arg.Timezone,
+		arg.WorkspaceID,
+		arg.Since,
+		arg.Until,
+		arg.InboxID,
+		arg.InboxIds,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []HomeClosedByDayRow
+	for rows.Next() {
+		var i HomeClosedByDayRow
+		if err := rows.Scan(&i.Day, &i.N); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const homeConversationsByDay = `-- name: HomeConversationsByDay :many
 SELECT c.inbox_id, (c.created_at AT TIME ZONE $1::text)::date AS day, count(*) AS n
 FROM conversations c
 WHERE c.workspace_id = $2 AND c.last_activity_at >= $3::timestamptz
   AND c.created_at >= $3::timestamptz AND c.created_at <= $4::timestamptz AND NOT c.spam AND c.trashed_at IS NULL
   AND ($5::uuid IS NULL OR c.inbox_id = $5::uuid)
-  AND NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail')
-  AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
+  AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))
-  AND conversation_visible_to(c.draft_of, $8::uuid)
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $8::uuid))
+  AND conversation_visible_to(c.draft_of, $9::uuid)
 GROUP BY 1, 2
 `
 
@@ -32,6 +94,7 @@ type HomeConversationsByDayParams struct {
 	Since          time.Time
 	Until          time.Time
 	InboxID        *uuid.UUID
+	InboxIds       []uuid.UUID
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
@@ -50,6 +113,7 @@ func (q *Queries) HomeConversationsByDay(ctx context.Context, arg HomeConversati
 		arg.Since,
 		arg.Until,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
@@ -138,32 +202,22 @@ WITH open AS (
     FROM conversations c
     WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
       AND ($2::uuid IS NULL OR c.inbox_id = $2::uuid)
-      AND NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail')
-      AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      AND ($3::uuid[] IS NULL OR c.inbox_id = ANY($3::uuid[]))
+      AND ($3::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+      AND (($4::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
           SELECT 1 FROM inbox_viewers iv
-          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $4::uuid))
-      AND conversation_visible_to(c.draft_of, $5::uuid)
-), waiting AS (
-    SELECT o.id, o.inbox_id, o.subject, o.contact_id, o.channel_kind, w.since
-    FROM open o
-    CROSS JOIN LATERAL (
-        SELECT min(m.created_at)::timestamptz AS since FROM messages m
-        WHERE m.workspace_id = $1 AND m.conversation_id = o.id AND m.kind = 'message' AND m.direction = 'in'
-          AND m.created_at > coalesce((
-              SELECT max(r.created_at) FROM messages r
-              WHERE r.workspace_id = $1 AND r.conversation_id = o.id AND r.kind = 'message' AND r.direction = 'out'
-                AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
-    ) w
-    WHERE w.since IS NOT NULL
+          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $5::uuid))
+      AND conversation_visible_to(c.draft_of, $6::uuid)
 ), oldest AS (
-    SELECT id, inbox_id, subject, contact_id, channel_kind, since FROM waiting ORDER BY since, id LIMIT $6
+    SELECT o.id, o.inbox_id, o.subject, o.contact_id, o.channel_kind, ($7::timestamptz[])[w.ord]::timestamptz AS since
+    FROM unnest($8::uuid[]) WITH ORDINALITY AS w(id, ord)
+    JOIN open o ON o.id = w.id
 )
-SELECT n.open, n.unassigned, n.waiting, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
+SELECT n.open, n.unassigned, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
     o.channel_kind AS oldest_channel_kind, o.since AS oldest_since, coalesce(pv.body, '')::text AS oldest_preview,
     ct.id AS oldest_contact_id, ct.name AS oldest_contact_name, ce.email AS oldest_contact_email
 FROM (SELECT (SELECT count(*) FROM open)::bigint AS open,
-             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned,
-             (SELECT count(*) FROM waiting)::bigint AS waiting) n
+             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned) n
 LEFT JOIN oldest o ON true
 LEFT JOIN LATERAL (
     SELECT left(m.body, 2000)::text AS body FROM messages m
@@ -180,16 +234,17 @@ ORDER BY o.since, o.id
 type HomeInboxParams struct {
 	WorkspaceID    uuid.UUID
 	InboxID        *uuid.UUID
+	InboxIds       []uuid.UUID
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	ViewerMemberID *uuid.UUID
-	WaitingLimit   int32
+	WaitingSince   []time.Time
+	WaitingIds     []uuid.UUID
 }
 
 type HomeInboxRow struct {
 	Open               int64
 	Unassigned         int64
-	Waiting            int64
 	OldestID           *uuid.UUID
 	OldestInboxID      *uuid.UUID
 	OldestSubject      *string
@@ -205,10 +260,12 @@ func (q *Queries) HomeInbox(ctx context.Context, arg HomeInboxParams) ([]HomeInb
 	rows, err := q.db.Query(ctx, homeInbox,
 		arg.WorkspaceID,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.ViewerMemberID,
-		arg.WaitingLimit,
+		arg.WaitingSince,
+		arg.WaitingIds,
 	)
 	if err != nil {
 		return nil, err
@@ -220,7 +277,6 @@ func (q *Queries) HomeInbox(ctx context.Context, arg HomeInboxParams) ([]HomeInb
 		if err := rows.Scan(
 			&i.Open,
 			&i.Unassigned,
-			&i.Waiting,
 			&i.OldestID,
 			&i.OldestInboxID,
 			&i.OldestSubject,
@@ -323,41 +379,54 @@ func (q *Queries) HomeLastBroadcast(ctx context.Context, arg HomeLastBroadcastPa
 }
 
 const homeOpenLoad = `-- name: HomeOpenLoad :many
-SELECT i.id AS inbox_id, c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n
+SELECT i.id AS inbox_id, coalesce(i.product_inbox_id, i.id)::uuid AS product_id,
+    (i.product_inbox_id IS NULL OR EXISTS (
+        SELECT 1 FROM inboxes pv
+        WHERE pv.workspace_id = i.workspace_id AND pv.id = i.product_inbox_id
+          AND (($1::bool AND NOT pv.personal) OR EXISTS (
+              SELECT 1 FROM inbox_viewers pvv
+              WHERE pvv.workspace_id = pv.workspace_id AND pvv.inbox_id = pv.id AND pvv.viewer_id = $2::uuid))))::bool AS product_visible,
+    c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n
 FROM inboxes i
+JOIN inboxes pn ON pn.workspace_id = i.workspace_id AND pn.id = coalesce(i.product_inbox_id, i.id)
 LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
-    AND conversation_visible_to(c.draft_of, $1::uuid)
-WHERE i.workspace_id = $2 AND i.purpose = 'support'
-  AND ($3::uuid IS NULL OR i.id = $3::uuid)
-  AND (($4::bool AND NOT i.personal) OR EXISTS (
+    AND conversation_visible_to(c.draft_of, $3::uuid)
+WHERE i.workspace_id = $4 AND (i.purpose = 'support' OR i.product_inbox_id IS NOT NULL OR $5::uuid[] IS NOT NULL)
+  AND ($6::uuid IS NULL OR i.id = $6::uuid)
+  AND ($5::uuid[] IS NULL OR i.id = ANY($5::uuid[]))
+  AND (($1::bool AND NOT i.personal) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = $5::uuid))
-GROUP BY i.id, c.assignee_id, 3
-ORDER BY i.name, i.id
+      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = $2::uuid))
+GROUP BY i.id, i.workspace_id, i.name, i.product_inbox_id, pn.id, pn.name, c.assignee_id, 5
+ORDER BY pn.name, pn.id, i.name, i.id
 `
 
 type HomeOpenLoadParams struct {
-	ViewerMemberID *uuid.UUID
-	WorkspaceID    uuid.UUID
-	InboxID        *uuid.UUID
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+	WorkspaceID    uuid.UUID
+	InboxIds       []uuid.UUID
+	InboxID        *uuid.UUID
 }
 
 type HomeOpenLoadRow struct {
-	InboxID    uuid.UUID
-	AssigneeID *uuid.UUID
-	Feedback   bool
-	N          int64
+	InboxID        uuid.UUID
+	ProductID      uuid.UUID
+	ProductVisible bool
+	AssigneeID     *uuid.UUID
+	Feedback       bool
+	N              int64
 }
 
 func (q *Queries) HomeOpenLoad(ctx context.Context, arg HomeOpenLoadParams) ([]HomeOpenLoadRow, error) {
 	rows, err := q.db.Query(ctx, homeOpenLoad,
-		arg.ViewerMemberID,
-		arg.WorkspaceID,
-		arg.InboxID,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
+		arg.WorkspaceID,
+		arg.InboxIds,
+		arg.InboxID,
 	)
 	if err != nil {
 		return nil, err
@@ -368,6 +437,8 @@ func (q *Queries) HomeOpenLoad(ctx context.Context, arg HomeOpenLoadParams) ([]H
 		var i HomeOpenLoadRow
 		if err := rows.Scan(
 			&i.InboxID,
+			&i.ProductID,
+			&i.ProductVisible,
 			&i.AssigneeID,
 			&i.Feedback,
 			&i.N,
@@ -388,10 +459,11 @@ FROM conversations c
 WHERE c.workspace_id = $2 AND c.rated_at >= $3::timestamptz AND c.rated_at <= $4::timestamptz
   AND NOT c.spam AND c.kind <> 'feedback' AND c.trashed_at IS NULL
   AND ($5::uuid IS NULL OR c.inbox_id = $5::uuid)
-  AND NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail')
-  AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
+  AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $8::uuid))
 GROUP BY 1, 2, 3
 `
 
@@ -401,6 +473,7 @@ type HomeRatingsByDayParams struct {
 	Since       time.Time
 	Until       time.Time
 	InboxID     *uuid.UUID
+	InboxIds    []uuid.UUID
 	AllInboxes  bool
 	ViewerID    uuid.UUID
 }
@@ -419,6 +492,7 @@ func (q *Queries) HomeRatingsByDay(ctx context.Context, arg HomeRatingsByDayPara
 		arg.Since,
 		arg.Until,
 		arg.InboxID,
+		arg.InboxIds,
 		arg.AllInboxes,
 		arg.ViewerID,
 	)

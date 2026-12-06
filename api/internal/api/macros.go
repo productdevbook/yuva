@@ -358,6 +358,9 @@ func macroChange(m *store.Macro, then *oas.ConversationUpdate, now time.Time) (o
 	if then.AssigneeId.IsSpecified() {
 		upd.AssigneeId = then.AssigneeId
 	}
+	if then.TeamId.IsSpecified() {
+		upd.TeamId = then.TeamId
+	}
 	if then.Labels != nil {
 		upd.Labels = then.Labels
 	}
@@ -394,6 +397,27 @@ func (in *messageInput) takeMacroFields() error {
 		in.then = then
 	}
 	return nil
+}
+
+func lockThenTeam(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, then *oas.ConversationUpdate) error {
+	if then == nil || !then.TeamId.IsSpecified() || then.TeamId.IsNull() {
+		return nil
+	}
+	return shareLockTeam(ctx, q, workspaceID, then.TeamId.MustGet())
+}
+
+func macroToApply(ctx context.Context, q *store.Queries, p principal, id *uuid.UUID) (*store.Macro, error) {
+	if id == nil {
+		return nil, nil
+	}
+	m, err := q.GetMacroFor(ctx, store.GetMacroForParams{WorkspaceID: p.workspaceID, ID: *id, MemberID: p.memberRef()})
+	if store.IsNotFound(err) {
+		return nil, errMacroGone
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &m, nil
 }
 
 // applyAfterMessage applies a macro and then inside the message's transaction, after the message,
