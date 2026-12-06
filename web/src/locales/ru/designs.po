@@ -1155,10 +1155,6 @@ msgstr "Выберите блок, чтобы изменить его. Наст�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Выберите блок, чтобы изменить его. Эти настройки относятся ко всему письму."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Выбрать все"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Отправлено как тест"

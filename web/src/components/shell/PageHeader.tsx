@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, ChevronRightIcon, PanelRightIcon, PlusIcon, type LucideIcon } from "lucide-react"
+import { ArrowLeftIcon, ChevronRightIcon, PlusIcon, type LucideIcon } from "lucide-react"
 import { Fragment } from "react"
 import { Link, type To } from "react-router"
 
@@ -11,9 +11,9 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/common/Kbd"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { PlaceTabs } from "@/components/shell/PlaceTabs"
 import { usePhoneBackTarget } from "@/components/shell/PhoneBackBar"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { cn } from "@/lib/utils"
@@ -36,26 +36,6 @@ export type PrimaryAction = {
   onClick?: () => void
   shortcut?: string
   testId?: string
-}
-
-export function ShortcutTip({
-  label,
-  shortcut,
-  children,
-}: {
-  label: string
-  shortcut?: string
-  children: React.ReactElement
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={children} />
-      <TooltipContent>
-        {label}
-        {shortcut && <Kbd look="on-ink">{shortcut}</Kbd>}
-      </TooltipContent>
-    </Tooltip>
-  )
 }
 
 function Primary({ action, compact }: { action: PrimaryAction; compact?: boolean }) {
@@ -104,37 +84,6 @@ function Primary({ action, compact }: { action: PrimaryAction; compact?: boolean
         <PlusIcon aria-hidden />
       </Button>
     </>
-  )
-}
-
-function DetailsToggle({
-  open,
-  onToggle,
-  shortcut,
-  testId = "details-toggle",
-}: {
-  open: boolean
-  onToggle: () => void
-  shortcut?: string
-  testId?: string
-}) {
-  const { t } = useLingui()
-  const label = open ? t`Hide details` : t`Show details`
-  useHotkeys(shortcut ? { [shortcut]: onToggle } : {})
-  return (
-    <ShortcutTip label={label} shortcut={shortcut}>
-      <Button
-        variant="ghost"
-        size="icon-bar"
-        onClick={onToggle}
-        aria-pressed={open}
-        aria-label={label}
-        className="aria-pressed:bg-muted aria-pressed:text-foreground"
-        data-testid={testId}
-      >
-        <PanelRightIcon aria-hidden />
-      </Button>
-    </ShortcutTip>
   )
 }
 
@@ -218,11 +167,8 @@ export function PageHeader({
   crumbs,
   lead,
   product,
-  filter,
-  display,
   actions,
   primary,
-  details,
   size = "default",
   testId = "page-header",
 }: {
@@ -231,11 +177,8 @@ export function PageHeader({
   crumbs?: Crumb[]
   lead?: React.ReactNode
   product?: React.ReactNode
-  filter?: React.ReactNode
-  display?: React.ReactNode
   actions?: React.ReactNode
   primary?: PrimaryAction
-  details?: { open: boolean; onToggle: () => void; shortcut?: string; testId?: string }
   size?: "default" | "pane"
   testId?: string
 }) {
@@ -243,7 +186,13 @@ export function PageHeader({
   const trail = single ? undefined : crumbs
   const heading = single ? single.label : title
   const deep = (trail?.length ?? 0) > 1
-  const right = filter || display || actions || primary || details
+  const top = !back && !lead && !product && size === "default"
+  const h1 = (
+    <h1 className="m-0 min-w-0 truncate text-body font-semibold phone:text-heading" data-testid={single?.testId}>
+      {heading}
+    </h1>
+  )
+  const right = actions || primary
   return (
     <header
       className={cn(
@@ -260,12 +209,7 @@ export function PageHeader({
         ) : (
           <>
             <ProductSlot product={product} />
-            <h1
-              className="m-0 min-w-0 truncate text-body font-semibold phone:text-heading"
-              data-testid={single?.testId}
-            >
-              {heading}
-            </h1>
+            {top ? <PlaceTabs>{h1}</PlaceTabs> : h1}
           </>
         )}
       </div>
@@ -277,11 +221,8 @@ export function PageHeader({
               "phone:h-auto phone:min-h-10 phone:w-full phone:flex-wrap phone:justify-end phone:py-1 phone:not-has-[>:not(:empty)]:hidden"
           )}
         >
-          {filter}
-          {display}
           {actions}
           {primary && <Primary action={primary} compact={size === "pane"} />}
-          {details && <DetailsToggle {...details} />}
         </div>
       )}
     </header>

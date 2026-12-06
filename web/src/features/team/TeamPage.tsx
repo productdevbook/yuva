@@ -4,6 +4,7 @@ import { ArrowUpRightIcon, MailIcon, UserPlusIcon, UsersIcon } from "lucide-reac
 import { useCallback, useRef, useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { useShell } from "@/app/shell"
 import { byPresence, useMemberStatus } from "@/app/TeamMenu"
 import { colorFor, ErrorLine, InboxMark, useConfirm } from "@/components/common"
@@ -26,20 +27,20 @@ import {
 } from "@/components/common/PropertiesPanel"
 import { RadioChoices } from "@/components/common/RadioChoices"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { formatDate, formatShort, initials, ROLES, useEnumText } from "@/components/common/text"
-import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
-import { ViewTabs, type ViewTab } from "@/components/shell/ViewTabs"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
+import type { Views } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
-import { rememberChip } from "@/features/inbox/ChatList"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useConversations, useCounts, useStats } from "@/features/inbox/queries"
 import { MemberAddresses } from "@/features/team/MemberAddresses"
+import { TeamFrame, type TeamHead } from "@/features/team/TeamFrame"
 import { RemoveMemberDialog } from "@/features/team/RemoveMemberDialog"
 import { LinkRow, Rows, RowText } from "@/components/common/FormParts"
 import { TeamsView } from "@/features/settings/teams/TeamsPage"
@@ -453,7 +454,7 @@ function AssignedRows({ items, pending }: { items: ConversationListItem[]; pendi
         return (
           <LinkRow
             key={c.id}
-            to={`/conversations/${c.id}`}
+            to={`/inbox/${c.id}`}
             value={formatShort(c.last_activity_at, i18n.locale)}
             testId="member-conversation"
           >
@@ -542,7 +543,7 @@ function MemberDetail({ member: m }: { member: Member }) {
             variant="outline"
             size="bar"
             className="self-start"
-            render={<Link to={`/conversations/${s.conversationId}`} />}
+            render={<Link to={`/inbox/${s.conversationId}`} />}
             data-testid="member-viewing"
           >
             <Trans>Open what they see</Trans>
@@ -629,7 +630,7 @@ function useTeam() {
   const { workspaceId: ws } = useSession()
   const members = useMembers()
   const counts = useCounts().data
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const stats = useStats(inboxId).data
   const inboxes = useInboxes().data ?? []
   const queue = useConversations(
@@ -649,7 +650,7 @@ function useTeam() {
   const load = new Map((counts?.assignees ?? []).map((a) => [a.id, a.count]))
   const where = (m: Member): Product[] =>
     (m.role === "agent" ? inboxes.filter((_, i) => granted[i]?.data?.some((g) => g.id === m.id)) : inboxes).map(
-      (i) => ({ id: i.id, name: i.name, color: i.branding.color })
+      (i) => ({ id: i.id, name: i.name, color: productColor(i) })
     )
   const scopedIndex = inboxes.findIndex((i) => i.id === inboxId)
   const inScope = (m: Member) =>
@@ -718,7 +719,7 @@ function MemberProperties({ m, load, products }: { m: Member; load: number; prod
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const status = useMemberStatus()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const today = useStats(inboxId).data?.members.find((x) => x.member_id === m.id)
   const fmt = new Intl.NumberFormat(i18n.locale)
   const sentence = (label: string) => <span className="inline-block first-letter:uppercase">{label}</span>
@@ -751,7 +752,7 @@ function MemberProperties({ m, load, products }: { m: Member; load: number; prod
   )
 }
 
-function MembersView({ team, header }: { team: ReturnType<typeof useTeam>; header: React.ReactNode }) {
+function MembersView({ team, head }: { team: ReturnType<typeof useTeam>; head: TeamHead }) {
   const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const phone = useIsPhone()
@@ -779,7 +780,6 @@ function MembersView({ team, header }: { team: ReturnType<typeof useTeam>; heade
 
   const list = (
     <>
-      {header}
       <div ref={listRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto" data-testid="team-panel">
         <p className="m-0 px-4 py-3 text-small text-muted-foreground phone:px-3" data-testid="team-lede">
           {members.data ? (
@@ -795,8 +795,7 @@ function MembersView({ team, header }: { team: ReturnType<typeof useTeam>; heade
             <>
               {" · "}
               <Link
-                to="/conversations"
-                onClick={() => rememberChip("unassigned")}
+                to="/inbox?assignee=unassigned"
                 className="underline-offset-4 hover:text-foreground hover:underline"
                 data-testid="team-queue"
               >
@@ -893,31 +892,33 @@ function MembersView({ team, header }: { team: ReturnType<typeof useTeam>; heade
   )
 
   return (
-    <ListDetail
-      size="queue"
-      open={!!memberId}
-      back={{ label: t`Members`, to: "/team" }}
-      list={list}
-      detail={detail}
-      listEmpty={!members.isPending && order.length === 0}
-      first={members.isPending ? undefined : order[0]?.id}
-      onOpenFirst={openFirst}
-      empty={
-        <EmptyView
-          look="hero"
-          className="flex-1"
-          icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
-          title={t`No member open`}
-          text={t`Pick a member from the list, or move with j and k and open them with Enter.`}
-          testId="detail-empty"
-        />
-      }
-      testId="team-members-view"
-    />
+    <TeamFrame head={head} open={!!memberId}>
+      <ListDetail
+        size="queue"
+        open={!!memberId}
+        back={{ label: t`Members`, to: "/team" }}
+        list={list}
+        detail={detail}
+        listEmpty={!members.isPending && order.length === 0}
+        first={members.isPending ? undefined : order[0]?.id}
+        onOpenFirst={openFirst}
+        empty={
+          <EmptyView
+            look="hero"
+            className="flex-1"
+            icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
+            title={t`No member open`}
+            text={t`Pick a member from the list, or move with j and k and open them with Enter.`}
+            testId="detail-empty"
+          />
+        }
+        testId="team-members-view"
+      />
+    </TeamFrame>
   )
 }
 
-function InvitesView({ header }: { header: React.ReactNode }) {
+function InvitesView({ head }: { head: TeamHead }) {
   const { t } = useLingui()
   const phone = useIsPhone()
   const { canManage } = useSession()
@@ -952,7 +953,6 @@ function InvitesView({ header }: { header: React.ReactNode }) {
 
   const list = (
     <>
-      {header}
       <div ref={listRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto" data-testid="invites-view">
         <ul className="m-0 flex list-none flex-col p-0" aria-busy={invites.isPending} data-testid="invites">
           {invites.isPending ? (
@@ -1024,17 +1024,19 @@ function InvitesView({ header }: { header: React.ReactNode }) {
   )
 
   return (
-    <ListDetail
-      size="queue"
-      open={!!shown}
-      back={{ label: t`Invites`, onClick: () => pick(null) }}
-      list={list}
-      detail={detail}
-      listEmpty={!invites.isPending && items.length === 0}
-      first={invites.isPending ? undefined : items[0]?.id}
-      onOpenFirst={pick}
-      testId="team-invites-view"
-    />
+    <TeamFrame head={head} open={!!shown}>
+      <ListDetail
+        size="queue"
+        open={!!shown}
+        back={{ label: t`Invites`, onClick: () => pick(null) }}
+        list={list}
+        detail={detail}
+        listEmpty={!invites.isPending && items.length === 0}
+        first={invites.isPending ? undefined : items[0]?.id}
+        onOpenFirst={pick}
+        testId="team-invites-view"
+      />
+    </TeamFrame>
   )
 }
 
@@ -1046,41 +1048,31 @@ export function TeamPage({ tab = "members" }: { tab?: "members" | "teams" | "inv
   const pending = useInvites(canManage).data
   const [editing, setEditing] = useState<string | "new" | null>(null)
   const view = tab === "invites" && !canManage ? "members" : tab
-  const tabs: ViewTab[] = [
-    { key: "members", label: t`Members`, to: "/team", count: team.members.data?.length, testId: "team-tab-members" },
-    { key: "teams", label: t`Teams`, to: "/team/teams", count: teams?.length, testId: "team-nav-teams" },
-    ...(canManage
-      ? [
-          {
-            key: "invites",
-            label: t`Invites`,
-            to: "/team/invites",
-            count: pending?.length,
-            testId: "team-tab-invites",
-          },
-        ]
-      : []),
-  ]
+  const parts: Views = {
+    label: t`Team`,
+    current: view,
+    items: [
+      { key: "members", label: t`Members`, to: "/team", count: team.members.data?.length, testId: "team-tab-members" },
+      { key: "teams", label: t`Teams`, to: "/team/teams", count: teams?.length, testId: "team-nav-teams" },
+      ...(canManage
+        ? [
+            {
+              key: "invites",
+              label: t`Invites`,
+              to: "/team/invites",
+              count: pending?.length,
+              testId: "team-tab-invites",
+            },
+          ]
+        : []),
+    ],
+  }
   const primary: PrimaryAction | undefined = !canManage
     ? undefined
     : view === "teams"
       ? { label: t`New team`, onClick: () => setEditing("new"), testId: "team-new" }
       : { label: t`Invite a teammate`, icon: UserPlusIcon, to: "/team/invites?new=1", testId: "team-invite-open" }
-  const header = (
-    <>
-      <PageHeader size="pane" title={t`Team`} primary={primary} testId="team-head" />
-      {tabs.length > 1 && <ViewTabs tabs={tabs} current={view} label={t`Team`} />}
-    </>
-  )
-  return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="team-home">
-      {view === "teams" ? (
-        <TeamsView editing={editing} setEditing={setEditing} header={header} />
-      ) : view === "invites" ? (
-        <InvitesView header={header} />
-      ) : (
-        <MembersView team={team} header={header} />
-      )}
-    </div>
-  )
+  const head = { parts, primary }
+  if (view === "teams") return <TeamsView editing={editing} setEditing={setEditing} head={head} />
+  return view === "invites" ? <InvitesView head={head} /> : <MembersView team={team} head={head} />
 }

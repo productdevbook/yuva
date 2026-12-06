@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} の設定"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} にはウェブチャットチャンネルがありません。公開ボードが埋め込むため、先に追加してください。"
@@ -86,10 +91,6 @@ msgstr "ボード"
 msgid "Board deleted"
 msgstr "ボードを削除しました"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "ボードの設定"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Cookie を使わずに公開ボードのページビューを集計します。"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "ボードを作成"
 
@@ -157,10 +159,6 @@ msgstr "閉じる"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "完了"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "すべてのボード"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "設定"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "リリース済み。リンクされた未完了のフィードバック: {open}。送信できる返信が用意されています。"
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "作っているものを顧客に見せ、各アイデアの背景にあるフィードバックをリンクしましょう。アイデアを段階に分けるには、{missingName} のボードを作成してください。"
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

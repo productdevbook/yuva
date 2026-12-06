@@ -15,7 +15,12 @@ export function macroSteps(m: Macro): MacroStep[] {
   return steps
 }
 
-export function macroSetsStatus(pick: MacroPick) {
+export function macroAssigns(pick?: MacroPick) {
+  return !!pick && pick.macro.actions.assignee_id !== undefined && !pick.dropped.includes("assignee")
+}
+
+export function macroSetsStatus(pick?: MacroPick) {
+  if (!pick) return false
   const a = pick.macro.actions
   return (a.status !== undefined || a.snooze_minutes !== undefined) && !pick.dropped.includes("status")
 }

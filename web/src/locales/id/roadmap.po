@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: id\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} pengaturan"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} tidak punya saluran obrolan web. Tambahkan satu dulu, karena papan publik menyematkannya."
@@ -86,10 +91,6 @@ msgstr "Papan"
 msgid "Board deleted"
 msgstr "Papan dihapus"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Pengaturan papan"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Menghitung tampilan halaman papan publik tanpa cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Buat papan"
 
@@ -157,10 +159,6 @@ msgstr "Tutup"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Selesai"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Semua papan"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Pengaturan"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Dirilis. Masukan terbuka yang terhubung ke ide ini: {open}. Balasan siap dikirim."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Tunjukkan kepada pelanggan Anda apa yang sedang Anda bangun, dan hubungkan masukan di balik setiap ide. Buat papan untuk {missingName} untuk memilah ide ke dalam tahap."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

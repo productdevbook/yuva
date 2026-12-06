@@ -27,7 +27,7 @@ import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ToneChip } from "@/components/common/ToneChip"
-import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
+import { STATUS_KEYS } from "@/components/common/shortcuts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { ComponentForm, GroupForm } from "@/features/status/ComponentForms"
 import {

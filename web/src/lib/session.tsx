@@ -50,8 +50,6 @@ type Session = {
   workspaceId: string
   canManage: boolean
   isOwner: boolean
-  mailFirst: boolean
-  apart: boolean
   switchWorkspace: (id: string, to?: string) => void
 }
 
@@ -95,8 +93,6 @@ export function SessionProvider({
       workspaceId: membership.workspace.id,
       canManage: membership.role === "owner" || membership.role === "admin",
       isOwner: membership.role === "owner",
-      mailFirst: membership.workspace.focus === "mail",
-      apart: membership.role === "owner" || membership.role === "admin" || membership.workspace.focus === "mail",
       switchWorkspace: onSwitch,
     }),
     [me, membership, onSwitch]

@@ -1155,10 +1155,6 @@ msgstr "選擇一個區塊來更改它。設計設定適用於整封郵件。"
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "選擇一個區塊來更改它。這些設定適用於整封郵件。"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "全選"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "已作為測試傳送"

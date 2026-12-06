@@ -469,10 +469,6 @@ msgstr "Hľadať príspevky"
 msgid "Search entries…"
 msgstr "Hľadať v záznamoch…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Vybrať všetko"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Odoslať cez"
@@ -534,10 +530,6 @@ msgstr "Odberatelia: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Povedzte zákazníkom {inboxName}, čo je nové, vylepšené a opravené. Zostane nezverejnený, kým ho nezverejníte."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Povedzte zákazníkom, čo je nové, vylepšené a opravené, na verejnej stránke, v chatovom widgete a e-mailom."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

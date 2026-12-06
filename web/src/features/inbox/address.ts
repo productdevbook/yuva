@@ -1,0 +1,132 @@
+import { useCallback, useMemo } from "react"
+import { useLocation, useParams } from "react-router"
+
+import { fromViewFilters } from "@/features/inbox/views/filters"
+import { useView } from "@/features/inbox/views/queries"
+import type { ConversationFilters } from "@/lib/keys"
+import { useProduct } from "@/lib/products"
+
+export const STATUS_VIEWS = ["todo", "waiting", "snoozed", "done"] as const
+const MENU_VIEWS = ["all", "mentions", "suggested", "starred", "sent", "drafts", "scheduled", "spam", "trash"] as const
+
+export type InboxView = (typeof STATUS_VIEWS)[number] | (typeof MENU_VIEWS)[number]
+type InboxKind = "chat" | "mail" | "feedback"
+
+const KINDS: readonly string[] = ["chat", "mail", "feedback"]
+const VIEWS: readonly string[] = [...STATUS_VIEWS, ...MENU_VIEWS]
+const API_FILTERS = [
+  "label_id",
+  "team",
+  "team_id",
+  "sla_state",
+  "origin",
+  "broadcast_id",
+  "site",
+  "channel_kind",
+  "category",
+] as const
+const NARROWING = ["kind", "assignee", "unread", "order", ...API_FILTERS] as const
+const PASSING = ["m", "compose", "draft", "new", "thread"]
+
+const viewFilters: Partial<Record<InboxView, ConversationFilters>> = {
+  todo: { status: ["open"] },
+  waiting: { status: ["pending"] },
+  snoozed: { status: ["snoozed"] },
+  done: { status: ["closed"] },
+  starred: { starred: true },
+  sent: { sent: "mine" },
+  scheduled: { scheduled: "mine" },
+  spam: { spam: true },
+  trash: { trashed: true },
+}
+
+const kindFilters: Record<InboxKind, ConversationFilters> = {
+  chat: { purpose: "support", kind: ["conversation"] },
+  mail: { purpose: "mail" },
+  feedback: { kind: ["feedback"] },
+}
+
+type InboxChange = Record<string, string | undefined>
+
+export function inboxHref(search: string | URLSearchParams, change: InboxChange = {}, id?: string | null) {
+  const next = new URLSearchParams(search)
+  for (const key of PASSING) next.delete(key)
+  for (const [key, value] of Object.entries(change)) {
+    if (value) next.set(key, value)
+    else if (key === "product") next.set(key, "")
+    else next.delete(key)
+  }
+  if (next.get("view") === (next.get("q") ? "all" : "todo")) next.delete("view")
+  const out = next.toString()
+  return `/inbox${id ? `/${id}` : ""}${out ? `?${out}` : ""}`
+}
+
+function fieldsOf(params: URLSearchParams) {
+  return [...params].filter(([key]) => key.startsWith("field."))
+}
+
+export function useInboxAddress() {
+  const { search } = useLocation()
+  const id = useParams().conversationId ?? null
+  const params = useMemo(() => new URLSearchParams(search), [search])
+  const q = params.get("q") ?? ""
+  const raw = params.get("view") ?? ""
+  const savedId = /^[0-9a-f-]{36}$/i.test(raw) ? raw : null
+  const saved = useView(savedId)
+  const savedFilters = saved.data?.filters
+  const view: InboxView = VIEWS.includes(raw) ? (raw as InboxView) : q || savedId ? "all" : "todo"
+  const { id: product, product: scope } = useProduct()
+  const kindParam = params.get("kind") ?? ""
+  const kind = KINDS.includes(kindParam) ? (kindParam as InboxKind) : undefined
+  const assignee = params.get("assignee") ?? ""
+  const order = params.get("order") ?? ""
+
+  const filters = useMemo<ConversationFilters>(() => {
+    const picked: Record<string, string> = Object.fromEntries(fieldsOf(params))
+    for (const key of API_FILTERS) {
+      const value = params.get(key)
+      if (value) picked[key] = value
+    }
+    const base = savedId ? fromViewFilters(savedFilters ?? {}) : (viewFilters[view] ?? {})
+    const own = fromViewFilters(picked)
+    return {
+      ...base,
+      ...(kind ? kindFilters[kind] : {}),
+      ...own,
+      ...(base.fields || own.fields ? { fields: { ...base.fields, ...own.fields } } : {}),
+      ...(product ? { product_inbox_id: product } : {}),
+      ...(assignee ? { assignee } : {}),
+      ...(order === "due" ? { sort: "sla_due" as const } : {}),
+      ...(q ? { q } : {}),
+    }
+  }, [params, savedId, savedFilters, view, kind, product, assignee, order, q])
+
+  const href = useCallback((change: InboxChange = {}, to?: string | null) => inboxHref(search, change, to), [search])
+  const narrowed = NARROWING.some((key) => params.has(key)) || fieldsOf(params).length > 0
+  const cleared = useMemo<InboxChange>(
+    () =>
+      Object.fromEntries([...NARROWING, "q", ...fieldsOf(params).map(([key]) => key)].map((key) => [key, undefined])),
+    [params]
+  )
+
+  return {
+    id,
+    params,
+    view,
+    saved: savedId ? { id: savedId, view: saved.data, error: saved.error } : null,
+    ready: !savedId || !saved.isPending,
+    product,
+    scope,
+    kind,
+    assignee,
+    order,
+    unread: params.get("unread") === "1",
+    q,
+    filters,
+    narrowed,
+    cleared,
+    href,
+  }
+}
+
+export type InboxAddress = ReturnType<typeof useInboxAddress>

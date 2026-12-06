@@ -34,7 +34,7 @@ function RunRow({ run }: { run: AutomationRun }) {
         </time>
         <span className="text-caption text-faint">{text.trigger[run.trigger]}</span>
         <Link
-          to={`/conversations/${run.conversation_id}`}
+          to={`/inbox/${run.conversation_id}`}
           className="ms-auto text-caption font-medium text-brand hover:underline"
         >
           <Trans>Open conversation</Trans>

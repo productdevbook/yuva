@@ -1155,10 +1155,6 @@ msgstr "Odaberite blok da ga promijenite. Postavke dizajna vrijede za cijelu por
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Odaberite blok da ga promijenite. Ove postavke vrijede za cijelu poruku."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Odaberi sve"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Poslano kao test"

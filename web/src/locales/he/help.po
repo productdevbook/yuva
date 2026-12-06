@@ -139,10 +139,6 @@ msgstr "נכס אנליטיקס"
 msgid "Another help center already uses this address, now or before."
 msgstr "מרכז עזרה אחר משתמש בכתובת הזו, עכשיו או בעבר."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "ענו על שאלות נפוצות פעם אחת, בכתב. לכל מוצר יש מרכז עזרה משלו עם מאמרים, אוספים ודוח על מה שאנשים מחפשים. הדפים מתארחים אצל Yuva, אין מה להתקין באתר שלכם."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "מאמר"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "צפיות במאמרים"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "מאמרים"
 
@@ -278,6 +275,10 @@ msgstr "בלוק קוד"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "אוסף"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "אוספים"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "קבצו מאמרים כדי שמבקרים יוכלו לדפדף. או�
 msgid "Heading"
 msgstr "כותרת"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "מרכז עזרה"
@@ -624,10 +626,6 @@ msgstr "מאמר חדש"
 msgid "New collection"
 msgstr "אוסף חדש"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "מרכז עזרה חדש עבור {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "אף מאמר לא קיבל ״לא״ בתקופה הזו."
@@ -662,10 +660,9 @@ msgstr "אין טיוטות."
 msgid "No earlier versions yet."
 msgstr "עדיין אין גרסאות קודמות."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "עדיין אין מרכז עזרה עבור {0}"
+msgid "No help center yet"
+msgstr "עדיין אין מרכז עזרה"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "חיפוש במאמרים…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "פערים בחיפוש"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "חיפוש בכותרות"
 
@@ -906,10 +907,6 @@ msgstr "חיפושים"
 msgid "Searches with no result"
 msgstr "חיפושים ללא תוצאה"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "בחירת הכול"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "נשלחו"
@@ -918,6 +915,7 @@ msgstr "נשלחו"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "הגדרות"

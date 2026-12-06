@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} nastavení"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} nemá kanál webového chatu. Najprv nejaký pridajte, verejná nástenka ho vkladá."
@@ -86,10 +91,6 @@ msgstr "Nástenka"
 msgid "Board deleted"
 msgstr "Nástenka bola odstránená"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Nastavenia nástenky"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Počíta zobrazenia stránok verejnej nástenky bez cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Vytvoriť nástenku"
 
@@ -157,10 +159,6 @@ msgstr "Skryť"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Hotovo"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Každá nástenka"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Nastavenia"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Dodané. Otvorená spätná väzba, ktorá je k tomu prepojená: {open}. Odpoveď je pripravená na odoslanie."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Ukážte zákazníkom, čo staviate, a prepojte spätnú väzbu za každým nápadom. Vytvorte nástenku pre {missingName} a zoraďte nápady do fáz."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

@@ -1155,10 +1155,6 @@ msgstr "Değiştirmek için bir blok seçin. Tasarım ayarları e-postanın tama
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Değiştirmek için bir blok seçin. Bu ayarlar e-postanın tamamı için geçerli."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Tümünü seç"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Deneme olarak gönderildi"

@@ -16,7 +16,7 @@ export function useContact(id: string | undefined) {
   })
 }
 
-export function contactPresenceQuery(ws: string, id: string | undefined) {
+function contactPresenceQuery(ws: string, id: string | undefined) {
   return {
     queryKey: keys.contactPresence(ws, id ?? ""),
     queryFn: () => unwrap(api.GET("/v1/contacts/{contactId}/presence", { params: { path: { contactId: id! } } })),
@@ -82,19 +82,19 @@ export type DirectoryFilter = { kind?: "known" | "visitor"; open?: boolean }
 export function useContactDirectory(
   q: string,
   filter: DirectoryFilter,
-  inboxId?: string,
+  productId?: string,
   sort: "created" | "last_seen" = "last_seen"
 ) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
-    queryKey: [...keys.contactSearch(ws), "directory", q, filter.kind ?? "", !!filter.open, inboxId ?? "", sort],
+    queryKey: [...keys.contactSearch(ws), "directory", q, filter.kind ?? "", !!filter.open, productId ?? "", sort],
     queryFn: ({ pageParam }) =>
       unwrap(
         api.GET("/v1/contacts", {
           params: {
             query: {
               q: q || undefined,
-              inbox_id: inboxId || undefined,
+              product_inbox_id: productId || undefined,
               kind: filter.kind,
               has_open: filter.open ? true : undefined,
               sort: q ? undefined : sort,

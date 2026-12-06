@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "ସମସ୍ତ ଲକ୍ଷ୍ୟ"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "ସମସ୍ତ ସାଇଟ୍ ଓ ଆପ୍"
 
@@ -329,11 +328,6 @@ msgstr "ମାଲିକ କିମ୍ବା ଆଡମିନ୍ ପ୍ରପର୍
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "ମାଲିକ କିମ୍ବା ଆଡମିନ୍ ସମ୍ମତି ସୁବିଧାରେ ସ୍ଥାୟୀ ID ଚାଲୁ କରିପାରିବେ।"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "ଆନାଲିଟିକ୍ସ"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "ଏକ ପ୍ୟାଟର୍ନ ସହ ମେଳ ଖାଉଥିବା �
 msgid "Pages viewed."
 msgstr "ଦେଖାଯାଇଥିବା ପୃଷ୍ଠା।"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "ପୃଷ୍ଠା, ଉତ୍ସ, ସ୍ଥାନ ଓ ଡିଭାଇସ୍, କୁକି ବିନା, IP ଠିକଣା ସଂରକ୍ଷଣ ବିନା ଏବଂ ଆଇନ ଅନୁମତି ଦେଉଥିବା ସ୍ଥାନରେ ସମ୍ମତି ବ୍ୟାନର ବିନା।"
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "ପୃଷ୍ଠା ଦେଖା"
@@ -2754,6 +2744,7 @@ msgstr "ଦେଖା ଦୁଇ ଘଣ୍ଟାରେ {now} କୁ ବଢ଼ି�
 msgid "Visit duration"
 msgstr "ପରିଦର୍ଶନ ଅବଧି"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

@@ -1,7 +1,7 @@
-import { useLingui } from "@lingui/react/macro"
 import { Link, type To } from "react-router"
 
-import { Checkbox } from "@/components/ui/checkbox"
+import { RowMark } from "@/components/common/RowMark"
+import { useRowPick } from "@/hooks/use-row-pick"
 import { cn } from "@/lib/utils"
 
 export type RowCheck = {
@@ -63,14 +63,14 @@ export function ListRow({
   className?: string
   testId?: string
 }) {
-  const { t } = useLingui()
   const two = variant === "two-line"
-  const name = check?.name
+  const pick = check?.hidden ? undefined : check
+  const { press, onPress } = useRowPick(pick, onClick)
   if (variant === "queue" || variant === "trail") {
     const queue = variant === "queue"
     const content = queue ? (
       <>
-        {icon && <span className={cn("shrink-0", dim && "opacity-55")}>{icon}</span>}
+        {icon && !check && <span className={cn("shrink-0", dim && "opacity-55")}>{icon}</span>}
         <span className="flex min-w-0 grow flex-col gap-0.5">
           <span className="flex items-baseline gap-2">
             <span
@@ -120,28 +120,21 @@ export function ListRow({
         data-row-id={rowId}
         data-selected={check?.checked || undefined}
         data-testid={testId}
+        {...press}
       >
         {check && (
-          <span className={cn("flex items-start pt-2", check.hidden && "invisible")}>
-            <span className="flex size-6 items-center justify-center">
-              <Checkbox
-                tone="ink"
-                checked={check.checked}
-                onCheckedChange={(_, d) => check.onToggle("shiftKey" in d.event && !!d.event.shiftKey)}
-                aria-label={t`Select ${name}`}
-                data-testid="row-check"
-              />
-            </span>
-          </span>
+          <RowMark pick={pick} name={check.name} className="mt-2.5 min-h-6 min-w-6 self-start">
+            {icon}
+          </RowMark>
         )}
         {to !== undefined ? (
-          <Link to={to} onClick={onClick} aria-label={label} aria-current={current || undefined} className={cls}>
+          <Link to={to} onClick={onPress} aria-label={label} aria-current={current || undefined} className={cls}>
             {content}
           </Link>
         ) : (
           <button
             type="button"
-            onClick={onClick}
+            onClick={onPress}
             aria-label={label}
             aria-current={current || undefined}
             className={cls}
@@ -154,8 +147,8 @@ export function ListRow({
     )
   }
   const body = two ? (
-    <>
-      {icon && <span className="flex size-4 shrink-0 items-center justify-center self-start pt-0.5">{icon}</span>}
+    <span className="flex min-w-0 flex-1 items-start gap-2.5">
+      {icon && !check && <span className="flex h-4.5 w-4 shrink-0 items-center justify-center">{icon}</span>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex min-w-0 items-center gap-2">
           <span className={cn("min-w-0 flex-1 truncate text-small", unread ? "font-medium" : "text-fg2")}>
@@ -173,10 +166,10 @@ export function ListRow({
           {secondary && <span className="min-w-0 flex-1 truncate text-muted-foreground">{secondary}</span>}
         </span>
       </span>
-    </>
+    </span>
   ) : (
     <>
-      {icon && <span className="flex size-4 shrink-0 items-center justify-center">{icon}</span>}
+      {icon && !check && <span className="flex size-4 shrink-0 items-center justify-center">{icon}</span>}
       {identifier && (
         <span className="shrink-0 text-caption text-muted-foreground tabular-nums phone:hidden">{identifier}</span>
       )}
@@ -198,9 +191,9 @@ export function ListRow({
   )
   const inner = cn(
     "flex min-w-0 flex-1 items-center gap-2.5 self-stretch px-4 text-start text-small outline-none phone:px-3",
-    check && "ps-1 phone:ps-1"
+    check && "ps-1.5 phone:ps-1.5"
   )
-  const indent = depth ? { paddingInlineStart: `${(check ? 4 : 16) + depth * 20}px` } : undefined
+  const indent = depth ? { paddingInlineStart: `${(check ? 6 : 16) + depth * 20}px` } : undefined
   return (
     <li
       ref={rowRef}
@@ -214,22 +207,17 @@ export function ListRow({
       data-row-id={rowId}
       data-selected={check?.checked || undefined}
       data-testid={testId}
+      {...press}
     >
       {check && (
-        <span className={cn("ms-1.5 flex size-6 shrink-0 items-center justify-center", check.hidden && "invisible")}>
-          <Checkbox
-            tone="ink"
-            checked={check.checked}
-            onCheckedChange={(_, d) => check.onToggle("shiftKey" in d.event && !!d.event.shiftKey)}
-            aria-label={t`Select ${name}`}
-            data-testid="row-check"
-          />
-        </span>
+        <RowMark pick={pick} name={check.name} className="ms-3 size-6 phone:ms-2">
+          {icon}
+        </RowMark>
       )}
       {to !== undefined ? (
         <Link
           to={to}
-          onClick={onClick}
+          onClick={onPress}
           aria-label={label}
           aria-current={current || undefined}
           className={inner}
@@ -240,7 +228,7 @@ export function ListRow({
       ) : onClick ? (
         <button
           type="button"
-          onClick={onClick}
+          onClick={onPress}
           aria-label={label}
           aria-current={current || undefined}
           className={inner}

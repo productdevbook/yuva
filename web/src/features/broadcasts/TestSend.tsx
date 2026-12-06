@@ -3,7 +3,7 @@ import { CheckIcon, LoaderIcon, SendIcon, UserRoundIcon, XIcon } from "lucide-re
 import { useState } from "react"
 
 import { CheckItem, CheckList, ErrorLine, MemberAvatar } from "@/components/common"
-import { BROADCAST_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS, keyLabel } from "@/components/common/shortcuts"
 import { formatRelative, useLanguageName } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"

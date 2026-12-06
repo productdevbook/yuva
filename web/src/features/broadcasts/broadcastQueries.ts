@@ -19,10 +19,6 @@ import { keys } from "@/lib/keys"
 import { setBroadcast } from "@/lib/live"
 import { meKey, useSession } from "@/lib/session"
 
-export function broadcastLink(id: string, tab?: string) {
-  return `/broadcasts/${id}${tab ? `?tab=${tab}` : ""}`
-}
-
 const ACTIVE: BroadcastState[] = ["preparing", "sending", "paused"]
 export const FINISHED: BroadcastState[] = ["sent", "cancelled", "failed"]
 

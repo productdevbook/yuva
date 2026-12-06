@@ -139,10 +139,6 @@ msgstr "Thuộc tính phân tích"
 msgid "Another help center already uses this address, now or before."
 msgstr "Một trung tâm trợ giúp khác đang hoặc đã dùng địa chỉ này."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Trả lời các câu hỏi thường gặp một lần, bằng văn bản. Mỗi sản phẩm có trung tâm trợ giúp riêng với bài viết, bộ sưu tập và báo cáo về những gì mọi người tìm kiếm. Trang do Yuva lưu trữ nên không cần cài gì trên trang web của bạn."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Bài viết"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Lượt xem bài viết"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Bài viết"
 
@@ -277,6 +274,10 @@ msgstr "Khối mã"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "Bộ sưu tập"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "Bộ sưu tập"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "Nhóm các bài viết để khách truy cập có thể duyệt. Một 
 msgid "Heading"
 msgstr "Tiêu đề"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Trung tâm trợ giúp"
@@ -624,10 +626,6 @@ msgstr "Bài viết mới"
 msgid "New collection"
 msgstr "Bộ sưu tập mới"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Trung tâm trợ giúp mới cho {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Không bài viết nào nhận được câu trả lời “không” trong giai đoạn này."
@@ -662,10 +660,9 @@ msgstr "Không có bản nháp."
 msgid "No earlier versions yet."
 msgstr "Chưa có phiên bản trước."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Chưa có trung tâm trợ giúp cho {0}"
+msgid "No help center yet"
+msgstr "Chưa có trung tâm trợ giúp"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Tìm trong bài viết…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Khoảng trống tìm kiếm"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Tìm trong tiêu đề"
 
@@ -906,10 +907,6 @@ msgstr "Lượt tìm kiếm"
 msgid "Searches with no result"
 msgstr "Tìm kiếm không có kết quả"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Chọn tất cả"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Đã gửi"
@@ -918,6 +915,7 @@ msgstr "Đã gửi"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Cài đặt"

@@ -92,14 +92,14 @@ async function show(title: string, body: string, conversationId: string) {
     renotify: true,
     icon: "/icons/icon-192.png",
     badge: "/icons/badge-96.png",
-    data: { url: `/conversations/${conversationId}` },
+    data: { url: `/inbox/${conversationId}` },
   }
   const reg = await serviceWorkerRegistration().catch(() => null)
   if (reg) return reg.showNotification(title, options)
   const n = new Notification(title, options)
   n.onclick = () => {
     window.focus()
-    window.location.assign(`/conversations/${conversationId}`)
+    window.location.assign(`/inbox/${conversationId}`)
   }
 }
 

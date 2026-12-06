@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { designPatch, type DesignPick } from "@/components/common/designChoice"
+import { messageForm } from "@/features/conversation/messageForm"
 import { withRequiredFields } from "@/features/fields/required"
 import {
   api,
@@ -134,18 +135,7 @@ function sendMessage(conversationId: string, { files, ...body }: Outgoing) {
     api.POST("/v1/conversations/{conversationId}/messages", {
       ...path,
       body: { ...body, files: [] },
-      bodySerializer: () => {
-        const form = new FormData()
-        for (const [k, v] of Object.entries(body)) {
-          if (Array.isArray(v)) {
-            if (v.length === 0 && k === "cc") form.append(k, "")
-            for (const x of v) form.append(k, String(x))
-          } else if (k === "then") form.append(k, JSON.stringify(v))
-          else if (v !== undefined && v !== "") form.append(k, String(v))
-        }
-        for (const f of files) form.append("files", f, f.name)
-        return form
-      },
+      bodySerializer: () => messageForm(body, files),
     })
   )
 }

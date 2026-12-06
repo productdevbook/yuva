@@ -4,7 +4,7 @@ import { Link } from "react-router"
 
 import { Notice, ProgressBar } from "@/components/common"
 import { formatDateTime, formatRelative, useEnumText } from "@/components/common/text"
-import { keyLabel } from "@/components/common/ShortcutSheet"
+import { keyLabel } from "@/components/common/shortcuts"
 import type { Broadcast, BroadcastKind, BroadcastState, Channel, WorkspaceBroadcasts } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { clock, utcLine, zoneCity } from "@/lib/zones"

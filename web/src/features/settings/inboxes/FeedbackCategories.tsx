@@ -205,7 +205,7 @@ export function FeedbackCategoriesBlock({
           return (
             <li
               key={i}
-              className="flex items-start gap-3 border-b px-4.5 py-3 phone:flex-wrap"
+              className="flex items-start gap-3 border-b py-3 phone:flex-wrap"
               data-testid="category-row"
               data-category={c.key}
             >

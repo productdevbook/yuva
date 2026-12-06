@@ -11,11 +11,10 @@ import { FormGrid, FormPage } from "@/components/common/FormPage"
 import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ListRow } from "@/components/common/ListRow"
-import { ProductScopeCrumb, useProductScope } from "@/components/common/ProductFilter"
-import { LIST_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { LIST_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { InlineSearch } from "@/components/shell/InlineSearch"
-import { PageHeader, ShortcutTip } from "@/components/shell/PageHeader"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -48,8 +47,10 @@ import {
 } from "@/features/broadcasts/queries"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { idempotencyKey } from "@/features/setup/draft"
+import { useAddress } from "@/hooks/use-address"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { api, unwrap, type MailingList } from "@/lib/api"
+import { useProductInbox } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -205,7 +206,8 @@ export function ListsOverview() {
   const views = useViewNames()
   const num = useNumber()
   const inboxes = useInboxes().data
-  const { chosen, inboxId, params, set } = useProductScope()
+  const inboxId = useProductInbox()
+  const { params, set } = useAddress()
   const raw = params.get("tab") as View | null
   const view: View = raw && VIEWS.includes(raw) ? raw : "lists"
   const archived = view === "archived"
@@ -258,17 +260,13 @@ export function ListsOverview() {
     {
       ...(canManage ? { [LIST_KEYS.create]: () => setCreating(true) } : {}),
       ...(canManage && importable.length > 0 ? { [LIST_KEYS.import]: startImport } : {}),
-      [LIST_KEYS.lists]: () => set("tab", ""),
-      [LIST_KEYS.archived]: () => set("tab", "archived"),
+      [LIST_KEYS.lists]: () => set({ tab: "" }),
+      [LIST_KEYS.archived]: () => set({ tab: "archived" }),
       [SHORTCUTS.search]: () => search.current?.focus(),
     },
     !creating
   )
-  const anyFilter = !!(q || chosen)
-  const clearFilters = () => {
-    set("q", "")
-    set("inbox", "")
-  }
+  const clearFilters = () => set({ q: "" })
   const sized = (x: typeof open) =>
     x.data && !x.hasNextPage ? x.data.pages.reduce((n, p) => n + p.items.length, 0) : undefined
   const tabs = [
@@ -331,21 +329,20 @@ export function ListsOverview() {
         </ShortcutTip>
       )
     ))
+  const blank = !!lists.data && matching.length === 0 && !needle && !archived
+  const create =
+    canManage && !creating
+      ? { label: t`New list`, onClick: () => setCreating(true), testId: "lists-home-new" }
+      : undefined
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="lists-home">
-      <PageHeader
-        title={t`Subscribers and lists`}
-        actions={importAction}
-        primary={
-          canManage ? { label: t`New list`, onClick: () => setCreating(true), testId: "lists-home-new" } : undefined
-        }
-        testId="lists-head"
-      />
-      <ViewTabs tabs={tabs} current={view} label={views.lists}>
-        <ProductScopeCrumb value={chosen} onChange={(id) => set("inbox", id)} look="chip" />
+    <PlaceFrame
+      title={t`Subscribers and lists`}
+      primary={blank ? undefined : create}
+      states={{ label: views.lists, items: tabs, current: view }}
+      search={
         <InlineSearch
           value={q}
-          onChange={(v) => set("q", v)}
+          onChange={(v) => set({ q: v })}
           inputRef={search}
           placeholder={t`Search lists…`}
           label={t`Search lists`}
@@ -360,97 +357,98 @@ export function ListsOverview() {
           }}
           testId="lists-search"
         />
-      </ViewTabs>
-      <div ref={listRef} className="pb-page flex min-h-0 flex-1 flex-col overflow-y-auto" data-testid="list">
-        {creating && (
-          <div className="px-4 pt-3 phone:px-3">
-            <NewListForm inboxId={inboxId} onClose={() => setCreating(false)} />
-          </div>
-        )}
-        <ul
-          className="m-0 flex list-none flex-col p-0"
-          aria-label={views.lists}
-          aria-busy={lists.isPending}
-          data-testid="lists-table"
-        >
-          {lists.isPending ? (
-            <ListSkeleton />
-          ) : (
-            groups.map((g) => (
-              <li key={g.key} className="flex flex-col" data-testid="list-group">
-                {grouped && (
-                  <GroupHeader
-                    name={g.name}
-                    count={g.rows.length}
-                    color={g.color}
-                    open={!closed.has(g.key)}
-                    onToggle={() => toggleGroup(g.key)}
-                    testId={`group-${g.key}`}
-                  />
-                )}
-                {!(grouped && closed.has(g.key)) && (
-                  <ul className="m-0 flex list-none flex-col p-0">
-                    {g.rows.map((l) => (
-                      <Row key={l.id} l={l} cursor={l.id === cursorId} />
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          )}
-        </ul>
-        {lists.error && !lists.data ? (
-          <ErrorLine error={lists.error} className="px-4 py-4" />
+      }
+      actions={importAction}
+      scrollRef={listRef}
+      testId="lists-home"
+      headTestId="lists-head"
+    >
+      {creating && (
+        <div className="px-4 pt-3 phone:px-3">
+          <NewListForm inboxId={inboxId} onClose={() => setCreating(false)} />
+        </div>
+      )}
+      <ul
+        className="m-0 flex list-none flex-col p-0"
+        aria-label={views.lists}
+        aria-busy={lists.isPending}
+        data-testid="lists-table"
+      >
+        {lists.isPending ? (
+          <ListSkeleton />
         ) : (
-          !lists.isPending &&
-          matching.length === 0 && (
-            <EmptyView
-              look="hero"
-              icon={<ListChecksIcon aria-hidden className="size-6.5 text-faint" />}
-              testId="lists-empty"
-              title={
-                needle ? (
-                  <Trans>No list matches “{q}”.</Trans>
-                ) : archived ? (
-                  <Trans>No archived lists</Trans>
-                ) : (
-                  <Trans>No mailing lists yet</Trans>
-                )
-              }
-              text={
-                !needle &&
-                !archived &&
-                (canManage ? (
-                  <Trans>Who agreed to hear from you, with consent recorded</Trans>
-                ) : (
-                  <span data-testid="lists-read-only">
-                    <Trans>Owners and admins create lists, add subscribers and send broadcasts.</Trans>
-                  </span>
-                ))
-              }
-              action={
-                anyFilter && (
-                  <Button variant="line" size="bar" onClick={clearFilters} data-testid="lists-clear">
-                    <Trans>Clear filters</Trans>
-                  </Button>
-                )
-              }
-            />
-          )
+          groups.map((g) => (
+            <li key={g.key} className="flex flex-col" data-testid="list-group">
+              {grouped && (
+                <GroupHeader
+                  name={g.name}
+                  count={g.rows.length}
+                  color={g.color}
+                  open={!closed.has(g.key)}
+                  onToggle={() => toggleGroup(g.key)}
+                  testId={`group-${g.key}`}
+                />
+              )}
+              {!(grouped && closed.has(g.key)) && (
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {g.rows.map((l) => (
+                    <Row key={l.id} l={l} cursor={l.id === cursorId} />
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
         )}
-        {lists.hasNextPage && (
-          <div className="px-4 py-3">
-            <Button
-              variant="line"
-              size="bar"
-              onClick={() => void lists.fetchNextPage()}
-              disabled={lists.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
-    </div>
+      </ul>
+      {lists.error && !lists.data ? (
+        <ErrorLine error={lists.error} className="px-4 py-4" />
+      ) : (
+        !lists.isPending &&
+        matching.length === 0 && (
+          <EmptyView
+            look="hero"
+            icon={<ListChecksIcon aria-hidden className="size-6.5 text-faint" />}
+            testId="lists-empty"
+            title={
+              needle ? (
+                <Trans>No list matches “{q}”.</Trans>
+              ) : archived ? (
+                <Trans>No archived lists</Trans>
+              ) : (
+                <Trans>No mailing lists yet</Trans>
+              )
+            }
+            text={
+              blank &&
+              !canManage && (
+                <span data-testid="lists-read-only">
+                  <Trans>Owners and admins create lists, add subscribers and send broadcasts.</Trans>
+                </span>
+              )
+            }
+            primary={blank ? create : undefined}
+            action={
+              needle && (
+                <Button variant="line" size="bar" onClick={clearFilters} data-testid="lists-clear">
+                  <Trans>Clear filters</Trans>
+                </Button>
+              )
+            }
+          />
+        )
+      )}
+      {lists.hasNextPage && (
+        <div className="px-4 py-3">
+          <Button
+            variant="line"
+            size="bar"
+            onClick={() => void lists.fetchNextPage()}
+            disabled={lists.isFetchingNextPage}
+          >
+            <Trans>Load more</Trans>
+          </Button>
+        </div>
+      )}
+    </PlaceFrame>
   )
 }

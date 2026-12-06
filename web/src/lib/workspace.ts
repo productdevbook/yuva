@@ -27,6 +27,10 @@ export function useMemberMap() {
   return new Map((members ?? []).map((m) => [m.id, m]))
 }
 
+export function memberName(m: { name: string; email: string }) {
+  return m.name || m.email.split("@")[0]
+}
+
 export function isSupport(inbox: Inbox) {
   return inbox.purpose !== "mail"
 }

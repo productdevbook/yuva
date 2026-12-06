@@ -1155,10 +1155,6 @@ msgstr "ବଦଳାଇବାକୁ ଏକ ବ୍ଲକ୍ ବାଛନ୍ତୁ
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "ବଦଳାଇବାକୁ ଏକ ବ୍ଲକ୍ ବାଛନ୍ତୁ। ଏହି ସେଟିଂସ୍ ସମଗ୍ର ମେଲ୍ ପାଇଁ ଲାଗୁ ହୁଏ।"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "ସବୁ ବାଛନ୍ତୁ"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ଟେଷ୍ଟ ଭାବେ ପଠାଗଲା"

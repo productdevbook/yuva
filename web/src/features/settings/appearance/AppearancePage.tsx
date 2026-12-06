@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { ChoiceSelect, Rows, Section } from "@/components/common/FormParts"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { SettingsPage } from "@/features/settings/SettingsPage"
 import { setEmailView, useEmailView, type EmailView } from "@/lib/emailView"
 import { setTheme, useTheme, type Theme } from "@/lib/theme"
 
@@ -11,8 +11,7 @@ export function AppearancePage() {
   const theme = useTheme()
   const emailView = useEmailView()
   return (
-    <>
-      <SettingsHeader title={<Trans>Appearance</Trans>} />
+    <SettingsPage part="appearance">
       <Section description={<Trans>These choices are kept on this device only.</Trans>}>
         <SettingsGroup flush>
           <Rows>
@@ -52,6 +51,6 @@ export function AppearancePage() {
           </Rows>
         </SettingsGroup>
       </Section>
-    </>
+    </SettingsPage>
   )
 }

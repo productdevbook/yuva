@@ -6,10 +6,9 @@ import { BrowserRouter } from "react-router"
 
 import "./index.css"
 import { AppRoutes } from "@/app/routes"
-import { SsoRequiredDialog } from "@/app/SsoRequiredDialog"
+import { SsoPrompt } from "@/app/SsoPrompt"
 import { PageViews } from "@/components/common/PageViews"
 import { ServiceWorkerBridge } from "@/components/common/ServiceWorkerBridge"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { activate, i18n, initialLocale, setLocaleCookieDomain } from "@/i18n"
 import { ApiError, versionQuery } from "@/lib/api"
 import { startPwa } from "@/lib/pwa"
@@ -43,14 +42,12 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <I18nProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider delay={300}>
-          <BrowserRouter>
-            <ServiceWorkerBridge />
-            <PageViews />
-            <AppRoutes />
-            <SsoRequiredDialog />
-          </BrowserRouter>
-        </TooltipProvider>
+        <BrowserRouter>
+          <ServiceWorkerBridge />
+          <PageViews />
+          <AppRoutes />
+          <SsoPrompt />
+        </BrowserRouter>
       </QueryClientProvider>
     </I18nProvider>
   </StrictMode>

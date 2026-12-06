@@ -139,10 +139,6 @@ msgstr "اینالیٹکس پراپرٹی"
 msgid "Another help center already uses this address, now or before."
 msgstr "کوئی اور مدد مرکز یہ پتہ اب یا پہلے استعمال کرتا ہے۔"
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "عام سوالات کا جواب ایک بار، تحریری طور پر دیں۔ ہر پروڈکٹ کا اپنا ہیلپ سینٹر ہوتا ہے جس میں مضامین، مجموعے اور لوگ کیا تلاش کرتے ہیں اس کی رپورٹ ہوتی ہے۔ صفحات Yuva ہوسٹ کرتا ہے، اس لیے آپ کی سائٹ پر کچھ انسٹال نہیں کرنا پڑتا۔"
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "مضمون"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "مضامین کے ملاحظات"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "مضامین"
 
@@ -278,6 +275,10 @@ msgstr "کوڈ بلاک"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "مجموعہ"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "مجموعے"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "مضامین کو گروپ کریں تاکہ زائرین براؤز ک�
 msgid "Heading"
 msgstr "سرخی"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "مدد مرکز"
@@ -624,10 +626,6 @@ msgstr "نیا مضمون"
 msgid "New collection"
 msgstr "نیا مجموعہ"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product} کے لیے نیا ہیلپ سینٹر"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "اس مدت میں کسی مضمون کو “نہیں” نہیں ملا۔"
@@ -662,10 +660,9 @@ msgstr "کوئی مسودہ نہیں۔"
 msgid "No earlier versions yet."
 msgstr "ابھی کوئی پچھلا ورژن نہیں۔"
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} کے لیے ابھی کوئی ہیلپ سینٹر نہیں ہے"
+msgid "No help center yet"
+msgstr "ابھی کوئی مدد مرکز نہیں"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "مضامین میں تلاش کریں…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "تلاش کے خلا"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "عنوانات میں تلاش کریں"
 
@@ -906,10 +907,6 @@ msgstr "تلاشیں"
 msgid "Searches with no result"
 msgstr "بغیر نتیجے کی تلاشیں"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "سب منتخب کریں"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "بھیجے گئے"
@@ -918,6 +915,7 @@ msgstr "بھیجے گئے"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "ترتیبات"

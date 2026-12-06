@@ -9,8 +9,7 @@ import { FormGrid, FormPage } from "@/components/common/FormPage"
 import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { formatDateTime, formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -338,9 +337,6 @@ export function ArticlesTab({
         />
       ) : (
         <>
-          <SelectAllRow selection={selection} total={rows.length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
           <ul className="m-0 flex list-none flex-col p-0" data-testid="list">
             {groups.map((g) => (
               <li key={g.key} className="flex flex-col" data-testid="list-group">

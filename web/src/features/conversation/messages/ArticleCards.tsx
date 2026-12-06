@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import { ExternalLinkIcon, LifeBuoyIcon } from "lucide-react"
 
 import type { MessageCard } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 export function withoutCardLines(body: string, cards?: MessageCard[]) {
   if (!cards?.length) return body
@@ -17,19 +16,11 @@ export function withoutCardLines(body: string, cards?: MessageCard[]) {
 
 const safe = (url: string) => /^https?:\/\//i.test(url)
 
-export function ArticleCards({
-  items,
-  outgoing,
-  className,
-}: {
-  items?: MessageCard[]
-  outgoing?: boolean
-  className?: string
-}) {
+export function ArticleCards({ items }: { items?: MessageCard[] }) {
   const { t } = useLingui()
   if (!items?.length) return null
   return (
-    <div className={cn("flex flex-col gap-1.5", outgoing && "items-end", className)} data-testid="article-cards">
+    <div className="flex flex-col gap-1.5" data-testid="article-cards">
       {items.map((card) => (
         <a
           key={card.article_id}

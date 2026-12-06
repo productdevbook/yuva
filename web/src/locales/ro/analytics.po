@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Toate obiectivele"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Toate site-urile și aplicațiile"
 
@@ -329,11 +328,6 @@ msgstr "Un proprietar sau administrator poate lega una în setările proprietă�
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Un proprietar sau administrator poate activa id-ul persistent în funcțiile de consimțământ."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analiză"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Paginile care se potrivesc cu un model sunt numărate sub o singură cal
 msgid "Pages viewed."
 msgstr "Pagini vizualizate."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Pagini, surse, locuri și dispozitive, fără cookieuri, fără stocarea adreselor IP și fără banner de consimțământ acolo unde legea permite."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Vizualizări de pagină"
@@ -2754,6 +2744,7 @@ msgstr "Vizualizările au crescut la {now} în două ore, față de {usual} de o
 msgid "Visit duration"
 msgstr "Durata vizitei"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

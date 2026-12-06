@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: it\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "Impostazioni di {0}"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} non ha un canale di chat web. Aggiungine prima uno, perché la bacheca pubblica lo incorpora."
@@ -86,10 +91,6 @@ msgstr "Bacheca"
 msgid "Board deleted"
 msgstr "Bacheca eliminata"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Impostazioni della bacheca"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Conta le visualizzazioni di pagina della bacheca pubblica senza cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Crea bacheca"
 
@@ -157,10 +159,6 @@ msgstr "Ignora"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Fatto"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Ogni bacheca"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Impostazioni"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Rilasciato. Feedback aperti collegati: {open}. Una risposta è pronta da inviare."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Mostra ai tuoi clienti cosa stai costruendo e collega i feedback dietro ogni idea. Crea una bacheca per {missingName} per ordinare le idee in fasi."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

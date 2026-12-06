@@ -17,13 +17,8 @@ import {
   WizardFrame,
 } from "@/components/common"
 import { CopyButton } from "@/components/common/CopyButton"
-import {
-  API_KEY_SCOPES,
-  formatDateTime,
-  OWNER_ONLY_SCOPES,
-  useEnumText,
-  WORKSPACE_WIDE_SCOPES,
-} from "@/components/common/text"
+import { API_KEY_SCOPES, OWNER_ONLY_SCOPES, WORKSPACE_WIDE_SCOPES, useApiText } from "@/components/common/apiText"
+import { formatDateTime } from "@/components/common/text"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -52,7 +47,7 @@ function localDate(d: Date) {
 
 function Preview({ name, avatar, scopes }: { name: string; avatar: string; scopes: ApiKeyScope[] | null }) {
   const { t } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const url = avatar.trim()
   return (
     <div className="flex w-full max-w-96 flex-col gap-5" aria-hidden="true">
@@ -226,7 +221,7 @@ export function ApiKeyAccessStep() {
   const navigate = useNavigate()
   const state = (useLocation().state ?? {}) as ApiKeyWizardState
   const { t } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const inboxes = useInboxes().data ?? []
   const [draft, patch, clear] = useApiKeyDraft()
   const [touched, setTouched] = useState(false)
@@ -367,7 +362,7 @@ export function ApiKeyReviewStep() {
   const [today] = useState(() => localDate(new Date()))
   const [created, setCreated] = useState(false)
   const [showScopes, setShowScopes] = useState(false)
-  const text = useEnumText()
+  const text = useApiText()
   const scopes = chosenScopes(draft, isOwner)
   const picked = inboxes.filter((i) => draft.inboxIds.includes(i.id))
   const display = draft.botName.trim() || draft.name.trim()

@@ -469,10 +469,6 @@ msgstr "エントリを検索"
 msgid "Search entries…"
 msgstr "エントリーを検索…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "すべて選択"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "送信元"
@@ -534,10 +530,6 @@ msgstr "購読者: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "{inboxName}のお客様に、新機能、改善、修正を伝えましょう。公開するまで非公開のままです。"
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "新機能、改善点、修正点を、公開ページ、チャットウィジェット、メールでお客様にお知らせします。"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

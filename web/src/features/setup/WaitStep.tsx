@@ -109,7 +109,7 @@ export function WaitStep({ inboxId, channelId }: { inboxId: string; channelId: s
           <Button
             variant="ink"
             size="bar"
-            onClick={() => navigate(`/conversations/${first.id}`)}
+            onClick={() => navigate(`/inbox/${first.id}`)}
             data-testid="setup-open-conversation"
           >
             <Trans>Open the conversation</Trans>

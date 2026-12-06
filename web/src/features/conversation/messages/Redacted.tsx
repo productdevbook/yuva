@@ -1,13 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
-import { TrashIcon } from "lucide-react"
 
 import { formatDateTime } from "@/components/common/text"
-import { Marker, MarkerContent } from "@/components/ui/marker"
 import { timeOf, type ThreadContext } from "@/features/conversation/messages/context"
 import { api, unwrap, type Message } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+import { memberName } from "@/lib/workspace"
 
 function useRemover(m: Message, ctx: ThreadContext) {
   const { t } = useLingui()
@@ -21,7 +20,7 @@ function useRemover(m: Message, ctx: ThreadContext) {
   })
   if (by?.member_id) {
     const member = ctx.members.get(by.member_id)
-    return member ? member.name || member.email : t`a former member`
+    return member ? memberName(member) : t`a former member`
   }
   if (keyId) {
     const key = apiKeys.data?.find((k) => k.id === keyId)
@@ -35,15 +34,12 @@ export function RedactedLine({ m, ctx }: { m: Message; ctx: ThreadContext }) {
   const who = useRemover(m, ctx)
   const at = m.redacted_at ?? m.created_at
   return (
-    <Marker className="justify-center py-2" data-testid="redacted-line" data-message-id={m.id}>
-      <MarkerContent className="max-w-full rounded-full border border-dashed bg-card px-2.5 py-0.75 text-center text-caption text-faint">
-        <TrashIcon aria-hidden className="me-1 inline size-3 translate-y-px" />
-        <Trans>Removed by {who}</Trans>
-        <span aria-hidden> · </span>
-        <time dateTime={at} title={formatDateTime(at, i18n.locale)}>
-          {timeOf(at, i18n.locale)}
-        </time>
-      </MarkerContent>
-    </Marker>
+    <p className="m-0 py-1.5 text-caption text-muted-foreground" data-testid="redacted-line" data-message-id={m.id}>
+      <Trans>Removed by {who}</Trans>
+      <span aria-hidden> · </span>
+      <time dateTime={at} title={formatDateTime(at, i18n.locale)}>
+        {timeOf(at, i18n.locale)}
+      </time>
+    </p>
   )
 }

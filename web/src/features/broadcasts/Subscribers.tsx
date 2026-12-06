@@ -6,11 +6,10 @@ import { ErrorLine, Segmented } from "@/components/common"
 import { formatDate, formatDateTime, SUBSCRIPTION_STATES, useEnumText } from "@/components/common/text"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
+import { STATUS_KEYS } from "@/components/common/shortcuts"
 import { AddStatusSubscriberDialog } from "@/features/status/AddSubscriberDialog"
 import { SubscriberBulkBar } from "@/features/broadcasts/SubscriberBulk"
 import { AddSubscriberDialog } from "@/features/broadcasts/AddSubscriberDialog"
@@ -144,11 +143,6 @@ export function Subscribers({ list }: { list: MailingList }) {
         </InputGroup>
       </div>
       <div className="flex flex-col overflow-hidden rounded-lg border border-hairline">
-        {selectable && items.length > 0 && (
-          <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
-        )}
         {subs.isPending ? (
           <ListSkeleton rows={4} />
         ) : items.length === 0 ? (

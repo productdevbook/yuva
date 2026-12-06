@@ -10,9 +10,10 @@ import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ListRow } from "@/components/common/ListRow"
 import { MoreMenu } from "@/components/common/MoreMenu"
 import { PropertiesPanel, PropertyGroup, PropertyNote, PropertyRow } from "@/components/common/PropertiesPanel"
-import { STATUS_KEYS } from "@/components/common/ShortcutSheet"
+import { STATUS_KEYS } from "@/components/common/shortcuts"
 import { formatShort } from "@/components/common/text"
 import { PageHeader } from "@/components/shell/PageHeader"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { ToneChip, type Tone } from "@/components/common/ToneChip"
 import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
@@ -35,7 +36,7 @@ import {
 } from "@/features/status/queries"
 import { useStatusScope } from "@/features/status/scope"
 import { SettingsTab } from "@/features/status/SettingsTab"
-import { StatusShell, useScopedLink } from "@/features/status/StatusFrame"
+import { useStatusParts } from "@/features/status/StatusFrame"
 import { SubscribersTab } from "@/features/status/SubscribersTab"
 import { isClosed, StateDot, useStatusText } from "@/features/status/text"
 import { UptimeBars, usePercent } from "@/features/status/UptimeBars"
@@ -236,7 +237,6 @@ function OpenIncidentRow({ p, i }: { p: StatusPage; i: StatusIncident }) {
 
 function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[] }) {
   const { t, i18n } = useLingui()
-  const link = useScopedLink()
   const fmt = new Intl.NumberFormat(i18n.locale)
   const subs = p.email_subscribers
   const past = incidents
@@ -266,7 +266,7 @@ function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[]
               : formatShort(last.started_at ?? last.created_at, i18n.locale)
         }
         tone={last && !last.resolved_at ? "warn" : undefined}
-        to={link("/incidents")}
+        to="/incidents"
       />
     </PropertyGroup>
   )
@@ -275,7 +275,6 @@ function PageInfo({ p, incidents }: { p: StatusPage; incidents: StatusIncident[]
 function MonitorsInfo({ p }: { p: StatusPage }) {
   const { t } = useLingui()
   const text = useStatusText()
-  const link = useScopedLink()
   const monitors = useStatusMonitors(p.id).data ?? []
   const shown = [...monitors]
     .sort((a, b) => Number(b.state === "down" && !b.paused) - Number(a.state === "down" && !a.paused))
@@ -284,7 +283,7 @@ function MonitorsInfo({ p }: { p: StatusPage }) {
     <PropertyGroup
       title={t`Monitors`}
       action={
-        <Button variant="plain" size="xs" render={<Link to={link("/monitors")} />}>
+        <Button variant="plain" size="xs" render={<Link to="/monitors" />}>
           <Trans>All</Trans>
         </Button>
       }
@@ -334,7 +333,6 @@ function ComingUpInfo({ p, planned }: { p: StatusPage; planned: StatusIncident[]
 function FlatOverview({ p }: { p: StatusPage }) {
   const { t } = useLingui()
   const text = useStatusText()
-  const link = useScopedLink()
   const incidents = usePagesIncidents([p.id], false)
   const monitors = useStatusMonitors(p.id).data
   const open = incidents.data.filter((i) => !isClosed(i) && i.state !== "scheduled")
@@ -397,7 +395,7 @@ function FlatOverview({ p }: { p: StatusPage }) {
             <h2 className="m-0 min-w-0 flex-1 text-section font-medium">
               <Trans>Open incidents</Trans>
             </h2>
-            <Button variant="plain" size="bar" render={<Link to={link("/incidents")} />}>
+            <Button variant="plain" size="bar" render={<Link to="/incidents" />}>
               <Trans>All incidents</Trans>
             </Button>
           </div>
@@ -476,8 +474,8 @@ export function StatusHome() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { canManage } = useSession()
-  const link = useScopedLink()
   const { items, pages, inboxes } = useStatusScope()
+  const parts = useStatusParts("pages")
   const withPage = new Set(items.map((p) => p.inbox_id))
   const missing = canManage ? inboxes.filter((i) => isSupport(i) && !withPage.has(i.id)) : []
   const [creating, setCreating] = useState<string | null>(null)
@@ -521,7 +519,7 @@ export function StatusHome() {
               ? { [STATUS_KEYS.openPage]: () => window.open(current.url, "_blank", "noopener,noreferrer") }
               : {}),
             ...(canManage ? { [STATUS_KEYS.publishPage]: togglePublish } : {}),
-            Escape: () => navigate(link("/status")),
+            Escape: () => navigate("/status"),
           }
         : {}),
     },
@@ -563,10 +561,10 @@ export function StatusHome() {
           <>
             <PageHeader
               crumbs={[
-                { label: t`Status`, to: link("/status"), testId: "top-back" },
+                { label: t`Status`, to: "/status", testId: "top-back" },
                 { label: current.name, testId: "status-page-name" },
               ]}
-              back={{ label: t`Status`, to: link("/status") }}
+              back={{ label: t`Status`, to: "/status" }}
               actions={
                 <MoreMenu
                   actions={[
@@ -633,16 +631,18 @@ export function StatusHome() {
     )
   }
 
+  const create =
+    missing.length > 0 && creating === null
+      ? { label: t`New status page`, onClick: () => setCreating(""), testId: "status-home-create" }
+      : undefined
   return (
-    <StatusShell
-      view="pages"
+    <PlaceFrame
+      title={t`Status`}
+      parts={parts}
       testId="status-home"
+      headTestId="status-head"
       scrollRef={listRef}
-      primary={
-        missing.length > 0 && creating === null
-          ? { label: t`New status page`, onClick: () => setCreating(""), testId: "status-home-create" }
-          : undefined
-      }
+      primary={pages.data && items.length === 0 ? undefined : create}
     >
       {createForm}
       {pageId && !pages.isPending && (
@@ -669,26 +669,19 @@ export function StatusHome() {
           look="hero"
           icon={<ActivityIcon aria-hidden className="size-6.5 text-faint" />}
           testId="status-home-empty"
-          title={<Trans>No status page yet</Trans>}
-          text={
-            <Trans>
-              Tell your customers whether your product works. Each product gets one page, where you open incidents, plan
-              maintenance and set the state of each component.
-            </Trans>
-          }
-          action={
-            missing.length === 0 &&
-            !canManage && (
-              <span className="text-small text-muted-foreground" data-testid="status-none">
-                <Trans>No status page yet. Owners and admins create it.</Trans>
-              </span>
+          title={
+            canManage ? (
+              <Trans>No status page yet</Trans>
+            ) : (
+              <Trans>No status page yet. Owners and admins create it.</Trans>
             )
           }
+          primary={create}
         />
       ) : (
         <PagesList items={items} active={!busy} scroller={listRef} />
       )}
       {dialogs}
-    </StatusShell>
+    </PlaceFrame>
   )
 }

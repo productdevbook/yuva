@@ -1155,10 +1155,6 @@ msgstr "Chọn một khối để thay đổi. Cài đặt thiết kế áp dụ
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Chọn một khối để thay đổi. Các cài đặt này áp dụng cho toàn bộ thư."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Chọn tất cả"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Đã gửi thử"

@@ -1,15 +1,18 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link, type To } from "react-router"
 
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { MenuButton } from "@/components/common/MenuButton"
 import { cn } from "@/lib/utils"
+
+const loadItems = () => import("@/components/common/OverflowItems")
+const OverflowItems = lazy(loadItems)
 
 export const pageTabClass =
   "flex shrink-0 items-center gap-1.5 pt-1.5 pb-2.5 text-body whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:underline data-popup-open:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:shadow-underline"
 
-type OverflowTab = {
+export type OverflowTab = {
   key: string
   label: React.ReactNode
   count?: number | string
@@ -154,27 +157,16 @@ export function OverflowTabs({
           ))}
           {rest.length > 0 && (
             <li className="shrink-0">
-              <DropdownMenu>
-                <DropdownMenuTrigger className={tabClass} data-testid={moreTestId}>
-                  {t`More`}
-                  <ChevronDownIcon className="size-3.5" aria-hidden />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-48">
-                  {rest.map((tab) => (
-                    <DropdownMenuItem
-                      key={tab.key}
-                      render={tab.to !== undefined ? <Link to={tab.to} /> : undefined}
-                      onClick={tab.onSelect}
-                      title={tab.title}
-                      data-testid={tab.testId}
-                      className="justify-between"
-                    >
-                      <span className="truncate">{tab.label}</span>
-                      {tab.count !== undefined && <Count n={tab.count} />}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <MenuButton
+                bare
+                load={loadItems}
+                menu={<OverflowItems tabs={rest} />}
+                className={tabClass}
+                data-testid={moreTestId}
+              >
+                {t`More`}
+                <ChevronDownIcon className="size-3.5" aria-hidden />
+              </MenuButton>
             </li>
           )}
         </ul>

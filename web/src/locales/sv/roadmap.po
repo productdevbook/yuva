@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sv\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "Inställningar för {0}"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} har ingen webbchattkanal. Lägg först till en, eftersom den offentliga tavlan bäddar in den."
@@ -86,10 +91,6 @@ msgstr "Tavla"
 msgid "Board deleted"
 msgstr "Tavlan raderades"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Tavlans inställningar"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Räknar sidvisningar på den offentliga tavlan utan cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Skapa tavla"
 
@@ -157,10 +159,6 @@ msgstr "Avfärda"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Klart"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Alla tavlor"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Inställningar"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Levererad. Öppen feedback länkad till den: {open}. Ett svar är redo att skickas."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Visa dina kunder vad du bygger och länka feedbacken bakom varje idé. Skapa en tavla för {missingName} för att sortera idéer i steg."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

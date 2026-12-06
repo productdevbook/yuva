@@ -1155,10 +1155,6 @@ msgstr "বদলাতে একটি ব্লক বেছে নিন। �
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "বদলাতে একটি ব্লক বেছে নিন। এই সেটিংস পুরো মেইলে প্রযোজ্য।"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "সব নির্বাচন করুন"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "টেস্ট হিসেবে পাঠানো"

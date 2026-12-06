@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hant\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} 設定"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} 沒有網頁聊天管道。請先新增一個，因為公開看板會嵌入它。"
@@ -86,10 +91,6 @@ msgstr "看板"
 msgid "Board deleted"
 msgstr "看板已刪除"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "看板設定"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "在不使用 Cookie 的情況下統計公開看板的頁面瀏覽量。"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "建立看板"
 
@@ -157,10 +159,6 @@ msgstr "關閉"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "完成"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "所有看板"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "設定"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "已發布。與其連結的未關閉反饋：{open}。回覆已準備好傳送。"
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "向客戶展示你正在建構什麼，並連結每個想法背後的反饋。為 {missingName} 建立看板，把想法依階段整理。"
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

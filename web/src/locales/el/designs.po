@@ -1155,10 +1155,6 @@ msgstr "Επιλέξτε ένα μπλοκ για να το αλλάξετε. Ο
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Επιλέξτε ένα μπλοκ για να το αλλάξετε. Αυτές οι ρυθμίσεις ισχύουν για ολόκληρο το e-mail."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Επιλογή όλων"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Στάλθηκε ως δοκιμή"

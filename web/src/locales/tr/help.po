@@ -139,10 +139,6 @@ msgstr "Analiz mülkü"
 msgid "Another help center already uses this address, now or before."
 msgstr "Başka bir yardım merkezi bu adresi şimdi veya daha önce kullanıyor."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Sık sorulan soruları bir kez, yazılı olarak yanıtlayın. Her ürünün makaleleri, koleksiyonları ve insanların ne aradığını gösteren bir raporu olan kendi yardım merkezi vardır. Sayfaları Yuva barındırır, sitenize kurulacak bir şey yoktur."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Makale"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Makale görüntüleme"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Makaleler"
 
@@ -278,6 +275,10 @@ msgstr "Kod bloğu"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Koleksiyon"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Koleksiyonlar"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Ziyaretçilerin gezinebilmesi için makaleleri gruplayın. Bir koleksiyo
 msgid "Heading"
 msgstr "Başlık"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Yardım merkezi"
@@ -624,10 +626,6 @@ msgstr "Yeni makale"
 msgid "New collection"
 msgstr "Yeni koleksiyon"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product} için yeni yardım merkezi"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Bu dönemde hiçbir makale “hayır” almadı."
@@ -662,10 +660,9 @@ msgstr "Taslak yok."
 msgid "No earlier versions yet."
 msgstr "Henüz önceki sürüm yok."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} için henüz yardım merkezi yok"
+msgid "No help center yet"
+msgstr "Henüz yardım merkezi yok"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Makalelerde ara…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Arama boşlukları"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Başlıklarda ara"
 
@@ -906,10 +907,6 @@ msgstr "Aramalar"
 msgid "Searches with no result"
 msgstr "Sonuçsuz aramalar"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Tümünü seç"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Gönderilen"
@@ -918,6 +915,7 @@ msgstr "Gönderilen"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Bunları eski adreste kendiniz kurmalısınız. Yeni adres, makaleyi yayımlayana kadar “bulunamadı” yanıtı verir."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Ayarlar"

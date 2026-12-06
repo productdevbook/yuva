@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "Instellingen van {0}"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} heeft geen webchatkanaal. Voeg er eerst een toe, want het openbare bord sluit het in."
@@ -86,10 +91,6 @@ msgstr "Bord"
 msgid "Board deleted"
 msgstr "Bord verwijderd"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Bordinstellingen"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Telt paginaweergaven van het openbare bord zonder cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Bord aanmaken"
 
@@ -157,10 +159,6 @@ msgstr "Sluiten"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Klaar"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Elk bord"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Instellingen"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Opgeleverd. Open feedback die eraan gekoppeld is: {open}. Er staat een antwoord klaar om te versturen."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Laat je klanten zien waar je aan bouwt en koppel de feedback achter elk idee. Maak een bord voor {missingName} om ideeën in fasen te ordenen."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

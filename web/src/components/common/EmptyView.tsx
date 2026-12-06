@@ -1,10 +1,31 @@
+import { Link } from "react-router"
+
+import type { PrimaryAction } from "@/components/shell/PageHeader"
+import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { useHotkeys } from "@/hooks/use-hotkeys"
 import { cn } from "@/lib/utils"
+
+function Start({ action }: { action: PrimaryAction }) {
+  useHotkeys(action.shortcut ? { [action.shortcut]: () => action.onClick?.() } : {}, !!action.onClick)
+  return (
+    <Button
+      variant="ink"
+      size="action"
+      render={action.to === undefined ? undefined : <Link to={action.to} />}
+      onClick={action.onClick}
+      data-testid={action.testId}
+    >
+      {action.label}
+    </Button>
+  )
+}
 
 export function EmptyView({
   title,
   text,
   action,
+  primary,
   icon,
   look = "default",
   className,
@@ -13,6 +34,7 @@ export function EmptyView({
   title: React.ReactNode
   text?: React.ReactNode
   action?: React.ReactNode
+  primary?: PrimaryAction
   icon?: React.ReactNode
   look?: "default" | "hero"
   className?: string
@@ -41,8 +63,10 @@ export function EmptyView({
           </EmptyDescription>
         )}
       </EmptyHeader>
-      {action && (
-        <EmptyContent className={cn(hero && "mt-2 flex-row flex-wrap justify-center gap-2")}>{action}</EmptyContent>
+      {(action || primary) && (
+        <EmptyContent className={cn(hero && "mt-2 flex-row flex-wrap justify-center gap-2")}>
+          {primary ? <Start action={primary} /> : action}
+        </EmptyContent>
       )}
     </Empty>
   )

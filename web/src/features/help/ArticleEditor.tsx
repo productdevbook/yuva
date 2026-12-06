@@ -23,8 +23,9 @@ import {
   PropertyNote,
   PropertyRow,
 } from "@/components/common/PropertiesPanel"
-import { alt, HELP_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
-import { PageHeader, ShortcutTip } from "@/components/shell/PageHeader"
+import { alt, HELP_KEYS, keyLabel, mod } from "@/components/common/shortcuts"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
 import {

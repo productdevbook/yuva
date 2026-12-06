@@ -35,12 +35,16 @@ export function useConversations(filters: ConversationFilters, enabled = true) {
   })
 }
 
-export function useCounts(kind?: ConversationKind[], purpose: InboxPurpose | null = "support") {
+export function useCounts(kind?: ConversationKind[], purpose: InboxPurpose | null = "support", product = "") {
   const { workspaceId: ws } = useSession()
   return useQuery({
-    queryKey: [...keys.counts(ws), kind ?? "all", purpose ?? "any"],
+    queryKey: [...keys.counts(ws), kind ?? "all", purpose ?? "any", product],
     queryFn: () =>
-      unwrap(api.GET("/v1/conversations/counts", { params: { query: { kind, purpose: purpose ?? undefined } } })),
+      unwrap(
+        api.GET("/v1/conversations/counts", {
+          params: { query: { kind, purpose: purpose ?? undefined, product_inbox_id: product || undefined } },
+        })
+      ),
   })
 }
 

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { useSuggestions } from "@/features/conversation/composer/Recipients"
+import { useSuggestions } from "@/features/conversation/composer/useSuggestions"
 import { useForward } from "@/features/conversation/queries"
 import { Field } from "@/components/common/FormParts"
 import { ApiError, type Conversation, type Message } from "@/lib/api"

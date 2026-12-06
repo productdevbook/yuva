@@ -41,7 +41,7 @@ import { Navigate, useNavigate, useParams, useSearchParams } from "react-router"
 
 import { useShell } from "@/app/shell"
 import { ErrorLine, Kbd, Notice, Segmented, toast, useConfirm } from "@/components/common"
-import { DESIGNER_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
+import { DESIGNER_KEYS, keyLabel, mod } from "@/components/common/shortcuts"
 import { formatBytes, useLanguageName } from "@/components/common/text"
 import { keyHint } from "@/features/broadcasts/BroadcastParts"
 import { Button } from "@/components/ui/button"
@@ -56,7 +56,7 @@ import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import {
   addVersion,
   children,
@@ -984,359 +984,361 @@ function DesignerScreen({ initial, ws }: { initial: EmailDesign; ws: string }) {
   )
 
   return (
-    <DesignerContext.Provider value={ctx}>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={collision}
-        onDragStart={onDragStart}
-        onDragMove={onDragMove}
-        onDragEnd={onDragEnd}
-        onDragCancel={() => {
-          setDrop(null)
-          setDragging(null)
-        }}
-      >
-        <div className="flex h-svh flex-col bg-background" data-testid="designer">
-          <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 phone:gap-1 phone:px-2">
-            <IconButton label={t`Back to designs`} onClick={leave} testId="designer-back">
-              <ArrowLeftIcon className="rtl:rotate-180" />
-            </IconButton>
-            <input
-              value={state.name}
-              maxLength={200}
-              onChange={(e) => history.commit({ ...state, name: e.target.value }, "name")}
-              onBlur={() => !state.name.trim() && history.commit({ ...state, name: initial.name })}
-              aria-label={t`Design name`}
-              readOnly={readOnly || phone}
-              className="h-8 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-body font-semibold outline-none hover:bg-muted focus:bg-muted sm:max-w-64 sm:flex-none sm:basis-56"
-              data-testid="design-name"
-            />
-            <StatusLine status={save.status} onRetry={() => void save.flush()} onChecks={() => setChecksOpen(true)} />
-            <div className="flex-1 phone:hidden" />
-            {!phone && viewControls}
-            <div className="flex-1 phone:hidden" />
-            {!phone && (
-              <>
-                <IconButton
-                  label={t`Undo`}
-                  keys={[mod, "Z"]}
-                  onClick={history.undo}
-                  disabled={!history.canUndo || readOnly}
-                  testId="undo"
-                >
-                  <Undo2Icon />
-                </IconButton>
-                <IconButton
-                  label={t`Redo`}
-                  keys={["⇧", mod, "Z"]}
-                  onClick={history.redo}
-                  disabled={!history.canRedo || readOnly}
-                  testId="redo"
-                >
-                  <Redo2Icon />
-                </IconButton>
-              </>
-            )}
-            {!phone && tags.length === 0 && !readOnly && (
-              <IconButton
-                label={t`Add a language`}
-                keys={keyLabel(DESIGNER_KEYS.addLanguage)}
-                onClick={() => setAdding(true)}
-                testId="language-add-first"
-              >
-                <LanguagesIcon />
+    <TooltipProvider>
+      <DesignerContext.Provider value={ctx}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={collision}
+          onDragStart={onDragStart}
+          onDragMove={onDragMove}
+          onDragEnd={onDragEnd}
+          onDragCancel={() => {
+            setDrop(null)
+            setDragging(null)
+          }}
+        >
+          <div className="flex h-svh flex-col bg-background" data-testid="designer">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 phone:gap-1 phone:px-2">
+              <IconButton label={t`Back to designs`} onClick={leave} testId="designer-back">
+                <ArrowLeftIcon className="rtl:rotate-180" />
               </IconButton>
-            )}
-            {!phone && (
-              <ChecksButton
-                count={issueCount}
-                level={level}
-                open={checksOpen}
-                onClick={() => setChecksOpen((o) => !o)}
+              <input
+                value={state.name}
+                maxLength={200}
+                onChange={(e) => history.commit({ ...state, name: e.target.value }, "name")}
+                onBlur={() => !state.name.trim() && history.commit({ ...state, name: initial.name })}
+                aria-label={t`Design name`}
+                readOnly={readOnly || phone}
+                className="h-8 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-body font-semibold outline-none hover:bg-muted focus:bg-muted sm:max-w-64 sm:flex-none sm:basis-56"
+                data-testid="design-name"
+              />
+              <StatusLine status={save.status} onRetry={() => void save.flush()} onChecks={() => setChecksOpen(true)} />
+              <div className="flex-1 phone:hidden" />
+              {!phone && viewControls}
+              <div className="flex-1 phone:hidden" />
+              {!phone && (
+                <>
+                  <IconButton
+                    label={t`Undo`}
+                    keys={[mod, "Z"]}
+                    onClick={history.undo}
+                    disabled={!history.canUndo || readOnly}
+                    testId="undo"
+                  >
+                    <Undo2Icon />
+                  </IconButton>
+                  <IconButton
+                    label={t`Redo`}
+                    keys={["⇧", mod, "Z"]}
+                    onClick={history.redo}
+                    disabled={!history.canRedo || readOnly}
+                    testId="redo"
+                  >
+                    <Redo2Icon />
+                  </IconButton>
+                </>
+              )}
+              {!phone && tags.length === 0 && !readOnly && (
+                <IconButton
+                  label={t`Add a language`}
+                  keys={keyLabel(DESIGNER_KEYS.addLanguage)}
+                  onClick={() => setAdding(true)}
+                  testId="language-add-first"
+                >
+                  <LanguagesIcon />
+                </IconButton>
+              )}
+              {!phone && (
+                <ChecksButton
+                  count={issueCount}
+                  level={level}
+                  open={checksOpen}
+                  onClick={() => setChecksOpen((o) => !o)}
+                />
+              )}
+              {!phone && (
+                <Button
+                  variant="plain"
+                  size="sm"
+                  className={cn("gap-1.5 px-2.5", rtab === "versions" && "bg-muted")}
+                  title={keyHint(t`Versions`, DESIGNER_KEYS.versions)}
+                  onClick={() => setRtab("versions")}
+                  data-testid="versions-open"
+                >
+                  <Trans>Versions</Trans>
+                </Button>
+              )}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="plain" size="icon-sm" />}
+                  aria-label={t`More actions`}
+                  data-testid="designer-menu"
+                >
+                  <EllipsisIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-64">
+                  {phone && (
+                    <>
+                      <DropdownMenuItem onClick={() => setChecksOpen((o) => !o)}>
+                        <TriangleAlertIcon />
+                        <span className="flex-1">
+                          <Trans>Checks</Trans>
+                        </span>
+                        {issueCount > 0 && <span className="text-faint tabular-nums">{issueCount}</span>}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setVersionsOpen(true)}>
+                        <HistoryIcon />
+                        <Trans>Versions</Trans>
+                      </DropdownMenuItem>
+                    </>
+                  )}
+                  <DropdownMenuItem onClick={flushNow} disabled={readOnly} data-testid="save-version">
+                    <SaveIcon />
+                    <span className="flex-1">
+                      <Trans>Save now and keep a version</Trans>
+                    </span>
+                    <span className="flex gap-0.5">
+                      <Kbd>{mod}</Kbd>
+                      <Kbd>S</Kbd>
+                    </span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => download(state)} data-testid="download-json">
+                    <DownloadIcon />
+                    <Trans>Download JSON</Trans>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() =>
+                      duplicate.mutate(initial.id, {
+                        onSuccess: (d) => {
+                          toast(t`Copy made`)
+                          navigate(designLink(d.id))
+                        },
+                        onError: (err) => toast(err.message),
+                      })
+                    }
+                  >
+                    <CopyIcon />
+                    <Trans>Make a copy</Trans>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => shell.openShortcuts()}>
+                    <KeyboardIcon />
+                    <span className="flex-1">
+                      <Trans>Keyboard shortcuts</Trans>
+                    </span>
+                    <Kbd>?</Kbd>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    variant="destructive"
+                    onClick={() =>
+                      confirm({
+                        title: t`Archive this design?`,
+                        description: t`It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive.`,
+                        confirm: t`Archive`,
+                        run: () =>
+                          archive.mutate(initial.id, {
+                            onSuccess: () => {
+                              toast(t`Design archived`)
+                              navigate("/broadcasts/designs")
+                            },
+                          }),
+                      })
+                    }
+                    data-testid="archive-design"
+                  >
+                    <ArchiveIcon />
+                    <Trans>Archive</Trans>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              {!phone && (
+                <Button variant="ink" size="sm" onClick={leave} className="ms-1" data-testid="designer-done">
+                  <Trans>Done</Trans>
+                </Button>
+              )}
+            </header>
+            {phone && <div className="border-b px-2 py-1.5">{viewControls}</div>}
+            {tags.length > 0 && (
+              <LanguageBar
+                doc={original}
+                current={locale}
+                onSelect={ctx.setLocale}
+                onAdd={() => setAdding(true)}
+                onChange={(fn) => commitDoc(fn)}
+                readOnly={readOnly || phone}
               />
             )}
-            {!phone && (
-              <Button
-                variant="plain"
-                size="sm"
-                className={cn("gap-1.5 px-2.5", rtab === "versions" && "bg-muted")}
-                title={keyHint(t`Versions`, DESIGNER_KEYS.versions)}
-                onClick={() => setRtab("versions")}
-                data-testid="versions-open"
-              >
-                <Trans>Versions</Trans>
-              </Button>
+            {checksOpen && (
+              <ChecksStrip
+                size={size}
+                issues={allIssues}
+                doc={doc}
+                onShow={showIssue}
+                onClose={() => setChecksOpen(false)}
+              />
             )}
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="plain" size="icon-sm" />}
-                aria-label={t`More actions`}
-                data-testid="designer-menu"
-              >
-                <EllipsisIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-64">
-                {phone && (
-                  <>
-                    <DropdownMenuItem onClick={() => setChecksOpen((o) => !o)}>
-                      <TriangleAlertIcon />
-                      <span className="flex-1">
-                        <Trans>Checks</Trans>
-                      </span>
-                      {issueCount > 0 && <span className="text-faint tabular-nums">{issueCount}</span>}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setVersionsOpen(true)}>
-                      <HistoryIcon />
-                      <Trans>Versions</Trans>
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <DropdownMenuItem onClick={flushNow} disabled={readOnly} data-testid="save-version">
-                  <SaveIcon />
-                  <span className="flex-1">
-                    <Trans>Save now and keep a version</Trans>
-                  </span>
-                  <span className="flex gap-0.5">
-                    <Kbd>{mod}</Kbd>
-                    <Kbd>S</Kbd>
-                  </span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => download(state)} data-testid="download-json">
-                  <DownloadIcon />
-                  <Trans>Download JSON</Trans>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() =>
-                    duplicate.mutate(initial.id, {
-                      onSuccess: (d) => {
-                        toast(t`Copy made`)
-                        navigate(designLink(d.id))
-                      },
-                      onError: (err) => toast(err.message),
-                    })
-                  }
+            {readOnly && (
+              <Notice tone="warning" icon={TriangleAlertIcon} className="m-3 mb-0" data-testid="designer-read-only">
+                <p>
+                  <Trans>A newer version of Yuva made this design. You can look at it here, but not change it.</Trans>
+                </p>
+              </Notice>
+            )}
+            {save.problem && save.status === "invalid" && save.errors.length === 0 && (
+              <Notice tone="danger" icon={CircleAlertIcon} className="m-3 mb-0">
+                <ErrorLine error={save.problem} />
+              </Notice>
+            )}
+            <div className="flex min-h-0 flex-1">
+              {showLeft && (
+                <aside
+                  className="flex w-64 shrink-0 flex-col border-e max-designer:w-56"
+                  aria-label={t`Blocks and layers`}
                 >
-                  <CopyIcon />
-                  <Trans>Make a copy</Trans>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => shell.openShortcuts()}>
-                  <KeyboardIcon />
-                  <span className="flex-1">
-                    <Trans>Keyboard shortcuts</Trans>
-                  </span>
-                  <Kbd>?</Kbd>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() =>
-                    confirm({
-                      title: t`Archive this design?`,
-                      description: t`It leaves the list of designs. Its versions are kept. Drafts that use it still send, and you can restore it from the archive.`,
-                      confirm: t`Archive`,
-                      run: () =>
-                        archive.mutate(initial.id, {
-                          onSuccess: () => {
-                            toast(t`Design archived`)
-                            navigate("/broadcasts/designs")
-                          },
-                        }),
-                    })
-                  }
-                  data-testid="archive-design"
-                >
-                  <ArchiveIcon />
-                  <Trans>Archive</Trans>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {!phone && (
-              <Button variant="ink" size="sm" onClick={leave} className="ms-1" data-testid="designer-done">
-                <Trans>Done</Trans>
-              </Button>
-            )}
-          </header>
-          {phone && <div className="border-b px-2 py-1.5">{viewControls}</div>}
-          {tags.length > 0 && (
-            <LanguageBar
-              doc={original}
-              current={locale}
-              onSelect={ctx.setLocale}
-              onAdd={() => setAdding(true)}
-              onChange={(fn) => commitDoc(fn)}
-              readOnly={readOnly || phone}
-            />
-          )}
-          {checksOpen && (
-            <ChecksStrip
-              size={size}
-              issues={allIssues}
-              doc={doc}
-              onShow={showIssue}
-              onClose={() => setChecksOpen(false)}
-            />
-          )}
-          {readOnly && (
-            <Notice tone="warning" icon={TriangleAlertIcon} className="m-3 mb-0" data-testid="designer-read-only">
-              <p>
-                <Trans>A newer version of Yuva made this design. You can look at it here, but not change it.</Trans>
-              </p>
-            </Notice>
-          )}
-          {save.problem && save.status === "invalid" && save.errors.length === 0 && (
-            <Notice tone="danger" icon={CircleAlertIcon} className="m-3 mb-0">
-              <ErrorLine error={save.problem} />
-            </Notice>
-          )}
-          <div className="flex min-h-0 flex-1">
-            {showLeft && (
-              <aside
-                className="flex w-64 shrink-0 flex-col border-e max-designer:w-56"
-                aria-label={t`Blocks and layers`}
-              >
-                <div className="px-3 pt-3">
-                  <Segmented
-                    value={left}
-                    onChange={setLeft}
-                    label={t`Left panel`}
-                    className="w-full"
-                    itemClassName="flex-1"
-                    items={[
-                      { value: "blocks", label: t`Blocks`, testId: "tab-blocks" },
-                      { value: "layers", label: t`Layers`, testId: "tab-layers" },
-                    ]}
-                  />
-                </div>
-                <div className="min-h-0 flex-1 overflow-y-auto p-3" ref={palette}>
-                  {left === "blocks" ? <BlockPalette onAdd={(type) => add(type)} /> : <Layers />}
-                </div>
-              </aside>
-            )}
-            <main className="flex min-w-0 flex-1 flex-col">
-              {!previewing ? (
-                <>
-                  {!readOnly && <TextToolbar owner={selected} slot={setToolSlot} />}
-                  <div className="min-h-0 flex-1 overflow-y-auto">{canvas}</div>
-                </>
-              ) : (
-                <div className="min-h-0 flex-1 overflow-y-auto">
-                  {phone && (
-                    <p
-                      className="m-0 border-b border-hairline px-3 py-2 text-caption text-muted-foreground"
-                      data-testid="designer-phone-note"
-                    >
-                      <Trans>Adding blocks and changing the layout is done on a desktop.</Trans>
-                    </p>
-                  )}
-                  <Preview
-                    fit={phone && !phoneView ? theme.width : undefined}
-                    phone={phoneView}
-                    dark={dark}
-                    html={render.data?.html}
-                    loading={render.isPending}
-                    error={render.error}
-                    stale={stale}
-                  />
-                </div>
-              )}
-            </main>
-            {!phone && (
-              <aside className="flex w-80 shrink-0 flex-col border-s max-designer:w-72" aria-label={t`Designer`}>
-                <Tabs value={rtab} onValueChange={(v) => setRtab(v as RightTab)} className="min-h-0 flex-1 gap-0">
-                  <TabsList variant="line" className="h-10 w-full shrink-0 gap-0 border-b px-1">
-                    <TabsTrigger value="block" className="px-1 text-small" data-testid="tab-block">
-                      <Trans>Block settings</Trans>
-                    </TabsTrigger>
-                    <TabsTrigger value="design" className="px-1 text-small" data-testid="tab-design">
-                      <Trans>Design settings</Trans>
-                    </TabsTrigger>
-                    <TabsTrigger value="versions" className="px-1 text-small" data-testid="tab-versions">
-                      <Trans>Versions</Trans>
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="block" className="min-h-0 flex-1 overflow-y-auto">
-                    {block}
-                  </TabsContent>
-                  <TabsContent value="design" className="min-h-0 flex-1 overflow-y-auto">
-                    {design}
-                  </TabsContent>
-                  <TabsContent value="versions" className="min-h-0 flex-1 overflow-y-auto">
-                    <VersionsPanel
-                      designId={initial.id}
-                      inboxId={state.inbox_id}
-                      current={save.version()}
-                      onRestore={restore}
-                      restoring={restoring}
-                      error={restoreError}
+                  <div className="px-3 pt-3">
+                    <Segmented
+                      value={left}
+                      onChange={setLeft}
+                      label={t`Left panel`}
+                      className="w-full"
+                      itemClassName="flex-1"
+                      items={[
+                        { value: "blocks", label: t`Blocks`, testId: "tab-blocks" },
+                        { value: "layers", label: t`Layers`, testId: "tab-layers" },
+                      ]}
                     />
-                  </TabsContent>
-                </Tabs>
-              </aside>
-            )}
-          </div>
-        </div>
-        <DragOverlay dropAnimation={null}>
-          {dragging && (
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1.5 text-small font-medium text-white shadow-lg">
-              <BlockIcon type={dragging.type} className="size-4" />
-              {names[dragging.type]}
+                  </div>
+                  <div className="min-h-0 flex-1 overflow-y-auto p-3" ref={palette}>
+                    {left === "blocks" ? <BlockPalette onAdd={(type) => add(type)} /> : <Layers />}
+                  </div>
+                </aside>
+              )}
+              <main className="flex min-w-0 flex-1 flex-col">
+                {!previewing ? (
+                  <>
+                    {!readOnly && <TextToolbar owner={selected} slot={setToolSlot} />}
+                    <div className="min-h-0 flex-1 overflow-y-auto">{canvas}</div>
+                  </>
+                ) : (
+                  <div className="min-h-0 flex-1 overflow-y-auto">
+                    {phone && (
+                      <p
+                        className="m-0 border-b border-hairline px-3 py-2 text-caption text-muted-foreground"
+                        data-testid="designer-phone-note"
+                      >
+                        <Trans>Adding blocks and changing the layout is done on a desktop.</Trans>
+                      </p>
+                    )}
+                    <Preview
+                      fit={phone && !phoneView ? theme.width : undefined}
+                      phone={phoneView}
+                      dark={dark}
+                      html={render.data?.html}
+                      loading={render.isPending}
+                      error={render.error}
+                      stale={stale}
+                    />
+                  </div>
+                )}
+              </main>
+              {!phone && (
+                <aside className="flex w-80 shrink-0 flex-col border-s max-designer:w-72" aria-label={t`Designer`}>
+                  <Tabs value={rtab} onValueChange={(v) => setRtab(v as RightTab)} className="min-h-0 flex-1 gap-0">
+                    <TabsList variant="line" className="h-10 w-full shrink-0 gap-0 border-b px-1">
+                      <TabsTrigger value="block" className="px-1 text-small" data-testid="tab-block">
+                        <Trans>Block settings</Trans>
+                      </TabsTrigger>
+                      <TabsTrigger value="design" className="px-1 text-small" data-testid="tab-design">
+                        <Trans>Design settings</Trans>
+                      </TabsTrigger>
+                      <TabsTrigger value="versions" className="px-1 text-small" data-testid="tab-versions">
+                        <Trans>Versions</Trans>
+                      </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="block" className="min-h-0 flex-1 overflow-y-auto">
+                      {block}
+                    </TabsContent>
+                    <TabsContent value="design" className="min-h-0 flex-1 overflow-y-auto">
+                      {design}
+                    </TabsContent>
+                    <TabsContent value="versions" className="min-h-0 flex-1 overflow-y-auto">
+                      <VersionsPanel
+                        designId={initial.id}
+                        inboxId={state.inbox_id}
+                        current={save.version()}
+                        onRestore={restore}
+                        restoring={restoring}
+                        error={restoreError}
+                      />
+                    </TabsContent>
+                  </Tabs>
+                </aside>
+              )}
             </div>
-          )}
-        </DragOverlay>
-      </DndContext>
-      <ImageLibrary
-        open={library !== null}
-        onOpenChange={(o) => !o && setLibrary(null)}
-        current={library ? (findBlock(doc, library) as { image_id?: string } | null)?.image_id : undefined}
-        onPick={(img) => {
-          const block = library ? findBlock(doc, library) : null
-          if (block?.type === "image" && block.image_id !== img.id) {
-            ctx.update(block.id, block.decorative ? { image_id: img.id } : { image_id: img.id, alt: "" })
-            if (!block.decorative) altFocus.current = block.id
+          </div>
+          <DragOverlay dropAnimation={null}>
+            {dragging && (
+              <div className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1.5 text-small font-medium text-white shadow-lg">
+                <BlockIcon type={dragging.type} className="size-4" />
+                {names[dragging.type]}
+              </div>
+            )}
+          </DragOverlay>
+        </DndContext>
+        <ImageLibrary
+          open={library !== null}
+          onOpenChange={(o) => !o && setLibrary(null)}
+          current={library ? (findBlock(doc, library) as { image_id?: string } | null)?.image_id : undefined}
+          onPick={(img) => {
+            const block = library ? findBlock(doc, library) : null
+            if (block?.type === "image" && block.image_id !== img.id) {
+              ctx.update(block.id, block.decorative ? { image_id: img.id } : { image_id: img.id, alt: "" })
+              if (!block.decorative) altFocus.current = block.id
+            }
+            setLibrary(null)
+          }}
+          finalFocus={() => {
+            const id = altFocus.current
+            altFocus.current = null
+            return (id && document.getElementById(`alt-${id}`)) || true
+          }}
+        />
+        <Versions
+          open={phone && versionsOpen}
+          onOpenChange={setVersionsOpen}
+          designId={initial.id}
+          inboxId={state.inbox_id}
+          current={save.version()}
+          onRestore={restore}
+          restoring={restoring}
+          error={restoreError}
+        />
+        <ConflictDialog
+          theirs={save.conflict}
+          busy={busy}
+          onTheirs={resolveTheirs}
+          onMine={resolveMine}
+          onCopy={resolveCopy}
+          onDownload={() => download(state)}
+        />
+        {confirmDialog}
+        <AddLanguageDialog
+          open={adding}
+          onOpenChange={setAdding}
+          doc={original}
+          suggestedBase={
+            inboxes.find((i) => i.id === state.inbox_id)?.default_locale ?? inboxes[0]?.default_locale ?? "en"
           }
-          setLibrary(null)
-        }}
-        finalFocus={() => {
-          const id = altFocus.current
-          altFocus.current = null
-          return (id && document.getElementById(`alt-${id}`)) || true
-        }}
-      />
-      <Versions
-        open={phone && versionsOpen}
-        onOpenChange={setVersionsOpen}
-        designId={initial.id}
-        inboxId={state.inbox_id}
-        current={save.version()}
-        onRestore={restore}
-        restoring={restoring}
-        error={restoreError}
-      />
-      <ConflictDialog
-        theirs={save.conflict}
-        busy={busy}
-        onTheirs={resolveTheirs}
-        onMine={resolveMine}
-        onCopy={resolveCopy}
-        onDownload={() => download(state)}
-      />
-      {confirmDialog}
-      <AddLanguageDialog
-        open={adding}
-        onOpenChange={setAdding}
-        doc={original}
-        suggestedBase={
-          inboxes.find((i) => i.id === state.inbox_id)?.default_locale ?? inboxes[0]?.default_locale ?? "en"
-        }
-        onAdd={(tag, base) => {
-          commitDoc((d) => addVersion(d, tag, base))
-          setLang(tag)
-          setAdding(false)
-        }}
-      />
-      <span className="sr-only" aria-live="polite">
-        {save.status === "saved" ? t`Saved` : ""}
-      </span>
-    </DesignerContext.Provider>
+          onAdd={(tag, base) => {
+            commitDoc((d) => addVersion(d, tag, base))
+            setLang(tag)
+            setAdding(false)
+          }}
+        />
+        <span className="sr-only" aria-live="polite">
+          {save.status === "saved" ? t`Saved` : ""}
+        </span>
+      </DesignerContext.Provider>
+    </TooltipProvider>
   )
 }

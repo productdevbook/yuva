@@ -1,24 +1,29 @@
-import { Trans } from "@lingui/react/macro"
-import { createContext, useContext } from "react"
-import { createPortal } from "react-dom"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { useLocation } from "react-router"
 
 import { ErrorLine, Stat, Stats } from "@/components/common"
 import { EmptyView } from "@/components/common/EmptyView"
+import type { Views } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 
-type Slots = { toolbar: HTMLElement | null; actions: HTMLElement | null }
+const PARTS = ["today", "trends", "ratings", "members"] as const
+type ReportPart = (typeof PARTS)[number]
 
-export const SlotsContext = createContext<Slots>({ toolbar: null, actions: null })
-
-export function ToolbarPortal({ children }: { children: React.ReactNode }) {
-  const { toolbar } = useContext(SlotsContext)
-  return toolbar ? createPortal(children, toolbar) : null
-}
-
-export function ActionsPortal({ children }: { children: React.ReactNode }) {
-  const { actions } = useContext(SlotsContext)
-  return actions ? createPortal(children, actions) : null
+export function useReportParts(current: ReportPart): Views {
+  const { t } = useLingui()
+  const { search } = useLocation()
+  const names = { today: t`Overview`, trends: t`Trends`, ratings: t`Ratings`, members: t`Members` }
+  return {
+    label: t`Support`,
+    current,
+    items: PARTS.map((k) => ({
+      key: k,
+      label: names[k],
+      to: { pathname: `/reports/${k}`, search: k === "trends" || current === "trends" ? "" : search },
+      testId: `report-tab-${k}`,
+    })),
+  }
 }
 
 export const headClass = "text-tiny leading-4 font-semibold tracking-wider text-faint uppercase"

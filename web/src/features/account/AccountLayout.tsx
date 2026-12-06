@@ -13,7 +13,7 @@ export function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-svh flex-col bg-background" data-testid="account-layout">
       <PageHeader lead={<YuvaMark className="size-5 shrink-0" />} title="Yuva" actions={<LanguageMenu />} />
-      <main className="pb-page mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-8 sm:px-6">{children}</main>
+      <main className="pb-page-end mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-8 sm:px-6">{children}</main>
     </div>
   )
 }

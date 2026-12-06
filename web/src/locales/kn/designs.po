@@ -1155,10 +1155,6 @@ msgstr "ಬದಲಾಯಿಸಲು ಬ್ಲಾಕ್ ಆರಿಸಿ. ವಿ�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "ಬದಲಾಯಿಸಲು ಬ್ಲಾಕ್ ಆರಿಸಿ. ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಇಡೀ ಮೇಲ್‌ಗೆ ಅನ್ವಯಿಸುತ್ತವೆ."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ಪರೀಕ್ಷೆಯಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ"

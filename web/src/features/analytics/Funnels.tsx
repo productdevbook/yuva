@@ -17,8 +17,7 @@ import { EachBulkBar } from "@/components/common/EachBulk"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import { formatDate } from "@/components/common/text"
@@ -524,7 +523,6 @@ export function FunnelsView() {
           </div>
           {listing ? (
             <div ref={listRef}>
-              {canManage && <SelectAllRow selection={selection} total={list.length} />}
               <ul className="m-0 flex list-none flex-col p-0" data-testid="funnels-list">
                 {list.map((f) => (
                   <ListRow

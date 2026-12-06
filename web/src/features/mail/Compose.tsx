@@ -26,17 +26,18 @@ import {
   useOwnSenders,
 } from "@/components/common/FromPicker"
 import { OnBehalfNote } from "@/components/common/OnBehalf"
-import { formatWhen, SendLaterMenu } from "@/components/common/SendLater"
-import { alt, mod } from "@/components/common/ShortcutSheet"
+import { SendLaterMenu } from "@/components/common/SendLater"
+import { formatWhen } from "@/components/common/sendTime"
+import { alt, mod } from "@/components/common/shortcuts"
 import { SignatureHtml } from "@/components/common/SignatureHtml"
 import { formatBytes, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
-import { FileThumb, MAX_FILES } from "@/features/conversation/composer/ReplyBox"
-import { useSuggestions } from "@/features/conversation/composer/Recipients"
-import { mailPath } from "@/features/mail/folders"
+import { MAX_FILES } from "@/features/conversation/composer/fields"
+import { FileThumb } from "@/features/conversation/composer/FileThumb"
+import { useSuggestions } from "@/features/conversation/composer/useSuggestions"
 import { useMySignatures } from "@/features/settings/signature/queries"
 import { useLatest } from "@/hooks/use-latest"
 import { api, ApiError, unwrap, type DraftItem } from "@/lib/api"
@@ -143,12 +144,12 @@ type Saved = {
 type SaveState = "idle" | "saving" | "saved" | "failed"
 
 export function Compose({
-  box,
+  boxes,
   onClose,
   draft,
   backLabel,
 }: {
-  box: string
+  boxes?: string[]
   onClose: () => void
   draft?: DraftItem
   backLabel: string
@@ -165,7 +166,7 @@ export function Compose({
     return [...usable.filter((i) => i.purpose === "mail"), ...usable.filter((i) => i.purpose !== "mail")]
   }, [inboxes, channels])
   const [picked, setPicked] = useState<string | undefined>(draft?.conversation.inbox_id)
-  const inboxId = picked ?? (options.find((i) => i.id === box) ?? options[0])?.id
+  const inboxId = picked ?? (options.find((i) => boxes?.includes(i.id)) ?? options[0])?.id
   const [pickedFrom, setPickedFrom] = useState("")
   const [fromTyped, setFromTyped] = useState<string | null>(draft?.draft.draft_from_address ?? null)
   const inboxChannels = useMemo(
@@ -368,7 +369,7 @@ export function Compose({
             (e: unknown) => toast(errorText(e))
           )
         )
-      } else toast(t`Mail sent`, () => navigate(mailPath(rec.inboxId, "sent", rec.conversationId)), t`View`)
+      } else toast(t`Mail sent`, () => navigate(`/inbox/${rec.conversationId}?view=sent`), t`View`)
     } catch (e) {
       setError(e)
     } finally {

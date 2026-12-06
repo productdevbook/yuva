@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useNavigate } from "react-router"
 
 import { DeleteAccountButton } from "@/features/auth/DeleteAccountButton"
@@ -8,18 +8,21 @@ import { Sessions } from "@/features/settings/profile/Sessions"
 import { ProfileForm } from "@/features/settings/profile/ProfileForm"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { Rows, Section } from "@/components/common/FormParts"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { SettingsPage } from "@/features/settings/SettingsPage"
+import { SaveBarProvider } from "@/components/common/SaveBar"
 import { useSession, useSignOut } from "@/lib/session"
 import { Item } from "@/components/ui/item"
 
 export function ProfilePage() {
+  const { t } = useLingui()
   const { me } = useSession()
   const navigate = useNavigate()
   const signOut = useSignOut()
   return (
-    <>
-      <SettingsHeader title={<Trans>Profile</Trans>} />
-      <ProfileForm key={me.person.id} />
+    <SettingsPage part="profile">
+      <SaveBarProvider what={t`Profile`}>
+        <ProfileForm key={me.person.id} />
+      </SaveBarProvider>
       <Passkeys />
       <Sessions />
       <SlackAccount />
@@ -51,6 +54,6 @@ export function ProfilePage() {
           </Rows>
         </SettingsGroup>
       </Section>
-    </>
+    </SettingsPage>
   )
 }

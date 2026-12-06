@@ -469,10 +469,6 @@ msgstr "Αναζήτηση καταχωρίσεων"
 msgid "Search entries…"
 msgstr "Αναζήτηση καταχωρίσεων…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Επιλογή όλων"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Αποστολή μέσω"
@@ -534,10 +530,6 @@ msgstr "Συνδρομητές: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Πείτε στους πελάτες του {inboxName} τι είναι νέο, βελτιωμένο και διορθωμένο. Παραμένει αδημοσίευτο μέχρι να το δημοσιεύσετε."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Πείτε στους πελάτες σας τι είναι νέο, βελτιωμένο και διορθωμένο, σε μια δημόσια σελίδα, στο widget συνομιλίας και με email."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

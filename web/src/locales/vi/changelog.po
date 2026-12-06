@@ -469,10 +469,6 @@ msgstr "Tìm mục"
 msgid "Search entries…"
 msgstr "Tìm trong các mục…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Chọn tất cả"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Gửi qua"
@@ -534,10 +530,6 @@ msgstr "Người đăng ký: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Cho khách hàng của {inboxName} biết điều gì mới, được cải thiện và được sửa. Nó vẫn chưa xuất bản cho đến khi bạn xuất bản."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Cho khách hàng biết điều gì mới, được cải thiện và được sửa, trên trang công khai, trong widget chat và qua email."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

@@ -2,8 +2,8 @@ import { useLingui } from "@lingui/react/macro"
 import { MoreHorizontalIcon } from "lucide-react"
 import { Fragment } from "react"
 
-import { keyLabel } from "@/components/common/ShortcutSheet"
-import { ShortcutTip } from "@/components/shell/PageHeader"
+import { keyLabel } from "@/components/common/shortcuts"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,

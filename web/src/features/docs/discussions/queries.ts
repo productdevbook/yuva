@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { store } from "@/features/docs/queries"
+import { addressState } from "@/hooks/use-address-state"
 import {
   api,
   unwrap,
@@ -18,8 +18,8 @@ export const THREAD_VIEWS: ThreadView[] = ["all", "unanswered", "pending", "lock
 
 export const THREAD_SORTS: DiscussionTeamSort[] = ["activity", "new", "top"]
 
-export const useThreadView = store<ThreadView>("all")
-export const useThreadSort = store<DiscussionTeamSort>("activity")
+export const useThreadView = addressState<ThreadView>("view", "all", THREAD_VIEWS)
+export const useThreadSort = addressState<DiscussionTeamSort>("order", "activity", THREAD_SORTS)
 
 export function viewFilters(v: ThreadView): DiscussionFilters {
   switch (v) {

@@ -1155,10 +1155,6 @@ msgstr "Vælg en blok for at ændre den. Designindstillingerne gælder hele mail
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Vælg en blok for at ændre den. Disse indstillinger gælder hele mailen."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Vælg alle"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Sendt som test"

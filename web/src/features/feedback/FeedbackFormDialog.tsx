@@ -89,7 +89,7 @@ export default function FeedbackFormDialog({ onClose }: { onClose: () => void })
             variant="plain"
             onClick={() => {
               onClose()
-              navigate("/settings?view=channels")
+              navigate("/settings/products")
             }}
           >
             <Trans>Channel settings</Trans>

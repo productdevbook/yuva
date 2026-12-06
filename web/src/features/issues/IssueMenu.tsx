@@ -3,7 +3,7 @@ import { ChevronDownIcon, CircleDotIcon, LinkIcon, PlusIcon } from "lucide-react
 import { lazy, Suspense, useState } from "react"
 
 import { Kbd } from "@/components/common"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import type { IssueDraft } from "@/features/issues/IssueDialog"

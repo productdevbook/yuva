@@ -1,13 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleSlashIcon, CopyIcon } from "lucide-react"
+import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { Segmented, useCopy } from "@/components/common"
+import { useCopy } from "@/components/common"
 import { CategoryIcon, categoryTone, useFeedbackCategories } from "@/components/common/feedbackCategories"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { useEnumText } from "@/components/common/text"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { Button } from "@/components/ui/button"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import type { ConversationUpdate, Feedback, FeedbackCategory, FeedbackProgress } from "@/lib/api"
+import type { Feedback, FeedbackCategory, FeedbackProgress } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 export function CategoryChip({
@@ -58,13 +57,6 @@ export function ScoreMark({ score, className }: { score?: number; className?: st
   )
 }
 
-export const progressIcons: Record<FeedbackProgress, React.ComponentType<{ className?: string }>> = {
-  planned: CircleDashedIcon,
-  in_progress: CircleDotIcon,
-  done: CircleCheckIcon,
-  wont_do: CircleSlashIcon,
-}
-
 export const progressClass: Record<FeedbackProgress, string> = {
   planned: "bg-muted text-muted-foreground",
   in_progress: "bg-brand-wash text-brand",
@@ -72,7 +64,7 @@ export const progressClass: Record<FeedbackProgress, string> = {
   wont_do: "bg-muted text-faint",
 }
 
-export function useFeedbackRows(f: Feedback): [string, string, boolean?][] {
+function useFeedbackRows(f: Feedback): [string, string, boolean?][] {
   const { t } = useLingui()
   const rows: [string, string, boolean?][] = []
   const app = [f.app_version, f.build && `(${f.build})`].filter(Boolean).join(" ")
@@ -103,7 +95,7 @@ export function FeedbackDetails({ feedback, inboxId }: { feedback: Feedback; inb
     copy([`${t`Category`}: ${find(feedback.category, inboxId).name}`, ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n"))
   useHotkeys({ [SHORTCUTS.copyDetails]: () => void copyAll() })
   return (
-    <div className="flex items-start gap-2 rounded-xl px-2.5 py-1.5" data-testid="feedback-details">
+    <div className="mt-3 flex items-start gap-2" data-testid="feedback-details">
       <dl className="grid min-w-0 flex-1 grid-cols-kv gap-x-4 gap-y-1 text-caption sm:grid-cols-kv2">
         {rows.map(([k, v, mono]) => (
           <div key={k} className="contents">
@@ -128,42 +120,6 @@ export function FeedbackDetails({ feedback, inboxId }: { feedback: Feedback; inb
       <span className="sr-only" role="status">
         {copied && <Trans>Copied</Trans>}
       </span>
-    </div>
-  )
-}
-
-const STEPS = ["none", "planned", "in_progress", "done", "wont_do"] as const
-
-export function ProgressStrip({
-  progress,
-  update,
-}: {
-  progress?: FeedbackProgress
-  update: (body: ConversationUpdate) => void
-}) {
-  const { t } = useLingui()
-  const text = useEnumText()
-  return (
-    <div
-      className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b bg-background px-4 py-2"
-      data-testid="progress-strip"
-    >
-      <span className="text-caption text-faint">
-        <Trans>Progress · the person sees this</Trans>
-      </span>
-      <div className="max-w-full overflow-x-auto">
-        <Segmented
-          value={progress ?? "none"}
-          onChange={(v) => update({ feedback_progress: v === "none" ? null : v })}
-          label={t`Progress`}
-          itemClassName="px-2.5"
-          items={STEPS.map((p) => ({
-            value: p,
-            label: p === "none" ? t`None` : text.progress[p],
-            testId: `progress-step-${p}`,
-          }))}
-        />
-      </div>
     </div>
   )
 }

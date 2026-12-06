@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { AtSignIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, toast, useConfirm } from "@/components/common"
 import { AddressState } from "@/components/common/AddressState"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,7 +12,7 @@ import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { useAddressActions, useMyAddresses } from "@/features/settings/addresses/queries"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { Row, Rows } from "@/components/common/FormParts"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { Lede, SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { ApiError, type MemberAddress } from "@/lib/api"
 
 function useAddressError() {
@@ -150,22 +150,17 @@ export function AddressesPage() {
     setAddress("")
     add.reset()
   }
+  const open: PrimaryAction | undefined = adding
+    ? undefined
+    : { label: t`Add an address`, onClick: () => setAdding(true), testId: "address-open" }
   return (
-    <>
-      <GeneralHeader current="addresses" plain />
-      <Intro
-        action={
-          <Button size="bar" variant="ink" onClick={() => setAdding(true)} disabled={adding} data-testid="address-open">
-            <PlusIcon />
-            <Trans>Add an address</Trans>
-          </Button>
-        }
-      >
+    <SettingsPage part="addresses" primary={open}>
+      <Lede>
         <Trans>
           Send mail from your own address instead of the inbox's. Verify it with a code, and the inbox's domain must be
           set up to send as it.
         </Trans>
-      </Intro>
+      </Lede>
       {adding && (
         <SettingsGroup
           title={<Trans>Add an address</Trans>}
@@ -216,12 +211,11 @@ export function AddressesPage() {
       {list.isPending ? (
         <ListSkeleton rows={2} />
       ) : items.length === 0 ? (
-        <EmptyView
-          icon={<AtSignIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No addresses yet</Trans>}
-          text={<Trans>Add one, confirm the code we mail to it, then pick it as the sender.</Trans>}
-          testId="addresses-empty"
-        />
+        !adding && (
+          <SettingsEmpty action={open} testId="addresses-empty">
+            <Trans>No addresses yet</Trans>
+          </SettingsEmpty>
+        )
       ) : (
         <SettingsGroup flush>
           <Rows>
@@ -231,6 +225,6 @@ export function AddressesPage() {
           </Rows>
         </SettingsGroup>
       )}
-    </>
+    </SettingsPage>
   )
 }

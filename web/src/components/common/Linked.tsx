@@ -13,7 +13,7 @@ import {
   useContactName,
   VisitorAvatar,
 } from "@/components/common"
-import { keyLabel } from "@/components/common/ShortcutSheet"
+import { keyLabel } from "@/components/common/shortcuts"
 import { formatShort, useEnumText, usePreviewText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import {
@@ -246,7 +246,7 @@ function OutcomeRow({
         aria-hidden
       />
       <span className="flex min-w-0 flex-1 flex-col">
-        <Link to={`/conversations/${id}`} className="truncate text-body font-medium hover:underline">
+        <Link to={`/inbox/${id}`} className="truncate text-body font-medium hover:underline">
           {name}
         </Link>
         <span className="text-small text-muted-foreground">{why}</span>
@@ -473,7 +473,7 @@ export function LinkedConversations({
                   <LinkedRow
                     key={c.id}
                     c={c}
-                    to={rowLink ? rowLink(c) : `/conversations/${c.id}`}
+                    to={rowLink ? rowLink(c) : `/inbox/${c.id}`}
                     busy={busy}
                     onUnlink={() => onUnlink(c)}
                   />

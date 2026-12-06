@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 
 import type { Contact, ConversationParticipant, Inbox, Label, Member, Message, MessageAuthor } from "@/lib/api"
+import { memberName } from "@/lib/workspace"
 
 export type ThreadContext = {
   members: Map<string, Member>
@@ -12,6 +13,7 @@ export type ThreadContext = {
   feedback?: boolean
   expandQuoted: boolean
   inboxId?: string
+  isOwnAddress: (address: string) => boolean
   contactReadAt?: string
   find?: { query: string; current?: string }
   onQuote?: (m: Message) => void
@@ -22,6 +24,7 @@ export type ThreadContext = {
   canRemove?: (m: Message) => boolean
   onEditDraft?: (m: Message) => void
   onCancelSchedule?: (m: Message) => void
+  onFilter?: (m: Message) => void
 }
 
 function nameOf(a: MessageAuthor, ctx: ThreadContext, t: ReturnType<typeof useLingui>["t"], from?: string) {
@@ -36,7 +39,7 @@ function nameOf(a: MessageAuthor, ctx: ThreadContext, t: ReturnType<typeof useLi
   if (a.type === "system") return t`System`
   if (a.type === "bot") return a.name || t`Bot`
   const member = a.member_id ? ctx.members.get(a.member_id) : undefined
-  return member ? member.name || member.email : t`Deleted member`
+  return member ? memberName(member) : t`Deleted member`
 }
 
 export function useAuthorName(m: Message, ctx: ThreadContext) {

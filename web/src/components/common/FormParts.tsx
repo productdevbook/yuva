@@ -1,65 +1,15 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
-import { Link, type To } from "react-router"
+import { Link } from "react-router"
 
 import { colorFor, ErrorLine } from "@/components/common"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
-import { OverflowTabs } from "@/components/common/OverflowTabs"
 import { useSaveBarEntry } from "@/components/common/SaveBar"
 import { initials } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-
-export function Page({
-  testId,
-  width = "full",
-  className,
-  children,
-}: {
-  testId?: string
-  width?: "full" | "form"
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <div
-      className={cn(
-        "flex w-full min-w-0 flex-col gap-4 pb-4 *:mt-0",
-        width === "form" ? "[&>:not([data-page-header])]:max-w-190" : "max-w-275",
-        className
-      )}
-      data-testid={testId}
-    >
-      {children}
-    </div>
-  )
-}
-
-type PageTab = {
-  key: string
-  to: To
-  label: React.ReactNode
-  count?: number
-  testId?: string
-}
-
-export function PageTabs({ items, current, label }: { items: PageTab[]; current: string; label: string }) {
-  return <OverflowTabs label={label} current={current} items={items} className="border-b" />
-}
-
-export function HeadLink({ to, children, testId }: { to: To; children: React.ReactNode; testId?: string }) {
-  return (
-    <Link
-      to={to}
-      className="shrink-0 text-body whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
-      data-testid={testId}
-    >
-      {children}
-    </Link>
-  )
-}
 
 export function mix(color: string, percent: number) {
   return `color-mix(in srgb, ${color} ${percent}%, transparent)`

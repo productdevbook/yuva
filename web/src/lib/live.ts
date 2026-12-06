@@ -58,7 +58,17 @@ function pageOrigin(url?: string) {
   }
 }
 
-function matches(c: Conversation & { pinned_at?: string }, f: ConversationFilters, memberId: string) {
+function inProduct(qc: QueryClient, ws: string, inboxId: string, product: string) {
+  const inbox = qc.getQueryData<Inbox[]>(keys.inboxes(ws))?.find((i) => i.id === inboxId)
+  return inboxId === product || inbox?.product_inbox_id === product
+}
+
+function matches(
+  qc: QueryClient,
+  { ws, memberId }: LiveContext,
+  c: Conversation & { pinned_at?: string },
+  f: ConversationFilters
+) {
   if (!!f.spam !== c.spam) return false
   if (!!f.trashed !== !!c.trashed_at) return false
   if (f.pinned !== undefined && !!c.pinned_at !== f.pinned) return false
@@ -70,6 +80,7 @@ function matches(c: Conversation & { pinned_at?: string }, f: ConversationFilter
   if (f.category && c.feedback?.category !== f.category) return false
   if (f.page && (c.page?.page_url ?? c.feedback?.page_url) !== f.page) return false
   if (f.inbox_id && c.inbox_id !== f.inbox_id) return false
+  if (f.product_inbox_id && !inProduct(qc, ws, c.inbox_id, f.product_inbox_id)) return false
   if (f.purpose && c.inbox_purpose !== f.purpose) return false
   if (f.starred && !c.starred) return false
   if (f.broadcast_id && c.broadcast_id !== f.broadcast_id) return false
@@ -139,7 +150,7 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       f.sent ||
       f.scheduled ||
       f.team === "mine" ||
-      (!base && matches(c, f, ctx.memberId))
+      (!base && matches(qc, ctx, c, f))
     ) {
       void qc.invalidateQueries({ queryKey: key, exact: true })
       continue
@@ -156,7 +167,7 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       delete item.trashed_by
       delete item.deletes_at
     }
-    qc.setQueryData<Lists>(key, (old) => (old ? placeInList(old, item, matches(item, f, ctx.memberId)) : old))
+    qc.setQueryData<Lists>(key, (old) => (old ? placeInList(old, item, matches(qc, ctx, item, f)) : old))
   }
 }
 
@@ -740,7 +751,7 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
     case "inbox.updated": {
       const inbox = event.data
       const before = qc.getQueryData<Inbox[]>(keys.inboxes(ctx.ws))?.find((x) => x.id === inbox.id)
-      if (before && before.purpose !== inbox.purpose) {
+      if (before && (before.purpose !== inbox.purpose || before.product_inbox_id !== inbox.product_inbox_id)) {
         void qc.invalidateQueries({ queryKey: keys.conversationLists(ctx.ws) })
         void qc.invalidateQueries({ queryKey: ["ws", ctx.ws, "conversation"] })
         refreshCounts(qc, ctx.ws)

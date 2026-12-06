@@ -13,21 +13,17 @@ type Kind = ChannelKind | "docs"
 
 export function AddChannelForm({
   inboxes,
-  initial,
   onClose,
   className,
 }: {
   inboxes: Inbox[]
-  initial?: string
   onClose: () => void
   className?: string
 }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
-  const [inboxId, setInboxId] = useState(
-    initial && inboxes.some((i) => i.id === initial) ? initial : (inboxes[0]?.id ?? "")
-  )
+  const [inboxId, setInboxId] = useState(inboxes[0]?.id ?? "")
   const [picked, setKind] = useState<Kind>("chat")
   const [apiOpen, setApiOpen] = useState(false)
   const kinds: { value: Kind; label: string; icon: ChannelKind }[] = [
@@ -56,7 +52,6 @@ export function AddChannelForm({
     <FormPage
       inline
       title={<Trans>Add a channel</Trans>}
-      description={<Trans>Pick the product and how customers reach it. The next steps set it up.</Trans>}
       submit={<Trans>Continue</Trans>}
       ready={!!inboxId}
       onCancel={onClose}
@@ -67,16 +62,18 @@ export function AddChannelForm({
       className={className}
       testId="add-channel"
     >
-      <Field label={<Trans>Product</Trans>} htmlFor="add-channel-product">
-        <ChoiceSelect
-          id="add-channel-product"
-          label={t`Product`}
-          value={inboxId}
-          onChange={setInboxId}
-          options={inboxes.map((i) => [i.id, i.name] as const)}
-          className="w-full sm:w-80"
-        />
-      </Field>
+      {inboxes.length > 1 && (
+        <Field label={<Trans>Inbox</Trans>} htmlFor="add-channel-product">
+          <ChoiceSelect
+            id="add-channel-product"
+            label={t`Inbox`}
+            value={inboxId}
+            onChange={setInboxId}
+            options={inboxes.map((i) => [i.id, i.name] as const)}
+            className="w-full sm:w-80"
+          />
+        </Field>
+      )}
       <Field label={<Trans>Channel</Trans>}>
         <RadioChoices
           id="add-channel-kind"

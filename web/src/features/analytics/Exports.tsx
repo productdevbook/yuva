@@ -8,7 +8,6 @@ import { EachBulkBar } from "@/components/common/EachBulk"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { ToneChip } from "@/components/common/ToneChip"
 import { formatBytes, formatDate, formatDateTime } from "@/components/common/text"
@@ -403,7 +402,6 @@ export function Exports({ p }: { p: AnalyticsProperty }) {
             <EmptyView title={<Trans>No exports yet.</Trans>} />
           ) : (
             <>
-              <SelectAllRow selection={selection} total={items.length} />
               <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
                 {items.map((e) => (
                   <ExportRow

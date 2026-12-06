@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "تمام اہداف"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "تمام سائٹس اور ایپس"
 
@@ -329,11 +328,6 @@ msgstr "مالک یا ایڈمن پراپرٹی کی ترتیبات میں ای�
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "مالک یا ایڈمن رضامندی کی خصوصیات میں مستقل ID آن کر سکتا ہے۔"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "اینالیٹکس"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "جو صفحات کسی پیٹرن سے میل کھاتے ہیں وہ ا�
 msgid "Pages viewed."
 msgstr "دیکھے گئے صفحات۔"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "صفحات، ماخذ، مقامات اور ڈیوائسز، بغیر کوکیز کے، IP پتے محفوظ کیے بغیر اور جہاں قانون اجازت دے وہاں رضامندی کے بینر کے بغیر۔"
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "صفحہ ویوز"
@@ -2754,6 +2744,7 @@ msgstr "ویوز دو گھنٹے میں {now} تک بڑھ گئے، عام طور
 msgid "Visit duration"
 msgstr "وزٹ کا دورانیہ"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

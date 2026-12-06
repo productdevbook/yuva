@@ -3,12 +3,12 @@ import { CalendarClockIcon, PencilIcon, PlusIcon, TargetIcon, Trash2Icon } from 
 import { useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine, Notice, Segmented, Stat, StatCard, useConfirm } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { formatDate } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -48,7 +48,7 @@ import { useListCursor } from "@/features/inbox/listCursor"
 import { useIsPhone } from "@/hooks/use-media-query"
 import { useSelection } from "@/hooks/use-selection"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { useOptionalSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { usePhoneBackTarget } from "@/components/shell/PhoneBackBar"
@@ -503,7 +503,6 @@ function GoalList({
     return (
       <div ref={listRef} className="flex flex-col">
         <QueryProblem error={totals.error} />
-        {canManage && <SelectAllRow selection={selection} total={goals.length} />}
         <ul className="m-0 flex list-none flex-col p-0" data-testid="goals-table">
           {goals.map((g) => {
             const m = totals.data?.get(g.id)
@@ -607,7 +606,7 @@ function GoalList({
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 flex-1 truncate font-semibold">{g.name}</span>
-                  {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+                  {inbox && <ProductTag name={inbox.name} color={productColor(inbox)} />}
                 </span>
                 <span className="truncate font-mono text-caption text-faint" dir="auto">
                   {describe(g)}

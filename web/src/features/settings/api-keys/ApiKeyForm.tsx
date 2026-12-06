@@ -12,9 +12,9 @@ import {
   API_KEY_PRESET_SCOPES,
   API_KEY_SCOPES,
   OWNER_ONLY_SCOPES,
-  useEnumText,
   WORKSPACE_WIDE_SCOPES,
-} from "@/components/common/text"
+  useApiText,
+} from "@/components/common/apiText"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { chosenScopes, type ApiKeyDraft } from "@/features/settings/api-keys/draft"
@@ -37,7 +37,7 @@ function localDate(d: Date) {
 
 export function ApiKeyForm({ onClose, onCreated }: { onClose: () => void; onCreated: (secret: string) => void }) {
   const { t } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const qc = useQueryClient()
   const { workspaceId: ws, isOwner } = useSession()
   const inboxes = useInboxes().data ?? []

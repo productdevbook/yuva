@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { productColor } from "@/components/common/productColor"
 import {
   ExternalLinkIcon,
   HourglassIcon,
@@ -19,7 +20,7 @@ import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
 import { ToneChip } from "@/components/common/ToneChip"
-import { DISCUSSION_KEYS } from "@/components/common/ShortcutSheet"
+import { DISCUSSION_KEYS } from "@/components/common/shortcuts"
 import { formatShort, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import type { ChartConfig } from "@/components/ui/chart"
@@ -32,13 +33,14 @@ import { pageLabel, PageRatingMark } from "@/features/docs/PageContext"
 import {
   docsPageLink,
   useDocsDays,
+  useDocsHref,
   useDocsPage,
   useDocsPages,
   useDocsSort,
   useDocsSummary,
 } from "@/features/docs/queries"
 import { usePickedSite } from "@/features/docs/Toolbar"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useConversations } from "@/features/inbox/queries"
 import { Card, Section } from "@/components/common/FormParts"
 import type { AnalyticsFilter, ConversationListItem, DocsPage, DocsPageDay } from "@/lib/api"
@@ -108,6 +110,7 @@ function PageRow({
   cursor: boolean
   inboxColor?: string
 }) {
+  const href = useDocsHref()
   const { t, i18n } = useLingui()
   const fmt = new Intl.NumberFormat(i18n.locale)
   const share = helpfulShare(p, i18n.locale)
@@ -118,7 +121,7 @@ function PageRow({
   const low = rated > 0 && p.up / rated < 0.7
   return (
     <ListRow
-      to={docsPageLink(p.inbox_id, p.page)}
+      to={href(docsPageLink(p.inbox_id, p.page))}
       rowId={`${p.inbox_id} ${p.page}`}
       current={current}
       cursor={cursor}
@@ -226,7 +229,7 @@ function ConversationRow({ c }: { c: ConversationListItem }) {
   return (
     <li>
       <Link
-        to={`/conversations/${c.id}`}
+        to={`/inbox/${c.id}`}
         className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted"
         data-testid="docs-conversation"
       >
@@ -392,7 +395,7 @@ function PageDetail({
             label={t`Product`}
             value={
               <span className="inline-flex items-center gap-1.5">
-                <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />
+                <InboxMark name={inbox.name} color={productColor(inbox)} className="size-4 text-nano" />
                 {inbox.name}
               </span>
             }
@@ -434,7 +437,7 @@ function PageDetail({
   )
   return (
     <DetailLayout pane panel={panel} testId="docs-page">
-      <div className="pb-page flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 phone:p-3">
+      <div className="pb-page-end flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-4 phone:p-3">
         <div className="flex flex-col gap-1">
           <DetailTitle value={d?.title || pageLabel(page)} />
           {!d && (
@@ -567,12 +570,13 @@ function DocsEmpty() {
 }
 
 export function PagesTab({ sheetHref, sheetOpen }: { sheetHref: (id: string) => string; sheetOpen: boolean }) {
+  const href = useDocsHref()
   const { t } = useLingui()
   const navigate = useNavigate()
   const phone = useIsPhone()
   const [params] = useSearchParams()
   const { pathname } = useLocation()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const [days] = useDocsDays()
   const [sort] = useDocsSort()
   const site = usePickedSite(inboxId)
@@ -601,7 +605,7 @@ export function PagesTab({ sheetHref, sheetOpen }: { sheetHref: (id: string) => 
       ArrowUp: up,
       Enter: () => {
         const p = items[cursor]
-        if (p) navigate(docsPageLink(p.inbox_id, p.page))
+        if (p) navigate(href(docsPageLink(p.inbox_id, p.page)))
       },
     },
     !sheetOpen && items.length > 0
@@ -630,7 +634,7 @@ export function PagesTab({ sheetHref, sheetOpen }: { sheetHref: (id: string) => 
       <ListDetail
         testId="docs-pages"
         open={!!selected}
-        back={{ label: t`Pages`, to: "/docs" }}
+        back={{ label: t`Pages`, to: href("/docs") }}
         list={
           <>
             <ul

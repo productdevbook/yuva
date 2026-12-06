@@ -35,13 +35,14 @@
   --spacing-panel: 300px;
   --spacing-label: 100px;
   --spacing-list: 380px;
+  --spacing-inbox-list: 360px;
   --spacing-list-narrow: 320px;
   --spacing-nav: 208px;
   --spacing-above-tabs: 68px;
   --container-form: 640px;
   --container-detail: 760px;
-  --container-settings-wide: 960px;
   --container-page: 1400px;
+  --container-place: 1040px;
   --breakpoint-wide: 1360px;
   --breakpoint-designer: 1100px;
   --breakpoint-aside: 1320px;
@@ -79,9 +80,7 @@
   --spacing-vh-70: 70svh;
   --spacing-vh-90: 90svh;
   --spacing-dialog: calc(100svh - 2rem);
-  --spacing-page: calc(100svh - 3.625rem);
   --spacing-control: calc(100% - 132px);
-  --spacing-above-composer: calc(var(--composer-h, 0px) + 1rem);
   --spacing-above-tabs-safe: calc(4.25rem + env(safe-area-inset-bottom));
   --spacing-para: 0.9em;
   --spacing-list-gap: 0.6em;
@@ -106,7 +105,6 @@
   --grid-template-columns-field-wide: minmax(0, 1fr) 14rem;
   --grid-template-columns-field-two: minmax(0, 1fr) 10rem 14rem;
   --grid-template-columns-field-pair: minmax(0, 1fr) 6rem 8rem;
-  --grid-template-columns-with-details: minmax(0, 1fr) 280px;
   --grid-template-columns-with-panel: minmax(0, 1fr) 300px;
   --grid-template-columns-with-aside: minmax(0, 1fr) 320px;
   --grid-template-columns-report: 340px minmax(0, 1fr);
@@ -138,12 +136,12 @@
   }
 }
 
-@utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom);
+@utility pe-gutter {
+  padding-inline-end: var(--thread-gutter, 0px);
 }
 
-@utility pb-safe-2 {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @utility pb-safe-3 {
@@ -190,7 +188,7 @@
   content: attr(data-placeholder);
 }
 
-@utility pb-page {
+@utility pb-page-end {
   padding-bottom: calc(var(--page-end) + var(--bulk-space));
 }
 

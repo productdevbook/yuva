@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Tüm hedefler"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Tüm siteler ve uygulamalar"
 
@@ -329,11 +328,6 @@ msgstr "Bir sahip veya yönetici, mülkün ayarlarından bir gelen kutusu bağla
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Bir sahip ya da yönetici, izin özelliklerinden kalıcı kimliği açabilir."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analitik"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Bir kalıba uyan sayfalar tek bir yol altında sayılır; böylece büt�
 msgid "Pages viewed."
 msgstr "Görüntülenen sayfalar."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Sayfalar, kaynaklar, konumlar ve cihazlar; çerezsiz, IP adresi saklamadan ve yasanın izin verdiği yerlerde izin bandı olmadan."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Sayfa görüntüleme"
@@ -2754,6 +2744,7 @@ msgstr "Görüntülemeler iki saatte {now} değerine çıktı; normalde {usual}.
 msgid "Visit duration"
 msgstr "Ziyaret süresi"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

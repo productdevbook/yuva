@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "सर्व गोल"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "सर्व साइट आणि ॲप"
 
@@ -329,11 +328,6 @@ msgstr "ओनर किंवा ॲडमिन प्रॉपर्टीच
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "ओनर किंवा ॲडमिन संमती फीचरमध्ये कायम id चालू करू शकतो."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "ॲनालिटिक्स"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "पॅटर्नशी जुळणारी पेजेस एका
 msgid "Pages viewed."
 msgstr "पाहिलेली पेजेस."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "पेजेस, स्रोत, ठिकाणे आणि डिव्हाइस, कुकीशिवाय, IP पत्ते साठवल्याशिवाय आणि कायदा परवानगी देतो तिथे संमती बॅनरशिवाय."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "पेजव्ह्यू"
@@ -2754,6 +2744,7 @@ msgstr "व्ह्यू दोन तासांत {now} पर्यंत
 msgid "Visit duration"
 msgstr "भेटीचा कालावधी"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

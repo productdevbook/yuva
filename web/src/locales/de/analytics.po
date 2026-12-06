@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Alle Ziele"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Alle Websites und Apps"
 
@@ -329,11 +328,6 @@ msgstr "Ein Eigentümer oder Admin kann in den Einstellungen der Property eines 
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Ein Eigentümer oder Admin kann die dauerhafte ID in den Einwilligungsfunktionen einschalten."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analytics"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Seiten, die zu einem Muster passen, werden unter einem Pfad gezählt, so
 msgid "Pages viewed."
 msgstr "Aufgerufene Seiten."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Seiten, Quellen, Orte und Geräte, ohne Cookies, ohne Speicherung von IP-Adressen und, wo das Gesetz es erlaubt, ohne Einwilligungsbanner."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Seitenaufrufe"
@@ -2754,6 +2744,7 @@ msgstr "Die Aufrufe stiegen in zwei Stunden auf {now}, gegenüber üblicherweise
 msgid "Visit duration"
 msgstr "Besuchsdauer"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

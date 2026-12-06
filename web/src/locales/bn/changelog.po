@@ -469,10 +469,6 @@ msgstr "এন্ট্রি খুঁজুন"
 msgid "Search entries…"
 msgstr "এন্ট্রি খুঁজুন…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "সব নির্বাচন করুন"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "যার মাধ্যমে পাঠাবেন"
@@ -534,10 +530,6 @@ msgstr "গ্রাহক: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "{inboxName}-এর গ্রাহকদের জানান কী নতুন, কী উন্নত হয়েছে আর কী ঠিক হয়েছে। আপনি প্রকাশ না করা পর্যন্ত এটি অপ্রকাশিত থাকে।"
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "পাবলিক পেজে, চ্যাট উইজেটে ও ইমেইলে গ্রাহকদের জানান কী নতুন, উন্নত ও ঠিক করা হয়েছে।"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

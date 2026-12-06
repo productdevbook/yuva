@@ -9,24 +9,24 @@ import { EmptyView } from "@/components/common/EmptyView"
 import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import { ProductScopeCrumb, useProductScope } from "@/components/common/ProductFilter"
-import { SHORTCUTS, TRIGGERED_KEYS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS, TRIGGERED_KEYS } from "@/components/common/shortcuts"
 import { useEnumText } from "@/components/common/text"
 import { InlineSearch } from "@/components/shell/InlineSearch"
-import { PageHeader } from "@/components/shell/PageHeader"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
-import { broadcastLink, useBroadcasts } from "@/features/broadcasts/broadcastQueries"
+import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import { BroadcastBulkBar, deletable } from "@/features/broadcasts/BroadcastBulk"
 import { StateDot, StatusNotice, useBroadcastsStatus, useNumber } from "@/features/broadcasts/BroadcastParts"
 import { useClosedGroups, useViewNames, withParam } from "@/features/broadcasts/BroadcastsFrame"
 import { NewBroadcastForm } from "@/features/broadcasts/NewBroadcastForm"
 import { sentenceCase, useTriggerSentence } from "@/features/broadcasts/Trigger"
 import { useListCursor } from "@/features/inbox/listCursor"
+import { useAddress } from "@/hooks/use-address"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import type { Broadcast, BroadcastState } from "@/lib/api"
+import { useProductInbox } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -82,7 +82,8 @@ export function TriggeredHome() {
   const status = useBroadcastsStatus()
   const text = useEnumText()
   const views = useViewNames()
-  const { chosen, inboxId, params, set } = useProductScope()
+  const inboxId = useProductInbox()
+  const { params, set } = useAddress()
   const broadcasts = useBroadcasts(inboxId, undefined, "triggered")
   const [creating, setCreating] = useState(false)
   const [closed, toggleGroup] = useClosedGroups()
@@ -141,12 +142,8 @@ export function TriggeredHome() {
     },
     !creating
   )
-  const anyFilter = !!(q || chosen || filter)
-  const clearFilters = () => {
-    set("q", "")
-    set("inbox", "")
-    set("tab", "")
-  }
+  const anyFilter = !!(q || filter)
+  const clearFilters = () => set({ q: "", tab: "" })
   const loaded = !!broadcasts.data && !broadcasts.hasNextPage
   const tabs = [
     {
@@ -164,22 +161,20 @@ export function TriggeredHome() {
       testId: `triggered-filter-${f}`,
     })),
   ]
+  const blank = !!broadcasts.data && items.length === 0
+  const create =
+    mayCreate && !creating
+      ? { label: t`New triggered e-mail`, onClick: () => setCreating(true), testId: "triggered-new" }
+      : undefined
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="triggered-home">
-      <PageHeader
-        title={t`Triggered e-mails`}
-        primary={
-          mayCreate
-            ? { label: t`New triggered e-mail`, onClick: () => setCreating(true), testId: "triggered-new" }
-            : undefined
-        }
-        testId="triggered-head"
-      />
-      <ViewTabs tabs={tabs} current={filter} label={views.triggered}>
-        <ProductScopeCrumb value={chosen} onChange={(id) => set("inbox", id)} look="chip" />
+    <PlaceFrame
+      title={t`Triggered e-mails`}
+      primary={blank ? undefined : create}
+      states={{ label: views.triggered, items: tabs, current: filter }}
+      search={
         <InlineSearch
           value={q}
-          onChange={(v) => set("q", v)}
+          onChange={(v) => set({ q: v })}
           inputRef={search}
           placeholder={t`Search by name…`}
           label={t`Search triggered e-mails`}
@@ -194,121 +189,118 @@ export function TriggeredHome() {
           }}
           testId="triggered-search"
         />
-      </ViewTabs>
-      <div ref={listRef} className="pb-page flex min-h-0 flex-1 flex-col overflow-y-auto" data-testid="list">
-        <div className="flex flex-col gap-3 px-4 pt-3 empty:hidden phone:px-3">
-          {creating && (
-            <NewBroadcastForm
-              inboxId={inboxId}
-              triggered
-              onClose={() => setCreating(false)}
-              onCreated={(b) => {
-                setCreating(false)
-                navigate(broadcastLink(b.id))
-              }}
-            />
-          )}
-          <StatusNotice />
-        </div>
-        {canManage && matching.length > 0 && (
-          <SelectAllRow selection={selection} total={rows.filter(deletable).length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
+      }
+      scrollRef={listRef}
+      footer={canManage && <BroadcastBulkBar items={rows} selection={selection} />}
+      testId="triggered-home"
+      headTestId="triggered-head"
+    >
+      <div className="flex flex-col gap-3 px-4 pt-3 empty:hidden phone:px-3">
+        {creating && (
+          <NewBroadcastForm
+            inboxId={inboxId}
+            triggered
+            onClose={() => setCreating(false)}
+            onCreated={(b) => {
+              setCreating(false)
+              navigate(broadcastLink(b.id))
+            }}
+          />
         )}
-        <ul
-          className="m-0 flex list-none flex-col p-0"
-          aria-label={views.triggered}
-          aria-busy={broadcasts.isPending}
-          data-testid="triggered-table"
-        >
-          {broadcasts.isPending ? (
-            <ListSkeleton />
-          ) : (
-            groups.map((g) => (
-              <li key={g.key} className="flex flex-col" data-testid="list-group">
-                {grouped && (
-                  <GroupHeader
-                    name={g.key === "cancelled" ? t`Stopped` : text.broadcastState[g.key]}
-                    count={g.rows.length}
-                    icon={<StateDot state={g.key} kind="triggered" />}
-                    open={!closed.has(g.key)}
-                    onToggle={() => toggleGroup(g.key)}
-                    testId={`group-${g.key}`}
-                  />
-                )}
-                {!(grouped && closed.has(g.key)) && (
-                  <ul className="m-0 flex list-none flex-col p-0">
-                    {g.rows.map((b) => (
-                      <Row
-                        key={b.id}
-                        b={b}
-                        cursor={b.id === cursorId}
-                        check={
-                          canManage
-                            ? {
-                                checked: selection.has(b.id),
-                                selecting,
-                                name: b.name,
-                                hidden: !deletable(b),
-                                onToggle: (range) => selection.toggle(b.id, range),
-                              }
-                            : undefined
-                        }
-                      />
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          )}
-        </ul>
-        {!broadcasts.isPending &&
-          (broadcasts.error && items.length === 0 ? (
+        <StatusNotice />
+      </div>
+      <ul
+        className="m-0 flex list-none flex-col p-0"
+        aria-label={views.triggered}
+        aria-busy={broadcasts.isPending}
+        data-testid="triggered-table"
+      >
+        {broadcasts.isPending ? (
+          <ListSkeleton />
+        ) : (
+          groups.map((g) => (
+            <li key={g.key} className="flex flex-col" data-testid="list-group">
+              {grouped && (
+                <GroupHeader
+                  name={g.key === "cancelled" ? t`Stopped` : text.broadcastState[g.key]}
+                  count={g.rows.length}
+                  icon={<StateDot state={g.key} kind="triggered" />}
+                  open={!closed.has(g.key)}
+                  onToggle={() => toggleGroup(g.key)}
+                  testId={`group-${g.key}`}
+                />
+              )}
+              {!(grouped && closed.has(g.key)) && (
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {g.rows.map((b) => (
+                    <Row
+                      key={b.id}
+                      b={b}
+                      cursor={b.id === cursorId}
+                      check={
+                        canManage
+                          ? {
+                              checked: selection.has(b.id),
+                              selecting,
+                              name: b.name,
+                              hidden: !deletable(b),
+                              onToggle: (range) => selection.toggle(b.id, range),
+                            }
+                          : undefined
+                      }
+                    />
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        )}
+      </ul>
+      {!broadcasts.isPending &&
+        (broadcasts.error && items.length === 0 ? (
+          <EmptyView
+            title={<ErrorLine error={broadcasts.error} />}
+            action={
+              <Button variant="line" size="bar" onClick={() => void broadcasts.refetch()}>
+                <Trans>Try again</Trans>
+              </Button>
+            }
+          />
+        ) : items.length === 0 ? (
+          <EmptyView
+            look="hero"
+            icon={<ZapIcon aria-hidden className="size-6.5 text-faint" />}
+            testId="triggered-empty"
+            title={<Trans>No triggered e-mails yet</Trans>}
+            primary={create}
+          />
+        ) : (
+          matching.length === 0 && (
             <EmptyView
-              title={<ErrorLine error={broadcasts.error} />}
+              testId="triggered-tab-empty"
+              title={<Trans>Nothing here.</Trans>}
               action={
-                <Button variant="line" size="bar" onClick={() => void broadcasts.refetch()}>
-                  <Trans>Try again</Trans>
-                </Button>
+                anyFilter && (
+                  <Button variant="line" size="bar" onClick={clearFilters} data-testid="triggered-clear">
+                    <Trans>Clear filters</Trans>
+                  </Button>
+                )
               }
             />
-          ) : items.length === 0 ? (
-            <EmptyView
-              look="hero"
-              icon={<ZapIcon aria-hidden className="size-6.5 text-faint" />}
-              testId="triggered-empty"
-              title={<Trans>No triggered e-mails yet</Trans>}
-              text={<Trans>Send each person an e-mail a set time after they sign in.</Trans>}
-            />
-          ) : (
-            matching.length === 0 && (
-              <EmptyView
-                testId="triggered-tab-empty"
-                title={<Trans>Nothing here.</Trans>}
-                action={
-                  anyFilter && (
-                    <Button variant="line" size="bar" onClick={clearFilters} data-testid="triggered-clear">
-                      <Trans>Clear filters</Trans>
-                    </Button>
-                  )
-                }
-              />
-            )
-          ))}
-        {broadcasts.hasNextPage && (
-          <div className="px-4 py-3">
-            <Button
-              variant="line"
-              size="bar"
-              onClick={() => void broadcasts.fetchNextPage()}
-              disabled={broadcasts.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
-      {canManage && <BroadcastBulkBar items={rows} selection={selection} />}
-    </div>
+          )
+        ))}
+      {broadcasts.hasNextPage && (
+        <div className="px-4 py-3">
+          <Button
+            variant="line"
+            size="bar"
+            onClick={() => void broadcasts.fetchNextPage()}
+            disabled={broadcasts.isFetchingNextPage}
+          >
+            <Trans>Load more</Trans>
+          </Button>
+        </div>
+      )}
+    </PlaceFrame>
   )
 }

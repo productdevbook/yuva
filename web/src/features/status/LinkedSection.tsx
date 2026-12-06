@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { toast } from "@/components/common"
 import { LinkedConversations as Linked } from "@/components/common/Linked"
-import { INCIDENT_KEYS } from "@/components/common/ShortcutSheet"
+import { INCIDENT_KEYS } from "@/components/common/shortcuts"
 import { useErrorText } from "@/components/common/text"
 import {
   useLinkedConversations,

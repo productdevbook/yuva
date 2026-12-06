@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
 import { createContext, useContext } from "react"
-import { Link, useParams } from "react-router"
+import { Link, useNavigate, useParams } from "react-router"
 
-import { ChannelIcon, ErrorLine, Notice, toast } from "@/components/common"
+import { ErrorLine, Notice, toast } from "@/components/common"
 import { AssignmentFields, capValid } from "@/components/common/AssignmentFields"
 import { ChipGroup } from "@/components/common/ChipGroup"
 import { SignatureEditor } from "@/components/common/SignatureEditor"
@@ -16,7 +16,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { Toggle } from "@/components/ui/toggle"
-import { channelDomain, channelTabLink } from "@/features/settings/channels/ChannelState"
 import {
   categoriesInvalid,
   cleanCategories,
@@ -25,11 +24,13 @@ import {
 import { ColorPicker } from "@/features/settings/inboxes/colors"
 import { DeleteProduct, IdentitySecretRow } from "@/features/settings/inboxes/InboxSecurity"
 import { DelegatesTab, LockedMailbox } from "@/features/settings/inboxes/Mailbox"
+import { ProductChoice } from "@/features/settings/inboxes/ProductChoice"
 import { useInbox, useSaveInbox } from "@/features/settings/inboxes/queries"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
-import { PageTabs, StatusTag } from "@/components/common/FormParts"
-import { ProductSquare } from "@/components/shell/ProductCrumb"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { StatusTag } from "@/components/common/FormParts"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
+import { ProductChannels } from "@/features/settings/inboxes/ProductChannels"
+import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useTab } from "@/features/settings/useTab"
 import {
   api,
@@ -45,8 +46,9 @@ import {
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { managesInbox, readsMailbox } from "@/lib/mailbox"
+import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
-import { cn, timeZones } from "@/lib/utils"
+import { timeZones } from "@/lib/utils"
 import { useInboxMembers, useMembers, useTeams } from "@/lib/workspace"
 import { InboxMark } from "@/components/common"
 
@@ -70,6 +72,7 @@ type SenderKey = keyof InboxSender
 type Draft = {
   name: string
   purpose: InboxPurpose
+  product: string | null
   locale: string
   color: string
   greeting: string
@@ -104,6 +107,7 @@ function draftOf(inbox: Inbox): Draft {
   return {
     name: inbox.name,
     purpose: inbox.purpose,
+    product: inbox.product_inbox_id,
     locale: inbox.default_locale,
     color: inbox.branding.color ?? "#d4431c",
     greeting: inbox.branding.greeting ?? "",
@@ -146,6 +150,7 @@ function changes(inbox: Inbox, d: Draft): InboxUpdate {
   const body: InboxUpdate = {}
   if (d.name.trim() !== base.name) body.name = d.name.trim()
   if (d.purpose !== base.purpose) body.purpose = d.purpose
+  if (d.purpose === "mail" && d.product !== base.product) body.product_inbox_id = d.product
   if (d.locale !== base.locale) body.default_locale = d.locale
   if (d.mode !== base.mode) body.mode = d.mode
   if (d.promise !== base.promise) body.expected_reply_minutes = d.promise
@@ -203,7 +208,11 @@ function ChatPreview({ d, inbox }: { d: Draft; inbox: Inbox }) {
   const promiseText = usePromiseText()
   const status = d.mode === "live" ? t`Online now` : d.promise ? promiseText(d.promise) : t`Replies when available`
   return (
-    <div className="flex flex-col overflow-hidden border-y border-hairline" aria-hidden>
+    <div
+      className="flex flex-col overflow-hidden rounded-panel border border-hairline"
+      aria-hidden
+      data-testid="chat-preview"
+    >
       <div className="flex items-center gap-2.5 px-4 py-3 text-white" style={{ backgroundColor: d.color }}>
         <InboxMark name={d.name || inbox.name} color="var(--on-brand-wash)" className="size-8 rounded-full text-body" />
         <span className="flex min-w-0 flex-col leading-tight">
@@ -231,147 +240,127 @@ function ChatTab({ d, set, inbox, locked }: Form) {
     d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
   const bad = problems(d)
   const mail = d.purpose === "mail"
+  const { canManage } = useSession()
   return (
-    <div className={cn("grid items-start gap-4", !mail && "lg:grid-cols-with-aside")}>
-      <div className={cn("flex flex-col gap-4", mail && "max-w-215")}>
-        {!inbox.mailbox && <PurposeBlock d={d} set={set} locked={locked} />}
-        <SettingsGroup
-          flush
-          title={mail ? <Trans>Name and look</Trans> : <Trans>What the customer sees</Trans>}
-          description={
-            mail ? (
-              <Trans>How this inbox appears in the panel</Trans>
-            ) : (
-              <Trans>Name, colour and the first thing the chat says</Trans>
-            )
-          }
-        >
-          <SettingsRow fill title={<Trans>Name</Trans>} htmlFor="inbox-name">
-            <Input
-              id="inbox-name"
-              value={d.name}
-              maxLength={200}
-              disabled={locked}
-              aria-invalid={bad.name || undefined}
-              onChange={(e) => set({ name: e.target.value })}
-              className="max-w-80"
-            />
-          </SettingsRow>
-          <SettingsRow fill title={<Trans>Language</Trans>}>
-            <ChipGroup
-              label={t`Language`}
-              value={d.locale}
-              disabled={locked}
-              onChange={(locale) => set({ locale })}
-              options={langs.map((l) => [l, languageName(l, i18n.locale)] as const)}
-            />
-          </SettingsRow>
-          <SettingsRow fill title={<Trans>Colour</Trans>}>
-            <ColorPicker value={d.color} disabled={locked} onChange={(color) => set({ color })} />
-          </SettingsRow>
-          {!mail && (
-            <SettingsRow
-              fill
-              title={<Trans>Greeting</Trans>}
-              htmlFor="inbox-greeting"
-              description={<Trans>The first thing the chat says</Trans>}
-            >
-              <Textarea
-                id="inbox-greeting"
-                rows={3}
-                maxLength={500}
-                value={d.greeting}
-                disabled={locked}
-                placeholder={t`Hi! Ask us anything.`}
-                onChange={(e) => set({ greeting: e.target.value })}
-              />
-            </SettingsRow>
-          )}
-        </SettingsGroup>
-        {!mail && (
-          <SettingsGroup
-            flush
-            title={<Trans>Replies and ratings</Trans>}
-            description={<Trans>What the chat promises, and what it asks after closing</Trans>}
-          >
-            <SettingsRow
-              fill
-              title={<Trans>Online status</Trans>}
-              description={
-                d.mode === "live" ? (
-                  <Trans>The chat shows who is available and typing</Trans>
-                ) : (
-                  <Trans>The chat shows when you usually reply</Trans>
-                )
-              }
-            >
-              <ChipGroup<Inbox["mode"]>
-                label={t`Online status`}
-                value={d.mode}
-                disabled={locked}
-                onChange={(mode) => set({ mode })}
-                options={[
-                  ["live", t`Show who is online`],
-                  ["async", t`Show the reply time`],
-                ]}
-              />
-            </SettingsRow>
-            <SettingsRow fill title={<Trans>Reply time</Trans>} description={<Trans>Shown in the chat window</Trans>}>
-              <ChipGroup
-                label={t`Reply time`}
-                value={d.promise ? String(d.promise) : "none"}
-                disabled={locked}
-                onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
-                options={[
-                  ["none", t`Not shown`] as const,
-                  ...promises.map((m) => [String(m), promiseText(m)] as const),
-                ]}
-              />
-            </SettingsRow>
-            <SettingsRow
-              title={<Trans>Ask for a rating after closing</Trans>}
-              description={
-                <Trans>
-                  The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail
-                  with two links; chat and app contacts are asked in the widget or app.
-                </Trans>
-              }
-            >
-              <Switch
-                checked={d.rating}
-                disabled={locked}
-                onCheckedChange={(rating) => set({ rating })}
-                aria-label={t`Ask for a rating after closing`}
-                data-testid="ask-for-rating"
-              />
-            </SettingsRow>
-          </SettingsGroup>
-        )}
-        {!mail && (
-          <FeedbackCategoriesBlock
-            list={d.categories}
-            saved={inbox.feedback_categories}
-            locale={d.locale}
-            langs={LANGS}
-            locked={locked}
-            onChange={(categories) => set({ categories })}
+    <>
+      {!inbox.mailbox && <PurposeBlock d={d} set={set} locked={locked} />}
+      <SettingsGroup flush title={mail ? <Trans>Name and look</Trans> : <Trans>What the customer sees</Trans>}>
+        <SettingsRow fill title={<Trans>Name</Trans>} htmlFor="inbox-name">
+          <Input
+            id="inbox-name"
+            value={d.name}
+            maxLength={200}
+            disabled={locked}
+            aria-invalid={bad.name || undefined}
+            onChange={(e) => set({ name: e.target.value })}
+            className="max-w-80"
           />
+        </SettingsRow>
+        {mail && (
+          <SettingsRow
+            fill
+            title={<Trans>Product</Trans>}
+            htmlFor="inbox-product"
+            description={<Trans>Shown together with this product’s support conversations</Trans>}
+          >
+            <ProductChoice
+              id="inbox-product"
+              name={d.name}
+              value={d.product}
+              disabled={!canManage}
+              onChange={(product) => set({ product })}
+            />
+          </SettingsRow>
         )}
-      </div>
+        <SettingsRow fill title={<Trans>Language</Trans>}>
+          <ChipGroup
+            label={t`Language`}
+            value={d.locale}
+            disabled={locked}
+            onChange={(locale) => set({ locale })}
+            options={langs.map((l) => [l, languageName(l, i18n.locale)] as const)}
+          />
+        </SettingsRow>
+        <SettingsRow fill title={<Trans>Colour</Trans>}>
+          <ColorPicker value={d.color} disabled={locked} onChange={(color) => set({ color })} />
+        </SettingsRow>
+        {!mail && (
+          <SettingsRow fill title={<Trans>Greeting</Trans>} htmlFor="inbox-greeting">
+            <Textarea
+              id="inbox-greeting"
+              rows={3}
+              maxLength={500}
+              value={d.greeting}
+              disabled={locked}
+              placeholder={t`Hi! Ask us anything.`}
+              onChange={(e) => set({ greeting: e.target.value })}
+            />
+          </SettingsRow>
+        )}
+      </SettingsGroup>
       {!mail && (
-        <div className="flex flex-col gap-2 lg:sticky lg:top-28">
-          <div className="mx-1 flex flex-col">
-            <span className="font-semibold">
-              <Trans>Preview</Trans>
-            </span>
-            <span className="text-caption text-faint">
-              <Trans>How the chat opens</Trans>
-            </span>
-          </div>
-          <ChatPreview d={d} inbox={inbox} />
-        </div>
+        <SettingsGroup flush title={<Trans>Replies and ratings</Trans>}>
+          <SettingsRow
+            fill
+            title={<Trans>Online status</Trans>}
+            description={
+              d.mode === "live" ? (
+                <Trans>The chat shows who is available and typing</Trans>
+              ) : (
+                <Trans>The chat shows when you usually reply</Trans>
+              )
+            }
+          >
+            <ChipGroup<Inbox["mode"]>
+              label={t`Online status`}
+              value={d.mode}
+              disabled={locked}
+              onChange={(mode) => set({ mode })}
+              options={[
+                ["live", t`Show who is online`],
+                ["async", t`Show the reply time`],
+              ]}
+            />
+          </SettingsRow>
+          <SettingsRow fill title={<Trans>Reply time</Trans>}>
+            <ChipGroup
+              label={t`Reply time`}
+              value={d.promise ? String(d.promise) : "none"}
+              disabled={locked}
+              onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
+              options={[["none", t`Not shown`] as const, ...promises.map((m) => [String(m), promiseText(m)] as const)]}
+            />
+          </SettingsRow>
+          <SettingsRow
+            title={<Trans>Ask for a rating after closing</Trans>}
+            description={
+              <Trans>
+                The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail
+                with two links; chat and app contacts are asked in the widget or app.
+              </Trans>
+            }
+          >
+            <Switch
+              checked={d.rating}
+              disabled={locked}
+              onCheckedChange={(rating) => set({ rating })}
+              aria-label={t`Ask for a rating after closing`}
+              data-testid="ask-for-rating"
+            />
+          </SettingsRow>
+        </SettingsGroup>
       )}
-    </div>
+      {!mail && (
+        <FeedbackCategoriesBlock
+          list={d.categories}
+          saved={inbox.feedback_categories}
+          locale={d.locale}
+          langs={LANGS}
+          locked={locked}
+          onChange={(categories) => set({ categories })}
+        />
+      )}
+    </>
   )
 }
 
@@ -442,8 +431,9 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
     <SettingsGroup
       title={<Trans>Who can reply</Trans>}
       description={<Trans>Owners and admins see every product; agents see the products they are given.</Trans>}
+      flush
     >
-      <ul className="divide-y">
+      <ul className="m-0 list-none divide-y divide-hairline p-0">
         {members.map((m) => {
           const name = m.name || m.email
           const always = m.role !== "agent"
@@ -452,7 +442,7 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
             (entry?.team_ids ?? []).map((id) => teams.get(id)).filter((x): x is string => !!x)
           )
           return (
-            <li key={m.id} className="flex min-h-13 items-center gap-3 px-4.5 py-2.5">
+            <li key={m.id} className="flex min-h-13 items-center gap-3 py-2.5">
               <span className="flex min-w-0 flex-1 flex-col leading-snug">
                 <span className="truncate">{name}</span>
                 <span className="text-caption text-faint">{text.role[m.role]}</span>
@@ -482,111 +472,114 @@ function WhoCanReply({ inbox }: { inbox: Inbox }) {
   )
 }
 
-function HoursTab({ d, set, locked, inbox }: Form) {
+function HoursTab({ d, set, locked }: Form) {
   const { t } = useLingui()
   const text = useEnumText()
   const zones = useMemo(() => timeZones(), [])
   const bad = problems(d)
   return (
-    <div className="flex max-w-215 flex-col gap-4">
-      <SettingsGroup flush title={<Trans>Business hours</Trans>}>
-        <SettingsRow
-          title={<Trans>Appear online only in business hours</Trans>}
-          description={<Trans>Outside them the product counts as closed.</Trans>}
-        >
-          <Switch
-            checked={d.hoursOn}
-            disabled={locked}
-            onCheckedChange={(hoursOn) => set({ hoursOn })}
-            aria-label={t`Appear online only in business hours`}
-          />
-        </SettingsRow>
-        {d.hoursOn ? (
-          <>
-            <SettingsRow fill title={<Trans>Days</Trans>}>
-              <span className="flex flex-wrap gap-1" role="group" aria-label={t`Days`}>
-                {WEEKDAYS.map((x) => {
-                  const on = d.days.includes(x)
-                  return (
-                    <Toggle
-                      key={x}
-                      pressed={on}
-                      disabled={locked}
-                      aria-label={text.weekday[x]}
-                      title={text.weekday[x]}
-                      onPressedChange={() => set({ days: on ? d.days.filter((y) => y !== x) : [...d.days, x] })}
-                      className="size-8 min-w-8 rounded-full border border-border px-0 hover:border-faint hover:bg-transparent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-                    >
-                      {text.weekday[x].slice(0, 2)}
-                    </Toggle>
-                  )
-                })}
-              </span>
-              {d.days.length === 0 && (
-                <p className="text-caption text-warn">
-                  <Trans>No days picked: the product counts as closed all week.</Trans>
-                </p>
-              )}
-            </SettingsRow>
-            <SettingsRow fill title={<Trans>Opens</Trans>} htmlFor="inbox-open">
-              <Input
-                id="inbox-open"
-                type="time"
-                value={d.start}
-                disabled={locked}
-                onChange={(e) => set({ start: e.target.value })}
-                className="w-auto max-w-40"
-              />
-            </SettingsRow>
-            <SettingsRow fill title={<Trans>Closes</Trans>} htmlFor="inbox-close">
-              <Input
-                id="inbox-close"
-                type="time"
-                value={d.end}
-                disabled={locked}
-                onChange={(e) => set({ end: e.target.value })}
-                className="w-auto max-w-40"
-              />
-            </SettingsRow>
-          </>
-        ) : (
-          <p className="border-b px-4.5 py-3 text-caption text-faint">
-            <Trans>The product always counts as open.</Trans>
-          </p>
-        )}
-        <SettingsRow fill title={<Trans>Time zone</Trans>} htmlFor="inbox-zone">
-          <Input
-            id="inbox-zone"
-            list="inbox-zones"
-            value={d.zone}
-            disabled={locked}
-            aria-invalid={bad.zone || undefined}
-            onChange={(e) => set({ zone: e.target.value })}
-            className="max-w-80"
-          />
-          <datalist id="inbox-zones">
-            {zones.map((z) => (
-              <option key={z} value={z} />
-            ))}
-          </datalist>
-        </SettingsRow>
-      </SettingsGroup>
+    <SettingsGroup flush title={<Trans>Business hours</Trans>}>
+      <SettingsRow
+        title={<Trans>Appear online only in business hours</Trans>}
+        description={<Trans>Outside them the product counts as closed.</Trans>}
+      >
+        <Switch
+          checked={d.hoursOn}
+          disabled={locked}
+          onCheckedChange={(hoursOn) => set({ hoursOn })}
+          aria-label={t`Appear online only in business hours`}
+        />
+      </SettingsRow>
+      {d.hoursOn ? (
+        <>
+          <SettingsRow fill title={<Trans>Days</Trans>}>
+            <span className="flex flex-wrap gap-1" role="group" aria-label={t`Days`}>
+              {WEEKDAYS.map((x) => {
+                const on = d.days.includes(x)
+                return (
+                  <Toggle
+                    key={x}
+                    pressed={on}
+                    disabled={locked}
+                    aria-label={text.weekday[x]}
+                    title={text.weekday[x]}
+                    onPressedChange={() => set({ days: on ? d.days.filter((y) => y !== x) : [...d.days, x] })}
+                    className="size-8 min-w-8 rounded-full border border-border px-0 hover:border-faint hover:bg-transparent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  >
+                    {text.weekday[x].slice(0, 2)}
+                  </Toggle>
+                )
+              })}
+            </span>
+            {d.days.length === 0 && (
+              <p className="text-caption text-warn">
+                <Trans>No days picked: the product counts as closed all week.</Trans>
+              </p>
+            )}
+          </SettingsRow>
+          <SettingsRow fill title={<Trans>Opens</Trans>} htmlFor="inbox-open">
+            <Input
+              id="inbox-open"
+              type="time"
+              value={d.start}
+              disabled={locked}
+              onChange={(e) => set({ start: e.target.value })}
+              className="w-auto max-w-40"
+            />
+          </SettingsRow>
+          <SettingsRow fill title={<Trans>Closes</Trans>} htmlFor="inbox-close">
+            <Input
+              id="inbox-close"
+              type="time"
+              value={d.end}
+              disabled={locked}
+              onChange={(e) => set({ end: e.target.value })}
+              className="w-auto max-w-40"
+            />
+          </SettingsRow>
+        </>
+      ) : (
+        <p className="m-0 py-3 text-caption text-muted-foreground">
+          <Trans>The product always counts as open.</Trans>
+        </p>
+      )}
+      <SettingsRow fill title={<Trans>Time zone</Trans>} htmlFor="inbox-zone">
+        <Input
+          id="inbox-zone"
+          list="inbox-zones"
+          value={d.zone}
+          disabled={locked}
+          aria-invalid={bad.zone || undefined}
+          onChange={(e) => set({ zone: e.target.value })}
+          className="max-w-80"
+        />
+        <datalist id="inbox-zones">
+          {zones.map((z) => (
+            <option key={z} value={z} />
+          ))}
+        </datalist>
+      </SettingsRow>
+    </SettingsGroup>
+  )
+}
+
+function MembersTab({ d, set, locked, inbox }: Form) {
+  return (
+    <>
+      <WhoCanReply inbox={inbox} />
       {d.purpose !== "mail" && (
         <SettingsGroup title={<Trans>Automatic assignment</Trans>}>
-          <div className="px-4.5 py-4">
-            <AssignmentFields
-              scope="inbox"
-              mode={d.assignMode}
-              cap={d.assignCap}
-              disabled={locked}
-              onMode={(assignMode) => set({ assignMode })}
-              onCap={(assignCap) => set({ assignCap })}
-            />
-          </div>
+          <AssignmentFields
+            scope="inbox"
+            mode={d.assignMode}
+            cap={d.assignCap}
+            disabled={locked}
+            onMode={(assignMode) => set({ assignMode })}
+            onCap={(assignCap) => set({ assignCap })}
+          />
         </SettingsGroup>
       )}
-      {!inbox.mailbox && <WhoCanReply inbox={inbox} />}
-    </div>
+    </>
   )
 }
 
@@ -601,14 +594,14 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
         title={<Trans>Amazon SES tenant</Trans>}
         description={<Trans>Sending reputation of this product, kept apart from the others</Trans>}
       >
-        <div className="flex flex-wrap items-center gap-3 px-4.5 py-3.5">
-          <p className="min-w-0 flex-1 text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="m-0 min-w-0 flex-1 text-small text-muted-foreground">
             <Trans>
               {name} sends through its own SMTP account, so there is no Amazon SES tenant. Checks for SPF, DKIM and
               DMARC are on its e-mail channel.
             </Trans>
           </p>
-          <Button variant="line" size="bar" render={<Link to="/settings?view=channels" />}>
+          <Button variant="line" size="bar" render={<Link to={`/settings/inboxes/${inbox.id}`} />}>
             <Trans>Open channels</Trans>
           </Button>
         </div>
@@ -622,7 +615,7 @@ function SesTenant({ inbox }: { inbox: Inbox }) {
   }[ses.sending_status]
   const impact = { none: t`None`, low: t`Low`, high: t`High` }[ses.reputation_impact]
   return (
-    <div className="flex max-w-215 flex-col gap-4">
+    <div className="flex flex-col gap-4">
       {paused && canManage && (
         <Notice tone="danger" data-testid="ses-paused">
           <p>
@@ -696,7 +689,7 @@ function MailTab({ d, set, inbox, locked }: Form) {
     .map((v) => v.trim())
     .filter(Boolean)
   return (
-    <div className="flex max-w-215 flex-col gap-4">
+    <>
       <SettingsGroup
         flush
         title={<Trans>Sender identity</Trans>}
@@ -707,9 +700,8 @@ function MailTab({ d, set, inbox, locked }: Form) {
             fill it in before the first one.
           </Trans>
         }
-      >
-        <div className="flex items-center justify-end border-b px-4.5 py-2">
-          {complete ? (
+        action={
+          complete ? (
             <StatusTag tone="success">
               <Trans>Complete</Trans>
             </StatusTag>
@@ -717,8 +709,9 @@ function MailTab({ d, set, inbox, locked }: Form) {
             <StatusTag tone="warning" data-testid="sender-missing">
               <Trans>Needed for broadcasts</Trans>
             </StatusTag>
-          )}
-        </div>
+          )
+        }
+      >
         <SettingsRow
           fill
           title={<Trans>Legal name</Trans>}
@@ -764,7 +757,7 @@ function MailTab({ d, set, inbox, locked }: Form) {
           />
         </SettingsRow>
         {footer.length > 0 && (
-          <div className="px-4.5 py-3" data-testid="sender-footer-preview">
+          <div className="py-3" data-testid="sender-footer-preview">
             <p className="mb-1.5 text-caption text-faint">
               <Trans>In the footer</Trans>
             </p>
@@ -793,19 +786,15 @@ function MailTab({ d, set, inbox, locked }: Form) {
         </SettingsRow>
       </SettingsGroup>
       <SesTenant inbox={inbox} />
-    </div>
+    </>
   )
 }
 
 function DeveloperTab({ d, set, inbox }: Form) {
   const bad = problems(d)
   return (
-    <div className="flex max-w-215 flex-col gap-4">
-      <SettingsGroup
-        flush
-        title={<Trans>For developers</Trans>}
-        description={<Trans>Used in addresses, the widget and the SDKs</Trans>}
-      >
+    <>
+      <SettingsGroup flush title={<Trans>For developers</Trans>}>
         <SettingsRow
           fill
           title={<Trans>Slug</Trans>}
@@ -840,99 +829,88 @@ function DeveloperTab({ d, set, inbox }: Form) {
         )}
       </SettingsGroup>
       <DeleteProduct />
-    </div>
+    </>
   )
 }
 
 export function InboxProvider({ children }: { children: (inbox: Inbox) => React.ReactNode }) {
   const { inboxId = "" } = useParams()
   const inbox = useInbox(inboxId)
-  if (inbox.isPending) return <Skeleton className="h-64 w-full rounded-2xl" />
-  if (!inbox.data) return <ErrorLine error={inbox.error} />
+  if (!inbox.data)
+    return (
+      <SettingsPage part="products">
+        {inbox.isPending ? <Skeleton className="h-64 w-full" /> : <ErrorLine error={inbox.error} />}
+      </SettingsPage>
+    )
   return <InboxContext.Provider value={{ inbox: inbox.data }}>{children(inbox.data)}</InboxContext.Provider>
+}
+
+const TABS = ["channels", "chat", "hours", "members", "delegates", "mail", "developer"] as const
+
+function useProductBack(inbox: Inbox) {
+  const { t } = useLingui()
+  const product = productOf(useProducts(), inbox.id)
+  return product && product.id !== inbox.id
+    ? { to: `/settings/inboxes/${product.id}`, label: product.inbox.name }
+    : { to: "/settings/products", label: t`Products` }
 }
 
 function Editor({ inbox }: { inbox: Inbox }) {
   const { t } = useLingui()
-  const text = useEnumText()
   const errorText = useErrorText()
-  const { workspaceId: ws, canManage: manager } = useSession()
+  const { canManage: manager } = useSession()
   const canManage = managesInbox(inbox, manager)
   const personal = !!inbox.mailbox
-  const { tab, to } = useTab(["chat", "hours", "mail", "delegates", "developer"] as const, "chat")
+  const back = useProductBack(inbox)
+  const { tab: asked, to } = useTab(TABS, "channels")
+  const [adding, setAdding] = useState(false)
   const [d, setD] = useState(() => draftOf(inbox))
   const save = useSaveInbox(inbox)
-  const channels = useQuery({
-    queryKey: keys.channels(ws, inbox.id),
-    queryFn: () =>
-      unwrap(api.GET("/v1/inboxes/{inboxId}/channels", { params: { path: { inboxId: inbox.id } } })).then(
-        (r) => r.items
-      ),
-  })
   const body = changes(inbox, d)
   const dirty = Object.keys(body).length > 0
   const bad = problems(d)
   const invalid = bad.name || bad.slug || bad.zone || bad.categories || bad.cap
   const form: Form = { d, set: (p) => setD((x) => ({ ...x, ...p })), inbox, locked: !canManage }
-  const domain = channelDomain(channels.data)
-  const tabs = [
-    {
-      key: "chat",
-      to: to("chat"),
-      label: d.purpose === "mail" ? t({ message: "General", context: "inbox settings tab" }) : t`Chat`,
-      testId: "product-tab-chat",
-    },
-    {
-      key: "hours",
-      to: to("hours"),
-      label: personal ? t`Hours` : t`Hours & team`,
-      testId: "product-tab-hours",
-    },
-    { key: "mail", to: to("mail"), label: t`E-mail`, testId: "product-tab-mail" },
-    ...(personal
-      ? [{ key: "delegates", to: to("delegates"), label: t`Delegates`, testId: "product-tab-delegates" }]
-      : []),
-    ...(canManage
-      ? [{ key: "developer", to: to("developer"), label: t`Developers`, testId: "product-tab-developer" }]
-      : []),
-  ]
+  const label: Record<(typeof TABS)[number], string> = {
+    channels: t`Channels`,
+    chat: d.purpose === "mail" ? t({ message: "General", context: "inbox settings tab" }) : t`Chat`,
+    hours: t`Hours`,
+    members: t`Members`,
+    delegates: t`Delegates`,
+    mail: t`Sender`,
+    developer: t`Developers`,
+  }
+  const tabs = TABS.filter((x) =>
+    x === "members" ? !personal : x === "delegates" ? personal : x === "developer" ? canManage : true
+  )
+  const tab = tabs.includes(asked) ? asked : "channels"
+  const add: PrimaryAction | undefined =
+    tab === "channels" && manager && !adding
+      ? { label: t`Add channel`, onClick: () => setAdding(true), testId: "channels-add" }
+      : undefined
   return (
-    <>
-      <SettingsHeader
-        back={{ to: "/settings", label: t`Products` }}
-        title={
-          <span className="flex min-w-0 items-center gap-1.5">
-            <ProductSquare color={inbox.branding.color} />
-            <span className="truncate">{inbox.name}</span>
-          </span>
-        }
-        description={
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-            <span>
-              {domain && <>{domain} · </>}
-              {personal ? t`Personal mailbox` : inbox.purpose === "mail" ? t`Team mail` : text.mode[inbox.mode]} ·{" "}
-              {inbox.timezone}
-            </span>
-            {(channels.data ?? []).map((ch) => (
-              <Link
-                key={ch.id}
-                to={channelTabLink(ch, "settings")}
-                title={t`Open channels`}
-                className="inline-flex h-6 items-center gap-1.5 rounded-md border bg-background px-2 text-caption text-muted-foreground transition-colors hover:border-faint hover:text-foreground"
-              >
-                <ChannelIcon kind={ch.kind} className="size-3" />
-                {ch.name}
-              </Link>
-            ))}
-          </span>
-        }
-        tabs={<PageTabs label={t`Product settings`} current={tab} items={tabs} />}
-      />
+    <SettingsPage
+      part="products"
+      back={back}
+      title={inbox.name}
+      primary={add}
+      width={tab === "channels" ? "list" : "form"}
+      parts={{
+        label: inbox.name,
+        current: tab,
+        items: tabs.map((key) => ({ key, label: label[key], to: to(key), testId: `product-tab-${key}` })),
+      }}
+      aside={tab === "chat" && d.purpose !== "mail" && <ChatPreview d={d} inbox={inbox} />}
+    >
+      {tab === "channels" && (
+        <ProductChannels inbox={inbox} adding={adding} onClose={() => setAdding(false)} add={add} />
+      )}
       {tab === "chat" && <ChatTab {...form} />}
       {tab === "hours" && <HoursTab {...form} />}
+      {tab === "members" && <MembersTab {...form} />}
+      {tab === "delegates" && <DelegatesTab inbox={inbox} />}
       {tab === "mail" && <MailTab {...form} />}
-      {tab === "delegates" && personal && <DelegatesTab inbox={inbox} />}
-      {tab === "developer" && canManage && <DeveloperTab {...form} />}
+      {tab === "developer" && <DeveloperTab {...form} />}
       {dirty && canManage && (
         <SaveBar
           what={inbox.name}
@@ -954,48 +932,52 @@ function Editor({ inbox }: { inbox: Inbox }) {
           }
         />
       )}
-    </>
+    </SettingsPage>
   )
 }
 
-function MailboxPage({ inbox }: { inbox: Inbox }) {
-  const { t } = useLingui()
-  if (!readsMailbox(inbox))
-    return (
-      <>
-        <SettingsHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
-        <ul className="max-w-215">
-          <LockedMailbox inbox={inbox} />
-        </ul>
-      </>
-    )
-  if (inbox.mailbox?.access !== "owner" && inbox.mailbox)
-    return (
-      <>
-        <SettingsHeader back={{ to: "/settings", label: t`Products` }} title={inbox.name} />
+function ClosedMailbox({ inbox }: { inbox: Inbox }) {
+  const back = useProductBack(inbox)
+  const navigate = useNavigate()
+  return (
+    <SettingsPage part="products" back={back} title={inbox.name}>
+      {readsMailbox(inbox) ? (
         <Notice>
           <Trans>Only the owner of a personal mailbox manages its settings.</Trans>
         </Notice>
-      </>
-    )
-  return <Editor inbox={inbox} />
+      ) : (
+        <LockedMailbox inbox={inbox} onDeleted={() => navigate("/settings/products")} />
+      )}
+    </SettingsPage>
+  )
 }
 
 export function InboxPage() {
-  return <InboxProvider>{(inbox) => <MailboxPage key={inbox.id} inbox={inbox} />}</InboxProvider>
+  return (
+    <InboxProvider>
+      {(inbox) =>
+        inbox.mailbox && inbox.mailbox.access !== "owner" ? (
+          <ClosedMailbox key={inbox.id} inbox={inbox} />
+        ) : (
+          <Editor key={inbox.id} inbox={inbox} />
+        )
+      }
+    </InboxProvider>
+  )
 }
 
 export function InboxWebhooks({ children }: { children: React.ReactNode }) {
   return (
     <InboxProvider>
       {(inbox) => (
-        <>
-          <SettingsHeader
-            title={<Trans>Webhooks for {inbox.name}</Trans>}
-            back={{ to: `/settings/inboxes/${inbox.id}`, label: inbox.name }}
-          />
+        <SettingsPage
+          part="products"
+          width="list"
+          back={{ to: `/settings/inboxes/${inbox.id}?tab=developer`, label: inbox.name }}
+          title={<Trans>Webhooks</Trans>}
+        >
           {children}
-        </>
+        </SettingsPage>
       )}
     </InboxProvider>
   )

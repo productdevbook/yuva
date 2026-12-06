@@ -13,9 +13,8 @@ import {
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SORTS, useDocsDays, useDocsSite, useDocsSites, useDocsSort, WINDOWS } from "@/features/docs/queries"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import type { DocsPageSort } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 export function usePickedSite(inboxId: string) {
   const [days] = useDocsDays()
@@ -26,11 +25,11 @@ export function usePickedSite(inboxId: string) {
 
 const ALL_SITES = "all"
 
-export function DocsSitePicker({ className, look }: { className?: string; look?: "chip" }) {
+export function DocsSitePicker() {
   const { t } = useLingui()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const [inboxId] = useInboxFilter()
+  const { pathname, search } = useLocation()
+  const inboxId = useProductInbox()
   const [days] = useDocsDays()
   const [, setSite] = useDocsSite()
   const site = usePickedSite(inboxId)
@@ -48,21 +47,19 @@ export function DocsSitePicker({ className, look }: { className?: string; look?:
       items={items}
       onValueChange={(v) => {
         const next = !v || v === ALL_SITES ? "" : String(v)
-        setSite(next)
-        if (pathname === "/docs/page") navigate("/docs")
+        if (pathname !== "/docs/page") return setSite(next)
+        const rest = new URLSearchParams(search)
+        for (const key of ["inbox", "url", "site"]) rest.delete(key)
+        if (next) rest.set("site", next)
+        navigate(`/docs?${rest}`)
       }}
     >
       <SelectTrigger
         aria-label={t`Site`}
-        className={cn(
-          look === "chip"
-            ? "h-6 w-auto max-w-44 gap-1.5 rounded-md border-hairline bg-transparent px-2 text-caption text-fg2 shadow-none dark:bg-transparent"
-            : "h-8 w-auto max-w-64 rounded-lg bg-card",
-          className
-        )}
+        className="h-7 w-auto max-w-44 gap-1.5 rounded-md border-hairline bg-transparent px-2 text-small text-fg2 shadow-none dark:bg-transparent"
         data-testid="docs-site-picker"
       >
-        <GlobeIcon className={look === "chip" ? "size-3 text-faint" : "size-4 text-faint"} />
+        <GlobeIcon className="size-3.5 text-faint" />
         <SelectValue className="min-w-0 flex-1 truncate text-start" />
       </SelectTrigger>
       <SelectContent className="min-w-64">

@@ -14,7 +14,7 @@ import { useSso, useSsoMutations } from "@/features/settings/sso/queries"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { ChoiceSelect, Field, FormActions, Section, ToggleRow } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { Lede, SettingsPage } from "@/features/settings/SettingsPage"
 import type { SsoDomain, SsoJitRole, SsoProtocol, SsoSettings } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
@@ -440,16 +440,13 @@ export function SsoPage() {
   const protocol: SsoProtocol = picked ?? sso?.protocol ?? "oidc"
   const switching = !!sso?.protocol && sso.protocol !== protocol
   return (
-    <>
-      <SettingsHeader
-        title={<Trans>Single sign-on</Trans>}
-        description={
-          <Trans>
-            Let your team sign in through your company's identity provider. Their e-mail address decides which provider
-            they use.
-          </Trans>
-        }
-      />
+    <SettingsPage part="sso">
+      <Lede>
+        <Trans>
+          Let your team sign in through your company's identity provider. Their e-mail address decides which provider
+          they use.
+        </Trans>
+      </Lede>
       {q.isPending ? (
         <Skeleton className="h-64 w-full rounded-xl" />
       ) : sso ? (
@@ -490,6 +487,6 @@ export function SsoPage() {
         </>
       ) : null}
       <ErrorLine error={q.error} />
-    </>
+    </SettingsPage>
   )
 }

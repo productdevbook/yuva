@@ -139,10 +139,6 @@ msgstr "Analitikai tulajdonság"
 msgid "Another help center already uses this address, now or before."
 msgstr "Ezt a címet másik súgóközpont használja vagy használta."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Válaszoljon a gyakori kérdésekre egyszer, írásban. Minden termék saját súgóközpontot kap cikkekkel, gyűjteményekkel és jelentéssel arról, mit keresnek az emberek. Az oldalakat a Yuva üzemelteti, a webhelyén nem kell semmit telepíteni."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Cikk"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Cikkmegtekintések"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Cikkek"
 
@@ -278,6 +275,10 @@ msgstr "Kódblokk"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Gyűjtemény"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Gyűjtemények"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Csoportosítsa a cikkeket, hogy a látogatók böngészhessenek. Egy gy�
 msgid "Heading"
 msgstr "Címsor"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Súgóközpont"
@@ -624,10 +626,6 @@ msgstr "Új cikk"
 msgid "New collection"
 msgstr "Új gyűjtemény"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Új súgóközpont ehhez: {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Egyetlen cikk sem kapott „nem” választ ebben az időszakban."
@@ -662,10 +660,9 @@ msgstr "Nincs vázlat."
 msgid "No earlier versions yet."
 msgstr "Még nincs korábbi változat."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "A(z) {0} számára még nincs súgóközpont"
+msgid "No help center yet"
+msgstr "Még nincs súgóközpont"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Keresés a cikkekben…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Keresési hiányok"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Keresés a címekben"
 
@@ -906,10 +907,6 @@ msgstr "Keresések"
 msgid "Searches with no result"
 msgstr "Találat nélküli keresések"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Összes kijelölése"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Elküldve"
@@ -918,6 +915,7 @@ msgstr "Elküldve"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Beállítások"

@@ -3,10 +3,7 @@ import { CheckIcon, ChevronDownIcon, PlusIcon } from "lucide-react"
 import { useNavigate, useParams, useSearchParams } from "react-router"
 
 import { Dot } from "@/components/common"
-import { FilterChips, type ActiveFilter } from "@/components/shell/FilterChips"
-import { PageHeader, type Crumb, type PrimaryAction } from "@/components/shell/PageHeader"
-import { ProductCrumb } from "@/components/shell/ProductCrumb"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import type { Views } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -21,7 +18,7 @@ import { useAnalyticsProperties } from "@/features/analytics/properties"
 import { useFunnels, useGoals } from "@/features/analytics/queries"
 import { useViewSearch } from "@/features/analytics/state"
 import { useAnalyticsText } from "@/features/analytics/text"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { productOf, useProductInbox, useProducts } from "@/lib/products"
 import type { AnalyticsProperty } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
@@ -66,36 +63,16 @@ export function viewLink(id: string, v: ViewKey, search = "") {
 }
 
 export function useScopedProperties() {
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
+  const products = useProducts()
   const list = useAnalyticsProperties()
-  const items = (list.data?.items ?? []).filter((p) => !inboxId || p.inbox_id === inboxId)
-  return { list, items }
+  const inScope = (p: AnalyticsProperty) => !inboxId || productOf(products, p.inbox_id ?? null)?.id === inboxId
+  const items = (list.data?.items ?? []).filter(inScope)
+  return { list, items, inScope, ready: !!products && !list.isPending }
 }
 
 function target(current: ViewKey) {
   return current === "settings" ? "overview" : current
-}
-
-export function PropertyProductCrumb({ property, current }: { property: AnalyticsProperty; current: ViewKey }) {
-  const navigate = useNavigate()
-  const { items } = useScopedProperties()
-  const inboxes = useInboxes().data ?? []
-  const owners = new Set(items.map((p) => p.inbox_id).filter(Boolean))
-  const products = inboxes
-    .filter((i) => owners.has(i.id))
-    .map((i) => ({ id: i.id, name: i.name, color: i.branding.color ?? "" }))
-  if (!property.inbox_id || products.length < 2) return null
-  return (
-    <ProductCrumb
-      products={products}
-      value={property.inbox_id}
-      look="chip"
-      onChange={(id) => {
-        const next = items.find((p) => p.inbox_id === id)
-        if (next && next.id !== property.id) navigate(viewLink(next.id, target(current)))
-      }}
-    />
-  )
 }
 
 export function PropertyPicker({ property, current }: { property?: AnalyticsProperty; current: ViewKey }) {
@@ -110,13 +87,7 @@ export function PropertyPicker({ property, current }: { property?: AnalyticsProp
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="xs"
-            className="max-w-52 min-w-0 gap-1.5 border border-hairline text-fg2 aria-expanded:bg-muted"
-          />
-        }
+        render={<Button variant="line" size="bar" className="max-w-44 min-w-0 gap-1.5 aria-expanded:bg-muted" />}
         aria-label={t`Website or app`}
         data-testid="analytics-property-picker"
       >
@@ -165,73 +136,20 @@ export function PropertyPicker({ property, current }: { property?: AnalyticsProp
   )
 }
 
-export function AnalyticsViews({
-  propertyId,
-  current,
-  children,
-}: {
-  propertyId: string
-  current: ViewKey
-  children?: React.ReactNode
-}) {
+export function useAnalyticsParts(propertyId: string, current: ViewKey): Views {
   const { t } = useLingui()
   const names = useViewNames()
   const search = useViewSearch(true)
-  return (
-    <ViewTabs
-      current={current}
-      label={t`Views`}
-      tabs={VIEWS.map((v) => ({
-        key: v,
-        label: names[v],
-        to: viewLink(propertyId, v, v === "settings" ? "" : search),
-        testId: `analytics-nav-${v}`,
-      }))}
-    >
-      {children}
-    </ViewTabs>
-  )
-}
-
-export function AnalyticsShell({
-  title,
-  crumbs,
-  actions,
-  primary,
-  tabs,
-  controls,
-  chips = [],
-  onClearChips,
-  testId,
-  children,
-}: {
-  title?: React.ReactNode
-  crumbs?: Crumb[]
-  actions?: React.ReactNode
-  primary?: PrimaryAction
-  tabs?: React.ReactNode
-  controls?: React.ReactNode
-  chips?: ActiveFilter[]
-  onClearChips?: () => void
-  testId?: string
-  children: React.ReactNode
-}) {
-  const { t } = useLingui()
-  return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid={testId}>
-      <PageHeader title={title} crumbs={crumbs} actions={actions} primary={primary} testId="analytics-head" />
-      {tabs}
-      <FilterChips filters={chips} onClear={onClearChips} lead={controls} clearTestId="analytics-clear-filters" />
-      <div className="pb-page flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
-        <main
-          aria-label={t`Analytics`}
-          className="@container mx-auto flex w-full max-w-300 min-w-0 flex-1 flex-col gap-4 px-6 pt-5 phone:px-4 phone:pt-4"
-        >
-          {children}
-        </main>
-      </div>
-    </div>
-  )
+  return {
+    label: t`Views`,
+    current,
+    items: VIEWS.map((v) => ({
+      key: v,
+      label: names[v],
+      to: viewLink(propertyId, v, v === "settings" ? "" : search),
+      testId: `analytics-nav-${v}`,
+    })),
+  }
 }
 
 export function useDetailBack(current: ViewKey) {

@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "すべてのゴール"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "すべてのサイトとアプリ"
 
@@ -329,11 +328,6 @@ msgstr "オーナーまたは管理者が、プロパティの設定でリンク
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "オーナーまたは管理者が、同意機能で永続 ID をオンにできます。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "アナリティクス"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "パターンに一致するページは 1 つのパスにまとめて集
 msgid "Pages viewed."
 msgstr "表示されたページ。"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Cookie なし、IP アドレスの保存なし、法令で許される場合は同意バナーなしで、ページ、流入元、場所、デバイスを集計します。"
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "ページビュー"
@@ -2754,6 +2744,7 @@ msgstr "過去 2 時間の表示回数が {now} に増加しました(通常は 
 msgid "Visit duration"
 msgstr "訪問時間"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

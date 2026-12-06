@@ -167,7 +167,7 @@ export function SettingsList({
   return (
     <ul
       aria-label={label}
-      className={cn("m-0 flex list-none flex-col border-t border-hairline p-0", className)}
+      className={cn("m-0 -mx-4 flex list-none flex-col border-t border-hairline p-0 phone:-mx-3", className)}
       data-testid={testId}
     >
       {children}

@@ -1155,10 +1155,6 @@ msgstr "Vyberte blok, aby ste ho zmenili. Nastavenia návrhu platia pre celú sp
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Vyberte blok, aby ste ho zmenili. Tieto nastavenia platia pre celú správu."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Vybrať všetko"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Odoslané ako test"

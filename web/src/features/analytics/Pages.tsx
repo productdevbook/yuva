@@ -1,6 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { DataTable } from "@/components/common/DataTable"
 import { PanelProblem, QueryProblem, useCurrentProperty, usePropertyInbox } from "@/features/analytics/parts"
 import { useAnalytics } from "@/features/analytics/queries"
@@ -93,7 +94,7 @@ export function PagesView() {
               header: text.dimension.page,
               cell: (r) => (
                 <span className="flex min-w-0 items-center gap-2">
-                  {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+                  {inbox && <ProductTag name={inbox.name} color={productColor(inbox)} />}
                   <Link to={page(r.path)} className="truncate font-mono hover:underline" dir="ltr" title={r.path}>
                     {r.path || "/"}
                   </Link>

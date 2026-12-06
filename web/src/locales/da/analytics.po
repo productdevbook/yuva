@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Alle mål"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Alle websteder og apps"
 
@@ -329,11 +328,6 @@ msgstr "En ejer eller admin kan linke en i propertyens indstillinger."
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "En ejer eller admin kan slå det vedvarende ID til i samtykkefunktionerne."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analytics"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Sider, der matcher et mønster, tælles under én sti, så hver ordresid
 msgid "Pages viewed."
 msgstr "Sete sider."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Sider, kilder, steder og enheder, uden cookies, uden at gemme IP-adresser og uden samtykkebanner, hvor loven tillader det."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Sidevisninger"
@@ -2754,6 +2744,7 @@ msgstr "Visningerne steg til {now} på to timer, mod {usual} normalt."
 msgid "Visit duration"
 msgstr "Besøgets varighed"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

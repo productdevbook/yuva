@@ -1,6 +1,6 @@
 import "@/features/roadmap/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArrowUpRightIcon, GlobeIcon, KanbanIcon, PlusIcon, SettingsIcon } from "lucide-react"
+import { ArrowUpRightIcon, ChevronDownIcon, GlobeIcon, KanbanIcon, PlusIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router"
 
@@ -12,18 +12,15 @@ import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { MoreMenu } from "@/components/common/MoreMenu"
 import { EmptyView } from "@/components/common/EmptyView"
 import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
-import { ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
+import { ROADMAP_KEYS } from "@/components/common/shortcuts"
 import { formatDateTime, IDEA_STAGES, useEnumText } from "@/components/common/text"
-import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { PageHeader } from "@/components/shell/PageHeader"
-import { ProductCrumb } from "@/components/shell/ProductCrumb"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { useDiscussion } from "@/features/docs/discussions/queries"
-import { FeedbackShell } from "@/features/feedback/FeedbackFrame"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { Board } from "@/features/roadmap/Board"
-import { openIdeas } from "@/features/roadmap/BoardBar"
 import { CreateBoardDialog } from "@/features/roadmap/CreateBoardDialog"
 import { IdeaPane } from "@/features/roadmap/IdeaPane"
 import { NewIdeaForm } from "@/features/roadmap/NewIdeaForm"
@@ -68,12 +65,12 @@ function IdeaInfo({ board, ideaId }: { board: RoadmapBoard; ideaId: string }) {
 }
 
 export function RoadmapPage() {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const navigate = useNavigate()
   const { canManage } = useSession()
   const [search] = useSearchParams()
   const [boardId = "", , ideaId] = (useParams()["*"] ?? "").split("/")
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const inboxes = useInboxes().data ?? []
   const inboxById = new Map(inboxes.map((i) => [i.id, i]))
   const boards = useBoards()
@@ -83,23 +80,22 @@ export function RoadmapPage() {
   const [creating, setCreating] = useState<Inbox | null>(null)
   const [writing, setWriting] = useState(false)
   const [moving, setMoving] = useState<{ idea: Discussion; to: IdeaStage } | null>(null)
-  const [filterOpen, setFilterOpen] = useState(false)
   const ideaTitle = useDiscussion(ideaId ?? "").data?.discussion.title ?? "…"
 
   const scoped = (boards.data ?? []).filter((b) => !inboxId || b.inbox_id === inboxId)
   const shown = (inboxId ? inboxes.filter((i) => i.id === inboxId) : inboxes).filter(isSupport)
   const missing = canManage && boards.data ? shown.filter((i) => !boardOfInbox(boards.data, i.id)) : []
   const firstMissing = missing[0]
-  const missingName = firstMissing?.name ?? ""
   const urlBoard = boards.data?.find((b) => b.id === boardId)
+  const own = inboxId || shown.length === 1 ? scoped[0] : undefined
   const tab: Tab = canManage && search.get("tab") === "settings" && scoped.length > 0 ? "settings" : "board"
-  const all = tab === "board" && (!urlBoard || search.get("scope") === "all")
-  const selected = tab === "settings" ? (urlBoard ?? scoped[0]) : all ? undefined : urlBoard
+  const all = tab === "board" && !own && (!urlBoard || search.get("scope") === "all")
+  const selected = tab === "settings" ? (urlBoard ?? scoped[0]) : all ? undefined : (urlBoard ?? own)
   const patch = useUpdateBoard(selected?.id ?? "")
   const inView = selected ? [selected] : scoped
+  const settable = canManage && (!!selected || scoped.length === 1)
   const showIdea = tab === "board" && !!ideaId && !!urlBoard
   const missingBoard = !!boardId && !boards.isPending && !urlBoard
-  const fmt = new Intl.NumberFormat(i18n.locale)
 
   const togglePublic = (b: RoadmapBoard) => {
     if (patch.isPending) return
@@ -113,9 +109,7 @@ export function RoadmapPage() {
     {
       ...(firstMissing ? { [ROADMAP_KEYS.newBoard]: () => setCreating(firstMissing) } : {}),
       [ROADMAP_KEYS.board]: () => navigate(boardTab, { replace: true }),
-      ...(canManage && scoped.length > 0
-        ? { [ROADMAP_KEYS.settings]: () => navigate(settingsTab, { replace: true }) }
-        : {}),
+      ...(settable ? { [ROADMAP_KEYS.settings]: () => navigate(settingsTab, { replace: true }) } : {}),
       ...(canManage && selected ? { [ROADMAP_KEYS.publicBoard]: () => togglePublic(selected) } : {}),
       ...(ideaId ? { Escape: () => navigate(all ? "/board" : boardLink(urlBoard?.id ?? boardId)) } : {}),
       ...(selected?.public && !ideaId
@@ -159,28 +153,10 @@ export function RoadmapPage() {
       </DetailLayout>
     )
 
+  if (inboxId && urlBoard && urlBoard.inbox_id !== inboxId) return <Navigate to="/board" replace />
+
   const publicBoards = scoped.filter((b) => b.public)
-  const openCount = inView.reduce((n, b) => n + openIdeas(b), 0)
   const stageCount = (s: IdeaStage) => inView.reduce((n, b) => n + b.counts[s], 0)
-  const products = scoped.map((b) => {
-    const inbox = inboxById.get(b.inbox_id)
-    return { id: b.id, name: inbox?.name ?? b.name, color: inbox?.branding.color ?? "" }
-  })
-  const pickBoard = (id: string) =>
-    navigate(
-      id ? boardLink(id, tab === "settings" ? "settings" : undefined) : tab === "settings" ? settingsTab : "/board"
-    )
-  const chips: ActiveFilter[] =
-    tab === "board" && stage
-      ? [
-          {
-            key: "stage",
-            label: t`Stage`,
-            value: text.stage[stage],
-            onRemove: () => navigate(stageTo(all, selected?.id)),
-          },
-        ]
-      : []
   const state =
     selected && !all ? (
       <span
@@ -206,65 +182,34 @@ export function RoadmapPage() {
       </span>
     ) : undefined
   return (
-    <FeedbackShell
-      view="roadmap"
+    <PlaceFrame
+      title={t`Roadmap`}
+      width={tab === "board" && !stage ? "full" : "list"}
       testId="roadmap-home"
-      roadmapCount={scoped.length > 0 ? openCount : undefined}
-      crumbs={[{ label: tab === "settings" ? t`Board settings` : t`Roadmap` }]}
-      scope={
-        scoped.length > 1 && (
-          <ProductCrumb
-            products={products}
-            value={all ? "" : (selected?.id ?? "")}
-            onChange={pickBoard}
-            allLabel={tab === "settings" ? undefined : t`Every board`}
-            look="chip"
-          />
-        )
-      }
-      chips={chips}
+      headTestId="roadmap-head"
       tools={state}
-      filter={
-        tab === "board" &&
-        scoped.length > 0 && (
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={chips.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="roadmap-filters">
-              <FilterField label={<Trans>Stage</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={stage ?? ""}
-                    onChange={(e) =>
-                      navigate(stageTo(all, selected?.id, (e.target.value || undefined) as IdeaStage | undefined))
-                    }
-                    className="w-40"
-                    data-testid="board-stage"
-                  >
-                    <NativeSelectOption value="">{t`Every stage`}</NativeSelectOption>
-                    {IDEA_STAGES.map((s) => (
-                      <NativeSelectOption key={s} value={s}>
-                        {`${text.stage[s]} · ${fmt.format(stageCount(s))}`}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
-        )
+      states={
+        tab === "board" && scoped.length > 0
+          ? {
+              label: t`Stage`,
+              current: stage ?? "",
+              items: [
+                { key: "", label: t`Every stage`, to: stageTo(all, selected?.id), testId: "board-stage-all" },
+                ...IDEA_STAGES.map((x) => ({
+                  key: x,
+                  label: text.stage[x],
+                  to: stageTo(all, selected?.id, x),
+                  count: stageCount(x),
+                  testId: `board-stage-${x}`,
+                })),
+              ],
+            }
+          : undefined
       }
       actions={
         <MoreMenu
           actions={[
-            ...missing.map((i) => {
+            ...(scoped.length > 0 ? missing : []).map((i) => {
               const name = i.name
               return {
                 key: `create-${i.id}`,
@@ -297,7 +242,17 @@ export function RoadmapPage() {
                       separated: true,
                       testId: "board-toggle-public",
                     },
-                  canManage &&
+                  ...(canManage && !settable
+                    ? scoped.map((b, i) => ({
+                        key: `settings-${b.id}`,
+                        label: t`${b.name} settings`,
+                        icon: <SettingsIcon aria-hidden />,
+                        onClick: () => navigate(boardLink(b.id, "settings")),
+                        separated: i === 0,
+                        testId: "board-tab-settings",
+                      }))
+                    : []),
+                  settable &&
                     (tab === "settings"
                       ? {
                           key: "board",
@@ -355,20 +310,32 @@ export function RoadmapPage() {
         <EmptyView title={<Trans>This board no longer exists or you cannot see it.</Trans>} />
       ) : scoped.length === 0 ? (
         <EmptyView
-          title={<Trans>No board yet</Trans>}
-          text={
-            firstMissing ? (
-              <Trans>
-                Show your customers what you are building, and link the feedback behind each idea. Create a board for{" "}
-                {missingName} to sort ideas into stages.
-              </Trans>
-            ) : (
-              <Trans>No board yet. Owners and admins create it.</Trans>
+          title={firstMissing ? <Trans>No board yet</Trans> : <Trans>No board yet. Owners and admins create it.</Trans>}
+          action={
+            missing.length > 1 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button variant="ink" size="action" />} data-testid="create-board-menu">
+                  <Trans>Create board</Trans>
+                  <ChevronDownIcon aria-hidden />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="min-w-52">
+                  {missing.map((i) => (
+                    <DropdownMenuItem key={i.id} onClick={() => setCreating(i)} data-testid="create-board-open">
+                      {i.name}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             )
+          }
+          primary={
+            firstMissing && missing.length === 1
+              ? { label: t`Create board`, onClick: () => setCreating(firstMissing), testId: "create-board-open" }
+              : undefined
           }
         />
       ) : tab === "settings" && selected ? (
-        <div className="mx-auto w-full max-w-260 px-6 pt-6 phone:px-4 phone:pt-4" data-testid="board-settings-page">
+        <div className="px-4 pt-2 phone:px-3" data-testid="board-settings-page">
           <Settings board={selected} key={selected.id} />
         </div>
       ) : stage ? (
@@ -389,7 +356,7 @@ export function RoadmapPage() {
         </div>
       )}
       {createDialog}
-    </FeedbackShell>
+    </PlaceFrame>
   )
 }
 

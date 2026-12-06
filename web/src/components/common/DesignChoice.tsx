@@ -163,6 +163,7 @@ export function DesignButton({
   chosen,
   onPick,
   shortcut,
+  compact = false,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -171,19 +172,23 @@ export function DesignButton({
   chosen: DesignPick | undefined
   onPick: (d: DesignPick | undefined) => void
   shortcut: string
+  compact?: boolean
 }) {
   const { t } = useLingui()
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger
-        render={<Button variant="faint" size="sm" />}
+        render={<Button variant="faint" size={compact ? "icon-sm" : "sm"} />}
+        aria-label={compact ? t`Send in an e-mail design` : undefined}
         title={`${t`Send in an e-mail design`} (${shortcut})`}
         data-testid="design-button"
       >
         <LayoutTemplateIcon />
-        <span className="@max-md/composer:hidden">
-          <Trans>Design</Trans>
-        </span>
+        {!compact && (
+          <span className="@max-md/composer:hidden">
+            <Trans>Design</Trans>
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent
         side="top"

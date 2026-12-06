@@ -3,45 +3,37 @@ import { ArrowLeftRightIcon, ContactIcon, UsersIcon } from "lucide-react"
 import { useCallback, useMemo, useRef, useState } from "react"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 
-import { useShell } from "@/app/shell"
 import { ContactAvatar, ErrorLine, toast } from "@/components/common"
 import { autoOpen } from "@/components/common/autoOpen"
 import { DetailLayout } from "@/components/common/DetailLayout"
 import { EmptyView } from "@/components/common/EmptyView"
 import { FormPage } from "@/components/common/FormPage"
+import { InboxRow } from "@/components/common/InboxRow"
 import { ListDetail } from "@/components/common/ListDetail"
-import { ListPager } from "@/components/common/ListPager"
-import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { PreviewBar } from "@/components/common/PreviewBar"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { ToneChip } from "@/components/common/ToneChip"
-import { PropertiesPanel, useDetailsPanel } from "@/components/common/PropertiesPanel"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
-import { formatDateTime, formatShort, useErrorText } from "@/components/common/text"
-import { DisplayMenu, useDisplay } from "@/components/shell/DisplayMenu"
-import { FilterButton, FilterChips, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { SHORTCUTS } from "@/components/common/shortcuts"
+import { useErrorText } from "@/components/common/text"
+import { FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { InlineSearch } from "@/components/shell/InlineSearch"
-import { PageHeader } from "@/components/shell/PageHeader"
-import { ViewTabs, type ViewTab } from "@/components/shell/ViewTabs"
+import { PlaceFrame, type Views } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { ContactBulkBar } from "@/features/contact/ContactBulk"
-import { ContactDetail, ContactInfo } from "@/features/contact/ContactDetail"
+import { ContactDetail } from "@/features/contact/ContactDetail"
 import { MergeContactDialog } from "@/features/contact/MergeContactDialog"
-import { useContact, useContactDirectory, useCreateContact, type DirectoryFilter } from "@/features/contact/queries"
+import { useContactDirectory, useCreateContact, type DirectoryFilter } from "@/features/contact/queries"
 import { contactName } from "@/features/contact/Section"
-import { ListMenu } from "@/features/inbox/ChatList"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProduct } from "@/lib/products"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsPhone } from "@/hooks/use-media-query"
+import type { Pick } from "@/hooks/use-row-pick"
 import { useSelection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -66,7 +58,7 @@ function usePeopleViewNames(): Record<PeopleView, string> {
   }
 }
 
-const FILTERS = ["q", "inbox", "plan", "country", "open", "blocked", "undeliverable"]
+const FILTERS = ["q", "plan", "country", "open", "blocked", "undeliverable"]
 
 function attr(c: Contact, key: string) {
   const v = c.attributes?.[key]
@@ -123,42 +115,12 @@ function useDuplicates(items: Contact[], dismissed: string[]) {
   }, [items, dismissed, inboxes])
 }
 
-function usePeopleScope() {
-  const [params] = useSearchParams()
-  const [global] = useInboxFilter()
-  const inboxes = useInboxes().data
-  const picked = params.get("inbox") ?? ""
-  const chosen = inboxes?.some((i) => i.id === picked) ? picked : ""
-  return { chosen, inboxId: chosen || global, global }
-}
-
 function useDuplicatePairs(dismissed: string[] = readDismissed()) {
-  const { inboxId } = usePeopleScope()
-  const everyone = useContactDirectory("", {}, inboxId, "last_seen")
+  const { id: productId } = useProduct()
+  const everyone = useContactDirectory("", {}, productId, "last_seen")
   const all = useMemo(() => everyone.data?.pages.flatMap((p) => p.items) ?? [], [everyone.data])
   const pairs = useDuplicates(all, dismissed)
   return { everyone, pairs, complete: !!everyone.data && !everyone.hasNextPage }
-}
-
-const PANEL_KEY = "people-panel"
-
-function usePanel() {
-  const [open, setOpen] = useState(() => {
-    try {
-      return localStorage.getItem(PANEL_KEY) !== "closed"
-    } catch {
-      return true
-    }
-  })
-  const set = useCallback((v: boolean) => {
-    setOpen(v)
-    try {
-      localStorage.setItem(PANEL_KEY, v ? "open" : "closed")
-    } catch {
-      // Storage can be blocked; the panel then stays as chosen for this page only.
-    }
-  }, [])
-  return [open, set] as const
 }
 
 function ContactRow({
@@ -166,75 +128,47 @@ function ContactRow({
   to,
   current,
   cursor,
-  checked,
-  selecting,
-  onToggle,
+  pick,
 }: {
   c: Contact
   to: string
   current: boolean
   cursor: boolean
-  checked: boolean
-  selecting: boolean
-  onToggle?: (range: boolean) => void
+  pick?: Pick
 }) {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const name = contactName(c, t`Unnamed contact`)
-  const sub = c.emails[0] && c.emails[0] !== name ? c.emails[0] : (c.external_ids[0]?.external_id ?? "")
-  const seen = c.activity?.last_seen_at
+  const sub = c.emails[0] && c.emails[0] !== name ? c.emails[0] : c.external_ids[0]?.external_id
   const open = c.activity?.open_conversations ?? 0
-  const count = c.activity?.conversations ?? 0
-  const company = attr(c, "company")
-  const plan = attr(c, "plan")
-  const n = count
-  const conversations = n === 1 ? t`1 conversation` : t`${n} conversations`
   return (
-    <ListRow
-      variant="queue"
+    <InboxRow
+      id={c.id}
       to={to}
-      rowId={c.id}
-      current={current}
-      cursor={cursor}
-      check={onToggle && { checked, selecting, name, onToggle }}
-      testId="contact-row"
-      icon={<ContactAvatar id={c.id} name={name} className="size-6.5 text-caption font-semibold" />}
-      sender={<span data-testid="contact-open">{name}</span>}
-      title={company ?? (sub || <Trans>Visitor</Trans>)}
-      labels={
-        (c.blocked || c.undeliverable.length > 0 || plan) && (
-          <>
-            {c.blocked && (
-              <ToneChip tone="bad">
-                <Trans>Blocked</Trans>
-              </ToneChip>
-            )}
-            {c.undeliverable.length > 0 && (
-              <ToneChip tone="warn">
-                <Trans>Undeliverable</Trans>
-              </ToneChip>
-            )}
-            {plan && <ToneChip tone="raise">{plan}</ToneChip>}
-          </>
-        )
-      }
-      secondary={
-        <>
-          {conversations}
-          {open > 0 && (
-            <span className="text-brand" data-testid="contact-open-count">
-              {" · "}
+      mark={<ContactAvatar id={c.id} name={name} />}
+      sender={name}
+      subject={attr(c, "company") ?? sub ?? t`Visitor`}
+      at={c.activity?.last_seen_at}
+      trail={
+        c.blocked ? (
+          <ToneChip tone="bad">
+            <Trans>Blocked</Trans>
+          </ToneChip>
+        ) : c.undeliverable.length > 0 ? (
+          <ToneChip tone="warn">
+            <Trans>Undeliverable</Trans>
+          </ToneChip>
+        ) : (
+          open > 0 && (
+            <span className="shrink-0 text-caption text-brand" data-testid="contact-open-count">
               {t`${open} open`}
             </span>
-          )}
-        </>
-      }
-      date={
-        seen && (
-          <time dateTime={seen} title={formatDateTime(seen, i18n.locale)}>
-            {formatShort(seen, i18n.locale)}
-          </time>
+          )
         )
       }
+      pick={pick}
+      current={current}
+      cursor={cursor}
+      testId="contact-row"
     />
   )
 }
@@ -340,22 +274,27 @@ function AddContactForm({ onClose }: { onClose: () => void }) {
   )
 }
 
-function useViewTabs(complete: boolean, duplicates: number): ViewTab[] {
+function usePeopleStates(current: PeopleView, duplicates?: number): Views {
+  const { t } = useLingui()
   const [params] = useSearchParams()
   const names = usePeopleViewNames()
-  return PEOPLE_VIEWS.map((v) => {
-    const next = new URLSearchParams(params)
-    if (v === "all") next.delete("tab")
-    else next.set("tab", v)
-    const search = next.toString()
-    return {
-      key: v,
-      label: names[v],
-      to: { pathname: "/contacts", search: search ? `?${search}` : "" },
-      count: v === "duplicates" && complete ? duplicates : undefined,
-      testId: v === "all" ? "people-all" : `people-${v}`,
-    }
-  })
+  return {
+    label: t`People`,
+    current,
+    items: PEOPLE_VIEWS.map((v) => {
+      const next = new URLSearchParams(params)
+      if (v === "all") next.delete("tab")
+      else next.set("tab", v)
+      const search = next.toString()
+      return {
+        key: v,
+        label: names[v],
+        to: { pathname: "/contacts", search: search ? `?${search}` : "" },
+        count: v === "duplicates" ? duplicates : undefined,
+        testId: v === "all" ? "people-all" : `people-${v}`,
+      }
+    }),
+  }
 }
 
 export function ContactsPage({ contactId }: { contactId?: string }) {
@@ -366,8 +305,7 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
   const [params, setParams] = useSearchParams()
   const view = viewOf(params)
   const names = usePeopleViewNames()
-  const inboxes = useInboxes().data
-  const { chosen, inboxId, global } = usePeopleScope()
+  const { id: productId } = useProduct()
   const q = params.get("q") ?? ""
   const plan = params.get("plan") ?? ""
   const country = params.get("country") ?? ""
@@ -379,17 +317,12 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
     kind: view === "customers" ? "known" : view === "visitors" ? "visitor" : undefined,
     open: openOnly,
   }
-  const [display, setDisplay] = useDisplay("contacts", {
-    grouping: "none",
-    ordering: "created",
-    shown: [],
-    emptyGroups: false,
-  })
+  const lastSeen = params.get("sort") === "last_seen"
   const directory = useContactDirectory(
     query,
     filter,
-    inboxId,
-    view === "recent" || display.ordering === "last_seen" ? "last_seen" : "created"
+    productId,
+    view === "recent" || lastSeen ? "last_seen" : "created"
   )
   const loaded = useMemo(() => directory.data?.pages.flatMap((p) => p.items) ?? [], [directory.data])
   const plans = useMemo(
@@ -414,29 +347,25 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
   const [dismissed, setDismissed] = useState(readDismissed)
   const { everyone, pairs, complete } = useDuplicatePairs(dismissed)
   const [adding, setAdding] = useState(false)
-  const [filterOpen, setFilterOpen] = useState(false)
-  const { wide, open: panel, set: setPanel } = useDetailsPanel(contactId, usePanel())
   const selection = useSelection(
     items.map((c) => c.id),
-    `${view}|${query}|${inboxId}|${plan}|${country}|${openOnly}|${blockedOnly}|${undeliverableOnly}`
+    `${view}|${query}|${productId}|${plan}|${country}|${openOnly}|${blockedOnly}|${undeliverableOnly}`
   )
   const selecting = selection.selecting || selection.count > 0
   const scroller = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const suffix = params.toString() ? `?${params.toString()}` : ""
-  const anyFilter = !!(q || chosen || plan || country || openOnly || blockedOnly || undeliverableOnly)
+  const anyFilter = !!(q || plan || country || openOnly || blockedOnly || undeliverableOnly)
   const viewName = names[view]
   const pair = contactId ? pairs.find((p) => p.a.id === contactId || p.b.id === contactId) : undefined
   const listPath = `/contacts${suffix}`
-  const contact = useContact(contactId).data
-  const tabs = useViewTabs(complete, pairs.length)
+  const states = usePeopleStates(view, complete ? pairs.length : undefined)
   const duplicatesView = view === "duplicates"
   const linkTo = (id: string) => `/contacts/${id}${suffix}`
   const open = (id: string) => navigate(linkTo(id))
   const openFirst = useCallback((id: string) => navigate(`/contacts/${id}${suffix}`, autoOpen), [navigate, suffix])
-  const { openShortcuts } = useShell()
   const browsing = !contactId
-  const { cursorId, setCursorId, moveCursor, openCursor, step } = useListCursor(
+  const { cursorId, setCursorId, moveCursor, openCursor } = useListCursor(
     items,
     contactId ?? null,
     open,
@@ -496,54 +425,36 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
     !adding
   )
 
-  const product = inboxes?.find((i) => i.id === chosen)
-  const states = [
+  const flags = [
     { key: "open", on: openOnly, label: t`Has an open conversation` },
     { key: "blocked", on: blockedOnly, label: t`Blocked` },
     { key: "undeliverable", on: undeliverableOnly, label: t`Undeliverable` },
   ]
   const active: ActiveFilter[] = [
-    ...(product
-      ? [
-          {
-            key: "inbox",
-            label: t`Product`,
-            value: product.name,
-            color: product.branding.color ?? "",
-            onRemove: () => set("inbox", ""),
-          },
-        ]
-      : []),
     ...(plan ? [{ key: "plan", label: t`Plan`, value: plan, onRemove: () => set("plan", "") }] : []),
     ...(country ? [{ key: "country", label: t`Country`, value: country, onRemove: () => set("country", "") }] : []),
-    ...states
+    ...flags
       .filter((s) => s.on)
       .map((s) => ({ key: s.key, label: t`State`, value: s.label, onRemove: () => set(s.key, "") })),
   ]
 
   const filterMenu = (
     <div className="flex flex-col gap-2.5" data-testid="contacts-filters">
-      {!global && (inboxes?.length ?? 0) > 1 && (
-        <FilterField label={<Trans>Product</Trans>}>
-          {(id) => (
-            <NativeSelect
-              id={id}
-              size="sm"
-              value={chosen}
-              onChange={(e) => set("inbox", e.target.value)}
-              className="w-36"
-              data-testid="contacts-product"
-            >
-              <NativeSelectOption value="">{t`Every product`}</NativeSelectOption>
-              {(inboxes ?? []).map((i) => (
-                <NativeSelectOption key={i.id} value={i.id}>
-                  {i.name}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-          )}
-        </FilterField>
-      )}
+      <FilterField label={<Trans>Sort</Trans>}>
+        {(id) => (
+          <NativeSelect
+            id={id}
+            size="sm"
+            value={lastSeen ? "last_seen" : ""}
+            onChange={(e) => set("sort", e.target.value)}
+            className="w-48"
+            data-testid="contacts-sort"
+          >
+            <NativeSelectOption value="">{t`Newest first`}</NativeSelectOption>
+            <NativeSelectOption value="last_seen">{t`Last seen`}</NativeSelectOption>
+          </NativeSelect>
+        )}
+      </FilterField>
       {(plans.length > 0 || plan) && (
         <FilterField label={<Trans>Plan</Trans>}>
           {(id) => (
@@ -552,7 +463,7 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
               size="sm"
               value={plan}
               onChange={(e) => set("plan", e.target.value)}
-              className="w-36"
+              className="w-48"
               data-testid="contacts-plan"
             >
               <NativeSelectOption value="">{t`Any plan`}</NativeSelectOption>
@@ -573,7 +484,7 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
               size="sm"
               value={country}
               onChange={(e) => set("country", e.target.value)}
-              className="w-36"
+              className="w-48"
               data-testid="contacts-country"
             >
               <NativeSelectOption value="">{t`Any country`}</NativeSelectOption>
@@ -586,7 +497,7 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
           )}
         </FilterField>
       )}
-      {states.map((s) => (
+      {flags.map((s) => (
         <FilterField key={s.key} label={s.label}>
           {(id) => (
             <Switch
@@ -599,81 +510,6 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
         </FilterField>
       ))}
     </div>
-  )
-
-  const header = (
-    <>
-      <PageHeader
-        size="pane"
-        title={t`People`}
-        filter={
-          !duplicatesView && (
-            <FilterButton
-              look="icon"
-              panel="form"
-              open={filterOpen}
-              onOpenChange={setFilterOpen}
-              active={active.length}
-              shortcut={contactId ? undefined : "F"}
-            >
-              {filterMenu}
-            </FilterButton>
-          )
-        }
-        display={
-          !duplicatesView && (
-            <DisplayMenu
-              look="icon"
-              display={display}
-              onChange={setDisplay}
-              orderings={[
-                { value: "created", label: t`Newest first` },
-                { value: "last_seen", label: t`Last seen` },
-              ]}
-            />
-          )
-        }
-        actions={
-          <ListMenu>
-            <DropdownMenuItem
-              onClick={() => navigate({ pathname: "/contacts", search: "?tab=duplicates" })}
-              data-testid="contacts-duplicates"
-            >
-              <UsersIcon />
-              {names.duplicates}
-            </DropdownMenuItem>
-          </ListMenu>
-        }
-        primary={{ label: t`Add contact`, onClick: () => setAdding(true), testId: "add-contact-open" }}
-        testId="contacts-head"
-      />
-      <ViewTabs tabs={tabs} current={view} label={t`People`}>
-        {!duplicatesView && (
-          <InlineSearch
-            value={q}
-            onChange={(v) => {
-              set("q", v)
-              setCursorId(null)
-            }}
-            inputRef={search}
-            name="contacts-search"
-            placeholder={t`Search name, e-mail or id…`}
-            label={t`Search contacts`}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                e.preventDefault()
-                moveCursor(e.key === "ArrowDown" ? 1 : -1)
-              } else if (e.key === "Enter") {
-                e.preventDefault()
-                openCursor()
-              }
-            }}
-            testId="contacts-search"
-          />
-        )}
-      </ViewTabs>
-      {!duplicatesView && <FilterChips filters={active} onClear={clearFilters} />}
-    </>
   )
 
   const duplicates = (
@@ -718,14 +554,13 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
 
   const contactList = (
     <nav aria-label={viewName} className="flex min-h-0 min-w-0 flex-1 flex-col" data-testid="contacts-list">
-      {canManage && (
-        <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
-          <Trans>Select all</Trans>
-        </SelectAllRow>
-      )}
       <div className="flex min-h-0 grow flex-col overflow-y-auto">
         <div ref={scroller} className="flex flex-1 flex-col" data-testid="list">
-          <ul className="m-0 flex list-none flex-col p-0" data-testid="list-box" aria-busy={directory.isPending}>
+          <ul
+            className="m-0 flex list-none flex-col gap-px px-0 py-1"
+            data-testid="list-box"
+            aria-busy={directory.isPending}
+          >
             {directory.isPending ? (
               <ListSkeleton />
             ) : (
@@ -736,9 +571,11 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
                   to={linkTo(c.id)}
                   current={c.id === contactId}
                   cursor={c.id === cursorId}
-                  checked={selection.has(c.id)}
-                  selecting={selecting}
-                  onToggle={canManage ? (range) => selection.toggle(c.id, range) : undefined}
+                  pick={
+                    canManage
+                      ? { checked: selection.has(c.id), selecting, onToggle: (range) => selection.toggle(c.id, range) }
+                      : undefined
+                  }
                 />
               ))
             )}
@@ -798,82 +635,77 @@ export function ContactsPage({ contactId }: { contactId?: string }) {
     </>
   )
 
-  const name = contact ? contactName(contact, t`Unnamed contact`) : ""
-  const at = contactId ? items.findIndex((c) => c.id === contactId) : -1
-  const detailHeader = phone ? undefined : (
-    <PreviewBar
-      pager={
+  const detail = contactId && (
+    <DetailLayout key={contactId} testId="contact-detail">
+      <ContactDetail
+        id={contactId}
+        duplicate={pair ? (pair.a.id === contactId ? pair.b : pair.a) : undefined}
+        onNotSame={pair ? () => dismiss(pair.key) : undefined}
+      />
+    </DetailLayout>
+  )
+  const panes = (
+    <ListDetail
+      size="queue"
+      open={!!contactId}
+      back={{ label: viewName, to: listPath }}
+      testId="contacts"
+      list={list}
+      detail={detail}
+      listEmpty={!directory.isPending && items.length === 0}
+      first={duplicatesView || directory.isPending ? undefined : items[0]?.id}
+      onOpenFirst={openFirst}
+      empty={
+        <EmptyView
+          look="hero"
+          className="flex-1"
+          icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
+          title={t`No contact open`}
+          text={t`Pick a contact from the list, or move with j and k and open it with Enter.`}
+          testId="detail-empty"
+        />
+      }
+    />
+  )
+  if (phone && contactId) return panes
+  return (
+    <PlaceFrame
+      title={t`People`}
+      width="panes"
+      states={states}
+      search={
         !duplicatesView && (
-          <ListPager
-            variant="compact"
-            at={at}
-            total={items.length}
-            more={!!directory.hasNextPage}
-            place={viewName}
-            position={at < 0 ? name || t`Contact` : undefined}
-            onPrevious={() => step(-1)}
-            onNext={() => step(1)}
-            previousLabel={t`Previous contact (${SHORTCUTS.previous})`}
-            nextLabel={t`Next contact (${SHORTCUTS.next})`}
+          <InlineSearch
+            value={q}
+            onChange={(v) => {
+              set("q", v)
+              setCursorId(null)
+            }}
+            inputRef={search}
+            name="contacts-search"
+            placeholder={t`Search name, e-mail or id…`}
+            label={t`Search contacts`}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault()
+                moveCursor(e.key === "ArrowDown" ? 1 : -1)
+              } else if (e.key === "Enter") {
+                e.preventDefault()
+                openCursor()
+              }
+            }}
+            testId="contacts-search"
           />
         )
       }
-      onShortcuts={openShortcuts}
-      details={{ open: panel, onToggle: () => setPanel(!panel) }}
-      testId="detail-header"
-    />
-  )
-  const detail = contactId && (
-    <DetailLayout
-      key={contactId}
-      header={detailHeader}
-      panel={
-        <PropertiesPanel label={t`Details`} look="ruled" docked={false}>
-          <ContactInfo
-            id={contactId}
-            duplicate={pair ? (pair.a.id === contactId ? pair.b : pair.a) : undefined}
-            onNotSame={pair ? () => dismiss(pair.key) : undefined}
-          />
-        </PropertiesPanel>
-      }
-      panelOpen={phone || panel}
-      onPanelOpenChange={phone ? undefined : setPanel}
-      panelLabel={t`Details`}
-      sheet={!phone && !wide}
-      testId="contact-detail"
+      filter={!duplicatesView && filterMenu}
+      chips={duplicatesView ? [] : active}
+      onClearChips={clearFilters}
+      primary={{ label: t`Add contact`, onClick: () => setAdding(true), testId: "add-contact-open" }}
+      testId="contacts-page"
+      headTestId="contacts-head"
     >
-      <ContactDetail id={contactId} page={false} />
-    </DetailLayout>
-  )
-
-  return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="contacts-page">
-      <ListDetail
-        size="queue"
-        open={!!contactId}
-        back={{ label: viewName, to: listPath }}
-        testId="contacts"
-        list={
-          <>
-            {header}
-            {list}
-          </>
-        }
-        detail={detail}
-        listEmpty={!directory.isPending && items.length === 0}
-        first={duplicatesView || directory.isPending ? undefined : items[0]?.id}
-        onOpenFirst={openFirst}
-        empty={
-          <EmptyView
-            look="hero"
-            className="flex-1"
-            icon={<UsersIcon aria-hidden className="size-6.5 text-faint" />}
-            title={t`No contact open`}
-            text={t`Pick a contact from the list, or move with j and k and open it with Enter.`}
-            testId="detail-empty"
-          />
-        }
-      />
-    </div>
+      {panes}
+    </PlaceFrame>
   )
 }

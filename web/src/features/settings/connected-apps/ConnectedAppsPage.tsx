@@ -3,11 +3,11 @@ import { PlugIcon } from "lucide-react"
 import { Link, useParams } from "react-router"
 
 import { ErrorLine, useConfirm } from "@/components/common"
-import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { CodeLine } from "@/components/common"
-import { API_KEY_SCOPES, formatDate, formatDateTime, useEnumText } from "@/components/common/text"
+import { API_KEY_SCOPES, useApiText } from "@/components/common/apiText"
+import { formatDate, formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import {
   ASSISTANTS,
@@ -18,7 +18,7 @@ import {
 } from "@/features/settings/connected-apps/assistants"
 import { AssistantDetail } from "@/features/settings/connected-apps/AssistantPage"
 import { useGrants, useRevokeGrant } from "@/features/settings/connected-apps/queries"
-import { DeveloperHeader } from "@/features/settings/DeveloperTabs"
+import { Lede, SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { SettingsGroup, SettingsList } from "@/components/common/SettingsGroup"
 import { Row, Rows, Section } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
@@ -28,7 +28,7 @@ import { useMemberMap } from "@/lib/workspace"
 
 function GrantRow({ g, showMember, onRevoke }: { g: OAuthGrant; showMember: boolean; onRevoke: () => void }) {
   const { t, i18n } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const members = useMemberMap()
   const { membership } = useSession()
   const created = formatDateTime(g.created_at, i18n.locale)
@@ -160,16 +160,13 @@ export function ConnectedAppsPage() {
   const revoke = useRevokeGrant()
   if (assistant) return <AssistantDetail id={assistant} />
   return (
-    <>
-      <DeveloperHeader
-        current="connected-apps"
-        description={
-          <Trans>
-            Assistants work in Yuva through MCP on this server. They act as the member who connected them, with only the
-            access that member approved. Drafts wait for review in Assistants.
-          </Trans>
-        }
-      />
+    <SettingsPage part="connected-apps">
+      <Lede>
+        <Trans>
+          Assistants work in Yuva through MCP on this server. They act as the member who connected them, with only the
+          access that member approved. Drafts wait for review in Assistants.
+        </Trans>
+      </Lede>
       <Section title={<Trans>Server URL</Trans>}>
         <CodeLine value={mcpUrl()} testId="connected-apps-url" />
       </Section>
@@ -179,12 +176,9 @@ export function ConnectedAppsPage() {
             <ListSkeleton rows={2} />
           </SettingsList>
         ) : (list.data ?? []).length === 0 ? (
-          <EmptyView
-            icon={<PlugIcon aria-hidden className="size-6 text-faint" />}
-            title={<Trans>No connected apps</Trans>}
-            text={<Trans>Pick an assistant below to connect one.</Trans>}
-            testId="connected-apps-empty"
-          />
+          <SettingsEmpty testId="connected-apps-empty">
+            <Trans>Pick an assistant below to connect one.</Trans>
+          </SettingsEmpty>
         ) : (
           <SettingsGroup flush>
             <Rows>
@@ -213,6 +207,6 @@ export function ConnectedAppsPage() {
         <Assistants grants={list.data} />
       </Section>
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

@@ -139,10 +139,6 @@ msgstr "アナリティクスのプロパティ"
 msgid "Another help center already uses this address, now or before."
 msgstr "別のヘルプセンターがこのアドレスを現在または過去に使用しています。"
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "よくある質問には一度だけ、文章で答えましょう。製品ごとに、記事、コレクション、検索されている内容のレポートを備えた専用のヘルプセンターができます。ページは Yuva がホストするので、サイトに何かをインストールする必要はありません。"
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "記事"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "記事の閲覧数"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "記事"
 
@@ -277,6 +274,10 @@ msgstr "コードブロック"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "コレクション"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "コレクション"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "訪問者が閲覧しやすいように記事をグループ化します
 msgid "Heading"
 msgstr "見出し"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ヘルプセンター"
@@ -624,10 +626,6 @@ msgstr "新しい記事"
 msgid "New collection"
 msgstr "新しいコレクション"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product} の新しいヘルプセンター"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "この期間に「いいえ」を受けた記事はありません。"
@@ -662,10 +660,9 @@ msgstr "下書きはありません。"
 msgid "No earlier versions yet."
 msgstr "以前のバージョンはまだありません。"
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} のヘルプセンターはまだありません"
+msgid "No help center yet"
+msgstr "まだヘルプセンターがありません"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "記事を検索…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "検索のギャップ"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "タイトルを検索"
 
@@ -906,10 +907,6 @@ msgstr "検索"
 msgid "Searches with no result"
 msgstr "結果のない検索"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "すべて選択"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "送信数"
@@ -918,6 +915,7 @@ msgstr "送信数"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "設定"

@@ -469,10 +469,6 @@ msgstr "搜索条目"
 msgid "Search entries…"
 msgstr "搜索条目…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "全选"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "发送渠道"
@@ -534,10 +530,6 @@ msgstr "订阅者：{subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "告诉 {inboxName} 的客户有哪些新功能、改进和修复。在你发布之前，它保持未发布状态。"
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "在公开页面、聊天小组件和邮件中，告诉客户有哪些新功能、改进和修复。"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

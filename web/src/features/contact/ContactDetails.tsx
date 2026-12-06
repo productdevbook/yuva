@@ -294,7 +294,7 @@ export function ConversationRows({
         return (
           <li key={c.id}>
             <Link
-              to={`/conversations/${c.id}`}
+              to={`/inbox/${c.id}`}
               className={cn(
                 "flex gap-3 transition-colors hover:bg-muted",
                 roomy ? "px-4 py-3.5" : "rounded-panel border bg-card p-3 hover:border-input hover:bg-card",
@@ -485,7 +485,7 @@ export function NewConversationDialog({
                   onOpenChange(false)
                   setSubject("")
                   if (onCreated) onCreated(c.id)
-                  else navigate(`/conversations/${c.id}`)
+                  else navigate(`/inbox/${c.id}`)
                 },
                 onError: (err) => {
                   if (!(err instanceof ApiError) || !["from_not_allowed", "email_no_sender"].includes(err.code ?? ""))

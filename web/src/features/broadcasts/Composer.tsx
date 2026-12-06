@@ -3,9 +3,10 @@ import { CheckIcon, LockIcon, LoaderIcon, MailWarningIcon, TriangleAlertIcon } f
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine, InboxMark, Notice, PersonAvatar, Segmented, useConfirm } from "@/components/common"
 import { PropertyBody, PropertyGroup } from "@/components/common/PropertiesPanel"
-import { BROADCAST_KEYS } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS } from "@/components/common/shortcuts"
 import { formatDuration, useLanguageName } from "@/components/common/text"
 import { useScrollFade } from "@/components/common/useScrollFade"
 import { Button } from "@/components/ui/button"
@@ -15,12 +16,12 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { AudienceBuilder, AudienceCount, conditionValid, type Audience } from "@/features/broadcasts/AudienceBuilder"
 import {
-  broadcastLink,
   useAudienceCount,
   useDeleteBroadcast,
   useReview,
   useUpdateBroadcast,
 } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import { keyHint, senderState, StatusNotice, useNumber, useSenderText } from "@/features/broadcasts/BroadcastParts"
 import { ApprovalSection, AudienceSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
 import { backOf, DetailFrame, useViewNames, viewOf } from "@/features/broadcasts/BroadcastsFrame"
@@ -255,7 +256,7 @@ function SenderPicker({
             <Trans>Inbox</Trans>
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />
+            <InboxMark name={inbox.name} color={productColor(inbox)} className="size-4 text-nano" />
             {inbox.name}
           </span>
         </div>

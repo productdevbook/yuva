@@ -139,10 +139,6 @@ msgstr "Analytiikkakohde"
 msgid "Another help center already uses this address, now or before."
 msgstr "Toinen ohjekeskus käyttää tätä osoitetta nyt tai aiemmin."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Vastaa yleisiin kysymyksiin kerran, kirjallisesti. Jokaisella tuotteella on oma ohjekeskus, jossa on artikkeleita, kokoelmia ja raportti siitä, mitä ihmiset etsivät. Yuva isännöi sivut, joten sivustollesi ei tarvitse asentaa mitään."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Artikkeli"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Artikkelien katselut"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Artikkelit"
 
@@ -278,6 +275,10 @@ msgstr "Koodilohko"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Kokoelma"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Kokoelmat"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Ryhmittele artikkelit, jotta kävijät voivat selata. Kokoelmassa voi ol
 msgid "Heading"
 msgstr "Otsikko"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Ohjekeskus"
@@ -624,10 +626,6 @@ msgstr "Uusi artikkeli"
 msgid "New collection"
 msgstr "Uusi kokoelma"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Uusi ohjekeskus tuotteelle {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Yksikään artikkeli ei saanut ”ei”-vastausta tänä aikana."
@@ -662,10 +660,9 @@ msgstr "Ei luonnoksia."
 msgid "No earlier versions yet."
 msgstr "Ei vielä aiempia versioita."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Tuotteelle {0} ei ole vielä ohjekeskusta"
+msgid "No help center yet"
+msgstr "Ei vielä ohjekeskusta"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Hae artikkeleista…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Haun aukot"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Hae otsikoista"
 
@@ -906,10 +907,6 @@ msgstr "Haut"
 msgid "Searches with no result"
 msgstr "Haut ilman tulosta"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Valitse kaikki"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Lähetetty"
@@ -918,6 +915,7 @@ msgstr "Lähetetty"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Asetukset"

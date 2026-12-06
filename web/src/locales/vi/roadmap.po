@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} cài đặt"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} chưa có kênh chat web. Hãy thêm một kênh trước, vì bảng công khai nhúng kênh này."
@@ -86,10 +91,6 @@ msgstr "Bảng"
 msgid "Board deleted"
 msgstr "Đã xóa bảng"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Cài đặt bảng"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Đếm lượt xem trang của bảng công khai mà không dùng cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Tạo bảng"
 
@@ -157,10 +159,6 @@ msgstr "Bỏ qua"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Xong"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Mọi bảng"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Cài đặt"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Đã phát hành. Phản hồi đang mở liên kết với ý tưởng: {open}. Một câu trả lời đã sẵn sàng để gửi."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Cho khách hàng thấy bạn đang xây dựng gì và liên kết các phản hồi đứng sau mỗi ý tưởng. Tạo bảng cho {missingName} để sắp xếp ý tưởng theo từng giai đoạn."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

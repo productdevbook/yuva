@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import { toast } from "@/components/common"
 import { useErrorText } from "@/components/common/text"
+import { useSaveBarEntry } from "@/components/common/SaveBar"
 import { Input } from "@/components/ui/input"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { ChoiceSelect, Rows, Section } from "@/components/common/FormParts"
@@ -32,22 +33,31 @@ export function ProfileForm() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: keys.members(ws) })
       setTitle(null)
-      toast(t`Saved`)
     },
     onError: (e) => toast(errorText(e)),
   })
   const save = useMutation({
     mutationFn: (body: { name?: string; locale?: Locale }) => unwrap(api.PATCH("/v1/me", { body })),
-    onSuccess: (data) => {
+    onSuccess: (data, body) => {
       qc.setQueryData(meKey, data)
       activate(data.person.locale)
-      toast(t`Saved`)
+      if (body.locale) toast(t`Saved`)
     },
     onError: (e) => toast(errorText(e)),
   })
+  const newName = name.trim() !== me.person.name
+  const newTitle = title !== null && title.trim() !== (mine?.title ?? "")
+  const pending = save.isPending || saveTitle.isPending
+  const submit = useSaveBarEntry({ enabled: (newName || newTitle) && !pending, pending })
   return (
     <Section>
-      <SettingsGroup flush>
+      <SettingsGroup
+        flush
+        onSubmit={() => {
+          if (newName) save.mutate({ name: name.trim() })
+          if (newTitle) saveTitle.mutate(title.trim())
+        }}
+      >
         <Rows>
           <SettingsRow
             title={<Trans>Name</Trans>}
@@ -60,7 +70,6 @@ export function ProfileForm() {
               maxLength={200}
               className="w-60 phone:w-40"
               onChange={(e) => setName(e.target.value)}
-              onBlur={() => name.trim() !== me.person.name && save.mutate({ name: name.trim() })}
             />
           </SettingsRow>
           <SettingsRow
@@ -75,7 +84,6 @@ export function ProfileForm() {
               disabled={!mine}
               className="w-60 phone:w-40"
               onChange={(e) => setTitle(e.target.value)}
-              onBlur={() => title !== null && title.trim() !== (mine?.title ?? "") && saveTitle.mutate(title.trim())}
             />
           </SettingsRow>
           <SettingsRow title={<Trans>E-mail</Trans>}>
@@ -95,6 +103,7 @@ export function ProfileForm() {
             />
           </SettingsRow>
         </Rows>
+        <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden />
       </SettingsGroup>
     </Section>
   )

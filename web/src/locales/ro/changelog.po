@@ -469,10 +469,6 @@ msgstr "Caută intrări"
 msgid "Search entries…"
 msgstr "Caută în intrări…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Selectează tot"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Trimite prin"
@@ -534,10 +530,6 @@ msgstr "Abonați: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Spune-le clienților {inboxName} ce e nou, îmbunătățit și remediat. Rămâne nepublicat până îl publici."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Spune-le clienților ce e nou, îmbunătățit și reparat, pe o pagină publică, în widgetul de chat și prin e-mail."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

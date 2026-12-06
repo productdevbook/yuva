@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 
-import { ShortcutTip } from "@/components/shell/PageHeader"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { cn } from "@/lib/utils"
 
 export function PublishedChip({

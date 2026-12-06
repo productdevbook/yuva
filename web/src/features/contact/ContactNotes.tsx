@@ -3,7 +3,7 @@ import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine } from "@/components/common"
-import { mod } from "@/components/common/ShortcutSheet"
+import { mod } from "@/components/common/shortcuts"
 import { formatDateTime, formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -12,13 +12,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { useAddContactNote, useContactNotes, useDeleteContactNote } from "@/features/contact/queries"
 import type { ContactNote } from "@/lib/api"
 import { useSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 import { useMemberMap } from "@/lib/workspace"
-
-export function useNoteCount(contactId: string) {
-  const notes = useContactNotes(contactId)
-  const n = notes.data?.pages.reduce((sum, p) => sum + p.items.length, 0)
-  return n === undefined ? undefined : `${n}${notes.hasNextPage ? "+" : ""}`
-}
 
 function Note({ note, onDelete, pending }: { note: ContactNote; onDelete?: () => void; pending?: boolean }) {
   const { t, i18n } = useLingui()
@@ -83,8 +78,10 @@ export function ContactNotes({ contactId, form = "bottom" }: { contactId: string
   const add = useAddContactNote(contactId)
   const del = useDeleteContactNote(contactId)
   const [body, setBody] = useState("")
+  const [writing, setWriting] = useState(false)
   const items = notes.data?.pages.flatMap((p) => p.items) ?? []
   const text = body.trim()
+  const open = writing || !!text
   const submit = () => text && !add.isPending && add.mutate(text, { onSuccess: () => setBody("") })
   const id = `contact-note-${contactId}`
 
@@ -96,7 +93,7 @@ export function ContactNotes({ contactId, form = "bottom" }: { contactId: string
         submit()
       }}
     >
-      <Label htmlFor={id} className="text-small font-normal text-faint">
+      <Label htmlFor={id} className="sr-only">
         <Trans>Note about this contact</Trans>
       </Label>
       <Textarea
@@ -110,16 +107,20 @@ export function ContactNotes({ contactId, form = "bottom" }: { contactId: string
           }
         }}
         maxLength={10000}
-        rows={2}
+        rows={1}
+        onFocus={() => setWriting(true)}
+        onBlur={() => setWriting(false)}
+        className={open ? undefined : "min-h-9 py-1.5"}
         placeholder={t`Something the team should know…`}
         data-testid="contact-note-input"
       />
       <ErrorLine error={add.error} />
-      <span className="flex items-center justify-between gap-2">
+      <span className={cn("flex items-center justify-between gap-2", !open && "hidden")}>
         <span className="text-caption text-faint">{mod} ↵</span>
         <Button
           type="submit"
-          className="h-8 rounded-lg bg-foreground px-3.5 font-semibold text-background hover:bg-foreground/90"
+          variant="line"
+          size="bar-tall"
           disabled={!text || add.isPending}
           data-testid="contact-note-add"
         >

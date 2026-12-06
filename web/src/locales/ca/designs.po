@@ -1155,10 +1155,6 @@ msgstr "Selecciona un bloc per canviar-lo. Els ajustos del disseny s'apliquen a 
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Selecciona un bloc per canviar-lo. Aquests ajustos s'apliquen a tot el correu."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Selecciona-ho tot"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Enviat com a prova"

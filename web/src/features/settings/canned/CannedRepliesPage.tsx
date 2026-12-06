@@ -1,19 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { PencilIcon, PlusIcon, QuoteIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
+import { PencilIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { useAuthorText } from "@/components/common/authorText"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { CannedReplyForm } from "@/features/settings/canned/CannedReplyForm"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/automation/queries"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { SettingsList } from "@/components/common/SettingsGroup"
 import { api, unwrap, type CannedReply } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -71,18 +70,12 @@ export function CannedRepliesPage() {
     name: r.title,
     onToggle: (range) => selection.toggle(r.id, range),
   })
-  const add = canManage && (
-    <Button size="bar" variant="ink" onClick={() => setEditing("new")} disabled={!!editing} data-testid="canned-new">
-      <PlusIcon />
-      <Trans>New saved reply</Trans>
-    </Button>
-  )
+  const add: PrimaryAction | undefined =
+    canManage && !editing
+      ? { label: t`New saved reply`, onClick: () => setEditing("new"), testId: "canned-new" }
+      : undefined
   return (
-    <>
-      <GeneralHeader current="canned-replies" plain />
-      <Intro action={add}>
-        <Trans>Type / and the shortcut in the composer to insert one.</Trans>
-      </Intro>
+    <SettingsPage part="canned-replies" width="list" primary={add}>
       {editing && (
         <CannedReplyForm
           key={editing === "new" ? "new" : editing.id}
@@ -95,15 +88,11 @@ export function CannedRepliesPage() {
           <ListSkeleton rows={3} />
         </SettingsList>
       ) : rows.length === 0 ? (
-        <EmptyView
-          icon={<QuoteIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No saved replies yet</Trans>}
-          text={<Trans>Save the answers you write often, then insert them in the composer with a shortcut.</Trans>}
-          testId="canned-empty"
-        />
+        <SettingsEmpty action={add} testId="canned-empty">
+          <Trans>Save the answers you write often, then insert them in the composer with a shortcut.</Trans>
+        </SettingsEmpty>
       ) : (
         <>
-          {canManage && <SelectAllRow selection={selection} total={rows.length} />}
           <SettingsList label={t`Saved replies`} testId="canned-list">
             {rows.map((r) => (
               <ListRow
@@ -167,6 +156,6 @@ export function CannedRepliesPage() {
         />
       )}
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

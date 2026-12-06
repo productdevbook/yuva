@@ -9,18 +9,16 @@ import { EmptyView } from "@/components/common/EmptyView"
 import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import { ProductScopeCrumb, useProductScope } from "@/components/common/ProductFilter"
-import { BROADCAST_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { formatRelative, formatShort, useEnumText } from "@/components/common/text"
-import { FilterButton, FilterChips, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { InlineSearch } from "@/components/shell/InlineSearch"
-import { PageHeader } from "@/components/shell/PageHeader"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { broadcastLink, isActive, useBroadcastAction, useBroadcasts } from "@/features/broadcasts/broadcastQueries"
+import { isActive, useBroadcastAction, useBroadcasts } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import { BroadcastBulkBar, deletable } from "@/features/broadcasts/BroadcastBulk"
 import { broadcastWhen } from "@/features/broadcasts/BroadcastList"
 import {
@@ -49,9 +47,11 @@ import {
 import { NewBroadcastForm } from "@/features/broadcasts/NewBroadcastForm"
 import { useLists } from "@/features/broadcasts/queries"
 import { useListCursor } from "@/features/inbox/listCursor"
+import { useAddress } from "@/hooks/use-address"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import type { Broadcast, BroadcastState, MailingList } from "@/lib/api"
+import { useProductInbox } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -184,7 +184,8 @@ export function BroadcastsOverview() {
   const text = useEnumText()
   const names = useViewNames()
   const counts = useBroadcastCounts()
-  const { chosen, inboxId, params, set } = useProductScope()
+  const inboxId = useProductInbox()
+  const { params, set } = useAddress()
   const view = viewOfParams(params)
   const q = params.get("q") ?? ""
   const state = (params.get("state") ?? "") as BroadcastState | ""
@@ -192,7 +193,6 @@ export function BroadcastsOverview() {
   const lists = useLists(inboxId, false)
   const archived = useLists(inboxId, true)
   const [creating, setCreating] = useState(false)
-  const [filterOpen, setFilterOpen] = useState(false)
   const [closed, toggleGroup] = useClosedGroups()
   const items = useMemo(() => broadcasts.data?.pages.flatMap((p) => p.items) ?? [], [broadcasts.data])
   const byId = new Map(
@@ -217,8 +217,6 @@ export function BroadcastsOverview() {
   )
   const selecting = selection.selecting || selection.count > 0
   const sending = view === "all" || view === "sent" ? items.find(isActive) : undefined
-  const latest = [...items].sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0]
-  const senderInbox = inboxId || latest?.inbox_id
   const listRef = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const open = (id: string) => {
@@ -266,12 +264,8 @@ export function BroadcastsOverview() {
     },
     !creating
   )
-  const anyFilter = !!(q || chosen || state)
-  const clearFilters = () => {
-    set("q", "")
-    set("inbox", "")
-    set("state", "")
-  }
+  const anyFilter = !!(q || state)
+  const clearFilters = () => set({ q: "", state: "" })
   const check = (b: Broadcast): RowCheck | undefined =>
     canManage
       ? {
@@ -283,7 +277,7 @@ export function BroadcastsOverview() {
         }
       : undefined
   const active: ActiveFilter[] = state
-    ? [{ key: "state", label: t`Status`, value: text.broadcastState[state], onRemove: () => set("state", "") }]
+    ? [{ key: "state", label: t`Status`, value: text.broadcastState[state], onRemove: () => set({ state: "" }) }]
     : []
   const tabs = VIEWS.map((v) => ({
     key: v,
@@ -292,58 +286,20 @@ export function BroadcastsOverview() {
     count: counts[v],
     testId: `broadcasts-filter-${v}`,
   }))
+  const blank = !!broadcasts.data && items.length === 0
+  const create =
+    mayCreate && !creating
+      ? { label: t`New broadcast`, onClick: () => setCreating(true), testId: "broadcasts-home-new" }
+      : undefined
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="broadcasts-home">
-      <PageHeader
-        title={t`Broadcasts`}
-        filter={
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={active.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="broadcasts-filters">
-              <FilterField label={<Trans>Status</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={state}
-                    onChange={(e) => set("state", e.target.value)}
-                    className="w-36"
-                    data-testid="broadcasts-state"
-                  >
-                    <NativeSelectOption value="">{t`Any status`}</NativeSelectOption>
-                    {(state && !states.includes(state) ? [...states, state] : states).map((s) => (
-                      <NativeSelectOption key={s} value={s}>
-                        {text.broadcastState[s]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
-        }
-        primary={
-          mayCreate
-            ? {
-                label: t`New broadcast`,
-                onClick: () => setCreating(true),
-                testId: "broadcasts-home-new",
-              }
-            : undefined
-        }
-        testId="broadcasts-head"
-      />
-      <ViewTabs tabs={tabs} current={view} label={t`Broadcasts`}>
-        <ProductScopeCrumb value={chosen} onChange={(id) => set("inbox", id)} look="chip" />
+    <PlaceFrame
+      title={t`Broadcasts`}
+      primary={blank ? undefined : create}
+      states={{ label: t`Broadcasts`, items: tabs, current: view }}
+      search={
         <InlineSearch
           value={q}
-          onChange={(v) => set("q", v)}
+          onChange={(v) => set({ q: v })}
           inputRef={search}
           placeholder={t`Search name or subject…`}
           label={t`Search broadcasts`}
@@ -358,128 +314,147 @@ export function BroadcastsOverview() {
           }}
           testId="broadcasts-search"
         />
-      </ViewTabs>
-      <FilterChips filters={active} onClear={clearFilters} />
-      <div ref={listRef} className="pb-page flex min-h-0 flex-1 flex-col overflow-y-auto" data-testid="list">
-        <div className="flex flex-col gap-3 px-4 pt-3 empty:hidden phone:px-3">
-          {creating && (
-            <NewBroadcastForm
-              inboxId={inboxId}
-              onClose={() => setCreating(false)}
-              onCreated={(b) => {
-                setCreating(false)
-                navigate(broadcastLink(b.id))
-              }}
-            />
+      }
+      filter={
+        <FilterField label={<Trans>Status</Trans>}>
+          {(id) => (
+            <NativeSelect
+              id={id}
+              size="sm"
+              value={state}
+              onChange={(e) => set({ state: e.target.value })}
+              className="w-48"
+              data-testid="broadcasts-state"
+            >
+              <NativeSelectOption value="">{t`Any status`}</NativeSelectOption>
+              {(state && !states.includes(state) ? [...states, state] : states).map((s) => (
+                <NativeSelectOption key={s} value={s}>
+                  {text.broadcastState[s]}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
           )}
-          <StatusNotice />
-          {sending && <SendingNow b={sending} />}
-        </div>
-        {senderInbox && <SenderLine inboxId={senderInbox} channelId={inboxId ? undefined : latest?.channel_id} />}
-        {canManage && matching.length > 0 && (
-          <SelectAllRow selection={selection} total={rows.filter(deletable).length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
+        </FilterField>
+      }
+      chips={active}
+      onClearChips={clearFilters}
+      scrollRef={listRef}
+      footer={canManage && <BroadcastBulkBar items={rows} selection={selection} />}
+      testId="broadcasts-home"
+      headTestId="broadcasts-head"
+    >
+      <div className="flex flex-col gap-3 px-4 pt-3 empty:hidden phone:px-3">
+        {creating && (
+          <NewBroadcastForm
+            inboxId={inboxId}
+            onClose={() => setCreating(false)}
+            onCreated={(b) => {
+              setCreating(false)
+              navigate(broadcastLink(b.id))
+            }}
+          />
         )}
-        <ul
-          className="m-0 flex list-none flex-col p-0"
-          aria-label={names[view]}
-          aria-busy={broadcasts.isPending}
-          data-testid="broadcasts-table"
-        >
-          {broadcasts.isPending ? (
-            <ListSkeleton />
-          ) : (
-            groups.map((g) => (
-              <li key={g.key} className="flex flex-col" data-testid="list-group">
-                {grouped && (
-                  <GroupHeader
-                    name={text.broadcastState[g.key]}
-                    count={g.rows.length}
-                    icon={<StateDot state={g.key} />}
-                    open={!closed.has(g.key)}
-                    onToggle={() => toggleGroup(g.key)}
-                    testId={`group-${g.key}`}
-                  />
-                )}
-                {!(grouped && closed.has(g.key)) && (
-                  <ul className="m-0 flex list-none flex-col p-0">
-                    {g.rows.map((b) => (
-                      <Row
-                        key={b.id}
-                        b={b}
-                        lists={byId}
-                        cursor={b.id === cursorId}
-                        check={check(b)}
-                        onOpen={() => rememberList(view, listRef.current?.scrollTop ?? 0)}
-                      />
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          )}
-        </ul>
-        {!broadcasts.isPending &&
-          (broadcasts.error && items.length === 0 ? (
+        <StatusNotice />
+        {sending && <SendingNow b={sending} />}
+      </div>
+      {inboxId && <SenderLine inboxId={inboxId} />}
+      <ul
+        className="m-0 flex list-none flex-col p-0"
+        aria-label={names[view]}
+        aria-busy={broadcasts.isPending}
+        data-testid="broadcasts-table"
+      >
+        {broadcasts.isPending ? (
+          <ListSkeleton />
+        ) : (
+          groups.map((g) => (
+            <li key={g.key} className="flex flex-col" data-testid="list-group">
+              {grouped && (
+                <GroupHeader
+                  name={text.broadcastState[g.key]}
+                  count={g.rows.length}
+                  icon={<StateDot state={g.key} />}
+                  open={!closed.has(g.key)}
+                  onToggle={() => toggleGroup(g.key)}
+                  testId={`group-${g.key}`}
+                />
+              )}
+              {!(grouped && closed.has(g.key)) && (
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {g.rows.map((b) => (
+                    <Row
+                      key={b.id}
+                      b={b}
+                      lists={byId}
+                      cursor={b.id === cursorId}
+                      check={check(b)}
+                      onOpen={() => rememberList(view, listRef.current?.scrollTop ?? 0)}
+                    />
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        )}
+      </ul>
+      {!broadcasts.isPending &&
+        (broadcasts.error && items.length === 0 ? (
+          <EmptyView
+            title={<ErrorLine error={broadcasts.error} />}
+            action={
+              <Button variant="line" size="bar" onClick={() => void broadcasts.refetch()}>
+                <Trans>Try again</Trans>
+              </Button>
+            }
+          />
+        ) : items.length === 0 ? (
+          <EmptyView
+            look="hero"
+            icon={<MegaphoneIcon aria-hidden className="size-6.5 text-faint" />}
+            testId="broadcasts-home-empty"
+            title={<Trans>No broadcasts yet</Trans>}
+            primary={create}
+          />
+        ) : (
+          matching.length === 0 && (
             <EmptyView
-              title={<ErrorLine error={broadcasts.error} />}
+              testId="broadcasts-tab-empty"
+              title={
+                needle ? (
+                  <Trans>No broadcast matches “{q}”.</Trans>
+                ) : view === "sent" ? (
+                  <Trans>No broadcasts have gone out yet.</Trans>
+                ) : view === "scheduled" ? (
+                  <Trans>No broadcast is scheduled.</Trans>
+                ) : view === "drafts" ? (
+                  <Trans>No drafts.</Trans>
+                ) : (
+                  <Trans>Nothing here.</Trans>
+                )
+              }
               action={
-                <Button variant="line" size="bar" onClick={() => void broadcasts.refetch()}>
-                  <Trans>Try again</Trans>
-                </Button>
+                anyFilter && (
+                  <Button variant="line" size="bar" onClick={clearFilters} data-testid="broadcasts-clear">
+                    <Trans>Clear filters</Trans>
+                  </Button>
+                )
               }
             />
-          ) : items.length === 0 ? (
-            <EmptyView
-              look="hero"
-              icon={<MegaphoneIcon aria-hidden className="size-6.5 text-faint" />}
-              testId="broadcasts-home-empty"
-              title={<Trans>No broadcasts yet</Trans>}
-              text={<Trans>E-mails to the people who signed up</Trans>}
-            />
-          ) : (
-            matching.length === 0 && (
-              <EmptyView
-                testId="broadcasts-tab-empty"
-                title={
-                  needle ? (
-                    <Trans>No broadcast matches “{q}”.</Trans>
-                  ) : view === "sent" ? (
-                    <Trans>No broadcasts have gone out yet.</Trans>
-                  ) : view === "scheduled" ? (
-                    <Trans>No broadcast is scheduled.</Trans>
-                  ) : view === "drafts" ? (
-                    <Trans>No drafts.</Trans>
-                  ) : (
-                    <Trans>Nothing here.</Trans>
-                  )
-                }
-                action={
-                  anyFilter && (
-                    <Button variant="line" size="bar" onClick={clearFilters} data-testid="broadcasts-clear">
-                      <Trans>Clear filters</Trans>
-                    </Button>
-                  )
-                }
-              />
-            )
-          ))}
-        <ErrorLine error={broadcasts.data ? broadcasts.error : null} className="px-4 py-2" />
-        {broadcasts.hasNextPage && (
-          <div className="px-4 py-3">
-            <Button
-              variant="line"
-              size="bar"
-              onClick={() => void broadcasts.fetchNextPage()}
-              disabled={broadcasts.isFetchingNextPage}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
-      {canManage && <BroadcastBulkBar items={rows} selection={selection} />}
-    </div>
+          )
+        ))}
+      <ErrorLine error={broadcasts.data ? broadcasts.error : null} className="px-4 py-2" />
+      {broadcasts.hasNextPage && (
+        <div className="px-4 py-3">
+          <Button
+            variant="line"
+            size="bar"
+            onClick={() => void broadcasts.fetchNextPage()}
+            disabled={broadcasts.isFetchingNextPage}
+          >
+            <Trans>Load more</Trans>
+          </Button>
+        </div>
+      )}
+    </PlaceFrame>
   )
 }

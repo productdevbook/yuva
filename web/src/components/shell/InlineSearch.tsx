@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon, XIcon } from "lucide-react"
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { cn } from "@/lib/utils"
 
 export function InlineSearch({
   value,
@@ -33,20 +32,14 @@ export function InlineSearch({
   const { t } = useLingui()
   const own = useRef<HTMLInputElement>(null)
   const input = inputRef ?? own
-  const [focused, setFocused] = useState(false)
-  const open = focused || value !== ""
   const label = placeholder ?? t`Search`
   return (
     <InputGroup
-      className={cn(
-        "h-7 w-7 rounded-md border-transparent bg-transparent shadow-none dark:bg-transparent transition-all duration-120 phone:h-8 phone:w-8",
-        open && "w-48 border-input bg-background phone:w-40"
-      )}
-      onClick={() => input.current?.focus()}
+      className="h-7 w-64 min-w-0 rounded-md shadow-none phone:h-8 phone:w-auto phone:flex-1"
       data-testid="inline-search"
     >
-      <InputGroupAddon className="ps-1.5">
-        <SearchIcon aria-hidden className="size-4 text-muted-foreground" />
+      <InputGroupAddon className="ps-2">
+        <SearchIcon aria-hidden className="size-4 text-faint" />
       </InputGroupAddon>
       <InputGroupInput
         ref={input}
@@ -54,14 +47,6 @@ export function InlineSearch({
         {...inputProps}
         value={value}
         onChange={(e) => onChange(e.target.value, e)}
-        onFocus={(e) => {
-          setFocused(true)
-          inputProps?.onFocus?.(e)
-        }}
-        onBlur={(e) => {
-          setFocused(false)
-          inputProps?.onBlur?.(e)
-        }}
         onKeyDown={(e) => {
           onKeyDown?.(e)
           if (e.defaultPrevented) return
@@ -70,15 +55,15 @@ export function InlineSearch({
             input.current?.blur()
           }
         }}
-        placeholder={open ? label : undefined}
+        placeholder={label}
         name={name}
         aria-label={ariaLabel ?? label}
-        className={cn("h-full text-small", !open && "w-0 px-0")}
+        className="h-full text-small"
         data-testid={testId}
       />
-      {(value !== "" || (open && end)) && (
+      {(value !== "" || end) && (
         <InputGroupAddon align="inline-end" className="pe-0.5" onMouseDown={(e) => e.preventDefault()}>
-          {open && end}
+          {end}
           {value !== "" && (
             <InputGroupButton size="icon-xs" onClick={() => onChange("")} aria-label={t`Clear`}>
               <XIcon aria-hidden />

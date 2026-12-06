@@ -81,9 +81,10 @@ export function useTrashTools() {
   return { deleteForever, emptyTrash, dialogs, pending: del.isPending || empty.isPending }
 }
 
-export function TrashStrip({ onEmpty, busy }: { onEmpty: (count: number) => void; busy: boolean }) {
+export function TrashStrip() {
+  const { emptyTrash, dialogs, pending } = useTrashTools()
   const count = useCounts().data?.trash ?? 0
-  if (count === 0) return null
+  if (count === 0) return <>{dialogs}</>
   return (
     <div
       role="status"
@@ -98,12 +99,13 @@ export function TrashStrip({ onEmpty, busy }: { onEmpty: (count: number) => void
         variant="line-bad"
         size="bar"
         className="ms-auto"
-        onClick={() => onEmpty(count)}
-        disabled={busy}
+        onClick={() => emptyTrash(count)}
+        disabled={pending}
         data-testid="empty-trash"
       >
         <Trans>Empty the Trash</Trans>
       </Button>
+      {dialogs}
     </div>
   )
 }

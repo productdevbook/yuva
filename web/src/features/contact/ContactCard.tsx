@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "react-router"
 
 import { formatRelative, formatShort, useEnumText } from "@/components/common/text"
-import { PropertyBody, PropertyHead, PropertyItem, PropertyRow } from "@/components/common/PropertiesPanel"
+import { PropertyRow } from "@/components/common/PropertiesPanel"
 import { languageName } from "@/features/contact/ContactDetails"
 import { useContactPresence } from "@/features/contact/queries"
 import { useContactEntries } from "@/features/contact/entries"
@@ -10,25 +10,6 @@ import { ProductTag } from "@/components/common/ProductTag"
 import type { Contact, ConversationListItem } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { useChannelMap, useInboxes } from "@/lib/workspace"
-
-export function CardSection({
-  title,
-  children,
-  className,
-  testId,
-}: {
-  title: React.ReactNode
-  children: React.ReactNode
-  className?: string
-  testId?: string
-}) {
-  return (
-    <section className={className} data-testid={testId}>
-      <PropertyHead title={title} />
-      <PropertyBody>{children}</PropertyBody>
-    </section>
-  )
-}
 
 export function Seen({ contactId }: { contactId: string }) {
   const { i18n } = useLingui()
@@ -87,19 +68,13 @@ export function DetailRows({ contact }: { contact: Contact }) {
   )
 }
 
-export function statusDot(c: ConversationListItem) {
-  return c.status === "closed" ? "bg-faint" : c.status === "snoozed" ? "bg-warning" : "bg-brand"
-}
-
 export function BeforeRows({
   items,
   currentId,
-  dots,
   limit,
 }: {
   items: ConversationListItem[]
   currentId?: string
-  dots?: boolean
   limit?: number
 }) {
   const { t, i18n } = useLingui()
@@ -109,27 +84,11 @@ export function BeforeRows({
   const rows = items.filter((c) => c.id !== currentId).slice(0, limit)
   if (rows.length === 0) {
     return (
-      <p className={cn("text-faint", dots && "px-3.5 py-2.5 text-small")}>
+      <p className="text-faint">
         {currentId ? <Trans>No other conversations.</Trans> : <Trans>No conversations yet.</Trans>}
       </p>
     )
   }
-  if (dots)
-    return (
-      <div data-testid="contact-conversations">
-        {rows.map((c) => (
-          <PropertyItem
-            key={c.id}
-            to={c.kind === "feedback" ? `/feedback/${c.id}` : `/conversations/${c.id}`}
-            lead={<span aria-hidden className={cn("size-1.75 rounded-full", statusDot(c))} />}
-            trail={formatShort(c.last_activity_at, i18n.locale)}
-            testId="contact-conversation"
-          >
-            {c.subject || c.last_message?.text || t`No subject`}
-          </PropertyItem>
-        ))}
-      </div>
-    )
   return (
     <ul className="flex flex-col gap-3" data-testid="contact-conversations">
       {rows.map((c) => {
@@ -140,7 +99,7 @@ export function BeforeRows({
         return (
           <li key={c.id}>
             <Link
-              to={c.kind === "feedback" ? `/feedback/${c.id}` : `/conversations/${c.id}`}
+              to={`/inbox/${c.id}`}
               className="group flex gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="contact-conversation"
             >

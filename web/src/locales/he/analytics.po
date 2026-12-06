@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "כל היעדים"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "כל האתרים והאפליקציות"
 
@@ -329,11 +328,6 @@ msgstr "בעלים או מנהל יכולים לקשר אחת בהגדרות ה�
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "בעלים או מנהל יכולים להפעיל את המזהה הקבוע בתכונות ההסכמה."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "אנליטיקה"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "דפים שמתאימים לתבנית נספרים תחת נתיב אח
 msgid "Pages viewed."
 msgstr "דפים שנצפו."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "דפים, מקורות, מקומות ומכשירים, בלי עוגיות, בלי לשמור כתובות IP ובלי באנר הסכמה במקום שהחוק מתיר."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "צפיות בדפים"
@@ -2754,6 +2744,7 @@ msgstr "הצפיות עלו ל-{now} בשעתיים, לעומת {usual} בדרך
 msgid "Visit duration"
 msgstr "משך ביקור"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

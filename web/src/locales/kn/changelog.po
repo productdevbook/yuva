@@ -469,10 +469,6 @@ msgstr "ನಮೂದುಗಳನ್ನು ಹುಡುಕಿ"
 msgid "Search entries…"
 msgstr "ನಮೂದುಗಳನ್ನು ಹುಡುಕಿ…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "ಇದರ ಮೂಲಕ ಕಳುಹಿಸಿ"
@@ -534,10 +530,6 @@ msgstr "ಚಂದಾದಾರರು: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "{inboxName} ಗ್ರಾಹಕರಿಗೆ ಏನು ಹೊಸದು, ಏನು ಸುಧಾರಿಸಿದೆ ಮತ್ತು ಏನು ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ತಿಳಿಸಿ. ನೀವು ಪ್ರಕಟಿಸುವವರೆಗೆ ಇದು ಪ್ರಕಟವಾಗದೆ ಉಳಿಯುತ್ತದೆ."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "ಸಾರ್ವಜನಿಕ ಪುಟದಲ್ಲಿ, ಚಾಟ್ ವಿಜೆಟ್‌ನಲ್ಲಿ ಮತ್ತು ಇಮೇಲ್ ಮೂಲಕ ಏನು ಹೊಸದು, ಸುಧಾರಿತ ಮತ್ತು ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ನಿಮ್ಮ ಗ್ರಾಹಕರಿಗೆ ತಿಳಿಸಿ."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

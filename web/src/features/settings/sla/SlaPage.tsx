@@ -9,22 +9,14 @@ import {
 } from "@dnd-kit/core"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  GripVerticalIcon,
-  PencilIcon,
-  PlusIcon,
-  TimerIcon,
-  Trash2Icon,
-} from "lucide-react"
+import { ChevronDownIcon, ChevronUpIcon, GripVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { ErrorLine, useConfirm } from "@/components/common"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { Lede, SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { Row, Rows } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
@@ -167,6 +159,7 @@ function PolicyRow({
 }
 
 function SlaContent() {
+  const { t } = useLingui()
   const query = useSlaPolicies()
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
@@ -192,7 +185,10 @@ function SlaContent() {
     },
     onSettled: refresh,
   })
-  const full = policies.length >= LIMIT
+  const add: PrimaryAction | undefined =
+    editing || policies.length >= LIMIT
+      ? undefined
+      : { label: t`New policy`, onClick: () => setEditing("new"), testId: "sla-new" }
 
   const place = (from: number, to: number) => {
     if (to < 0 || to >= policies.length || from === to) return
@@ -209,33 +205,23 @@ function SlaContent() {
   }
 
   return (
-    <>
-      <GeneralHeader current="sla" plain />
-      <Intro
-        action={
-          <span className="flex items-center gap-3">
-            <span className="text-small text-faint tabular-nums" data-testid="sla-count">
-              {policies.length}/{LIMIT}
-            </span>
-            <Button
-              size="bar"
-              variant="ink"
-              disabled={full || !!editing}
-              onClick={() => setEditing("new")}
-              data-testid="sla-new"
-            >
-              <PlusIcon />
-              <Trans>New policy</Trans>
-            </Button>
-          </span>
-        }
-      >
+    <SettingsPage
+      part="sla"
+      width="list"
+      primary={add}
+      actions={
+        <span className="text-small text-faint tabular-nums" data-testid="sla-count">
+          {policies.length}/{LIMIT}
+        </span>
+      }
+    >
+      <Lede>
         <Trans>
           Reply and resolution targets for the conversations a policy matches. The first enabled policy that matches a
           conversation applies, so keep the most specific ones on top. Targets count in the business hours of each
           inbox.
         </Trans>
-      </Intro>
+      </Lede>
       {editing && (
         <PolicyForm
           key={editing === "new" ? "new" : editing.id}
@@ -246,12 +232,9 @@ function SlaContent() {
       <ErrorLine error={query.error} />
       {policies.length === 0 ? (
         <>
-          <EmptyView
-            icon={<TimerIcon aria-hidden className="size-6 text-faint" />}
-            title={<Trans>No policies yet</Trans>}
-            text={<Trans>A policy sets how fast the team replies to and resolves the conversations it matches.</Trans>}
-            testId="sla-empty"
-          />
+          <SettingsEmpty action={add} testId="sla-empty">
+            <Trans>A policy sets how fast the team replies to and resolves the conversations it matches.</Trans>
+          </SettingsEmpty>
           <ErrorLine error={remove.error ?? reorder.error} />
         </>
       ) : (
@@ -289,7 +272,7 @@ function SlaContent() {
         </SettingsGroup>
       )}
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }
 

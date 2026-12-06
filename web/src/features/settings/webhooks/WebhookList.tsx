@@ -1,15 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { PauseIcon, Trash2Icon, WebhookIcon } from "lucide-react"
+import { PauseIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyRow, EmptyView } from "@/components/common/EmptyView"
+import { EmptyRow } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
+import { SettingsEmpty } from "@/features/settings/SettingsPage"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { formatRelative } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { SettingsList } from "@/components/common/SettingsGroup"
@@ -69,7 +71,7 @@ function LastDelivery({ e }: { e: WebhookEndpoint }) {
   )
 }
 
-export function WebhookTable() {
+export function WebhookTable({ add }: { add?: PrimaryAction }) {
   const { t } = useLingui()
   const qc = useQueryClient()
   const { workspaceId: ws, canManage } = useSession()
@@ -86,15 +88,11 @@ export function WebhookTable() {
           <ListSkeleton rows={3} />
         </SettingsList>
       ) : rows.length === 0 ? (
-        <EmptyView
-          icon={<WebhookIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No endpoints yet</Trans>}
-          text={<Trans>Add an address on your server and pick the events Yuva should tell it about.</Trans>}
-          testId="webhooks-empty"
-        />
+        <SettingsEmpty action={add} testId="webhooks-empty">
+          <Trans>Add an address on your server and pick the events Yuva should tell it about.</Trans>
+        </SettingsEmpty>
       ) : (
         <section aria-label={t`Webhooks`} className="flex flex-col">
-          <SelectAllRow selection={selection} total={rows.length} />
           <SettingsList>
             {rows.map((e) => {
               const inbox = e.inbox_id ? inboxes.find((i) => i.id === e.inbox_id) : undefined
@@ -121,7 +119,7 @@ export function WebhookTable() {
                   }
                   labels={
                     inbox ? (
-                      <ProductTag name={inbox.name} color={inbox.branding.color} />
+                      <ProductTag name={inbox.name} color={productColor(inbox)} />
                     ) : (
                       <span className="text-caption text-muted-foreground">
                         <Trans>All products</Trans>

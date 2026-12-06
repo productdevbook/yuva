@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} إعدادات"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "ليس لدى {inboxName} قناة دردشة ويب. أضف واحدة أولًا لأن اللوحة العامة تضمّنها."
@@ -86,10 +91,6 @@ msgstr "اللوحة"
 msgid "Board deleted"
 msgstr "تم حذف اللوحة"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "إعدادات اللوحة"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "يحصي مشاهدات صفحات اللوحة العامة دون ملفات تعريف الارتباط."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "إنشاء لوحة"
 
@@ -157,10 +159,6 @@ msgstr "إخفاء"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "تم"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "كل اللوحات"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "الإعدادات"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "تم الإطلاق. الملاحظات المفتوحة المرتبطة بها: {open}. الرد جاهز للإرسال."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "أرِ عملاءك ما تبنيه، واربط الملاحظات الواردة خلف كل فكرة. أنشئ لوحة لـ {missingName} لفرز الأفكار في مراحل."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

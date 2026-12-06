@@ -42,39 +42,34 @@ export function channelAction(ch: Channel): { tab: ChannelTab; label: React.Reac
   return { tab: "install", label: <Trans>Install</Trans> }
 }
 
+const TONES: Record<ChannelStateName, "success" | "warning" | "danger"> = {
+  ok: "success",
+  receive: "warning",
+  unproven: "warning",
+  taken: "danger",
+  paused: "danger",
+  identity_missing: "warning",
+  error: "danger",
+}
+
+export function ChannelStateText({ ch }: { ch: Channel }) {
+  const state = channelState(ch)
+  if (state === "ok") return <Trans>Live</Trans>
+  if (state === "receive") return <Trans>Receives only</Trans>
+  if (state === "unproven") return <Trans>Address not verified</Trans>
+  if (state === "taken") return <Trans>Address lost</Trans>
+  if (state === "paused") return <Trans>Paused</Trans>
+  if (state === "identity_missing") return <Trans>Check DNS</Trans>
+  return <Trans>Sending error</Trans>
+}
+
 export function ChannelPill({ ch }: { ch: Channel }) {
   const state = channelState(ch)
   return (
     <span data-testid="channel-status" data-state={state}>
-      {state === "ok" ? (
-        <Pill tone="success">
-          <Trans>Live</Trans>
-        </Pill>
-      ) : state === "receive" ? (
-        <Pill tone="warning">
-          <Trans>Receives only</Trans>
-        </Pill>
-      ) : state === "unproven" ? (
-        <Pill tone="warning">
-          <Trans>Unproven address</Trans>
-        </Pill>
-      ) : state === "taken" ? (
-        <Pill tone="danger">
-          <Trans>Address lost</Trans>
-        </Pill>
-      ) : state === "paused" ? (
-        <Pill tone="danger">
-          <Trans>Paused</Trans>
-        </Pill>
-      ) : state === "identity_missing" ? (
-        <Pill tone="warning">
-          <Trans>Check DNS</Trans>
-        </Pill>
-      ) : (
-        <Pill tone="danger">
-          <Trans>Sending error</Trans>
-        </Pill>
-      )}
+      <Pill tone={TONES[state]}>
+        <ChannelStateText ch={ch} />
+      </Pill>
     </span>
   )
 }

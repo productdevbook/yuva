@@ -139,10 +139,6 @@ msgstr "অ্যানালিটিক্স প্রপার্টি"
 msgid "Another help center already uses this address, now or before."
 msgstr "অন্য একটি সহায়তা কেন্দ্র এই ঠিকানা এখন বা আগে ব্যবহার করে।"
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "সাধারণ প্রশ্নের উত্তর একবার, লিখিতভাবে দিন। প্রতিটি পণ্যের নিজস্ব হেল্প সেন্টার থাকে, যাতে আছে নিবন্ধ, সংগ্রহ এবং মানুষ কী খোঁজে তার রিপোর্ট। পেজগুলো Yuva হোস্ট করে, তাই আপনার সাইটে কিছু ইনস্টল করতে হয় না।"
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "নিবন্ধ"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "নিবন্ধ দেখার সংখ্যা"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "নিবন্ধ"
 
@@ -277,6 +274,10 @@ msgstr "কোড ব্লক"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "সংগ্রহ"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "সংগ্রহ"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "নিবন্ধ সাজান যাতে দর্শকেরা
 msgid "Heading"
 msgstr "শিরোনাম"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "সহায়তা কেন্দ্র"
@@ -624,10 +626,6 @@ msgstr "নতুন নিবন্ধ"
 msgid "New collection"
 msgstr "নতুন সংগ্রহ"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product}-এর জন্য নতুন সহায়তা কেন্দ্র"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "এই সময়ে কোনো নিবন্ধ “না” পায়নি।"
@@ -662,10 +660,9 @@ msgstr "কোনো খসড়া নেই।"
 msgid "No earlier versions yet."
 msgstr "এখনও আগের কোনো সংস্করণ নেই।"
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0}-এর জন্য এখনও কোনো হেল্প সেন্টার নেই"
+msgid "No help center yet"
+msgstr "এখনও কোনো সহায়তা কেন্দ্র নেই"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "নিবন্ধ খুঁজুন…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "সার্চের ফাঁক"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "শিরোনামে খুঁজুন"
 
@@ -906,10 +907,6 @@ msgstr "অনুসন্ধান"
 msgid "Searches with no result"
 msgstr "ফলাফল ছাড়া অনুসন্ধান"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "সব নির্বাচন করুন"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "পাঠানো হয়েছে"
@@ -918,6 +915,7 @@ msgstr "পাঠানো হয়েছে"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "সেটিংস"

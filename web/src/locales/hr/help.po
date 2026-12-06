@@ -139,10 +139,6 @@ msgstr "Analitičko svojstvo"
 msgid "Another help center already uses this address, now or before."
 msgstr "Ovu adresu već koristi drugi centar za pomoć, sada ili prije."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Na česta pitanja odgovorite jednom, pisanim putem. Svaki proizvod ima vlastiti centar za pomoć s člancima, zbirkama i izvješćem o tome što ljudi traže. Stranice hostira Yuva, na vašu stranicu ne treba ništa instalirati."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Članak"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Pregledi članaka"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Članci"
 
@@ -278,6 +275,10 @@ msgstr "Blok koda"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Zbirka"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Zbirke"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Grupirajte članke kako bi ih posjetitelji mogli pregledavati. Zbirka mo
 msgid "Heading"
 msgstr "Naslov"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Centar za pomoć"
@@ -624,10 +626,6 @@ msgstr "Novi članak"
 msgid "New collection"
 msgstr "Nova zbirka"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Novi centar za pomoć za {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Nijedan članak u ovom razdoblju nije dobio „ne”."
@@ -662,10 +660,9 @@ msgstr "Nema skica."
 msgid "No earlier versions yet."
 msgstr "Još nema ranijih verzija."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Za {0} još nema centra za pomoć"
+msgid "No help center yet"
+msgstr "Još nema centra za pomoć"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Pretraži članke…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Praznine u pretraživanju"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Traži u naslovima"
 
@@ -906,10 +907,6 @@ msgstr "Pretraživanja"
 msgid "Searches with no result"
 msgstr "Pretraživanja bez rezultata"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Odaberi sve"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Poslano"
@@ -918,6 +915,7 @@ msgstr "Poslano"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Postavke"

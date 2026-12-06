@@ -139,10 +139,6 @@ msgstr "అనలిటిక్స్ ప్రాపర్టీ"
 msgid "Another help center already uses this address, now or before."
 msgstr "ఈ చిరునామాను మరో సహాయ కేంద్రం ఇప్పుడు లేదా ఇంతకుముందు ఉపయోగిస్తోంది."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "సాధారణ ప్రశ్నలకు ఒక్కసారి, రాతపూర్వకంగా సమాధానం ఇవ్వండి. ప్రతి ఉత్పత్తికి వ్యాసాలు, సేకరణలు, ప్రజలు ఏమి వెతుకుతున్నారనే నివేదికతో సొంత సహాయ కేంద్రం ఉంటుంది. పేజీలను Yuva హోస్ట్ చేస్తుంది, కాబట్టి మీ సైట్‌లో ఏమీ ఇన్‌స్టాల్ చేయాల్సిన అవసరం లేదు."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "కథనం"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "కథనం వీక్షణలు"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "కథనాలు"
 
@@ -278,6 +275,10 @@ msgstr "కోడ్ బ్లాక్"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "సేకరణ"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "సేకరణలు"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "సందర్శకులు బ్రౌజ్ చేయడాని�
 msgid "Heading"
 msgstr "శీర్షిక"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "సహాయ కేంద్రం"
@@ -624,10 +626,6 @@ msgstr "కొత్త కథనం"
 msgid "New collection"
 msgstr "కొత్త సేకరణ"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product} కోసం కొత్త సహాయ కేంద్రం"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "ఈ కాలంలో ఏ కథనానికీ “కాదు” రాలేదు."
@@ -662,10 +660,9 @@ msgstr "డ్రాఫ్ట్‌లు లేవు."
 msgid "No earlier versions yet."
 msgstr "ఇంకా మునుపటి సంస్కరణలు లేవు."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} కోసం ఇంకా సహాయ కేంద్రం లేదు"
+msgid "No help center yet"
+msgstr "ఇంకా సహాయ కేంద్రం లేదు"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "వ్యాసాలలో వెతకండి…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "శోధనలో ఖాళీలు"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "శీర్షికల్లో వెతుకు"
 
@@ -906,10 +907,6 @@ msgstr "శోధనలు"
 msgid "Searches with no result"
 msgstr "ఫలితం లేని శోధనలు"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "అన్నీ ఎంచుకోండి"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "పంపినవి"
@@ -918,6 +915,7 @@ msgstr "పంపినవి"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "సెట్టింగ్‌లు"

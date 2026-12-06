@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
-import { useSyncExternalStore } from "react"
+import { useLocation } from "react-router"
 
+import { addressState } from "@/hooks/use-address-state"
 import { api, unwrap, type DocsPageSort } from "@/lib/api"
 import { keys, type DocsDays } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -9,23 +10,25 @@ export const WINDOWS: DocsDays[] = [7, 30, 90]
 
 export const SORTS: DocsPageSort[] = ["activity", "helpful", "up", "down"]
 
-export function store<T>(initial: T) {
-  let value = initial
-  const listeners = new Set<() => void>()
-  const subscribe = (l: () => void) => {
-    listeners.add(l)
-    return () => listeners.delete(l)
-  }
-  const set = (v: T) => {
-    value = v
-    listeners.forEach((l) => l())
-  }
-  return () => [useSyncExternalStore(subscribe, () => value), set] as const
-}
+export const useDocsDays = addressState<DocsDays>("days", 30, WINDOWS)
+export const useDocsSort = addressState<DocsPageSort>("sort", "activity", SORTS)
+export const useDocsSite = addressState<string>("site", "")
 
-export const useDocsDays = store<DocsDays>(30)
-export const useDocsSort = store<DocsPageSort>("activity")
-export const useDocsSite = store<string>("")
+const KEPT = ["days", "sort", "site", "view", "order"]
+
+export function useDocsHref() {
+  const { search } = useLocation()
+  return (to: string) => {
+    const [path, own] = to.split("?")
+    const next = new URLSearchParams(own)
+    const current = new URLSearchParams(search)
+    for (const key of KEPT) {
+      const value = current.get(key)
+      if (value && !next.has(key)) next.set(key, value)
+    }
+    return next.size > 0 ? `${path}?${next}` : path
+  }
+}
 
 export function docsPageLink(inboxId: string, page: string) {
   return `/docs/page?${new URLSearchParams({ inbox: inboxId, url: page })}`

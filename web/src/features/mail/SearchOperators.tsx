@@ -1,18 +1,19 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 import { CircleHelpIcon } from "lucide-react"
-import { useId, useState } from "react"
+import { lazy, Suspense, useId, useState } from "react"
 
 import { InputGroupButton } from "@/components/ui/input-group"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { useFolderLabels, useFolders } from "@/features/mail/folders"
+import { FOLDERS, useFolderLabels } from "@/features/mail/folders"
 import { cn } from "@/lib/utils"
+
+const OperatorSheet = lazy(() => import("@/features/mail/OperatorSheet").then((m) => ({ default: m.OperatorSheet })))
 
 type Suggestion = { id: string; label: string; detail: string; insert: string; pick: boolean }
 
 const KEYS = ["from", "to", "cc", "subject", "has", "is", "in", "before", "after"] as const
 type Key = (typeof KEYS)[number]
 
-function useDetails(): Record<Key, string> {
+export function useDetails(): Record<Key, string> {
   const { t } = useLingui()
   return {
     from: t`sender address or name`,
@@ -34,7 +35,6 @@ export function useOperatorSuggest(
 ) {
   const { t } = useLingui()
   const details = useDetails()
-  const folders = useFolders()
   const folderLabels = useFolderLabels()
   const listId = useId()
   const [caret, setCaret] = useState(0)
@@ -70,7 +70,7 @@ export function useOperatorSuggest(
           : key === "is"
             ? [["starred", t`starred by you`]]
             : key === "in"
-              ? folders.map((f): [string, string] => [f, folderLabels[f]])
+              ? FOLDERS.map((f): [string, string] => [f, folderLabels[f]])
               : null
       if (fixed) {
         items = fixed
@@ -194,25 +194,7 @@ export function OperatorList({ s }: { s: ReturnType<typeof useOperatorSuggest> }
 
 export function OperatorHelp() {
   const { t } = useLingui()
-  const details = useDetails()
   const [open, setOpen] = useState(false)
-  const rows: { op: string; detail: string; example: string }[] = [
-    { op: "from:", detail: details.from, example: "from:ada@example.com from:me" },
-    { op: "to: cc:", detail: details.to, example: "to:me cc:@example.com" },
-    { op: "subject:", detail: details.subject, example: 'subject:"quarterly invoice"' },
-    { op: "has:attachment", detail: t`has an attachment`, example: "has:attachment invoice" },
-    { op: "is:starred", detail: t`starred by you`, example: "-is:starred" },
-    {
-      op: "in:",
-      detail: details.in,
-      example: "in:archive from:ada",
-    },
-    {
-      op: "after: before:",
-      detail: t`a day as YYYY-MM-DD, in your time zone`,
-      example: "after:2026-01-01 before:2026-02-01",
-    },
-  ]
   return (
     <>
       <InputGroupButton
@@ -224,34 +206,11 @@ export function OperatorHelp() {
       >
         <CircleHelpIcon />
       </InputGroupButton>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-vh-90 overflow-y-auto sm:max-w-xl" data-testid="operator-help-sheet">
-          <DialogHeader>
-            <DialogTitle>
-              <Trans>Search operators</Trans>
-            </DialogTitle>
-            <DialogDescription>
-              <Trans>
-                Add them to plain words. Put a minus before one to leave out what matches, and quotes around a value
-                with spaces. Every operator must hold.
-              </Trans>
-            </DialogDescription>
-          </DialogHeader>
-          <dl className="grid gap-3">
-            {rows.map((r) => (
-              <div key={r.op} className="grid gap-0.5">
-                <dt className="font-mono text-small font-medium">{r.op}</dt>
-                <dd className="text-body text-muted-foreground">{r.detail}</dd>
-                <dd>
-                  <code className="rounded-md border bg-muted px-1.5 py-0.5 font-mono text-caption break-all">
-                    {r.example}
-                  </code>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </DialogContent>
-      </Dialog>
+      {open && (
+        <Suspense fallback={null}>
+          <OperatorSheet onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
     </>
   )
 }

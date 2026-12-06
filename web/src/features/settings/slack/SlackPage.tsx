@@ -16,10 +16,11 @@ import {
   useSlackChannels,
   useSlackMutations,
 } from "@/features/settings/slack/queries"
+import { SaveBarProvider } from "@/components/common/SaveBar"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
-import { ChoiceSelect, Field, Section } from "@/components/common/FormParts"
+import { ChoiceSelect, Field, FormActions, Section } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { Lede, SettingsPage } from "@/features/settings/SettingsPage"
 import type { InboxSlackUpdate, SlackChannel, SlackConnectResult } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
@@ -188,17 +189,52 @@ function Inboxes() {
   )
 }
 
+function ReplyCommand({ saved }: { saved: string }) {
+  const { update } = useSlackMutations()
+  const [command, setCommand] = useState(saved)
+  const next = command.trim()
+  const ready = !!next && next !== saved
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (ready && !update.isPending) update.mutate(next)
+      }}
+    >
+      <Field
+        label={<Trans>Reply command</Trans>}
+        htmlFor="slack-reply-command"
+        hint={
+          <Trans>
+            A thread reply that starts with this goes to the customer. Any other reply becomes a note. An exclamation
+            mark and 1 to 20 lowercase letters.
+          </Trans>
+        }
+      >
+        <Input
+          id="slack-reply-command"
+          value={command}
+          onChange={(e) => setCommand(e.target.value)}
+          maxLength={21}
+          autoCapitalize="off"
+          spellCheck={false}
+          data-testid="slack-reply-command"
+        />
+      </Field>
+      <FormActions pending={update.isPending} error={update.error} disabled={!ready} />
+    </form>
+  )
+}
+
 export function SlackPage() {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const q = useSlack(canManage)
-  const { connect, update, disconnect } = useSlackMutations()
+  const { connect, disconnect } = useSlackMutations()
   const [confirm, confirmDialog] = useConfirm()
   const [params, setParams] = useSearchParams()
-  const [command, setCommand] = useState<string | null>(null)
   const result = RESULTS.find((r) => r === params.get("result"))
   const data = q.data
-  const shown = command ?? data?.reply_command ?? ""
   useEffect(() => {
     if (result === "connected") toast(t`Slack connected`)
   }, [result, t])
@@ -207,19 +243,16 @@ export function SlackPage() {
   const failedAt = data?.last_error_at ? formatDateTime(data.last_error_at, i18n.locale) : ""
   const teamName = data?.team_name ?? ""
   return (
-    <>
-      <SettingsHeader
-        title={<Trans>Slack</Trans>}
-        description={
-          <Trans>
-            Post new conversations and mentions to a Slack channel, and answer from the thread. The{" "}
-            <a href={GUIDE} target="_blank" rel="noreferrer" className="underline">
-              guide
-            </a>{" "}
-            shows how to set up the Slack app.
-          </Trans>
-        }
-      />
+    <SettingsPage part="slack">
+      <Lede>
+        <Trans>
+          Post new conversations and mentions to a Slack channel, and answer from the thread. The{" "}
+          <a href={GUIDE} target="_blank" rel="noreferrer" className="underline">
+            guide
+          </a>{" "}
+          shows how to set up the Slack app.
+        </Trans>
+      </Lede>
       {result && (
         <div className="flex flex-col gap-2">
           <ResultBanner result={result} />
@@ -312,50 +345,15 @@ export function SlackPage() {
               </p>
             )}
             <ErrorLine error={disconnect.error} className="text-small" />
-            <form
-              className="flex flex-col gap-2"
-              onSubmit={(e) => {
-                e.preventDefault()
-                if (shown.trim() !== data.reply_command && !update.isPending) update.mutate(shown.trim())
-              }}
-            >
-              <Field
-                label={<Trans>Reply command</Trans>}
-                htmlFor="slack-reply-command"
-                hint={
-                  <Trans>
-                    A thread reply that starts with this goes to the customer. Any other reply becomes a note. An
-                    exclamation mark and 1 to 20 lowercase letters.
-                  </Trans>
-                }
-              >
-                <div className="flex gap-2">
-                  <Input
-                    id="slack-reply-command"
-                    value={shown}
-                    onChange={(e) => setCommand(e.target.value)}
-                    maxLength={21}
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    data-testid="slack-reply-command"
-                  />
-                  <Button
-                    type="submit"
-                    variant="outline"
-                    disabled={!shown.trim() || shown.trim() === data.reply_command || update.isPending}
-                  >
-                    <Trans>Save</Trans>
-                  </Button>
-                </div>
-              </Field>
-              <ErrorLine error={update.error} className="text-small" />
-            </form>
+            <SaveBarProvider what={t`Slack`}>
+              <ReplyCommand saved={data.reply_command} />
+            </SaveBarProvider>
           </SettingsGroup>
         ) : null}
         <ErrorLine error={q.error} />
       </Section>
       {data?.connected && <Inboxes />}
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

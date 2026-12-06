@@ -139,10 +139,6 @@ msgstr "ઍનાલિટિક્સ પ્રોપર્ટી"
 msgid "Another help center already uses this address, now or before."
 msgstr "બીજું મદદ કેન્દ્ર આ સરનામું હાલમાં અથવા પહેલાં વાપરે છે."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "સામાન્ય પ્રશ્નોના જવાબ એક જ વાર, લખીને આપો. દરેક પ્રોડક્ટનું પોતાનું હેલ્પ સેન્ટર હોય છે, જેમાં લેખો, સંગ્રહો અને લોકો શું શોધે છે તેનો અહેવાલ હોય છે. પેજ Yuva હોસ્ટ કરે છે, એટલે તમારી સાઇટ પર કશું ઇન્સ્ટોલ કરવાનું નથી."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "લેખ"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "લેખ જોવાયા"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "લેખ"
 
@@ -277,6 +274,10 @@ msgstr "કોડ બ્લૉક"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "સંગ્રહ"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "સંગ્રહ"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "લેખોને જૂથ કરો જેથી મુલાકા�
 msgid "Heading"
 msgstr "મથાળું"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "મદદ કેન્દ્ર"
@@ -624,10 +626,6 @@ msgstr "નવો લેખ"
 msgid "New collection"
 msgstr "નવો સંગ્રહ"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product} માટે નવું સહાય કેન્દ્ર"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "આ સમયગાળામાં કોઈ લેખને “ના” મળ્યું નથી."
@@ -662,10 +660,9 @@ msgstr "કોઈ ડ્રાફ્ટ નથી."
 msgid "No earlier versions yet."
 msgstr "હજી પહેલાંની કોઈ આવૃત્તિ નથી."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} માટે હજી કોઈ હેલ્પ સેન્ટર નથી"
+msgid "No help center yet"
+msgstr "હજી મદદ કેન્દ્ર નથી"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "લેખો શોધો…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "શોધની ખામીઓ"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "શીર્ષકોમાં શોધો"
 
@@ -906,10 +907,6 @@ msgstr "શોધ"
 msgid "Searches with no result"
 msgstr "પરિણામ વિનાની શોધ"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "બધું પસંદ કરો"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "મોકલ્યા"
@@ -918,6 +915,7 @@ msgstr "મોકલ્યા"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "સેટિંગ્સ"

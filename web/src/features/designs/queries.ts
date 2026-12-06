@@ -1,7 +1,7 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useEffect, useMemo } from "react"
 
-import { store } from "@/features/docs/queries"
+import { addressState } from "@/hooks/use-address-state"
 import {
   api,
   ApiError,
@@ -16,7 +16,7 @@ import {
 } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
-export const useShowArchivedDesigns = store(false)
+export const useShowArchivedDesigns = addressState<boolean>("archived", false)
 
 export function designLink(id: string) {
   return `/broadcasts/designs/${id}`

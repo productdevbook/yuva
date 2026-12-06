@@ -139,10 +139,6 @@ msgstr "Sifat analitik"
 msgid "Another help center already uses this address, now or before."
 msgstr "Pusat bantuan lain menggunakan alamat ini, sekarang atau sebelum ini."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Jawab soalan lazim sekali sahaja, secara bertulis. Setiap produk mendapat pusat bantuan sendiri dengan artikel, koleksi dan laporan tentang apa yang dicari orang. Halaman dihoskan oleh Yuva, jadi tiada apa-apa untuk dipasang di tapak anda."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Artikel"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Paparan artikel"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Artikel"
 
@@ -277,6 +274,10 @@ msgstr "Blok kod"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "Koleksi"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "Koleksi"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "Kumpulkan artikel supaya pengunjung boleh menyemak imbas. Satu koleksi b
 msgid "Heading"
 msgstr "Tajuk"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Pusat bantuan"
@@ -624,10 +626,6 @@ msgstr "Artikel baharu"
 msgid "New collection"
 msgstr "Koleksi baharu"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Pusat bantuan baharu untuk {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Tiada artikel mendapat “tidak” dalam tempoh ini."
@@ -662,10 +660,9 @@ msgstr "Tiada draf."
 msgid "No earlier versions yet."
 msgstr "Belum ada versi terdahulu."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Belum ada pusat bantuan untuk {0}"
+msgid "No help center yet"
+msgstr "Belum ada pusat bantuan"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Cari artikel…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Jurang carian"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Cari dalam tajuk"
 
@@ -906,10 +907,6 @@ msgstr "Carian"
 msgid "Searches with no result"
 msgstr "Carian tanpa hasil"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Pilih semua"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Dihantar"
@@ -918,6 +915,7 @@ msgstr "Dihantar"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Tetapan"

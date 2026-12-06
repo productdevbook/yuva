@@ -25,8 +25,8 @@ export function incidentLink(pageId: string, incidentId: string, view?: string) 
   return `/incidents/${pageId}/${incidentId}${view && view !== "active" ? `?view=${view}` : ""}`
 }
 
-export function monitorLink(monitorId: string) {
-  return `/monitors/${monitorId}`
+export function monitorLink(monitorId: string, state?: string) {
+  return `/monitors/${monitorId}${state ? `?state=${state}` : ""}`
 }
 
 function useRefresh() {

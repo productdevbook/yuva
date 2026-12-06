@@ -469,10 +469,6 @@ msgstr "Bejegyzések keresése"
 msgid "Search entries…"
 msgstr "Keresés a bejegyzésekben…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Összes kijelölése"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Küldés ezen keresztül"
@@ -534,10 +530,6 @@ msgstr "Feliratkozók: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Mondd el a(z) {inboxName} ügyfeleinek, mi új, mi lett továbbfejlesztve és javítva. Nem lesz közzétéve, amíg te nem teszed közzé."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Mondd el az ügyfeleidnek, mi az új, mi lett jobb és mi lett javítva – nyilvános oldalon, a csevegőwidgetben és e-mailben."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

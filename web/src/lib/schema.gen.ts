@@ -1511,7 +1511,9 @@ export interface paths {
         /**
          * Delete an inbox
          * @description Owners, admins and API keys. Deletes its channels, conversations,
-         *     messages and attachments, and its Amazon SES tenant, when the server manages one.
+         *     messages and attachments, and its Amazon SES tenant, when the server manages one. The mail
+         *     inboxes that belong to it (`product_inbox_id`) stay and lose the link, each with an
+         *     `inbox.updated` event.
          *
          *     A personal mailbox is deleted by its owner, whatever their role, or by an owner or admin,
          *     who delete it without reading it; API keys and other members get `404`. Audited as
@@ -1529,7 +1531,7 @@ export interface paths {
          *     inbox can answer `409 purpose_mismatch` (see `InboxUpdate.purpose`).
          *
          *     A personal mailbox is updated by its owner, whatever their role, and by owners and admins
-         *     for its `name` only: any other field from them answers `409 personal_mailbox`; API keys
+         *     for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
          *     and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
          *
          *     Scope: `inboxes:manage`.
@@ -2366,6 +2368,8 @@ export interface paths {
          *     With `sort=last_seen`, a contact who becomes active while you page moves above the pages
          *     already read and does not appear on the later ones; no contact appears twice.
          *     Each item carries `activity`, counted over the inboxes the caller can see.
+         *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
+         *     belong to it; `inbox_id` stays one inbox.
          *
          *     Scope: `contacts:read`.
          */
@@ -2933,7 +2937,11 @@ export interface paths {
          *     `kind` limits every count to conversations of those kinds, as on `GET /v1/conversations`:
          *     the panel's Conversations view sends `kind=conversation`, its Feedback section
          *     `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
-         *     that purpose: the panel's Mail section sends `purpose=mail`.
+         *     that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
+         *     the inboxes of that product.
+         *
+         *     `pending` and `snoozed` count the conversations in those statuses, under the same filters,
+         *     spam left out; every other count is of open conversations.
          *
          *     `starred` counts the open conversations the calling member starred (`0` for API keys),
          *     spam left out.
@@ -2972,7 +2980,12 @@ export interface paths {
          *
          *     `days` (7, 14 or 30) sets the period: today and the days before it in `timezone`, and the
          *     same number of days before that as the previous period. `inbox_id` narrows every block
-         *     except `setup` to one inbox (`404` when the caller cannot see it).
+         *     except `setup` to one inbox (`404` when the caller cannot see it). `product_inbox_id`
+         *     narrows them to a support inbox and its mail inboxes: `inbox`, `activity` and `products`
+         *     count the mail inboxes with the support inbox (which is the product's `products` entry),
+         *     the other blocks are those of the support inbox. Mail inboxes that belong to a product are
+         *     counted with it with or without the filter, so a product's `products` entry is the same
+         *     either way; mail inboxes of no product stay out of every number.
          *
          *     - `period`: the period and the previous one.
          *     - `inbox` (every member): open, unassigned and waiting conversations in the inboxes the
@@ -2985,8 +2998,9 @@ export interface paths {
          *       and ratings, for the period, the previous period and each day of the period, with the
          *       conversations of each day per inbox. Counted as `GET /v1/stats` counts first replies and
          *       ratings.
-         *     - `products` (every member): each inbox the member can see, by name, with its open
-         *       conversations and the conversations and ratings of the period.
+         *     - `products` (every member): each support inbox the member can see, by name, with its open
+         *       conversations and the conversations and ratings of the period, those of the mail
+         *       inboxes that belong to it included.
          *     - `team` (every member): open conversations per assignee in those inboxes; members with
          *       none are left out. Names and presence are `GET /v1/members`.
          *     - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -3138,6 +3152,9 @@ export interface paths {
          *     the one it had when its period was last rolled up; periods rolled up before origins were
          *     kept and not rebuilt since (older than 31 days at the upgrade) count every conversation
          *     as `support`.
+         *
+         *     Mail inboxes are left out, except with `product_inbox_id`, which reports a support inbox
+         *     together with the mail inboxes that belong to it (`group_by=inbox` lists each of them).
          *
          *     Scope: `reports:read`.
          */
@@ -4124,6 +4141,11 @@ export interface paths {
          *     Members always may, their own drafts and those written with an API key (another member's
          *     draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
          *     workspace's `bots_may_send` (`403 bot_sending_disabled`).
+         *
+         *     `macro_id` and `then` change the conversation in the same transaction as the send, under the
+         *     rules of `createMessage`: when either is refused the draft stays a draft, and when the send
+         *     is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
+         *     and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
          *
          *     `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
          *     sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
@@ -14489,6 +14511,15 @@ export interface components {
             purpose: components["schemas"]["InboxPurpose"];
             /**
              * Format: uuid
+             * @description The support inbox whose product this `mail` inbox belongs to; `null` for a support inbox
+             *     and for a mail inbox of no product. It only groups the two (`product_inbox_id` on
+             *     `GET /v1/conversations`) and gives nobody access: who sees a mailbox is decided per
+             *     inbox, so it may name an inbox the caller cannot see. Cleared when the support inbox is
+             *     deleted.
+             */
+            product_inbox_id: string | null;
+            /**
+             * Format: uuid
              * @description The member whose personal mailbox this is; `null` for a shared inbox and for an orphaned
              *     mailbox (`mailbox.orphaned`). Only that member
              *     and the delegates they name (`PUT /v1/inboxes/{id}/delegates/{memberId}`) read its
@@ -14648,6 +14679,13 @@ export interface components {
              * @description Makes the inbox this member's personal mailbox (see `POST /v1/inboxes`).
              */
             owner_member_id?: string;
+            /**
+             * Format: uuid
+             * @description The support inbox whose product the mail inbox belongs to. Owners, admins and API keys;
+             *     an inbox the caller cannot see answers `404`, a `mail` one, or one given for a `support`
+             *     inbox, `409 purpose_mismatch`.
+             */
+            product_inbox_id?: string;
             branding?: components["schemas"]["InboxBranding"];
             default_locale?: components["schemas"]["LanguageTag"];
             /** @description Defaults to `UTC`. */
@@ -14671,10 +14709,17 @@ export interface components {
              *     channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
              *     left by a deleted channel), a help center, status page, roadmap board or What's new, or
              *     is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
-             *     off` in the same request). Teams granted the inbox do not block it. Conversations of
+             *     off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
+             *     mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
              *     the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
              */
             purpose?: components["schemas"]["InboxPurpose"];
+            /**
+             * Format: uuid
+             * @description The support inbox whose product the mail inbox belongs to; `null` clears it. Rules as on
+             *     creation. An agent who owns a personal mailbox gets `403 forbidden`.
+             */
+            product_inbox_id?: string | null;
             branding?: components["schemas"]["InboxBranding"];
             default_locale?: components["schemas"]["LanguageTag"];
             timezone?: string;
@@ -16455,12 +16500,12 @@ export interface components {
             /** Format: int64 */
             closed: number;
         };
-        /** @description Open conversations in the inboxes the caller can see. */
+        /** @description Open conversations in the inboxes the caller can see, and how many are pending and snoozed. */
         ConversationCounts: {
             /**
              * Format: int64
              * @description Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-             *     `kind` or `purpose`: the number `POST /v1/conversations/trash/empty` takes as
+             *     `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
              *     `confirm_count`. `0` for callers who see no trash.
              */
             trash: number;
@@ -16473,6 +16518,16 @@ export interface components {
             feedback_categories: components["schemas"]["FeedbackCount"][];
             /** Format: int64 */
             all: number;
+            /**
+             * Format: int64
+             * @description Conversations with status `pending`, spam left out.
+             */
+            pending: number;
+            /**
+             * Format: int64
+             * @description Conversations with status `snoozed`, spam left out.
+             */
+            snoozed: number;
             /**
              * Format: int64
              * @description Open conversations flagged as spam (not included in the other counts).
@@ -17371,7 +17426,7 @@ export interface components {
             /** @description Whether their files were included. */
             attachments: boolean;
         };
-        /** @description Recipients of a draft's e-mail; see `createMessage`. */
+        /** @description Recipients of a draft's e-mail and what happens to its conversation; see `createMessage`. */
         MessageSend: {
             /**
              * @description E-mailed replies only: the addresses to copy, in place of the conversation's
@@ -17394,6 +17449,13 @@ export interface components {
              *     kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
              */
             send_at?: string;
+            /**
+             * Format: uuid
+             * @description A macro whose actions are applied with the send; see `sendMessage`.
+             */
+            macro_id?: string;
+            /** @description Changes to the conversation applied with the send; see `sendMessage`. */
+            then?: components["schemas"]["ConversationUpdate"];
         };
         ComposeMail: {
             /** Format: uuid */
@@ -28803,6 +28865,19 @@ export interface components {
         /** @description Only conversations of inboxes with this `purpose`; without it, every inbox. */
         InboxPurposeFilter: components["schemas"]["InboxPurpose"];
         /**
+         * @description Only conversations of this product: of this support inbox and of the mail inboxes that
+         *     belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+         *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+         */
+        ProductInboxFilter: string;
+        /**
+         * @description Only this product: this support inbox and the mail inboxes that belong to it
+         *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+         *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+         *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+         */
+        ProductInboxScope: string;
+        /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
          *     (`kind=feedback,conversation`).
@@ -30925,6 +31000,7 @@ export interface operations {
             400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
         };
     };
@@ -32321,6 +32397,13 @@ export interface operations {
                  *     inbox. An inbox that does not exist, or that the caller cannot access, answers `404`.
                  */
                 inbox_id?: string;
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
                 sort?: "created" | "last_seen";
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -32909,6 +32992,12 @@ export interface operations {
         parameters: {
             query?: {
                 inbox_id?: string;
+                /**
+                 * @description Only conversations of this product: of this support inbox and of the mail inboxes that
+                 *     belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+                 *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxFilter"];
                 /** @description Only this contact's conversations. A contact of another workspace answers `404`. */
                 contact_id?: string;
                 /**
@@ -33144,6 +33233,12 @@ export interface operations {
                 kind?: components["parameters"]["ConversationKinds"];
                 /** @description Only conversations of inboxes with this `purpose`; without it, every inbox. */
                 purpose?: components["parameters"]["InboxPurposeFilter"];
+                /**
+                 * @description Only conversations of this product: of this support inbox and of the mail inboxes that
+                 *     belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
+                 *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxFilter"];
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
@@ -33165,6 +33260,7 @@ export interface operations {
             };
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     getHome: {
@@ -33174,6 +33270,13 @@ export interface operations {
                 days?: 7 | 14 | 30;
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: string;
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
                 /** @description IANA time zone that defines the days of the period. */
                 timezone?: string;
             };
@@ -33292,6 +33395,13 @@ export interface operations {
                 group_by?: components["parameters"]["ReportGroupBy"];
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: components["parameters"]["ReportInboxId"];
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
                 /** @description Only conversations that started on a channel of this kind. */
                 channel_kind?: components["parameters"]["ReportChannelKind"];
                 /** @description Only conversations with this label (`404` for a label the workspace does not have). */
@@ -33354,6 +33464,13 @@ export interface operations {
                 group_by?: components["parameters"]["ReportGroupBy"];
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: components["parameters"]["ReportInboxId"];
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
                 /** @description Only conversations that started on a channel of this kind. */
                 channel_kind?: components["parameters"]["ReportChannelKind"];
                 /** @description Only conversations with this label (`404` for a label the workspace does not have). */

@@ -1,29 +1,22 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { BanIcon, KeyRoundIcon } from "lucide-react"
+import { BanIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import {
-  API_KEY_PRESET_SCOPES,
-  formatDate,
-  formatRelative,
-  formatShort,
-  WORKSPACE_WIDE_SCOPES,
-  type ApiKeyPreset,
-} from "@/components/common/text"
+import { API_KEY_PRESET_SCOPES, WORKSPACE_WIDE_SCOPES, type ApiKeyPreset } from "@/components/common/apiText"
+import { formatDate, formatRelative, formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { ApiKeyDialog } from "@/features/settings/api-keys/ApiKeyDialog"
 import { ApiKeyForm, ApiKeySecret } from "@/features/settings/api-keys/ApiKeyForm"
 import { useWorkspaceSettings } from "@/features/settings/connected-apps/queries"
-import { DeveloperHeader } from "@/features/settings/DeveloperTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { SettingsGroup, SettingsList } from "@/components/common/SettingsGroup"
 import { ToggleRow } from "@/components/common/FormParts"
 import { ProductTag } from "@/components/common/ProductTag"
@@ -239,16 +232,18 @@ export function ApiKeysPage() {
   const revoked = all.filter((k) => k.revoked_at)
   const shown = showRevoked ? all : all.filter((k) => !k.revoked_at)
   const nRevoked = revoked.length
-  return (
-    <>
-      <DeveloperHeader
-        current="api-keys"
-        onCreate={() => {
+  const add: PrimaryAction | undefined = adding
+    ? undefined
+    : {
+        label: t`New API key`,
+        onClick: () => {
           setSecret(null)
           setAdding(true)
-        }}
-        creating={adding}
-      />
+        },
+        testId: "api-key-new",
+      }
+  return (
+    <SettingsPage part="api-keys" width="list" primary={add}>
       {adding && (
         <ApiKeyForm
           onClose={() => setAdding(false)}
@@ -265,20 +260,13 @@ export function ApiKeysPage() {
           <ListSkeleton rows={3} />
         </SettingsList>
       ) : all.length === 0 ? (
-        <EmptyView
-          icon={<KeyRoundIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No API keys yet</Trans>}
-          text={
-            <Trans>
-              A key lets your backend, a script or a bot read and write conversations. Limit it to the products and
-              scopes it needs.
-            </Trans>
-          }
-          testId="api-keys-empty"
-        />
+        !adding && (
+          <SettingsEmpty action={add} testId="api-keys-empty">
+            <Trans>No API keys yet</Trans>
+          </SettingsEmpty>
+        )
       ) : (
         <section aria-label={t`API keys`} className="flex flex-col">
-          <SelectAllRow selection={selection} total={selectable.length} />
           <SettingsList>
             {shown.map((k) => (
               <KeyRow
@@ -348,6 +336,6 @@ export function ApiKeysPage() {
       />
       {editing && <ApiKeyDialog apiKey={editing} onClose={() => setEditing(null)} />}
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pa\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} ਸੈਟਿੰਗਾਂ"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} ਦਾ ਕੋਈ ਵੈੱਬ ਚੈਟ ਚੈਨਲ ਨਹੀਂ ਹੈ। ਜਨਤਕ ਬੋਰਡ ਇਸਨੂੰ ਐਂਬੈਡ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਪਹਿਲਾਂ ਇੱਕ ਜੋੜੋ।"
@@ -86,10 +91,6 @@ msgstr "ਬੋਰਡ"
 msgid "Board deleted"
 msgstr "ਬੋਰਡ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "ਬੋਰਡ ਸੈਟਿੰਗਾਂ"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "ਕੂਕੀਜ਼ ਤੋਂ ਬਿਨਾਂ ਜਨਤਕ ਬੋਰਡ ਦੇ ਪੰਨਾ ਦ੍ਰਿਸ਼ ਗਿਣਦਾ ਹੈ।"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "ਬੋਰਡ ਬਣਾਓ"
 
@@ -157,10 +159,6 @@ msgstr "ਬੰਦ ਕਰੋ"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "ਹੋ ਗਿਆ"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "ਹਰ ਬੋਰਡ"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "ਸੈਟਿੰਗਾਂ"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "ਜਾਰੀ ਹੋ ਗਿਆ। ਇਸ ਨਾਲ ਜੁੜੇ ਖੁੱਲ੍ਹੇ ਫੀਡਬੈਕ: {open}। ਭੇਜਣ ਲਈ ਇੱਕ ਜਵਾਬ ਤਿਆਰ ਹੈ।"
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "ਆਪਣੇ ਗਾਹਕਾਂ ਨੂੰ ਦਿਖਾਓ ਕਿ ਤੁਸੀਂ ਕੀ ਬਣਾ ਰਹੇ ਹੋ, ਅਤੇ ਹਰ ਵਿਚਾਰ ਪਿੱਛੇ ਦੇ ਫੀਡਬੈਕ ਨੂੰ ਜੋੜੋ। ਵਿਚਾਰਾਂ ਨੂੰ ਪੜਾਵਾਂ ਵਿੱਚ ਛਾਂਟਣ ਲਈ {missingName} ਲਈ ਇੱਕ ਬੋਰਡ ਬਣਾਓ।"
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

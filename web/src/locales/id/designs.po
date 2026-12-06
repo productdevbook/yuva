@@ -1155,10 +1155,6 @@ msgstr "Pilih blok untuk mengubahnya. Pengaturan desain berlaku untuk seluruh em
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Pilih blok untuk mengubahnya. Pengaturan ini berlaku untuk seluruh email."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Pilih semua"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Dikirim sebagai uji"

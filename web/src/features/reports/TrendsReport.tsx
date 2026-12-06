@@ -9,15 +9,17 @@ import { DataTable } from "@/components/common/DataTable"
 import { EmptyView } from "@/components/common/EmptyView"
 import { Segmented } from "@/components/common/Segmented"
 import { formatDuration, useEnumText } from "@/components/common/text"
-import { ShortcutTip } from "@/components/shell/PageHeader"
+import { FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PlaceBody, PlaceFrame } from "@/components/shell/PlaceFrame"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Legend } from "@/features/analytics/Overview"
 import { Panel } from "@/features/analytics/parts"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProduct } from "@/lib/products"
 import { addDays, dayKey, daysBetween, downloadReport, useReport, type ReportQuery } from "@/features/reports/data"
-import { ActionsPortal, ReportSkeleton, SlaBar, ToolbarPortal } from "@/features/reports/parts"
+import { ReportSkeleton, SlaBar, useReportParts } from "@/features/reports/parts"
 import type { ChannelKind, ConversationOrigin, ReportGranularity, ReportGroupBy, ReportValues } from "@/lib/api"
 import { useNow } from "@/hooks/use-now"
 import { cn } from "@/lib/utils"
@@ -68,7 +70,7 @@ function defaultGranularity(days: number): ReportGranularity {
   return days <= 45 ? "day" : days <= 200 ? "week" : "month"
 }
 
-function slaCounts(v: ReportValues | undefined) {
+export function slaCounts(v: ReportValues | undefined) {
   if (!v?.sla) return { met: 0, breached: 0 }
   const { first_reply: a, next_reply: b, resolution: c } = v.sla
   return { met: a.met + b.met + c.met, breached: a.breached + b.breached + c.breached }
@@ -168,256 +170,44 @@ function useGroupName(by: ReportGroupBy | undefined) {
   }
 }
 
-const pick =
-  "[&>select]:h-7.5 [&>select]:rounded-lg [&>select]:bg-card [&>select]:py-0 [&>select]:text-body [&>select]:shadow-none dark:[&>select]:bg-card"
-const pickOn = "[&>select]:border-brand/40 [&>select]:bg-brand-wash [&>select]:text-brand dark:[&>select]:bg-brand-wash"
-const dateInput = "h-7.5 rounded-lg border border-input bg-card px-2 text-body text-foreground"
+const dateInput = "h-7 rounded-md border border-input bg-background px-2 text-small text-foreground"
 
-function Filter({
-  label,
+type Option = { value: string; label: string }
+
+function Choice({
   value,
   onChange,
+  options,
+  none,
+  id,
+  label,
   testId,
-  children,
 }: {
-  label: React.ReactNode
   value: string
   onChange: (v: string) => void
+  options: Option[]
+  none?: string
+  id?: string
+  label?: string
   testId: string
-  children: React.ReactNode
 }) {
   return (
-    <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:flex-col @max-form:items-stretch @max-form:gap-1">
-      {label}
-      <NativeSelect
-        className={cn(pick, value && pickOn, "@max-form:w-full")}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        data-testid={testId}
-      >
-        {children}
-      </NativeSelect>
-    </label>
-  )
-}
-
-function Controls({
-  preset,
-  setPreset,
-  custom,
-  setCustom,
-  granularity,
-  setGranularity,
-  group,
-  setGroup,
-  filters,
-  setFilter,
-  invalid,
-  exporting,
-  onExport,
-}: {
-  preset: Preset
-  setPreset: (p: Preset) => void
-  custom: { from: string; to: string }
-  setCustom: (c: { from: string; to: string }) => void
-  granularity: ReportGranularity
-  setGranularity: (g: ReportGranularity) => void
-  group: ReportGroupBy | ""
-  setGroup: (g: ReportGroupBy | "") => void
-  filters: { inbox: string; channel: string; label: string; team: string; member: string; origin: string }
-  setFilter: (k: "inbox" | "channel" | "label" | "team" | "member" | "origin", v: string) => void
-  invalid: boolean
-  exporting: boolean
-  onExport: () => void
-}) {
-  const { t } = useLingui()
-  const text = useEnumText()
-  const inboxes = useInboxes().data ?? []
-  const labels = useLabels().data ?? []
-  const teams = useTeams().data ?? []
-  const members = useMembers().data ?? []
-  const presetText: Record<Preset, string> = {
-    today: t`Today`,
-    "7d": t`Last 7 days`,
-    "30d": t`Last 30 days`,
-    month: t`This month`,
-    lastmonth: t`Last month`,
-    "3m": t`Last 3 months`,
-    "6m": t`Last 6 months`,
-    "12m": t`Last 12 months`,
-    custom: t`Custom`,
-  }
-  const groupText: Record<ReportGroupBy, string> = {
-    inbox: t`Product`,
-    channel: t`Channel`,
-    label: t`Label`,
-    team: t`Team`,
-    member: t`Member`,
-  }
-  const granularityText: Record<ReportGranularity, string> = { day: t`Days`, week: t`Weeks`, month: t`Months` }
-  const all = <NativeSelectOption value="">{t`All`}</NativeSelectOption>
-  return (
-    <>
-      <ToolbarPortal>
-        <div
-          className="flex flex-wrap items-center gap-2 @max-form:grid @max-form:grid-cols-fill-auto"
-          data-testid="trends-controls"
-        >
-          <NativeSelect
-            className={cn(pick, "@max-form:w-full")}
-            value={preset}
-            onChange={(e) => setPreset(e.target.value as Preset)}
-            aria-label={t`Period`}
-            data-testid="trends-preset"
-          >
-            {PRESETS.map((p) => (
-              <NativeSelectOption key={p} value={p}>
-                {presetText[p]}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-          {preset === "custom" && (
-            <>
-              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:justify-between">
-                <Trans>From</Trans>
-                <input
-                  type="date"
-                  className={dateInput}
-                  value={custom.from}
-                  max={custom.to}
-                  onChange={(e) => e.target.value && setCustom({ ...custom, from: e.target.value })}
-                  aria-invalid={invalid}
-                  data-testid="trends-from"
-                />
-              </label>
-              <label className="inline-flex shrink-0 items-center gap-1.5 text-small text-faint @max-form:justify-between">
-                <Trans>To</Trans>
-                <input
-                  type="date"
-                  className={dateInput}
-                  value={custom.to}
-                  min={custom.from}
-                  onChange={(e) => e.target.value && setCustom({ ...custom, to: e.target.value })}
-                  aria-invalid={invalid}
-                  data-testid="trends-to"
-                />
-              </label>
-            </>
-          )}
-          <Segmented
-            value={granularity}
-            label={t`Split by`}
-            onChange={setGranularity}
-            items={GRANULARITIES.map((g) => ({ value: g, label: granularityText[g], testId: `trends-gran-${g}` }))}
-          />
-          <span className="h-5 w-px shrink-0 bg-border @max-form:hidden" aria-hidden />
-          <div className="contents @max-form:col-span-2 @max-form:grid @max-form:grid-cols-2 @max-form:gap-2">
-            <Filter
-              label={<Trans>Group by</Trans>}
-              value={group}
-              onChange={(v) => setGroup(v as ReportGroupBy | "")}
-              testId="trends-group"
-            >
-              <NativeSelectOption value="">{t`Nothing`}</NativeSelectOption>
-              {GROUPS.map((g) => (
-                <NativeSelectOption key={g} value={g}>
-                  {groupText[g]}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-            <Filter
-              label={groupText.inbox}
-              value={filters.inbox}
-              onChange={(v) => setFilter("inbox", v)}
-              testId="trends-filter-inbox"
-            >
-              {all}
-              {inboxes.map((x) => (
-                <NativeSelectOption key={x.id} value={x.id}>
-                  {x.name}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-            <Filter
-              label={groupText.channel}
-              value={filters.channel}
-              onChange={(v) => setFilter("channel", v)}
-              testId="trends-filter-channel"
-            >
-              {all}
-              {CHANNELS.map((k) => (
-                <NativeSelectOption key={k} value={k}>
-                  {text.channel[k]}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-            <Filter
-              label={groupText.label}
-              value={filters.label}
-              onChange={(v) => setFilter("label", v)}
-              testId="trends-filter-label"
-            >
-              {all}
-              {labels.map((x) => (
-                <NativeSelectOption key={x.id} value={x.id}>
-                  {x.name}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-            <Filter
-              label={groupText.team}
-              value={filters.team}
-              onChange={(v) => setFilter("team", v)}
-              testId="trends-filter-team"
-            >
-              {all}
-              {teams.map((x) => (
-                <NativeSelectOption key={x.id} value={x.id}>
-                  {x.name}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-            <Filter
-              label={t`Origin`}
-              value={filters.origin}
-              onChange={(v) => setFilter("origin", v)}
-              testId="trends-filter-origin"
-            >
-              {all}
-              <NativeSelectOption value="support">{t`Support only`}</NativeSelectOption>
-              <NativeSelectOption value="outbound">{t`Replies to mail we sent`}</NativeSelectOption>
-            </Filter>
-            <Filter
-              label={groupText.member}
-              value={filters.member}
-              onChange={(v) => setFilter("member", v)}
-              testId="trends-filter-member"
-            >
-              {all}
-              {members.map((x) => (
-                <NativeSelectOption key={x.id} value={x.id}>
-                  {x.name || x.email}
-                </NativeSelectOption>
-              ))}
-            </Filter>
-          </div>
-        </div>
-      </ToolbarPortal>
-      <ActionsPortal>
-        <ShortcutTip label={t`Export CSV`}>
-          <Button
-            variant="plain"
-            size="icon-bar"
-            disabled={invalid || exporting}
-            onClick={onExport}
-            aria-label={t`Export CSV`}
-            data-testid="trends-export"
-          >
-            <DownloadIcon aria-hidden />
-          </Button>
-        </ShortcutTip>
-      </ActionsPortal>
-    </>
+    <NativeSelect
+      id={id}
+      size="sm"
+      className="w-48"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label={label}
+      data-testid={testId}
+    >
+      {none !== undefined && <NativeSelectOption value="">{none}</NativeSelectOption>}
+      {options.map((o) => (
+        <NativeSelectOption key={o.value} value={o.value}>
+          {o.label}
+        </NativeSelectOption>
+      ))}
+    </NativeSelect>
   )
 }
 
@@ -739,6 +529,7 @@ function GroupTable({
   return (
     <DataTable
       look="ruled"
+      stack
       testId="trends-groups"
       label={t`Figures by group`}
       rows={sorted}
@@ -787,7 +578,12 @@ function GroupTable({
 export function TrendsReport() {
   const { t, i18n } = useLingui()
   const [params, setParams] = useSearchParams()
-  const [inbox, setInbox] = useInboxFilter()
+  const { id: productId } = useProduct()
+  const parts = useReportParts("trends")
+  const text = useEnumText()
+  const labels = useLabels().data ?? []
+  const teams = useTeams().data ?? []
+  const members = useMembers().data ?? []
   const [exporting, setExporting] = useState(false)
   const [failure, setFailure] = useState<unknown>()
   const today = dayKey(new Date(useNow(60_000)))
@@ -802,7 +598,6 @@ export function TrendsReport() {
   const rawGroup = params.get("group") as ReportGroupBy | null
   const group = rawGroup && GROUPS.includes(rawGroup) ? rawGroup : ""
   const filters = {
-    inbox,
     channel: params.get("channel") ?? "",
     label: params.get("label") ?? "",
     team: params.get("team") ?? "",
@@ -825,7 +620,7 @@ export function TrendsReport() {
     ...range,
     granularity,
     group_by: group || undefined,
-    inbox_id: filters.inbox,
+    product_inbox_id: productId,
     channel_kind: (filters.channel as ChannelKind) || undefined,
     label_id: filters.label,
     team_id: filters.team,
@@ -941,90 +736,247 @@ export function TrendsReport() {
   }
   const empty =
     report.data && !hasActivity(report.data.totals) && !report.data.series.some((p) => hasActivity(p.values))
+  const setPreset = (p: Preset) =>
+    set(
+      p === "custom"
+        ? { range: p, from: range.from, to: range.to }
+        : { range: p === "30d" ? undefined : p, from: undefined, to: undefined }
+    )
+  const presetText: Record<Preset, string> = {
+    today: t`Today`,
+    "7d": t`Last 7 days`,
+    "30d": t`Last 30 days`,
+    month: t`This month`,
+    lastmonth: t`Last month`,
+    "3m": t`Last 3 months`,
+    "6m": t`Last 6 months`,
+    "12m": t`Last 12 months`,
+    custom: t`Custom`,
+  }
+  const granularityText: Record<ReportGranularity, string> = { day: t`Days`, week: t`Weeks`, month: t`Months` }
+  const groupText: Record<ReportGroupBy, string> = {
+    inbox: t`Product`,
+    channel: t`Channel`,
+    label: t`Label`,
+    team: t`Team`,
+    member: t`Member`,
+  }
+  const all = t`All`
+  const fields: { key: string; label: string; value: string; none: string; options: Option[]; testId: string }[] = [
+    {
+      key: "group",
+      label: t`Group by`,
+      value: group,
+      none: t`Nothing`,
+      options: GROUPS.map((g) => ({ value: g, label: groupText[g] })),
+      testId: "trends-group",
+    },
+    {
+      key: "channel",
+      label: groupText.channel,
+      value: filters.channel,
+      none: all,
+      options: CHANNELS.map((k) => ({ value: k, label: text.channel[k] })),
+      testId: "trends-filter-channel",
+    },
+    {
+      key: "label",
+      label: groupText.label,
+      value: filters.label,
+      none: all,
+      options: labels.map((x) => ({ value: x.id, label: x.name })),
+      testId: "trends-filter-label",
+    },
+    {
+      key: "team",
+      label: groupText.team,
+      value: filters.team,
+      none: all,
+      options: teams.map((x) => ({ value: x.id, label: x.name })),
+      testId: "trends-filter-team",
+    },
+    {
+      key: "origin",
+      label: t`Origin`,
+      value: filters.origin,
+      none: all,
+      options: [
+        { value: "support", label: t`Support only` },
+        { value: "outbound", label: t`Replies to mail we sent` },
+      ],
+      testId: "trends-filter-origin",
+    },
+    {
+      key: "member",
+      label: groupText.member,
+      value: filters.member,
+      none: all,
+      options: members.map((x) => ({ value: x.id, label: x.name || x.email })),
+      testId: "trends-filter-member",
+    },
+  ]
+  const chips: ActiveFilter[] = fields
+    .filter((f) => f.value)
+    .map((f) => ({
+      key: f.key,
+      label: f.label,
+      value: f.options.find((o) => o.value === f.value)?.label ?? f.value,
+      onRemove: () => set({ [f.key]: undefined }),
+    }))
   return (
-    <>
-      <Controls
-        preset={preset}
-        setPreset={(p) =>
-          set(
-            p === "custom"
-              ? { range: p, from: range.from, to: range.to, by: params.get("by") ?? undefined }
-              : { range: p === "30d" ? undefined : p, from: undefined, to: undefined }
-          )
-        }
-        custom={{ from: range.from, to: range.to }}
-        setCustom={(c) => set({ range: "custom", from: c.from, to: c.to })}
-        granularity={granularity}
-        setGranularity={(g) => set({ by: g })}
-        group={group}
-        setGroup={(g) => set({ group: g || undefined })}
-        filters={filters}
-        setFilter={(k, v) => (k === "inbox" ? setInbox(v) : set({ [k]: v || undefined }))}
-        invalid={invalid}
-        exporting={exporting}
-        onExport={onExport}
-      />
-      {invalid && (
-        <p className="text-caption text-bad" role="alert">
-          <Trans>The end must not be before the start, and the range can be at most 13 months.</Trans>
-        </p>
-      )}
-      <ErrorLine error={report.error ?? failure} />
-      {report.isPending && !invalid ? (
-        <ReportSkeleton tiles={5} testId="trends-loading" />
-      ) : (
-        report.data && (
-          <div
-            className={cn("flex flex-col gap-5 transition-opacity", report.isPlaceholderData && "opacity-60")}
-            data-testid="trends"
-          >
-            <p className="text-small text-faint" data-testid="trends-built-until">
-              {builtText ? <Trans>Data up to {builtText}</Trans> : <Trans>The figures are still being prepared.</Trans>}
-            </p>
-            {empty ? (
-              <EmptyView
-                icon={<ChartLineIcon aria-hidden className="size-6 text-faint" />}
-                title={<Trans>No activity in this period</Trans>}
-                text={
-                  <Trans>Nothing was opened, replied to or closed here. Try a longer period or other filters.</Trans>
-                }
-                testId="trends-empty"
+    <PlaceFrame
+      title={t`Support`}
+      parts={parts}
+      filter={
+        <>
+          <FilterField label={<Trans>Split by</Trans>}>
+            {() => (
+              <Segmented
+                value={granularity}
+                label={t`Split by`}
+                onChange={(g) => set({ by: g })}
+                itemClassName="h-6 px-2 text-small"
+                items={GRANULARITIES.map((g) => ({ value: g, label: granularityText[g], testId: `trends-gran-${g}` }))}
               />
-            ) : (
-              <>
-                <Stats testId="trends-tiles">
-                  {tiles.map((x) => (
-                    <Stat
-                      key={x.key}
-                      label={x.label}
-                      value={x.cur === undefined ? none : x.value}
-                      quiet={x.cur === undefined}
-                      hint={
-                        hasDelta(x.cur, x.prev, x.kind) ? (
-                          <Delta cur={x.cur} prev={x.prev} kind={x.kind} better={x.better} />
-                        ) : undefined
-                      }
-                      testId={`trends-tile-${x.key}`}
-                    />
-                  ))}
-                </Stats>
-                <div className="grid grid-cols-2 gap-x-5 gap-y-7 @max-report:grid-cols-1">
-                  <VolumeChart series={report.data.series} granularity={granularity} />
-                  <TimesChart series={report.data.series} granularity={granularity} />
-                </div>
-                {group && report.data.groups && (
-                  <>
-                    <h2 className="m-0 mt-3 text-base font-semibold tracking-tight">
-                      <Trans>By group</Trans>
-                    </h2>
-                    <GroupTable by={group} groups={report.data.groups} totals={report.data.totals} />
-                  </>
-                )}
-              </>
             )}
-          </div>
-        )
-      )}
-    </>
+          </FilterField>
+          {fields.map((f) => (
+            <FilterField key={f.key} label={f.label}>
+              {(id) => (
+                <Choice
+                  id={id}
+                  value={f.value}
+                  onChange={(v) => set({ [f.key]: v || undefined })}
+                  options={f.options}
+                  none={f.none}
+                  testId={f.testId}
+                />
+              )}
+            </FilterField>
+          ))}
+        </>
+      }
+      tools={
+        <>
+          <Choice
+            value={preset}
+            onChange={(v) => setPreset(v as Preset)}
+            options={PRESETS.map((p) => ({ value: p, label: presetText[p] }))}
+            label={t`Period`}
+            testId="trends-preset"
+          />
+          {preset === "custom" && (
+            <>
+              <input
+                type="date"
+                className={dateInput}
+                value={range.from}
+                max={range.to}
+                onChange={(e) => e.target.value && set({ from: e.target.value, to: range.to })}
+                aria-label={t`From`}
+                aria-invalid={invalid}
+                data-testid="trends-from"
+              />
+              <input
+                type="date"
+                className={dateInput}
+                value={range.to}
+                min={range.from}
+                onChange={(e) => e.target.value && set({ from: range.from, to: e.target.value })}
+                aria-label={t`To`}
+                aria-invalid={invalid}
+                data-testid="trends-to"
+              />
+            </>
+          )}
+        </>
+      }
+      actions={
+        <ShortcutTip label={t`Export CSV`}>
+          <Button
+            variant="plain"
+            size="icon-bar"
+            disabled={invalid || exporting}
+            onClick={onExport}
+            aria-label={t`Export CSV`}
+            data-testid="trends-export"
+          >
+            <DownloadIcon aria-hidden />
+          </Button>
+        </ShortcutTip>
+      }
+      chips={chips}
+      onClearChips={() => set(Object.fromEntries(fields.map((f) => [f.key, undefined])))}
+      testId="reports"
+      headTestId="reports-head"
+    >
+      <PlaceBody>
+        {invalid && (
+          <p className="text-caption text-bad" role="alert">
+            <Trans>The end must not be before the start, and the range can be at most 13 months.</Trans>
+          </p>
+        )}
+        <ErrorLine error={report.error ?? failure} />
+        {report.isPending && !invalid ? (
+          <ReportSkeleton tiles={5} testId="trends-loading" />
+        ) : (
+          report.data && (
+            <div
+              className={cn("flex flex-col gap-5 transition-opacity", report.isPlaceholderData && "opacity-60")}
+              data-testid="trends"
+            >
+              <p className="text-small text-faint" data-testid="trends-built-until">
+                {builtText ? (
+                  <Trans>Data up to {builtText}</Trans>
+                ) : (
+                  <Trans>The figures are still being prepared.</Trans>
+                )}
+              </p>
+              {empty ? (
+                <EmptyView
+                  icon={<ChartLineIcon aria-hidden className="size-6 text-faint" />}
+                  title={<Trans>No activity in this period</Trans>}
+                  text={
+                    <Trans>Nothing was opened, replied to or closed here. Try a longer period or other filters.</Trans>
+                  }
+                  testId="trends-empty"
+                />
+              ) : (
+                <>
+                  <Stats testId="trends-tiles">
+                    {tiles.map((x) => (
+                      <Stat
+                        key={x.key}
+                        label={x.label}
+                        value={x.cur === undefined ? none : x.value}
+                        quiet={x.cur === undefined}
+                        hint={
+                          hasDelta(x.cur, x.prev, x.kind) ? (
+                            <Delta cur={x.cur} prev={x.prev} kind={x.kind} better={x.better} />
+                          ) : undefined
+                        }
+                        testId={`trends-tile-${x.key}`}
+                      />
+                    ))}
+                  </Stats>
+                  <div className="grid grid-cols-2 gap-x-5 gap-y-7 @max-report:grid-cols-1">
+                    <VolumeChart series={report.data.series} granularity={granularity} />
+                    <TimesChart series={report.data.series} granularity={granularity} />
+                  </div>
+                  {group && report.data.groups && (
+                    <>
+                      <h2 className="m-0 mt-3 text-base font-semibold tracking-tight">
+                        <Trans>By group</Trans>
+                      </h2>
+                      <GroupTable by={group} groups={report.data.groups} totals={report.data.totals} />
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          )
+        )}
+      </PlaceBody>
+    </PlaceFrame>
   )
 }

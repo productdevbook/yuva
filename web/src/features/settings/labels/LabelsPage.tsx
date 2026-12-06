@@ -1,17 +1,16 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { PencilIcon, PlusIcon, TagIcon, Trash2Icon } from "lucide-react"
+import { PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { LabelForm } from "@/features/settings/labels/LabelForm"
 import { SettingsList } from "@/components/common/SettingsGroup"
 import { mix } from "@/components/common/FormParts"
@@ -42,18 +41,10 @@ export function LabelsPage() {
     name: l.name,
     onToggle: (range) => selection.toggle(l.id, range),
   })
-  const add = canManage && (
-    <Button size="bar" variant="ink" onClick={() => setEditing("new")} disabled={!!editing} data-testid="label-new">
-      <PlusIcon />
-      <Trans>New label</Trans>
-    </Button>
-  )
+  const add: PrimaryAction | undefined =
+    canManage && !editing ? { label: t`New label`, onClick: () => setEditing("new"), testId: "label-new" } : undefined
   return (
-    <>
-      <GeneralHeader current="labels" plain />
-      <Intro action={add}>
-        <Trans>Sort conversations by topic. Each label also gets its own view in the sidebar.</Trans>
-      </Intro>
+    <SettingsPage part="labels" width="list" primary={add}>
       {editing && (
         <LabelForm
           key={editing === "new" ? "new" : editing.id}
@@ -66,15 +57,11 @@ export function LabelsPage() {
           <ListSkeleton rows={3} />
         </SettingsList>
       ) : rows.length === 0 ? (
-        <EmptyView
-          icon={<TagIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No labels yet</Trans>}
-          text={<Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>}
-          testId="labels-empty"
-        />
+        <SettingsEmpty action={add} testId="labels-empty">
+          <Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>
+        </SettingsEmpty>
       ) : (
         <>
-          {canManage && <SelectAllRow selection={selection} total={rows.length} />}
           <SettingsList label={t`Labels`} testId="labels-list">
             {rows.map((l) => {
               const n = open.get(l.id) ?? 0
@@ -157,6 +144,6 @@ export function LabelsPage() {
         />
       )}
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

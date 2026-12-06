@@ -4,7 +4,7 @@ import { XIcon, ZapIcon } from "lucide-react"
 import { useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { macroSteps, type MacroPick } from "@/features/conversation/macros"
-import { useLabels, useMemberMap } from "@/lib/workspace"
+import { memberName, useLabels, useMemberMap } from "@/lib/workspace"
 
 function useDuration() {
   const { i18n } = useLingui()
@@ -36,7 +36,7 @@ function useStepText() {
       case "assignee": {
         if (!step.id) return t`Unassign`
         const m = members.get(step.id)
-        const name = m ? m.name || m.email : "?"
+        const name = m ? memberName(m) : "?"
         return t`Assign to ${name}`
       }
       case "status": {
@@ -63,7 +63,7 @@ export function MacroChips({ pick, onChange }: { pick: MacroPick; onChange: (pic
     .map((s) => ({ ...s, label: stepText(pick, s) }))
   const chip = "flex max-w-full items-center gap-1.5 rounded-lg border bg-background py-0.5 ps-2 pe-0.5 text-caption"
   return (
-    <ul className="flex flex-wrap gap-1.5 px-4 pb-2" data-testid="composer-macro">
+    <ul className="flex flex-wrap gap-1.5 px-3 pb-2" data-testid="composer-macro">
       <li className={chip}>
         <ZapIcon className="size-3 shrink-0 text-brand" />
         <span className="max-w-48 truncate font-medium">{pick.macro.name}</span>

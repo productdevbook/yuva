@@ -139,10 +139,6 @@ msgstr "분석 속성"
 msgid "Another help center already uses this address, now or before."
 msgstr "다른 도움말 센터가 현재 또는 이전에 이 주소를 사용합니다."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "자주 묻는 질문에는 한 번만, 글로 답하세요. 제품마다 문서, 컬렉션, 사람들이 검색한 내용의 보고서가 있는 고유한 도움말 센터가 생깁니다. 페이지는 Yuva가 호스팅하므로 사이트에 설치할 것이 없습니다."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "문서"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "문서 조회수"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "문서"
 
@@ -277,6 +274,10 @@ msgstr "코드 블록"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "컬렉션"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "컬렉션"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "방문자가 둘러볼 수 있도록 문서를 묶으세요. 컬렉션�
 msgid "Heading"
 msgstr "제목"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "도움말 센터"
@@ -624,10 +626,6 @@ msgstr "새 문서"
 msgid "New collection"
 msgstr "새 컬렉션"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product}의 새 도움말 센터"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "이 기간에 “아니요”를 받은 문서가 없습니다."
@@ -662,10 +660,9 @@ msgstr "임시 저장본이 없습니다."
 msgid "No earlier versions yet."
 msgstr "이전 버전이 아직 없습니다."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0}의 도움말 센터가 아직 없습니다"
+msgid "No help center yet"
+msgstr "아직 도움말 센터가 없습니다"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "문서 검색…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "검색 공백"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "제목 검색"
 
@@ -906,10 +907,6 @@ msgstr "검색"
 msgid "Searches with no result"
 msgstr "결과 없는 검색"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "모두 선택"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "전송됨"
@@ -918,6 +915,7 @@ msgstr "전송됨"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "설정"

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 
 import { ErrorLine, Notice, Segmented } from "@/components/common"
-import { BROADCAST_KEYS } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS } from "@/components/common/shortcuts"
 import { formatBytes, languageName } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"

@@ -48,7 +48,7 @@ export function BulkFailuresDialog({
             const title = row?.subject || row?.contact.name || row?.last_message?.text
             return (
               <li key={f.id} className="flex min-w-0 flex-col" data-testid="bulk-failure">
-                <Link to={`/conversations/${f.id}`} className="truncate font-medium hover:underline" onClick={onClose}>
+                <Link to={`/inbox/${f.id}`} className="truncate font-medium hover:underline" onClick={onClose}>
                   {title || <Trans>No subject</Trans>}
                 </Link>
                 <span className="text-small text-bad">

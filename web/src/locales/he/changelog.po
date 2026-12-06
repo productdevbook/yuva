@@ -469,10 +469,6 @@ msgstr "חיפוש רשומות"
 msgid "Search entries…"
 msgstr "חיפוש ברשומות…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "בחירת הכול"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "שליחה דרך"
@@ -534,10 +530,6 @@ msgstr "מנויים: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "ספרו ללקוחות של {inboxName} מה חדש, משופר ומתוקן. הוא נשאר לא מפורסם עד שתפרסמו אותו."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "ספר ללקוחות שלך מה חדש, משופר ותוקן, בדף ציבורי, בווידג׳ט הצ׳אט ובדואר אלקטרוני."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

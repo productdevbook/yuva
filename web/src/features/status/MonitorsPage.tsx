@@ -9,7 +9,7 @@ import {
   TriangleAlertIcon,
 } from "lucide-react"
 import { useRef, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router"
+import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
 import { ErrorLine, Notice, toast, useConfirm } from "@/components/common"
 import { DetailHead } from "@/components/common/DetailLayout"
@@ -18,11 +18,10 @@ import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { EachBulkBar } from "@/components/common/EachBulk"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { PropertiesPanel, PropertyGroup, PropertyRow } from "@/components/common/PropertiesPanel"
-import { keyLabel, MONITOR_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { keyLabel, MONITOR_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { formatDate, formatDuration, formatRelative, formatShort } from "@/components/common/text"
-import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -31,7 +30,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Overline } from "@/components/common/Overline"
 import { useClosedGroups } from "@/features/broadcasts/BroadcastsFrame"
@@ -54,7 +52,7 @@ import {
 } from "@/features/status/queries"
 import { ResponseChart } from "@/features/status/ResponseChart"
 import { useStatusScope } from "@/features/status/scope"
-import { StatusDetail, StatusShell, useScopedLink } from "@/features/status/StatusFrame"
+import { StatusDetail, useStatusParts } from "@/features/status/StatusFrame"
 import { isClosed, useStatusText } from "@/features/status/text"
 import { usePercent } from "@/features/status/UptimeBars"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -524,6 +522,7 @@ const STATE_DOT = { success: "bg-ok", danger: "bg-bad", muted: "bg-muted-foregro
 
 function MonitorRow({
   m,
+  state,
   check,
   page,
   inbox,
@@ -534,6 +533,7 @@ function MonitorRow({
   onIncident,
 }: {
   m: StatusMonitor
+  state?: string
   check?: RowCheck
   page?: StatusPage
   inbox?: Inbox
@@ -557,7 +557,7 @@ function MonitorRow({
   const cert = expires && days !== null && days <= warnDays
   return (
     <ListRow
-      to={monitorLink(m.id)}
+      to={monitorLink(m.id, state)}
       rowId={m.id}
       cursor={cursor}
       check={check}
@@ -641,7 +641,6 @@ export function MonitorsPage() {
   const navigate = useNavigate()
   const { monitorId = "" } = useParams()
   const { canManage } = useSession()
-  const link = useScopedLink()
   const { items: pages, pages: pagesQuery, inboxOf } = useStatusScope()
   const ids = pages.map((p) => p.id)
   const monitors = usePagesMonitors(ids)
@@ -650,8 +649,11 @@ export function MonitorsPage() {
   const byComponent = new Map(components.map((c) => [c.id, c]))
   const byPage = new Map(pages.map((p) => [p.id, p]))
   const now = useNow(60_000)
-  const [filter, setFilter] = useState<Filter>("all")
-  const [filterOpen, setFilterOpen] = useState(false)
+  const raw = useSearchParams()[0].get("state") as Filter | null
+  const filter: Filter = raw && FILTERS.includes(raw) ? raw : "all"
+  const state = filter === "all" ? undefined : filter
+  const to = (f: Filter) => (f === "all" ? "/monitors" : `/monitors?state=${f}`)
+  const parts = useStatusParts("monitors")
   const [closed, toggleGroup] = useClosedGroups()
   const [form, setForm] = useState<{ edit?: StatusMonitor } | null>(null)
   const [token, setToken] = useState<{ monitor: StatusMonitorWithToken; rotated: boolean } | null>(null)
@@ -688,7 +690,7 @@ export function MonitorsPage() {
   const { cursorId } = useListCursor(
     rows,
     null,
-    (id) => navigate(monitorLink(id)),
+    (id) => navigate(monitorLink(id, state)),
     listing && !busy,
     listRef,
     true,
@@ -697,20 +699,20 @@ export function MonitorsPage() {
   const step = (by: number) => {
     const at = selected ? rows.findIndex((m) => m.id === selected.id) : -1
     const next = rows[Math.min(rows.length - 1, Math.max(0, at + by))]
-    if (next) navigate(monitorLink(next.id), { replace: true })
+    if (next) navigate(monitorLink(next.id, state), { replace: true })
   }
   useHotkeys(
     monitorId
       ? {
           [MONITOR_KEYS.previous]: () => step(-1),
           [MONITOR_KEYS.next]: () => step(1),
-          Escape: () => navigate(link("/monitors")),
+          Escape: () => navigate(to(filter)),
         }
       : {
-          [MONITOR_KEYS.all]: () => setFilter("all"),
-          [MONITOR_KEYS.down]: () => setFilter("down"),
-          [MONITOR_KEYS.up]: () => setFilter("up"),
-          [MONITOR_KEYS.paused]: () => setFilter("paused"),
+          [MONITOR_KEYS.all]: () => navigate(to("all"), { replace: true }),
+          [MONITOR_KEYS.down]: () => navigate(to("down"), { replace: true }),
+          [MONITOR_KEYS.up]: () => navigate(to("up"), { replace: true }),
+          [MONITOR_KEYS.paused]: () => navigate(to("paused"), { replace: true }),
           ...(canManage && pages.length > 0 ? { [MONITOR_KEYS.add]: () => setForm({}) } : {}),
           ...(canManage ? { [SHORTCUTS.select]: () => cursorId && selection.toggle(cursorId) } : {}),
         },
@@ -738,7 +740,6 @@ export function MonitorsPage() {
 
   const names: Record<Filter, string> = { all: t`All`, down: t`Down`, up: t`Up`, paused: t`Paused` }
   const groupNames: Record<Group, string> = { ...names, pending: t`Waiting` }
-  const fmt = new Intl.NumberFormat(i18n.locale)
 
   const forms = (
     <>
@@ -777,7 +778,7 @@ export function MonitorsPage() {
   )
 
   if (monitorId) {
-    const back = { label: t`Monitors`, to: link("/monitors") }
+    const back = { label: t`Monitors`, to: to(filter) }
     if (!selected)
       return (
         <StatusDetail back={back} title={t`Monitor`} testId="status-monitors">
@@ -823,47 +824,28 @@ export function MonitorsPage() {
     )
   }
 
-  const chips: ActiveFilter[] =
-    filter === "all" ? [] : [{ key: "state", label: t`State`, value: names[filter], onRemove: () => setFilter("all") }]
   return (
-    <StatusShell
-      view="monitors"
-      testId="status-monitors"
-      scrollRef={listRef}
-      chips={chips}
-      filter={
-        pages.length > 0 && (
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={chips.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="monitors-filters">
-              <FilterField label={<Trans>State</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={filter}
-                    onChange={(e) => setFilter(e.target.value as Filter)}
-                    className="w-36"
-                    data-testid="monitors-state"
-                  >
-                    {FILTERS.map((f) => (
-                      <NativeSelectOption key={f} value={f}>
-                        {`${names[f]} · ${fmt.format(counts[f])}`}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
-        )
+    <PlaceFrame
+      title={t`Monitors`}
+      parts={parts}
+      states={
+        pages.length > 0
+          ? {
+              label: t`State`,
+              current: filter,
+              items: FILTERS.map((f) => ({
+                key: f,
+                label: names[f],
+                to: to(f),
+                count: counts[f],
+                testId: `monitors-state-${f}`,
+              })),
+            }
+          : undefined
       }
+      scrollRef={listRef}
+      testId="status-monitors"
+      headTestId="monitors-head"
       primary={
         canManage && pages.length > 0 && !form
           ? {
@@ -889,7 +871,7 @@ export function MonitorsPage() {
           text={<Trans>Monitors set the state of a status page component. Create a status page first.</Trans>}
           action={
             canManage && (
-              <Button variant="line" size="bar" render={<Link to={link("/status")} />}>
+              <Button variant="line" size="bar" render={<Link to="/status" />}>
                 <Trans>Status pages</Trans>
               </Button>
             )
@@ -909,11 +891,6 @@ export function MonitorsPage() {
         />
       ) : (
         <>
-          {canManage && (
-            <SelectAllRow selection={selection} total={rows.length} label={t`Select all`}>
-              <Trans>Select all</Trans>
-            </SelectAllRow>
-          )}
           <ul className="m-0 flex list-none flex-col p-0" aria-label={t`Monitors`} data-testid="status-monitor-list">
             {groups.map((g) => (
               <li key={g.key} className="flex flex-col" data-testid="list-group">
@@ -943,6 +920,7 @@ export function MonitorsPage() {
                         <MonitorRow
                           key={m.id}
                           m={m}
+                          state={state}
                           page={page}
                           inbox={inboxOf(page)}
                           component={byComponent.get(m.component_id)}
@@ -1012,6 +990,6 @@ export function MonitorsPage() {
           ]}
         />
       )}
-    </StatusShell>
+    </PlaceFrame>
   )
 }

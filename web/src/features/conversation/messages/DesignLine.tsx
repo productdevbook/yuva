@@ -3,7 +3,7 @@ import { LayoutTemplateIcon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine } from "@/components/common"
-import { EmailHtml } from "@/components/common/EmailHtml"
+import { MailHtml } from "@/components/common/MailHtml"
 import { useLanguageName } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -53,7 +53,7 @@ export function DesignLine({ m }: { m: Message }) {
       {open && detail.isPending && <Skeleton className="w-full" style={{ height: HEIGHT }} />}
       {html && (
         <div className="overflow-hidden rounded-xl border">
-          <EmailHtml html={html} images original heightKey={`${m.id}:design`} initialHeight={HEIGHT} />
+          <MailHtml html={html} images original heightKey={`${m.id}:design`} initialHeight={HEIGHT} />
         </div>
       )}
     </div>

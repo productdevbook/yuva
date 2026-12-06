@@ -3,15 +3,15 @@ import { MegaphoneIcon, TriangleAlertIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { InboxMark } from "@/components/common"
 import { FormGrid, FormPage } from "@/components/common/FormPage"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { PropertiesPanel, PropertyBody, PropertyGroup, PropertyNote } from "@/components/common/PropertiesPanel"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { ToneChip } from "@/components/common/ToneChip"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -300,7 +300,7 @@ export function EntryPreview({ changelog, entry }: { changelog: Changelog; entry
         <PropertyBody>
           <div className="overflow-hidden rounded-panel border border-hairline bg-surface">
             <div className="flex items-center gap-2 px-4 py-3">
-              {inbox && <InboxMark name={inbox.name} color={inbox.branding.color} className="size-5.5 text-caption" />}
+              {inbox && <InboxMark name={inbox.name} color={productColor(inbox)} className="size-5.5 text-caption" />}
               <span className="flex-1 text-body font-semibold">
                 <Trans>What’s new</Trans>
               </span>
@@ -369,7 +369,6 @@ export function EntryList({
   active: boolean
   onCursor?: (e: ChangelogEntrySummary | undefined) => void
 }) {
-  const { t } = useLingui()
   const navigate = useNavigate()
   const inboxes = new Map((useInboxes().data ?? []).map((i) => [i.id, i]))
   const selection = useSelection(
@@ -429,9 +428,6 @@ export function EntryList({
         />
       ) : (
         <>
-          <SelectAllRow selection={selection} total={rows.length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
           <ul className="m-0 flex list-none flex-col p-0" data-testid="list">
             {rows.map((e) => {
               const c = changelogs.get(e.changelog_id)

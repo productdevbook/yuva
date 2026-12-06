@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BookOpenIcon, CheckIcon, InboxIcon, MailIcon, MoreHorizontalIcon, PlusIcon, XIcon } from "lucide-react"
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router"
+import { BookOpenIcon, CheckIcon, InboxIcon, MailIcon, MoreHorizontalIcon, XIcon } from "lucide-react"
+import { Link, Navigate, useSearchParams } from "react-router"
 
-import { ErrorLine, Notice, TopPortal, useConfirm } from "@/components/common"
+import { ErrorLine, Notice, useConfirm } from "@/components/common"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ListRow } from "@/components/common/ListRow"
 import { formatDate, formatDateTime, formatShort, useErrorText } from "@/components/common/text"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -20,8 +20,7 @@ import { useNumber } from "@/features/broadcasts/BroadcastParts"
 import { isWaiting, MigrationStateTag, useMigrationConfirms, useStateAnnouncement } from "@/features/migrations/parts"
 import { useDeleteMigration, useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
 import { guideUrl, isHelpdesk } from "@/features/migrations/text"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { GeneralHeader } from "@/features/settings/GeneralTabs"
+import { SettingsPage } from "@/features/settings/SettingsPage"
 import type { Migration } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes, useMemberMap } from "@/lib/workspace"
@@ -33,33 +32,53 @@ type Show = "active" | "finished"
 export function MigrationsPage() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const navigate = useNavigate()
   const list = useMigrations()
-  const [filter] = useInboxFilter()
   const [params] = useSearchParams()
   const show: Show | "" =
     params.get("show") === "active" || params.get("show") === "finished" ? (params.get("show") as Show) : ""
-  const all = (list.data?.pages.flatMap((p) => p.items) ?? []).filter((m) => !filter || m.inbox_id === filter)
+  const all = list.data?.pages.flatMap((p) => p.items) ?? []
   const finished = (m: Migration) => FINISHED_STATES.includes(m.state)
   const items = all.filter((m) => !show || (show === "finished") === finished(m))
   const announcement = useStateAnnouncement(all)
   if (!canManage) return <Navigate to="/settings/profile" replace />
-  const start = () => navigate(filter ? `/migrations/new?inbox=${filter}` : "/migrations/new")
+  const add: PrimaryAction = { label: t`New import`, to: "/migrations/new", testId: "migration-new" }
   return (
-    <>
-      <GeneralHeader current="migrations" plain />
-      <TopPortal>
-        <Button size="bar" variant="ink" onClick={start} data-testid="migration-new">
-          <PlusIcon />
-          <Trans>New import</Trans>
-        </Button>
-      </TopPortal>
-      <p className="m-0 text-small text-muted-foreground">
-        <Trans>
-          Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads
-          the source; nothing there is changed.
-        </Trans>
-      </p>
+    <SettingsPage
+      part="migrations"
+      width="list"
+      primary={add}
+      states={
+        all.length > 0
+          ? {
+              label: t`Show`,
+              current: show || "all",
+              items: [
+                {
+                  key: "all",
+                  label: t`All imports`,
+                  to: { search: "" },
+                  count: all.length,
+                  testId: "migrations-show-all",
+                },
+                {
+                  key: "active",
+                  label: t`Active`,
+                  to: { search: "?show=active" },
+                  count: all.filter((m) => !finished(m)).length,
+                  testId: "migrations-show-active",
+                },
+                {
+                  key: "finished",
+                  label: t`Finished`,
+                  to: { search: "?show=finished" },
+                  count: all.filter(finished).length,
+                  testId: "migrations-show-finished",
+                },
+              ],
+            }
+          : undefined
+      }
+    >
       {announcement}
       {params.get("result") === "expired" && (
         <Notice tone="danger" icon={XIcon} role="alert" data-testid="migration-sign-in-result">
@@ -86,34 +105,7 @@ export function MigrationsPage() {
           </p>
         </Notice>
       )}
-      <div className="min-w-0 border-b border-hairline" data-testid="migrations-list">
-        <ViewTabs
-          label={t`Show`}
-          current={show || "all"}
-          tabs={[
-            {
-              key: "all",
-              label: t`All imports`,
-              to: { search: "" },
-              count: all.length,
-              testId: "migrations-show-all",
-            },
-            {
-              key: "active",
-              label: t`Active`,
-              to: { search: "?show=active" },
-              count: all.filter((m) => !finished(m)).length,
-              testId: "migrations-show-active",
-            },
-            {
-              key: "finished",
-              label: t`Finished`,
-              to: { search: "?show=finished" },
-              count: all.filter(finished).length,
-              testId: "migrations-show-finished",
-            },
-          ]}
-        />
+      <div className="-mx-4 min-w-0 phone:-mx-3" data-testid="migrations-list">
         {list.isPending ? (
           <ListSkeleton rows={3} />
         ) : all.length === 0 && !list.error ? (
@@ -136,7 +128,7 @@ export function MigrationsPage() {
           </div>
         )}
       </div>
-    </>
+    </SettingsPage>
   )
 }
 
@@ -144,11 +136,10 @@ function Empty() {
   return (
     <EmptyView
       testId="migrations-empty"
-      title={<Trans>No imports yet.</Trans>}
-      text={
+      title={
         <Trans>
-          Moving from Gmail, Google Workspace, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX, any IMAP server or another
-          help desk? Yuva copies the history into an inbox, newest first, while your team keeps working.
+          Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads
+          the source; nothing there is changed.
         </Trans>
       }
       action={

@@ -4,12 +4,13 @@ import { ArrowUpRightIcon, MoreHorizontalIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { InboxMark } from "@/components/common"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { ToneChip } from "@/components/common/ToneChip"
-import { CHANGELOG_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
-import { ShortcutTip } from "@/components/shell/PageHeader"
+import { CHANGELOG_KEYS, keyLabel } from "@/components/common/shortcuts"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -22,9 +23,9 @@ import { CreateChangelogDialog } from "@/features/changelog/CreateChangelogDialo
 import { PreviewDialog } from "@/features/changelog/PreviewDialog"
 import { changelogLink, changelogOfInbox, useChangelogs, useUpdateChangelog } from "@/features/changelog/queries"
 import { ErrorLine } from "@/features/changelog/text"
-import { HelpShell } from "@/app/HelpShell"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { useLocaleName } from "@/features/help/text"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Changelog, Inbox } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -44,7 +45,7 @@ function ChangelogCard({ changelog, inbox }: { changelog: Changelog; inbox: Inbo
       <ListRow
         to={changelogLink(changelog.id)}
         testId="changelog-card"
-        icon={<InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />}
+        icon={<InboxMark name={inbox.name} color={productColor(inbox)} className="size-4 text-nano" />}
         title={name}
         secondary={
           <>
@@ -124,7 +125,7 @@ function ChangelogCard({ changelog, inbox }: { changelog: Changelog; inbox: Inbo
 export function ChangelogsPage() {
   const navigate = useNavigate()
   const { canManage } = useSession()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const inboxQuery = useInboxes()
   const changelogs = useChangelogs()
   const [creating, setCreating] = useState<Inbox | null>(null)
@@ -145,8 +146,7 @@ export function ChangelogsPage() {
     />
   )
   return (
-    <HelpShell
-      view="updates"
+    <PlaceFrame
       testId="changelogs-page"
       headTestId="changelog-head"
       crumbs={[{ label: t`Updates`, to: "/updates", testId: "top-back" }, { label: t`Changelogs` }]}
@@ -166,7 +166,7 @@ export function ChangelogsPage() {
               <ListRow
                 key={inbox.id}
                 testId="changelog-card-missing"
-                icon={<InboxMark name={inbox.name} color={inbox.branding.color} className="size-4 text-nano" />}
+                icon={<InboxMark name={inbox.name} color={productColor(inbox)} className="size-4 text-nano" />}
                 title={inbox.name}
                 secondary={canManage ? undefined : <Trans>No changelog yet. Owners and admins create it.</Trans>}
                 action={
@@ -190,6 +190,6 @@ export function ChangelogsPage() {
         </ul>
       )}
       {dialog}
-    </HelpShell>
+    </PlaceFrame>
   )
 }

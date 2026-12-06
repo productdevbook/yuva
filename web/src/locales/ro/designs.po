@@ -1155,10 +1155,6 @@ msgstr "Selectează un bloc ca să îl schimbi. Setările designului se aplică 
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Selectează un bloc ca să îl schimbi. Aceste setări se aplică întregului e-mail."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Selectează tot"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Trimis ca test"

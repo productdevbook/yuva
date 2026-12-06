@@ -8,7 +8,7 @@ import { ChannelIcon, ErrorLine, StepHeader } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { PropertyCard } from "@/components/common/PropertyCard"
-import { useSetupState } from "@/features/setup/queries"
+import { useHome } from "@/features/setup/queries"
 import { useKindText } from "@/features/setup/ChannelStep"
 import { DEFAULT_COLOR, KindPreview, MailMock, PreviewCaption, SubscribeMock } from "@/features/setup/previews"
 import { orderByFocus, startPath, type HubId, type SetupState } from "@/features/setup/setup"
@@ -62,7 +62,7 @@ function useHubPlaces(): Record<HubId, string> {
   return {
     chat: settingsOf("chat"),
     email: settingsOf("email"),
-    mail: "/mail",
+    mail: "/inbox?kind=mail",
     app: settingsOf("app"),
     docs: "/docs",
     analytics: "/analytics",
@@ -116,7 +116,7 @@ function HubPreview({ id }: { id: HubId }) {
 export function SetupHub() {
   const { canManage, membership } = useSession()
   const state = (useLocation().state ?? {}) as SetupState
-  const home = useSetupState(canManage)
+  const home = useHome(canManage)
   const text = useHubText()
   const places = useHubPlaces()
   const [focus, setFocus] = useState<HubId>("chat")

@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} settings"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
@@ -86,10 +91,6 @@ msgstr "Board"
 msgid "Board deleted"
 msgstr "Board deleted"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Board settings"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Counts page views of the public board without cookies."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Create board"
 
@@ -157,10 +159,6 @@ msgstr "Dismiss"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Done"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Every board"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Settings"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

@@ -14,7 +14,7 @@ import { Link, useNavigate } from "react-router"
 
 import { ErrorLine, toast } from "@/components/common"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
+import { ROADMAP_KEYS } from "@/components/common/shortcuts"
 import { IDEA_STAGES, useEnumText, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"

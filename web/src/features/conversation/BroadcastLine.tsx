@@ -2,7 +2,8 @@ import { Trans } from "@lingui/react/macro"
 import { MegaphoneIcon } from "lucide-react"
 import { Link } from "react-router"
 
-import { broadcastLink, useBroadcast } from "@/features/broadcasts/broadcastQueries"
+import { useBroadcast } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 
 export function BroadcastLine({ id }: { id: string }) {
   const broadcast = useBroadcast(id)

@@ -1,17 +1,17 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { DownloadIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts"
 import { Outlet, useLocation, useSearchParams } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine, InboxMark, Stat, Stats as StatRow } from "@/components/common"
 import { ChipGroup } from "@/components/common/ChipGroup"
 import { EmptyView } from "@/components/common/EmptyView"
 import { Segmented } from "@/components/common/Segmented"
 import { formatDuration } from "@/components/common/text"
-import { FilterChips, type ActiveFilter } from "@/components/shell/FilterChips"
-import { PageHeader, ShortcutTip } from "@/components/shell/PageHeader"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import { PlaceBody, PlaceFrame } from "@/components/shell/PlaceFrame"
+import { ShortcutTip } from "@/components/shell/ShortcutTip"
 import { DataTable } from "@/components/common/DataTable"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Panel } from "@/features/analytics/parts"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProduct, useProducts } from "@/lib/products"
 import {
   addDays,
   createdSince,
@@ -33,19 +33,18 @@ import {
   dayStart,
   ratedSince,
   share,
-  useInboxStats,
+  useProductReports,
   useRecentConversations,
   useReport,
-  useWindowStats,
 } from "@/features/reports/data"
-import { LoadProblem, ReportSkeleton, SlaBar, SlotsContext, ToolbarPortal } from "@/features/reports/parts"
-import { Delta, hasDelta, ratingShare, slaShare, type DeltaKind } from "@/features/reports/TrendsReport"
+import { LoadProblem, ReportSkeleton, SlaBar, useReportParts } from "@/features/reports/parts"
+import { Delta, hasDelta, ratingShare, slaCounts, slaShare, type DeltaKind } from "@/features/reports/TrendsReport"
 import { Face } from "@/components/common/FormParts"
 import { ProductTag } from "@/components/common/ProductTag"
 import { useNow } from "@/hooks/use-now"
-import type { ConversationListItem, Stats } from "@/lib/api"
+import type { ConversationListItem, ReportValues } from "@/lib/api"
 import { cn } from "@/lib/utils"
-import { useInboxes, useMembers } from "@/lib/workspace"
+import { isSupport, useInboxes, useMembers } from "@/lib/workspace"
 
 const RANGES = ["today", "7d", "30d"] as const
 type Range = (typeof RANGES)[number]
@@ -60,19 +59,38 @@ function startOf(range: Range) {
   return dayStart(range === "today" ? 0 : range === "7d" ? 6 : 29)
 }
 
-function sinceOf(range: Range) {
-  return range === "today" ? undefined : startOf(range).toISOString()
+function useSpan() {
+  const range = useRange()
+  const to = dayKey(new Date(useNow(60_000)))
+  const days = range === "today" ? 1 : range === "7d" ? 7 : 30
+  return { from: addDays(to, 1 - days), to, days }
 }
 
-function useReportStats() {
-  const [inboxId] = useInboxFilter()
-  return useWindowStats(inboxId, sinceOf(useRange()))
+function useSpanReport(groupBy?: "member") {
+  const { id: productId } = useProduct()
+  const { from, to } = useSpan()
+  return useReport({ from, to, granularity: "day", group_by: groupBy, product_inbox_id: productId })
+}
+
+function useScopedProducts() {
+  const { id: productId } = useProduct()
+  return (useProducts() ?? []).filter((p) => (productId ? p.id === productId : isSupport(p.inbox)))
+}
+
+function useSpanProducts() {
+  const { from, to } = useSpan()
+  const products = useScopedProducts()
+  const reports = useProductReports(
+    products.map((p) => p.id),
+    { from, to, granularity: "day" }
+  )
+  return products.map(({ inbox }, i) => ({ inbox, v: reports[i]?.data?.totals }))
 }
 
 function useRecent() {
-  const [inboxId] = useInboxFilter()
+  const { id: productId } = useProduct()
   const since = startOf(useRange()).toISOString()
-  const recent = useRecentConversations(since, inboxId)
+  const recent = useRecentConversations(since, productId)
   return { since, recent }
 }
 
@@ -88,69 +106,46 @@ function csvCell(v: string | number) {
 
 function useScopeName() {
   const { t } = useLingui()
-  const [inboxId] = useInboxFilter()
-  const inboxes = useInboxes().data ?? []
-  return (inboxId && inboxes.find((i) => i.id === inboxId)?.name) || t`all products`
+  return useProduct().product?.inbox.name || t`all products`
 }
 
 function useCsv() {
   const range = useRange()
-  const [inboxId] = useInboxFilter()
-  const stats = useReportStats().data
+  const report = useSpanReport("member").data
   const members = new Map((useMembers().data ?? []).map((m) => [m.id, m]))
-  const inboxes = (useInboxes().data ?? []).filter((i) => !inboxId || i.id === inboxId)
-  const perInbox = useInboxStats(
-    inboxes.map((i) => i.id),
-    sinceOf(range)
-  )
-  const ready = !!stats && perInbox.every((q) => q.data)
-  const rows: (string | number)[][] = []
-  if (stats) {
-    const ratings = new Map(stats.ratings.inboxes.map((r) => [r.inbox_id, r]))
-    rows.push(
-      [
-        "kind",
-        "name",
-        "replies",
-        "closed",
-        "first_replies",
-        "median_first_reply_seconds",
-        "median_resolution_seconds",
-        "good",
-        "bad",
-      ],
-      [
-        "total",
-        range,
-        stats.replies,
-        stats.closed,
-        stats.first_replies,
-        stats.median_first_reply_seconds ?? "",
-        stats.median_resolution_seconds ?? "",
-        stats.ratings.good,
-        stats.ratings.bad,
-      ],
-      ...inboxes.map((inbox, i) => {
-        const s = perInbox[i]?.data
-        const r = ratings.get(inbox.id)
-        return [
-          "inbox",
-          inbox.name,
-          s?.replies ?? "",
-          s?.closed ?? "",
-          s?.first_replies ?? "",
-          s?.median_first_reply_seconds ?? "",
-          s?.median_resolution_seconds ?? "",
-          r?.good ?? 0,
-          r?.bad ?? 0,
-        ]
-      }),
-      ...stats.members.map((m) => {
-        const member = members.get(m.member_id)
-        return ["member", member ? member.name || member.email : m.member_id, m.replies, m.closed, "", "", "", "", ""]
-      })
-    )
-  }
+  const products = useSpanProducts()
+  const ready = !!report && products.every((p) => p.v)
+  const figures = (v: ReportValues | undefined) => [
+    v?.replies ?? "",
+    v?.closed ?? "",
+    v?.first_replies ?? "",
+    v?.first_reply_median_seconds ?? "",
+    v?.resolution_median_seconds ?? "",
+    v?.ratings?.good ?? "",
+    v?.ratings?.bad ?? "",
+  ]
+  const rows: (string | number)[][] = report
+    ? [
+        [
+          "kind",
+          "name",
+          "replies",
+          "closed",
+          "first_replies",
+          "median_first_reply_seconds",
+          "median_resolution_seconds",
+          "good",
+          "bad",
+        ],
+        ["total", range, ...figures(report.totals)],
+        ...products.map(({ inbox, v }) => ["product", inbox.name, ...figures(v)]),
+        ...(report.groups ?? []).flatMap((g) => {
+          if (!g.key) return []
+          const member = members.get(g.key)
+          return [["member", member ? member.name || member.email : g.key, ...figures(g.totals)]]
+        }),
+      ]
+    : []
   const lines = rows.map((r) => r.map(csvCell).join(","))
   const download = () => {
     const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" })
@@ -240,21 +235,15 @@ function PeriodBar() {
 
 export function ReportsPane() {
   const { t, i18n } = useLingui()
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
   const range = useRange()
   const rangeNames = useRangeText()
   const scope = useScopeName()
-  const [inboxId, setInbox] = useInboxFilter()
-  const inboxes = useInboxes().data ?? []
   const now = new Date(useNow(60_000))
-  const tab = (["today", "trends", "ratings", "members"] as const).find((k) => k === pathname.split("/")[2]) ?? "today"
-  const trends = tab === "trends"
+  const tab = (["ratings", "members"] as const).find((k) => k === pathname.split("/")[2]) ?? "today"
+  const parts = useReportParts(tab)
   const csv = useCsv()
   const [csvOpen, setCsvOpen] = useState(false)
-  const [toolbar, setToolbar] = useState<HTMLElement | null>(null)
-  const [actions, setActions] = useState<HTMLElement | null>(null)
-  const slots = useMemo(() => ({ toolbar, actions }), [toolbar, actions])
-  const names = { today: t`Overview`, trends: t`Trends`, ratings: t`Ratings`, members: t`Members` }
   const day = new Intl.DateTimeFormat(i18n.locale, { month: "short", day: "numeric" })
   const period =
     range === "today"
@@ -262,99 +251,54 @@ export function ReportsPane() {
       : `${rangeNames[range]}, ${day.format(startOf(range))} – ${day.format(now)}`
   const ledes = {
     today: t`How fast and how well your team answers`,
-    trends: t`Up to 13 months, by group`,
     ratings: t`Scores and comments after a conversation closed`,
     members: t`Each person’s replies, closes and ratings`,
   }
-  const product = inboxes.find((i) => i.id === inboxId)
-  const chips: ActiveFilter[] =
-    product && !trends
-      ? [
-          {
-            key: "inbox",
-            label: t`Product`,
-            value: product.name,
-            color: product.branding.color ?? "",
-            onRemove: () => setInbox(""),
-          },
-        ]
-      : []
   return (
-    <SlotsContext.Provider value={slots}>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="reports">
-        <PageHeader
-          title={t`Reports`}
-          actions={
-            <>
-              {!trends && (
-                <ShortcutTip label={t`Download CSV`}>
-                  <Button
-                    variant="plain"
-                    size="icon-bar"
-                    disabled={!csv.ready}
-                    onClick={() => setCsvOpen(true)}
-                    aria-label={t`Download CSV`}
-                    data-testid="report-export"
-                  >
-                    <DownloadIcon aria-hidden />
-                  </Button>
-                </ShortcutTip>
-              )}
-              <span ref={setActions} className="contents" />
-            </>
-          }
-          testId="reports-head"
-        />
-        <ViewTabs
-          current={tab}
-          label={t`Reports`}
-          tabs={(["today", "trends", "ratings", "members"] as const).map((k) => ({
-            key: k,
-            label: names[k],
-            to: { pathname: `/reports/${k}`, search: k === "trends" || trends ? "" : search },
-            testId: `report-tab-${k}`,
-          }))}
-        />
-        <FilterChips filters={chips} />
-        <div className="pb-page flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
-          <main
-            aria-label={t`Reports`}
-            className="@container mx-auto flex w-full max-w-300 min-w-0 flex-col gap-4 px-6 pt-5 phone:px-4 phone:pt-4"
+    <PlaceFrame
+      title={t`Support`}
+      parts={parts}
+      tools={<PeriodBar />}
+      actions={
+        <ShortcutTip label={t`Download CSV`}>
+          <Button
+            variant="plain"
+            size="icon-bar"
+            disabled={!csv.ready}
+            onClick={() => setCsvOpen(true)}
+            aria-label={t`Download CSV`}
+            data-testid="report-export"
           >
-            <p className="m-0 text-small text-muted-foreground">
-              <span data-testid="report-range-note">{trends ? ledes.trends : `${period} · ${scope}`}</span>
-              {!trends && ` · ${ledes[tab]}`}
-            </p>
-            <div
-              ref={setToolbar}
-              className="flex flex-wrap items-center gap-2 empty:hidden"
-              data-testid="reports-toolbar"
-            />
-            {!trends && (
-              <ToolbarPortal>
-                <PeriodBar />
-              </ToolbarPortal>
-            )}
-            <Outlet />
-          </main>
-        </div>
-        {csvOpen && <CsvDialog csv={csv} onClose={() => setCsvOpen(false)} />}
-      </div>
-    </SlotsContext.Provider>
+            <DownloadIcon aria-hidden />
+          </Button>
+        </ShortcutTip>
+      }
+      testId="reports"
+      headTestId="reports-head"
+    >
+      <PlaceBody>
+        <p className="m-0 text-small text-muted-foreground">
+          <span data-testid="report-range-note">{`${period} · ${scope}`}</span>
+          {` · ${ledes[tab]}`}
+        </p>
+        <Outlet />
+      </PlaceBody>
+      {csvOpen && <CsvDialog csv={csv} onClose={() => setCsvOpen(false)} />}
+    </PlaceFrame>
   )
 }
 
-function Report({ children, tiles }: { children: (s: Stats) => React.ReactNode; tiles?: number }) {
-  const stats = useReportStats()
+function Report({ children, tiles }: { children: (v: ReportValues) => React.ReactNode; tiles?: number }) {
+  const report = useSpanReport()
   return (
     <>
-      {stats.isPending && <ReportSkeleton tiles={tiles} testId="report-loading" />}
-      {stats.error && !stats.data ? (
-        <LoadProblem error={stats.error} onRetry={() => void stats.refetch()} testId="report-error" />
+      {report.isPending && <ReportSkeleton tiles={tiles} testId="report-loading" />}
+      {report.error && !report.data ? (
+        <LoadProblem error={report.error} onRetry={() => void report.refetch()} testId="report-error" />
       ) : (
-        <ErrorLine error={stats.error} />
+        <ErrorLine error={report.error} />
       )}
-      {stats.data && children(stats.data)}
+      {report.data && children(report.data.totals)}
     </>
   )
 }
@@ -460,30 +404,23 @@ function SlaCell({ met, breached, testId }: { met: number; breached: number; tes
   )
 }
 
-function ByProduct({ items }: { items: ConversationListItem[] }) {
+function ByProduct() {
   const { t, i18n } = useLingui()
-  const [inboxId] = useInboxFilter()
-  const since = sinceOf(useRange())
-  const inboxes = (useInboxes().data ?? []).filter((i) => !inboxId || i.id === inboxId)
-  const stats = useInboxStats(
-    inboxes.map((i) => i.id),
-    since
-  )
   const fmt = new Intl.NumberFormat(i18n.locale)
-  const rows = inboxes
-    .map((inbox, i) => ({ inbox, s: stats[i]?.data, n: items.filter((c) => c.inbox_id === inbox.id).length }))
-    .sort((a, b) => b.n - a.n)
-  const cell = (s: Stats | undefined, v: number | undefined) =>
-    !s ? (
-      <Skeleton className="ms-auto h-4 w-10" />
-    ) : v !== undefined ? (
-      formatDuration(v, i18n.locale)
+  const rows = useSpanProducts().sort((a, b) => (b.v?.opened ?? 0) - (a.v?.opened ?? 0))
+  const wait = <Skeleton className="ms-auto h-4 w-10" />
+  const time = (v: ReportValues | undefined, seconds: number | undefined) =>
+    !v ? (
+      wait
+    ) : seconds !== undefined ? (
+      formatDuration(seconds, i18n.locale)
     ) : (
       <span className="text-muted-foreground">{t`None`}</span>
     )
   return (
     <DataTable
       look="ruled"
+      stack
       testId="report-inboxes"
       rows={rows}
       rowKey={(r) => r.inbox.id}
@@ -494,32 +431,27 @@ function ByProduct({ items }: { items: ConversationListItem[] }) {
           header: <Trans>Product</Trans>,
           cell: ({ inbox }) => (
             <span className="flex min-w-0 items-center gap-2.5">
-              <InboxMark name={inbox.name} color={inbox.branding.color} className="size-5" />
+              <InboxMark name={inbox.name} color={productColor(inbox)} className="size-5" />
               <span className="truncate font-medium">{inbox.name}</span>
             </span>
           ),
         },
-        { key: "new", header: <Trans>New</Trans>, width: 72, cell: ({ n }) => fmt.format(n) },
+        { key: "new", header: <Trans>New</Trans>, width: 72, cell: ({ v }) => (v ? fmt.format(v.opened ?? 0) : wait) },
         {
           key: "first",
           header: <Trans>First reply</Trans>,
-          cell: ({ s }) => cell(s, s?.median_first_reply_seconds),
+          cell: ({ v }) => time(v, v?.first_reply_median_seconds),
         },
         {
           key: "resolved",
           header: <Trans>Resolved in</Trans>,
-          cell: ({ s }) => cell(s, s?.median_resolution_seconds),
+          cell: ({ v }) => time(v, v?.resolution_median_seconds),
         },
         {
           key: "sla",
           header: <Trans>SLA met / breached</Trans>,
           width: 176,
-          cell: ({ s }) =>
-            s ? (
-              <SlaCell met={s.sla.met} breached={s.sla.breached} testId="report-inbox-sla" />
-            ) : (
-              <Skeleton className="ms-auto h-4 w-10" />
-            ),
+          cell: ({ v }) => (v ? <SlaCell {...slaCounts(v)} testId="report-inbox-sla" /> : wait),
         },
       ]}
     />
@@ -527,13 +459,10 @@ function ByProduct({ items }: { items: ConversationListItem[] }) {
 }
 
 function useComparison() {
-  const range = useRange()
-  const [inboxId] = useInboxFilter()
-  const today = dayKey(new Date(useNow(60_000)))
-  const days = range === "today" ? 1 : range === "7d" ? 7 : 30
-  const from = addDays(today, -(days - 1))
-  const base = { granularity: "day" as const, inbox_id: inboxId || undefined }
-  const cur = useReport({ ...base, from, to: today }).data?.totals
+  const { id: productId } = useProduct()
+  const { from, days } = useSpan()
+  const base = { granularity: "day" as const, product_inbox_id: productId }
+  const cur = useSpanReport().data?.totals
   const prev = useReport({ ...base, from: addDays(from, -days), to: addDays(from, -1) }).data?.totals
   return { cur, prev }
 }
@@ -557,24 +486,26 @@ export function TodayReport() {
   const { cur, prev } = useComparison()
   return (
     <Report>
-      {(s) => {
-        const met = fmt.format(s.sla.met)
-        const breached = fmt.format(s.sla.breached)
+      {(v) => {
+        const sla = slaCounts(v)
+        const met = fmt.format(sla.met)
+        const breached = fmt.format(sla.breached)
+        const firstReply = v.first_reply_median_seconds
+        const resolution = v.resolution_median_seconds
         return (
           <>
             <StatRow testId="report-tiles">
               <Stat
                 label={t`New conversations`}
-                value={recent.data ? `${fmt.format(fresh.length)}${recent.data.complete ? "" : "+"}` : none}
-                quiet={!recent.data}
+                value={fmt.format(v.opened ?? 0)}
                 hint={delta(cur?.opened, prev?.opened, "count")}
                 testId="report-new"
               />
-              {s.sla.met + s.sla.breached > 0 && (
+              {sla.met + sla.breached > 0 && (
                 <Stat
                   label={t`SLA met`}
                   value={new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(
-                    s.sla.met / (s.sla.met + s.sla.breached)
+                    sla.met / (sla.met + sla.breached)
                   )}
                   title={t`${met} met, ${breached} breached`}
                   hint={delta(slaShare(cur), slaShare(prev), "share", "up")}
@@ -583,33 +514,25 @@ export function TodayReport() {
               )}
               <Stat
                 label={t`Replies`}
-                value={fmt.format(s.replies)}
+                value={fmt.format(v.replies ?? 0)}
                 hint={delta(cur?.replies, prev?.replies, "count")}
               />
               <Stat
                 label={t`Closed`}
-                value={fmt.format(s.closed)}
+                value={fmt.format(v.closed ?? 0)}
                 hint={delta(cur?.closed, prev?.closed, "count", "up")}
               />
               <Stat
                 label={t`First reply`}
-                value={
-                  s.median_first_reply_seconds !== undefined
-                    ? formatDuration(s.median_first_reply_seconds, i18n.locale)
-                    : none
-                }
-                quiet={s.median_first_reply_seconds === undefined}
+                value={firstReply === undefined ? none : formatDuration(firstReply, i18n.locale)}
+                quiet={firstReply === undefined}
                 title={range === "today" ? t`median today` : t`median`}
                 hint={delta(cur?.first_reply_median_seconds, prev?.first_reply_median_seconds, "time", "down")}
               />
               <Stat
                 label={t`Resolved in`}
-                value={
-                  s.median_resolution_seconds !== undefined
-                    ? formatDuration(s.median_resolution_seconds, i18n.locale)
-                    : none
-                }
-                quiet={s.median_resolution_seconds === undefined}
+                value={resolution === undefined ? none : formatDuration(resolution, i18n.locale)}
+                quiet={resolution === undefined}
                 title={t`median, first message to closed`}
                 hint={delta(cur?.resolution_median_seconds, prev?.resolution_median_seconds, "time", "down")}
                 testId="report-resolved"
@@ -620,7 +543,7 @@ export function TodayReport() {
             ) : (
               <NewChart items={fresh} more={!recent.data?.complete} />
             )}
-            <ByProduct items={fresh} />
+            <ByProduct />
           </>
         )
       }}
@@ -659,8 +582,9 @@ export function RatingsReport() {
   const { cur, prev } = useComparison()
   return (
     <Report tiles={1}>
-      {(s) => {
-        const rated = s.ratings.good + s.ratings.bad
+      {(v) => {
+        const { good, bad } = v.ratings ?? { good: 0, bad: 0 }
+        const rated = good + bad
         if (rated === 0) {
           return (
             <EmptyView
@@ -695,7 +619,7 @@ export function RatingsReport() {
               </span>
               <span className="flex flex-wrap items-baseline gap-x-2.5">
                 <b className="text-page leading-11 font-semibold tracking-tight tabular-nums">
-                  {pct.format(share(s.ratings.good, s.ratings.bad) ?? 0)}
+                  {pct.format(share(good, bad) ?? 0)}
                 </b>
                 <span className="text-small text-muted-foreground">
                   <Trans>good</Trans> · <Plural value={rated} one="# rating" other="# ratings" />
@@ -707,24 +631,21 @@ export function RatingsReport() {
                 </span>
               )}
               <span className="flex h-2.5 gap-0.5" role="img" aria-label={t`Satisfied`}>
-                {s.ratings.good > 0 && (
-                  <i className="block h-full rounded-s-full bg-ok" style={{ flexGrow: s.ratings.good, flexBasis: 0 }} />
+                {good > 0 && (
+                  <i className="block h-full rounded-s-full bg-ok" style={{ flexGrow: good, flexBasis: 0 }} />
                 )}
-                {s.ratings.bad > 0 && (
-                  <i
-                    className="block h-full min-w-1 rounded-e-full bg-bad"
-                    style={{ flexGrow: s.ratings.bad, flexBasis: 0 }}
-                  />
+                {bad > 0 && (
+                  <i className="block h-full min-w-1 rounded-e-full bg-bad" style={{ flexGrow: bad, flexBasis: 0 }} />
                 )}
               </span>
               <span className="flex justify-between text-small text-muted-foreground tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
                   <Score good />
-                  {fmt.format(s.ratings.good)}
+                  {fmt.format(good)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Score good={false} />
-                  {fmt.format(s.ratings.bad)}
+                  {fmt.format(bad)}
                 </span>
               </span>
             </section>
@@ -759,7 +680,7 @@ export function RatingsReport() {
                       const by = c.assignee_id ? members.get(c.assignee_id) : undefined
                       const name = by ? by.name || by.email : ""
                       const who = c.contact.name || c.contact.email || ""
-                      const good = c.rating!.rating === "good"
+                      const liked = c.rating!.rating === "good"
                       return (
                         <li
                           key={c.id}
@@ -768,15 +689,15 @@ export function RatingsReport() {
                           <span
                             className={cn(
                               "grid size-7 shrink-0 place-items-center rounded-full",
-                              good ? "bg-ok/15" : "bg-bad/15"
+                              liked ? "bg-ok/15" : "bg-bad/15"
                             )}
                           >
-                            <Score good={good} />
+                            <Score good={liked} />
                           </span>
                           <span className="flex min-w-0 flex-1 flex-col gap-1 leading-normal">
                             <span className="text-body break-words">“{c.rating!.comment}”</span>
                             <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-caption text-faint">
-                              {inbox && <ProductTag name={inbox.name} color={inbox.branding.color} />}
+                              {inbox && <ProductTag name={inbox.name} color={productColor(inbox)} />}
                               <span>
                                 {name ? (
                                   <Trans>
@@ -807,19 +728,21 @@ type MemberSort = "replies" | "closed" | "rating"
 
 export function MembersReport() {
   const { t, i18n } = useLingui()
-  const { since, recent } = useRecent()
+  const { id: productId } = useProduct()
   const [sort, setSort] = useState<MemberSort>("replies")
+  const groups = useSpanReport("member").data?.groups
   const members = new Map((useMembers().data ?? []).map((m) => [m.id, m]))
   const fmt = new Intl.NumberFormat(i18n.locale)
   const pct = new Intl.NumberFormat(i18n.locale, { style: "percent" })
-  const rated = ratedSince(recent.data?.items ?? [], since)
   return (
     <Report tiles={1}>
-      {(s) => {
-        const people = s.members.map((p) => {
-          const mine = rated.filter((c) => c.assignee_id === p.member_id)
-          const good = mine.filter((c) => c.rating!.rating === "good").length
-          return { ...p, rated: mine.length, share: mine.length ? good / mine.length : -1 }
+      {() => {
+        if (!groups) return <Skeleton className="h-40 rounded-panel" />
+        const people = groups.flatMap(({ key, totals: v }) => {
+          const { replies = 0, closed = 0, ratings } = v
+          if (!key || !(replies || closed)) return []
+          const rated = (ratings?.good ?? 0) + (ratings?.bad ?? 0)
+          return [{ member_id: key, replies, closed, rated, share: ratingShare(v) ?? -1, sla: slaCounts(v) }]
         })
         people.sort((a, b) =>
           sort === "rating"
@@ -850,6 +773,7 @@ export function MembersReport() {
           <>
             <DataTable
               look="ruled"
+              stack
               testId="report-members"
               rows={people}
               rowKey={(p) => p.member_id}
@@ -909,19 +833,18 @@ export function MembersReport() {
                   key: "sla",
                   header: <Trans>SLA met / breached</Trans>,
                   width: 176,
-                  cell: (p) => {
-                    const sla = s.sla.members.find((x) => x.member_id === p.member_id)
-                    return <SlaCell met={sla?.met ?? 0} breached={sla?.breached ?? 0} testId="report-member-sla" />
-                  },
+                  cell: (p) => <SlaCell {...p.sla} testId="report-member-sla" />,
                 },
               ]}
             />
-            <p className="text-caption text-faint">
-              <Trans>
-                Rating is the share of rated conversations a member answered that people marked good, across all
-                products.
-              </Trans>
-            </p>
+            {!productId && (
+              <p className="text-caption text-faint">
+                <Trans>
+                  Rating is the share of rated conversations a member answered that people marked good, across all
+                  products.
+                </Trans>
+              </p>
+            )}
           </>
         )
       }}

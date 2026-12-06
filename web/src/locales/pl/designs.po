@@ -1155,10 +1155,6 @@ msgstr "Zaznacz blok, aby go zmienić. Ustawienia projektu dotyczą całej wiado
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Zaznacz blok, aby go zmienić. Te ustawienia dotyczą całej wiadomości."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Zaznacz wszystko"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Wysłano jako test"

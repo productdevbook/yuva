@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
-import { broadcastLink } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import { senderState } from "@/features/broadcasts/BroadcastParts"
 import { useInboxChannels, useLists } from "@/features/broadcasts/queries"
 import { useEntryMutations } from "@/features/changelog/queries"

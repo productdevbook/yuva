@@ -30,7 +30,7 @@ const paneFrame = {
     "sticky bottom-0 z-10 flex min-h-14.5 min-w-0 shrink-0 flex-wrap items-center gap-1.5 border-t border-hairline bg-background px-4 py-3 text-small",
 }
 
-export function PaneBar({
+function PaneBar({
   role = "toolbar",
   label,
   dock,
@@ -252,7 +252,7 @@ function useFit(slot: React.RefObject<HTMLElement | null>, probe: React.RefObjec
   return fit
 }
 
-export function PaneActions({
+function PaneActions({
   actions,
   side,
   align = "end",
@@ -301,13 +301,11 @@ export function PaneActions({
 export function BulkBar({
   selection,
   busy,
-  selectAll,
   placement = "float",
   actions,
 }: {
   selection: Selection
   busy?: boolean
-  selectAll?: boolean
   placement?: "float" | "pane" | "dock" | "sticky"
   actions: BulkAction[]
 }) {
@@ -349,6 +347,15 @@ export function BulkBar({
         <span className="shrink-0 font-medium whitespace-nowrap tabular-nums" data-testid="bulk-bar-count">
           {t`${picked} selected`}
         </span>
+        <Button
+          variant="ghost"
+          size="bar"
+          onClick={selection.toggleAll}
+          className="shrink-0"
+          data-testid="bulk-bar-all"
+        >
+          {selection.all ? <Trans>Deselect all</Trans> : <Trans>Select all</Trans>}
+        </Button>
         <PaneActions actions={actions} side="top" />
         {clear}
       </PaneBar>
@@ -367,17 +374,15 @@ export function BulkBar({
         <span className="shrink-0 px-2 text-muted-foreground tabular-nums" data-testid="bulk-bar-count">
           {t`${picked} selected`}
         </span>
-        {selectAll && (
-          <Button
-            variant="ghost"
-            size="bar"
-            onClick={selection.toggleAll}
-            className="shrink-0"
-            data-testid="bulk-bar-all"
-          >
-            {selection.all ? <Trans>Deselect all</Trans> : <Trans>Select all</Trans>}
-          </Button>
-        )}
+        <Button
+          variant="ghost"
+          size="bar"
+          onClick={selection.toggleAll}
+          className="shrink-0"
+          data-testid="bulk-bar-all"
+        >
+          {selection.all ? <Trans>Deselect all</Trans> : <Trans>Select all</Trans>}
+        </Button>
         <ButtonGroup className="shrink-0 phone:flex-wrap phone:justify-center phone:shrink">
           {inline.map((a) => (
             <ActionButton key={a.key} action={a} side="top" />

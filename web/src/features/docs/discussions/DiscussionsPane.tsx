@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
-import { DISCUSSION_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { DISCUSSION_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { DiscussionBulkBar } from "@/features/docs/discussions/Bulk"
 import { LoadMore, ThreadRow } from "@/features/docs/discussions/parts"
 import { threadLink, useDiscussions, type ThreadView } from "@/features/docs/discussions/queries"
@@ -35,7 +34,6 @@ export function ThreadList({
   currentId?: string
   selectable?: boolean
 }) {
-  const { t } = useLingui()
   const navigate = useNavigate()
   const list = useDiscussions(filters)
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
@@ -82,11 +80,6 @@ export function ThreadList({
         <EmptyView testId="list-empty" title={empty} />
       ) : (
         <>
-          {selectable && (
-            <SelectAllRow selection={selection} total={items.length} label={t`Select all`}>
-              <Trans>Select all</Trans>
-            </SelectAllRow>
-          )}
           <ul className="m-0 flex list-none flex-col p-0" data-testid="list">
             {items.map((d, i) => (
               <ThreadRow

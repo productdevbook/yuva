@@ -139,10 +139,6 @@ msgstr "ಅನಾಲಿಟಿಕ್ಸ್ ಗುಣ"
 msgid "Another help center already uses this address, now or before."
 msgstr "ಮತ್ತೊಂದು ಸಹಾಯ ಕೇಂದ್ರ ಈ ವಿಳಾಸವನ್ನು ಈಗ ಅಥವಾ ಮೊದಲು ಬಳಸುತ್ತದೆ."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಒಮ್ಮೆ, ಬರವಣಿಗೆಯಲ್ಲಿ ಉತ್ತರಿಸಿ. ಪ್ರತಿ ಉತ್ಪನ್ನಕ್ಕೂ ಲೇಖನಗಳು, ಸಂಗ್ರಹಗಳು ಮತ್ತು ಜನರು ಏನು ಹುಡುಕುತ್ತಾರೆ ಎಂಬ ವರದಿಯೊಂದಿಗೆ ತನ್ನದೇ ಸಹಾಯ ಕೇಂದ್ರವಿದೆ. ಪುಟಗಳನ್ನು Yuva ಹೋಸ್ಟ್ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಸೈಟ್‌ನಲ್ಲಿ ಏನನ್ನೂ ಸ್ಥಾಪಿಸಬೇಕಿಲ್ಲ."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "ಲೇಖನ"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "ಲೇಖನ ವೀಕ್ಷಣೆಗಳು"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "ಲೇಖನಗಳು"
 
@@ -278,6 +275,10 @@ msgstr "ಕೋಡ್ ಬ್ಲಾಕ್"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "ಸಂಗ್ರಹ"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "ಸಂಗ್ರಹಗಳು"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "ಸಂದರ್ಶಕರು ಬ್ರೌಸ್ ಮಾಡಲು ಅನು
 msgid "Heading"
 msgstr "ಶೀರ್ಷಿಕೆ"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ಸಹಾಯ ಕೇಂದ್ರ"
@@ -624,10 +626,6 @@ msgstr "ಹೊಸ ಲೇಖನ"
 msgid "New collection"
 msgstr "ಹೊಸ ಸಂಗ್ರಹ"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product}ಗೆ ಹೊಸ ಸಹಾಯ ಕೇಂದ್ರ"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ಲೇಖನಕ್ಕೆ “ಇಲ್ಲ” ಸಿಗಲಿಲ್ಲ."
@@ -662,10 +660,9 @@ msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳಿಲ್ಲ."
 msgid "No earlier versions yet."
 msgstr "ಇನ್ನೂ ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಿಲ್ಲ."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} ಗಾಗಿ ಇನ್ನೂ ಸಹಾಯ ಕೇಂದ್ರವಿಲ್ಲ"
+msgid "No help center yet"
+msgstr "ಇನ್ನೂ ಸಹಾಯ ಕೇಂದ್ರವಿಲ್ಲ"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "ಲೇಖನಗಳನ್ನು ಹುಡುಕಿ…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "ಹುಡುಕಾಟದ ಕೊರತೆಗಳು"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "ಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹುಡುಕಿ"
 
@@ -906,10 +907,6 @@ msgstr "ಹುಡುಕಾಟಗಳು"
 msgid "Searches with no result"
 msgstr "ಫಲಿತಾಂಶವಿಲ್ಲದ ಹುಡುಕಾಟಗಳು"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "ಕಳುಹಿಸಿದ್ದು"
@@ -918,6 +915,7 @@ msgstr "ಕಳುಹಿಸಿದ್ದು"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"

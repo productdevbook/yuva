@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} beállítás"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "A(z) {inboxName} nem rendelkezik webes csevegőcsatornával. Előbb adj hozzá egyet, mert a nyilvános tábla beágyazza."
@@ -86,10 +91,6 @@ msgstr "Tábla"
 msgid "Board deleted"
 msgstr "Tábla törölve"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Tábla beállításai"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Sütik nélkül számolja a nyilvános tábla oldalmegtekintéseit."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Tábla létrehozása"
 
@@ -157,10 +159,6 @@ msgstr "Elvetés"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Kész"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Minden tábla"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Beállítások"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Kiadva. Hozzá kapcsolt nyitott visszajelzések: {open}. Egy válasz készen áll a küldésre."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Mutasd meg az ügyfeleidnek, mit építesz, és kapcsold az egyes ötletek mögötti visszajelzéseket. Hozz létre egy táblát ehhez: {missingName}, hogy az ötleteket szakaszokba rendezhesd."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

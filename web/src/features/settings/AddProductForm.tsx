@@ -32,7 +32,9 @@ export function AddProductForm({ onClose }: { onClose: () => void }) {
       onCancel={onClose}
       onSubmit={() => {
         patch({ name: name.trim(), color, mode, purpose, ownerMemberId: purpose === "mail" ? owner : undefined })
-        navigate(purpose === "mail" ? "/setup/new/add/email" : "/setup/new/pick", { state: { back: "/settings" } })
+        navigate(purpose === "mail" ? "/setup/new/add/email" : "/setup/new/pick", {
+          state: { back: "/settings/products" },
+        })
       }}
       testId="add-product"
     >

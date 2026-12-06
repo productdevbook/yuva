@@ -469,10 +469,6 @@ msgstr "Kayıtlarda ara"
 msgid "Search entries…"
 msgstr "Kayıtlarda ara…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Tümünü seç"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Gönderim kanalı"
@@ -534,10 +530,6 @@ msgstr "Abone: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "{inboxName} müşterilerine nelerin yeni, iyileştirilmiş ve düzeltilmiş olduğunu anlatın. Siz yayımlayana kadar yayımlanmamış kalır."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Müşterilerinize neyin yeni, geliştirilmiş ve düzeltilmiş olduğunu herkese açık bir sayfada, sohbet widget'ında ve e-posta ile anlatın."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

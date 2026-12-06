@@ -1,17 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ChevronDownIcon, ChevronUpIcon, ListPlusIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { ChevronDownIcon, ChevronUpIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { ListRow } from "@/components/common/ListRow"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { byPosition, useFieldTypeText } from "@/features/fields/value"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { FieldForm } from "@/features/settings/fields/FieldForm"
 import { SettingsList } from "@/components/common/SettingsGroup"
 import { Section } from "@/components/common/FormParts"
@@ -32,12 +30,14 @@ function ObjectSection({
   title,
   fields,
   onEdit,
+  editing,
   form,
 }: {
   object: CustomFieldObject
   title: React.ReactNode
   fields: CustomField[]
   onEdit: (e: Editing) => void
+  editing: boolean
   form?: React.ReactNode
 }) {
   const { t } = useLingui()
@@ -80,31 +80,39 @@ function ObjectSection({
     ) : (
       <Trans>Contacts keep the values they hold; they show as plain attributes instead of a typed field.</Trans>
     )
-  const count = (
-    <span className="text-small text-faint tabular-nums" data-testid={`fields-count-${object}`}>
-      {fields.length}/{LIMIT}
-    </span>
-  )
+  const add: PrimaryAction | undefined =
+    editing || fields.length >= LIMIT
+      ? undefined
+      : { label: t`New field`, onClick: () => onEdit({ field: null, object }) }
   return (
-    <Section title={title} action={count}>
+    <Section
+      title={title}
+      action={
+        <span className="flex items-center gap-3">
+          <span className="text-small text-faint tabular-nums" data-testid={`fields-count-${object}`}>
+            {fields.length}/{LIMIT}
+          </span>
+          {add && fields.length > 0 && (
+            <Button variant="line" size="bar" onClick={add.onClick} data-testid={`field-new-${object}`}>
+              {add.label}
+            </Button>
+          )}
+        </span>
+      }
+    >
       {form}
       {fields.length === 0 ? (
-        <EmptyView
-          icon={<ListPlusIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No fields yet</Trans>}
-          text={
-            object === "conversation" ? (
+        !form && (
+          <SettingsEmpty action={add} testId={`fields-empty-${object}`}>
+            {object === "conversation" ? (
               <Trans>Agents fill these in beside the thread, such as an order number.</Trans>
             ) : (
               <Trans>Values every contact can carry, such as a plan or a company size.</Trans>
-            )
-          }
-          className="p-6"
-          testId={`fields-empty-${object}`}
-        />
+            )}
+          </SettingsEmpty>
+        )
       ) : (
         <>
-          <SelectAllRow selection={selection} total={fields.length} />
           <SettingsList label={t`Fields`}>
             {fields.map((f, i) => (
               <ListRow
@@ -231,46 +239,15 @@ export function FieldsPage() {
       onClose={() => setEditing(null)}
     />
   )
-  const full = (o: CustomFieldObject) => of(o).length >= LIMIT
-  const add = (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button size="bar" variant="ink" disabled={!!editing} />} data-testid="field-new">
-        <PlusIcon />
-        <Trans>New field</Trans>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-48">
-        <DropdownMenuItem
-          disabled={full("conversation")}
-          onClick={() => setEditing({ field: null, object: "conversation" })}
-          data-testid="field-new-conversation"
-        >
-          <Trans>Conversation field</Trans>
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          disabled={full("contact")}
-          onClick={() => setEditing({ field: null, object: "contact" })}
-          data-testid="field-new-contact"
-        >
-          <Trans>Contact field</Trans>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
   return (
-    <>
-      <GeneralHeader current="fields" plain />
-      <Intro action={add}>
-        <Trans>
-          Typed values your team keeps on conversations and contacts, such as an order number or a plan. Agents edit
-          them beside the thread.
-        </Trans>
-      </Intro>
+    <SettingsPage part="fields" width="list">
       <ErrorLine error={fields.error} />
       <ObjectSection
         object="conversation"
         title={<Trans>Conversation fields</Trans>}
         fields={of("conversation")}
         onEdit={setEditing}
+        editing={!!editing}
         form={editing?.object === "conversation" && form}
       />
       <ObjectSection
@@ -278,8 +255,9 @@ export function FieldsPage() {
         title={<Trans>Contact fields</Trans>}
         fields={of("contact")}
         onEdit={setEditing}
+        editing={!!editing}
         form={editing?.object === "contact" && form}
       />
-    </>
+    </SettingsPage>
   )
 }

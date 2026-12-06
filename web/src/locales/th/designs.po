@@ -1155,10 +1155,6 @@ msgstr "เลือกบล็อกเพื่อเปลี่ยน ก�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "เลือกบล็อกเพื่อเปลี่ยน การตั้งค่าเหล่านี้ใช้กับทั้งอีเมล"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "เลือกทั้งหมด"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ส่งเป็นการทดสอบ"

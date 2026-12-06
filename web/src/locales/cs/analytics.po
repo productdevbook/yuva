@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Všechny cíle"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Všechny weby a aplikace"
 
@@ -329,11 +328,6 @@ msgstr "Vlastník nebo správce může jednu propojit v nastavení vlastnosti."
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Vlastník nebo správce může zapnout trvalé ID ve funkcích souhlasu."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analytika"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Stránky odpovídající vzoru se počítají pod jednou cestou, takže 
 msgid "Pages viewed."
 msgstr "Zobrazené stránky."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Stránky, zdroje, místa a zařízení, bez cookies, bez ukládání adres IP a bez banneru souhlasu tam, kde to zákon dovoluje."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Zobrazení stránek"
@@ -2754,6 +2744,7 @@ msgstr "Zobrazení vzrostla za dvě hodiny na {now}, oproti obvyklým {usual}."
 msgid "Visit duration"
 msgstr "Délka návštěvy"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

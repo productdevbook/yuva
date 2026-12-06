@@ -1,15 +1,11 @@
-import { useEffect, useMemo, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useState } from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 
 import { ConnectionBanner } from "@/app/ConnectionBanner"
-import { FocusQuestion } from "@/app/FocusQuestion"
-import { Palette } from "@/app/Palette"
-import { useGo } from "@/app/nav"
-import { inboxRoot, isChats, ShellContext } from "@/app/shell"
+import { ShellContext } from "@/app/shell"
 import { Toaster } from "@/components/common"
-import { RequiredFieldsHost } from "@/features/fields/RequiredFieldsHost"
-import { SHORTCUTS, ShortcutSheet } from "@/components/common/ShortcutSheet"
-import { focusListSearch } from "@/features/inbox/listSearch"
+import { SHORTCUTS } from "@/components/common/shortcuts"
+import { inboxHref } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useAnalyticsVisible } from "@/features/analytics/properties"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -17,9 +13,34 @@ import { useRegisterPushOnStart } from "@/lib/push"
 import { useRealtime } from "@/lib/realtime"
 import { useSession } from "@/lib/session"
 
+const Palette = lazy(() => import("@/app/Palette").then((m) => ({ default: m.Palette })))
+const ShortcutList = lazy(() => import("@/components/common/ShortcutList"))
+
+const FocusQuestion = lazy(() => import("@/app/FocusQuestion").then((m) => ({ default: m.FocusQuestion })))
+const RequiredFieldsHost = lazy(() =>
+  import("@/features/fields/RequiredFieldsHost").then((m) => ({ default: m.RequiredFieldsHost }))
+)
+
+const places: Record<string, string> = {
+  [SHORTCUTS.conversations]: "/inbox",
+  [SHORTCUTS.mail]: "/inbox?kind=mail",
+  [SHORTCUTS.feedback]: "/inbox?kind=feedback",
+  [SHORTCUTS.mentions]: "/inbox?view=mentions",
+  [SHORTCUTS.assistants]: "/inbox?view=suggested",
+  [SHORTCUTS.contacts]: "/contacts",
+  [SHORTCUTS.broadcasts]: "/broadcasts",
+  [SHORTCUTS.helpCenter]: "/knowledge",
+  [SHORTCUTS.updates]: "/updates",
+  [SHORTCUTS.roadmap]: "/board",
+  [SHORTCUTS.status]: "/status",
+  [SHORTCUTS.docs]: "/docs",
+  [SHORTCUTS.analytics]: "/analytics",
+  [SHORTCUTS.reports]: "/reports",
+  [SHORTCUTS.team]: "/team",
+}
+
 function Title() {
-  const counts = useCounts().data
-  const n = counts ? counts.mine + counts.unassigned : 0
+  const n = useCounts(undefined, null).data?.all ?? 0
   useEffect(() => {
     document.title = n ? `(${n}) Yuva` : "Yuva"
   }, [n])
@@ -27,7 +48,7 @@ function Title() {
 }
 
 export function AppShell() {
-  const { workspaceId, membership, apart } = useSession()
+  const { workspaceId, membership, canManage } = useSession()
   const navigate = useNavigate()
   const [shortcuts, setShortcuts] = useState(false)
   const [palette, setPalette] = useState(false)
@@ -42,40 +63,24 @@ export function AppShell() {
     []
   )
 
-  const { pathname } = useLocation()
-  const chats = isChats(pathname, apart)
-  const go = useGo()
+  const { pathname, search } = useLocation()
   const analytics = useAnalyticsVisible()
+  const { [SHORTCUTS.analytics]: visitors, ...pages } = places
   useHotkeys({
     [SHORTCUTS.help]: () => setShortcuts(true),
     [SHORTCUTS.search]: () => {
-      const contacts =
-        pathname.startsWith("/contacts") && document.querySelector<HTMLInputElement>("[data-testid=contacts-search]")
-      if (contacts) return contacts.focus()
-      const subscribers =
-        pathname.startsWith("/broadcasts/") &&
-        document.querySelector<HTMLInputElement>("[data-testid=subscribers-search]")
-      if (subscribers) return subscribers.focus()
-      const mail = pathname.startsWith("/mail") && document.querySelector<HTMLInputElement>("[data-testid=mail-search]")
-      if (mail) return mail.focus()
-      if (!chats && !pathname.startsWith("/feedback")) navigate(inboxRoot(apart))
-      focusListSearch()
+      const field = document.querySelector<HTMLInputElement>(
+        "[data-testid=inbox-search], [data-testid=contacts-search], [data-testid=subscribers-search]"
+      )
+      if (field) field.focus()
+      else navigate(pathname.startsWith("/inbox/") ? inboxHref(search) : "/inbox", { state: { search: true } })
     },
-    [SHORTCUTS.contacts]: () => go("contacts"),
-    [SHORTCUTS.conversations]: () => go("conversations"),
-    [SHORTCUTS.mail]: () => go("mail"),
-    [SHORTCUTS.team]: () => go("team"),
-    [SHORTCUTS.reports]: () => go("reports"),
-    [SHORTCUTS.docs]: () => go("docs"),
-    [SHORTCUTS.broadcasts]: () => go("broadcasts"),
-    [SHORTCUTS.status]: () => go("status"),
-    [SHORTCUTS.helpCenter]: () => go("knowledge"),
-    [SHORTCUTS.roadmap]: () => go("board"),
-    [SHORTCUTS.updates]: () => go("updates"),
-    [SHORTCUTS.analytics]: () => analytics && go("analytics"),
-    [SHORTCUTS.assistants]: () => go("assistants"),
-    [SHORTCUTS.mentions]: () => go("mentions"),
-    [SHORTCUTS.feedback]: () => go("feedback"),
+    ...Object.fromEntries(
+      Object.entries(analytics ? { ...pages, [SHORTCUTS.analytics]: visitors } : pages).map(([key, to]) => [
+        key,
+        () => navigate(to),
+      ])
+    ),
   })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -96,15 +101,19 @@ export function AppShell() {
   return (
     <ShellContext.Provider value={shell}>
       <Title />
-      <div className="min-h-svh bg-background">
+      <div className="group/shell min-h-svh bg-background">
+        <ConnectionBanner className="group-has-data-frame/shell:hidden" />
         <Outlet />
       </div>
-      <Palette open={palette} onOpenChange={setPalette} />
-      <ShortcutSheet open={shortcuts} onOpenChange={setShortcuts} />
-      <FocusQuestion key={workspaceId} />
-      <RequiredFieldsHost />
+      <Suspense fallback={null}>
+        {palette && <Palette open onOpenChange={setPalette} />}
+        {shortcuts && <ShortcutList open onOpenChange={setShortcuts} />}
+      </Suspense>
+      <Suspense fallback={null}>
+        {canManage && !membership.workspace.focus && <FocusQuestion key={workspaceId} />}
+        <RequiredFieldsHost />
+      </Suspense>
       <Toaster />
-      <ConnectionBanner />
     </ShellContext.Provider>
   )
 }

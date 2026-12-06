@@ -5,7 +5,7 @@ import { Link } from "react-router"
 
 import { ErrorLine, Kbd, toast, useContactName } from "@/components/common"
 import { ReplyDialog, ReplyOutcome, type LinkedConversation } from "@/components/common/Linked"
-import { keyLabel, ROADMAP_KEYS } from "@/components/common/ShortcutSheet"
+import { keyLabel, ROADMAP_KEYS } from "@/components/common/shortcuts"
 import { useEnumText, useErrorText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
@@ -217,12 +217,7 @@ export function IdeaFeedback({ idea, board, offer }: { idea: Discussion; board: 
                 c={c}
                 action={
                   <span className="flex shrink-0 gap-1.5">
-                    <Button
-                      variant="line"
-                      size="bar"
-                      render={<Link to={`/feedback/${c.id}`} />}
-                      data-testid="linked-open"
-                    >
+                    <Button variant="line" size="bar" render={<Link to={`/inbox/${c.id}`} />} data-testid="linked-open">
                       <Trans context="open the feedback">Open</Trans>
                     </Button>
                     <Button

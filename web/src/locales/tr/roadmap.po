@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} ayarları"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} için web sohbeti kanalı yok. Herkese açık pano onu gömdüğü için önce bir tane ekleyin."
@@ -86,10 +91,6 @@ msgstr "Pano"
 msgid "Board deleted"
 msgstr "Pano silindi"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Pano ayarları"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Herkese açık panonun sayfa görüntülemelerini çerez kullanmadan sayar."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Pano oluştur"
 
@@ -157,10 +159,6 @@ msgstr "Kapat"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Bitti"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Tüm panolar"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Ayarlar"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Yayınlandı. Ona bağlı açık geri bildirim: {open}. Gönderilmeye hazır bir yanıt var."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Müşterilerinize ne geliştirdiğinizi gösterin ve her fikrin ardındaki geri bildirimi bağlayın. Fikirleri aşamalara ayırmak için {missingName} için bir pano oluşturun."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

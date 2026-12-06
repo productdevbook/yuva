@@ -469,10 +469,6 @@ msgstr "Cari entri"
 msgid "Search entries…"
 msgstr "Cari entri…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Pilih semua"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Hantar melalui"
@@ -534,10 +530,6 @@ msgstr "Pelanggan: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Beritahu pelanggan {inboxName} apa yang baharu, dipertingkat dan dibetulkan. Ia kekal belum diterbitkan sehingga anda menerbitkannya."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Beritahu pelanggan anda apa yang baharu, ditambah baik dan dibaiki, pada halaman awam, dalam widget sembang dan melalui e-mel."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

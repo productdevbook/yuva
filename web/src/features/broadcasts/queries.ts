@@ -1,13 +1,13 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { store } from "@/features/docs/queries"
+import { addressState } from "@/hooks/use-address-state"
 import { api, unwrap, type MailingList, type SubscriptionBulkChange, type SubscriptionState } from "@/lib/api"
 import { keys, type GrowthDays } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 export const GROWTH_WINDOWS: GrowthDays[] = [30, 90]
 
-export const useGrowthDays = store<GrowthDays>(30)
+export const useGrowthDays = addressState<GrowthDays>("days", 30, GROWTH_WINDOWS)
 
 export function listLink(id: string, tab?: string) {
   return `/broadcasts/lists/${id}${tab ? `?tab=${tab}` : ""}`

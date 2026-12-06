@@ -10,25 +10,20 @@ import {
 } from "lucide-react"
 import { Link, useNavigate } from "react-router"
 
-import { inboxRoot } from "@/app/shell"
 import { ErrorLine, Notice, ProgressBar, StepHeader } from "@/components/common"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { useNumber } from "@/features/broadcasts/BroadcastParts"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
 import { Figure, SkippedList, useMigrationConfirms, useStateAnnouncement } from "@/features/migrations/parts"
 import { useCreateMigration, useMigrations } from "@/features/migrations/queries"
 import { isHelpdesk, isPersonalMicrosoft, useGuides } from "@/features/migrations/text"
 import { WizardLayout } from "@/features/migrations/Wizard"
 import type { Migration, MigrationPreset } from "@/lib/api"
-import { useSession } from "@/lib/session"
 
 export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset }) {
   const { t, i18n } = useLingui()
   const num = useNumber()
   const navigate = useNavigate()
-  const { apart } = useSession()
-  const [, setInbox] = useInboxFilter()
   const guide = useGuides()[m.preset]
   const ask = useMigrationConfirms(m)
   const announcement = useStateAnnouncement([m])
@@ -44,10 +39,7 @@ export function DoneStep({ m, preset }: { m: Migration; preset: MigrationPreset 
   const file = m.source === "file"
   const desk = isHelpdesk(m.source)
   const fileDeletedAt = m.upload?.deleted_at ? formatDateTime(m.upload.deleted_at, i18n.locale) : ""
-  const openInbox = () => {
-    if (m.inbox_id) setInbox(m.inbox_id)
-    navigate(inboxRoot(apart))
-  }
+  const openInbox = () => navigate(m.inbox_id ? `/inbox?product=${m.inbox_id}` : "/inbox")
   return (
     <WizardLayout step="done" m={m} preset={preset}>
       <StepHeader

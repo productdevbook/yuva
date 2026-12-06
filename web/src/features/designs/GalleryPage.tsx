@@ -9,15 +9,13 @@ import { ErrorLine, Notice, toast } from "@/components/common"
 import { EmptyView } from "@/components/common/EmptyView"
 import { GroupHeader } from "@/components/common/GroupHeader"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { ListRow } from "@/components/common/ListRow"
-import { ProductScopeCrumb, useProductScope } from "@/components/common/ProductFilter"
-import { DESIGN_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { DESIGN_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { formatDateTime, formatShort } from "@/components/common/text"
-import { FilterButton, FilterChips, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { InlineSearch } from "@/components/shell/InlineSearch"
 import { PageHeader } from "@/components/shell/PageHeader"
-import { ViewTabs } from "@/components/shell/ViewTabs"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -38,6 +36,7 @@ import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import type { EmailDesignSummary, EmailTemplate, EmailTemplateLocale } from "@/lib/api"
+import { useProductInbox } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -157,47 +156,25 @@ function DesignRow({
   )
 }
 
-function DesignsHead({
-  gallery,
-  product,
-  filter,
-  onNew,
-  children,
-}: {
-  gallery: boolean
-  product?: React.ReactNode
-  filter?: React.ReactNode
-  onNew: () => void
-  children?: React.ReactNode
-}) {
+function useParts(gallery: boolean) {
   const { t } = useLingui()
-  const tabs = [
-    { key: "mine", label: t`Mine`, to: "/broadcasts/designs", testId: "designs-tab-mine" },
-    { key: "gallery", label: t`Gallery`, to: "/broadcasts/designs/new", testId: "designs-tab-gallery" },
-  ]
-  return (
-    <>
-      <PageHeader
-        title={t`Designs`}
-        filter={filter}
-        primary={{ label: t`New design`, onClick: onNew, testId: "designs-home-new" }}
-        testId="designs-head"
-      />
-      <ViewTabs tabs={tabs} current={gallery ? "gallery" : "mine"} label={t`Designs`}>
-        {product}
-        {children}
-      </ViewTabs>
-    </>
-  )
+  return {
+    label: t`Designs`,
+    current: gallery ? "gallery" : "mine",
+    items: [
+      { key: "mine", label: t`Mine`, to: "/broadcasts/designs", testId: "designs-tab-mine" },
+      { key: "gallery", label: t`Gallery`, to: "/broadcasts/designs/new", testId: "designs-tab-gallery" },
+    ],
+  }
 }
 
 function Mine({ onNew, active }: { onNew: () => void; active: boolean }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const inboxes = useInboxes().data ?? []
-  const { chosen, inboxId, set } = useProductScope()
+  const inboxId = useProductInbox()
+  const parts = useParts(false)
   const [archived, setArchived] = useShowArchivedDesigns()
-  const [filterOpen, setFilterOpen] = useState(false)
   const [q, setQ] = useState("")
   const query = useDebounced(q.trim(), 250)
   const live = useDesigns(inboxId, query, false)
@@ -265,30 +242,11 @@ function Mine({ onNew, active }: { onNew: () => void; active: boolean }) {
     ? [{ key: "archived", label: t`Show`, value: t`Archived`, onRemove: () => setArchived(false) }]
     : []
   return (
-    <>
-      <DesignsHead
-        gallery={false}
-        product={<ProductScopeCrumb value={chosen} onChange={(id) => set("inbox", id)} look="chip" />}
-        onNew={onNew}
-        filter={
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={filters.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="designs-filters">
-              <FilterField label={<Trans>Show archived</Trans>}>
-                {(id) => (
-                  <Switch id={id} checked={archived} onCheckedChange={setArchived} data-testid="designs-archived" />
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
-        }
-      >
+    <PlaceFrame
+      title={t`Designs`}
+      primary={{ label: t`New design`, onClick: onNew, testId: "designs-home-new" }}
+      parts={parts}
+      search={
         <InlineSearch
           value={q}
           onChange={setQ}
@@ -306,86 +264,88 @@ function Mine({ onNew, active }: { onNew: () => void; active: boolean }) {
           }}
           testId="designs-search"
         />
-      </DesignsHead>
-      <FilterChips filters={filters} />
-      <div ref={listRef} className="pb-page flex min-h-0 flex-1 flex-col overflow-y-auto" data-testid="list">
-        <ErrorLine error={error} className="px-4 py-2" />
-        {!pending && all.length > 0 && (
-          <SelectAllRow selection={selection} total={items.filter((d) => !d.archived_at).length} label={t`Select all`}>
-            <Trans>Select all</Trans>
-          </SelectAllRow>
+      }
+      filter={
+        <FilterField label={<Trans>Show archived</Trans>}>
+          {(id) => <Switch id={id} checked={archived} onCheckedChange={setArchived} data-testid="designs-archived" />}
+        </FilterField>
+      }
+      chips={filters}
+      scrollRef={listRef}
+      footer={<DesignBulkBar items={items} selection={selection} />}
+      testId="design-gallery"
+      headTestId="designs-head"
+    >
+      <ErrorLine error={error} className="px-4 py-2" />
+      <ul
+        className="m-0 flex list-none flex-col p-0"
+        aria-label={t`Designs`}
+        aria-busy={pending}
+        data-testid="design-grid"
+      >
+        {pending ? (
+          <ListSkeleton />
+        ) : (
+          groups.map((g) => (
+            <li key={g.key} className="flex flex-col" data-testid="list-group">
+              {grouped && (
+                <GroupHeader
+                  name={g.name}
+                  count={g.rows.length}
+                  color={g.color}
+                  open={!closed.has(g.key)}
+                  onToggle={() => toggleGroup(g.key)}
+                  testId={`group-${g.key}`}
+                />
+              )}
+              {!(grouped && closed.has(g.key)) && (
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {g.rows.map((d) => (
+                    <DesignRow
+                      key={d.id}
+                      d={d}
+                      cursor={d.id === cursorId}
+                      checked={selection.has(d.id)}
+                      selecting={selecting}
+                      onToggle={d.archived_at ? undefined : (range) => selection.toggle(d.id, range)}
+                      product={byProduct ? undefined : inboxes.find((i) => i.id === d.inbox_id)?.name}
+                    />
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
         )}
-        <ul
-          className="m-0 flex list-none flex-col p-0"
-          aria-label={t`Designs`}
-          aria-busy={pending}
-          data-testid="design-grid"
-        >
-          {pending ? (
-            <ListSkeleton />
-          ) : (
-            groups.map((g) => (
-              <li key={g.key} className="flex flex-col" data-testid="list-group">
-                {grouped && (
-                  <GroupHeader
-                    name={g.name}
-                    count={g.rows.length}
-                    color={g.color}
-                    open={!closed.has(g.key)}
-                    onToggle={() => toggleGroup(g.key)}
-                    testId={`group-${g.key}`}
-                  />
-                )}
-                {!(grouped && closed.has(g.key)) && (
-                  <ul className="m-0 flex list-none flex-col p-0">
-                    {g.rows.map((d) => (
-                      <DesignRow
-                        key={d.id}
-                        d={d}
-                        cursor={d.id === cursorId}
-                        checked={selection.has(d.id)}
-                        selecting={selecting}
-                        onToggle={d.archived_at ? undefined : (range) => selection.toggle(d.id, range)}
-                        product={byProduct ? undefined : inboxes.find((i) => i.id === d.inbox_id)?.name}
-                      />
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))
-          )}
-        </ul>
-        {!pending && all.length === 0 && (
-          <EmptyView
-            look="hero"
-            icon={<PaletteIcon aria-hidden className="size-6.5 text-faint" />}
-            testId="designs-home-empty"
-            title={query ? <Trans>No designs match.</Trans> : <Trans>No designs yet</Trans>}
-            text={query && <Trans>Try another word, or show archived designs.</Trans>}
-            action={
-              !query && (
-                <Button variant="line" size="bar" onClick={() => navigate("/broadcasts/designs/new")}>
-                  <Trans>Browse the gallery</Trans>
-                </Button>
-              )
-            }
-          />
-        )}
-        {more.length > 0 && (
-          <div className="px-4 py-3">
-            <Button
-              variant="line"
-              size="bar"
-              onClick={() => more.forEach((l) => void l.fetchNextPage())}
-              disabled={more.some((l) => l.isFetchingNextPage)}
-            >
-              <Trans>Load more</Trans>
-            </Button>
-          </div>
-        )}
-      </div>
-      <DesignBulkBar items={items} selection={selection} />
-    </>
+      </ul>
+      {!pending && all.length === 0 && (
+        <EmptyView
+          look="hero"
+          icon={<PaletteIcon aria-hidden className="size-6.5 text-faint" />}
+          testId="designs-home-empty"
+          title={query ? <Trans>No designs match.</Trans> : <Trans>No designs yet</Trans>}
+          text={query && <Trans>Try another word, or show archived designs.</Trans>}
+          action={
+            !query && (
+              <Button variant="line" size="bar" onClick={() => navigate("/broadcasts/designs/new")}>
+                <Trans>Browse the gallery</Trans>
+              </Button>
+            )
+          }
+        />
+      )}
+      {more.length > 0 && (
+        <div className="px-4 py-3">
+          <Button
+            variant="line"
+            size="bar"
+            onClick={() => more.forEach((l) => void l.fetchNextPage())}
+            disabled={more.some((l) => l.isFetchingNextPage)}
+          >
+            <Trans>Load more</Trans>
+          </Button>
+        </div>
+      )}
+    </PlaceFrame>
   )
 }
 
@@ -403,9 +363,9 @@ function Gallery({
   const { t } = useLingui()
   const category = useCategory()
   const localeNames = useTemplateLocales()
+  const parts = useParts(true)
   const templates = useTemplates(locale)
   const [kind, setKind] = useState("all")
-  const [filterOpen, setFilterOpen] = useState(false)
   const all = templates.data ?? []
   const kinds = [
     ...KINDS.filter((k) => all.some((x) => x.category === k)),
@@ -419,68 +379,58 @@ function Gallery({
     ...(kind !== "all" ? [{ key: "kind", label: t`Kind`, value: category(kind), onRemove: () => setKind("all") }] : []),
   ].filter((f) => f.key !== "locale" || locale !== "en")
   return (
-    <>
-      <DesignsHead
-        gallery
-        onNew={onNew}
-        filter={
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={filters.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="templates-filters">
-              <FilterField label={<Trans>Template language</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={locale}
-                    onChange={(e) => onLocale(e.target.value as EmailTemplateLocale)}
-                    className="w-36"
-                    data-testid="template-locale"
-                  >
-                    {localeNames.map((l) => (
-                      <NativeSelectOption key={l.value} value={l.value}>
-                        {l.label}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-              {kinds.length > 1 && (
-                <FilterField label={<Trans>Kind</Trans>}>
-                  {(id) => (
-                    <NativeSelect
-                      id={id}
-                      size="sm"
-                      value={kind === "all" ? "" : kind}
-                      onChange={(e) => setKind(e.target.value || "all")}
-                      className="w-36"
-                      data-testid="template-kind"
-                    >
-                      <NativeSelectOption value="">{t`Every kind`}</NativeSelectOption>
-                      {kinds.map((k) => (
-                        <NativeSelectOption key={k} value={k}>
-                          {category(k)}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
-                  )}
-                </FilterField>
+    <PlaceFrame
+      title={t`Designs`}
+      primary={{ label: t`New design`, onClick: onNew, testId: "designs-home-new" }}
+      parts={parts}
+      filter={
+        <>
+          <FilterField label={<Trans>Template language</Trans>}>
+            {(id) => (
+              <NativeSelect
+                id={id}
+                size="sm"
+                value={locale}
+                onChange={(e) => onLocale(e.target.value as EmailTemplateLocale)}
+                className="w-48"
+                data-testid="template-locale"
+              >
+                {localeNames.map((l) => (
+                  <NativeSelectOption key={l.value} value={l.value}>
+                    {l.label}
+                  </NativeSelectOption>
+                ))}
+              </NativeSelect>
+            )}
+          </FilterField>
+          {kinds.length > 1 && (
+            <FilterField label={<Trans>Kind</Trans>}>
+              {(id) => (
+                <NativeSelect
+                  id={id}
+                  size="sm"
+                  value={kind === "all" ? "" : kind}
+                  onChange={(e) => setKind(e.target.value || "all")}
+                  className="w-48"
+                  data-testid="template-kind"
+                >
+                  <NativeSelectOption value="">{t`Every kind`}</NativeSelectOption>
+                  {kinds.map((k) => (
+                    <NativeSelectOption key={k} value={k}>
+                      {category(k)}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
               )}
-            </div>
-          </FilterButton>
-        }
-      />
-      <FilterChips filters={filters} />
-      <div
-        className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pt-4 pb-page phone:px-3"
-        data-testid="list"
-      >
+            </FilterField>
+          )}
+        </>
+      }
+      chips={filters}
+      testId="design-gallery"
+      headTestId="designs-head"
+    >
+      <div className="flex flex-col gap-5 px-4 pt-2 phone:px-3">
         {english && (
           <p className="m-0 inline-flex items-center gap-1.5 text-small text-muted-foreground">
             <LanguagesIcon aria-hidden className="size-3.5" />
@@ -509,7 +459,7 @@ function Gallery({
           <Trans>Templates are copied into your workspace, images included. You can change everything after.</Trans>
         </p>
       </div>
-    </>
+    </PlaceFrame>
   )
 }
 
@@ -556,7 +506,7 @@ export default function GalleryPage() {
   }
   const onNew = () => setChoice("choose")
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background" data-testid="design-gallery">
+    <>
       {unknown && (
         <Notice tone="warning" icon={TriangleAlertIcon} className="m-3 mb-0" data-testid="template-unknown">
           <p>
@@ -577,6 +527,6 @@ export default function GalleryPage() {
           onClose={close}
         />
       )}
-    </div>
+    </>
   )
 }

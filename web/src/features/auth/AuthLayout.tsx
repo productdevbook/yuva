@@ -39,7 +39,7 @@ export function AuthLayout({
           </>
         }
       />
-      <main className="pb-page flex flex-1 flex-col px-4 pt-6 sm:pt-10">
+      <main className="pb-page-end flex flex-1 flex-col px-4 pt-6 sm:pt-10">
         <div className={cn("mx-auto w-full", wide ? "max-w-180" : "max-w-110")}>{children}</div>
         {below && (
           <div

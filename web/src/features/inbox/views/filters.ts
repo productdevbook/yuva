@@ -30,7 +30,3 @@ export function fromViewFilters(p: Record<string, string>): ConversationFilters 
   }
   return out as ConversationFilters
 }
-
-export function viewSearch(id: string, filters: SavedViewFilters) {
-  return `?${new URLSearchParams({ view: id, ...filters }).toString()}`
-}

@@ -8,6 +8,7 @@ import {
   type ConversationOrigin,
   type ReportGranularity,
   type ReportGroupBy,
+  type ReportMetric,
 } from "@/lib/api"
 import { saveDownload } from "@/lib/download"
 import { keys } from "@/lib/keys"
@@ -26,37 +27,25 @@ export function dayKey(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 }
 
-function statsQuery(ws: string, inboxId: string, since: string | undefined) {
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  return {
-    queryKey: since ? [...keys.stats(ws), inboxId, timezone, since] : [...keys.stats(ws), inboxId, timezone],
-    queryFn: () =>
-      unwrap(api.GET("/v1/stats", { params: { query: { inbox_id: inboxId || undefined, timezone, since } } })),
-    staleTime: 60_000,
-    placeholderData: keepPreviousData,
-  }
-}
-
-export function useWindowStats(inboxId: string, since: string | undefined) {
-  const { workspaceId: ws } = useSession()
-  return useQuery(statsQuery(ws, inboxId, since))
-}
-
-export function useInboxStats(inboxIds: string[], since: string | undefined) {
-  const { workspaceId: ws } = useSession()
-  return useQueries({ queries: inboxIds.map((id) => statsQuery(ws, id, since)) })
-}
-
-export function useRecentConversations(since: string, inboxId: string) {
+export function useRecentConversations(since: string, productId: string) {
   const { workspaceId: ws } = useSession()
   return useQuery({
-    queryKey: [...keys.stats(ws), "recent", since, inboxId],
+    queryKey: [...keys.stats(ws), "recent", since, productId],
     queryFn: async () => {
       const items: ConversationListItem[] = []
       let cursor: string | undefined
       for (let i = 0; i < PAGES; i++) {
         const page = await unwrap(
-          api.GET("/v1/conversations", { params: { query: { inbox_id: inboxId || undefined, cursor, limit: 100 } } })
+          api.GET("/v1/conversations", {
+            params: {
+              query: {
+                product_inbox_id: productId || undefined,
+                purpose: productId ? undefined : "support",
+                cursor,
+                limit: 100,
+              },
+            },
+          })
         )
         const fresh = page.items.filter((c) => (c.last_activity_at ?? c.created_at ?? "") >= since)
         items.push(...fresh)
@@ -89,7 +78,8 @@ export type ReportQuery = {
   to: string
   granularity: ReportGranularity
   group_by?: ReportGroupBy
-  inbox_id?: string
+  metrics?: ReportMetric[]
+  product_inbox_id?: string
   channel_kind?: ChannelKind
   label_id?: string
   team_id?: string
@@ -100,7 +90,7 @@ export type ReportQuery = {
 function reportParams(q: ReportQuery) {
   return {
     ...q,
-    inbox_id: q.inbox_id || undefined,
+    product_inbox_id: q.product_inbox_id || undefined,
     label_id: q.label_id || undefined,
     team_id: q.team_id || undefined,
     member_id: q.member_id || undefined,
@@ -108,16 +98,24 @@ function reportParams(q: ReportQuery) {
   }
 }
 
-export function useReport(q: ReportQuery, enabled = true) {
-  const { workspaceId: ws } = useSession()
+function reportQuery(ws: string, q: ReportQuery) {
   const query = reportParams(q)
-  return useQuery({
+  return {
     queryKey: [...keys.stats(ws), "report", query],
     queryFn: () => unwrap(api.GET("/v1/reports", { params: { query } })),
     staleTime: 60_000,
     placeholderData: keepPreviousData,
-    enabled,
-  })
+  }
+}
+
+export function useReport(q: ReportQuery, enabled = true) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({ ...reportQuery(ws, q), enabled })
+}
+
+export function useProductReports(productIds: string[], q: ReportQuery) {
+  const { workspaceId: ws } = useSession()
+  return useQueries({ queries: productIds.map((id) => reportQuery(ws, { ...q, product_inbox_id: id })) })
 }
 
 export function downloadReport(q: ReportQuery) {

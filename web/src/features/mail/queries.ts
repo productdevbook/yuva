@@ -3,23 +3,9 @@ import { useQueryClient } from "@tanstack/react-query"
 
 import { toast } from "@/components/common"
 import { useErrorText } from "@/components/common/text"
-import { mailFilters, useMailInboxes } from "@/features/mail/folders"
-import { useConversations, useCounts } from "@/features/inbox/queries"
 import { api, unwrap } from "@/lib/api"
 import { applyStar } from "@/lib/live"
 import { useSession } from "@/lib/session"
-
-export function useMailCounts(enabled = true) {
-  const counts = useCounts(undefined, "mail")
-  return enabled ? counts.data : undefined
-}
-
-export function useMailUnread() {
-  const any = useMailInboxes().length > 0
-  const list = useConversations(mailFilters("all", "inbox"), any)
-  if (!any) return 0
-  return (list.data?.pages.flatMap((p) => p.items) ?? []).filter((c) => c.unread).length
-}
 
 export function useStar() {
   const { t } = useLingui()

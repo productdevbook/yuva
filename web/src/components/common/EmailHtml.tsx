@@ -1,30 +1,11 @@
 import interLatinExt from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url"
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 import { useLingui } from "@lingui/react/macro"
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
+import { cidOf, heights, useDark } from "@/components/common/emailParts"
 import { darkenTree, parseColor } from "@/lib/emailDark"
 import { cn } from "@/lib/utils"
-
-function cidOf(src: string) {
-  const m = /^\s*cid:(.+)$/i.exec(src)
-  if (!m) return undefined
-  try {
-    return decodeURIComponent(m[1].trim()).replace(/^<|>$/g, "")
-  } catch {
-    return m[1].trim()
-  }
-}
-
-export function placedContentIds(html: string) {
-  const doc = new DOMParser().parseFromString(html, "text/html")
-  const ids = new Set<string>()
-  for (const img of doc.querySelectorAll("img[src]")) {
-    const id = cidOf(img.getAttribute("src") ?? "")
-    if (id) ids.add(id)
-  }
-  return ids
-}
 
 function prepare(html: string, images: boolean, inline: ReadonlyMap<string, string>, page?: string) {
   const doc = new DOMParser().parseFromString(html, "text/html")
@@ -160,23 +141,8 @@ function addFonts(win: Window & typeof globalThis, doc: Document) {
   })
 }
 
-function subscribeDark(change: () => void) {
-  const mo = new MutationObserver(change)
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-  return () => mo.disconnect()
-}
-
-export function useDark() {
-  return useSyncExternalStore(subscribeDark, () => document.documentElement.classList.contains("dark"))
-}
-
 const NO_INLINE: ReadonlyMap<string, string> = new Map()
 const MIN_SCALE = 0.6
-const heights = new Map<string, number>()
-
-export function knownHeight(key: string) {
-  return heights.get(key)
-}
 
 export function EmailHtml({
   html,

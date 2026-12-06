@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine, InboxMark, toast } from "@/components/common"
 import { SaveBarProvider, useSaveBarEntry } from "@/components/common/SaveBar"
 import { SignatureEditor } from "@/components/common/SignatureEditor"
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useMySignatures, useResetSignature, useSetSignature } from "@/features/settings/signature/queries"
 import { StatusTag } from "@/components/common/FormParts"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { Lede, SettingsPage } from "@/features/settings/SettingsPage"
 import type { Inbox, MemberSignature } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
 
@@ -33,8 +34,8 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
   })
   return (
     <section className="flex flex-col overflow-hidden border-y border-hairline" data-testid="signature-inbox">
-      <div className="flex items-center gap-3 border-b px-4.5 py-3.5">
-        <InboxMark name={inbox.name} color={inbox.branding.color} className="size-7 rounded-lg text-small" />
+      <div className="flex items-center gap-3 border-b py-3.5">
+        <InboxMark name={inbox.name} color={productColor(inbox)} className="size-7 rounded-lg text-small" />
         <h2 className="min-w-0 flex-1 truncate font-semibold">{inbox.name}</h2>
         {own ? (
           sig.body === "" ? (
@@ -52,7 +53,7 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
           </StatusTag>
         )}
       </div>
-      <div className="flex flex-col gap-1.5 border-b px-4.5 py-3.5">
+      <div className="flex flex-col gap-1.5 border-b py-3.5">
         <p className="text-caption text-faint">
           <Trans>Your replies by e-mail end with</Trans>
         </p>
@@ -65,7 +66,7 @@ function SignatureBlock({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) 
         )}
       </div>
       <form
-        className="flex flex-col gap-3 px-4.5 py-3.5"
+        className="flex flex-col gap-3 py-3.5"
         onSubmit={(e) => {
           e.preventDefault()
           save.mutate(draft, {
@@ -132,11 +133,10 @@ export function SignaturePage() {
   const sigs = useMySignatures()
   const byId = new Map((inboxes.data ?? []).map((i) => [i.id, i]))
   return (
-    <>
-      <SettingsHeader
-        title={<Trans>Signature</Trans>}
-        description={<Trans>What your e-mailed replies end with, per inbox. Chat replies and notes carry none.</Trans>}
-      />
+    <SettingsPage part="signature">
+      <Lede>
+        <Trans>What your e-mailed replies end with, per inbox. Chat replies and notes carry none.</Trans>
+      </Lede>
       {(inboxes.isPending || sigs.isPending) && <Skeleton className="h-48 rounded-xl" />}
       <ErrorLine error={inboxes.error ?? sigs.error} />
       <SaveBarProvider what={t`Signature`}>
@@ -147,6 +147,6 @@ export function SignaturePage() {
           })}
         </div>
       </SaveBarProvider>
-    </>
+    </SettingsPage>
   )
 }

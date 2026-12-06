@@ -1,8 +1,8 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 import { useMemo, useState } from "react"
 
-import { ErrorLine } from "@/components/common"
-import { EmailHtml, knownHeight, placedContentIds, useDark } from "@/components/common/EmailHtml"
+import { knownHeight, placedContentIds, useDark } from "@/components/common/emailParts"
+import { MailHtml } from "@/components/common/MailHtml"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useMessageEmail } from "@/features/conversation/queries"
@@ -77,12 +77,7 @@ export function useMail(m: Message, expandQuoted: boolean) {
   }
 }
 
-type Mail = ReturnType<typeof useMail>
-
-export function mailSurface(mail: Mail) {
-  if (mail.waiting || mail.originalHtml) return mail.dark && !mail.asSent ? "original-dark" : "original-light"
-  return mail.html ? "reading" : "text"
-}
+export type Mail = ReturnType<typeof useMail>
 
 export function MailBody({ mail }: { mail: Mail }) {
   const { waiting, originalHtml, html, text, images, inline, slot, heightKey } = mail
@@ -93,7 +88,7 @@ export function MailBody({ mail }: { mail: Mail }) {
           <Skeleton className="w-full rounded-none" style={{ height: knownHeight(heightKey) ?? ORIGINAL_HEIGHT }} />
         </div>
       ) : originalHtml ? (
-        <EmailHtml
+        <MailHtml
           html={originalHtml}
           images={images}
           inline={inline}
@@ -103,7 +98,7 @@ export function MailBody({ mail }: { mail: Mail }) {
           initialHeight={ORIGINAL_HEIGHT}
         />
       ) : html ? (
-        <EmailHtml html={html} images={images} inline={inline} />
+        <MailHtml html={html} images={images} inline={inline} />
       ) : (
         text && <div className="text-reading break-words whitespace-pre-wrap">{text}</div>
       )}
@@ -129,66 +124,5 @@ export function QuotedToggle({ mail }: { mail: Mail }) {
     >
       •••
     </Button>
-  )
-}
-
-const control = "h-6 px-1.5 text-caption font-normal text-muted-foreground hover:text-foreground"
-
-export function MailControls({ mail, quoted = true }: { mail: Mail; quoted?: boolean }) {
-  const { t } = useLingui()
-  const { m, waiting, originalHtml, canOriginal, quotedShown, remote, images, dark, asSent } = mail
-  return (
-    <>
-      <ErrorLine error={mail.error} className="basis-full text-caption" />
-      {!waiting && canOriginal && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className={control}
-          onClick={mail.toggleOriginal}
-          aria-pressed={!!originalHtml}
-          data-testid="original-toggle"
-        >
-          {originalHtml ? <Trans>Show reading view</Trans> : <Trans>Show original</Trans>}
-        </Button>
-      )}
-      {!waiting && originalHtml && dark && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className={control}
-          onClick={mail.toggleAsSent}
-          aria-pressed={asSent}
-          title={asSent ? t`Darken the colours to match the theme` : t`Show the colours the sender chose, on white`}
-          data-testid="as-sent-toggle"
-        >
-          {asSent ? <Trans>Darken</Trans> : <Trans>Show as sent</Trans>}
-        </Button>
-      )}
-      {quoted && !waiting && m.email?.quoted && !originalHtml && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className={control}
-          onClick={mail.toggleQuoted}
-          aria-expanded={quotedShown}
-          data-testid="quoted-toggle"
-        >
-          {quotedShown ? <Trans>Hide quoted text</Trans> : <Trans>Show quoted text</Trans>}
-        </Button>
-      )}
-      {!waiting && remote && !images && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className={control}
-          onClick={mail.showImages}
-          title={t`Remote images can tell the sender that you opened the mail.`}
-          data-testid="load-images"
-        >
-          <Trans>Load images</Trans>
-        </Button>
-      )}
-    </>
   )
 }

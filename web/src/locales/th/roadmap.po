@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} การตั้งค่า"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} ไม่มีช่องทางแชตเว็บ ให้เพิ่มก่อนหนึ่งช่องทาง เพราะบอร์ดสาธารณะฝังแชตนี้ไว้"
@@ -86,10 +91,6 @@ msgstr "บอร์ด"
 msgid "Board deleted"
 msgstr "ลบบอร์ดแล้ว"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "การตั้งค่าบอร์ด"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "นับการดูหน้าของบอร์ดสาธารณะโดยไม่ใช้คุกกี้"
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "สร้างบอร์ด"
 
@@ -157,10 +159,6 @@ msgstr "ปิด"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "เสร็จแล้ว"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "ทุกบอร์ด"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "การตั้งค่า"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "ส่งมอบแล้ว ความคิดเห็นที่ยังเปิดอยู่และเชื่อมโยงกับไอเดียนี้: {open} มีคำตอบพร้อมส่งแล้ว"
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "แสดงให้ลูกค้าเห็นว่าคุณกำลังสร้างอะไร และเชื่อมโยงความคิดเห็นที่อยู่เบื้องหลังแต่ละไอเดีย สร้างบอร์ดสำหรับ {missingName} เพื่อจัดไอเดียเป็นขั้นตอน"
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

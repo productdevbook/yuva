@@ -1155,10 +1155,6 @@ msgstr "बदलण्यासाठी ब्लॉक निवडा. ड�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "बदलण्यासाठी ब्लॉक निवडा. ही सेटिंग्ज संपूर्ण मेलला लागू होतात."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "सर्व निवडा"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "टेस्ट म्हणून पाठवले"

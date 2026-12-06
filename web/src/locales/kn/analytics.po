@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "ಎಲ್ಲಾ ಗುರಿಗಳು"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "ಎಲ್ಲ ಸೈಟ್‌ಗಳು ಮತ್ತು ಆ್ಯಪ್‌ಗಳು"
 
@@ -329,11 +328,6 @@ msgstr "ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಪ್
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಒಪ್ಪಿಗೆ ವೈಶಿಷ್ಟ್ಯಗಳಲ್ಲಿ ನಿರಂತರ ಐಡಿ ಆನ್ ಮಾಡಬಹುದು."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "ಅನಾಲಿಟಿಕ್ಸ್"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "ಮಾದರಿಗೆ ಹೊಂದುವ ಪುಟಗಳನ್ನು ಒ
 msgid "Pages viewed."
 msgstr "ವೀಕ್ಷಿಸಿದ ಪುಟಗಳು."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "ಪುಟಗಳು, ಮೂಲಗಳು, ಸ್ಥಳಗಳು ಮತ್ತು ಸಾಧನಗಳು, ಕುಕೀಗಳಿಲ್ಲದೆ, IP ವಿಳಾಸಗಳನ್ನು ಸಂಗ್ರಹಿಸದೆ ಮತ್ತು ಕಾನೂನು ಅನುಮತಿಸುವಲ್ಲಿ ಒಪ್ಪಿಗೆ ಬ್ಯಾನರ್ ಇಲ್ಲದೆ."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "ಪುಟ ವೀಕ್ಷಣೆಗಳು"
@@ -2754,6 +2744,7 @@ msgstr "ವೀಕ್ಷಣೆಗಳು ಎರಡು ಗಂಟೆಗಳಲ್ಲ�
 msgid "Visit duration"
 msgstr "ಭೇಟಿಯ ಅವಧಿ"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

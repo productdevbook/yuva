@@ -7,14 +7,14 @@ import { ErrorLine } from "@/components/common"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { AuthorAvatar } from "@/components/common/DiscussionAuthor"
-import { DISCUSSION_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { DISCUSSION_KEYS, keyLabel } from "@/components/common/shortcuts"
 import { formatShort } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { usePickedSite } from "@/features/docs/Toolbar"
 import { pageLabel } from "@/features/docs/PageContext"
 import { AuthorName, LoadMore, PostBody, TeamTag, useModeration } from "@/features/docs/discussions/parts"
 import { useQueue } from "@/features/docs/discussions/queries"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useResetState } from "@/hooks/use-reset-state"
 import type { Discussion, DiscussionPostItem } from "@/lib/api"
@@ -128,7 +128,7 @@ function QueueItem({
 
 export function QueueList({ hrefOf, keyboard }: { hrefOf: (d: Discussion) => string; keyboard: boolean }) {
   const navigate = useNavigate()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const site = usePickedSite(inboxId)
   const queue = useQueue({ inbox_id: inboxId, site })
   const items = queue.data?.pages.flatMap((p) => p.items) ?? []

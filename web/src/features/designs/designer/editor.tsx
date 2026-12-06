@@ -44,7 +44,7 @@ import {
 } from "@/features/designs/rich"
 import { useMergeFieldNames } from "@/features/designs/text"
 import { useLatest } from "@/hooks/use-latest"
-import { mod } from "@/components/common/ShortcutSheet"
+import { mod } from "@/components/common/shortcuts"
 import { cn } from "@/lib/utils"
 
 type EditorMode = "rich" | "inline" | "plain"

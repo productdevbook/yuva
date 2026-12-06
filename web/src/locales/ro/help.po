@@ -139,10 +139,6 @@ msgstr "Proprietate de analiză"
 msgid "Another help center already uses this address, now or before."
 msgstr "Un alt centru de ajutor folosește această adresă, acum sau înainte."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Răspundeți o singură dată, în scris, la întrebările frecvente. Fiecare produs are propriul centru de ajutor cu articole, colecții și un raport despre ce caută oamenii. Paginile sunt găzduite de Yuva, nu trebuie să instalați nimic pe site-ul dvs."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Articol"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Vizualizări de articole"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Articole"
 
@@ -278,6 +275,10 @@ msgstr "Bloc de cod"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Colecție"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Colecții"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Grupează articolele ca vizitatorii să poată răsfoi. O colecție poat
 msgid "Heading"
 msgstr "Titlu"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Centru de ajutor"
@@ -624,10 +626,6 @@ msgstr "Articol nou"
 msgid "New collection"
 msgstr "Colecție nouă"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Centru de ajutor nou pentru {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Niciun articol nu a primit un „nu” în această perioadă."
@@ -662,10 +660,9 @@ msgstr "Niciun draft."
 msgid "No earlier versions yet."
 msgstr "Încă nu există versiuni anterioare."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Încă nu există un centru de ajutor pentru {0}"
+msgid "No help center yet"
+msgstr "Încă nu există centru de ajutor"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Caută în articole…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Goluri în căutare"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Caută în titluri"
 
@@ -906,10 +907,6 @@ msgstr "Căutări"
 msgid "Searches with no result"
 msgstr "Căutări fără rezultat"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Selectează tot"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Trimis"
@@ -918,6 +915,7 @@ msgstr "Trimis"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Setări"

@@ -139,10 +139,6 @@ msgstr "分析屬性"
 msgid "Another help center already uses this address, now or before."
 msgstr "另一個說明中心現在或曾經使用此位址。"
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "常見問題只需用文字回答一次。每個產品都有自己的說明中心，包含文章、合集和使用者搜尋內容的報告。頁面由 Yuva 代管，無需在你的網站上安裝任何東西。"
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "文章"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "文章瀏覽次數"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "文章"
 
@@ -277,6 +274,10 @@ msgstr "程式碼區塊"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "集合"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "集合"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "將文章分組，方便訪客瀏覽。一個集合可以包含一層子
 msgid "Heading"
 msgstr "標題"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "說明中心"
@@ -624,10 +626,6 @@ msgstr "新文章"
 msgid "New collection"
 msgstr "新集合"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "為 {product} 新增說明中心"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "此期間沒有文章收到「否」。"
@@ -662,10 +660,9 @@ msgstr "沒有草稿。"
 msgid "No earlier versions yet."
 msgstr "還沒有早期版本。"
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} 還沒有說明中心"
+msgid "No help center yet"
+msgstr "還沒有說明中心"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "搜尋文章…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "搜尋空白"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "搜尋標題"
 
@@ -906,10 +907,6 @@ msgstr "搜尋"
 msgid "Searches with no result"
 msgstr "無結果的搜尋"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "全選"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "已傳送"
@@ -918,6 +915,7 @@ msgstr "已傳送"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "設定"

@@ -139,10 +139,6 @@ msgstr "Analytics property"
 msgid "Another help center already uses this address, now or before."
 msgstr "Another help center already uses this address, now or before."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Article"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Article views"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Articles"
 
@@ -278,6 +275,10 @@ msgstr "Code block"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Collection"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Collections"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Group articles so visitors can browse. A collection can hold one level o
 msgid "Heading"
 msgstr "Heading"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Help center"
@@ -624,10 +626,6 @@ msgstr "New article"
 msgid "New collection"
 msgstr "New collection"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "New help center for {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "No article got a “no” in this period."
@@ -662,10 +660,9 @@ msgstr "No drafts."
 msgid "No earlier versions yet."
 msgstr "No earlier versions yet."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "No help center for {0} yet"
+msgid "No help center yet"
+msgstr "No help center yet"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Search articles…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Search gaps"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Search titles"
 
@@ -906,10 +907,6 @@ msgstr "Searches"
 msgid "Searches with no result"
 msgstr "Searches with no result"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Select all"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Sent"
@@ -918,6 +915,7 @@ msgstr "Sent"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Settings"

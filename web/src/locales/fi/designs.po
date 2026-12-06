@@ -1155,10 +1155,6 @@ msgstr "Valitse lohko muuttaaksesi sitä. Ulkoasun asetukset koskevat koko viest
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Valitse lohko muuttaaksesi sitä. Nämä asetukset koskevat koko viestiä."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Valitse kaikki"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Lähetetty testinä"

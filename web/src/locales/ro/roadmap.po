@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ro\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} setări"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} nu are un canal de chat web. Adaugă mai întâi unul, pentru că panoul public îl încorporează."
@@ -86,10 +91,6 @@ msgstr "Panou"
 msgid "Board deleted"
 msgstr "Panou șters"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Setările panoului"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Numără vizualizările paginii panoului public fără cookie-uri."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Creează un panou"
 
@@ -157,10 +159,6 @@ msgstr "Închide"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Gata"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Orice panou"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Setări"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Livrat. Feedback deschis legat de ea: {open}. Un răspuns este gata de trimis."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Arată-le clienților ce construiești și leagă feedbackul din spatele fiecărei idei. Creează un panou pentru {missingName} ca să sortezi ideile pe etape."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

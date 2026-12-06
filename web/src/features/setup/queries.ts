@@ -12,12 +12,13 @@ function browserTimezone() {
   }
 }
 
-export function useSetupState(enabled = true) {
+export function useHome(enabled = true, days: 7 | 14 = 14, productId = "") {
   const { workspaceId: ws } = useSession()
   const timezone = browserTimezone()
   return useQuery({
-    queryKey: [...keys.home(ws), 14, "", timezone],
-    queryFn: () => unwrap(api.GET("/v1/home", { params: { query: { days: 14, timezone } } })),
+    queryKey: [...keys.home(ws), days, productId, timezone],
+    queryFn: () =>
+      unwrap(api.GET("/v1/home", { params: { query: { days, timezone, product_inbox_id: productId || undefined } } })),
     enabled,
     placeholderData: keepPreviousData,
   })

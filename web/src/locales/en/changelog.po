@@ -469,10 +469,6 @@ msgstr "Search entries"
 msgid "Search entries…"
 msgstr "Search entries…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Select all"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Send through"
@@ -534,10 +530,6 @@ msgstr "Subscribed: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

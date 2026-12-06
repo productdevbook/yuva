@@ -13,11 +13,12 @@ import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { PreviewBar } from "@/components/common/PreviewBar"
 import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { Button } from "@/components/ui/button"
 import { TeamEditor } from "@/features/settings/teams/TeamEditor"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { TeamFrame, type TeamHead } from "@/features/team/TeamFrame"
 import { useIsPhone } from "@/hooks/use-media-query"
 import { api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -61,11 +62,11 @@ function TeamFace() {
 export function TeamsView({
   editing,
   setEditing,
-  header,
+  head,
 }: {
   editing: string | "new" | null
   setEditing: (id: string | "new" | null) => void
-  header?: React.ReactNode
+  head: TeamHead
 }) {
   const { t } = useLingui()
   const qc = useQueryClient()
@@ -111,7 +112,6 @@ export function TeamsView({
 
   const list = (
     <>
-      {header}
       <section
         ref={listRef}
         aria-label={t`Teams`}
@@ -222,7 +222,7 @@ export function TeamsView({
   )
 
   return (
-    <>
+    <TeamFrame head={head} open={!!editing}>
       <ListDetail
         size="queue"
         open={!!editing}
@@ -244,6 +244,6 @@ export function TeamsView({
         testId="teams"
       />
       {confirmDialog}
-    </>
+    </TeamFrame>
   )
 }

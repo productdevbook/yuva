@@ -1155,10 +1155,6 @@ msgstr "Válassz egy blokkot a módosításhoz. A dizájn beállításai az egé
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "Válassz egy blokkot a módosításhoz. Ezek a beállítások az egész levélre vonatkoznak."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "Összes kijelölése"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "Tesztként elküldve"

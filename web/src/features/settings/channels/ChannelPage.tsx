@@ -5,7 +5,6 @@ import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-r
 
 import { ErrorLine, Notice } from "@/components/common"
 import { SaveBarProvider } from "@/components/common/SaveBar"
-import { useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useConversations } from "@/features/inbox/queries"
@@ -37,14 +36,13 @@ import {
 } from "@/features/settings/channels/email/EmailSections"
 import { AttachmentsSection } from "@/features/settings/channels/Attachments"
 import { ApiSettingsSection, NameSection, PageSection, RemoveSection } from "@/features/settings/channels/sections"
-import { InboxProvider } from "@/features/settings/inboxes/InboxPage"
 import { ChannelPill } from "@/features/settings/channels/ChannelState"
 import { LoadProblem } from "@/features/reports/parts"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
-import { Page, PageTabs, Row, Rows } from "@/components/common/FormParts"
+import { Row, Rows } from "@/components/common/FormParts"
 import { EmptyRow } from "@/components/common/EmptyView"
 import { Pill, ToneChip } from "@/components/common/ToneChip"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { SettingsPage } from "@/features/settings/SettingsPage"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -56,12 +54,6 @@ const HASH_TAB: Record<string, ChannelTab> = {
   deliverability: "deliverability",
   dkim: "deliverability",
   install: "install",
-}
-
-function address(ch: Channel) {
-  if (ch.email) return ch.email.from_address || ch.email.address
-  if (ch.chat) return ch.chat.allowed_origins[0]
-  return undefined
 }
 
 function StateBanner({ ch, tab }: { ch: Channel; tab: ChannelTab }) {
@@ -243,7 +235,6 @@ function Body({ ch, tab }: { ch: Channel; tab: ChannelTab }) {
 export function ChannelPage() {
   const { t } = useLingui()
   const { inboxId = "", channelId = "" } = useParams()
-  const text = useEnumText()
   const { canManage } = useSession()
   const channel = useChannel(channelId)
   const inboxes = useAllInboxes()
@@ -273,43 +264,27 @@ export function ChannelPage() {
       }))
     : []
   return (
-    <Page testId="settings" width="form" className="@container gap-7">
-      <SettingsHeader
-        back={{ label: inboxName ?? t`Product`, to: `/settings/inboxes/${inboxId}` }}
-        title={ch ? ch.name : <Skeleton className="h-4 w-40" />}
-        description={
-          ch && (
-            <span className="flex min-w-0 flex-wrap items-center gap-2 text-body">
-              <span className="shrink-0 whitespace-nowrap">{text.channel[ch.kind]}</span>
-              {address(ch) && (
-                <bdi className="min-w-0 truncate font-mono text-caption" dir="ltr">
-                  {address(ch)}
-                </bdi>
-              )}
-              <ChannelPill ch={ch} />
-            </span>
-          )
-        }
-        tabs={tabItems.length > 1 && <PageTabs label={t`Channel`} current={tab} items={tabItems} />}
-      />
+    <SettingsPage
+      part="products"
+      back={{ label: inboxName ?? t`Product`, to: `/settings/inboxes/${inboxId}` }}
+      title={ch ? ch.name : <Skeleton className="h-4 w-40" />}
+      parts={tabItems.length > 1 ? { label: t`Channel`, current: tab, items: tabItems } : undefined}
+      actions={ch && <ChannelPill ch={ch} />}
+    >
       {ch ? (
         <>
           <StateBanner ch={ch} tab={tab} />
-          <InboxProvider>
-            {() => (
-              <SaveBarProvider what={ch.name}>
-                <div className="flex flex-col gap-7" key={`${ch.id}:${tab}`}>
-                  <Body ch={ch} tab={tab} />
-                </div>
-              </SaveBarProvider>
-            )}
-          </InboxProvider>
+          <SaveBarProvider what={ch.name}>
+            <div className="flex flex-col gap-7" key={`${ch.id}:${tab}`}>
+              <Body ch={ch} tab={tab} />
+            </div>
+          </SaveBarProvider>
         </>
       ) : channel.isPending ? (
         <Skeleton className="h-40 w-full" />
       ) : (
         <LoadProblem error={channel.error} onRetry={() => void channel.refetch()} testId="channel-error" />
       )}
-    </Page>
+    </SettingsPage>
   )
 }

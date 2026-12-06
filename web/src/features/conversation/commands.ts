@@ -1,25 +1,40 @@
 import { useEffect } from "react"
 
-import type { ReplyChoice } from "@/features/conversation/composer/CannedMenu"
+import type { SHORTCUTS } from "@/components/common/shortcuts"
+import type { ReplyChoice } from "@/features/conversation/composer/choices"
 import { useLatest } from "@/hooks/use-latest"
 
-export type CommandName =
+export type CommandName = Extract<
+  keyof typeof SHORTCUTS,
   | "reply"
+  | "replyAll"
   | "note"
+  | "attach"
   | "snooze"
   | "hand"
+  | "take"
   | "assignTeam"
   | "labels"
   | "fields"
   | "progress"
   | "sla"
   | "close"
+  | "leave"
+  | "history"
   | "contact"
   | "more"
-  | "history"
+  | "spam"
+  | "quoted"
+  | "expand"
+  | "discardSuggestion"
+  | "find"
+  | "pin"
+  | "star"
+  | "unread"
   | "discussion"
   | "incident"
   | "forward"
+  | "filterLike"
   | "article"
   | "design"
   | "recipients"
@@ -28,14 +43,21 @@ export type CommandName =
   | "idea"
   | "createIssue"
   | "linkIssue"
+  | "emoji"
+  | "insert"
+  | "editDraft"
+  | "changeTime"
+  | "cancelSchedule"
+  | "sendAgain"
   | "trash"
   | "restore"
+>
 
-type Handlers = Partial<Record<CommandName, () => void>>
+export type Commands = Partial<Record<CommandName, () => void>>
 
-let active: { current: Handlers } | null = null
+let active: { current: Commands } | null = null
 
-export function useCommandHandlers(handlers: Handlers) {
+export function useCommandHandlers(handlers: Commands) {
   const ref = useLatest(handlers)
   useEffect(() => {
     active = ref
@@ -67,6 +89,6 @@ export function runInsert(choice: ReplyChoice) {
   inserter?.current(choice)
 }
 
-export function hasCommands() {
-  return active !== null
+export function hasCommand(name: CommandName) {
+  return !!active?.current[name]
 }

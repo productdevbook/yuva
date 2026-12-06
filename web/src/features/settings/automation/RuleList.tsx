@@ -15,23 +15,21 @@ import {
   ChevronUpIcon,
   GripVerticalIcon,
   PencilIcon,
-  PlusIcon,
   ScrollTextIcon,
-  WorkflowIcon,
   Trash2Icon,
   TriangleAlertIcon,
 } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, Notice, useConfirm } from "@/components/common"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { RuleForm } from "@/features/settings/automation/RuleForm"
 import { RunLog } from "@/features/settings/automation/RunLog"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/automation/queries"
 import { LIMIT, useAutomationText } from "@/features/settings/automation/text"
-import { Intro } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty } from "@/features/settings/SettingsPage"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { Row, Rows } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
@@ -199,16 +197,17 @@ function RuleRow({
 export function RuleList({
   inboxId,
   filter = false,
-  intro,
   prefill,
   onPrefillClose,
+  children,
 }: {
   inboxId?: string
   filter?: boolean
-  intro: React.ReactNode
   prefill?: MailFilterSuggestion
   onPrefillClose?: () => void
+  children: (view: { add?: PrimaryAction; count: React.ReactNode; rules: React.ReactNode }) => React.ReactNode
 }) {
+  const { t } = useLingui()
   const inboxes = useInboxes().data ?? []
   const personal = isPersonal(inboxes.find((i) => i.id === inboxId))
   const query = useAutomationRules(inboxId)
@@ -254,7 +253,15 @@ export function RuleList({
     },
     onSettled: refresh,
   })
-  const full = rules.length >= LIMIT
+  const add: PrimaryAction | undefined =
+    editing || prefill || rules.length >= LIMIT
+      ? undefined
+      : { label: filter ? t`New filter` : t`New rule`, onClick: () => setEditing("new"), testId: "automation-new" }
+  const count = (
+    <span className="text-small text-faint tabular-nums" data-testid="automation-count">
+      {rules.length}/{LIMIT}
+    </span>
+  )
 
   const place = (from: number, to: number) => {
     if (to < 0 || to >= rules.length || from === to) return
@@ -270,29 +277,8 @@ export function RuleList({
     )
   }
 
-  return (
+  const view = (
     <>
-      <Intro
-        action={
-          <span className="flex items-center gap-3">
-            <span className="text-small text-faint tabular-nums" data-testid="automation-count">
-              {rules.length}/{LIMIT}
-            </span>
-            <Button
-              size="bar"
-              variant="ink"
-              disabled={full || !!editing || !!prefill}
-              onClick={() => setEditing("new")}
-              data-testid="automation-new"
-            >
-              <PlusIcon />
-              {filter ? <Trans>New filter</Trans> : <Trans>New rule</Trans>}
-            </Button>
-          </span>
-        }
-      >
-        {intro}
-      </Intro>
       {prefill && !editing && (
         <RuleForm
           key={`prefill-${JSON.stringify(prefill)}`}
@@ -315,18 +301,13 @@ export function RuleList({
       <ErrorLine error={query.error} />
       {rules.length === 0 ? (
         <>
-          <EmptyView
-            icon={<WorkflowIcon aria-hidden className="size-6 text-faint" />}
-            title={filter ? <Trans>No filters yet</Trans> : <Trans>No rules yet</Trans>}
-            text={
-              filter ? (
-                <Trans>Filters star, archive, trash, label or hand over mail as it arrives.</Trans>
-              ) : (
-                <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
-              )
-            }
-            testId="automation-empty"
-          />
+          <SettingsEmpty action={add} testId="automation-empty">
+            {filter ? (
+              <Trans>Filters star, archive, trash, label or hand over mail as it arrives.</Trans>
+            ) : (
+              <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
+            )}
+          </SettingsEmpty>
           <ErrorLine error={remove.error ?? reorder.error ?? toggle.error} />
         </>
       ) : (
@@ -366,4 +347,5 @@ export function RuleList({
       {logging && <RunLog rule={logging} onClose={() => setLogging(null)} />}
     </>
   )
+  return children({ add, count, rules: view })
 }

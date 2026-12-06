@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} הגדרות"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "ל־{inboxName} אין ערוץ צ׳אט אינטרנט. הוסיפו אחד קודם, כי הלוח הציבורי מטמיע אותו."
@@ -86,10 +91,6 @@ msgstr "לוח"
 msgid "Board deleted"
 msgstr "הלוח נמחק"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "הגדרות הלוח"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "סופר צפיות בדפי הלוח הציבורי בלי קובצי cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "יצירת לוח"
 
@@ -157,10 +159,6 @@ msgstr "סגירה"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "בוצע"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "כל לוח"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "הגדרות"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "שוחרר. משוב פתוח שמקושר אליו: {open}. תשובה מוכנה לשליחה."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "הראו ללקוחות שלכם מה אתם בונים, וקשרו את המשוב שמאחורי כל רעיון. צרו לוח עבור {missingName} כדי למיין רעיונות לשלבים."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

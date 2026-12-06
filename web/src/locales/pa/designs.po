@@ -1155,10 +1155,6 @@ msgstr "ਬਦਲਣ ਲਈ ਬਲਾਕ ਚੁਣੋ। ਡਿਜ਼ਾਈਨ �
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "ਬਦਲਣ ਲਈ ਬਲਾਕ ਚੁਣੋ। ਇਹ ਸੈਟਿੰਗਾਂ ਪੂਰੀ ਮੇਲ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "ਸਭ ਚੁਣੋ"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ਟੈਸਟ ਵਜੋਂ ਭੇਜਿਆ"

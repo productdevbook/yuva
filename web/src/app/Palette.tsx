@@ -4,9 +4,9 @@ import { SearchIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 
-import { inboxRoot, isChats, useShell } from "@/app/shell"
+import { useShell } from "@/app/shell"
 import { Kbd } from "@/components/common"
-import { keyLabel, MAIL_KEYS, mod, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { keyLabel, mod, SHORTCUTS } from "@/components/common/shortcuts"
 import { useEnumText } from "@/components/common/text"
 import {
   Command,
@@ -17,39 +17,38 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command"
-import { useReplyChoices } from "@/features/conversation/composer/CannedMenu"
-import { hasCommands, runCommand, runInsert, type CommandName } from "@/features/conversation/commands"
-import { openCompose } from "@/features/mail/compose"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { focusListSearch, setListQuery } from "@/features/inbox/listSearch"
+import { useReplyChoices } from "@/features/conversation/composer/choices"
+import { hasCommand, runCommand, runInsert, type CommandName } from "@/features/conversation/commands"
 import { useConversation } from "@/features/conversation/queries"
 import { useConversations } from "@/features/inbox/queries"
 import { useAnalyticsVisible } from "@/features/analytics/properties"
+import { useSettingsPages } from "@/features/settings/pages"
 import { useIsMobile } from "@/hooks/use-mobile"
+import { useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
-import { isSupport, useChannelMap, useInboxes } from "@/lib/workspace"
+import { useChannelMap, useInboxes } from "@/lib/workspace"
 import { setTheme } from "@/lib/theme"
 
-type Item = { group: string; label: string; hint?: string; keys?: string[]; run: () => void }
+type Item = { group: string; label: string; hint?: string; names?: string[]; keys?: string[]; run: () => void }
 
 function useItems(open: boolean): Item[] {
   const { t } = useLingui()
   const text = useEnumText()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { canManage, isOwner, apart } = useSession()
+  const { canManage } = useSession()
+  const settings = useSettingsPages()
   const analytics = useAnalyticsVisible()
   const { openShortcuts } = useShell()
   const inboxList = useInboxes().data
+  const products = useProducts()
   const channels = useChannelMap()
-  const [inboxId, setFilter] = useInboxFilter()
-  const recent = useConversations({ status: ["open"], purpose: "support", inbox_id: inboxId || undefined }, open)
-  const conversationId = /^\/(?:conversations|feedback)\/([^/]+)/.exec(pathname)?.[1]
+  const recent = useConversations({ status: ["open"] }, open)
+  const conversationId = /^\/inbox\/([^/]+)/.exec(pathname)?.[1]
   const current = useConversation(open ? conversationId : undefined).data
   const replies = useReplyChoices()
-  const commands =
-    open && hasCommands() && (pathname.startsWith("/conversations/") || pathname.startsWith("/feedback/"))
+  const commands = open && !!conversationId
   return useMemo(() => {
     if (!open) return []
     const inboxes = inboxList ?? []
@@ -64,47 +63,47 @@ function useItems(open: boolean): Item[] {
         group: t`Open conversations`,
         label: c.contact.name || c.contact.email || t`Unnamed contact`,
         hint: where(c.inbox_id, c.channel_id),
-        run: () => navigate(`/conversations/${c.id}`),
+        run: () => navigate(`/inbox/${c.id}`),
       })
     }
     if (commands) {
-      const act = (name: CommandName, label: string, key?: string) =>
-        list.push({
-          group: t`This conversation`,
-          label,
-          keys: key ? keyLabel(key) : undefined,
-          run: () => runCommand(name),
-        })
-      act("reply", t`Write a reply`, SHORTCUTS.reply)
-      act("note", t`Write a note for the team`, SHORTCUTS.note)
-      act("hand", t`Assign or hand to a teammate`, SHORTCUTS.hand)
-      act("assignTeam", t`Assign to a team`, SHORTCUTS.assignTeam)
-      act("snooze", t`Snooze`, SHORTCUTS.snooze)
-      act("labels", t`Labels`, SHORTCUTS.labels)
-      act("fields", t`Edit the custom fields`, SHORTCUTS.fields)
-      if (pathname.startsWith("/feedback/")) act("progress", t`Set the feedback progress`, SHORTCUTS.progress)
-      act("sla", t`Show the SLA targets`, SHORTCUTS.sla)
-      act("close", t`Close or reopen`, SHORTCUTS.close)
-      act("history", t`Other conversations`, SHORTCUTS.history)
-      act("contact", t`Contact details`, SHORTCUTS.contact)
-      act("more", t`Priority, inbox, spam and more`, SHORTCUTS.more)
-      act("discussion", t`Turn into a discussion`, SHORTCUTS.discussion)
-      act("incident", t`Link to a status incident`, SHORTCUTS.incident)
-      act("forward", t`Forward by e-mail…`, SHORTCUTS.forward)
-      act("article", t`Send a help article`, SHORTCUTS.article)
-      act("design", t`Send in an e-mail design`, SHORTCUTS.design)
-      act("recipients", t`Cc and Bcc the reply`, SHORTCUTS.recipients)
-      act("signature", t`Leave your signature off this reply, or put it back`, SHORTCUTS.signature)
-      act("sendAs", t`Send the reply from one of your own addresses`, SHORTCUTS.sendAs)
-      act("idea", t`Link to a roadmap idea`, SHORTCUTS.idea)
-      if (pathname.startsWith("/feedback/")) {
-        act("createIssue", t`Create a GitHub or Linear issue`, SHORTCUTS.createIssue)
-        act("linkIssue", t`Link a GitHub or Linear issue`, SHORTCUTS.linkIssue)
+      const act = (name: CommandName, label: string) => {
+        if (hasCommand(name))
+          list.push({
+            group: t`This conversation`,
+            label,
+            keys: keyLabel(SHORTCUTS[name]),
+            run: () => runCommand(name),
+          })
       }
-      if (canManage && current) {
-        if (current.trashed_at) act("restore", t`Restore from the Trash`, SHORTCUTS.restore)
-        else act("trash", t`Move to the Trash`, SHORTCUTS.trash)
-      }
+      act("reply", t`Write a reply`)
+      act("note", t`Write a note for the team`)
+      act("hand", t`Assign or hand to a teammate`)
+      act("assignTeam", t`Assign to a team`)
+      act("snooze", t`Snooze`)
+      act("labels", t`Labels`)
+      act("fields", t`Edit the custom fields`)
+      act("progress", t`Set the feedback progress`)
+      act("sla", t`Show the SLA targets`)
+      act("close", t`Close or reopen`)
+      act("history", t`Other conversations`)
+      act("contact", t`Contact details`)
+      act("more", t`Priority, inbox, spam and more`)
+      act("discussion", t`Turn into a discussion`)
+      act("incident", t`Link to a status incident`)
+      act("forward", t`Forward by e-mail…`)
+      act("star", t`Star or unstar`)
+      act("filterLike", t`Filter messages like the latest mail`)
+      act("article", t`Send a help article`)
+      act("design", t`Send in an e-mail design`)
+      act("recipients", t`Cc and Bcc the reply`)
+      act("signature", t`Leave your signature off this reply, or put it back`)
+      act("sendAs", t`Send the reply from one of your own addresses`)
+      act("idea", t`Link to a roadmap idea`)
+      act("createIssue", t`Create a GitHub or Linear issue`)
+      act("linkIssue", t`Link a GitHub or Linear issue`)
+      act("restore", t`Restore from the Trash`)
+      act("trash", t`Move to the Trash`)
       if (!current?.trashed_at) {
         for (const r of replies) {
           list.push({
@@ -116,10 +115,10 @@ function useItems(open: boolean): Item[] {
         }
       }
     }
-    if (inboxes.filter(isSupport).length > 1) {
-      list.push({ group: t`Inbox`, label: t`All inboxes`, run: () => setFilter("") })
-      for (const i of inboxes.filter(isSupport))
-        list.push({ group: t`Inbox`, label: t`Only ${i.name}`, run: () => setFilter(i.id) })
+    if (products && products.length > 1) {
+      list.push({ group: t`Inbox`, label: t`All products`, run: () => navigate("/inbox?product=") })
+      for (const { id, inbox } of products)
+        list.push({ group: t`Inbox`, label: t`Only ${inbox.name}`, run: () => navigate(`/inbox?product=${id}`) })
     }
     const go = (label: string, to: string, keys?: string[]) =>
       list.push({ group: t`Go to`, label, keys, run: () => navigate(to) })
@@ -127,15 +126,15 @@ function useItems(open: boolean): Item[] {
       group: t`Go to`,
       label: t`Search conversations`,
       keys: [SHORTCUTS.search],
-      run: () => {
-        if (!isChats(pathname, apart)) navigate(inboxRoot(apart))
-        focusListSearch()
-      },
+      run: () => navigate("/inbox", { state: { search: true } }),
     })
-    if (inboxList?.some((i) => i.purpose === "mail")) go(t`Mail`, "/mail", keyLabel(SHORTCUTS.mail))
-    if (pathname.startsWith("/mail"))
-      list.push({ group: t`Mail`, label: t`Write a new mail`, keys: [MAIL_KEYS.compose], run: openCompose })
-    go(t`Feedback`, "/feedback", keyLabel(SHORTCUTS.feedback))
+    go(t`New conversation`, "/inbox?new=conversation")
+    if ([...channels.values()].some((c) => c.kind === "email")) go(t`Write a new mail`, "/inbox?new=mail")
+    if (inboxes.some((i) => i.purpose === "mail")) go(t`Team mail`, "/inbox?kind=mail", keyLabel(SHORTCUTS.mail))
+    go(t`Feedback`, "/inbox?kind=feedback", keyLabel(SHORTCUTS.feedback))
+    go(t`Mentions`, "/inbox?view=mentions", keyLabel(SHORTCUTS.mentions))
+    go(t`Suggested replies`, "/inbox?view=suggested", keyLabel(SHORTCUTS.assistants))
+    go(t`Insights`, "/insights")
     go(t`Contacts`, "/contacts", keyLabel(SHORTCUTS.contacts))
     go(t`Docs`, "/docs", keyLabel(SHORTCUTS.docs))
     go(t`Discussions`, "/docs/discussions")
@@ -150,28 +149,21 @@ function useItems(open: boolean): Item[] {
     go(t`Mailing lists`, "/broadcasts/lists")
     go(t`E-mail designs`, "/broadcasts/designs")
     go(t`Settings`, "/settings", [mod, ","])
-    go(t`Profile`, "/settings/profile")
-    go(t`Signature`, "/settings/signature")
-    go(t`Notifications`, "/settings/notifications")
-    go(t`Appearance`, "/settings/appearance")
-    go(t`Members`, "/settings/members")
-    go(t`Canned replies`, "/settings/canned-replies")
-    go(t`Labels`, "/settings/labels")
-    go(t`Macros`, "/settings/macros")
-    go(t`Connected apps`, "/settings/connected-apps")
+    for (const page of settings)
+      for (const part of page.parts)
+        list.push({
+          group: t`Settings`,
+          label: part.label,
+          hint: part.label === page.label ? undefined : page.label,
+          names: part.names,
+          run: () => navigate(part.to),
+        })
     for (const i of inboxes) go(t`${i.name} settings`, `/settings/inboxes/${i.id}`)
     if (canManage) {
       go(t`Set up Yuva`, "/setup")
       go(t`Add an inbox`, "/setup/new")
       if (analytics) go(t`Add an analytics property`, "/setup/analytics")
-      go(t`API keys`, "/settings/api-keys")
-      go(t`Webhooks`, "/settings/webhooks")
-      go(t`Issue trackers`, "/settings/issue-trackers")
-      go(t`Workspace`, "/settings/workspace")
-      go(t`Teams`, "/team/teams")
     }
-    if (isOwner) go(t`Audit log`, "/settings/audit-log")
-    if (isOwner) go(t`Single sign-on`, "/settings/sso")
     list.push({ group: t`Go to`, label: t`Keyboard shortcuts`, keys: [SHORTCUTS.help], run: openShortcuts })
     list.push({ group: t`Appearance`, label: t`Light appearance`, run: () => setTheme("light") })
     list.push({ group: t`Appearance`, label: t`Dark appearance`, run: () => setTheme("dark") })
@@ -182,17 +174,15 @@ function useItems(open: boolean): Item[] {
     commands,
     recent.data,
     inboxList,
+    products,
     channels,
     text,
     t,
     navigate,
     openShortcuts,
-    setFilter,
     canManage,
-    apart,
-    isOwner,
+    settings,
     analytics,
-    pathname,
     current,
     replies,
   ])
@@ -225,8 +215,6 @@ export function Palette({ open, onOpenChange }: PaletteProps) {
 function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: boolean }) {
   const { t } = useLingui()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const { apart } = useSession()
   const [q, setQ] = useState("")
   const all = useItems(open)
   const groups = useMemo(() => {
@@ -293,6 +281,7 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
               <CommandItem
                 key={`${x.label}:${i}`}
                 value={`${x.label} ${x.hint ?? ""} ${g.name} ${i}`}
+                keywords={x.names}
                 onSelect={() => run(x)}
                 className="gap-2.5 rounded-panel! px-3 py-2.25"
               >
@@ -322,10 +311,7 @@ function PaletteBody({ open, onOpenChange, phone }: PaletteProps & { phone: bool
                 run({
                   group: "",
                   label: "",
-                  run: () => {
-                    setListQuery(search)
-                    if (!isChats(pathname, apart)) navigate(inboxRoot(apart))
-                  },
+                  run: () => navigate(`/inbox?q=${encodeURIComponent(search)}`),
                 })
               }
               className="gap-2.5 rounded-panel! px-3 py-2.25"

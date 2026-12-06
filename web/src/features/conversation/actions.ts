@@ -3,12 +3,13 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useSyncExternalStore } from "react"
 
 import { toast } from "@/components/common"
-import { formatWhen } from "@/components/common/SendLater"
+import { formatWhen } from "@/components/common/sendTime"
 import { useErrorText } from "@/components/common/text"
 import type { HelpPick } from "@/features/conversation/composer/ArticlePicker"
 import { useIsChat, useIsLive } from "@/features/conversation/liveness"
-import { macroSetsStatus, macroThen, type MacroPick } from "@/features/conversation/macros"
+import { macroAssigns, macroSetsStatus, macroThen, type MacroPick } from "@/features/conversation/macros"
 import { designFields, designPatch, pickKey, type DesignPick } from "@/components/common/designChoice"
+import { readDraft, touchDraft, writeDraft } from "@/features/conversation/drafts"
 import { adoptDraft } from "@/features/conversation/ownDraft"
 import { patchConversation, postMessage } from "@/features/conversation/queries"
 import { api, unwrap, type Conversation, type ConversationUpdate, type Member, type Message } from "@/lib/api"
@@ -16,43 +17,7 @@ import { keys } from "@/lib/keys"
 import { applyEvent } from "@/lib/live"
 import { useSession } from "@/lib/session"
 import { newId } from "@/lib/utils"
-import { useLiveContext } from "@/lib/workspace"
-
-type ReplyDraft = {
-  body: string
-  mode: "message" | "note"
-  files: File[]
-  articles: HelpPick[]
-  macro?: MacroPick
-  cc?: string[]
-  bcc?: string[]
-  design?: DesignPick
-  from?: string
-  suggestionId?: string
-}
-
-const drafts = new Map<string, ReplyDraft>()
-const revisions = new Map<string, number>()
-const draftListeners = new Set<() => void>()
-
-function subscribeDrafts(l: () => void) {
-  draftListeners.add(l)
-  return () => {
-    draftListeners.delete(l)
-  }
-}
-
-export function readDraft(id: string): ReplyDraft {
-  return drafts.get(id) ?? { body: "", mode: "message", files: [], articles: [] }
-}
-
-export function writeDraft(id: string, d: ReplyDraft) {
-  const before = drafts.get(id)?.body ?? ""
-  if (d.body === "" && d.files.length === 0 && d.articles.length === 0 && !d.macro && !d.design && d.mode === "message")
-    drafts.delete(id)
-  else drafts.set(id, d)
-  if (before !== d.body) draftListeners.forEach((l) => l())
-}
+import { memberName, useInboxes, useLiveContext } from "@/lib/workspace"
 
 type SendFailure = { error: unknown; designed: boolean }
 
@@ -97,18 +62,7 @@ function restoreDraftOf(id: string, req: SendRequest) {
   })
   if (req.draft)
     adoptDraft(id, req.draft.id, req.body, req.signature === false, pickKey(req.design), req.draftFrom ?? "")
-  revisions.set(id, (revisions.get(id) ?? 0) + 1)
-  draftListeners.forEach((l) => l())
-}
-
-export function useDraftText(id: string) {
-  return useSyncExternalStore(subscribeDrafts, () =>
-    drafts.get(id)?.mode === "message" ? (drafts.get(id)?.body.trim() ?? "") : ""
-  )
-}
-
-export function useDraftRevision(id: string) {
-  return useSyncExternalStore(subscribeDrafts, () => revisions.get(id) ?? 0)
+  touchDraft(id)
 }
 
 const UNDO_MS = 6000
@@ -218,7 +172,7 @@ export type SendRequest = {
   design?: DesignPick
 }
 
-export function useConversationActions(c: Conversation, contactName: string) {
+export function useConversationActions(c: Conversation, contactName: string, onDone?: () => void) {
   const { t, i18n } = useLingui()
   const qc = useQueryClient()
   const ctx = useLiveContext()
@@ -227,13 +181,20 @@ export function useConversationActions(c: Conversation, contactName: string) {
   const first = firstName(contactName)
   const chat = useIsChat(c)
   const live = useIsLive(c)
-  const mail = c.inbox_purpose === "mail"
+  const inboxes = useInboxes().data
+  const personal = !!inboxes?.find((i) => i.id === c.inbox_id)?.owner_member_id
 
   const apply = (data: Conversation) => applyEvent(qc, ctx, { type: "conversation.updated", data })
   const patch = (body: ConversationUpdate) => patchConversation(c.id, body).then(apply)
-  const failed = (err: unknown) => toast(errorText(err))
-  const finish = (body: ConversationUpdate, done: string, revert: ConversationUpdate = revertOf(c)) =>
-    patch(body).then(() => toast(done, () => patch(revert).catch(failed)), failed)
+  const failed = (err: unknown) => {
+    const reason = errorText(err)
+    toast(t`The conversation with ${first} was not changed. ${reason}`)
+  }
+  const finish = (body: ConversationUpdate, done: string, then?: () => void) =>
+    patch(body).then(() => {
+      then?.()
+      toast(done, () => patch(revertOf(c)).catch(failed))
+    }, failed)
 
   const addMessage = (m: Message) => applyEvent(qc, ctx, { type: "message.created", data: m })
 
@@ -254,12 +215,21 @@ export function useConversationActions(c: Conversation, contactName: string) {
       design,
     }: SendRequest,
     clientId = newId(),
-    onSent?: () => void
+    onSent?: () => void,
+    change?: ConversationUpdate
   ): Promise<Message> => {
-    const plain = files.length === 0 && articles.length === 0 && !macro
     const send_at = sendAt?.toISOString()
-    const recipients = cc || bcc || fromAddress || send_at ? { cc, bcc, from_address: fromAddress, send_at } : undefined
+    const plain = files.length === 0 && articles.length === 0 && !(macro && send_at)
+    const then = macro || change ? { ...(macro ? macroThen(c, macro, close) : {}), ...change } : undefined
+    const sending = {
+      cc,
+      bcc,
+      from_address: fromAddress,
+      // oxlint-disable-next-line unicorn/no-thenable -- the API names this field `then`
+      ...(send_at ? { send_at } : { macro_id: macro?.macro.id, then }),
+    }
     let sent: Message
+    let carried = !send_at
     if (suggestion && plain) {
       const path = { params: { path: { messageId: suggestion.id } } }
       if (body.trim() !== suggestion.body.trim() || design)
@@ -269,10 +239,10 @@ export function useConversationActions(c: Conversation, contactName: string) {
             body: { ...(suggestion.html ? { body, html: null } : { body }), ...(design ? designPatch(design) : {}) },
           })
         )
-      sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: recipients }))
+      sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else if (draft?.fresh && plain) {
       sent = await unwrap(
-        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: draft.id } }, body: recipients })
+        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: draft.id } }, body: sending })
       )
     } else {
       sent = await postMessage(c.id, {
@@ -289,15 +259,17 @@ export function useConversationActions(c: Conversation, contactName: string) {
         send_at,
         ...designFields(design),
         // oxlint-disable-next-line unicorn/no-thenable -- the API names this field `then`
-        then: macro ? macroThen(c, macro, close) : undefined,
+        then,
       })
+      carried = true
     }
     if (sent.draft) {
       applyEvent(qc, ctx, { type: "draft.updated", data: sent })
       applyEvent(qc, ctx, { type: "draft.created", data: sent })
     } else addMessage(sent)
     onSent?.()
-    if (macro) {
+    if (change && !carried) patch(change).catch(failed)
+    if (macro || (change && carried)) {
       void qc.invalidateQueries({ queryKey: keys.conversation(ctx.ws, c.id) })
       void qc.invalidateQueries({ queryKey: keys.conversationLists(ctx.ws) })
     }
@@ -305,6 +277,13 @@ export function useConversationActions(c: Conversation, contactName: string) {
     for (const id of leftover)
       await api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: id } } }).catch(() => undefined)
     return sent
+  }
+  const take = (req: SendRequest): ConversationUpdate =>
+    c.assignee_id || personal || macroAssigns(req.macro) ? {} : { assignee_id: membership.member_id }
+  const answered = (req: SendRequest): ConversationUpdate | undefined => {
+    const status = !macroSetsStatus(req.macro) && c.status !== "pending" ? { status: "pending" as const } : {}
+    const change = { ...take(req), ...status }
+    return Object.keys(change).length > 0 ? change : undefined
   }
   const notSent = (req: SendRequest, err: unknown) => {
     setFailure(c.id, { error: err, designed: !!req.design })
@@ -316,16 +295,13 @@ export function useConversationActions(c: Conversation, contactName: string) {
     chat,
     live,
     close: () =>
-      finish(
-        { status: "closed" },
-        mail ? t`Archived` : c.kind === "feedback" ? t`Feedback resolved` : t`Conversation closed`
-      ),
-    reopen: () => finish({ status: "open" }, mail ? t`Moved to the Inbox` : t`Conversation reopened`),
+      finish({ status: "closed" }, c.kind === "feedback" ? t`Feedback resolved` : t`Conversation closed`, onDone),
+    reopen: () => finish({ status: "open" }, t`Conversation reopened`),
     snooze: (at: Date, when: string) =>
-      finish({ status: "snoozed", snooze_until: at.toISOString() }, t`${first} comes back ${when}`),
-    untilReply: () => finish({ status: "pending" }, t`${first} comes back after writing again`),
+      finish({ status: "snoozed", snooze_until: at.toISOString() }, t`${first} comes back ${when}`, onDone),
+    untilReply: () => finish({ status: "pending" }, t`${first} comes back after writing again`, onDone),
     hand: (member: Member, note: string) => {
-      const name = firstName(member.name || member.email)
+      const name = firstName(memberName(member))
       const noted = note.trim()
         ? postMessage(c.id, { kind: "note", body: note.trim(), client_id: newId(), files: [] }).then(addMessage)
         : Promise.resolve()
@@ -354,7 +330,7 @@ export function useConversationActions(c: Conversation, contactName: string) {
       writeDraft(c.id, { body: "", mode: "message", files: [], articles: [] })
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
-        return inLine(c.id, () => deliver(req))
+        return inLine(c.id, () => deliver(req, undefined, undefined, answered(req)))
           .then(() => undefined)
           .catch((err) => {
             setFailure(c.id, { error: err, designed: !!req.design })
@@ -365,20 +341,20 @@ export function useConversationActions(c: Conversation, contactName: string) {
       if (live) {
         inLine(c.id, () => deliver(req)).then(
           () =>
-            (req.macro ? Promise.resolve() : patch({ status: "closed" })).then(
-              () =>
-                toast(c.kind === "feedback" ? t`Sent to ${first} and resolved` : t`Sent to ${first} and closed`, () =>
-                  patch(revertOf(c)).catch(failed)
-                ),
-              failed
-            ),
+            (req.macro ? Promise.resolve() : patch({ ...take(req), status: "closed" })).then(() => {
+              onDone?.()
+              toast(c.kind === "feedback" ? t`Sent to ${first} and resolved` : t`Sent to ${first} and closed`, () =>
+                patch(revertOf(c)).catch(failed)
+              )
+            }, failed),
           (err) => notSent(req, err)
         )
         return undefined
       }
+      onDone?.()
       const key = `${c.id}:${newId()}`
       const scheduled = !!req.sendAt
-      const status = close ? "closed" : mail ? c.status : "pending"
+      const status: ConversationUpdate["status"] = close ? "closed" : "pending"
       const clientId = newId()
       const plain = req.files.length === 0 && !req.articles?.length && !req.macro
       const entry: PendingReply = {
@@ -402,7 +378,8 @@ export function useConversationActions(c: Conversation, contactName: string) {
       hold(key, () => {
         delivered = deliver(req, clientId, drop).then(
           (sent) => {
-            if (!scheduled && !settled && c.status !== status) patch({ status }).catch(failed)
+            const change = { ...take(req), ...(!settled && c.status !== status ? { status } : {}) }
+            if (!scheduled && Object.keys(change).length > 0) patch(change).catch(failed)
             return sent
           },
           (err) => {
@@ -428,7 +405,7 @@ export function useConversationActions(c: Conversation, contactName: string) {
             )
           })
         } else {
-          patch(revertOf(c)).catch(failed)
+          patch({ ...revertOf(c), ...(c.assignee_id || personal ? {} : { assignee_id: null }) }).catch(failed)
         }
       }
       if (req.sendAt) {
@@ -439,9 +416,7 @@ export function useConversationActions(c: Conversation, contactName: string) {
           close
             ? c.kind === "feedback"
               ? t`Sent to ${first} and resolved`
-              : mail
-                ? t`Sent to ${first} and archived`
-                : t`Sent to ${first} and closed`
+              : t`Sent to ${first} and closed`
             : t`Sent to ${first}`,
           undo
         )

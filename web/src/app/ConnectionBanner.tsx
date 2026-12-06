@@ -3,8 +3,9 @@ import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { reconnectNow, useRealtimeStatus } from "@/lib/realtime"
+import { cn } from "@/lib/utils"
 
-export function ConnectionBanner() {
+export function ConnectionBanner({ className }: { className?: string }) {
   const offline = useRealtimeStatus() === "offline"
   const [late, setLate] = useState(false)
   useEffect(() => {
@@ -20,17 +21,18 @@ export function ConnectionBanner() {
     <div
       role="status"
       data-testid="offline-banner"
-      className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-4"
+      className={cn(
+        "flex shrink-0 items-center justify-center gap-2 border-b border-hairline bg-muted px-4 py-1 text-small",
+        className
+      )}
     >
-      <div className="pointer-events-auto flex items-center gap-3 rounded-full border bg-card py-1 ps-4 pe-1 text-body shadow-pop">
-        <span className="size-1.5 shrink-0 rounded-full bg-destructive" />
-        <span>
-          <Trans>Connection lost. Reconnecting…</Trans>
-        </span>
-        <Button variant="ghost" size="sm" onClick={reconnectNow}>
-          <Trans>Retry now</Trans>
-        </Button>
-      </div>
+      <span className="size-1.5 shrink-0 rounded-full bg-destructive" />
+      <span className="min-w-0 truncate">
+        <Trans>Connection lost. Reconnecting…</Trans>
+      </span>
+      <Button variant="plain" size="bar" onClick={reconnectNow}>
+        <Trans>Retry now</Trans>
+      </Button>
     </div>
   )
 }

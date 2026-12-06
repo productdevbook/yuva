@@ -24,7 +24,6 @@ import { EachBulkBar } from "@/components/common/EachBulk"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
 import { ToneChip } from "@/components/common/ToneChip"
 import { useSelection } from "@/hooks/use-selection"
 import { Field, Section } from "@/components/common/FormParts"
@@ -515,7 +514,6 @@ export function Sharing({ p }: { p: AnalyticsProperty }) {
             />
           ) : (
             <>
-              {canManage && <SelectAllRow selection={selection} total={items.length} />}
               <ul className="m-0 flex list-none flex-col p-0 [&>li:last-child]:border-b-0">
                 {items.map((s) => (
                   <ShareRow

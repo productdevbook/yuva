@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hr\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} postavki"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} nema kanal web-chata. Najprije dodajte jedan, jer ga javna ploča ugrađuje."
@@ -86,10 +91,6 @@ msgstr "Ploča"
 msgid "Board deleted"
 msgstr "Ploča je izbrisana"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Postavke ploče"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Broji prikaze stranica javne ploče bez kolačića."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Izradi ploču"
 
@@ -157,10 +159,6 @@ msgstr "Odbaci"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Gotovo"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Svaka ploča"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Postavke"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Isporučeno. Otvorene povratne informacije povezane s tim: {open}. Odgovor je spreman za slanje."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Pokažite korisnicima što gradite i povežite povratne informacije iza svake ideje. Izradite ploču za {missingName} kako biste ideje razvrstali u faze."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

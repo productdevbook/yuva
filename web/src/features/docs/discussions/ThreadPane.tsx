@@ -22,7 +22,7 @@ import { Dot, ErrorLine, Notice, toast } from "@/components/common"
 import { Pane, PaneBack } from "@/components/common/Column"
 import { DetailTitle } from "@/components/common/DetailLayout"
 import { AuthorAvatar, useAuthorName } from "@/components/common/DiscussionAuthor"
-import { DISCUSSION_KEYS, keyLabel, mod } from "@/components/common/ShortcutSheet"
+import { DISCUSSION_KEYS, keyLabel, mod } from "@/components/common/shortcuts"
 import { formatDateTime, useErrorText } from "@/components/common/text"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { Button } from "@/components/ui/button"
@@ -494,7 +494,7 @@ export function Thread({
           )}
           {d.conversation_id && (
             <Link
-              to={`/conversations/${d.conversation_id}`}
+              to={`/inbox/${d.conversation_id}`}
               className="text-brand underline-offset-4 hover:underline"
               data-testid="discussion-conversation"
             >

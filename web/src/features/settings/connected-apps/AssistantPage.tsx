@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 
 import { CodeBlock, CodeLine, ErrorLine, Notice } from "@/components/common"
-import { formatDateTime, useEnumText } from "@/components/common/text"
+import { useApiText } from "@/components/common/apiText"
+import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import {
   ASSISTANTS,
@@ -22,7 +23,7 @@ import {
 import { useGrants } from "@/features/settings/connected-apps/queries"
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { Row, Rows, Section } from "@/components/common/FormParts"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { Lede, SettingsPage } from "@/features/settings/SettingsPage"
 import { api, unwrap, type OAuthGrant } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -399,7 +400,7 @@ function useFreshGrants(grants: OAuthGrant[] | undefined) {
 
 export function AssistantDetail({ id }: { id: AssistantId }) {
   const { t } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const nameOf = useAssistantName()
   const a = ASSISTANTS.find((x) => x.id === id)
   const { membership } = useSession()
@@ -411,7 +412,6 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
   const consent = useConsentSteps(name)
   if (!a) return null
   const mine = grantsFor(a, grants.data ?? [], membership.member_id, fresh)
-  const Icon = a.icon
   const descriptions: Record<AssistantId, React.ReactNode> = {
     claude: (
       <Trans>A custom connector, for claude.ai and Claude Desktop. It acts as you, with the access you allow.</Trans>
@@ -428,17 +428,13 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
     other: <Trans>Any client that speaks MCP over HTTP. It acts as you, with the access you allow.</Trans>,
   }
   return (
-    <div className="flex flex-col gap-6" data-testid="assistant-page" data-assistant={a.id}>
-      <SettingsHeader
-        back={{ to: "/settings/connected-apps", label: t`Connected apps` }}
-        title={
-          <span className="flex min-w-0 items-center gap-1.5">
-            <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-            <span className="truncate">{name}</span>
-          </span>
-        }
-        description={descriptions[a.id]}
-      />
+    <SettingsPage
+      part="connected-apps"
+      back={{ to: "/settings/connected-apps", label: t`Connected apps` }}
+      title={name}
+      testId="assistant-page"
+    >
+      <Lede>{descriptions[a.id]}</Lede>
       <Status grants={mine} clientName={name} />
       <ErrorLine error={grants.error} />
       {a.cloud && !reachableFromCloud() && (
@@ -496,6 +492,6 @@ export function AssistantDetail({ id }: { id: AssistantId }) {
         </SettingsGroup>
       </Section>
       <SendingNote />
-    </div>
+    </SettingsPage>
   )
 }

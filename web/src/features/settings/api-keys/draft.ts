@@ -4,7 +4,7 @@ import {
   OWNER_ONLY_SCOPES,
   WORKSPACE_WIDE_SCOPES,
   type ApiKeyPreset,
-} from "@/components/common/text"
+} from "@/components/common/apiText"
 import { useWizardDraft } from "@/hooks/use-wizard-draft"
 import type { ApiKeyScope } from "@/lib/api"
 

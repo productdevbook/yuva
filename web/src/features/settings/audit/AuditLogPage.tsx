@@ -1,12 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { ScrollTextIcon, TerminalIcon } from "lucide-react"
+import { TerminalIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Navigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
 import { BotAvatar, MemberAvatar } from "@/components/common/Avatar"
-import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { formatDateTime } from "@/components/common/text"
@@ -14,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useNear } from "@/hooks/use-near"
 import { AUDIT_GROUPS, useAuditSentence, type AuditGroup } from "@/features/settings/audit/sentence"
-import { GeneralHeader } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { SettingsList } from "@/components/common/SettingsGroup"
 import { ChoiceSelect, Field } from "@/components/common/FormParts"
 import { api, unwrap, type AuditEntry } from "@/lib/api"
@@ -177,14 +176,7 @@ export function AuditLogPage() {
   if (!isOwner) return <Navigate to="/settings/profile" replace />
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   return (
-    <>
-      <GeneralHeader current="audit-log" plain />
-      <p className="m-0 text-small text-muted-foreground">
-        <Trans>
-          Who changed members, access, keys, webhooks, mail accounts, retention and exports, newest first. Only owners
-          see this.
-        </Trans>
-      </p>
+    <SettingsPage part="audit-log" width="list">
       <Filters
         actor={actor}
         setActor={setActor}
@@ -200,18 +192,13 @@ export function AuditLogPage() {
           <ListSkeleton rows={6} />
         </SettingsList>
       ) : items.length === 0 ? (
-        <EmptyView
-          icon={<ScrollTextIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>Nothing here</Trans>}
-          text={
-            filtered ? (
-              <Trans>No entry matches these filters.</Trans>
-            ) : (
-              <Trans>Changes to members, keys, webhooks and other sensitive settings show up here.</Trans>
-            )
-          }
-          testId="audit-empty"
-        />
+        <SettingsEmpty testId="audit-empty">
+          {filtered ? (
+            <Trans>No entry matches these filters.</Trans>
+          ) : (
+            <Trans>Changes to members, keys, webhooks and other sensitive settings show up here.</Trans>
+          )}
+        </SettingsEmpty>
       ) : (
         <>
           <SettingsList testId="audit-log">
@@ -249,6 +236,6 @@ export function AuditLogPage() {
         </>
       )}
       <ErrorLine error={list.error} />
-    </>
+    </SettingsPage>
   )
 }

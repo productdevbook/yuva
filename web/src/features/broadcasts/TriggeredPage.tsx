@@ -4,17 +4,17 @@ import { useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 
 import { ErrorLine, Notice, PersonAvatar, useConfirm } from "@/components/common"
-import { BROADCAST_KEYS, TRIGGERED_KEYS } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS, TRIGGERED_KEYS } from "@/components/common/shortcuts"
 import { formatDateTime, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import {
-  broadcastLink,
   problemOf,
   useBroadcastAction,
   useDeleteBroadcast,
   useEnrollments,
   useRemoveEnrollment,
 } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import { ApprovalSection, AudienceSection, ScheduleSection, SenderSection } from "@/features/broadcasts/BroadcastAside"
 import { Summary } from "@/features/broadcasts/BroadcastPage"
 import { backOf, DetailFrame, DetailHeading, useViewNames } from "@/features/broadcasts/BroadcastsFrame"

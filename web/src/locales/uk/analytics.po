@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Усі цілі"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Усі сайти й застосунки"
 
@@ -329,11 +328,6 @@ msgstr "Власник або адміністратор може прив'яз�
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Власник або адміністратор може ввімкнути постійний ID у функціях згоди."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Аналітика"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Сторінки, що відповідають шаблону, раху
 msgid "Pages viewed."
 msgstr "Переглянуті сторінки."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Сторінки, джерела, місця й пристрої — без cookie, без зберігання IP-адрес і без банера згоди там, де це допускає закон."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Перегляди сторінок"
@@ -2754,6 +2744,7 @@ msgstr "Перегляди зросли до {now} за дві години, з�
 msgid "Visit duration"
 msgstr "Тривалість візиту"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

@@ -469,10 +469,6 @@ msgstr "Išči vnose"
 msgid "Search entries…"
 msgstr "Išči po vnosih…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "Izberi vse"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "Pošlji prek"
@@ -534,10 +530,6 @@ msgstr "Naročniki: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "Povejte strankam {inboxName}, kaj je novo, izboljšano in popravljeno. Ostane neobjavljen, dokler ga ne objavite."
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "Povej strankam, kaj je novega, izboljšanega in popravljenega, na javni strani, v klepetalnem pripomočku in po e-pošti."
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

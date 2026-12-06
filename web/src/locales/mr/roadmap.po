@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: mr\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} सेटिंग्ज"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} साठी वेब चॅट चॅनल नाही. सार्वजनिक बोर्ड ते एम्बेड करतो, म्हणून आधी एक जोडा."
@@ -86,10 +91,6 @@ msgstr "बोर्ड"
 msgid "Board deleted"
 msgstr "बोर्ड हटवला"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "बोर्ड सेटिंग्ज"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "कुकीजशिवाय सार्वजनिक बोर्डच्या पेज व्ह्यूज मोजते."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "बोर्ड तयार करा"
 
@@ -157,10 +159,6 @@ msgstr "बंद करा"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "झाले"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "प्रत्येक बोर्ड"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "सेटिंग्ज"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "रिलीझ झाले. त्याला जोडलेले खुले फीडबॅक: {open}. पाठवण्यासाठी एक उत्तर तयार आहे."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "तुम्ही काय बनवत आहात ते ग्राहकांना दाखवा आणि प्रत्येक कल्पनेमागील फीडबॅक जोडा. कल्पना टप्प्यांमध्ये लावण्यासाठी {missingName} साठी बोर्ड तयार करा."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

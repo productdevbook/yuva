@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} அமைப்புகள்"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName} க்கு இணைய அரட்டை சேனல் இல்லை. பொது பலகை அதை உட்பொதிப்பதால் முதலில் ஒன்றைச் சேர்க்கவும்."
@@ -86,10 +91,6 @@ msgstr "பலகை"
 msgid "Board deleted"
 msgstr "பலகை நீக்கப்பட்டது"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "பலகை அமைப்புகள்"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "குக்கீகள் இல்லாமல் பொதுப் பலகையின் பக்கப் பார்வைகளை எண்ணுகிறது."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "பலகையை உருவாக்கு"
 
@@ -157,10 +159,6 @@ msgstr "மூடு"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "முடிந்தது"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "எல்லாப் பலகைகளும்"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "அமைப்புகள்"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "வெளியிடப்பட்டது. இதனுடன் இணைக்கப்பட்ட திறந்த கருத்துகள்: {open}. அனுப்ப ஒரு பதில் தயாராக உள்ளது."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "நீங்கள் என்ன உருவாக்குகிறீர்கள் என்பதை வாடிக்கையாளர்களுக்குக் காட்டி, ஒவ்வொரு யோசனையின் பின்னுள்ள கருத்துகளை இணைக்கவும். யோசனைகளை நிலைகளாகப் பிரிக்க {missingName} க்கு ஒரு பலகையை உருவாக்கவும்."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

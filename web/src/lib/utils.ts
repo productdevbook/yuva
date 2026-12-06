@@ -1,29 +1,8 @@
-import { createCn } from "cn/config"
+import { createCn } from "cn/engine"
 
-export const cn = createCn({
-  extend: {
-    classGroups: {
-      "font-size": [
-        {
-          text: [
-            "nano",
-            "mini",
-            "tiny",
-            "caption",
-            "small",
-            "body",
-            "reading",
-            "section",
-            "heading",
-            "title",
-            "detail",
-            "page",
-          ],
-        },
-      ],
-    },
-  },
-})
+import tables from "@/lib/cn.gen"
+
+export const cn = createCn(tables)
 
 // crypto.randomUUID exists only in secure contexts; a server reached over plain http still needs ids.
 export function newId(): string {

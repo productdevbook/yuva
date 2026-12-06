@@ -3,6 +3,7 @@ import { ExternalLinkIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { ErrorLine, InboxMark, Segmented } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,7 +17,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { useInboxChannels } from "@/features/broadcasts/queries"
 import { GUIDE_URL } from "@/features/docs/PagesTab"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { CodeBlock, docsLines, type DocsStack } from "@/features/setup/InstallStep"
 import { useInboxes } from "@/lib/workspace"
 
@@ -28,7 +29,7 @@ const SHADCN =
 export function InstallDialog({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
   const inboxes = useInboxes().data ?? []
-  const [filter] = useInboxFilter()
+  const filter = useProductInbox()
   const [picked, setPicked] = useState(filter)
   const inboxId = picked || inboxes[0]?.id || ""
   const channels = useInboxChannels(inboxId)
@@ -67,7 +68,7 @@ export function InstallDialog({ onClose }: { onClose: () => void }) {
                   setChannelId("")
                 }}
               >
-                <InboxMark name={i.name} color={i.branding.color} className="size-4 text-nano" />
+                <InboxMark name={i.name} color={productColor(i)} className="size-4 text-nano" />
                 <span className="max-w-40 truncate">{i.name}</span>
               </Button>
             ))}

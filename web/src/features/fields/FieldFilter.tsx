@@ -4,8 +4,9 @@ import { useState } from "react"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Separator } from "@/components/ui/separator"
-import type { FieldFilterValue } from "@/features/inbox/SourceFilter"
 import type { CustomField } from "@/lib/api"
+
+type FieldFilterValue = { key: string; value: string }
 
 export function fieldFilterText(f: CustomField, value: string, yes: string, no: string) {
   return `${f.name}: ${f.type === "checkbox" ? (value === "true" ? yes : no) : value}`

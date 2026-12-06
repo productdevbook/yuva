@@ -139,10 +139,6 @@ msgstr "Аналітична властивість"
 msgid "Another help center already uses this address, now or before."
 msgstr "Цю адресу вже використовує або використовував інший центр довідки."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Дайте відповідь на поширені запитання один раз, письмово. Кожен продукт має власний центр допомоги зі статтями, колекціями та звітом про те, що шукають люди. Сторінки розміщує Yuva, на ваш сайт нічого встановлювати не треба."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Стаття"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Перегляди статей"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Статті"
 
@@ -278,6 +275,10 @@ msgstr "Блок коду"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Колекція"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Колекції"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Згрупуйте статті, щоб відвідувачі могл�
 msgid "Heading"
 msgstr "Заголовок"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Центр довідки"
@@ -624,10 +626,6 @@ msgstr "Нова стаття"
 msgid "New collection"
 msgstr "Нова колекція"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Новий довідковий центр для {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Жодна стаття не отримала «ні» за цей період."
@@ -662,10 +660,9 @@ msgstr "Немає чернеток."
 msgid "No earlier versions yet."
 msgstr "Попередніх версій ще немає."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Для {0} центру допомоги ще немає"
+msgid "No help center yet"
+msgstr "Центру довідки ще немає"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Шукати в статтях…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Прогалини в пошуку"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Шукати в заголовках"
 
@@ -906,10 +907,6 @@ msgstr "Пошуки"
 msgid "Searches with no result"
 msgstr "Пошуки без результату"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Вибрати все"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Надіслано"
@@ -918,6 +915,7 @@ msgstr "Надіслано"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Налаштування"

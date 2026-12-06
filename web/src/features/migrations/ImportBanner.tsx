@@ -5,16 +5,18 @@ import { Link } from "react-router"
 
 import { ProgressBar } from "@/components/common"
 import { Alert } from "@/components/ui/alert"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
 export function ImportBanner() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const [inboxId] = useInboxFilter()
+  const { product } = useProduct()
   const inboxes = useInboxes()
-  const inbox = inboxes.data?.find((x) => x.import && x.import.state !== "syncing" && (!inboxId || x.id === inboxId))
+  const inbox = inboxes.data?.find(
+    (x) => x.import && x.import.state !== "syncing" && (!product || product.inboxes.some((i) => i.id === x.id))
+  )
   const copying = inbox?.import?.state === "copying"
   const { refetch } = inboxes
   useEffect(() => {
@@ -29,7 +31,7 @@ export function ImportBanner() {
   return (
     <Alert
       role="status"
-      className="mx-3 mb-2 flex flex-col gap-1.5 rounded-xl border-border bg-card py-2 ps-3 pe-2 text-small text-muted-foreground"
+      className="flex flex-col gap-1.5 rounded-xl border-border bg-card py-2 ps-3 pe-2 text-small text-muted-foreground"
       data-testid="import-banner"
     >
       <span className="flex items-start gap-2">

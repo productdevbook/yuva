@@ -1155,10 +1155,6 @@ msgstr "تبدیل کرنے کے لیے بلاک منتخب کریں۔ ڈیزا�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "تبدیل کرنے کے لیے بلاک منتخب کریں۔ یہ ترتیبات پوری میل پر لاگو ہوتی ہیں۔"
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "سب منتخب کریں"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ٹیسٹ کے طور پر بھیجا گیا"

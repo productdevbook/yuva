@@ -1,9 +1,10 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { ArrowLeftIcon, BuildingIcon, LogInIcon } from "lucide-react"
-import { useNavigate } from "react-router"
+import { useLocation, useNavigate } from "react-router"
 
 import { ErrorLine } from "@/components/common"
+import { chosenPath } from "@/components/common/autoOpen"
 import {
   AlertDialog,
   AlertDialogContent,
@@ -19,17 +20,18 @@ import { clearSsoPrompt, startSso, useSsoPrompt } from "@/lib/sso"
 export function SsoRequiredDialog() {
   const prompt = useSsoPrompt()
   const navigate = useNavigate()
+  const location = useLocation()
+  const next = chosenPath(location) + location.search
   const signOut = useSignOut()
   const email = prompt?.kind === "required" ? prompt.email : null
   const go = useMutation({
     mutationFn: async (address: string) => {
-      const r = await startSso(address, window.location.pathname + window.location.search)
+      const r = await startSso(address, next)
       if (r.sso && r.authorization_url) window.location.assign(r.authorization_url)
     },
   })
   const signIn = useMutation({
     mutationFn: async () => {
-      const next = window.location.pathname + window.location.search
       await signOut()
       clearSsoPrompt()
       navigate(`/sign-in?next=${encodeURIComponent(next)}`, { replace: true })

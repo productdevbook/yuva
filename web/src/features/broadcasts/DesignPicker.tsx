@@ -3,7 +3,7 @@ import { LayoutTemplateIcon, PencilIcon, PlusIcon } from "lucide-react"
 import { Link } from "react-router"
 
 import { MailFrame } from "@/components/common/MailFrame"
-import { BROADCAST_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS, keyLabel } from "@/components/common/shortcuts"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"

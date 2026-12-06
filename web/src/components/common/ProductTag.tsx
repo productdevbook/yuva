@@ -1,10 +1,11 @@
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { productColor } from "@/components/common/productColor"
+import { useProductInbox } from "@/lib/products"
 import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
-export function useProductTag() {
+function useProductTag() {
   const inboxes = useInboxes().data ?? []
-  const [filter] = useInboxFilter()
+  const filter = useProductInbox()
   const byId = new Map(inboxes.map((i) => [i.id, i]))
   return inboxes.length > 1 && !filter ? (id: string) => byId.get(id) : () => undefined
 }
@@ -26,7 +27,7 @@ export function ProductTag({
   const any = useInboxes().data?.find((i) => i.id === id)
   const inbox = id ? (always ? any : shown) : undefined
   const label = inbox?.name ?? name
-  const tint = inbox ? inbox.branding.color : color
+  const tint = inbox ? productColor(inbox) : color
   if (!label) return null
   return (
     <span

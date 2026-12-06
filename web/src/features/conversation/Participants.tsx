@@ -7,7 +7,6 @@ import { parseAddresses } from "@/components/common/AddressChips"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import { CardSection } from "@/features/contact/ContactCard"
 import { useConversation, useParticipantActions, useParticipants } from "@/features/conversation/queries"
 import type { ConversationParticipant } from "@/lib/api"
 import { useChannelMap } from "@/lib/workspace"
@@ -35,11 +34,6 @@ function Row({
         {p.role === "forwarded" && (
           <span className="text-caption text-note-ink" data-testid="participant-forwarded">
             <Trans>Forwarded: answered a forward, not copied on replies</Trans>
-          </span>
-        )}
-        {suggested && (
-          <span className="text-caption text-warning" data-testid="participant-unverified">
-            <Trans>Not verified: the mail did not pass the sender check, so this address may be forged.</Trans>
           </span>
         )}
       </span>
@@ -71,7 +65,7 @@ function Row({
   )
 }
 
-export function Participants({ conversationId, bare }: { conversationId: string; bare?: boolean }) {
+export function Participants({ conversationId }: { conversationId: string }) {
   const { t } = useLingui()
   const conversation = useConversation(conversationId).data
   const channels = useChannelMap()
@@ -96,17 +90,12 @@ export function Participants({ conversationId, bare }: { conversationId: string;
     add.mutate(valid[0], { onSuccess: () => setText("") })
   }
 
-  const body = (
-    <div className="flex flex-col gap-3" data-testid={bare ? "participants-section" : undefined}>
+  return (
+    <div className="flex flex-col gap-3" data-testid="participants-section">
       {list.isPending ? (
         <Skeleton className="h-10 w-full" />
       ) : (
         <>
-          {active.length === 0 && suggested.length === 0 && (
-            <p className="text-faint">
-              <Trans>Nobody else is copied. Replies go to the contact only.</Trans>
-            </p>
-          )}
           {active.length > 0 && (
             <ul className="flex flex-col gap-2.5" data-testid="participants-active">
               {active.map((p) => (
@@ -122,8 +111,14 @@ export function Participants({ conversationId, bare }: { conversationId: string;
           )}
           {suggested.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="text-caption text-faint">
+              <p className="text-caption text-muted-foreground">
                 <Trans>Suggested, never copied unless you add them</Trans>
+              </p>
+              <p className="text-caption text-warning" data-testid="participant-unverified">
+                <Trans>
+                  Not verified. The mail that named them did not pass the sender check, so these addresses may be
+                  forged.
+                </Trans>
               </p>
               <ul className="flex flex-col gap-2.5" data-testid="participants-suggested">
                 {suggested.map((p) => (
@@ -180,11 +175,5 @@ export function Participants({ conversationId, bare }: { conversationId: string;
       )}
       <ErrorLine error={add.error ?? remove.error} className="text-caption" />
     </div>
-  )
-  if (bare) return body
-  return (
-    <CardSection title={<Trans>Participants</Trans>} testId="participants-section">
-      {body}
-    </CardSection>
   )
 }

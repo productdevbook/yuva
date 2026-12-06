@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} asetusta"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "Tuotteella {inboxName} ei ole verkkochat-kanavaa. Lisää ensin yksi, koska julkinen taulu upottaa sen."
@@ -86,10 +91,6 @@ msgstr "Taulu"
 msgid "Board deleted"
 msgstr "Taulu poistettu"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Taulun asetukset"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Laskee julkisen taulun sivunäytöt ilman evästeitä."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Luo taulu"
 
@@ -157,10 +159,6 @@ msgstr "Sulje"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Valmis"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Kaikki taulut"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Asetukset"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Julkaistu. Siihen liitetty avoin palaute: {open}. Vastaus on valmiina lähetettäväksi."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Näytä asiakkaillesi, mitä rakennat, ja liitä jokaisen idean takana oleva palaute. Luo taulu tuotteelle {missingName}, jotta voit lajitella ideat vaiheisiin."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

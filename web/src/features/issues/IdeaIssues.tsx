@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ExternalLinkIcon, LinkIcon, PlusIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
-import { ROADMAP_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { ROADMAP_KEYS, keyLabel } from "@/components/common/shortcuts"
 import { Button } from "@/components/ui/button"
 import { ideaDraft } from "@/features/issues/draft"
 import { IssueState, useUnlinkIssue } from "@/features/issues/IssueChips"

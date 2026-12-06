@@ -1155,10 +1155,6 @@ msgstr "בחר בלוק כדי לשנות אותו. הגדרות העיצוב ח
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "בחר בלוק כדי לשנות אותו. ההגדרות האלה חלות על כל האימייל."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "בחירת הכול"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "נשלח כבדיקה"

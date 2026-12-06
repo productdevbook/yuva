@@ -1155,10 +1155,6 @@ msgstr "블록을 선택해 변경하세요. 디자인 설정은 메일 전체�
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "블록을 선택해 변경하세요. 이 설정은 메일 전체에 적용됩니다."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "모두 선택"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "테스트로 발송됨"

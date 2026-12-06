@@ -1,16 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { PencilIcon, PlusIcon, Trash2Icon, ZapIcon } from "lucide-react"
+import { PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorLine, useConfirm } from "@/components/common"
 import { EachBulkBar } from "@/components/common/EachBulk"
-import { EmptyView } from "@/components/common/EmptyView"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
-import { GeneralHeader, Intro } from "@/features/settings/GeneralTabs"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
 import { MacroForm } from "@/features/settings/macros/MacroForm"
 import { SettingsList } from "@/components/common/SettingsGroup"
 import { ToneChip } from "@/components/common/ToneChip"
@@ -40,21 +39,11 @@ export function MacrosPage() {
     name: m.name,
     onToggle: (range) => selection.toggle(m.id, range),
   })
-  const add = (
-    <Button size="bar" variant="ink" onClick={() => setEditing("new")} disabled={!!editing} data-testid="macro-new">
-      <PlusIcon />
-      <Trans>New macro</Trans>
-    </Button>
-  )
+  const add: PrimaryAction | undefined = editing
+    ? undefined
+    : { label: t`New macro`, onClick: () => setEditing("new"), testId: "macro-new" }
   return (
-    <>
-      <GeneralHeader current="macros" plain />
-      <Intro action={add}>
-        <Trans>
-          A macro is a reply plus actions: labels, assignee, status, priority or snooze. Type / and its shortcut in the
-          composer; the actions apply when the reply is sent.
-        </Trans>
-      </Intro>
+    <SettingsPage part="macros" width="list" primary={add}>
       {editing && (
         <MacroForm
           key={editing === "new" ? "new" : editing.id}
@@ -67,15 +56,11 @@ export function MacrosPage() {
           <ListSkeleton rows={3} />
         </SettingsList>
       ) : rows.length === 0 ? (
-        <EmptyView
-          icon={<ZapIcon aria-hidden className="size-6 text-faint" />}
-          title={<Trans>No macros yet</Trans>}
-          text={<Trans>Save a reply together with what should happen to the conversation when you send it.</Trans>}
-          testId="macros-empty"
-        />
+        <SettingsEmpty action={add} testId="macros-empty">
+          <Trans>Save a reply together with what should happen to the conversation when you send it.</Trans>
+        </SettingsEmpty>
       ) : (
         <>
-          {selectable.length > 0 && <SelectAllRow selection={selection} total={selectable.length} />}
           <SettingsList label={t`Macros`} testId="macros-list">
             {rows.map((m) => {
               const editable = m.visibility === "personal" || canManage
@@ -141,6 +126,6 @@ export function MacrosPage() {
         ]}
       />
       {confirmDialog}
-    </>
+    </SettingsPage>
   )
 }

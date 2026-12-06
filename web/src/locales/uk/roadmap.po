@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uk\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} налаштувань"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "У {inboxName} немає каналу вебчату. Спершу додайте його, бо публічна дошка вбудовує чат."
@@ -86,10 +91,6 @@ msgstr "Дошка"
 msgid "Board deleted"
 msgstr "Дошку видалено"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "Налаштування дошки"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "Рахує перегляди сторінок публічної дошки без файлів cookie."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "Створити дошку"
 
@@ -157,10 +159,6 @@ msgstr "Сховати"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "Готово"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "Будь-яка дошка"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "Налаштування"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "Випущено. Відкритих прив’язаних відгуків: {open}. Відповідь готова до надсилання."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "Покажіть клієнтам, що ви створюєте, і прив’яжіть відгуки, що стоять за кожною ідеєю. Створіть дошку для {missingName}, щоб розкласти ідеї за етапами."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

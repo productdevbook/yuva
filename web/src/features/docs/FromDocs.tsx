@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useConversation, useMessages } from "@/features/conversation/queries"
 import { FromConversationDialog } from "@/features/docs/discussions/FromConversation"
 import { conversationPage, pageLabel } from "@/features/docs/PageContext"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useConversations } from "@/features/inbox/queries"
 import { cn } from "@/lib/utils"
 
@@ -44,7 +44,7 @@ function Picked({ id, onClose }: { id: string; onClose: () => void }) {
 
 export function FromDocsDialog({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useLingui()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const [picked, setPicked] = useState("")
   const list = useConversations({
     inbox_id: inboxId || undefined,

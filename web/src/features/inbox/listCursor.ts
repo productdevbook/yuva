@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import { SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { SHORTCUTS } from "@/components/common/shortcuts"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 
 export function useListCursor(

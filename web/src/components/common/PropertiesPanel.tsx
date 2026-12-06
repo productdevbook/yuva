@@ -44,7 +44,7 @@ export function PropertiesPanel({
                 "min-h-0 shrink-0 flex-col overflow-y-auto border-hairline",
                 docked ? ruledPanel.docked : "flex w-details border-s phone:w-full phone:border-s-0"
               )
-            : "flex w-panel shrink-0 flex-col gap-1 overflow-y-auto border-s border-hairline px-3 pt-3 pb-page phone:w-full phone:border-s-0 phone:border-t phone:px-3",
+            : "flex w-panel shrink-0 flex-col gap-1 overflow-y-auto border-s border-hairline px-3 pt-3 pb-page-end phone:w-full phone:border-s-0 phone:border-t phone:px-3",
           className
         )}
         data-open={open || undefined}
@@ -56,7 +56,7 @@ export function PropertiesPanel({
   )
 }
 
-export function PropertyHead({
+function PropertyHead({
   title,
   action,
   testId,
@@ -73,39 +73,6 @@ export function PropertyHead({
       <span className="min-w-0 grow truncate">{title}</span>
       {action}
     </div>
-  )
-}
-
-export function PropertyFold({
-  title,
-  summary,
-  open,
-  onOpenChange,
-  testId,
-  children,
-}: {
-  title: React.ReactNode
-  summary?: React.ReactNode
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  testId?: string
-  children: React.ReactNode
-}) {
-  return (
-    <Collapsible open={open} onOpenChange={onOpenChange} className="flex flex-col" data-testid={testId}>
-      <CollapsibleTrigger
-        className="flex h-8.5 shrink-0 items-center gap-2 border-b border-hairline bg-raise px-3.5 text-start text-caption font-medium text-faint outline-none hover:text-fg2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-        data-testid={testId ? `${testId}-toggle` : undefined}
-      >
-        <ChevronDownIcon
-          aria-hidden
-          className={cn("size-3 shrink-0 transition-transform duration-120", !open && "-rotate-90 rtl:rotate-90")}
-        />
-        <span className="shrink-0">{title}</span>
-        {summary !== undefined && <span className="ms-auto min-w-0 truncate font-normal text-faint">{summary}</span>}
-      </CollapsibleTrigger>
-      <CollapsibleContent className="flex flex-col">{children}</CollapsibleContent>
-    </Collapsible>
   )
 }
 

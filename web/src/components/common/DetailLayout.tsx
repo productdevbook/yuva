@@ -57,8 +57,8 @@ export function DetailLayout({
                 : flush
                   ? "gap-6 pe-6 phone:pe-0 phone:pb-6"
                   : fill
-                    ? "min-h-0 flex-1 gap-3 px-6 pt-5 pb-4 phone:px-3 phone:pt-3 phone:pb-page"
-                    : "pb-page gap-6 px-6 pt-6 phone:px-4 phone:pt-4"
+                    ? "min-h-0 flex-1 gap-3 px-6 pt-5 pb-4 phone:px-3 phone:pt-3 phone:pb-page-end"
+                    : "pb-page-end gap-6 px-6 pt-6 phone:px-4 phone:pt-4"
             )}
           >
             {children}

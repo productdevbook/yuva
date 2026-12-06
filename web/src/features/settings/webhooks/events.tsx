@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
 
-import { useEnumText, WEBHOOK_EVENTS } from "@/components/common/text"
+import { WEBHOOK_EVENTS, useApiText } from "@/components/common/apiText"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
@@ -103,7 +103,7 @@ export function EventPicker({
   onIncludeNotes: (on: boolean) => void
 }) {
   const { t } = useLingui()
-  const text = useEnumText()
+  const text = useApiText()
   const chosen = new Set(events)
   const titles: Record<GroupId, string> = {
     conversations: t`Conversations`,

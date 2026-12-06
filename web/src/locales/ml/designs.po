@@ -1155,10 +1155,6 @@ msgstr "മാറ്റാൻ ഒരു ബ്ലോക്ക് തിരഞ്
 msgid "Select a block to change it. These settings apply to the whole mail."
 msgstr "മാറ്റാൻ ഒരു ബ്ലോക്ക് തിരഞ്ഞെടുക്കുക. ഈ ക്രമീകരണങ്ങൾ മുഴുവൻ മെയിലിനും ബാധകമാണ്."
 
-#: src/features/designs/GalleryPage.tsx
-msgid "Select all"
-msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
-
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
 msgstr "ടെസ്റ്റായി അയച്ചു"

@@ -139,10 +139,6 @@ msgstr "Analytická vlastnosť"
 msgid "Another help center already uses this address, now or before."
 msgstr "Túto adresu už používa iné centrum pomoci, teraz alebo predtým."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "Na časté otázky odpovedzte raz, písomne. Každý produkt má vlastné centrum pomoci s článkami, kolekciami a prehľadom toho, čo ľudia hľadajú. Stránky hostuje Yuva, na váš web netreba nič inštalovať."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "Článok"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "Zobrazenia článkov"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "Články"
 
@@ -278,6 +275,10 @@ msgstr "Blok kódu"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "Kolekcia"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "Kolekcie"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "Zoskupte články, aby ich návštevníci mohli prehliadať. Kolekcia m�
 msgid "Heading"
 msgstr "Nadpis"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "Centrum pomoci"
@@ -624,10 +626,6 @@ msgstr "Nový článok"
 msgid "New collection"
 msgstr "Nová kolekcia"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "Nové centrum pomoci pre {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "Žiadny článok v tomto období nedostal „nie“."
@@ -662,10 +660,9 @@ msgstr "Žiadne koncepty."
 msgid "No earlier versions yet."
 msgstr "Zatiaľ žiadne staršie verzie."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "Pre {0} zatiaľ neexistuje centrum pomoci"
+msgid "No help center yet"
+msgstr "Zatiaľ žiadne centrum pomoci"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "Hľadať v článkoch…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "Medzery vo vyhľadávaní"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "Hľadať v názvoch"
 
@@ -906,10 +907,6 @@ msgstr "Hľadania"
 msgid "Searches with no result"
 msgstr "Hľadania bez výsledku"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "Vybrať všetko"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "Odoslané"
@@ -918,6 +915,7 @@ msgstr "Odoslané"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "Nastavenia"

@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "所有目标"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "所有网站和应用"
 
@@ -329,11 +328,6 @@ msgstr "所有者或管理员可以在属性设置中关联一个。"
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "所有者或管理员可以在同意功能中开启持久 ID。"
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "分析"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "匹配某个模式的页面会计在同一路径下,因此所有订单�
 msgid "Pages viewed."
 msgstr "浏览的页面。"
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "统计页面、来源、地点和设备,无 Cookie、不存储 IP 地址,并且在法律允许的地方无需同意横幅。"
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "页面浏览量"
@@ -2754,6 +2744,7 @@ msgstr "最近两小时的浏览量升至 {now},通常为 {usual}。"
 msgid "Visit duration"
 msgstr "访问时长"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

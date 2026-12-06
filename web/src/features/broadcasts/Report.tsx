@@ -262,7 +262,7 @@ function Replies({ report }: { report: BroadcastReport }) {
             {report.replies.map((r) => (
               <li key={r.conversation_id}>
                 <Link
-                  to={`/conversations/${r.conversation_id}`}
+                  to={`/inbox/${r.conversation_id}`}
                   className="flex min-h-13 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted"
                   data-testid="report-reply"
                 >
@@ -476,7 +476,7 @@ function DeliveryRow({ d, languages }: { d: BroadcastDelivery; languages: boolea
             </StatusTag>
             {d.conversation_id && (
               <Link
-                to={`/conversations/${d.conversation_id}`}
+                to={`/inbox/${d.conversation_id}`}
                 className="inline-flex items-center gap-1 text-caption text-brand hover:underline"
                 title={t`Open the reply`}
               >

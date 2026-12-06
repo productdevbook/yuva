@@ -139,10 +139,6 @@ msgstr "பகுப்பாய்வுப் பண்பு"
 msgid "Another help center already uses this address, now or before."
 msgstr "வேறொரு உதவி மையம் இந்த முகவரியை இப்போது அல்லது முன்பு பயன்படுத்துகிறது."
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "பொதுவான கேள்விகளுக்கு ஒருமுறை, எழுத்தில் பதிலளியுங்கள். ஒவ்வொரு தயாரிப்புக்கும் கட்டுரைகள், தொகுப்புகள், மக்கள் எதைத் தேடுகிறார்கள் என்ற அறிக்கையுடன் தனி உதவி மையம் உண்டு. பக்கங்களை Yuva ஹோஸ்ட் செய்கிறது, எனவே உங்கள் தளத்தில் எதையும் நிறுவ வேண்டியதில்லை."
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "கட்டுரை"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "கட்டுரைப் பார்வைகள்"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "கட்டுரைகள்"
 
@@ -278,6 +275,10 @@ msgstr "குறியீட்டுத் தொகுதி"
 #: src/features/help/pages.tsx
 msgid "Collection"
 msgstr "தொகுப்பு"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
+msgstr "தொகுப்புகள்"
 
 #: src/features/help/SettingsTab.tsx
 msgid "Collections, articles, revisions and counters are deleted with it."
@@ -453,6 +454,7 @@ msgstr "பார்வையாளர்கள் உலாவ கட்டு�
 msgid "Heading"
 msgstr "தலைப்பு"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "உதவி மையம்"
@@ -624,10 +626,6 @@ msgstr "புதிய கட்டுரை"
 msgid "New collection"
 msgstr "புதிய தொகுப்பு"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "{product}க்கான புதிய உதவி மையம்"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "இந்தக் காலத்தில் எந்தக் கட்டுரைக்கும் “இல்லை” கிடைக்கவில்லை."
@@ -662,10 +660,9 @@ msgstr "வரைவுகள் இல்லை."
 msgid "No earlier versions yet."
 msgstr "இன்னும் முந்தைய பதிப்புகள் இல்லை."
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "{0} க்கு இன்னும் உதவி மையம் இல்லை"
+msgid "No help center yet"
+msgstr "இன்னும் உதவி மையம் இல்லை"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "கட்டுரைகளில் தேடு…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "தேடல் இடைவெளிகள்"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "தலைப்புகளில் தேடு"
 
@@ -906,10 +907,6 @@ msgstr "தேடல்கள்"
 msgid "Searches with no result"
 msgstr "முடிவில்லாத தேடல்கள்"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "அனைத்தையும் தேர்ந்தெடு"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "அனுப்பப்பட்டவை"
@@ -918,6 +915,7 @@ msgstr "அனுப்பப்பட்டவை"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "அமைப்புகள்"

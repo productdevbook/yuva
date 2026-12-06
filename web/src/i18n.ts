@@ -7,13 +7,10 @@ type Catalog = "messages" | "analytics" | "designs" | "help" | "roadmap" | "chan
 
 type Loader = () => Promise<{ messages: Messages }>
 
-const loaders: Record<Catalog, Record<string, Loader>> = {
+type Catalogs = Record<string, Loader>
+
+const loaders: Partial<Record<Catalog, Catalogs>> = {
   messages: import.meta.glob<{ messages: Messages }>("./locales/*/messages.po"),
-  analytics: import.meta.glob<{ messages: Messages }>("./locales/*/analytics.po"),
-  designs: import.meta.glob<{ messages: Messages }>("./locales/*/designs.po"),
-  help: import.meta.glob<{ messages: Messages }>("./locales/*/help.po"),
-  roadmap: import.meta.glob<{ messages: Messages }>("./locales/*/roadmap.po"),
-  changelog: import.meta.glob<{ messages: Messages }>("./locales/*/changelog.po"),
 }
 
 const nativeOverrides: Record<string, string> = { id: "Bahasa Indonesia", or: "ଓଡ଼ିଆ" }
@@ -42,7 +39,8 @@ const loaded = new Set<string>()
 async function loadCatalog(catalog: Catalog, locale: string) {
   const key = `${catalog}/${locale}`
   if (loaded.has(key)) return
-  const load = loaders[catalog][`./locales/${locale}/${catalog}.po`]
+  const files = loaders[catalog] ?? {}
+  const load = Object.entries(files).find(([path]) => path.endsWith(`/${locale}/${catalog}.po`))?.[1]
   if (!load) return
   i18n.load(locale, (await load()).messages)
   loaded.add(key)
@@ -56,7 +54,8 @@ async function loadAll(locale: string) {
   }
 }
 
-export async function needCatalog(catalog: Catalog) {
+export async function needCatalog(catalog: Catalog, files: Catalogs) {
+  loaders[catalog] = files
   wanted.add(catalog)
   const locale = requested || i18n.locale
   if (locale) await loadCatalog(catalog, locale)

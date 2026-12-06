@@ -5,14 +5,16 @@ import { ArrowUpRightIcon, EyeIcon, GlobeIcon, ListIcon, PlusIcon, SettingsIcon,
 import { useRef, useState } from "react"
 import { useNavigate, useParams, useSearchParams } from "react-router"
 
+import { productColor } from "@/components/common/productColor"
 import { InboxMark } from "@/components/common"
 import { EmptyView } from "@/components/common/EmptyView"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { MoreMenu } from "@/components/common/MoreMenu"
 import { PublishedChip } from "@/components/common/PublishedChip"
-import { CHANGELOG_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
-import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { CHANGELOG_KEYS, keyLabel } from "@/components/common/shortcuts"
+import { FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
 import { InlineSearch } from "@/components/shell/InlineSearch"
+import { PlaceBody, PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { CreateChangelogDialog } from "@/features/changelog/CreateChangelogDialog"
@@ -37,9 +39,8 @@ import {
   useLabelText,
   useTranslationStateText,
 } from "@/features/changelog/text"
-import { HelpBody, HelpShell } from "@/app/HelpShell"
 import { useLocaleName } from "@/features/help/text"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
+import { useProductInbox } from "@/lib/products"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { keys } from "@/lib/keys"
 import type { ChangelogEntrySummary, ChangelogLabel, Inbox } from "@/lib/api"
@@ -58,7 +59,7 @@ type View = (typeof VIEWS)[number]
 export function ChangelogHome() {
   const { t, i18n } = useLingui()
   const queryClient = useQueryClient()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const [params, setParams] = useSearchParams()
   const changelogs = useChangelogs()
   const items = (changelogs.data ?? []).filter((c) => !inboxId || c.inbox_id === inboxId)
@@ -73,7 +74,6 @@ export function ChangelogHome() {
   const [writing, setWriting] = useState(false)
   const [shown, setShown] = useState<ChangelogEntrySummary | undefined>()
   const search = useRef<HTMLInputElement>(null)
-  const [filterOpen, setFilterOpen] = useState(false)
   const raw = params.get("state") as View | null
   const view: View | "" = raw && VIEWS.includes(raw) ? raw : ""
   const query = params.get("q") ?? ""
@@ -145,91 +145,82 @@ export function ChangelogHome() {
       : []),
   ]
   return (
-    <HelpShell
-      view="updates"
+    <PlaceFrame
+      title={t`Updates`}
+      width="full"
       testId="changelog-home"
       headTestId="changelog-head"
-      crumbs={[{ label: t`Updates` }]}
       chips={chips}
       onClearChips={reset}
       filter={
         items.length > 0 && (
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={chips.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="changelog-filters">
-              <FilterField label={<Trans>State</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={view}
-                    onChange={(e) => set("state", e.target.value)}
-                    className="w-40"
-                    data-testid="changelog-state"
-                  >
-                    <NativeSelectOption value="">{t`Every state`}</NativeSelectOption>
-                    {VIEWS.map((v) => (
-                      <NativeSelectOption key={v} value={v}>
-                        {`${viewNames[v]} · ${fmt.format(viewCounts[v])}`}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-              <FilterField label={<Trans>Label</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={label}
-                    onChange={(e) => set("label", e.target.value)}
-                    className="w-40"
-                    data-testid="changelog-label"
-                  >
-                    <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
-                    {LABELS.map((l) => (
-                      <NativeSelectOption key={l} value={l}>
-                        {labelText[l]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-              {locales.length > 1 && (
-                <FilterField label={<Trans>Language</Trans>}>
-                  {(id) => (
-                    <NativeSelect
-                      id={id}
-                      size="sm"
-                      value={locale}
-                      onChange={(e) => set("locale", e.target.value)}
-                      className="w-40"
-                      data-testid="changelog-locale"
-                    >
-                      <NativeSelectOption value="">{t`All languages`}</NativeSelectOption>
-                      {locales.map((l) => (
-                        <NativeSelectOption key={l} value={l}>
-                          {localeName(l)}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
-                  )}
-                </FilterField>
+          <>
+            <FilterField label={<Trans>State</Trans>}>
+              {(id) => (
+                <NativeSelect
+                  id={id}
+                  size="sm"
+                  value={view}
+                  onChange={(e) => set("state", e.target.value)}
+                  className="w-48"
+                  data-testid="changelog-state"
+                >
+                  <NativeSelectOption value="">{t`Every state`}</NativeSelectOption>
+                  {VIEWS.map((v) => (
+                    <NativeSelectOption key={v} value={v}>
+                      {`${viewNames[v]} · ${fmt.format(viewCounts[v])}`}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
               )}
-            </div>
-          </FilterButton>
+            </FilterField>
+            <FilterField label={<Trans>Label</Trans>}>
+              {(id) => (
+                <NativeSelect
+                  id={id}
+                  size="sm"
+                  value={label}
+                  onChange={(e) => set("label", e.target.value)}
+                  className="w-48"
+                  data-testid="changelog-label"
+                >
+                  <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
+                  {LABELS.map((l) => (
+                    <NativeSelectOption key={l} value={l}>
+                      {labelText[l]}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              )}
+            </FilterField>
+            {locales.length > 1 && (
+              <FilterField label={<Trans>Language</Trans>}>
+                {(id) => (
+                  <NativeSelect
+                    id={id}
+                    size="sm"
+                    value={locale}
+                    onChange={(e) => set("locale", e.target.value)}
+                    className="w-48"
+                    data-testid="changelog-locale"
+                  >
+                    <NativeSelectOption value="">{t`All languages`}</NativeSelectOption>
+                    {locales.map((l) => (
+                      <NativeSelectOption key={l} value={l}>
+                        {localeName(l)}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                )}
+              </FilterField>
+            )}
+          </>
         )
       }
       actions={
         <MoreMenu
           actions={[
-            (items.length > 0 || missing) && {
+            items.length > 0 && {
               key: "changelogs",
               label: <Trans>Changelogs</Trans>,
               icon: <ListIcon aria-hidden />,
@@ -252,11 +243,9 @@ export function ChangelogHome() {
       primary={
         items.length > 0 && !writing
           ? { label: t`New post`, onClick: () => setWriting(true), shortcut: newKey, testId: "new-entry" }
-          : items.length === 0 && missing
-            ? { label: t`Create changelog`, onClick: () => setCreating(missing), testId: "changelog-create" }
-            : undefined
+          : undefined
       }
-      tools={
+      search={
         items.length > 0 && (
           <InlineSearch
             value={query}
@@ -308,10 +297,12 @@ export function ChangelogHome() {
           {!changelogs.isPending && items.length === 0 ? (
             <EmptyView
               title={changelogs.error ? <ErrorLine error={changelogs.error} /> : <Trans>No changelog yet</Trans>}
-              text={
-                <Trans>
-                  Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail.
-                </Trans>
+              primary={
+                missing && {
+                  label: t`Create changelog`,
+                  onClick: () => setCreating(missing),
+                  testId: "changelog-create",
+                }
               }
             />
           ) : (
@@ -342,7 +333,7 @@ export function ChangelogHome() {
           }}
         />
       )}
-    </HelpShell>
+    </PlaceFrame>
   )
 }
 
@@ -353,7 +344,6 @@ export function ChangelogPane() {
   const labelText = useLabelText()
   const entryStateText = useEntryStateText()
   const translationText = useTranslationStateText()
-  const [filterOpen, setFilterOpen] = useState(false)
   const rawState = params.get("state") as EntryState | null
   const state: EntryState = rawState && ENTRY_STATES.includes(rawState) ? rawState : ""
   const rawLabel = params.get("label") as ChangelogLabel | null
@@ -413,7 +403,7 @@ export function ChangelogPane() {
   const back = { label: t`Updates`, to: "/updates", testId: "top-back" }
   if (!c)
     return (
-      <HelpShell view="updates" testId="changelog" crumbs={[back]}>
+      <PlaceFrame testId="changelog" crumbs={[back]}>
         {changelog.isPending ? (
           <div aria-busy="true">
             <ListSkeleton rows={3} />
@@ -421,7 +411,7 @@ export function ChangelogPane() {
         ) : (
           <EmptyView title={<ErrorLine error={changelog.error} />} />
         )}
-      </HelpShell>
+      </PlaceFrame>
     )
   const newKey = keyLabel(CHANGELOG_KEYS.newEntry).join("")
   const chips: ActiveFilter[] =
@@ -436,68 +426,59 @@ export function ChangelogPane() {
         ]
       : []
   return (
-    <HelpShell
-      view="updates"
+    <PlaceFrame
+      width={tab === "entries" ? "full" : "list"}
       testId="changelog"
       headTestId="changelog-head"
       crumbs={[back, { label: c.name, testId: "changelog-name" }]}
-      product={inbox && <InboxMark name={inbox.name} color={inbox.branding.color} className="size-5 text-caption" />}
+      product={inbox && <InboxMark name={inbox.name} color={productColor(inbox)} className="size-5 text-caption" />}
       chips={chips}
       onClearChips={clear}
       filter={
         tab === "entries" && (
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={chips.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="changelog-filters">
-              <FilterField label={<Trans>State</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={state}
-                    onChange={(e) => set("state", e.target.value)}
-                    className="w-40"
-                    data-testid="changelog-state"
-                  >
-                    <NativeSelectOption value="">{t`Any state`}</NativeSelectOption>
-                    {ENTRY_STATES.map((v) => (
-                      <NativeSelectOption key={v} value={v}>
-                        {stateNames[v]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-              <FilterField label={<Trans>Label</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={label}
-                    onChange={(e) => set("label", e.target.value)}
-                    className="w-40"
-                    data-testid="changelog-label"
-                  >
-                    <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
-                    {LABELS.map((l) => (
-                      <NativeSelectOption key={l} value={l}>
-                        {labelText[l]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
+          <>
+            <FilterField label={<Trans>State</Trans>}>
+              {(id) => (
+                <NativeSelect
+                  id={id}
+                  size="sm"
+                  value={state}
+                  onChange={(e) => set("state", e.target.value)}
+                  className="w-48"
+                  data-testid="changelog-state"
+                >
+                  <NativeSelectOption value="">{t`Any state`}</NativeSelectOption>
+                  {ENTRY_STATES.map((v) => (
+                    <NativeSelectOption key={v} value={v}>
+                      {stateNames[v]}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              )}
+            </FilterField>
+            <FilterField label={<Trans>Label</Trans>}>
+              {(id) => (
+                <NativeSelect
+                  id={id}
+                  size="sm"
+                  value={label}
+                  onChange={(e) => set("label", e.target.value)}
+                  className="w-48"
+                  data-testid="changelog-label"
+                >
+                  <NativeSelectOption value="">{t`All labels`}</NativeSelectOption>
+                  {LABELS.map((l) => (
+                    <NativeSelectOption key={l} value={l}>
+                      {labelText[l]}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              )}
+            </FilterField>
+          </>
         )
       }
-      scope={
+      tools={
         <PublishedChip
           published={c.published}
           title={c.published ? c.url : t`Unpublished, only your team can see it`}
@@ -575,11 +556,11 @@ export function ChangelogPane() {
         </div>
       )}
       {tab === "settings" && canManage && (
-        <HelpBody wide>
+        <PlaceBody>
           <SettingsTab changelog={c} />
-        </HelpBody>
+        </PlaceBody>
       )}
       {preview && <PreviewDialog changelog={c} onClose={() => setPreview(false)} />}
-    </HelpShell>
+    </PlaceFrame>
   )
 }

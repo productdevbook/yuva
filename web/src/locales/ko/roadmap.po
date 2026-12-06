@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
+#. placeholder {0}: b.name
+#: src/features/roadmap/pages.tsx
+msgid "{0} settings"
+msgstr "{0} 설정"
+
 #: src/features/roadmap/CreateBoardDialog.tsx
 msgid "{inboxName} has no web chat channel. Add one first, because the public board embeds it."
 msgstr "{inboxName}에는 웹 채팅 채널이 없습니다. 공개 보드가 채널을 삽입하므로 먼저 하나 추가하세요."
@@ -86,10 +91,6 @@ msgstr "보드"
 msgid "Board deleted"
 msgstr "보드를 삭제했습니다"
 
-#: src/features/roadmap/pages.tsx
-msgid "Board settings"
-msgstr "보드 설정"
-
 #: src/features/roadmap/CreateBoardDialog.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Cancel"
@@ -109,6 +110,7 @@ msgid "Counts page views of the public board without cookies."
 msgstr "쿠키 없이 공개 보드의 페이지 조회수를 집계합니다."
 
 #: src/features/roadmap/CreateBoardDialog.tsx
+#: src/features/roadmap/pages.tsx
 msgid "Create board"
 msgstr "보드 만들기"
 
@@ -157,10 +159,6 @@ msgstr "닫기"
 #: src/features/roadmap/Board.tsx
 msgid "Done"
 msgstr "완료"
-
-#: src/features/roadmap/pages.tsx
-msgid "Every board"
-msgstr "모든 보드"
 
 #: src/features/roadmap/pages.tsx
 msgid "Every stage"
@@ -450,10 +448,6 @@ msgstr "설정"
 #: src/features/roadmap/IdeaFeedback.tsx
 msgid "Shipped. Open feedback linked to it: {open}. A reply is ready to send."
 msgstr "출시됨. 연결된 열린 의견: {open}. 보낼 답장이 준비되었습니다."
-
-#: src/features/roadmap/pages.tsx
-msgid "Show your customers what you are building, and link the feedback behind each idea. Create a board for {missingName} to sort ideas into stages."
-msgstr "무엇을 만들고 있는지 고객에게 보여 주고, 각 아이디어 뒤에 있는 의견을 연결하세요. 아이디어를 단계별로 정리하려면 {missingName}의 보드를 만드세요."
 
 #: src/features/roadmap/Settings.tsx
 msgid "Shown under the name on the public board."

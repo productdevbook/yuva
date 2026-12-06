@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CircleDotIcon, PlusIcon } from "lucide-react"
+import { CircleDotIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "react-router"
 
 import { CodeLine, ErrorLine, SecretDialog, toast, useConfirm } from "@/components/common"
 import { FormPage } from "@/components/common/FormPage"
-import { EmptyView } from "@/components/common/EmptyView"
+import type { PrimaryAction } from "@/components/shell/PageHeader"
 import { formatDateTime } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -15,7 +15,8 @@ import { useIssueIntegrationMutations, useIssueIntegrations } from "@/features/i
 import { SettingsGroup } from "@/components/common/SettingsGroup"
 import { ChoiceSelect, Field, Section } from "@/components/common/FormParts"
 import { Pill } from "@/components/common/ToneChip"
-import { SettingsHeader } from "@/components/common/SettingsShell"
+import { SettingsEmpty, SettingsPage } from "@/features/settings/SettingsPage"
+import { SaveBarProvider, useSaveBarEntry } from "@/components/common/SaveBar"
 import type { IssueIntegration, IssueProvider } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
@@ -150,14 +151,12 @@ function SaveField({
   value,
   onChange,
   onSave,
-  saved,
   pending,
   error,
   password,
   placeholder,
   disabled,
   testId,
-  action,
 }: {
   id: string
   label: React.ReactNode
@@ -165,15 +164,14 @@ function SaveField({
   value: string
   onChange: (v: string) => void
   onSave: () => void
-  saved?: boolean
   pending: boolean
   error: unknown
   password?: boolean
   placeholder?: string
   disabled: boolean
   testId: string
-  action: React.ReactNode
 }) {
+  const submit = useSaveBarEntry({ enabled: !disabled && !pending, pending })
   return (
     <form
       className="flex flex-col gap-2"
@@ -183,28 +181,19 @@ function SaveField({
       }}
     >
       <Field label={label} htmlFor={id} hint={hint}>
-        <div className="flex gap-2">
-          <Input
-            id={id}
-            type={password ? "password" : "text"}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder={placeholder}
-            data-testid={testId}
-          />
-          <Button size="bar" type="submit" variant="line" disabled={disabled || pending}>
-            {action}
-          </Button>
-        </div>
+        <Input
+          id={id}
+          type={password ? "password" : "text"}
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          data-testid={testId}
+        />
       </Field>
-      {saved && !error && (
-        <span className="text-small text-muted-foreground" role="status">
-          <Trans>Saved</Trans>
-        </span>
-      )}
+      <button type="submit" hidden ref={submit} tabIndex={-1} aria-hidden />
       <ErrorLine error={error} className="text-small" />
     </form>
   )
@@ -288,7 +277,6 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
         error={update.variables?.body.default_target !== undefined ? update.error : null}
         onSave={() => update.mutate({ id: i.id, body: { default_target: target.trim() || null } })}
         testId="tracker-default-target"
-        action={<Trans>Save</Trans>}
       />
       <SaveField
         id={`token-${i.id}`}
@@ -302,7 +290,6 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
         error={update.variables?.body.token !== undefined ? update.error : null}
         onSave={() => update.mutate({ id: i.id, body: { token: token.trim() } }, { onSuccess: () => setToken("") })}
         testId="tracker-new-token"
-        action={<Trans>Replace</Trans>}
       />
       <div className="flex flex-col gap-2 border-y border-hairline py-3.5">
         <h3 className="text-body font-medium">
@@ -380,7 +367,6 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
               update.mutate({ id: i.id, body: { webhook_secret: secret.trim() } }, { onSuccess: () => setSecret("") })
             }
             testId="tracker-linear-secret"
-            action={<Trans>Save</Trans>}
           />
         )}
         <ErrorLine error={rotate.error} className="text-small" />
@@ -391,6 +377,7 @@ function IntegrationCard({ i, onSecret }: { i: IssueIntegration; onSecret: (r: R
 }
 
 export function IssueTrackersPage() {
+  const { t } = useLingui()
   const { canManage } = useSession()
   const list = useIssueIntegrations(canManage)
   const [connecting, setConnecting] = useState(false)
@@ -398,44 +385,27 @@ export function IssueTrackersPage() {
   if (!canManage) return <Navigate to="/settings/profile" replace />
   const items = list.data ?? []
   const revealName = reveal?.integration.name
+  const add: PrimaryAction | undefined = connecting
+    ? undefined
+    : { label: t`Connect a tracker`, onClick: () => setConnecting(true), testId: "tracker-connect-open" }
   return (
-    <>
-      <SettingsHeader
-        title={<Trans>Issue trackers</Trans>}
-        description={
-          <Trans>
-            Turn feedback and roadmap ideas into GitHub or Linear issues. The issue's state then tells the customer
-            where their feedback stands.
-          </Trans>
-        }
-        actions={
-          <Button
-            size="bar"
-            variant="ink"
-            onClick={() => setConnecting(true)}
-            disabled={connecting}
-            data-testid="tracker-connect-open"
-          >
-            <PlusIcon />
-            <Trans>Connect a tracker</Trans>
-          </Button>
-        }
-      />
+    <SettingsPage part="issue-trackers" primary={add}>
       {connecting && <ConnectForm onClose={() => setConnecting(false)} onSecret={setReveal} />}
       <Section>
         {list.isPending ? (
           <Skeleton className="h-40 w-full rounded-xl" />
         ) : items.length === 0 ? (
-          <EmptyView
-            icon={<CircleDotIcon aria-hidden className="size-6 text-faint" />}
-            title={<Trans>No tracker connected</Trans>}
-            text={<Trans>Connect GitHub or Linear to create and link issues from feedback and ideas.</Trans>}
-            testId="tracker-empty"
-          />
+          !connecting && (
+            <SettingsEmpty action={add} testId="tracker-empty">
+              <Trans>Connect GitHub or Linear to create and link issues from feedback and ideas.</Trans>
+            </SettingsEmpty>
+          )
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-6">
             {items.map((i) => (
-              <IntegrationCard key={i.id} i={i} onSecret={setReveal} />
+              <SaveBarProvider key={i.id} what={i.name}>
+                <IntegrationCard i={i} onSecret={setReveal} />
+              </SaveBarProvider>
             ))}
           </div>
         )}
@@ -447,6 +417,6 @@ export function IssueTrackersPage() {
         description={<Trans>Paste it into the webhook's settings at the tracker now. It is not shown again.</Trans>}
         onClose={() => setReveal(null)}
       />
-    </>
+    </SettingsPage>
   )
 }

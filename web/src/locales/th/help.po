@@ -139,10 +139,6 @@ msgstr "พร็อพเพอร์ตี้การวิเคราะห
 msgid "Another help center already uses this address, now or before."
 msgstr "ศูนย์ช่วยเหลืออื่นใช้ที่อยู่นี้อยู่หรือเคยใช้"
 
-#: src/features/help/pages.tsx
-msgid "Answer common questions once, in writing. Each product gets its own help center with articles, collections and a report of what people search for. Pages are hosted by Yuva, so there is nothing to install on your site."
-msgstr "ตอบคำถามที่พบบ่อยเพียงครั้งเดียวเป็นลายลักษณ์อักษร ผลิตภัณฑ์แต่ละรายการมีศูนย์ช่วยเหลือของตัวเอง พร้อมบทความ คอลเลกชัน และรายงานสิ่งที่ผู้คนค้นหา หน้าต่าง ๆ โฮสต์โดย Yuva จึงไม่ต้องติดตั้งอะไรบนเว็บไซต์ของคุณ"
-
 #: src/features/help/ReportTab.tsx
 msgid "Article"
 msgstr "บทความ"
@@ -164,6 +160,7 @@ msgid "Article views"
 msgstr "จำนวนการดูบทความ"
 
 #: src/features/help/ArticleEditor.tsx
+#: src/features/help/pages.tsx
 msgid "Articles"
 msgstr "บทความ"
 
@@ -277,6 +274,10 @@ msgstr "บล็อกโค้ด"
 #: src/features/help/ArticlesTab.tsx
 #: src/features/help/pages.tsx
 msgid "Collection"
+msgstr "คอลเลกชัน"
+
+#: src/features/help/pages.tsx
+msgid "Collections"
 msgstr "คอลเลกชัน"
 
 #: src/features/help/SettingsTab.tsx
@@ -453,6 +454,7 @@ msgstr "จัดกลุ่มบทความให้ผู้เข้า
 msgid "Heading"
 msgstr "หัวเรื่อง"
 
+#: src/features/help/pages.tsx
 #: src/features/help/SettingsTab.tsx
 msgid "Help center"
 msgstr "ศูนย์ช่วยเหลือ"
@@ -624,10 +626,6 @@ msgstr "บทความใหม่"
 msgid "New collection"
 msgstr "คอลเลกชันใหม่"
 
-#: src/features/help/pages.tsx
-msgid "New help center for {product}"
-msgstr "ศูนย์ช่วยเหลือใหม่สำหรับ {product}"
-
 #: src/features/help/ReportTab.tsx
 msgid "No article got a “no” in this period."
 msgstr "ไม่มีบทความใดได้รับ “ไม่” ในช่วงนี้"
@@ -662,10 +660,9 @@ msgstr "ไม่มีฉบับร่าง"
 msgid "No earlier versions yet."
 msgstr "ยังไม่มีเวอร์ชันก่อนหน้า"
 
-#. placeholder {0}: target.inbox.name
 #: src/features/help/pages.tsx
-msgid "No help center for {0} yet"
-msgstr "ยังไม่มีศูนย์ช่วยเหลือสำหรับ {0}"
+msgid "No help center yet"
+msgstr "ยังไม่มีศูนย์ช่วยเหลือ"
 
 #: src/features/help/pages.tsx
 msgid "No help center yet. Owners and admins create it."
@@ -891,6 +888,10 @@ msgid "Search articles…"
 msgstr "ค้นหาบทความ…"
 
 #: src/features/help/pages.tsx
+msgid "Search gaps"
+msgstr "ช่องว่างในการค้นหา"
+
+#: src/features/help/pages.tsx
 msgid "Search titles"
 msgstr "ค้นหาในชื่อ"
 
@@ -906,10 +907,6 @@ msgstr "การค้นหา"
 msgid "Searches with no result"
 msgstr "การค้นหาที่ไม่มีผลลัพธ์"
 
-#: src/features/help/ArticlesTab.tsx
-msgid "Select all"
-msgstr "เลือกทั้งหมด"
-
 #: src/features/help/ReportTab.tsx
 msgid "Sent"
 msgstr "ส่งแล้ว"
@@ -918,6 +915,7 @@ msgstr "ส่งแล้ว"
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 msgstr "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
 
+#: src/features/help/pages.tsx
 #: src/features/help/text.tsx
 msgid "Settings"
 msgstr "การตั้งค่า"

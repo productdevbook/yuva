@@ -9,12 +9,10 @@ import { EachBulkBar } from "@/components/common/EachBulk"
 import { ListRow, type RowCheck } from "@/components/common/ListRow"
 import { ListSkeleton } from "@/components/common/ListSkeleton"
 import { MoreMenu } from "@/components/common/MoreMenu"
-import { SelectAllRow } from "@/components/common/SelectAllRow"
-import { INCIDENT_KEYS, SHORTCUTS } from "@/components/common/ShortcutSheet"
+import { INCIDENT_KEYS, SHORTCUTS } from "@/components/common/shortcuts"
 import { formatDuration, formatShort } from "@/components/common/text"
-import { FilterButton, FilterField, type ActiveFilter } from "@/components/shell/FilterChips"
+import { PlaceFrame } from "@/components/shell/PlaceFrame"
 import { Button } from "@/components/ui/button"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ActivityIcon, Trash2Icon, WrenchIcon } from "lucide-react"
 import { useClosedGroups } from "@/features/broadcasts/BroadcastsFrame"
@@ -24,7 +22,7 @@ import { IncidentForm } from "@/features/status/IncidentForm"
 import { Pill } from "@/components/common/ToneChip"
 import { incidentLink, useStatusEach } from "@/features/status/queries"
 import { useScopeIncidents, useStatusScope } from "@/features/status/scope"
-import { StatusDetail, StatusShell, useScopedLink } from "@/features/status/StatusFrame"
+import { StatusDetail, useStatusParts } from "@/features/status/StatusFrame"
 import { isClosed, useStatusText } from "@/features/status/text"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
@@ -117,15 +115,14 @@ export function IncidentsPage() {
   const { incidentId = "" } = useParams()
   const [params] = useSearchParams()
   const { canManage } = useSession()
-  const link = useScopedLink()
   const { items: pages, pages: pagesQuery, inboxOf } = useStatusScope()
   const incidents = useScopeIncidents(pages)
+  const parts = useStatusParts("incidents")
   const meta = useMeta()
   const [creating, setCreating] = useState<{ kind: StatusIncidentKind } | null>(
     params.get("new") === "1" ? { kind: "incident" } : null
   )
   const [kept, setKept] = useState<{ id: string; view: View } | null>(null)
-  const [filterOpen, setFilterOpen] = useState(false)
   const [closed, toggleGroup] = useClosedGroups()
   const byPage = new Map(pages.map((p) => [p.id, p]))
   const all = incidents.data.filter((i) => byPage.has(i.page_id))
@@ -159,13 +156,7 @@ export function IncidentsPage() {
   const listRef = useRef<HTMLDivElement>(null)
   const loading = pagesQuery.isPending || (pages.length > 0 && incidents.isPending)
   const canCreate = pages.length > 0
-  const to = (v: View | "") => {
-    const base = link("/incidents")
-    const next = new URLSearchParams(base.search)
-    if (v) next.set("view", v)
-    const search = next.toString()
-    return { pathname: base.pathname, search: search ? `?${search}` : "" }
-  }
+  const to = (v: View | "") => (v ? `/incidents?view=${v}` : "/incidents")
   const openRow = (id: string) => {
     const i = rows.find((x) => x.id === id)
     if (i) navigate(incidentLink(i.page_id, i.id, view || undefined))
@@ -254,49 +245,28 @@ export function IncidentsPage() {
     )
   }
 
-  const chips: ActiveFilter[] = view
-    ? [{ key: "view", label: t`Show`, value: viewNames[view], onRemove: () => navigate(to("")) }]
-    : []
   return (
-    <StatusShell
-      view="incidents"
-      testId="status-incidents"
-      scrollRef={listRef}
-      chips={chips}
-      filter={
-        pages.length > 0 && (
-          <FilterButton
-            look="icon"
-            panel="form"
-            open={filterOpen}
-            onOpenChange={setFilterOpen}
-            active={chips.length}
-            shortcut="F"
-          >
-            <div className="flex flex-col gap-2.5" data-testid="incidents-filters">
-              <FilterField label={<Trans>Show</Trans>}>
-                {(id) => (
-                  <NativeSelect
-                    id={id}
-                    size="sm"
-                    value={view}
-                    onChange={(e) => navigate(to(e.target.value as View | ""), { replace: true })}
-                    className="w-36"
-                    data-testid="incidents-view"
-                  >
-                    <NativeSelectOption value="">{t`Everything`}</NativeSelectOption>
-                    {VIEWS.map((v) => (
-                      <NativeSelectOption key={v} value={v}>
-                        {viewNames[v]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                )}
-              </FilterField>
-            </div>
-          </FilterButton>
-        )
+    <PlaceFrame
+      title={t`Incidents`}
+      parts={parts}
+      states={
+        pages.length > 0
+          ? {
+              label: t`Incidents`,
+              current: view,
+              items: (["", ...VIEWS] as const).map((v) => ({
+                key: v,
+                label: v ? viewNames[v] : t`Everything`,
+                to: to(v),
+                count: v ? all.filter((i) => groupOf(i) === v).length : all.length,
+                testId: `incidents-view-${v || "all"}`,
+              })),
+            }
+          : undefined
       }
+      scrollRef={listRef}
+      testId="status-incidents"
+      headTestId="incidents-head"
       actions={
         canCreate && (
           <MoreMenu
@@ -349,7 +319,7 @@ export function IncidentsPage() {
           text={<Trans>Incidents live on a status page. Create one first.</Trans>}
           action={
             canManage && (
-              <Button variant="line" size="bar" render={<Link to={link("/status")} />}>
+              <Button variant="line" size="bar" render={<Link to="/status" />}>
                 <Trans>Status pages</Trans>
               </Button>
             )
@@ -373,11 +343,6 @@ export function IncidentsPage() {
         />
       ) : (
         <>
-          {drafts.length > 0 && (
-            <SelectAllRow selection={selection} total={drafts.length} label={t`Select all drafts`}>
-              <Trans>Select all drafts</Trans>
-            </SelectAllRow>
-          )}
           <ul className="m-0 flex list-none flex-col p-0" aria-label={t`Incidents`} data-testid="status-incident-list">
             {groups.map((g) => (
               <li key={g.key} className="flex flex-col" data-testid="list-group">
@@ -445,6 +410,6 @@ export function IncidentsPage() {
           ]}
         />
       )}
-    </StatusShell>
+    </PlaceFrame>
   )
 }

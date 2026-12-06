@@ -198,7 +198,7 @@ export function WizardFrame({
           testId="setup-header"
         />
       </div>
-      <main ref={main} className="pb-page flex min-w-0 flex-1 justify-center px-4 pt-8 sm:px-8 lg:pt-12">
+      <main ref={main} className="pb-page-end flex min-w-0 flex-1 justify-center px-4 pt-8 sm:px-8 lg:pt-12">
         <div className="w-full max-w-form">
           {steps && current && (
             <Stepper

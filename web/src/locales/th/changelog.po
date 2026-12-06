@@ -469,10 +469,6 @@ msgstr "ค้นหารายการ"
 msgid "Search entries…"
 msgstr "ค้นหารายการ…"
 
-#: src/features/changelog/EntriesTab.tsx
-msgid "Select all"
-msgstr "เลือกทั้งหมด"
-
 #: src/features/changelog/MailDialog.tsx
 msgid "Send through"
 msgstr "ส่งผ่าน"
@@ -534,10 +530,6 @@ msgstr "ผู้สมัครรับ: {subscribed}"
 #: src/features/changelog/CreateChangelogDialog.tsx
 msgid "Tell the customers of {inboxName} what is new, improved and fixed. It stays unpublished until you publish it."
 msgstr "บอกลูกค้าของ {inboxName} ว่ามีอะไรใหม่ ปรับปรุง และแก้ไข จะยังไม่เผยแพร่จนกว่าคุณจะเผยแพร่"
-
-#: src/features/changelog/pages.tsx
-msgid "Tell your customers what is new, improved and fixed, on a public page, in the chat widget and by mail."
-msgstr "บอกลูกค้าของคุณว่ามีอะไรใหม่ ปรับปรุง และแก้ไข บนหน้าสาธารณะ ในวิดเจ็ตแชต และทางอีเมล"
 
 #: src/features/changelog/EntryEditor.tsx
 msgid "Text"

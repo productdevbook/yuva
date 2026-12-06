@@ -5,7 +5,8 @@ import { useEffect, useState } from "react"
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router"
 
 import { CheckItem, CheckList, ErrorLine, Notice } from "@/components/common"
-import { API_KEY_SCOPES, OPT_IN_SCOPES, useEnumText } from "@/components/common/text"
+import { API_KEY_SCOPES, OPT_IN_SCOPES, useApiText } from "@/components/common/apiText"
+import { useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { AuthHeading, AuthLayout } from "@/features/auth/AuthLayout"
 import { CreateWorkspace } from "@/features/auth/CreateWorkspace"
@@ -57,6 +58,7 @@ function Fact({ label, children, testId }: { label: React.ReactNode; children: R
 
 function Consent({ req, email }: { req: OAuthRequest; email: string }) {
   const text = useEnumText()
+  const apiText = useApiText()
   const signOut = useSignOut()
   const navigate = useNavigate()
   const location = useLocation()
@@ -233,7 +235,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
                   }
                   testId="consent-scope"
                 >
-                  <span className="text-body">{text.scope[s]}</span>
+                  <span className="text-body">{apiText.scope[s]}</span>
                   <code className="font-mono text-caption text-faint">{s}</code>
                 </CheckItem>
               ))}

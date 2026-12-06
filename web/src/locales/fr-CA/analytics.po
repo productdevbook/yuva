@@ -318,7 +318,6 @@ msgid "All goals"
 msgstr "Tous les objectifs"
 
 #: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
 msgid "All sites and apps"
 msgstr "Tous les sites et apps"
 
@@ -329,11 +328,6 @@ msgstr "Un propriétaire ou admin peut en lier une dans les paramètres de la pr
 #: src/features/analytics/Retention.tsx
 msgid "An owner or admin can turn on the persistent id in the consent features."
 msgstr "Un propriétaire ou admin peut activer l’identifiant persistant dans les fonctions de consentement."
-
-#: src/features/analytics/AnalyticsFrame.tsx
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Analytics"
-msgstr "Analytique"
 
 #: src/features/analytics/NewProperty.tsx
 msgid "Analytics steps"
@@ -1870,10 +1864,6 @@ msgstr "Les pages qui correspondent à un motif sont comptées sous un seul chem
 msgid "Pages viewed."
 msgstr "Pages consultées."
 
-#: src/features/analytics/AnalyticsRoutes.tsx
-msgid "Pages, sources, places and devices, without cookies, without storing IP addresses and without a consent banner where the law allows it."
-msgstr "Pages, sources, lieux et appareils, sans cookies, sans stocker d’adresses IP et sans bannière de consentement là où la loi le permet."
-
 #: src/features/analytics/text.ts
 msgid "Pageviews"
 msgstr "Pages vues"
@@ -2754,6 +2744,7 @@ msgstr "Les vues sont montées à {now} en deux heures, contre {usual} habituell
 msgid "Visit duration"
 msgstr "Durée de la visite"
 
+#: src/features/analytics/AnalyticsRoutes.tsx
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 #: src/features/analytics/text.ts

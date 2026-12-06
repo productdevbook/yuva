@@ -13,11 +13,11 @@ import { FINISHED, isActive, useBroadcasts } from "@/features/broadcasts/broadca
 import { senderState, StateBadge } from "@/features/broadcasts/BroadcastParts"
 import { useInboxChannels, useLists } from "@/features/broadcasts/queries"
 import { useDesigns } from "@/features/designs/queries"
-import { useInboxFilter } from "@/features/inbox/inboxFilter"
-import { channelLink, useDeliverability } from "@/features/settings/channels/email/deliverability"
+import { useProductInbox } from "@/lib/products"
+import { channelLink } from "@/features/settings/channels/email/deliverability"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsPhone } from "@/hooks/use-media-query"
-import type { Broadcast, DeliverabilityCheck } from "@/lib/api"
+import type { Broadcast } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -84,7 +84,7 @@ const sized = (q: Paged) =>
 
 export function useBroadcastCounts(): Record<BroadcastsPlace, number | undefined> {
   const { canManage } = useSession()
-  const [inboxId] = useInboxFilter()
+  const inboxId = useProductInbox()
   const once = useBroadcasts(inboxId, undefined, "once")
   const triggered = useBroadcasts(inboxId, undefined, "triggered")
   const lists = useLists(inboxId, false)
@@ -105,22 +105,12 @@ export function useBroadcastCounts(): Record<BroadcastsPlace, number | undefined
   }
 }
 
-export function SenderLine({ inboxId, channelId }: { inboxId?: string; channelId?: string }) {
-  const channels = useInboxChannels(inboxId ?? "").data
-  const channel =
-    channels?.find((c) => c.id === channelId) ?? channels?.find((c) => c.kind === "email" && senderState(c) === "ready")
-  const check = useDeliverability(channel?.email?.smtp ? channel.id : undefined).data
-  if (!inboxId || !channel?.email) return null
+export function SenderLine({ inboxId }: { inboxId: string }) {
+  const channel = useInboxChannels(inboxId).data?.find((c) => c.kind === "email" && senderState(c) === "ready")
+  if (!channel?.email) return null
   const address = channel.email.from_address || channel.email.address
-  const ok = !!check && senderOk(check)
   return (
-    <Notice
-      size="sm"
-      icon={MailIcon}
-      tone={check && !ok ? "warning" : "info"}
-      className="mx-4 mt-3 phone:mx-3"
-      data-testid="broadcasts-sender"
-    >
+    <Notice size="sm" icon={MailIcon} tone="info" className="mx-4 mt-3 phone:mx-3" data-testid="broadcasts-sender">
       <p className="m-0 flex min-w-0 flex-wrap items-center gap-x-1.5">
         <Trans>
           Sending from{" "}
@@ -129,26 +119,16 @@ export function SenderLine({ inboxId, channelId }: { inboxId?: string; channelId
           </span>
         </Trans>
         <span aria-hidden>·</span>
-        {check === undefined ? null : ok ? (
-          <span>
-            <Trans>SPF, DKIM and DMARC pass</Trans>
-          </span>
-        ) : (
-          <Link
-            to={channelLink(inboxId, channel.id, "deliverability")}
-            className="text-warn underline-offset-4 hover:underline"
-            data-testid="broadcasts-sender-check"
-          >
-            {check ? <Trans>SPF, DKIM or DMARC needs a look</Trans> : <Trans>Check SPF, DKIM and DMARC</Trans>}
-          </Link>
-        )}
+        <Link
+          to={channelLink(inboxId, channel.id, "deliverability")}
+          className="underline-offset-4 hover:underline"
+          data-testid="broadcasts-sender-check"
+        >
+          <Trans>Deliverability</Trans>
+        </Link>
       </p>
     </Notice>
   )
-}
-
-function senderOk(c: DeliverabilityCheck) {
-  return c.state === "received" && c.spf.status === "pass" && c.dkim.status === "pass" && c.dmarc.status === "pass"
 }
 
 const PANEL_KEY = "broadcast-panel"

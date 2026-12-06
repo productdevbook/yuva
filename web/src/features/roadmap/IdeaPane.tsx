@@ -3,7 +3,7 @@ import { ArrowRightIcon, ExternalLinkIcon, GlobeIcon } from "lucide-react"
 import { useState } from "react"
 import { useLocation } from "react-router"
 
-import { ROADMAP_KEYS, keyLabel } from "@/components/common/ShortcutSheet"
+import { ROADMAP_KEYS, keyLabel } from "@/components/common/shortcuts"
 import { formatDateTime, IDEA_STAGES, useEnumText } from "@/components/common/text"
 import { Button } from "@/components/ui/button"
 import { ListSkeleton } from "@/components/common/ListSkeleton"

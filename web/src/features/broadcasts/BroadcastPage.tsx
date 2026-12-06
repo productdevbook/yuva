@@ -5,13 +5,12 @@ import { useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 
 import { ErrorLine, Notice, useConfirm } from "@/components/common"
-import { BROADCAST_KEYS } from "@/components/common/ShortcutSheet"
+import { BROADCAST_KEYS } from "@/components/common/shortcuts"
 import { formatDateTime, formatDuration, useEnumText } from "@/components/common/text"
 import { ViewTabs } from "@/components/shell/ViewTabs"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
-  broadcastLink,
   FINISHED,
   isActive,
   useBroadcast,
@@ -19,6 +18,7 @@ import {
   useDeleteBroadcast,
   type BroadcastAction,
 } from "@/features/broadcasts/broadcastQueries"
+import { broadcastLink } from "@/features/broadcasts/link"
 import {
   keyHint,
   progressOf,

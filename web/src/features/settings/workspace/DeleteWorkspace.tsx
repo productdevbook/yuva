@@ -4,11 +4,10 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorLine, TypeToConfirmDialog } from "@/components/common"
+import { SettingsGroup, SettingsRow } from "@/components/common/SettingsGroup"
 import { Button } from "@/components/ui/button"
-import { Sec, secCard } from "@/features/settings/workspace/parts"
 import { api, setWorkspace, unwrap } from "@/lib/api"
 import { meKey, useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 
 export function DeleteWorkspace() {
   const qc = useQueryClient()
@@ -28,46 +27,43 @@ export function DeleteWorkspace() {
   })
   return (
     <>
-      <Sec
+      <SettingsGroup
         id="w-danger"
+        flush
         tone="danger"
         title={<Trans>Danger zone</Trans>}
         description={<Trans>These cannot be undone</Trans>}
+        className="scroll-mt-4"
       >
-        <div className={cn(secCard, "border-bad/30")}>
-          <div className="flex items-center gap-4 p-5 @max-detail:flex-col @max-detail:items-start @max-detail:p-4">
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <b className="font-semibold">
-                <Trans>Delete workspace</Trans>
-              </b>
-              <span className="text-body text-muted-foreground">
-                <Trans>
-                  Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API
-                  keys for everyone. Members keep their accounts.
-                </Trans>
-              </span>
+        <SettingsRow
+          title={<Trans>Delete workspace</Trans>}
+          description={
+            <Trans>
+              Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys
+              for everyone. Members keep their accounts.
+            </Trans>
+          }
+        >
+          {membership.role === "owner" ? (
+            <Button
+              size="bar"
+              type="button"
+              variant="line-bad"
+              onClick={() => {
+                remove.reset()
+                setOpen(true)
+              }}
+              data-testid="delete-workspace"
+            >
+              <Trans>Delete workspace…</Trans>
+            </Button>
+          ) : (
+            <span className="text-caption text-muted-foreground">
+              <Trans>Only owners can delete the workspace.</Trans>
             </span>
-            {membership.role === "owner" ? (
-              <Button
-                size="sm"
-                type="button"
-                variant="line-bad"
-                onClick={() => {
-                  remove.reset()
-                  setOpen(true)
-                }}
-                data-testid="delete-workspace"
-              >
-                <Trans>Delete workspace…</Trans>
-              </Button>
-            ) : (
-              <p className="text-caption text-faint">
-                <Trans>Only owners can delete the workspace.</Trans>
-              </p>
-            )}
-          </div>
-        </div>
-      </Sec>
+          )}
+        </SettingsRow>
+      </SettingsGroup>
       <TypeToConfirmDialog
         open={open}
         onOpenChange={setOpen}
