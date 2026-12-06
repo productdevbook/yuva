@@ -6,7 +6,7 @@ export type Part = "earlier" | "fields" | "sla"
 
 const KEY = "conversation-details"
 const PANEL = 288
-const LETTER = 640
+const LETTER = 600
 const LETTER_MARGINS = 74
 
 function remembered() {
@@ -52,7 +52,7 @@ function useFits(width: number) {
 }
 
 export function usePanel(letters: boolean) {
-  const wide = useMediaQuery("(min-width: 1280px)")
+  const wide = useMediaQuery("(min-width: 1024px)")
   const [box, fits] = useFits(PANEL + LETTER + LETTER_MARGINS)
   const inline = wide && (!letters || fits)
   const [beside, setBeside] = useState(remembered)
