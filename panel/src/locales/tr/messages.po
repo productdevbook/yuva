@@ -646,7 +646,7 @@ msgstr "{name} sohbetten ayrıldı · {time} · yanıtlar geri dönmesini bekler
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} loses access at once. Their assigned conversations become unassigned and stay in the inbox."
-msgstr "{name} erişimi hemen kaybeder. Kendisine atanmış görüşmelerin ataması kalkar, görüşmeler gelen kutusunda kalır."
+msgstr "{name} erişimi hemen kaybeder. Kendisine atanmış konuşmalarin ataması kalkar, konuşmalar gelen kutusunda kalır."
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to another member. You do not read them either way."
@@ -1921,7 +1921,6 @@ msgstr "Adres doğrulandı"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/products/LockedMailbox.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Addresses"
 msgstr "Adresler"
@@ -2750,7 +2749,7 @@ msgstr "{assignee} kişisine otomatik olarak atandı"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Assigned conversations"
-msgstr "Atanmış görüşmeler"
+msgstr "Atanmış konuşmalar"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/migrations/PreviewThread.tsx
@@ -6655,7 +6654,7 @@ msgstr "Çalışma saatleri"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "How conversations given to the team without a member are handed out."
-msgstr "Üye belirtilmeden ekibe verilen görüşmelerin nasıl dağıtılacağı."
+msgstr "Üye belirtilmeden ekibe verilen konuşmalarin nasıl dağıtılacağı."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How did they agree?"
@@ -9667,9 +9666,7 @@ msgstr "Henüz kimse yok. Size yazanlar burada görünür."
 #: src/features/reports/GroupTable.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/TeamPage.tsx
 msgid "None"
 msgstr "Yok"
 
@@ -10469,7 +10466,7 @@ msgstr "Bu yanıtı alacak açık konuşmalar: {open}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Open conversations this member is assigned to."
-msgstr "Bu üyeye atanmış açık görüşmeler."
+msgstr "Bu üyeye atanmış açık konuşmalar."
 
 #: src/features/docs/Pages.tsx
 msgid "Open discussions"
@@ -15588,7 +15585,7 @@ msgstr "Monitör yeniden normal yanıt alıyor. Emin olduğunuzda sorunun bitti�
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The most open conversations a member gets from this pool, from 1 to 500."
-msgstr "Bir üyenin bu havuzdan alabileceği en çok açık görüşme sayısı, 1 ile 500 arasında."
+msgstr "Bir üyenin bu havuzdan alabileceği en çok açık konuşma sayısı, 1 ile 500 arasında."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The name is unique in the workspace."
@@ -15950,7 +15947,7 @@ msgstr "Ekibin üyeleri bu gelen kutularına erişir."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
-msgstr "Ekibin üyeleri bu gelen kutularının görüşmelerini görür. Ekleme ve çıkarma hemen geçerli olur."
+msgstr "Ekibin üyeleri bu gelen kutularının konuşmalarini görür. Ekleme ve çıkarma hemen geçerli olur."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "The tenant is gone from Amazon SES. Broadcasts are blocked until the server sets it up again."
@@ -16200,7 +16197,7 @@ msgstr "Ekibe katılır ve ekibin sahip olduğu gelen kutusu erişimini alırlar
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
-msgstr "Erişimi hemen kaybeder; kendisine atanmış görüşmelerin ataması kalkar."
+msgstr "Erişimi hemen kaybeder; kendisine atanmış konuşmalarin ataması kalkar."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "They signed up on our website and confirmed their address."

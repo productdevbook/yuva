@@ -1921,7 +1921,6 @@ msgstr "Alamat terverifikasi"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/products/LockedMailbox.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Addresses"
 msgstr "Alamat"
@@ -9667,9 +9666,7 @@ msgstr ""
 #: src/features/reports/GroupTable.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/TeamPage.tsx
 msgid "None"
 msgstr "Tidak ada"
 

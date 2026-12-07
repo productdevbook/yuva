@@ -20,7 +20,6 @@ function useAddressState() {
 }
 
 export function MemberAddresses({ member }: { member: Member }) {
-  const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const state = useAddressState()
   const memberId = member.id
@@ -45,18 +44,15 @@ export function MemberAddresses({ member }: { member: Member }) {
       rows
       title={<Trans>Sender addresses</Trans>}
       text={
-        <Trans>
-          Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves.
-        </Trans>
+        list.data?.length === 0 ? (
+          <Trans>{name} has not added an address to send from.</Trans>
+        ) : (
+          <Trans>
+            Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves.
+          </Trans>
+        )
       }
     >
-      {list.data?.length === 0 && (
-        <SettingRow
-          name={<Trans>Addresses</Trans>}
-          description={<Trans>{name} has not added an address to send from.</Trans>}
-          empty={t`None`}
-        />
-      )}
       {(list.data ?? []).map((a) => (
         <SettingRow
           key={a.id}

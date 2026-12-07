@@ -55,7 +55,7 @@ export function SettingRow({
     </span>
   )
   const row = cn(
-    "-mx-3 flex items-center gap-4 rounded-lg px-3 py-3.5 transition-colors duration-700 max-sm:flex-col max-sm:items-stretch max-sm:gap-3",
+    "flex items-center gap-4 rounded-lg py-3 transition-colors duration-700 max-sm:flex-col max-sm:items-stretch max-sm:gap-3",
     flashing && "bg-primary/10 duration-75"
   )
   const label = (
@@ -68,11 +68,13 @@ export function SettingRow({
   )
   if (to)
     return (
-      <Link to={to} className={cn(row, "hover:bg-muted")}>
+      <Link to={to} className={row}>
         {label}
-        <span className="flex min-w-0 shrink-0 items-center gap-2 max-sm:hidden">
+        <span className="flex min-w-0 shrink-0 items-center gap-4 max-sm:hidden">
           {shown}
-          <ChevronRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+          <span className="flex w-32 justify-end">
+            <ChevronRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+          </span>
         </span>
         <span className="flex items-center justify-between gap-2 sm:hidden">
           {shown}
@@ -93,6 +95,7 @@ export function SettingRow({
             onCheckedChange={toggle.onChange}
           />
         )}
+        {!action && <span aria-hidden className="w-32 shrink-0 max-sm:hidden" />}
         {action && (
           <Button
             variant={danger ? "destructive" : "secondary"}

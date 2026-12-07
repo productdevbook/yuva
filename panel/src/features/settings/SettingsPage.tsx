@@ -96,7 +96,7 @@ function Shell({
               </div>
               {nav}
             </header>
-            {children}
+            <div className="flex flex-col gap-8">{children}</div>
           </div>
         </div>
       </div>

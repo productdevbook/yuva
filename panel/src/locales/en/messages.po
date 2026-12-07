@@ -1915,7 +1915,6 @@ msgstr "Address verified"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/products/LockedMailbox.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Addresses"
 msgstr "Addresses"
@@ -9661,9 +9660,7 @@ msgstr "Nobody yet. People appear when they write to you."
 #: src/features/reports/GroupTable.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
-#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/TeamPage.tsx
 msgid "None"
 msgstr "None"
 

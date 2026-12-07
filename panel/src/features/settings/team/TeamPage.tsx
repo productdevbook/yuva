@@ -264,14 +264,17 @@ function TeamDetail({ team }: { team: Team }) {
           />
         )}
       </SettingsPart>
-      <SettingsPart rows title={<Trans>Members</Trans>} text={<Trans>Adding and removing take effect at once.</Trans>}>
-        {who.length === 0 && (
-          <SettingRow
-            name={<Trans>Members</Trans>}
-            description={<Trans>Nobody is in this team yet.</Trans>}
-            empty={t`None`}
-          />
-        )}
+      <SettingsPart
+        rows
+        title={<Trans>Members</Trans>}
+        text={
+          who.length === 0 ? (
+            <Trans>Nobody is in this team yet.</Trans>
+          ) : (
+            <Trans>Adding and removing take effect at once.</Trans>
+          )
+        }
+      >
         {who.map((m) => (
           <SettingRow
             key={m.id}
@@ -301,18 +304,15 @@ function TeamDetail({ team }: { team: Team }) {
         rows
         title={<Trans>Inboxes</Trans>}
         text={
-          <Trans>
-            The team's members see the conversations of these inboxes. Adding and removing take effect at once.
-          </Trans>
+          where.length === 0 ? (
+            <Trans>The team has no inbox yet.</Trans>
+          ) : (
+            <Trans>
+              The team's members see the conversations of these inboxes. Adding and removing take effect at once.
+            </Trans>
+          )
         }
       >
-        {where.length === 0 && (
-          <SettingRow
-            name={<Trans>Inboxes</Trans>}
-            description={<Trans>The team has no inbox yet.</Trans>}
-            empty={t`None`}
-          />
-        )}
         {where.map((i) => (
           <SettingRow
             key={i.id}
