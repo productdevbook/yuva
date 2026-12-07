@@ -10,9 +10,14 @@ setting is shown, changed, saved and refused.
   between them. It never moves between pages: only the content column has a maximum width
   (640px for setting pages, wider for lists), left-aligned next to the menu, never centred with it.
 - **Page bar** under the top tabs, full width, 52px, 1px border below, sticky at the top while the
-  page scrolls: the path on the left (`Settings / Members / Ayşe Demir`, every part but the last a
-  link), the page's one action on the right when it has one. The path replaces the back link in the
-  content.
+  page scrolls. It belongs to the page, as GitHub's bar under a pull request's tabs does:
+  - left: the parent as a link (`Members /`), the page's own name in bold, and the page's state in
+    one or two small badges (a member's role, a team's member and inbox counts, a channel's status);
+  - right: the page's actions, the main one first (`New label` on the labels list, `Assigned
+    conversations` on a member, `Add member` on a team), then a `…` menu with the rare and the
+    dangerous ones (`Remove from workspace…`, `Delete team…`).
+  Every settings page defines what its bar shows; a page with nothing to act on shows only the
+  left side. The path replaces the back link in the content.
 - **Page header** in the content: optional avatar, the name (22px), one line under it (role and
   member since; never live state such as online). A rule under the header.
 - **Sections**: a heading (Profile, Access, …), an optional one-sentence description, then rows.
@@ -38,20 +43,25 @@ A setting is read, not edited, on the page.
   remove item by item, at once, when the API does it item by item; the section text says so.
 - Narrow: the row stacks, name and value above, a full-width button below.
 
-## Edit dialog (`EditDialog`)
+## Editing in place
 
-- Opened by the row's button; shadcn `Dialog`, 440px, at most three fields. On narrow screens a
-  bottom sheet.
-- Title is the task ("Change the title"), one line under it, fields at full width with the label
-  above and help below, a preview where the result is visible elsewhere (a signature line).
-- Mark only optional fields (`Optional`); required ones are unmarked.
-- Footer: two equal buttons, `Cancel` and `Save`. Enter saves, Esc cancels.
-- Validation from the API's limits (lengths, ranges) on blur and on save, never while typing the
-  first time; the error replaces the help text under the field, says how to fix it, and the
-  dialog stays open with what was typed. A server error shows in the dialog the same way.
-- After a save the dialog closes, the row shows the new value and flashes once. No toast.
-- Danger actions use an alert dialog that says what will be lost and, where the API needs a choice
-  (a removed member's personal mailboxes: hand over or delete), asks for it.
+No dialog for editing a setting. The row's button opens the editor in the row itself:
+
+- The row grows: the name stays, under it the field(s) at the content width, help or error under
+  the field, then `Save` (primary) and `Cancel`. Focus goes to the first field; Enter saves (Ctrl+Enter
+  in a text area), Esc cancels. After a save the row closes, shows the new value and flashes once.
+  No toast.
+- A choice (role, assignment method) opens in place as a radio list with the same two buttons.
+- A list's `Add …` row opens in place as a picker (search + checkboxes) with `Add` and `Cancel`.
+- One row open at a time: opening another closes the open one when it has no changes; with
+  changes, the open one stays and gets focus.
+- Validation from the API's limits on blur and on save, never while typing the first time; the
+  error replaces the help text and says how to fix it; what was typed stays. A server error shows
+  in the row the same way.
+- Only destructive actions (remove a member, delete a team, rotate a secret) use an alert dialog,
+  which says what will be lost and asks for any choice the API needs (a removed member's personal
+  mailboxes: hand over or delete).
+- Mark only optional fields (`Optional`).
 
 ## Data
 
@@ -66,18 +76,18 @@ preferences (notifications, signatures) are not shown on someone else's page.
   `Change` (agent, admin, owner; owner only grantable by an owner), Teams with `Change` (team
   membership), Assigned conversations as a link row to the inbox filtered by assignee. Sender
   addresses: the member's addresses; `Approve` only on an address waiting for approval. Danger:
-  `Remove…` from the workspace, alert dialog with the personal mailbox choice; assigned
+  `Remove…` from the workspace (also in the bar's `…` menu), alert dialog with the personal mailbox choice; assigned
   conversations become unassigned.
 - **Team** (`/teams/:teamId` or where the team page lives): General: Name `Edit` (≤64, unique),
   Description `Add`/`Edit` (≤500). Automatic assignment: Method `Change` (off, round robin, fewest
   open), Per-member limit `Edit` (1–500 or empty for no limit). Members and Inboxes as lists with
-  `Remove` and a last `Add …` row opening a checkbox dialog. Danger: delete the team.
+  `Remove` and a last `Add …` row opening a picker in place. Bar: name, member and inbox counts; `Add member`, `…` with `Delete team…`.
 
 ## Code
 
-- New shared pieces in `panel/src/components`: `SettingRow`, `EditDialog`, `PageBar`; settings
+- Shared pieces in `panel/src/components`: `SettingRow` (with its in-place editor), `PageBar`; settings
   shell in `features/settings/SettingsPage.tsx`. `SettingsPart` becomes the section with rules.
 - Stock shadcn parts only; never edit `src/components/ui`.
-- Pages that edit several fields at once with `SaveForm` move to rows + dialogs where each field
-  saves on its own in the API; a form whose fields must be saved together (SMTP account, SSO
-  provider) stays one form inside a dialog.
+- Pages that edit several fields at once with `SaveForm` move to rows edited in place where each
+  field saves on its own in the API; a form whose fields must be saved together (SMTP account, SSO
+  provider) opens in place as one block with one `Save`.
