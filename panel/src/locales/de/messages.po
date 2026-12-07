@@ -442,6 +442,10 @@ msgstr "{imported} importiert · {already} bereits in Yuva · {skipped} überspr
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} importiert · {skipped} übersprungen · {failed} fehlgeschlagen"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "{inboxes, plural, one {# inbox} other {# inboxes}}"
+msgstr "{inboxes, plural, one {# Posteingang} other {# Posteingänge}}"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
 msgstr "{inboxName} hat noch keinen E-Mail-Kanal für {address}. Der Verlauf wird in diesem Kanal gespeichert, damit Antworten nach dem Wechsel von derselben Adresse aus gehen."
@@ -457,6 +461,10 @@ msgstr "Noch {left}, wenn sie fortgesetzt wird"
 #: src/features/broadcasts/Report.tsx
 msgid "{left} skipped"
 msgstr ""
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# Mitglied} other {# Mitglieder}}"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "{met} met, {breached} breached"
@@ -1612,8 +1620,8 @@ msgid "Add a contact point of type Webhook, paste the address above, keep the me
 msgstr "Fügen Sie einen Kontaktpunkt vom Typ Webhook hinzu, fügen Sie die obige Adresse ein, lassen Sie die Methode auf POST und verwenden Sie den Kontaktpunkt in einer Benachrichtigungsrichtlinie. Auslösende Alarme lassen den Monitor ausfallen, aufgelöste stellen ihn wieder her."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Add a description"
-msgstr "Beschreibung hinzufügen"
+#~ msgid "Add a description"
+#~ msgstr "Beschreibung hinzufügen"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
@@ -1759,6 +1767,10 @@ msgstr "Label {labelName} hinzufügen"
 #: src/features/settings/rules/text.ts
 msgid "Add labels"
 msgstr "Labels hinzufügen"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Add member"
+msgstr "Mitglied hinzufügen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add members"
@@ -2783,8 +2795,8 @@ msgid "assignee skipped"
 msgstr "Zuständige:r übersprungen"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Assigning by hand ignores the limit."
-msgstr "Manuelle Zuweisung ignoriert das Limit."
+#~ msgid "Assigning by hand ignores the limit."
+#~ msgstr "Manuelle Zuweisung ignoriert das Limit."
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -2817,8 +2829,12 @@ msgid "At most {n} an hour"
 msgstr "Höchstens {n} pro Stunde"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "At most 100 characters."
-msgstr "Höchstens 100 Zeichen."
+#~ msgid "At most 100 characters."
+#~ msgstr "Höchstens 100 Zeichen."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "At most 100 characters. Leave it empty to remove it."
+msgstr "Höchstens 100 Zeichen. Leer lassen, um sie zu entfernen."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "At most 500 characters."
@@ -3235,7 +3251,7 @@ msgid "Campaigns"
 msgstr "Kampagnen"
 
 #: src/components/ConfirmDialog.tsx
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
@@ -3369,36 +3385,36 @@ msgid "Change that forwarding to the address below, so the mail of {address} rea
 msgstr "Ändern Sie diese Weiterleitung auf die Adresse unten, damit die Mail von {address} bei Yuva statt bei {provider} ankommt."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the assignment method"
-msgstr "Zuweisungsmethode ändern"
+#~ msgid "Change the assignment method"
+#~ msgstr "Zuweisungsmethode ändern"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the description"
-msgstr "Beschreibung ändern"
+#~ msgid "Change the description"
+#~ msgstr "Beschreibung ändern"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the job title"
-msgstr "Berufsbezeichnung ändern"
+#~ msgid "Change the job title"
+#~ msgstr "Berufsbezeichnung ändern"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the limit per member"
-msgstr "Limit pro Mitglied ändern"
+#~ msgid "Change the limit per member"
+#~ msgstr "Limit pro Mitglied ändern"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the name"
-msgstr "Namen ändern"
+#~ msgid "Change the name"
+#~ msgstr "Namen ändern"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the role"
-msgstr "Rolle ändern"
+#~ msgid "Change the role"
+#~ msgstr "Rolle ändern"
 
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the teams"
-msgstr "Teams ändern"
+#~ msgid "Change the teams"
+#~ msgstr "Teams ändern"
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -4383,8 +4399,8 @@ msgid "Create status page"
 msgstr "Statusseite erstellen"
 
 #: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Create team"
-#~ msgstr "Team erstellen"
+msgid "Create team"
+msgstr "Team erstellen"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Create the e-mail channel"
@@ -4778,6 +4794,10 @@ msgstr "Die ausgewählten Abonnements löschen ({n})?"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team"
 msgstr "Team löschen"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Delete the team…"
+msgstr "Team löschen…"
 
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
@@ -5580,7 +5600,6 @@ msgid "Enter a host name or IP address."
 msgstr "Geben Sie einen Hostnamen oder eine IP-Adresse ein."
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Enter a name for the team."
 msgstr "Geben Sie dem Team einen Namen."
 
@@ -7662,8 +7681,12 @@ msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/
 msgstr "Für github.com leer lassen. Sonst die API des Servers, https://host/api/v3."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Leave empty for no limit."
-msgstr "Leer lassen für kein Limit."
+#~ msgid "Leave empty for no limit."
+#~ msgstr "Leer lassen für kein Limit."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Leave empty for no limit. Assigning by hand ignores the limit."
+msgstr "Leer lassen für kein Limit. Manuelle Zuweisung ignoriert das Limit."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Leave empty when the NameID is the e-mail address."
@@ -8611,6 +8634,7 @@ msgid "More"
 msgstr ""
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/PageBar.tsx
 #: src/features/conversation/header/ActionMenu.tsx
 #: src/features/conversation/messages/MessageMenu.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -10196,8 +10220,8 @@ msgid "One mail every {every}"
 msgstr "Eine Mail alle {every}"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "One or two sentences on what this team handles."
-msgstr "Ein bis zwei Sätze dazu, wofür dieses Team zuständig ist."
+#~ msgid "One or two sentences on what this team handles."
+#~ msgstr "Ein bis zwei Sätze dazu, wofür dieses Team zuständig ist."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -10626,7 +10650,7 @@ msgstr "operational stellt wieder her; degraded, partial_outage und major_outage
 msgid "Operator"
 msgstr "Betreiber"
 
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 msgid "Optional"
 msgstr "Optional"
 
@@ -12111,6 +12135,10 @@ msgstr "Endpunkt entfernen"
 msgid "Remove from the workspace"
 msgstr "Aus dem Arbeitsbereich entfernen"
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Remove from the workspace…"
+msgstr "Aus dem Workspace entfernen…"
+
 #: src/features/status/HttpFields.tsx
 msgid "Remove header {name}"
 msgstr ""
@@ -12766,7 +12794,7 @@ msgstr "Zufrieden"
 msgid "Saturday"
 msgstr "Samstag"
 
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 #: src/components/SaveForm.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -12977,6 +13005,7 @@ msgstr "Bildschirm"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/components/InlineEdit.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 msgid "Search"
@@ -13725,12 +13754,10 @@ msgid "Shortcut"
 msgstr "Tastenkürzel"
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Shorten the description to 500 characters or fewer."
 msgstr "Kürzen Sie die Beschreibung auf höchstens 500 Zeichen."
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Shorten the name to 64 characters or fewer."
 msgstr "Kürzen Sie den Namen auf höchstens 64 Zeichen."
 
@@ -14070,8 +14097,8 @@ msgid "Signatures use it as the member's title."
 msgstr "Signaturen verwenden sie als Titel des Mitglieds."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Signatures use it as the member's title. Leave it empty to remove it."
-msgstr "Signaturen verwenden sie als Titel des Mitglieds. Leer lassen, um sie zu entfernen."
+#~ msgid "Signatures use it as the member's title. Leave it empty to remove it."
+#~ msgstr "Signaturen verwenden sie als Titel des Mitglieds. Leer lassen, um sie zu entfernen."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
@@ -14939,8 +14966,8 @@ msgid "Teams"
 msgstr "Teams"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Teams give their members the inboxes they are granted."
-msgstr "Teams geben ihren Mitgliedern die Posteingänge, die ihnen zugewiesen sind."
+#~ msgid "Teams give their members the inboxes they are granted."
+#~ msgstr "Teams geben ihren Mitgliedern die Posteingänge, die ihnen zugewiesen sind."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Teams group members and give them inboxes."
@@ -15808,8 +15835,8 @@ msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "Die Prüfung hat etwas gefunden, das das Senden blockiert. Beheben Sie zuerst die roten Punkte."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "The role decides what this member can see and manage."
-msgstr "Die Rolle bestimmt, was dieses Mitglied sehen und verwalten darf."
+#~ msgid "The role decides what this member can see and manage."
+#~ msgstr "Die Rolle bestimmt, was dieses Mitglied sehen und verwalten darf."
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
@@ -15942,8 +15969,8 @@ msgid "The team has no inbox yet."
 msgstr "Das Team hat noch keinen Posteingang."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "The team's members get access to these inboxes."
-msgstr "Die Mitglieder des Teams erhalten Zugriff auf diese Posteingänge."
+#~ msgid "The team's members get access to these inboxes."
+#~ msgstr "Die Mitglieder des Teams erhalten Zugriff auf diese Posteingänge."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
@@ -16045,6 +16072,10 @@ msgstr "Der Webhook-Endpunkt ist aus oder hier nicht verfügbar"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "The What’s new count shows on the chat button while no messages are unread. The widget’s Home always shows it."
 msgstr "Die Zahl bei „Neuigkeiten“ erscheint am Chat-Button, solange keine Nachrichten ungelesen sind. Die Startseite des Widgets zeigt sie immer."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "The workspace has no teams yet."
+msgstr "Der Workspace hat noch keine Teams."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The workspace may not send broadcasts for now."
@@ -16192,8 +16223,8 @@ msgid "They get no more mail from this list, and it is recorded that the team un
 msgstr "Sie erhalten keine Mail mehr aus dieser Liste, und es wird festgehalten, dass das Team sie abgemeldet hat. Nur sie selbst können sich wieder anmelden, indem sie eine Mail bestätigen."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "They join the team and get the inbox access it has."
-msgstr "Sie treten dem Team bei und erhalten dessen Posteingangszugriff."
+#~ msgid "They join the team and get the inbox access it has."
+#~ msgstr "Sie treten dem Team bei und erhalten dessen Posteingangszugriff."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
@@ -17484,7 +17515,6 @@ msgid "Use your GMX password, or an app password if two-factor sign-in is on."
 msgstr "Verwenden Sie Ihr GMX-Passwort oder ein App-Passwort, wenn die Zwei-Faktor-Anmeldung an ist."
 
 #: src/features/settings/AssignmentFields.tsx
-#: src/features/settings/team/TeamPage.tsx
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "Wird für Unterhaltungen verwendet, die diesem Team ohne Mitglied zugewiesen werden. Nur Teammitglieder kommen infrage."
 

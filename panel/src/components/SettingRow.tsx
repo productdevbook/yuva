@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { Link } from "react-router"
 
 import { Button } from "@/components/ui/button"
+import { RowProvider, useEditing } from "@/components/editing"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 
@@ -33,6 +34,8 @@ export function SettingRow({
   to,
   toggle,
   flash,
+  edit,
+  rowId,
 }: {
   name: React.ReactNode
   description: React.ReactNode
@@ -43,8 +46,14 @@ export function SettingRow({
   to?: string
   toggle?: { checked: boolean; onChange: (on: boolean) => void; disabled?: boolean }
   flash?: unknown
+  edit?: { label: React.ReactNode; render: () => React.ReactNode }
+  rowId?: string
 }) {
-  const nameId = useId()
+  const own = useId()
+  const id = rowId ?? own
+  const nameId = `${own}-name`
+  const editing = useEditing()
+  const open = !!edit && editing.openId === id
   const flashing = useFlash(flash)
   const blank = value === undefined || value === null || value === ""
   const shown = blank ? (
@@ -66,6 +75,13 @@ export function SettingRow({
       <span className="text-sm text-muted-foreground">{description}</span>
     </div>
   )
+  if (edit && open)
+    return (
+      <div id={id} className={cn(row, "flex-col items-stretch")}>
+        {label}
+        <RowProvider value={{ id, close: () => editing.close(id) }}>{edit.render()}</RowProvider>
+      </div>
+    )
   if (to)
     return (
       <Link to={to} className={row}>
@@ -82,8 +98,10 @@ export function SettingRow({
         </span>
       </Link>
     )
+  const opener: RowAction | undefined = edit && { label: edit.label, onClick: () => void editing.request(id) }
+  const act = action ?? opener
   return (
-    <div className={row}>
+    <div id={id} className={row}>
       {label}
       <div className="flex min-w-0 shrink-0 items-center gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3 sm:max-w-[60%]">
         {shown}
@@ -95,16 +113,16 @@ export function SettingRow({
             onCheckedChange={toggle.onChange}
           />
         )}
-        {!action && <span aria-hidden className="w-32 shrink-0 max-sm:hidden" />}
-        {action && (
+        {!act && <span aria-hidden className="w-32 shrink-0 max-sm:hidden" />}
+        {act && (
           <Button
             variant={danger ? "destructive" : "secondary"}
             className="w-32 shrink-0 max-sm:w-full"
             aria-describedby={nameId}
-            disabled={action.disabled}
-            onClick={action.onClick}
+            disabled={act.disabled}
+            onClick={act.onClick}
           >
-            {action.label}
+            {act.label}
           </Button>
         )}
       </div>

@@ -2,14 +2,15 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useParams } from "react-router"
 
-import { EditDialog, EditText } from "@/components/EditDialog"
+import { EditChoice, EditPick, EditText, InlineEdit } from "@/components/InlineEdit"
+import { LinkButton } from "@/components/LinkButton"
+import { Badge } from "@/components/ui/badge"
 import { EmptyPage } from "@/components/EmptyPage"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { SettingRow } from "@/components/SettingRow"
 import { SettingsPart } from "@/components/SettingsPart"
 import { useCounts } from "@/features/inbox/queries"
 import { useInboxLink } from "@/features/inbox/address"
-import { ManyField, PickField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -25,9 +26,7 @@ import { useMembers, useTeams } from "@/lib/workspace"
 
 const TITLE_MAX = 100
 
-type Editing = "title" | "role" | "teams" | "remove" | null
-
-function TitleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
+function TitleEdit({ m }: { m: Member }) {
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const [title, setTitle] = useState(m.title)
@@ -40,31 +39,24 @@ function TitleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
   )
   const tooLong = title.trim().length > TITLE_MAX
   return (
-    <EditDialog
-      title={<Trans>Change the job title</Trans>}
-      description={<Trans>Signatures use it as the member's title. Leave it empty to remove it.</Trans>}
-      invalid={tooLong}
-      errorField="title"
-      onSave={save.mutateAsync}
-      onClose={onClose}
-    >
+    <InlineEdit invalid={tooLong} dirty={title !== m.title} errorField="title" onSave={save.mutateAsync}>
       <EditText
         id="title"
         label={<Trans>Job title</Trans>}
-        hint={<Trans>At most 100 characters.</Trans>}
+        hint={<Trans>At most 100 characters. Leave it empty to remove it.</Trans>}
         problem={tooLong ? t`Shorten the title to 100 characters or fewer.` : undefined}
         optional
-        autoFocus
         value={title}
         onChange={setTitle}
       />
-    </EditDialog>
+    </InlineEdit>
   )
 }
 
-function RoleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
+function RoleEdit({ m }: { m: Member }) {
   const text = useEnumText()
   const hint = useRoleHint()
+  const { t } = useLingui()
   const { workspaceId: ws, isOwner } = useSession()
   const [role, setRole] = useState<Role>(m.role)
   const save = useChange(
@@ -72,25 +64,23 @@ function RoleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
     keys.members(ws)
   )
   return (
-    <EditDialog
-      title={<Trans>Change the role</Trans>}
-      description={<Trans>The role decides what this member can see and manage.</Trans>}
-      onSave={save.mutateAsync}
-      onClose={onClose}
-    >
-      <PickField<Role>
+    <InlineEdit dirty={role !== m.role} onSave={save.mutateAsync}>
+      <EditChoice<Role>
         id="role"
-        label={<Trans>Role</Trans>}
-        hint={hint[role]}
+        label={t`Role`}
         value={role}
-        options={ROLES.filter((r) => isOwner || r !== "owner").map((r) => [r, text.role[r]])}
+        options={ROLES.filter((r) => isOwner || r !== "owner").map((r) => ({
+          value: r,
+          title: text.role[r],
+          hint: hint[r],
+        }))}
         onChange={setRole}
       />
-    </EditDialog>
+    </InlineEdit>
   )
 }
 
-function TeamsDialog({ m, onClose }: { m: Member; onClose: () => void }) {
+function TeamsEdit({ m }: { m: Member }) {
   const { workspaceId: ws } = useSession()
   const teams = useTeams().data ?? []
   const before = teams.filter((x) => x.member_ids.includes(m.id)).map((x) => x.id)
@@ -102,26 +92,22 @@ function TeamsDialog({ m, onClose }: { m: Member; onClose: () => void }) {
     for (const id of before.filter((x) => !chosen.includes(x)))
       await unwrap(api.DELETE("/v1/teams/{teamId}/members/{memberId}", path(id)))
   }, keys.teams(ws))
+  const same = chosen.length === before.length && chosen.every((x) => before.includes(x))
   return (
-    <EditDialog
-      title={<Trans>Change the teams</Trans>}
-      description={<Trans>Teams give their members the inboxes they are granted.</Trans>}
-      onSave={save.mutateAsync}
-      onClose={onClose}
-    >
-      <ManyField
+    <InlineEdit dirty={!same} onSave={save.mutateAsync}>
+      <EditPick
         id="teams"
         label={<Trans>Teams</Trans>}
-        list
         value={chosen}
         options={teams.map((x) => [x.id, x.name])}
+        empty={<Trans>The workspace has no teams yet.</Trans>}
         onChange={setChosen}
       />
-    </EditDialog>
+    </InlineEdit>
   )
 }
 
-function MemberDetail({ m }: { m: Member }) {
+function MemberDetail({ m, onRemove }: { m: Member; onRemove: () => void }) {
   const { t } = useLingui()
   const text = useEnumText()
   const hint = useRoleHint()
@@ -129,8 +115,6 @@ function MemberDetail({ m }: { m: Member }) {
   const inboxLink = useInboxLink()
   const teams = useTeams().data ?? []
   const assigned = useCounts().data?.assignees.find((a) => a.id === m.id)?.count ?? 0
-  const [editing, setEditing] = useState<Editing>(null)
-  const close = () => setEditing(null)
   const you = m.id === membership.member_id
   const name = m.name || m.email
   const ownersOnly = m.role === "owner" && !isOwner
@@ -148,9 +132,9 @@ function MemberDetail({ m }: { m: Member }) {
           value={m.title}
           empty={t`Not set`}
           flash={m.title}
-          action={
+          edit={
             you || canManage
-              ? { label: m.title ? <Trans>Edit</Trans> : <Trans>Add</Trans>, onClick: () => setEditing("title") }
+              ? { label: m.title ? <Trans>Edit</Trans> : <Trans>Add</Trans>, render: () => <TitleEdit m={m} /> }
               : undefined
           }
         />
@@ -169,8 +153,8 @@ function MemberDetail({ m }: { m: Member }) {
           }
           value={text.role[m.role]}
           flash={m.role}
-          action={
-            canManage && !roleLocked ? { label: <Trans>Change</Trans>, onClick: () => setEditing("role") } : undefined
+          edit={
+            canManage && !roleLocked ? { label: <Trans>Change</Trans>, render: () => <RoleEdit m={m} /> } : undefined
           }
         />
         <SettingRow
@@ -179,7 +163,7 @@ function MemberDetail({ m }: { m: Member }) {
           value={memberTeams.join(", ")}
           empty={t`None`}
           flash={memberTeams.join(",")}
-          action={canManage ? { label: <Trans>Change</Trans>, onClick: () => setEditing("teams") } : undefined}
+          edit={canManage ? { label: <Trans>Change</Trans>, render: () => <TeamsEdit m={m} /> } : undefined}
         />
         <SettingRow
           name={<Trans>Assigned conversations</Trans>}
@@ -201,18 +185,10 @@ function MemberDetail({ m }: { m: Member }) {
                   : t`They lose access at once; their assigned conversations become unassigned.`
             }
             danger
-            action={
-              !you && m.role !== "owner"
-                ? { label: <Trans>Remove…</Trans>, onClick: () => setEditing("remove") }
-                : undefined
-            }
+            action={!you && m.role !== "owner" ? { label: <Trans>Remove…</Trans>, onClick: onRemove } : undefined}
           />
         </SettingsPart>
       )}
-      {editing === "title" && <TitleDialog m={m} onClose={close} />}
-      {editing === "role" && <RoleDialog m={m} onClose={close} />}
-      {editing === "teams" && <TeamsDialog m={m} onClose={close} />}
-      {editing === "remove" && <RemoveMember member={m} onClose={close} />}
     </>
   )
 }
@@ -223,6 +199,9 @@ export function MemberPage() {
   const text = useEnumText()
   const members = useMembers()
   const m = members.data?.find((x) => x.id === memberId)
+  const { canManage, membership } = useSession()
+  const inboxLink = useInboxLink()
+  const [removing, setRemoving] = useState(false)
   const name = m && (m.name || m.email)
   const role = m && text.role[m.role]
   const since = m && formatDate(m.created_at, i18n.locale)
@@ -231,6 +210,19 @@ export function MemberPage() {
       part="members"
       back={{ label: <Trans>Members</Trans>, to: "/team" }}
       title={name ?? <Trans>Member</Trans>}
+      badges={m && <Badge variant="secondary">{role}</Badge>}
+      actions={
+        m && (
+          <LinkButton to={inboxLink({ assignee: m.id })} variant="outline">
+            <Trans>Assigned conversations</Trans>
+          </LinkButton>
+        )
+      }
+      menu={
+        m && canManage && m.id !== membership.member_id && m.role !== "owner"
+          ? [{ label: <Trans>Remove from the workspace…</Trans>, danger: true, onSelect: () => setRemoving(true) }]
+          : undefined
+      }
       avatar={name ? <PersonAvatar name={name} size="lg" /> : undefined}
       meta={
         m && (
@@ -243,12 +235,13 @@ export function MemberPage() {
       <Loaded query={members}>
         {() =>
           m ? (
-            <MemberDetail key={m.id} m={m} />
+            <MemberDetail key={m.id} m={m} onRemove={() => setRemoving(true)} />
           ) : (
             <EmptyPage title={<Trans>This member is not in the workspace any more.</Trans>} />
           )
         }
       </Loaded>
+      {removing && m && <RemoveMember member={m} onClose={() => setRemoving(false)} />}
     </SettingsPage>
   )
 }

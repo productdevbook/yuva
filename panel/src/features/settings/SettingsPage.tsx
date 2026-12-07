@@ -4,7 +4,8 @@ import { Link, Navigate, useNavigate } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
 import { Page } from "@/components/Page"
-import { PageBar } from "@/components/PageBar"
+import { EditingProvider } from "@/components/editing"
+import { PageBar, type BarMenuItem } from "@/components/PageBar"
 import { SideNav } from "@/components/SideNav"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -54,8 +55,11 @@ export function SettingsIndex() {
 
 function Shell({
   part,
-  path,
+  parent,
+  name,
+  badges,
   actions,
+  menu,
   avatar,
   heading,
   meta,
@@ -64,8 +68,11 @@ function Shell({
   children,
 }: {
   part: string
-  path: { label: React.ReactNode; to?: string }[]
+  parent?: { label: React.ReactNode; to: string }
+  name: React.ReactNode
+  badges?: React.ReactNode
   actions?: React.ReactNode
+  menu?: BarMenuItem[]
   avatar?: React.ReactNode
   heading: React.ReactNode
   meta?: React.ReactNode
@@ -75,7 +82,7 @@ function Shell({
 }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <PageBar path={path} actions={actions} />
+      <PageBar parent={parent} name={name} badges={badges} actions={actions} menu={menu} />
       <div className="flex flex-1 items-stretch">
         <aside className="w-60 shrink-0 border-e">
           <div className="sticky top-[52px] max-h-[calc(100svh-52px)] overflow-y-auto p-3">
@@ -104,12 +111,14 @@ function Shell({
   )
 }
 
-export function SettingsPage({
+function SettingsBody({
   part,
   back,
   title,
   avatar,
+  badges,
   actions,
+  menu,
   meta,
   nav,
   side,
@@ -120,6 +129,8 @@ export function SettingsPage({
   back?: { label: React.ReactNode; to: string }
   title?: React.ReactNode
   avatar?: React.ReactNode
+  badges?: React.ReactNode
+  menu?: BarMenuItem[]
   actions?: React.ReactNode
   meta?: React.ReactNode
   nav?: React.ReactNode
@@ -153,12 +164,11 @@ export function SettingsPage({
     return (
       <Shell
         part={part}
-        path={[
-          { label: t`Settings`, to: "/settings" },
-          ...(back ? [{ label: back.label, to: back.to }] : []),
-          { label: title ?? name },
-        ]}
+        parent={back ?? { label: t`Settings`, to: "/settings" }}
+        name={title ?? name}
+        badges={badges}
         actions={actions}
+        menu={menu}
         avatar={avatar}
         heading={title ?? name}
         meta={meta}
@@ -189,5 +199,13 @@ export function SettingsPage({
     >
       {body}
     </Page>
+  )
+}
+
+export function SettingsPage(props: React.ComponentProps<typeof SettingsBody>) {
+  return (
+    <EditingProvider>
+      <SettingsBody {...props} />
+    </EditingProvider>
   )
 }

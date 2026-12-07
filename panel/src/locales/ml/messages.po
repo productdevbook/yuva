@@ -442,6 +442,10 @@ msgstr "{imported} ഇറക്കുമതി ചെയ്തു · {already} �
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} ഇറക്കുമതി ചെയ്തു · {skipped} ഒഴിവാക്കി · {failed} പരാജയപ്പെട്ടു"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "{inboxes, plural, one {# inbox} other {# inboxes}}"
+msgstr ""
+
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
 msgstr "{inboxName}-ന് {address}-നുള്ള ഇമെയിൽ ചാനൽ ഇതുവരെ ഇല്ല. ചരിത്രം ആ ചാനലിലാണ് സൂക്ഷിക്കുന്നത്, അതിനാൽ മാറ്റത്തിന് ശേഷമുള്ള മറുപടികൾ അതേ വിലാസത്തിൽ നിന്ന് പോകും."
@@ -456,6 +460,10 @@ msgstr "പുനരാരംഭിക്കുമ്പോൾ {left} ബാക�
 
 #: src/features/broadcasts/Report.tsx
 msgid "{left} skipped"
+msgstr ""
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "{members, plural, one {# member} other {# members}}"
 msgstr ""
 
 #: src/features/reports/SupportOverview.tsx
@@ -1612,8 +1620,8 @@ msgid "Add a contact point of type Webhook, paste the address above, keep the me
 msgstr "Webhook തരത്തിലുള്ള ഒരു കോൺടാക്റ്റ് പോയിന്റ് ചേർക്കുക, മുകളിലെ വിലാസം ഒട്ടിക്കുക, മെത്തേഡ് POST ആയി നിലനിർത്തുക, അറിയിപ്പ് നയത്തിൽ ആ കോൺടാക്റ്റ് പോയിന്റ് ഉപയോഗിക്കുക. സജീവമായ അലേർട്ടുകൾ മോണിറ്ററിനെ പരാജയപ്പെടുത്തും, പരിഹരിച്ചവ അതിനെ വീണ്ടെടുക്കും."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Add a description"
-msgstr ""
+#~ msgid "Add a description"
+#~ msgstr ""
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
@@ -1759,6 +1767,10 @@ msgstr "ലേബൽ {labelName} ചേർക്കുക"
 #: src/features/settings/rules/text.ts
 msgid "Add labels"
 msgstr "ലേബലുകൾ ചേർക്കുക"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Add member"
+msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add members"
@@ -2783,8 +2795,8 @@ msgid "assignee skipped"
 msgstr "ചുമതലക്കാരനെ ഒഴിവാക്കി"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Assigning by hand ignores the limit."
-msgstr ""
+#~ msgid "Assigning by hand ignores the limit."
+#~ msgstr ""
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -2817,7 +2829,11 @@ msgid "At most {n} an hour"
 msgstr "മണിക്കൂറിൽ പരമാവധി {n}"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "At most 100 characters."
+#~ msgid "At most 100 characters."
+#~ msgstr ""
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "At most 100 characters. Leave it empty to remove it."
 msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
@@ -3235,7 +3251,7 @@ msgid "Campaigns"
 msgstr "കാമ്പെയ്‌നുകൾ"
 
 #: src/components/ConfirmDialog.tsx
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
@@ -3369,36 +3385,36 @@ msgid "Change that forwarding to the address below, so the mail of {address} rea
 msgstr "{address}-ന്റെ മെയിൽ {provider}-ന് പകരം Yuva-യിൽ എത്തുന്നതിന് ആ ഫോർവേഡിംഗ് താഴെയുള്ള വിലാസത്തിലേക്ക് മാറ്റുക."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the assignment method"
-msgstr ""
+#~ msgid "Change the assignment method"
+#~ msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the description"
-msgstr ""
+#~ msgid "Change the description"
+#~ msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the job title"
-msgstr ""
+#~ msgid "Change the job title"
+#~ msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the limit per member"
-msgstr ""
+#~ msgid "Change the limit per member"
+#~ msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Change the name"
-msgstr ""
+#~ msgid "Change the name"
+#~ msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the role"
-msgstr ""
+#~ msgid "Change the role"
+#~ msgstr ""
 
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Change the teams"
-msgstr ""
+#~ msgid "Change the teams"
+#~ msgstr ""
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -4383,8 +4399,8 @@ msgid "Create status page"
 msgstr "സ്റ്റാറ്റസ് പേജ് സൃഷ്ടിക്കുക"
 
 #: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Create team"
-#~ msgstr "ടീം സൃഷ്ടിക്കുക"
+msgid "Create team"
+msgstr "ടീം സൃഷ്ടിക്കുക"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Create the e-mail channel"
@@ -4777,6 +4793,10 @@ msgstr "തിരഞ്ഞെടുത്ത സബ്സ്ക്രിപ്�
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team"
+msgstr ""
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Delete the team…"
 msgstr ""
 
 #: src/features/inbox/views/useViewActions.tsx
@@ -5580,7 +5600,6 @@ msgid "Enter a host name or IP address."
 msgstr "ഒരു ഹോസ്റ്റ് പേര് അല്ലെങ്കിൽ IP വിലാസം നൽകുക."
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Enter a name for the team."
 msgstr ""
 
@@ -7662,7 +7681,11 @@ msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/
 msgstr "Leave empty for github.com. Otherwise the server's API, https://host/api/v3."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "Leave empty for no limit."
+#~ msgid "Leave empty for no limit."
+#~ msgstr ""
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Leave empty for no limit. Assigning by hand ignores the limit."
 msgstr ""
 
 #: src/features/settings/workspace/SamlForm.tsx
@@ -8611,6 +8634,7 @@ msgid "More"
 msgstr ""
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/PageBar.tsx
 #: src/features/conversation/header/ActionMenu.tsx
 #: src/features/conversation/messages/MessageMenu.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -10196,8 +10220,8 @@ msgid "One mail every {every}"
 msgstr "ഓരോ {every}-ലും ഒരു മെയിൽ"
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "One or two sentences on what this team handles."
-msgstr ""
+#~ msgid "One or two sentences on what this team handles."
+#~ msgstr ""
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -10626,7 +10650,7 @@ msgstr "operational വീണ്ടെടുക്കുന്നു; degraded, 
 msgid "Operator"
 msgstr "ഓപ്പറേറ്റർ"
 
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 msgid "Optional"
 msgstr ""
 
@@ -12111,6 +12135,10 @@ msgstr "എൻഡ്‌പോയിന്റ് നീക്കം ചെയ്�
 msgid "Remove from the workspace"
 msgstr "വർക്ക്സ്പേസിൽ നിന്ന് നീക്കം ചെയ്യുക"
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Remove from the workspace…"
+msgstr ""
+
 #: src/features/status/HttpFields.tsx
 msgid "Remove header {name}"
 msgstr ""
@@ -12766,7 +12794,7 @@ msgstr "സംതൃപ്തർ"
 msgid "Saturday"
 msgstr "ശനിയാഴ്ച"
 
-#: src/components/EditDialog.tsx
+#: src/components/InlineEdit.tsx
 #: src/components/SaveForm.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -12977,6 +13005,7 @@ msgstr "സ്ക്രീൻ"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/components/InlineEdit.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 msgid "Search"
@@ -13725,12 +13754,10 @@ msgid "Shortcut"
 msgstr "കുറുക്കുവഴി"
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Shorten the description to 500 characters or fewer."
 msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Shorten the name to 64 characters or fewer."
 msgstr ""
 
@@ -14070,8 +14097,8 @@ msgid "Signatures use it as the member's title."
 msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Signatures use it as the member's title. Leave it empty to remove it."
-msgstr ""
+#~ msgid "Signatures use it as the member's title. Leave it empty to remove it."
+#~ msgstr ""
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
@@ -14939,8 +14966,8 @@ msgid "Teams"
 msgstr "ടീമുകൾ"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Teams give their members the inboxes they are granted."
-msgstr ""
+#~ msgid "Teams give their members the inboxes they are granted."
+#~ msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Teams group members and give them inboxes."
@@ -15808,8 +15835,8 @@ msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "അയയ്ക്കുന്നത് തടയുന്ന എന്തോ അവലോകനത്തിൽ കണ്ടെത്തി. ആദ്യം ചുവന്ന ഇനങ്ങൾ ശരിയാക്കുക."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "The role decides what this member can see and manage."
-msgstr ""
+#~ msgid "The role decides what this member can see and manage."
+#~ msgstr ""
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
@@ -15942,8 +15969,8 @@ msgid "The team has no inbox yet."
 msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "The team's members get access to these inboxes."
-msgstr ""
+#~ msgid "The team's members get access to these inboxes."
+#~ msgstr ""
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
@@ -16045,6 +16072,10 @@ msgstr "വെബ്‌ഹുക്ക് എൻഡ്‌പോയിന്റ�
 #: src/features/settings/products/ChatSettings.tsx
 msgid "The What’s new count shows on the chat button while no messages are unread. The widget’s Home always shows it."
 msgstr "വായിക്കാത്ത സന്ദേശങ്ങൾ ഇല്ലാത്തിടത്തോളം ചാറ്റ് ബട്ടണിൽ പുതിയ അപ്‌ഡേറ്റുകളുടെ എണ്ണം കാണും. വിജറ്റിന്റെ ഹോം അത് എപ്പോഴും കാണിക്കുന്നു."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "The workspace has no teams yet."
+msgstr ""
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The workspace may not send broadcasts for now."
@@ -16192,8 +16223,8 @@ msgid "They get no more mail from this list, and it is recorded that the team un
 msgstr "അവർക്ക് ഈ ലിസ്റ്റിൽ നിന്ന് ഇനി മെയിൽ ലഭിക്കില്ല, ടീം അവരെ അൺസബ്സ്ക്രൈബ് ചെയ്തുവെന്ന് രേഖപ്പെടുത്തും. ഒരു മെയിൽ സ്ഥിരീകരിച്ച് അവർക്ക് മാത്രമേ വീണ്ടും സബ്സ്ക്രൈബ് ചെയ്യാൻ കഴിയൂ."
 
 #: src/features/settings/team/TeamPage.tsx
-msgid "They join the team and get the inbox access it has."
-msgstr ""
+#~ msgid "They join the team and get the inbox access it has."
+#~ msgstr ""
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
@@ -17484,7 +17515,6 @@ msgid "Use your GMX password, or an app password if two-factor sign-in is on."
 msgstr "നിങ്ങളുടെ GMX പാസ്‌വേഡ് ഉപയോഗിക്കുക, അല്ലെങ്കിൽ രണ്ട്-ഘടക സൈൻ-ഇൻ ഓണാണെങ്കിൽ ആപ്പ് പാസ്‌വേഡ് ഉപയോഗിക്കുക."
 
 #: src/features/settings/AssignmentFields.tsx
-#: src/features/settings/team/TeamPage.tsx
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "അംഗമില്ലാതെ ഈ ടീമിന് നൽകിയ സംഭാഷണങ്ങൾക്ക് ഉപയോഗിക്കുന്നു. ടീം അംഗങ്ങളെ മാത്രം പരിഗണിക്കുന്നു."
 

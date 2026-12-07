@@ -2,10 +2,11 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
-import { EditArea, EditDialog, EditText } from "@/components/EditDialog"
 import type { Removal } from "@/components/RemoveButton"
 import { SelectList } from "@/components/SelectList"
 import { Button } from "@/components/ui/button"
+import { LinkForm } from "@/features/linking/LinkForm"
+import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -28,44 +29,39 @@ function NewTeamDialog({ onClose }: { onClose: () => void }) {
     keys.teams(ws)
   )
   const value = name.trim()
-  const problem = !value
-    ? t`Enter a name for the team.`
-    : value.length > NAME_MAX
-      ? t`Shorten the name to 64 characters or fewer.`
-      : undefined
   return (
-    <EditDialog
+    <LinkForm
       title={<Trans>New team</Trans>}
       description={<Trans>Members, inboxes and assignment are set on the team's page.</Trans>}
-      invalid={!!problem || description.length > DESCRIPTION_MAX}
-      errorField="name"
-      onSave={() =>
-        save.mutateAsync({ name: value, description: description.trim() }).then((made) => {
-          void navigate(`/team/teams/${made.id}`)
-        })
+      submit={<Trans>Create team</Trans>}
+      busy={save.isPending}
+      ready={!!value && value.length <= NAME_MAX && description.length <= DESCRIPTION_MAX}
+      error={save.error}
+      onSubmit={() =>
+        save.mutate(
+          { name: value, description: description.trim() },
+          { onSuccess: (made) => void navigate(`/team/teams/${made.id}`) }
+        )
       }
       onClose={onClose}
     >
-      <EditText
-        id="name"
+      <TextField
+        id="team-name"
         label={<Trans>Name</Trans>}
-        placeholder={t`Billing`}
-        problem={problem}
         autoFocus
+        maxLength={NAME_MAX}
+        placeholder={t`Billing`}
         value={name}
         onChange={setName}
       />
-      <EditArea
-        id="description"
+      <TextField
+        id="team-description"
         label={<Trans>Description</Trans>}
-        optional
-        problem={
-          description.length > DESCRIPTION_MAX ? t`Shorten the description to 500 characters or fewer.` : undefined
-        }
+        maxLength={DESCRIPTION_MAX}
         value={description}
         onChange={setDescription}
       />
-    </EditDialog>
+    </LinkForm>
   )
 }
 

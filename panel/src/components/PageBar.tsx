@@ -1,39 +1,64 @@
-import { Fragment } from "react"
+import { useLingui } from "@lingui/react/macro"
+import { EllipsisIcon } from "lucide-react"
 import { Link } from "react-router"
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { MenuButton } from "@/components/MenuButton"
+import { Button } from "@/components/ui/button"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 
-export type PathPart = { label: React.ReactNode; to?: string }
+export type BarMenuItem = { label: React.ReactNode; onSelect: () => void; danger?: boolean }
 
-export function PageBar({ path, actions }: { path: PathPart[]; actions?: React.ReactNode }) {
+export function PageBar({
+  parent,
+  name,
+  badges,
+  actions,
+  menu,
+}: {
+  parent?: { label: React.ReactNode; to: string }
+  name: React.ReactNode
+  badges?: React.ReactNode
+  actions?: React.ReactNode
+  menu?: BarMenuItem[]
+}) {
+  const { t } = useLingui()
   return (
     <div className="sticky top-0 z-20 flex h-[52px] shrink-0 items-center gap-4 border-b bg-background px-6">
-      <Breadcrumb className="min-w-0 flex-1">
-        <BreadcrumbList className="flex-nowrap">
-          {path.map((part, n) => (
-            <Fragment key={n}>
-              {n > 0 && <BreadcrumbSeparator>/</BreadcrumbSeparator>}
-              <BreadcrumbItem className="min-w-0">
-                {part.to && n < path.length - 1 ? (
-                  <BreadcrumbLink render={<Link to={part.to} />} className="truncate">
-                    {part.label}
-                  </BreadcrumbLink>
-                ) : (
-                  <BreadcrumbPage className="truncate font-medium">{part.label}</BreadcrumbPage>
-                )}
-              </BreadcrumbItem>
-            </Fragment>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
-      <div className="flex items-center gap-2 empty:hidden">{actions}</div>
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        {parent && (
+          <>
+            <Link to={parent.to} className="shrink-0 text-sm text-muted-foreground hover:text-foreground">
+              {parent.label}
+            </Link>
+            <span aria-hidden className="text-muted-foreground">
+              /
+            </span>
+          </>
+        )}
+        <span className="min-w-0 truncate text-sm font-semibold" dir="auto">
+          {name}
+        </span>
+        {badges && <div className="flex shrink-0 items-center gap-1.5">{badges}</div>}
+      </div>
+      <div className="flex items-center gap-2 empty:hidden">
+        {actions}
+        {!!menu?.length && (
+          <MenuButton
+            align="end"
+            button={
+              <Button variant="outline" size="icon" aria-label={t`More actions`}>
+                <EllipsisIcon />
+              </Button>
+            }
+          >
+            {menu.map((item, n) => (
+              <DropdownMenuItem key={n} variant={item.danger ? "destructive" : "default"} onClick={item.onSelect}>
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+          </MenuButton>
+        )}
+      </div>
     </div>
   )
 }
