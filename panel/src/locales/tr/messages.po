@@ -584,6 +584,10 @@ msgstr "{name} (siz)"
 msgid "{name} can reply"
 msgstr "{name} yanıtlayabilir"
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "{name} changes this in their own account."
+msgstr "{name} bunu kendi hesabından değiştirir."
+
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} connects from its vendor's cloud, so it needs this server at a public https address. The panel is open at {url}, which it probably cannot reach."
 msgstr "{name} kendi sağlayıcısının bulutundan bağlanır; bu yüzden sunucunun herkese açık bir https adresinde olması gerekir. Panel şu an {url} adresinde açık, oraya büyük olasılıkla ulaşamaz."
@@ -599,6 +603,10 @@ msgstr "{name} silindi"
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} docs"
 msgstr "{name} belgeleri"
+
+#: src/features/settings/team/MemberAddresses.tsx
+msgid "{name} has not added an address to send from."
+msgstr "{name} gönderim için bir adres eklemedi."
 
 #: src/features/contact/ContactPage.tsx
 msgid "{name} is blocked. Their mail is refused."
@@ -635,6 +643,10 @@ msgstr "{name} sohbetten ayrıldı · {time} · yanıtlar artık e-postayla {to}
 #: src/features/conversation/messages/fallback.tsx
 msgid "{name} left the chat · {time} · replies wait until they come back"
 msgstr "{name} sohbetten ayrıldı · {time} · yanıtlar geri dönmesini bekler"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "{name} loses access at once. Their assigned conversations become unassigned and stay in the inbox."
+msgstr "{name} erişimi hemen kaybeder. Kendisine atanmış görüşmelerin ataması kalkar, görüşmeler gelen kutusunda kalır."
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to another member. You do not read them either way."
@@ -806,6 +818,10 @@ msgstr "Bugün {replies} yanıt"
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {ve # sayfa daha} other {ve # sayfa daha}}"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "{role} · member since {since}"
+msgstr "{role} · {since} tarihinden beri üye"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{rows} rows, read as {encoding}, separated by {delimiter}."
@@ -1510,6 +1526,7 @@ msgstr "Kabul edilen yanıt"
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Access"
 msgstr "Erişim"
 
@@ -1568,6 +1585,8 @@ msgstr "Etkin"
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Add"
 msgstr "Ekle"
@@ -1591,6 +1610,10 @@ msgstr "Koşul ekle"
 #: src/features/status/MonitorToken.tsx
 msgid "Add a contact point of type Webhook, paste the address above, keep the method POST and use the contact point in a notification policy. Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Webhook türünde bir iletişim noktası ekleyin, yukarıdaki adresi yapıştırın, yöntemi POST olarak bırakın ve iletişim noktasını bir bildirim politikasında kullanın. Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Add a description"
+msgstr "Açıklama ekle"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
@@ -1720,6 +1743,10 @@ msgstr "Başlık ekle"
 msgid "Add image"
 msgstr "Görsel ekle"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Add inboxes"
+msgstr "Gelen kutusu ekle"
+
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
 msgstr "Etiket ekle"
@@ -1732,6 +1759,10 @@ msgstr "{labelName} etiketini ekle"
 #: src/features/settings/rules/text.ts
 msgid "Add labels"
 msgstr "Etiket ekle"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Add members"
+msgstr "Üye ekle"
 
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/StatusPage.tsx
@@ -1838,6 +1869,10 @@ msgstr "Ekip ekledi"
 msgid "Added the domain {domain} for single sign-on"
 msgstr "{domain} alan adı tek oturum açma için eklendi"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Adding and removing take effect at once."
+msgstr "Ekleme ve çıkarma hemen geçerli olur."
+
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
@@ -1848,8 +1883,8 @@ msgid "Address"
 msgstr "Adres"
 
 #: src/features/settings/team/MemberAddresses.tsx
-msgid "Address approved"
-msgstr "Adres onaylandı"
+#~ msgid "Address approved"
+#~ msgstr "Adres onaylandı"
 
 #: src/features/public/writing/SlugField.tsx
 msgid "Address ending"
@@ -1886,17 +1921,22 @@ msgstr "Adres doğrulandı"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/team/MemberAddresses.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Addresses"
 msgstr "Adresler"
 
 #: src/features/settings/team/MemberAddresses.tsx
-msgid "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
-msgstr "{name} kişisinin mail göndermek için eklediği adresler. Onay bekleyenler için bir sahip ya da yönetici gerekir."
+msgid "Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves."
+msgstr "{name} adlı üyenin e-posta göndermek için eklediği adresler. Onay hemen geçerli olur; sahip veya yönetici onaylar."
 
 #: src/features/settings/team/MemberAddresses.tsx
-msgid "Addresses to send from"
-msgstr "Gönderilecek adresler"
+#~ msgid "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
+#~ msgstr "{name} kişisinin mail göndermek için eklediği adresler. Onay bekleyenler için bir sahip ya da yönetici gerekir."
+
+#: src/features/settings/team/MemberAddresses.tsx
+#~ msgid "Addresses to send from"
+#~ msgstr "Gönderilecek adresler"
 
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/lib/enums.ts
@@ -2570,8 +2610,8 @@ msgid "Approve"
 msgstr "Onayla"
 
 #: src/features/settings/team/MemberAddresses.tsx
-msgid "Approve {address}"
-msgstr "{address} adresini onayla"
+#~ msgid "Approve {address}"
+#~ msgstr "{address} adresini onayla"
 
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
@@ -2708,6 +2748,10 @@ msgstr "kendinizi atayın"
 msgid "Assigned automatically to {assignee}"
 msgstr "{assignee} kişisine otomatik olarak atandı"
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Assigned conversations"
+msgstr "Atanmış görüşmeler"
+
 #: src/features/conversation/messages/Events.tsx
 #: src/features/migrations/PreviewThread.tsx
 msgid "Assigned to {assignee}"
@@ -2739,6 +2783,10 @@ msgstr "Atanan kişi"
 msgid "assignee skipped"
 msgstr "atanan kişi atlandı"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Assigning by hand ignores the limit."
+msgstr "Elle atama sınırı yok sayar."
+
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Assistants"
@@ -2768,6 +2816,14 @@ msgstr "En fazla {max} adres"
 #: src/features/broadcasts/pace.ts
 msgid "At most {n} an hour"
 msgstr "Saatte en çok {n}"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "At most 100 characters."
+msgstr "En çok 100 karakter."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "At most 500 characters."
+msgstr "En çok 500 karakter."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -2856,7 +2912,7 @@ msgid "Automatic"
 msgstr "Otomatik"
 
 #: src/features/settings/AssignmentFields.tsx
-#: src/features/settings/team/TeamsPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Otomatik atama"
 
@@ -3180,6 +3236,7 @@ msgid "Campaigns"
 msgstr "Kampanyalar"
 
 #: src/components/ConfirmDialog.tsx
+#: src/components/EditDialog.tsx
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
@@ -3188,6 +3245,7 @@ msgstr "Kampanyalar"
 #: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
+#: src/features/settings/team/RemoveMember.tsx
 msgid "Cancel"
 msgstr "Vazgeç"
 
@@ -3294,6 +3352,11 @@ msgstr "Sertifika"
 msgid "Certificate expires {date}"
 msgstr "Sertifikanın süresi {date} tarihinde doluyor"
 
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
+msgid "Change"
+msgstr "Değiştir"
+
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
 msgstr "Adresi değiştir"
@@ -3306,9 +3369,37 @@ msgstr "Hızı değiştir"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Bu yönlendirmeyi aşağıdaki adrese çevirin; böylece {address} adresine gelen e-postalar {provider} yerine Yuva'ya ulaşır."
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Change the assignment method"
+msgstr "Atama yöntemini değiştir"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Change the description"
+msgstr "Açıklamayı değiştir"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Change the job title"
+msgstr "Unvanı değiştir"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Change the limit per member"
+msgstr "Üye başına sınırı değiştir"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Change the name"
+msgstr "Adı değiştir"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Change the role"
+msgstr "Rolü değiştir"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "{name} durumunu değiştir"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Change the teams"
+msgstr "Ekipleri değiştir"
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -3542,6 +3633,14 @@ msgstr "Ne olacağını seçin"
 msgid "Choose what starts the e-mail and how long after it the mail goes out."
 msgstr "E-postayı neyin başlattığını ve ardından ne kadar sonra gideceğini seçin."
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Choose which inboxes the team can see."
+msgstr "Ekibin hangi gelen kutularını göreceğini seçin."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Choose who joins this team."
+msgstr "Bu ekibe kimlerin katılacağını seçin."
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/conversation/details/Person.tsx
@@ -3662,8 +3761,8 @@ msgid "Closed conversations"
 msgstr "Kapatılan konuşmalar"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Closed today"
-msgstr "Bugün kapatılan"
+#~ msgid "Closed today"
+#~ msgstr "Bugün kapatılan"
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "Closes"
@@ -4285,8 +4384,8 @@ msgid "Create status page"
 msgstr "Durum sayfası oluştur"
 
 #: src/features/settings/team/TeamsPage.tsx
-msgid "Create team"
-msgstr "Ekip oluştur"
+#~ msgid "Create team"
+#~ msgstr "Ekip oluştur"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Create the e-mail channel"
@@ -4431,6 +4530,8 @@ msgid "Daily limit reached · continues at {limit} {city} time"
 msgstr "Günlük sınıra ulaşıldı · {city} saatiyle {limit} itibarıyla devam eder"
 
 #: src/features/settings/products/DeveloperTab.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Danger zone"
 msgstr "Tehlikeli bölge"
 
@@ -4542,6 +4643,7 @@ msgstr "Vekiller"
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -4554,7 +4656,9 @@ msgid "Delete “{name}”?"
 msgstr "“{name}” silinsin mi?"
 
 #. placeholder {0}: list.name
+#. placeholder {0}: team.name
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Delete {0}?"
 msgstr "{0} silinsin mi?"
 
@@ -4672,6 +4776,10 @@ msgstr "Seçilen kişiler silinsin mi ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Seçili abonelikler silinsin mi ({n})?"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Delete the team"
+msgstr "Ekibi sil"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "{name} görünümü silinsin mi?"
@@ -4729,6 +4837,10 @@ msgstr "Hesabınızı silin"
 #: src/features/auth/DeleteAccount.tsx
 msgid "Delete your account?"
 msgstr "Hesabınız silinsin mi?"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Delete…"
+msgstr "Sil…"
 
 #: src/features/docs/DiscussionBulk.tsx
 #: src/features/status/Incidents.tsx
@@ -4840,6 +4952,7 @@ msgstr "Reddet"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 #: src/features/status/ComponentForms.tsx
 msgid "Description"
@@ -5298,6 +5411,8 @@ msgstr "Önceki yazışma"
 #: src/features/conversation/header/Header.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/MonitorPage.tsx
 msgid "Edit"
@@ -5362,8 +5477,8 @@ msgid "Edit saved reply"
 msgstr "Kayıtlı yanıtı düzenle"
 
 #: src/features/settings/team/TeamsPage.tsx
-msgid "Edit team"
-msgstr "Ekibi düzenle"
+#~ msgid "Edit team"
+#~ msgstr "Ekibi düzenle"
 
 #: src/features/conversation/useActions.ts
 msgid "Edit the draft"
@@ -5465,6 +5580,11 @@ msgstr "Bir ana makine adı veya IP adresi girin."
 msgid "Enter a host name or IP address."
 msgstr "Bir sunucu adı ya da IP adresi girin."
 
+#: src/features/settings/team/TeamPage.tsx
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Enter a name for the team."
+msgstr "Ekip için bir ad girin."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "MB cinsinden bir boyut girin, örneğin 10."
@@ -5481,6 +5601,10 @@ msgstr "Geçerli bir e-posta adresi girin ya da boş bırakın."
 #: src/features/settings/products/emailForm.ts
 msgid "Enter a valid e-mail address."
 msgstr "Geçerli bir e-posta adresi girin."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Enter a whole number from 1 to {CAP_MAX}, or leave it empty."
+msgstr "1 ile {CAP_MAX} arasında bir tam sayı girin veya boş bırakın."
 
 #: src/features/public/SettingsForm.tsx
 msgid "Enter an address like https://example.com."
@@ -6215,6 +6339,7 @@ msgstr "{team} ekibine {inbox} erişimi verdi"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "General"
 msgstr "Genel"
 
@@ -6528,6 +6653,10 @@ msgstr "saat"
 msgid "Hours"
 msgstr "Çalışma saatleri"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "How conversations given to the team without a member are handed out."
+msgstr "Üye belirtilmeden ekibe verilen görüşmelerin nasıl dağıtılacağı."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How did they agree?"
 msgstr "Nasıl izin verdiler?"
@@ -6560,6 +6689,10 @@ msgstr "Yanıtlar nasıl gitsin?"
 #: src/features/migrations/ReviewStep.tsx
 msgid "How the newest conversations will look"
 msgstr "En yeni konuşmalar nasıl görünecek"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "How the team is named in assignment and filters."
+msgstr "Ekibin atamalarda ve filtrelerde görünen adı."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How they agreed, or your own record (optional)"
@@ -6880,8 +7013,8 @@ msgid "Inbox"
 msgstr "Gelen kutusu"
 
 #: src/features/settings/team/TeamsPage.tsx
-msgid "Inbox access"
-msgstr "Gelen kutusu erişimi"
+#~ msgid "Inbox access"
+#~ msgstr "Gelen kutusu erişimi"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Inbox for {name}"
@@ -6891,6 +7024,7 @@ msgstr "{name} için gelen kutusu"
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 #: src/features/settings/inbox/PolicyDialog.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Inboxes"
 msgstr "Gelen kutuları"
@@ -7189,9 +7323,14 @@ msgstr "İzin kaydı da birlikte silinir. Abonelikten çıktığı için adres r
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Geçmişi silinir. Onu anan olaylar artık anmaz."
 
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Üyeler, ekibin verdiği gelen kutusu erişimini kaybeder; ekibe atanmış konuşmalar ekibi kaybeder ama atanan kişi kalır."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Its members lose the inbox access the team gave them."
+msgstr "Üyeler, ekibin verdiği gelen kutusu erişimini kaybeder."
 
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Its report and the list of recipients are deleted. Conversations opened by replies stay."
@@ -7523,6 +7662,10 @@ msgstr "Olduğu gibi bırak"
 msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/v3."
 msgstr "github.com için boş bırakın. Aksi halde sunucunun API'si: https://host/api/v3."
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Leave empty for no limit."
+msgstr "Sınır istemiyorsanız boş bırakın."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Leave empty when the NameID is the e-mail address."
 msgstr "NameID e-posta adresiyse boş bırakın."
@@ -7609,6 +7752,10 @@ msgstr "Açık tema"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
 msgstr "Yalnızca issue'ların gideceği depolarla sınırlayın; Issues için okuma ve yazma erişimi verin."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Limit per member"
+msgstr "Üye başına sınır"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Limit the pace"
@@ -7785,7 +7932,6 @@ msgstr "Görselleri yükle"
 #: src/features/account/AccountLists.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/settings/connections/Deliveries.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Load more"
 msgstr "Daha fazla yükle"
@@ -8233,7 +8379,7 @@ msgstr "Üye"
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Members"
 msgstr "Üyeler"
 
@@ -8241,9 +8387,17 @@ msgstr "Üyeler"
 msgid "Members and invitations"
 msgstr "Üyeler ve davetler"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Members of this team can see it."
+msgstr "Bu ekibin üyeleri görebilir."
+
 #: src/features/settings/products/Delegates.tsx
 msgid "Members you let into this mailbox. They can read it, or read and send mail on your behalf. They never change its settings, filters or migrations."
 msgstr "Bu posta kutusuna aldığınız üyeler. Kutuyu okuyabilir ya da sizin adınıza okuyup gönderebilirler. Ayarlarını, süzgeçlerini ya da taşımalarını asla değiştiremezler."
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Members, inboxes and assignment are set on the team's page."
+msgstr "Üyeler, gelen kutuları ve atama ekibin sayfasında ayarlanır."
 
 #: src/app/ShortcutSheet.tsx
 msgid "Mention a teammate, in a note"
@@ -8340,6 +8494,7 @@ msgstr "{at} karşılandı"
 msgid "Metadata URL"
 msgstr "Meta veri adresi"
 
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Method"
 msgstr "Yöntem"
@@ -8499,6 +8654,7 @@ msgid "Most liked"
 msgstr "En çok beğenilen"
 
 #: src/features/settings/AssignmentFields.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Most open conversations per member"
 msgstr "Üye başına en çok açık konuşma"
 
@@ -8621,6 +8777,8 @@ msgstr "Ekiplerim"
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/RuleDialog.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfilePage.tsx
@@ -9217,6 +9375,7 @@ msgstr "sınırsız"
 #: src/features/broadcasts/PaceFields.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/settings/AssignmentFields.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "No limit"
 msgstr "Sınırsız"
@@ -9341,7 +9500,6 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 #: src/features/conversation/details/Earlier.tsx
 #: src/features/conversation/details/useLinks.ts
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Konu yok"
 
@@ -9439,6 +9597,10 @@ msgstr "Bu dönemde kimse yanıt vermedi ya da bir şey kapatmadı."
 msgid "Nobody here yet"
 msgstr "Henüz kimse yok"
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "Nobody is in this team yet."
+msgstr "Bu ekipte henüz kimse yok."
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Alıcı listesinde henüz kimse yok."
@@ -9505,6 +9667,9 @@ msgstr "Henüz kimse yok. Size yazanlar burada görünür."
 #: src/features/reports/GroupTable.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
+#: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "None"
 msgstr "Yok"
 
@@ -9627,6 +9792,8 @@ msgid "Not sent"
 msgstr "Gönderilmedi"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
@@ -9794,6 +9961,10 @@ msgstr "Sizi bekleyen bir şey yok. Herkes yanıtını aldı."
 #: src/features/status/Monitors.tsx
 msgid "Nothing is watched yet"
 msgstr "Henüz hiçbir şey izlenmiyor"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Nothing left to add."
+msgstr "Eklenecek başka bir şey kalmadı."
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Nothing left to link."
@@ -10026,6 +10197,10 @@ msgstr "Tek gelen kutusu"
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "{every} arayla bir posta"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "One or two sentences on what this team handles."
+msgstr "Bu ekibin neyle ilgilendiğini anlatan bir iki cümle."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -10285,12 +10460,16 @@ msgid "Open conversations about this product. Everyone linked can get one reply.
 msgstr "Bu ürünle ilgili açık konuşmalar. Bağlanan herkese tek bir yanıt gidebilir."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Open conversations assigned"
-msgstr "Atanmış açık konuşmalar"
+#~ msgid "Open conversations assigned"
+#~ msgstr "Atanmış açık konuşmalar"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Open conversations that get this reply: {open}"
 msgstr "Bu yanıtı alacak açık konuşmalar: {open}"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Open conversations this member is assigned to."
+msgstr "Bu üyeye atanmış açık görüşmeler."
 
 #: src/features/docs/Pages.tsx
 msgid "Open discussions"
@@ -10413,8 +10592,8 @@ msgid "Open the settings"
 msgstr "Ayarları aç"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Open what they see"
-msgstr "Baktığı konuşmayı aç"
+#~ msgid "Open what they see"
+#~ msgstr "Baktığı konuşmayı aç"
 
 #: src/features/migrations/guides.ts
 msgid "Open your Apple Account"
@@ -10449,6 +10628,10 @@ msgstr "operational düzeltir; degraded, partial_outage ve major_outage düşür
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Operator"
 msgstr "Operatör"
+
+#: src/components/EditDialog.tsx
+msgid "Optional"
+msgstr "İsteğe bağlı"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Optional. Shown on the public page."
@@ -10611,6 +10794,14 @@ msgstr "Kendi alan adı"
 #: src/lib/enums.ts
 msgid "Owner"
 msgstr "Sahip"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Owners and admins change roles."
+msgstr "Rolleri sahipler ve yöneticiler değiştirir."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "Owners and admins change this."
+msgstr "Bunu sahipler ve yöneticiler değiştirir."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Owners and admins create lists, add subscribers and send broadcasts."
@@ -11324,12 +11515,12 @@ msgstr "Canlı sunucu"
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Products"
 msgstr "Ürünler"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Profile"
 msgstr "Profil"
 
@@ -11855,7 +12046,7 @@ msgstr "Uzak görseller, postayı açtığınızı gönderene bildirebilir."
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
-#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Remove"
 msgstr "Kaldır"
@@ -11879,8 +12070,11 @@ msgstr "{email} adresini kaldır"
 msgid "Remove {name}"
 msgstr "{name} adlı üyeyi çıkar"
 
-#: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/team/RemoveMember.tsx
+msgid "Remove {name} from the workspace?"
+msgstr "{name} çalışma alanından çıkarılsın mı?"
+
+#: src/features/settings/products/FeedbackCategories.tsx
 msgid "Remove {name}?"
 msgstr "{name} kaldırılsın mı?"
 
@@ -12017,6 +12211,10 @@ msgstr "Bu not kaldırılsın mı?"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Yuva'nın Microsoft'taki erişimini kaldırın"
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Remove…"
+msgstr "Kaldır…"
+
 #: src/features/conversation/messages/Events.tsx
 msgid "removed"
 msgstr "kaldırdı"
@@ -12149,8 +12347,8 @@ msgid "Replies to mail we sent"
 msgstr "Gönderdiğimiz postalara gelen yanıtlar"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Replies today"
-msgstr "Bugünkü yanıtlar"
+#~ msgid "Replies today"
+#~ msgstr "Bugünkü yanıtlar"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Replies when available"
@@ -12571,6 +12769,7 @@ msgstr "Memnun"
 msgid "Saturday"
 msgstr "Cumartesi"
 
+#: src/components/EditDialog.tsx
 #: src/components/SaveForm.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -12586,7 +12785,6 @@ msgstr "Cumartesi"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/RuleDialog.tsx
-#: src/features/settings/team/TeamsPage.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -13189,6 +13387,10 @@ msgstr "Gönderen"
 msgid "sender address or name"
 msgstr "gönderenin adresi veya adı"
 
+#: src/features/settings/team/MemberAddresses.tsx
+msgid "Sender addresses"
+msgstr "Gönderen adresleri"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Sender details for the footer"
 msgstr "Alt bilgi için gönderen bilgileri"
@@ -13525,6 +13727,20 @@ msgstr "Yayınlandı"
 msgid "Shortcut"
 msgstr "Kısayol"
 
+#: src/features/settings/team/TeamPage.tsx
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Shorten the description to 500 characters or fewer."
+msgstr "Açıklamayı en çok 500 karaktere kısaltın."
+
+#: src/features/settings/team/TeamPage.tsx
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Shorten the name to 64 characters or fewer."
+msgstr "Adı en çok 64 karaktere kısaltın."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Shorten the title to 100 characters or fewer."
+msgstr "Unvanı en çok 100 karaktere kısaltın."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -13851,6 +14067,14 @@ msgstr "Bahar fuarındaki kayıt formu"
 #: src/features/settings/pages.ts
 msgid "Signature"
 msgstr "İmza"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Signatures use it as the member's title."
+msgstr "İmzalar bunu üyenin unvanı olarak kullanır."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Signatures use it as the member's title. Leave it empty to remove it."
+msgstr "İmzalar bunu üyenin unvanı olarak kullanır. Kaldırmak için boş bırakın."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
@@ -14387,7 +14611,6 @@ msgstr "Düştüğündeki durum"
 #: src/features/settings/inbox/MacroDialog.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/StatusPage.tsx
 #: src/features/status/StatusSettings.tsx
@@ -14674,6 +14897,7 @@ msgstr "TCP kontrolü"
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
+#: src/features/settings/team/TeamPage.tsx
 msgid "Team"
 msgstr "Ekip"
 
@@ -14711,9 +14935,19 @@ msgstr "ekiparkadasi@sirket.com"
 
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Teams"
 msgstr "Ekipler"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Teams give their members the inboxes they are granted."
+msgstr "Ekipler, üyelerine kendilerine verilen gelen kutularını açar."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Teams group members and give them inboxes."
+msgstr "Ekipler üyeleri gruplar ve onlara gelen kutuları verir."
 
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
@@ -15352,6 +15586,14 @@ msgstr "Taşıma bu arada ilerledi. Durumuna bakıp yeniden deneyin."
 msgid "The monitor answers normally again. Post the all-clear when you are sure."
 msgstr "Monitör yeniden normal yanıt alıyor. Emin olduğunuzda sorunun bittiğini duyurun."
 
+#: src/features/settings/team/TeamPage.tsx
+msgid "The most open conversations a member gets from this pool, from 1 to 500."
+msgstr "Bir üyenin bu havuzdan alabileceği en çok açık görüşme sayısı, 1 ile 500 arasında."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "The name is unique in the workspace."
+msgstr "Ad çalışma alanında benzersizdir."
+
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
 msgstr "Baktığınızdan beri konuşma sayısı değişti. Kontrol edip yeniden onaylayın."
@@ -15568,6 +15810,10 @@ msgstr "Zorunlu alt bilgi şu dillerde İngilizce: {languages}."
 msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "Kontrol, gönderimi engelleyen bir şey buldu. Önce kırmızı maddeleri düzeltin."
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "The role decides what this member can see and manage."
+msgstr "Rol, bu üyenin neleri görüp yönetebileceğini belirler."
+
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
 msgstr "Dışarıda kalan satırlar artık saklanmıyor."
@@ -15693,6 +15939,18 @@ msgstr "Konu"
 #: src/features/settings/rules/text.ts
 msgid "The team does not cover this inbox"
 msgstr "Ekip bu gelen kutusunu kapsamıyor"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "The team has no inbox yet."
+msgstr "Ekibin henüz gelen kutusu yok."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "The team's members get access to these inboxes."
+msgstr "Ekibin üyeleri bu gelen kutularına erişir."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
+msgstr "Ekibin üyeleri bu gelen kutularının görüşmelerini görür. Ekleme ve çıkarma hemen geçerli olur."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "The tenant is gone from Amazon SES. Broadcasts are blocked until the server sets it up again."
@@ -15837,8 +16095,8 @@ msgstr "Onay kayıtları da silinir; bu yüzden nasıl onay verdiklerini artık 
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/RemoveMember.tsx
-msgid "Their conversations stay; they lose access at once."
-msgstr "Konuşmaları yerinde kalır; erişimleri hemen kalkar."
+#~ msgid "Their conversations stay; they lose access at once."
+#~ msgstr "Konuşmaları yerinde kalır; erişimleri hemen kalkar."
 
 #: src/features/settings/rules/useRules.tsx
 msgid "Their log goes with them. What they already changed stays. This cannot be undone."
@@ -15935,6 +16193,14 @@ msgstr "Bu tetiklemeli e-postadan posta almazlar ve bir daha sayılmazlar."
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
 msgstr "Bu listeden artık e-posta almaz ve aboneliğini ekibin sonlandırdığı kaydedilir. Yeniden abone olmayı yalnızca kendisi, bir e-postayı onaylayarak yapabilir."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "They join the team and get the inbox access it has."
+msgstr "Ekibe katılır ve ekibin sahip olduğu gelen kutusu erişimini alırlar."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "They lose access at once; their assigned conversations become unassigned."
+msgstr "Erişimi hemen kaybeder; kendisine atanmış görüşmelerin ataması kalkar."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "They signed up on our website and confirmed their address."
@@ -16426,6 +16692,10 @@ msgstr "Bu abonelik artık onay beklemiyor."
 #: src/lib/errors.ts
 msgid "This team does not cover the conversation's inbox."
 msgstr "Bu ekip, konuşmanın gelen kutusunu kapsamıyor."
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "This team does not exist any more."
+msgstr "Bu ekip artık yok."
 
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
@@ -17217,6 +17487,7 @@ msgid "Use your GMX password, or an app password if two-factor sign-in is on."
 msgstr "GMX şifrenizi ya da iki adımlı oturum açma açıksa bir uygulama şifresini kullanın."
 
 #: src/features/settings/AssignmentFields.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Used for conversations given to this team without a member. Only team members are considered."
 msgstr "Üyesi olmadan bu ekibe verilen konuşmalar için kullanılır. Yalnızca ekip üyeleri dikkate alınır."
 
@@ -17279,6 +17550,10 @@ msgstr "Doğrulandı"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "{domain} alan adını tek oturum açma için doğruladı"
+
+#: src/features/settings/team/MemberAddresses.tsx
+msgid "Verified, mail can be sent from it."
+msgstr "Doğrulandı, bu adresten e-posta gönderilebilir."
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
@@ -17438,6 +17713,10 @@ msgstr "{waited} süredir yanıt bekliyor"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} tarihinden beri uygun bir takım arkadaşı bekleniyor"
 
+#: src/features/settings/team/MemberAddresses.tsx
+msgid "Waiting for an owner or admin to approve it."
+msgstr "Bir sahibin veya yöneticinin onayı bekleniyor."
+
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -17484,6 +17763,10 @@ msgstr "İlk sonuç bekleniyor"
 #: src/features/product/ProductParts.tsx
 msgid "Waiting for the first visit"
 msgstr "İlk ziyaret bekleniyor"
+
+#: src/features/settings/team/MemberAddresses.tsx
+msgid "Waiting for the member to enter the code sent to it."
+msgstr "Üyenin adrese gönderilen kodu girmesi bekleniyor."
 
 #: src/features/migrations/parts.tsx
 msgid "Waiting for the provider's limit; continues at {time}."
@@ -17689,6 +17972,10 @@ msgstr "Ekibin gördüğü ad."
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 msgid "What they agreed to"
 msgstr "Kabul ettiği metin"
+
+#: src/features/settings/team/TeamPage.tsx
+msgid "What this team handles."
+msgstr "Bu ekibin ilgilendiği konular."
 
 #: src/features/migrations/DoneStep.tsx
 msgid "What was imported stays. Nothing changed in {source}."

@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
 import { Page } from "@/components/Page"
+import { PageBar } from "@/components/PageBar"
 import { SideNav } from "@/components/SideNav"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -51,10 +52,63 @@ export function SettingsIndex() {
   )
 }
 
+function Shell({
+  part,
+  path,
+  actions,
+  avatar,
+  heading,
+  meta,
+  nav,
+  list,
+  children,
+}: {
+  part: string
+  path: { label: React.ReactNode; to?: string }[]
+  actions?: React.ReactNode
+  avatar?: React.ReactNode
+  heading: React.ReactNode
+  meta?: React.ReactNode
+  nav?: React.ReactNode
+  list?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col">
+      <PageBar path={path} actions={actions} />
+      <div className="flex flex-1 items-stretch">
+        <aside className="w-60 shrink-0 border-e">
+          <div className="sticky top-[52px] max-h-[calc(100svh-52px)] overflow-y-auto p-3">
+            <SettingsNav part={part} />
+          </div>
+        </aside>
+        <div className="flex min-w-0 flex-1 flex-col gap-8 px-8 py-8">
+          <div className={cn("flex w-full min-w-0 flex-col gap-8", list ? "max-w-4xl" : "max-w-[640px]")}>
+            <header className="flex flex-col gap-4 border-b pb-6">
+              <div className="flex items-center gap-3">
+                {avatar}
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h1 className="truncate text-[22px] leading-tight font-medium" dir="auto">
+                    {heading}
+                  </h1>
+                  {meta && <div className="text-sm text-muted-foreground">{meta}</div>}
+                </div>
+              </div>
+              {nav}
+            </header>
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function SettingsPage({
   part,
   back,
   title,
+  avatar,
   actions,
   meta,
   nav,
@@ -65,6 +119,7 @@ export function SettingsPage({
   part: string
   back?: { label: React.ReactNode; to: string }
   title?: React.ReactNode
+  avatar?: React.ReactNode
   actions?: React.ReactNode
   meta?: React.ReactNode
   nav?: React.ReactNode
@@ -94,6 +149,25 @@ export function SettingsPage({
         {body}
       </Page>
     )
+  if (!narrow)
+    return (
+      <Shell
+        part={part}
+        path={[
+          { label: t`Settings`, to: "/settings" },
+          ...(back ? [{ label: back.label, to: back.to }] : []),
+          { label: title ?? name },
+        ]}
+        actions={actions}
+        avatar={avatar}
+        heading={title ?? name}
+        meta={meta}
+        nav={nav}
+        list={list}
+      >
+        {children}
+      </Shell>
+    )
   if (back)
     return (
       <Page
@@ -107,18 +181,12 @@ export function SettingsPage({
         {body}
       </Page>
     )
-  if (narrow)
-    return (
-      <Page
-        title={title ?? name}
-        actions={actions}
-        back={<BackButton onClick={() => void navigate("/settings")}>{t`Settings`}</BackButton>}
-      >
-        {body}
-      </Page>
-    )
   return (
-    <Page title={title ?? name} heading={title ?? name} actions={actions} tabs={<SettingsNav part={part} />}>
+    <Page
+      title={title ?? name}
+      actions={actions}
+      back={<BackButton onClick={() => void navigate("/settings")}>{t`Settings`}</BackButton>}
+    >
       {body}
     </Page>
   )

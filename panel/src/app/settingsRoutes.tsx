@@ -39,6 +39,7 @@ const SignaturePage = page(() => import("@/features/settings/you/SignaturePage")
 const SlackPage = page(() => import("@/features/settings/slack/SlackPage"), "SlackPage")
 const SlaPage = page(() => import("@/features/settings/inbox/SlaPage"), "SlaPage")
 const SsoPage = page(() => import("@/features/settings/workspace/SsoPage"), "SsoPage")
+const TeamPage = page(() => import("@/features/settings/team/TeamPage"), "TeamPage")
 const TeamsPage = page(() => import("@/features/settings/team/TeamsPage"), "TeamsPage")
 const WebhookPage = page(() => import("@/features/settings/connections/WebhookPage"), "WebhookPage")
 const WebhooksPage = page(() => import("@/features/settings/connections/WebhooksPage"), "WebhooksPage")
@@ -101,6 +102,7 @@ export function TeamRoutes() {
       <Route index element={<MembersPage />} />
       <Route path="invites" element={<InvitesPage />} />
       <Route path="teams" element={<TeamsPage />} />
+      <Route path="teams/:teamId" element={<TeamPage />} />
       <Route path=":memberId" element={<MemberPage />} />
     </Routes>
   )
