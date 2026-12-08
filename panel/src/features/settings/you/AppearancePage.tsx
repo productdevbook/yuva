@@ -2,10 +2,11 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { PickSelect } from "@/components/PickSelect"
 import { Card } from "@/components/SettingsCard"
-import { Lead, RadioList, Segments } from "@/components/SettingsBlocks"
+import { CheckLine, Lead, RadioList, Segments } from "@/components/SettingsBlocks"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { locales, type Locale } from "@/i18n"
 import { setEmailView, useEmailView, type EmailView } from "@/lib/emailView"
+import { setSingleKeys, useSingleKeys } from "@/lib/singleKeys"
 import { setTheme, useTheme, type Theme } from "@/lib/theme"
 import { useChangeLocale } from "@/lib/useChangeLocale"
 
@@ -14,11 +15,12 @@ export function AppearancePage() {
   const changeLocale = useChangeLocale()
   const theme = useTheme()
   const view = useEmailView()
+  const single = useSingleKeys()
   return (
     <SettingsPage part="appearance" intro={<Trans>The panel's theme, how e-mails open, and its language.</Trans>}>
       <Lead>
         <Trans>
-          Changes apply as you choose them; the theme and the e-mail view stay in <b>this browser</b> only.
+          Changes apply as you choose them; the theme, the e-mail view and shortcuts stay in <b>this browser</b> only.
         </Trans>
       </Lead>
       <Card title={<Trans>Theme</Trans>} text={<Trans>System follows your device's light or dark setting.</Trans>}>
@@ -46,6 +48,18 @@ export function AppearancePage() {
             { value: "reading", title: t`Reading`, hint: t`In the panel's font and colours` },
           ]}
           onChange={setEmailView}
+        />
+      </Card>
+      <Card
+        title={<Trans>Keyboard shortcuts</Trans>}
+        text={<Trans>One-letter shortcuts act as soon as you press the key outside a text field.</Trans>}
+      >
+        <CheckLine
+          id="single-keys"
+          title={<Trans>Single-key shortcuts</Trans>}
+          hint={<Trans>When off, Esc, Enter, the arrow keys and shortcuts with a modifier still work.</Trans>}
+          checked={single}
+          onChange={setSingleKeys}
         />
       </Card>
       <Card

@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
+import { lazy, Suspense } from "react"
 import { Link, Navigate, useNavigate } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
 import { PageBar, type BarMenuItem } from "@/components/PageBar"
 import { SideNav } from "@/components/SideNav"
 import { Button } from "@/components/ui/button"
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu"
 import { useSettingsAreas, type SettingsArea } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -27,9 +27,12 @@ function SettingsNav({ part, areas }: { part: string; areas: SettingsArea[] }) {
   )
 }
 
+const PartMenuItems = lazy(() =>
+  import("@/features/settings/PartMenuItems").then((m) => ({ default: m.PartMenuItems }))
+)
+
 function PartMenu({ part, areas, label }: { part: string; areas: SettingsArea[]; label: React.ReactNode }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
   return (
     <MenuButton
       align="start"
@@ -45,21 +48,9 @@ function PartMenu({ part, areas, label }: { part: string; areas: SettingsArea[];
         </Button>
       }
     >
-      {areas.map((a) => (
-        <DropdownMenuGroup key={a.key}>
-          <DropdownMenuLabel>{a.label}</DropdownMenuLabel>
-          {a.parts.map((p) => (
-            <DropdownMenuItem
-              key={p.key}
-              className={cn("h-10", p.key === part && "bg-muted font-medium")}
-              onClick={() => void navigate(p.to)}
-            >
-              <p.icon />
-              {p.label}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuGroup>
-      ))}
+      <Suspense fallback={null}>
+        <PartMenuItems part={part} areas={areas} />
+      </Suspense>
     </MenuButton>
   )
 }
