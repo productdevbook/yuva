@@ -3,8 +3,8 @@ import { Link } from "react-router"
 
 import { ProductMark } from "@/components/ProductMark"
 import { Checkbox } from "@/components/ui/checkbox"
-import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { BoxTable } from "@/features/broadcasts/Box"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { deletable } from "@/features/broadcasts/state"
 import type { Selection } from "@/hooks/use-selection"
@@ -24,6 +24,7 @@ const FROM = { sm: "hidden sm:table-cell", md: "hidden md:table-cell" }
 
 export function BroadcastTable({
   label,
+  head,
   rows,
   about: About,
   figures,
@@ -32,6 +33,7 @@ export function BroadcastTable({
   selection,
 }: {
   label: string
+  head: string
   rows: Broadcast[]
   about: React.ComponentType<{ b: Broadcast }>
   figures: Figure[]
@@ -43,7 +45,7 @@ export function BroadcastTable({
   const products = useProducts()
   const many = (products?.length ?? 0) > 1
   return (
-    <TableBox>
+    <BoxTable>
       <Table aria-label={label}>
         <TableHeader>
           <TableRow>
@@ -57,8 +59,8 @@ export function BroadcastTable({
                 />
               </TableHead>
             )}
-            <TableHead>{t`Name`}</TableHead>
-            <TableHead>{t`Status`}</TableHead>
+            <TableHead>{head}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t`Status`}</TableHead>
             {figures.map((f) => (
               <TableHead key={f.key} title={f.help} className={cn("text-end", f.from && FROM[f.from])}>
                 {f.head}
@@ -90,24 +92,27 @@ export function BroadcastTable({
                     )}
                   </TableCell>
                 )}
-                <TableCell>
-                  <span className="flex items-center gap-3">
-                    {product && <ProductMark inbox={product.inbox} size="sm" />}
+                <TableCell className="w-full max-w-0 sm:w-auto sm:max-w-none">
+                  <span className="flex items-start gap-3">
+                    {product && <ProductMark inbox={product.inbox} size="sm" className="mt-0.5" />}
                     <span className="flex min-w-0 flex-col">
                       <Link
                         to={to(b)}
                         dir="auto"
-                        className="max-w-40 truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-80"
+                        className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline sm:max-w-80"
                       >
                         {name}
                       </Link>
-                      <span className="max-w-40 truncate text-muted-foreground sm:max-w-80" dir="auto">
+                      <span className="truncate text-xs text-muted-foreground sm:max-w-80" dir="auto">
                         <About b={b} />
+                      </span>
+                      <span className="mt-1 sm:hidden">
+                        <BroadcastState b={b} />
                       </span>
                     </span>
                   </span>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden sm:table-cell">
                   <BroadcastState b={b} />
                 </TableCell>
                 {figures.map((f) => (
@@ -120,6 +125,6 @@ export function BroadcastTable({
           })}
         </TableBody>
       </Table>
-    </TableBox>
+    </BoxTable>
   )
 }

@@ -21,6 +21,7 @@ const ContactImportPage = page(() => import("@/features/contact/ContactImportPag
 const ContactMergePage = page(() => import("@/features/contact/merge/ContactMergePage"), "ContactMergePage")
 const ContactPage = page(() => import("@/features/contact/ContactPage"), "ContactPage")
 const ContactsPage = page(() => import("@/features/contact/ContactsPage"), "ContactsPage")
+const DeliverabilityPage = page(() => import("@/features/broadcasts/sending/DeliverabilityPage"), "DeliverabilityPage")
 const DesignerPage = page(() => import("@/features/designs/designer/DesignerPage"), "DesignerPage")
 const DesignsPage = page(() => import("@/features/designs/DesignsPage"), "DesignsPage")
 const DiscussionPage = page(() => import("@/features/docs/DiscussionPage"), "DiscussionPage")
@@ -58,6 +59,7 @@ const StatusPage = page(() => import("@/features/status/StatusPage"), "StatusPag
 const SummaryPage = page(() => import("@/features/reports/SummaryPage"), "SummaryPage")
 const SupportPage = page(() => import("@/features/reports/SupportPage"), "SupportPage")
 const TeamRoutes = page(() => import("@/app/settingsRoutes"), "TeamRoutes")
+const SendersPage = page(() => import("@/features/broadcasts/sending/SendersPage"), "SendersPage")
 const TriggeredListPage = page(() => import("@/features/broadcasts/TriggeredListPage"), "TriggeredListPage")
 const UpdatesPage = page(() => import("@/features/changelog/UpdatesPage"), "UpdatesPage")
 const NotificationsPage = page(() => import("@/features/notifications/NotificationsPage"), "NotificationsPage")
@@ -97,6 +99,8 @@ export function AppRoutes() {
             <Route path="broadcasts/triggered" element={<TriggeredListPage />} />
             <Route path="broadcasts/lists" element={<ListsPage />} />
             <Route path="broadcasts/lists/:listId" element={<ListPage />} />
+            <Route path="broadcasts/deliverability" element={<DeliverabilityPage />} />
+            <Route path="broadcasts/senders" element={<SendersPage />} />
             <Route path="broadcasts/designs" element={<DesignsPage />} />
             <Route path="broadcasts/designs/new" element={<GalleryPage />} />
             <Route path="broadcasts/designs/:designId" element={<DesignerPage />} />

@@ -12,9 +12,8 @@ export function isChecking(c: DeliverabilityCheck | null | undefined) {
   return c?.state === "queued" || c?.state === "sent"
 }
 
-export function useDeliverability(channelId: string | undefined) {
-  const { workspaceId: ws } = useSession()
-  return useQuery({
+export function deliverabilityQuery(ws: string, channelId: string | undefined) {
+  return {
     queryKey: keys.deliverability(ws, channelId ?? ""),
     queryFn: async () => {
       try {
@@ -30,6 +29,12 @@ export function useDeliverability(channelId: string | undefined) {
     retry: false,
     staleTime: 30_000,
     refetchOnWindowFocus: false,
-    refetchInterval: (q) => (isChecking(q.state.data) ? 5000 : false),
-  })
+    refetchInterval: (q: { state: { data: DeliverabilityCheck | null | undefined } }) =>
+      isChecking(q.state.data) ? 5000 : false,
+  }
+}
+
+export function useDeliverability(channelId: string | undefined) {
+  const { workspaceId: ws } = useSession()
+  return useQuery(deliverabilityQuery(ws, channelId))
 }

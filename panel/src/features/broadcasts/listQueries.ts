@@ -60,12 +60,16 @@ export function useArchiveList(listId: string) {
   })
 }
 
-export function useGrowth(id: string, days: GrowthDays) {
-  const { workspaceId: ws } = useSession()
-  return useQuery({
+export function growthQuery(ws: string, id: string, days: GrowthDays) {
+  return {
     queryKey: keys.listGrowth(ws, id, days),
     queryFn: () => unwrap(api.GET("/v1/lists/{listId}/growth", { params: { path: { listId: id }, query: { days } } })),
-  })
+  }
+}
+
+export function useGrowth(id: string, days: GrowthDays) {
+  const { workspaceId: ws } = useSession()
+  return useQuery(growthQuery(ws, id, days))
 }
 
 export function useSubscriptions(listId: string, state: SubscriptionState | "", q: string) {
@@ -122,14 +126,18 @@ export function useRefreshList(listId: string) {
   }
 }
 
-export function useInboxChannels(inboxId: string) {
-  const { workspaceId: ws } = useSession()
-  return useQuery({
+export function channelsQuery(ws: string, inboxId: string) {
+  return {
     queryKey: keys.channels(ws, inboxId),
     queryFn: () =>
       unwrap(api.GET("/v1/inboxes/{inboxId}/channels", { params: { path: { inboxId } } })).then((r) => r.items),
     enabled: !!inboxId,
-  })
+  }
+}
+
+export function useInboxChannels(inboxId: string) {
+  const { workspaceId: ws } = useSession()
+  return useQuery(channelsQuery(ws, inboxId))
 }
 
 export function useSender(inboxId: string, channelId?: string) {
