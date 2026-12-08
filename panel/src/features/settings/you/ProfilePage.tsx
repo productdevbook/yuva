@@ -3,10 +3,12 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
 
+import { MailIcon } from "lucide-react"
+
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Button } from "@/components/ui/button"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
-import { Card, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { Card, CardPreview, DangerCard, PreviewBox, SaveCard } from "@/components/SettingsCard"
 import { Lead } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
@@ -18,7 +20,7 @@ import { api, unwrap } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { keys } from "@/lib/keys"
 import { meKey, useSession, useSignOut } from "@/lib/session"
-import { useMembers } from "@/lib/workspace"
+import { useInboxes, useMembers } from "@/lib/workspace"
 
 function NameCard() {
   const qc = useQueryClient()
@@ -66,6 +68,9 @@ function TitleCard({ now }: { now: string }) {
     keys.members(ws)
   )
   const workspace = membership.workspace.name
+  const { me } = useSession()
+  const product = useInboxes().data?.[0]?.name
+  const shown = title.trim()
   return (
     <SaveCard
       title={<Trans>Job title</Trans>}
@@ -73,6 +78,29 @@ function TitleCard({ now }: { now: string }) {
         <Trans>
           In {workspace} only; your <Link to="/settings/signature">signature</Link> can show it.
         </Trans>
+      }
+      preview={
+        <CardPreview
+          icon={<MailIcon />}
+          label={
+            product ? (
+              <Trans>At the end of your replies from {product}</Trans>
+            ) : (
+              <Trans>At the end of your replies</Trans>
+            )
+          }
+        >
+          <PreviewBox>
+            <div className="flex flex-col text-[13px]">
+              <p>
+                <Trans>Kind regards,</Trans>
+              </p>
+              <p className="font-semibold">{me.person.name || me.person.email}</p>
+              {shown && <p className="w-fit rounded bg-primary/10 px-1">{shown}</p>}
+              <p>{workspace}</p>
+            </div>
+          </PreviewBox>
+        </CardPreview>
       }
       changed={title.trim() !== now}
       saving={save.isPending}

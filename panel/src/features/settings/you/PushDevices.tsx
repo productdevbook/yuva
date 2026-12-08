@@ -6,6 +6,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardRow, CardRows } from "@/components/SettingsCard"
+import { LockScreenPreview } from "@/features/settings/you/NotificationPreviews"
 import { api, unwrap } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDateTime } from "@/lib/format"
@@ -138,6 +139,7 @@ export function PushDevices() {
           {dialog}
         </CardRows>
       }
+      preview={(list.data?.length ?? 0) > 0 && <LockScreenPreview />}
       foot={
         (status || canTurnOn) && (
           <>

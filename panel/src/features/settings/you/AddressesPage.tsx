@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { MailCheckIcon } from "lucide-react"
+import { MailCheckIcon, MailIcon } from "lucide-react"
 import { useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
 import { AddressState } from "@/features/settings/AddressState"
-import { Card, CardRow, CardRows, SaveCard } from "@/components/SettingsCard"
+import { Card, CardPreview, CardRow, CardRows, PreviewBox, SaveCard } from "@/components/SettingsCard"
 import { CodeForm } from "@/features/settings/CodeForm"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -121,6 +121,8 @@ function AddressRows({ rows }: { rows: MemberAddress[] }) {
   const { t, i18n } = useLingui()
   const { workspaceId: ws } = useSession()
   const [confirm, dialog] = useConfirm()
+  const { me } = useSession()
+  const sender = rows.find((a) => a.verified)
   const remove = useChange(
     (memberAddressId: string) =>
       unwrap(api.DELETE("/v1/me/addresses/{memberAddressId}", { params: { path: { memberAddressId } } })),
@@ -181,6 +183,28 @@ function AddressRows({ rows }: { rows: MemberAddress[] }) {
           )}
           {dialog}
         </CardRows>
+      }
+      preview={
+        sender && (
+          <CardPreview icon={<MailIcon />} label={<Trans>How the customer sees it</Trans>}>
+            <PreviewBox>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
+                <dt className="text-muted-foreground">
+                  <Trans>From</Trans>
+                </dt>
+                <dd>
+                  <b>{me.person.name || me.person.email}</b> &lt;{sender.address}&gt;
+                </dd>
+                <dt className="text-muted-foreground">
+                  <Trans>Subject</Trans>
+                </dt>
+                <dd>
+                  <Trans>Re: Ticket e-mail did not arrive</Trans>
+                </dd>
+              </dl>
+            </PreviewBox>
+          </CardPreview>
+        )
       }
       foot={
         <p>

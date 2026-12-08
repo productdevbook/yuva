@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Card, SaveCard } from "@/components/SettingsCard"
 import { Segments } from "@/components/SettingsBlocks"
+import { MailPreview } from "@/features/settings/you/NotificationPreviews"
 import { PickField } from "@/features/settings/inputs"
 import {
   DELAYS,
@@ -80,6 +81,7 @@ function AllEvents({ settings, scope }: { settings: NotificationSettings; scope:
     <SaveCard
       title={<Trans>When to notify me</Trans>}
       text={away}
+      preview={<MailPreview />}
       changed={changed}
       saving={save.isPending}
       error={save.error}
