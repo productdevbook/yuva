@@ -34,7 +34,7 @@ export function WorkspaceMenu({ compact }: { compact?: boolean }) {
   return (
     <MenuButton
       align="start"
-      className="w-60"
+      className="w-72"
       button={
         <Button variant="ghost" className={look} aria-label={name}>
           {face}

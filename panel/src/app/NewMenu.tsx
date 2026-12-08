@@ -4,9 +4,11 @@ import { lazy, Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import type { NewThing } from "@/app/NewItems"
+import { scoped } from "@/app/places"
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useInboxLink } from "@/features/inbox/address"
+import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
 const NewItems = lazy(() => import("@/app/NewItems").then((m) => ({ default: m.NewItems })))
@@ -22,18 +24,21 @@ export function NewMenu({ compact }: { compact?: boolean }) {
   const navigate = useNavigate()
   const inboxLink = useInboxLink()
   const { canManage, membership } = useSession()
+  const { id, product } = useProduct()
   const [dialog, setDialog] = useState<"person" | "broadcast" | null>(null)
   const broadcasts = canManage && membership.workspace.broadcasts?.mode !== "off"
   const pick = (what: NewThing) => {
     if (what === "mail") void navigate(inboxLink({ new: "1" }))
-    else if (what === "article") void navigate("/knowledge?new=article")
+    else if (what === "article") void navigate(scoped("/knowledge?new=article", id))
+    else if (what === "incident") void navigate(scoped("/status", id))
+    else if (what === "update") void navigate(scoped("/updates", id))
     else setDialog(what)
   }
   return (
     <>
       <MenuButton
         align="end"
-        className="w-52"
+        className="w-64"
         button={
           compact ? (
             <Button variant="ghost" size="icon" className="size-10" aria-label={t`New`} title={t`New`}>
@@ -47,7 +52,7 @@ export function NewMenu({ compact }: { compact?: boolean }) {
           )
         }
       >
-        <NewItems broadcasts={broadcasts} onPick={pick} />
+        <NewItems broadcasts={broadcasts} product={product?.inbox} onPick={pick} />
       </MenuButton>
       <Suspense fallback={null}>
         {dialog === "person" && <AddContactDialog onClose={() => setDialog(null)} />}

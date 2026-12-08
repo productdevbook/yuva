@@ -16,7 +16,7 @@ export function MemberMenu({ onKeys, row }: { onKeys: () => void; row?: boolean 
     return (
       <MenuButton
         align="end"
-        className="w-60"
+        className="w-72"
         button={
           <Button variant="ghost" size="icon" className="rounded-full max-sm:size-10" aria-label={label} title={label}>
             {avatar}
@@ -30,7 +30,7 @@ export function MemberMenu({ onKeys, row }: { onKeys: () => void; row?: boolean 
     <SidebarMenuItem>
       <MenuButton
         side="top"
-        className="w-60"
+        className="w-72"
         button={
           <SidebarMenuButton size="lg" aria-label={label}>
             {avatar}
