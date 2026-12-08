@@ -4,6 +4,7 @@ import {
   BookOpenIcon,
   ChartLineIcon,
   ChartNoAxesColumnIcon,
+  ClockIcon,
   FileTextIcon,
   HeadsetIcon,
   LayoutTemplateIcon,
@@ -15,6 +16,7 @@ import {
   LayoutDashboardIcon,
   MegaphoneIcon,
   SettingsIcon,
+  ThumbsUpIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -83,6 +85,9 @@ export function usePlaces(): Place[] {
         { to: "/insights", label: t`Summary`, icon: LayoutDashboardIcon },
         { to: "/analytics", label: t`Visitors`, keys: SHORTCUTS.analytics, icon: ChartLineIcon },
         { to: "/reports", label: t`Support`, keys: SHORTCUTS.reports, icon: HeadsetIcon },
+        { to: "/reports/sla", label: t`Response times`, icon: ClockIcon },
+        { to: "/reports/team", label: t`Team performance`, icon: UsersIcon },
+        { to: "/reports/ratings", label: t`Satisfaction`, icon: ThumbsUpIcon },
       ],
     },
     {
