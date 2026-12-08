@@ -35,7 +35,14 @@ function Updates({
   notice?: React.ReactNode
 }) {
   const { t } = useLingui()
-  const [writing, setWriting] = useState(false)
+  const { params, set } = useAddress()
+  const asked = params.get("new") === "1"
+  const [chosen, choose] = useState(false)
+  const writing = chosen || asked
+  const setWriting = (on: boolean) => {
+    choose(on)
+    if (!on && asked) set({ new: "" })
+  }
   const label = t`New post`
   const one = changelogs.length === 1 ? changelogs[0] : undefined
   usePageActions({
@@ -53,7 +60,7 @@ function Updates({
       title={t`Public pages`}
       heading={one ? one.name : t`Updates`}
       tabs={<PublicNav />}
-      meta={
+      sub={
         one && (
           <PageMeta
             published={one.published}

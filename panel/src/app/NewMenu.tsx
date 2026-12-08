@@ -30,8 +30,8 @@ export function NewMenu({ compact }: { compact?: boolean }) {
   const pick = (what: NewThing) => {
     if (what === "mail") void navigate(inboxLink({ new: "1" }))
     else if (what === "article") void navigate(scoped("/knowledge?new=article", id))
-    else if (what === "incident") void navigate(scoped("/status", id))
-    else if (what === "update") void navigate(scoped("/updates", id))
+    else if (what === "incident") void navigate(scoped("/status?new=incident", id))
+    else if (what === "update") void navigate(scoped("/updates?new=1", id))
     else setDialog(what)
   }
   return (

@@ -47,7 +47,13 @@ function Status({ page }: { page: Entity }) {
   const { go } = useGo()
   const { canManage } = useSession()
   const save = usePatchStatusPage(page.id)
-  const [telling, setTelling] = useState<StatusIncidentKind>()
+  const reporting = params.get("new") === "incident"
+  const [chosen, choose] = useState<StatusIncidentKind>()
+  const telling = chosen ?? (reporting ? "incident" : undefined)
+  const setTelling = (kind?: StatusIncidentKind) => {
+    choose(kind)
+    if (!kind && reporting) set({ new: "" })
+  }
   const [draft, setDraft] = useState<ComponentDraft>()
   const [watching, setWatching] = useState(false)
   const [token, setToken] = useState<StatusMonitorWithToken>()

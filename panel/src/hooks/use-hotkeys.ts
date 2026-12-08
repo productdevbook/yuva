@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 
 import { useLatest } from "@/hooks/use-latest"
+import { singleKeysOn } from "@/lib/singleKeys"
 
 type HotkeyMap = Record<string, (e: KeyboardEvent) => void>
 
@@ -21,6 +22,10 @@ function hasOpenLayer() {
     ':is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]):not([data-closed])'
   )
   return [...layers].some((el) => el.checkVisibility())
+}
+
+function isLetterKey(name: string) {
+  return name !== "?" && (name.length === 1 || name.includes(" "))
 }
 
 let last: { key: string; at: number } | null = null
@@ -51,7 +56,9 @@ export function useHotkeys(map: HotkeyMap, enabled = true) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
       if (isTyping(e.target) || hasOpenLayer()) return
       if ((e.key === "Enter" || e.key === " ") && isControl(e.target)) return
-      const fn = ref.current[sequences.get(e) ?? e.key]
+      const name = sequences.get(e) ?? e.key
+      if (isLetterKey(name) && !singleKeysOn()) return
+      const fn = ref.current[name]
       if (!fn) return
       e.preventDefault()
       fn(e)

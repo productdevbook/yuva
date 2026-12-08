@@ -6,9 +6,11 @@ import { usePlaces, useWorkspacePages } from "@/app/places"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import { Switch } from "@/components/ui/switch"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { foldText } from "@/lib/highlight"
 import { currentActions } from "@/lib/pageActions"
+import { setSingleKeys, useSingleKeys } from "@/lib/singleKeys"
 import { alt, keyLabel, mod, SHORTCUTS } from "@/lib/shortcuts"
 
 type Row = { keys: string[]; label: string; hint?: string; or?: boolean }
@@ -99,6 +101,7 @@ function Keys({ row }: { row: Row }) {
 export function ShortcutSheet({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
   const [text, setText] = useState("")
+  const single = useSingleKeys()
   const words = foldText(text.trim()).split(/\s+/).filter(Boolean)
   const groups = useGroups()
     .map((g) => ({
@@ -168,7 +171,14 @@ export function ShortcutSheet({ onClose }: { onClose: () => void }) {
             </div>
           )}
         </div>
-        <footer className="flex items-center justify-end border-t px-4 py-3 text-xs text-muted-foreground sm:px-7">
+        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-4 py-3 text-xs text-muted-foreground sm:px-7">
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <Switch checked={single} onCheckedChange={setSingleKeys} />
+            <Trans>Single-key shortcuts</Trans>
+            <span className="text-xs text-muted-foreground">
+              {single ? <Trans>On</Trans> : <Trans>Off; Esc, Enter and the arrow keys still work</Trans>}
+            </span>
+          </label>
           {mod === "Ctrl" ? (
             <Trans>On a Mac, use Command instead of Ctrl</Trans>
           ) : (
