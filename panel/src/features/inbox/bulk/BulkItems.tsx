@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useSnoozeTimes } from "@/features/conversation/snooze"
 import type { Bulk } from "@/features/inbox/bulk/useBulk"
+import { ProductMark } from "@/components/ProductMark"
 import { useSession } from "@/lib/session"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
 import { memberName, useLabels, useTeams } from "@/lib/workspace"
@@ -136,6 +137,16 @@ export function SnoozeItems({ bulk }: { bulk: Bulk }) {
     <DropdownMenuItem key={o.label} onClick={() => void bulk.snooze(o.at, o.when)}>
       {o.label}
       {o.detail && <DropdownMenuShortcut>{o.detail}</DropdownMenuShortcut>}
+    </DropdownMenuItem>
+  ))
+}
+
+export function MoveItems({ bulk }: { bulk: Bulk }) {
+  const here = new Set(bulk.chosen.map((c) => c.inbox_id))
+  return bulk.inboxes.map((i) => (
+    <DropdownMenuItem key={i.id} disabled={here.size === 1 && here.has(i.id)} onClick={() => void bulk.move(i.id)}>
+      <ProductMark inbox={i} size="xs" />
+      <span className="truncate">{i.name}</span>
     </DropdownMenuItem>
   ))
 }

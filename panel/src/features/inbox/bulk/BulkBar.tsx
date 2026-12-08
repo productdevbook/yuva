@@ -5,6 +5,7 @@ import {
   CircleDotIcon,
   ClockIcon,
   EllipsisIcon,
+  InboxIcon,
   RotateCcwIcon,
   ShieldCheckIcon,
   TagIcon,
@@ -23,6 +24,7 @@ import {
   AssignItems,
   LabelItems,
   MoreItems,
+  MoveItems,
   SnoozeItems,
   SpamItems,
   StatusItems,
@@ -175,6 +177,7 @@ export function BulkBar({
           {menu(<Trans>Label</Trans>, <LabelItems bulk={bulk} />, <TagIcon data-icon="inline-start" />)}
           {menu(<Trans>Status</Trans>, <StatusItems bulk={bulk} />, <CircleDotIcon data-icon="inline-start" />)}
           {menu(<Trans>Snooze</Trans>, <SnoozeItems bulk={bulk} />, <ClockIcon data-icon="inline-start" />)}
+          {menu(<Trans>Move</Trans>, <MoveItems bulk={bulk} />, <InboxIcon data-icon="inline-start" />)}
           <DropdownMenu>
             <DropdownMenuTrigger
               disabled={off}
