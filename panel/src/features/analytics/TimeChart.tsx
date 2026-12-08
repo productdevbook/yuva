@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { StickyNoteIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 
+import { Choices } from "@/components/Choices"
 import { ChartBlock } from "@/components/ChartBlock"
 import { IconButton } from "@/components/IconButton"
 import { useCurrentProperty } from "@/features/analytics/current"
@@ -11,7 +12,7 @@ import { noteMarks } from "@/features/analytics/noteMarks"
 import { Notes } from "@/features/analytics/Notes"
 import { QueryProblem } from "@/features/analytics/QueryProblem"
 import { useAnalytics, useAnnotations, useShare } from "@/features/analytics/queries"
-import { grainFor, scopeOf, useView } from "@/features/analytics/state"
+import { grainFor, grainsFor, type Grain, pickGrain, scopeOf, useView } from "@/features/analytics/state"
 import { formatMetric, isFractional, num, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
 import { openBucket } from "@/lib/openBucket"
 
@@ -22,10 +23,12 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
   const text = useAnalyticsText()
   const property = useCurrentProperty()
   const share = useShare()
-  const { view } = useView()
+  const { view, setGrain } = useView()
   const [adding, setAdding] = useState(false)
   const support = metric === "conversations"
-  const grain = grainFor(view.range, metric)
+  const grain = pickGrain(view.range, metric, view.grain)
+  const grains = grainsFor(view.range, metric)
+  const grainName = { "time:hour": t`Hourly`, "time:day": t`Daily`, "time:week": t`Weekly` } as const
   const compare = view.compare ?? { with: "previous" as const }
   const q = useAnalytics(property.id, {
     dataset: support ? "support" : undefined,
@@ -66,11 +69,22 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
         <ChartBlock
           title={`${text.metric[metric]} ${per}`}
           actions={
-            !share && (
-              <IconButton label={t`Add note`} onClick={() => setAdding(true)}>
-                <StickyNoteIcon />
-              </IconButton>
-            )
+            <>
+              {grains.length > 1 && (
+                <Choices
+                  size="sm"
+                  label={t`Group by`}
+                  value={grain as Grain}
+                  options={grains.map((g) => [g, grainName[g]] as const)}
+                  onChange={(g) => setGrain(g === grainFor(view.range, metric) ? undefined : g)}
+                />
+              )}
+              {!share && (
+                <IconButton label={t`Add note`} onClick={() => setAdding(true)}>
+                  <StickyNoteIcon />
+                </IconButton>
+              )}
+            </>
           }
           loading={q.isPending}
           error={q.error && <QueryProblem error={q.error} />}

@@ -186,7 +186,22 @@ export function grainFor(range: AnalyticsRange, metric: AnalyticsMetric): Analyt
   return days <= 90 ? "time:day" : "time:week"
 }
 
+export const GRAINS = ["time:hour", "time:day", "time:week"] as const
+export type Grain = (typeof GRAINS)[number]
+
+export function grainsFor(range: AnalyticsRange, metric: AnalyticsMetric): Grain[] {
+  const days = rangeDays(range)
+  return GRAINS.filter((g) =>
+    g === "time:hour" ? HOURLY_METRICS.includes(metric) && days <= 31 : g === "time:week" ? days >= 14 : true
+  )
+}
+
+export function pickGrain(range: AnalyticsRange, metric: AnalyticsMetric, picked?: string | null): AnalyticsDimension {
+  return grainsFor(range, metric).find((g) => g === picked) ?? grainFor(range, metric)
+}
+
 export type View = {
+  grain?: string
   range: AnalyticsRange
   compare?: AnalyticsCompare
   filters: AnalyticsFilter[]
@@ -216,6 +231,7 @@ export function useView() {
     filters: parseFilters(params.getAll("f")),
     segment: UUID.test(params.get("segment") ?? "") ? params.get("segment")! : undefined,
     metric: metric && KPIS.includes(metric) ? metric : "visitors",
+    grain: params.get("grain") ?? undefined,
   }
   const update = (fn: (p: URLSearchParams) => void) =>
     setParams(
@@ -243,6 +259,11 @@ export function useView() {
         if (!compare) p.delete("compare")
         else if (compare.with === "range") p.set("compare", `custom:${compare.from},${compare.to}`)
         else p.set("compare", compare.with)
+      }),
+    setGrain: (grain: string | undefined) =>
+      update((p) => {
+        if (grain) p.set("grain", grain)
+        else p.delete("grain")
       }),
     setMetric: (m: AnalyticsMetric) =>
       update((p) => {
