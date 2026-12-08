@@ -5,8 +5,6 @@ import { Link } from "react-router"
 import { Side } from "@/components/Side"
 import { Progress } from "@/components/ui/progress"
 import type { Home } from "@/features/overview/data"
-import { formatRelative } from "@/lib/format"
-import { useMinute } from "@/lib/sla"
 
 type Step = NonNullable<Home["setup"]>["items"][number]
 
@@ -79,19 +77,35 @@ function address(u: Home["upcoming"][number]) {
 
 export function Upcoming({ items }: { items: Home["upcoming"] }) {
   const { i18n } = useLingui()
-  const now = useMinute()
   if (items.length === 0) return null
+  const when = new Intl.DateTimeFormat(i18n.locale, {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+  const number = new Intl.NumberFormat(i18n.locale)
   return (
     <Side title={<Trans>Coming up</Trans>}>
-      <ul className="flex flex-col">
+      <ul className="-mx-2 flex flex-col">
         {items.slice(0, 5).map((u) => {
           const Icon = ICONS[u.kind]
+          const recipients = u.recipients === undefined ? undefined : number.format(u.recipients)
           return (
             <li key={`${u.kind}-${u.id}`}>
-              <Link to={address(u)} className="-mx-2 flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-muted">
+              <Link to={address(u)} className="flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-muted">
                 <Icon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate">{u.title}</span>
-                <span className="shrink-0 text-muted-foreground">{formatRelative(u.at, i18n.locale, now)}</span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate">{u.title}</span>
+                  {recipients && (
+                    <span className="text-xs text-muted-foreground">
+                      <Trans>{recipients} recipients</Trans>
+                    </span>
+                  )}
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {when.format(new Date(u.at))}
+                </span>
               </Link>
             </li>
           )

@@ -2,15 +2,17 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { Link } from "react-router"
 
+import { Change } from "@/components/Change"
 import { ProductMark } from "@/components/ProductMark"
 import { Spark } from "@/components/Spark"
 import { StatusBadge } from "@/components/StatusBadge"
 import { Button } from "@/components/ui/button"
-import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Wait } from "@/components/Wait"
-import { rate, type ProductRow } from "@/features/overview/data"
+import { byAttention, change, rate, type ProductRow } from "@/features/overview/data"
+import { HealthNote } from "@/features/overview/HealthNote"
 import { formatSpan } from "@/lib/format"
+import { useMinute } from "@/lib/sla"
 
 const SHOWN = 10
 
@@ -22,120 +24,149 @@ function None() {
   )
 }
 
-export function ProductTable({ rows }: { rows: ProductRow[] }) {
+function Name({ row }: { row: ProductRow }) {
+  return (
+    <Link
+      to={`/products/${row.inbox.id}`}
+      className="flex min-w-0 items-center gap-3 outline-none after:absolute after:inset-0 focus-visible:underline"
+    >
+      <ProductMark inbox={row.inbox} />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">{row.inbox.name}</span>
+        <HealthNote row={row} />
+      </span>
+    </Link>
+  )
+}
+
+function Waiting({ row }: { row: ProductRow }) {
   const { i18n } = useLingui()
-  const [all, setAll] = useState(false)
-  const shown = all || rows.length <= SHOWN + 2 ? rows : rows.slice(0, SHOWN)
-  const has = {
-    reply: rows.some((r) => r.home.median_first_reply_seconds !== undefined),
-    rating: rows.some((r) => rate(r.home) !== undefined),
-    visitors: rows.some((r) => r.visitors),
-    status: rows.some((r) => r.status),
-  }
+  if (row.home.waiting === 0) return <None />
+  return (
+    <span className="inline-flex items-center gap-2 tabular-nums">
+      {row.home.waiting_since && <Wait since={row.home.waiting_since} />}
+      <span className="font-medium">{new Intl.NumberFormat(i18n.locale).format(row.home.waiting)}</span>
+    </span>
+  )
+}
+
+export function ProductTable({ rows: all }: { rows: ProductRow[] }) {
+  const { i18n } = useLingui()
+  const now = useMinute()
+  const [more, setMore] = useState(false)
+  const rows = byAttention(all, now)
+  const shown = more || rows.length <= SHOWN + 2 ? rows : rows.slice(0, SHOWN)
+  const has = { visitors: rows.some((r) => r.visitors), status: rows.some((r) => r.status) }
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" })
   return (
-    <section className="flex flex-col items-start gap-2">
-      <h2 className="font-medium">
-        <Trans>Products</Trans>
-      </h2>
-      <TableBox>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>
-                <Trans>Product</Trans>
-              </TableHead>
+    <section className="flex flex-col overflow-hidden rounded-lg border">
+      <header className="flex items-center gap-2 border-b bg-muted/50 px-4 py-2.5 text-sm">
+        <h2 className="font-medium">
+          <Trans>Products</Trans>
+          <span className="ms-2 font-normal text-muted-foreground tabular-nums">{rows.length}</span>
+        </h2>
+        <span className="ms-auto text-xs text-muted-foreground">
+          <Trans>Needing attention first</Trans>
+        </span>
+      </header>
+      <ul className="md:hidden">
+        {shown.map((row) => (
+          <li key={row.inbox.id} className="relative flex items-center gap-3 border-b px-4 py-3 last:border-b-0">
+            <span className="min-w-0 flex-1">
+              <Name row={row} />
+            </span>
+            <Waiting row={row} />
+          </li>
+        ))}
+      </ul>
+      <Table className="max-md:hidden">
+        <TableHeader>
+          <TableRow>
+            <TableHead className="ps-4">
+              <Trans>Product and health</Trans>
+            </TableHead>
+            <TableHead className="text-end">
+              <Trans>Waiting</Trans>
+            </TableHead>
+            <TableHead className="text-end">
+              <Trans>First reply</Trans>
+            </TableHead>
+            <TableHead className="text-end">
+              <Trans>Satisfaction</Trans>
+            </TableHead>
+            {has.visitors && (
               <TableHead className="text-end">
-                <Trans>Waiting</Trans>
+                <Trans>Visitors, today</Trans>
               </TableHead>
-              {has.reply && (
-                <TableHead className="hidden text-end md:table-cell">
-                  <Trans>First reply</Trans>
-                </TableHead>
-              )}
-              {has.rating && (
-                <TableHead className="hidden text-end md:table-cell">
-                  <Trans>Satisfaction</Trans>
-                </TableHead>
-              )}
-              {has.visitors && (
-                <>
-                  <TableHead className="text-end">
-                    <Trans>Visitors today</Trans>
-                  </TableHead>
-                  <TableHead className="hidden lg:table-cell" />
-                </>
-              )}
-              {has.status && (
-                <TableHead className="hidden sm:table-cell">
-                  <Trans>Status</Trans>
-                </TableHead>
-              )}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {shown.map(({ inbox, home, visitors, status }) => {
-              const happy = rate(home)
-              return (
-                <TableRow key={inbox.id} className="relative">
-                  <TableCell>
-                    <Link
-                      to={`/products/${inbox.id}`}
-                      className="flex items-center gap-3 font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
-                    >
-                      <ProductMark inbox={inbox} />
-                      <span className="max-w-32 truncate sm:max-w-60">{inbox.name}</span>
-                    </Link>
-                  </TableCell>
+            )}
+            {has.status && (
+              <TableHead className="pe-4 max-lg:hidden">
+                <Trans>Status page</Trans>
+              </TableHead>
+            )}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {shown.map((row) => {
+            const { home, visitors, status } = row
+            const happy = rate(home)
+            const days = visitors?.days ?? []
+            const week = days.slice(-7).reduce((n, d) => n + d, 0)
+            const before = days.slice(-14, -7).reduce((n, d) => n + d, 0)
+            return (
+              <TableRow key={row.inbox.id} className="relative">
+                <TableCell className="max-w-72 ps-4">
+                  <Name row={row} />
+                </TableCell>
+                <TableCell className="text-end">
+                  <Waiting row={row} />
+                </TableCell>
+                <TableCell className="text-end tabular-nums">
+                  {home.median_first_reply_seconds === undefined ? (
+                    <None />
+                  ) : (
+                    formatSpan(home.median_first_reply_seconds, i18n.locale)
+                  )}
+                </TableCell>
+                <TableCell className="text-end tabular-nums">
+                  {happy === undefined ? <None /> : percent.format(happy)}
+                </TableCell>
+                {has.visitors && (
                   <TableCell className="text-end tabular-nums">
-                    {home.waiting > 0 ? (
+                    {visitors ? (
                       <span className="inline-flex items-center gap-2">
-                        {home.waiting_since && <Wait since={home.waiting_since} />}
-                        <span className="font-medium">{number.format(home.waiting)}</span>
+                        {number.format(visitors.today)}
+                        <Spark data={days} className="h-5 w-12 text-muted-foreground max-lg:hidden" />
+                        {days.length >= 14 && <Change value={Math.round((change(week, before) ?? 0) * 100) / 100} />}
                       </span>
                     ) : (
-                      <None />
+                      <span className="text-muted-foreground">
+                        <Trans>Not measured</Trans>
+                      </span>
                     )}
                   </TableCell>
-                  {has.reply && (
-                    <TableCell className="hidden text-end tabular-nums md:table-cell">
-                      {home.median_first_reply_seconds === undefined ? (
-                        <None />
-                      ) : (
-                        formatSpan(home.median_first_reply_seconds, i18n.locale)
-                      )}
-                    </TableCell>
-                  )}
-                  {has.rating && (
-                    <TableCell className="hidden text-end tabular-nums md:table-cell">
-                      {happy === undefined ? <None /> : percent.format(happy)}
-                    </TableCell>
-                  )}
-                  {has.visitors && (
-                    <>
-                      <TableCell className="text-end tabular-nums">
-                        {visitors ? number.format(visitors.today) : <None />}
-                      </TableCell>
-                      <TableCell className="hidden lg:table-cell">
-                        {visitors && <Spark data={visitors.days} />}
-                      </TableCell>
-                    </>
-                  )}
-                  {has.status && (
-                    <TableCell className="hidden sm:table-cell">{status && <StatusBadge state={status} />}</TableCell>
-                  )}
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
-      </TableBox>
+                )}
+                {has.status && (
+                  <TableCell className="pe-4 max-lg:hidden">
+                    {status ? <StatusBadge state={status} /> : <None />}
+                  </TableCell>
+                )}
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
       {shown.length < rows.length && (
-        <Button variant="ghost" size="sm" onClick={() => setAll(true)}>
+        <Button variant="ghost" size="sm" className="m-2 self-start" onClick={() => setMore(true)}>
           <Plural value={rows.length} one="Show # product" other="Show all # products" />
         </Button>
       )}
+      <p className="border-t bg-muted/30 px-4 py-2 text-xs text-muted-foreground max-md:hidden">
+        <Trans>
+          Health comes from who is waiting, satisfaction and the status page. Click a product to see only its work.
+        </Trans>
+      </p>
     </section>
   )
 }

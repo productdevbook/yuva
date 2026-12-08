@@ -9,7 +9,7 @@ import type { Home } from "@/features/overview/data"
 import { productOf, type Product } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
-type Task = {
+export type Task = {
   key: string
   icon: LucideIcon
   late?: boolean
@@ -19,7 +19,7 @@ type Task = {
   to: string
 }
 
-function useTasks(home: Home, products: Product[], productId: string): Task[] {
+export function useTasks(home: Home, products: Product[], productId: string): Task[] {
   const { t } = useLingui()
   const drafts = useBroadcasts(productId, ["draft"], "once").data?.pages[0]?.items ?? []
   const { waiting, oldest_waiting: oldest, unassigned } = home.inbox

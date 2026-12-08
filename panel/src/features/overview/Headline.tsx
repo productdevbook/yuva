@@ -18,14 +18,14 @@ function Longest({ since }: { since: string }) {
 
 function Sentence({ children, more }: { children: React.ReactNode; more: React.ReactNode }) {
   return (
-    <p className="text-3xl leading-tight font-medium tracking-tight text-balance md:text-4xl">
+    <p className="text-[1.7rem] leading-tight font-medium tracking-tight text-balance md:text-3xl">
       {children}
       <span className="block text-muted-foreground">{more}</span>
     </p>
   )
 }
 
-export function Headline({ home, fresh }: { home: Home; fresh: boolean }) {
+export function Headline({ home, fresh, children }: { home: Home; fresh: boolean; children?: React.ReactNode }) {
   const { waiting, oldest_waiting: oldest } = home.inbox
   if (fresh)
     return (
@@ -40,7 +40,7 @@ export function Headline({ home, fresh }: { home: Home; fresh: boolean }) {
       </Sentence>
     )
   return (
-    <div className="flex min-w-0 flex-col items-start gap-5">
+    <div className="flex min-w-0 flex-col items-start gap-4">
       <Sentence more={<Longest since={oldest.since} />}>
         <Plural
           value={waiting}
@@ -48,7 +48,8 @@ export function Headline({ home, fresh }: { home: Home; fresh: boolean }) {
           other="# people are waiting for your reply."
         />
       </Sentence>
-      <LinkButton size="lg" to={`/inbox/${oldest.id}`}>
+      {children}
+      <LinkButton size="lg" to={`/inbox/${oldest.id}`} className="max-sm:h-11 max-sm:w-full">
         <Trans>Start replying</Trans>
         <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
       </LinkButton>
