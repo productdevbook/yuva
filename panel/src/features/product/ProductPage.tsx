@@ -14,6 +14,7 @@ import { useHome } from "@/features/overview/queries"
 import { Sections } from "@/features/overview/Sections"
 import { Todo } from "@/features/overview/Todo"
 import { ProductAbout } from "@/features/product/ProductAbout"
+import { ProductHelp } from "@/features/product/ProductHelp"
 import { ProductParts } from "@/features/product/ProductParts"
 import { ProductTeam } from "@/features/product/ProductTeam"
 import { useVisitorsOf } from "@/features/product/queries"
@@ -68,6 +69,7 @@ function Content({ product, products }: { product: Product; products: Product[] 
         <>
           <Todo home={home.data} products={products} productId={id} />
           <Sections home={home.data} products={products} productId={id} />
+          <ProductHelp productId={id} />
         </>
       ) : (
         home.isPending && <Skeleton className="h-64 w-full" />
