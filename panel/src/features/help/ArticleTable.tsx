@@ -62,7 +62,7 @@ export function ArticleTable({
   const number = new Intl.NumberFormat(i18n.locale)
   const many = center.locales.length > 1
   const { selection, cursorId } = list
-  const span = 7 + (many ? 1 : 0)
+  const span = 8 + (many ? 1 : 0)
   const groupOf = (a: HelpArticleSummary) => a.collection_id ?? ""
   const hide = "max-md:hidden"
   return (
@@ -99,6 +99,12 @@ export function ArticleTable({
           </TableHead>
           <TableHead className={cn("text-end", hide)}>
             <Trans>Conversations</Trans>
+          </TableHead>
+          <TableHead
+            className={cn("text-end", hide)}
+            title={t`Reads minus conversations. Reads are approximate: one per address, article and hour.`}
+          >
+            <Trans>Read, no conversation</Trans>
           </TableHead>
           <TableHead className="text-end max-sm:hidden">
             <Trans>Updated</Trans>
@@ -186,6 +192,11 @@ export function ArticleTable({
                   )}
                 >
                   {!published || blank ? "—" : number.format(s?.conversations ?? 0)}
+                </TableCell>
+                <TableCell className={cn("text-end tabular-nums text-muted-foreground", hide)}>
+                  {!published || blank
+                    ? "—"
+                    : `~${number.format(Math.max((s?.views ?? 0) - (s?.conversations ?? 0), 0))}`}
                 </TableCell>
                 <TableCell className="text-end whitespace-nowrap text-muted-foreground max-sm:hidden">
                   {formatRelative(a.updated_at, i18n.locale)}
