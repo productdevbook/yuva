@@ -103,7 +103,7 @@ export function useIdeas(inboxId: string, q: string) {
   }
 }
 
-export function useLinkIdea({ id: conversationId }: Conversation) {
+export function useLinkIdea({ id: conversationId }: { id: string }) {
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
   return useMutation({
@@ -116,6 +116,7 @@ export function useLinkIdea({ id: conversationId }: Conversation) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: keys.conversation(ws, conversationId) })
       void qc.invalidateQueries({ queryKey: keys.roadmap(ws) })
+      void qc.invalidateQueries({ queryKey: keys.conversationLists(ws) })
     },
   })
 }

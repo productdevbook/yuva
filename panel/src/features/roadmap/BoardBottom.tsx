@@ -1,14 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { InboxIcon } from "lucide-react"
+import { useState } from "react"
 import { Link } from "react-router"
 
 import { Bars } from "@/components/Bars"
+import { Button } from "@/components/ui/button"
 import { LinkButton } from "@/components/LinkButton"
 import { useInboxLink } from "@/features/inbox/address"
 import { useConversations } from "@/features/inbox/queries"
 import { ConversationItem } from "@/features/linked/ConversationItem"
 import { Box } from "@/features/public/Box"
 import { RangeChoice, rangeOf, Tiles } from "@/features/public/Tiles"
+import { LinkIdea } from "@/features/roadmap/LinkIdea"
 import { ideasIn, useIdeas, type Board } from "@/features/roadmap/queries"
 import { useAddress } from "@/hooks/use-address"
 import { useMinute } from "@/lib/sla"
@@ -21,6 +24,7 @@ function Unlinked({ board }: { board: Board }) {
   const inboxLink = useInboxLink()
   const list = useConversations({ kind: ["feedback"], inbox_id: board.inbox_id, idea: "none" })
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
+  const [linking, setLinking] = useState<string>()
   if (items.length === 0) return null
   return (
     <Box
@@ -42,13 +46,19 @@ function Unlinked({ board }: { board: Board }) {
         {items.slice(0, SHOWN).map((c) => (
           <ConversationItem key={c.id} c={c} to={inboxLink({}, c.id)}>
             {() => (
-              <LinkButton variant="outline" size="sm" to={inboxLink({}, c.id)}>
-                <Trans>Open</Trans>
-              </LinkButton>
+              <>
+                <Button variant="outline" size="sm" onClick={() => setLinking(c.id)}>
+                  <Trans>Link to an idea</Trans>
+                </Button>
+                <LinkButton variant="outline" size="sm" to={inboxLink({}, c.id)}>
+                  <Trans>Open</Trans>
+                </LinkButton>
+              </>
             )}
           </ConversationItem>
         ))}
       </ul>
+      {linking && <LinkIdea id={linking} inboxId={board.inbox_id} onClose={() => setLinking(undefined)} />}
     </Box>
   )
 }
