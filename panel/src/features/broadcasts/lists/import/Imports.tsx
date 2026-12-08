@@ -5,7 +5,6 @@ import { BackButton } from "@/components/BackButton"
 import { DataTable } from "@/components/DataTable"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { SettingsPart } from "@/components/SettingsPart"
 import {
   isOpen,
   isRunning,
@@ -20,6 +19,8 @@ import { Result, Running } from "@/features/broadcasts/lists/import/Outcome"
 import { Review } from "@/features/broadcasts/lists/import/Review"
 import { Upload } from "@/features/broadcasts/lists/import/Upload"
 import { useNumber } from "@/features/broadcasts/numbers"
+import { Part } from "@/features/broadcasts/DraftParts"
+import { Steps } from "@/features/broadcasts/lists/import/Steps"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import type { ListImport, MailingList } from "@/lib/api"
@@ -34,15 +35,18 @@ function Stage({
   onCancel,
   cancelling,
   onAnother,
+  reviewing,
+  setReviewing,
 }: {
   list: MailingList
   imp: ListImport
   onCancel: () => void
   cancelling: boolean
   onAnother: () => void
+  reviewing: boolean
+  setReviewing: (on: boolean) => void
 }) {
   const { canManage } = useSession()
-  const [reviewing, setReviewing] = useState(false)
   if (isRunning(imp.state))
     return <Running imp={imp} onCancel={canManage ? onCancel : undefined} cancelling={cancelling} />
   if (imp.state !== "ready")
@@ -72,7 +76,19 @@ function ImportView({ list, id, onDone }: { list: MailingList; id: string; onDon
   const imp = useListImport(list.id, id)
   const cancel = useCancelImport(list.id, id)
   const [confirm, dialog] = useConfirm()
+  const [reviewing, setReviewing] = useState(false)
   const i = imp.data
+  const step = !i
+    ? 1
+    : i.state === "validating"
+      ? 1
+      : i.state === "importing"
+        ? 3
+        : i.state !== "ready"
+          ? 4
+          : reviewing
+            ? 2
+            : 1
   const askCancel = () =>
     confirm({
       title: <Trans>Cancel this import?</Trans>,
@@ -100,8 +116,17 @@ function ImportView({ list, id, onDone }: { list: MailingList; id: string; onDon
           </>
         )}
       </div>
+      {i && <Steps at={step} />}
       {i ? (
-        <Stage list={list} imp={i} onCancel={askCancel} cancelling={cancel.isPending} onAnother={onDone} />
+        <Stage
+          list={list}
+          imp={i}
+          onCancel={askCancel}
+          cancelling={cancel.isPending}
+          onAnother={onDone}
+          reviewing={reviewing}
+          setReviewing={setReviewing}
+        />
       ) : imp.isPending ? (
         <RowSkeletons count={3} />
       ) : (
@@ -120,7 +145,7 @@ function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => 
   const items = imports.data?.pages.flatMap((p) => p.items) ?? []
   const started = (i: ListImport) => ["done", "cancelled", "importing"].includes(i.state)
   return (
-    <SettingsPart title={<Trans>All imports</Trans>}>
+    <Part title={<Trans>All imports</Trans>} text={<Trans>Imports in a workspace run one at a time.</Trans>}>
       <ErrorAlert error={imports.error} />
       <DataTable<ListImport>
         label={t`All imports`}
@@ -151,7 +176,7 @@ function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => 
         ]}
       />
       <MoreButton query={imports} />
-    </SettingsPart>
+    </Part>
   )
 }
 
@@ -165,7 +190,7 @@ export function Imports({ list }: { list: MailingList }) {
     return <ImportView key={current} list={list} id={current} onDone={() => set({ import: "" })} />
   return (
     <div className="flex flex-col gap-6">
-      <SettingsPart
+      <Part
         title={<Trans>Import from a CSV file</Trans>}
         text={
           <Trans>
@@ -182,7 +207,7 @@ export function Imports({ list }: { list: MailingList }) {
             onCreated={(i) => open(i.id)}
           />
         )}
-      </SettingsPart>
+      </Part>
       <History list={list} onOpen={open} />
     </div>
   )

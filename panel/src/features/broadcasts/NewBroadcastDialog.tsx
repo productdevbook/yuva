@@ -20,17 +20,25 @@ import { useInboxes } from "@/lib/workspace"
 
 const DAY = 1440
 
-export function NewBroadcastDialog({ triggered = false, onClose }: { triggered?: boolean; onClose: () => void }) {
+export function NewBroadcastDialog({
+  triggered = false,
+  list,
+  onClose,
+}: {
+  triggered?: boolean
+  list?: { id: string; inbox_id: string }
+  onClose: () => void
+}) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const at = useScoped()
   const inboxes = useInboxes().data ?? []
   const scope = useProductInbox()
-  const [picked, setPicked] = useState("")
+  const [picked, setPicked] = useState(list?.inbox_id ?? "")
   const inbox = picked || scope || (inboxes[0]?.id ?? "")
   const [name, setName] = useState("")
-  const [basis, setBasis] = useState<BroadcastBasis>("service")
-  const [lists, setLists] = useState<string[]>([])
+  const [basis, setBasis] = useState<BroadcastBasis>(list ? "marketing" : "service")
+  const [lists, setLists] = useState<string[]>(list ? [list.id] : [])
   const sender = useReadySender(inbox)
   const create = useCreateBroadcast()
   const marketing = triggered && basis === "marketing"
@@ -59,10 +67,14 @@ export function NewBroadcastDialog({ triggered = false, onClose }: { triggered?:
               ...(triggered
                 ? {
                     kind: "triggered" as const,
-                    trigger: { event: "contact_identified" as const, delay_minutes: DAY, basis },
+                    trigger: list
+                      ? { event: "subscribed" as const, list_id: list.id, delay_minutes: DAY, basis }
+                      : { event: "contact_identified" as const, delay_minutes: DAY, basis },
                     audience: { list_ids: marketing ? lists : [], conditions: [], locales: [] },
                   }
-                : {}),
+                : list
+                  ? { audience: { list_ids: [list.id], conditions: [], locales: [] } }
+                  : {}),
             },
             { onSuccess: (b) => void navigate(at(broadcastLink(b.id))) }
           )
