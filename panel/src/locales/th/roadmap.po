@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "ความคิดเห็นที่เชื่อมโยง {linked}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "โพสต์รออนุมัติ {pending}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "เพิ่มช่องทางแชตเว็บ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "เพิ่มไอเดีย"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "ทุกขั้น"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "อนุมัติ"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "สร้างบอร์ดแล้ว"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "ช่องทางแชท"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "สร้างปัญหา"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "สร้างบอร์ด"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "ลูกค้าอ่านบนบอร์ดสาธารณะและโหวตให้"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "ซ่อน"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "เพิ่มไอเดียแล้ว"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "ไอเดีย โหวต และขั้นต่างๆ พร้อมความคิดเห็นที่อยู่เบื้องหลังแต่ละไอเดีย ยังไม่มีอะไรเป็นสาธารณะ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ปัญหา"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "เชื่อมโยงปัญหา"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "ย้าย “{title}”"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "ย้าย {title}"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "ย้ายไอเดียไปยังขั้น"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "ย้ายไอเดียไปขั้นถัดไป"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "ย้ายไอเดียไปขั้นก่อนหน้า"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "ย้ายไปที่"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "ไม่มีไอเดียที่ตรงกัน"
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "ยังไม่มีไอเดีย"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "ปิด"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ไม่บังคับ โพสต์เป็นคำตอบสาธารณะของคุณในไอเดีย ใช้ Markdown ได้"
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "ผลิตภัณฑ์"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "หน้าสาธารณะ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "เผยแพร่หลังจากคุณอนุมัติผู้เขียนหนึ่งครั้ง"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "เผยแพร่ทันที"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "แผนงาน"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "การตั้งค่าโรดแมป"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "การตั้งค่า"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "แสดงสิ่งที่วางแผนไว้ ให้ลูกค้าโหวต และแจ้งเมื่อออกแล้ว"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "ประวัติขั้น"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "ผู้อ่านแนะนำ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "ข้อเสนอจากผู้อ่าน"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "แจ้งผู้ที่ติดตาม"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "ความคืบหน้าของความคิดเห็
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "บอร์ดสาธารณะฝังแชตเว็บของผลิตภัณฑ์ ซึ่งยังไม่มี"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "ชื่อเรื่อง"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "ยกเลิกการเชื่อมโยง {key}"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "ดูบนบอร์ดสาธารณะ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "โหวต"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "โหวตและการตอบกลับใช้ได้ทั้งสองแบบ ผู้เขียนที่ถูกทำเครื่องหมายเป็นสแปมต้องรอเสมอ"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "เขียนสิ่งที่คุณอาจสร้าง ลูกค้าโหวต และคุณแจ้งเมื่อออกแล้ว"

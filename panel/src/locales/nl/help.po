@@ -62,7 +62,7 @@ msgstr "Een voormalig teamlid"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "Een groep artikelen. Eén naam is genoeg om te beginnen."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,20 +74,20 @@ msgstr "Subcollectie toevoegen"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "Voeg de talen toe in de instellingen en importeer dan opnieuw."
 
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "Alle artikelen"
 
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "Een adres, een link of een nummer"
 
 #: src/features/help/Revisions.tsx
 msgid "An API key"
@@ -130,11 +130,11 @@ msgstr "Artikelen die niet hebben geholpen"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "Artikelen die je klanten lezen voordat ze je schrijven."
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "Artikelen die je klanten lezen voordat ze je schrijven. Er is nog niets openbaar."
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +150,11 @@ msgstr "Boek"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "Neem je artikelen mee"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "Haalt de collecties en artikelen van een ander helpcentrum binnen als concepten. De bron wordt alleen gelezen."
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +190,7 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Filters wissen"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -210,7 +210,7 @@ msgstr "Collecties"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "Collecties groeperen artikelen zodat bezoekers kunnen bladeren. Artikelen kunnen ook zonder collectie blijven."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,11 +268,11 @@ msgstr "Vertaling verwijderen"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Verwijderd"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "Verwijdert de collecties, artikelen, revisies en tellers. Het openbare adres werkt niet meer."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
@@ -292,7 +292,7 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "Downloaden als CSV"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
@@ -308,7 +308,7 @@ msgstr "Concepten"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "Eerdere imports"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -342,7 +342,7 @@ msgstr "Failed"
 
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "Van een Zendesk Guide- of Help Scout Docs-site, met vertalingen en afbeeldingen, als concepten."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +361,7 @@ msgstr "Helpcentrum"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "Helpcentrum aangemaakt"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,7 +369,7 @@ msgstr "Helpcentrum verwijderd"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "Instellingen van het helpcentrum"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -385,7 +385,7 @@ msgstr "Pictogram"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "Importeren"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +407,7 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "Open in Help Scout Je profiel, dan API-sleutels. De sleutel wordt verwijderd als de import eindigt."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -458,7 +458,7 @@ msgstr "Mail"
 
 #: src/features/help/HelpAside.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "Collecties beheren"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +482,11 @@ msgstr "Omhoog"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "Verplaatst"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "Teruggeplaatst"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -539,19 +539,19 @@ msgstr "Nog geen eerdere versies."
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "Er is geen Zendesk-account aangemeld. Een eigenaar of beheerder start eerst een Zendesk-migratie; de alleen-lezentoegang daarvan wordt hier hergebruikt."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "Niet geïmporteerd, omdat het helpcentrum ze niet aanbiedt: {skipped}."
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "Niet in elke taal benoemd"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "Uit: een concept dat je sinds de laatste import hebt bewerkt, blijft behouden."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +559,7 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "Eén pad per regel. De chatwidget stelt dit artikel daar voor."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +591,7 @@ msgstr "Voorbeeld van het artikel"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Openbare pagina's"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,7 +600,7 @@ msgstr "Publiceren"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "Wijzigingen publiceren"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -632,7 +632,7 @@ msgstr "Hersteld"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "Een versie herstellen vervangt het concept. De gepubliceerde tekst blijft tot je publiceert."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
@@ -665,11 +665,11 @@ msgstr "Opgeslagen"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "Artikelen zoeken"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -690,7 +690,7 @@ msgstr "Zoekopdrachten zonder resultaat"
 
 #: src/features/help/HelpAside.tsx
 msgid "See the full report"
-msgstr ""
+msgstr "Het volledige rapport bekijken"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -723,11 +723,11 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "Begin met een titel. De tekst schrijf je daarna."
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "Gestart"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpImport.tsx
@@ -761,11 +761,11 @@ msgstr "De pagina’s werken niet meer voor bezoekers. De concepten blijven en u
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "De alleen-lezeninlog van deze migratie wordt hergebruikt."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "Dit helpcentrum bestaat niet meer."
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -807,7 +807,7 @@ msgstr "Versie hersteld in het concept"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "De openbare pagina bekijken"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
@@ -815,7 +815,7 @@ msgstr "Weergaven"
 
 #: src/features/help/Articles.tsx
 msgid "Views, 7 days"
-msgstr ""
+msgstr "Weergaven, 7 dagen"
 
 #: src/features/help/importText.ts
 msgid "Waiting to start"
@@ -823,7 +823,7 @@ msgstr "Waiting to start"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "Wat bezoekers lezen"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

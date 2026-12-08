@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "Связанных отзывов: {linked}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "Публикаций ждут одобрения: {pending}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "Добавить канал веб-чата"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "Добавить идею"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "Все этапы"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "Одобрить"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "Доска создана"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "Канал чата"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "Создать задачу"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "Создать доску"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "Клиенты читают её на публичной доске и голосуют за неё."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "Скрыть"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "Идея добавлена"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "Идеи, голоса и этапы с отзывами, стоящими за каждой идеей. Пока ничего не опубликовано."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "Задачи"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "Связать задачу"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "Перенести «{title}»"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "Переместить «{title}»"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "Переместить идею на этап"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "Переместить идею на следующий этап"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "Переместить идею на предыдущий этап"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "Переместить в"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "Нет подходящих идей."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "Идей пока нет"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "Выкл."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "Необязательно. Публикуется как ваш публичный ответ на идею. Markdown поддерживается."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "Продукт"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Публичные страницы"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "Публикуется после того, как вы один раз одобрите автора"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "Публикуется сразу"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "Дорожная карта"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "Настройки дорожной карты"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "Настройки"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "Показывайте, что планируете, дайте клиентам голосовать и сообщите им, когда это выйдет."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "История этапов"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "Предложено читателями"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "Предложения читателей"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "Сообщите тем, кто следит"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "Ход выполнения привязанных отзывов не �
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "Публичная доска встраивает веб-чат продукта, а его пока нет."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "Название"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "Отвязать {key}"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "Посмотреть на публичной доске"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "Голоса"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "Голоса и ответы работают в любом случае. Авторы, помеченные как спам, всегда ждут."
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "Напишите, что вы могли бы создать. Клиенты голосуют, а вы сообщаете им, когда это выйдет."

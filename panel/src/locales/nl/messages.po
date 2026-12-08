@@ -33,22 +33,22 @@ msgstr "(geen onderwerp)"
 #. placeholder {0}: center.counts.published_articles
 #: src/features/product/ProductParts.tsx
 msgid "{0, plural, =0 {No articles yet} one {# article} other {# articles}}"
-msgstr ""
+msgstr "{0, plural, =0 {Nog geen artikelen} one {# artikel} other {# artikelen}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
 #: src/features/product/ProductParts.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
-msgstr ""
+msgstr "{0, plural, =0 {Nog geen abonnees} one {# abonnee} other {# abonnees}}"
 
 #. placeholder {0}: p.conversation_count
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "{0, plural, =0 {There are no conversations with them.} one {# conversation is deleted too.} other {# conversations are deleted too.}}"
-msgstr ""
+msgstr "{0, plural, =0 {Er zijn geen gesprekken met hen.} one {# gesprek wordt ook verwijderd.} other {# gesprekken worden ook verwijderd.}}"
 
 #. placeholder {0}: a.messages
 #: src/features/migrations/MapStep.tsx
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
-msgstr ""
+msgstr "{0, plural, one {# toegewezen gesprek} other {# toegewezen gesprekken}}"
 
 #. placeholder {0}: msg.attachments
 #: src/features/migrations/PreviewThread.tsx
@@ -58,7 +58,7 @@ msgstr "{0, plural, one {# bijlage} other {# bijlagen}}"
 #. placeholder {0}: c.auto_replied
 #: src/features/broadcasts/Report.tsx
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
-msgstr ""
+msgstr "{0, plural, one {# automatisch antwoord, alleen geteld} other {# automatische antwoorden, alleen geteld}}"
 
 #. placeholder {0}: f.messages
 #. placeholder {0}: l.conversations
@@ -110,7 +110,7 @@ msgstr "{0, plural, one {# van hen krijgt deze omdat de eigen taal geen versie h
 #. placeholder {0}: c.recipients
 #: src/features/broadcasts/Report.tsx
 msgid "{0, plural, one {# recipient} other {# recipients}}"
-msgstr ""
+msgstr "{0, plural, one {# ontvanger} other {# ontvangers}}"
 
 #. placeholder {0}: d.reply_count
 #: src/features/account/AccountLists.tsx
@@ -125,12 +125,12 @@ msgstr "{0, plural, one {# verzoek} other {# verzoeken}}"
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
 msgid "{0, plural, one {# view} other {# views}}"
-msgstr ""
+msgstr "{0, plural, one {# weergave} other {# weergaven}}"
 
 #. placeholder {0}: d.votes
 #: src/features/account/AccountLists.tsx
 msgid "{0, plural, one {# vote} other {# votes}}"
-msgstr ""
+msgstr "{0, plural, one {# stem} other {# stemmen}}"
 
 #. placeholder {0}: count.recipients
 #: src/features/broadcasts/AudienceSummary.tsx
@@ -140,13 +140,13 @@ msgstr "{0, plural, one {ontvanger} other {ontvangers}}"
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
-msgstr ""
+msgstr "{0, plural, one {Verzonden naar #} other {Verzonden naar #}}"
 
 #. placeholder {0}: rows.length
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "{0, plural, one {Show # product} other {Show all # products}}"
-msgstr ""
+msgstr "{0, plural, one {# product tonen} other {Alle # producten tonen}}"
 
 #. placeholder {0}: c.name
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -156,12 +156,12 @@ msgstr "{0} (private)"
 #. placeholder {0}: failed.length
 #: src/features/contact/DeletePeople.tsx
 msgid "{0} could not be deleted"
-msgstr ""
+msgstr "{0} kon niet worden verwijderd"
 
 #. placeholder {0}: d.name || t`Untitled broadcast`
 #: src/features/overview/Todo.tsx
 msgid "{0} is a draft"
-msgstr ""
+msgstr "{0} is een concept"
 
 #. placeholder {0}: bad[0]
 #: src/components/AddressInput.tsx
@@ -171,17 +171,17 @@ msgstr "{0} is geen e-mailadres"
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
 msgid "{0} pages"
-msgstr ""
+msgstr "{0} pagina's"
 
 #. placeholder {0}: name(p.inbox_id) || p.name
 #: src/features/overview/Todo.tsx
 msgid "{0} reports a problem"
-msgstr ""
+msgstr "{0} meldt een probleem"
 
 #. placeholder {0}: home.inbox.waiting
 #: src/app/ProductItems.tsx
 msgid "{0} waiting"
-msgstr ""
+msgstr "{0} wacht"
 
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
@@ -190,7 +190,7 @@ msgstr ""
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
-msgstr ""
+msgstr "{0}, tot nu toe"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "{address} bounced or complained before. Remove it here, or clear it on the contact to forward there."
@@ -206,11 +206,11 @@ msgstr "{address} staat in Yuva"
 
 #: src/features/auth/SignInPage.tsx
 msgid "{address} signs in through your organisation's identity provider."
-msgstr ""
+msgstr "{address} meldt zich aan via de identiteitsprovider van je organisatie."
 
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
-msgstr ""
+msgstr "{articles, plural, =0 {Nog geen artikelen} one {# artikel} other {# artikelen}}"
 
 #. placeholder {0}: find.count
 #: src/features/conversation/FindBar.tsx
@@ -239,11 +239,11 @@ msgstr "{available} van {total} nu beschikbaar"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{contact}’s conversation was assigned to you"
-msgstr ""
+msgstr "Het gesprek van {contact} is aan jou toegewezen"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "{count, plural, =0 {None} one {#} other {#}}"
-msgstr ""
+msgstr "{count, plural, =0 {Geen} one {#} other {#}}"
 
 #: src/features/migrations/SignInStep.tsx
 msgid "{count, plural, one {# brand} other {# brands}}"
@@ -260,7 +260,7 @@ msgstr "{count, plural, one {# mailbox} other {# mailboxen}}"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
-msgstr ""
+msgstr "{count, plural, one {# bericht} other {# berichten}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -313,15 +313,11 @@ msgstr "{count} instellingen"
 
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
-msgstr ""
+msgstr "{count} suggesties"
 
 #: src/app/AppSidebar.tsx
 msgid "{count} to do"
-msgstr ""
-
-#: src/app/AppHeader.tsx
-#~ msgid "{count} to do, open the inbox"
-#~ msgstr ""
+msgstr "{count} te doen"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -334,7 +330,7 @@ msgstr "{d, plural, one {# dag} other {# dagen}}"
 
 #: src/features/status/NotifyField.tsx
 msgid "{data, plural, one {E-mail # subscriber} other {E-mail # subscribers}}"
-msgstr ""
+msgstr "{data, plural, one {# abonnee mailen} other {# abonnees mailen}}"
 
 #: src/features/broadcasts/Details.tsx
 msgid "{days, plural, one {people who confirmed a subscription during the last # day} other {people who confirmed a subscription during the last # days}}"
@@ -346,11 +342,11 @@ msgstr "{days, plural, one {people who signed in during the last # day} other {p
 
 #: src/features/overview/Headline.tsx
 msgid "{days, plural, one {The longest has waited # day.} other {The longest has waited # days.}}"
-msgstr ""
+msgstr "{days, plural, one {De langste wacht al # dag.} other {De langste wacht al # dagen.}}"
 
 #: src/features/docs/Pages.tsx
 msgid "{days} days"
-msgstr ""
+msgstr "{days} dagen"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/inbox/bulk/useBulk.tsx
@@ -359,7 +355,7 @@ msgstr "{deleted} verwijderd"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} van {total}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "{done} of {total} rows"
@@ -375,7 +371,7 @@ msgstr "{existing} al in Yuva"
 
 #: src/features/broadcasts/Report.tsx
 msgid "{failed} refused by the mail server"
-msgstr ""
+msgstr "{failed} geweigerd door de mailserver"
 
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
@@ -408,7 +404,7 @@ msgstr "{hidden, plural, one {# eerder bericht} other {# eerdere berichten}}"
 
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
-msgstr ""
+msgstr "{hidden, plural, one {# niet gepubliceerd} other {# niet gepubliceerd}}"
 
 #: src/features/migrations/text.ts
 msgid "{host} does not resolve. Check the server's name."
@@ -428,11 +424,11 @@ msgstr "{host} gebruikt Yuva voor zijn discussies. Meld je aan of maak een accou
 
 #: src/features/overview/Headline.tsx
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
-msgstr ""
+msgstr "{hours, plural, one {De langste wacht al # uur.} other {De langste wacht al # uur.}}"
 
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr ""
+msgstr "{ideas, plural, one {# idee} other {# ideeën}}"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "{imported} imported · {already} already in Yuva · {skipped} skipped · {failed} failed"
@@ -444,7 +440,7 @@ msgstr "{imported} geïmporteerd · {skipped} overgeslagen · {failed} mislukt"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "{inboxes, plural, one {# inbox} other {# inboxes}}"
-msgstr ""
+msgstr "{inboxes, plural, one {# mailbox} other {# mailboxen}}"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -460,11 +456,11 @@ msgstr "Nog {left} bij hervatten"
 
 #: src/features/broadcasts/Report.tsx
 msgid "{left} skipped"
-msgstr ""
+msgstr "{left} overgeslagen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "{members, plural, one {# member} other {# members}}"
-msgstr ""
+msgstr "{members, plural, one {# lid} other {# leden}}"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "{met} met, {breached} breached"
@@ -484,7 +480,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 
 #: src/features/overview/Headline.tsx
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
-msgstr ""
+msgstr "{minutes, plural, one {De langste wacht al # minuut.} other {De langste wacht al # minuten.}}"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{mxDomain} has no MX record, so replies to broadcasts cannot arrive. Publish the MX records of your mail service."
@@ -496,7 +492,7 @@ msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {#
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {# day} other {# days}}"
-msgstr ""
+msgstr "{n, plural, one {# dag} other {# dagen}}"
 
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
@@ -512,11 +508,11 @@ msgstr "{n, plural, one {# ontvanger per dag} other {# ontvangers per dag}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr ""
+msgstr "{n, plural, one {# concept verwijderen?} other {# concepten verwijderen?}}"
 
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
-msgstr ""
+msgstr "{n, plural, one {# monitor verwijderen?} other {# monitors verwijderen?}}"
 
 #: src/features/broadcasts/pace.ts
 msgid "{n} a day"
@@ -570,7 +566,7 @@ msgstr "{n} hersteld"
 #: src/components/SelectList.tsx
 #: src/features/contact/DeletePeople.tsx
 msgid "{n} selected"
-msgstr ""
+msgstr "{n} geselecteerd"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "{n} snoozed, back {when}"
@@ -594,7 +590,7 @@ msgstr "{name} kan antwoorden"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "{name} changes this in their own account."
-msgstr ""
+msgstr "{name} wijzigt dit in het eigen account."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} connects from its vendor's cloud, so it needs this server at a public https address. The panel is open at {url}, which it probably cannot reach."
@@ -614,15 +610,15 @@ msgstr "Documentatie van {name}"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "{name} has not added an address to send from."
-msgstr ""
+msgstr "{name} heeft geen adres toegevoegd om vanaf te verzenden."
 
 #: src/features/contact/ContactPage.tsx
 msgid "{name} is blocked. Their mail is refused."
-msgstr ""
+msgstr "{name} is geblokkeerd. Mail van deze afzender wordt geweigerd."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} is connected"
-msgstr ""
+msgstr "{name} is verbonden"
 
 #: src/features/conversation/Collision.tsx
 msgid "{name} is looking at this too."
@@ -630,7 +626,7 @@ msgstr "{name} kijkt hier ook naar."
 
 #: src/features/contact/ContactPage.tsx
 msgid "{name} is no longer blocked"
-msgstr ""
+msgstr "{name} is niet langer geblokkeerd"
 
 #: src/features/conversation/Collision.tsx
 msgid "{name} is typing a reply too."
@@ -654,7 +650,7 @@ msgstr "{name} heeft de chat verlaten · {time} · antwoorden wachten tot diegen
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} loses access at once. Their assigned conversations become unassigned and stay in the inbox."
-msgstr ""
+msgstr "{name} verliest meteen de toegang. Toegewezen gesprekken worden niet meer toegewezen en blijven in de mailbox."
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to another member. You do not read them either way."
@@ -675,7 +671,7 @@ msgstr "{name} via {via}"
 
 #: src/features/status/ComponentRow.tsx
 msgid "{name}, last {days} days"
-msgstr ""
+msgstr "{name}, laatste {days} dagen"
 
 #: src/features/conversation/composer/useReply.ts
 msgid "{names} will be notified"
@@ -696,15 +692,15 @@ msgstr "{open} open"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
-msgstr ""
+msgstr "{out, plural, one {# rij wordt weggelaten.} other {# rijen worden weggelaten.}}"
 
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
-msgstr ""
+msgstr "{part} werkt niet"
 
 #: src/features/broadcasts/Checklist.tsx
 msgid "{passed, plural, one {# check passed} other {# checks passed}}"
-msgstr ""
+msgstr "{passed, plural, one {# controle geslaagd} other {# controles geslaagd}}"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
@@ -809,7 +805,7 @@ msgstr "{rated, plural, one {# beoordeling} other {# beoordelingen}}"
 
 #: src/features/reports/Members.tsx
 msgid "{rated} rated"
-msgstr ""
+msgstr "{rated} beoordeeld"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "{refused} could not be changed"
@@ -821,7 +817,7 @@ msgstr "{removable, plural, one {# geïmporteerd gesprek waarin sindsdien nieman
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{replies} replies today"
-msgstr ""
+msgstr "{replies} antwoorden vandaag"
 
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
@@ -829,7 +825,7 @@ msgstr "{rest, plural, one {en # pagina meer} other {en # pagina’s meer}}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "{role} · member since {since}"
-msgstr ""
+msgstr "{role} · lid sinds {since}"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{rows} rows, read as {encoding}, separated by {delimiter}."
@@ -854,11 +850,11 @@ msgstr "{subscribed} aangemeld"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
-msgstr ""
+msgstr "{unassigned, plural, one {# gesprek heeft niemand toegewezen} other {# gesprekken hebben niemand toegewezen}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{unassigned} open, unassigned"
-msgstr ""
+msgstr "{unassigned} open, niet toegewezen"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{utc} UTC. Nobody is counted until then; you can go back to the draft until it starts."
@@ -886,19 +882,19 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
-msgstr ""
+msgstr "{waiting, plural, one {# persoon wacht op een antwoord} other {# personen wachten op een antwoord}}"
 
 #: src/features/overview/Headline.tsx
 msgid "{waiting, plural, one {# person is waiting for your reply.} other {# people are waiting for your reply.}}"
-msgstr ""
+msgstr "{waiting, plural, one {# persoon wacht op jouw antwoord.} other {# personen wachten op jouw antwoord.}}"
 
 #: src/features/docs/DocsPage.tsx
 msgid "{waiting, plural, one {# post waiting for approval} other {# posts waiting for approval}}"
-msgstr ""
+msgstr "{waiting, plural, one {# bericht wacht op goedkeuring} other {# berichten wachten op goedkeuring}}"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "{waiting} open"
-msgstr ""
+msgstr "{waiting} open"
 
 #: src/features/reports/Ratings.tsx
 msgid "{who} · answered by {name}"
@@ -906,11 +902,11 @@ msgstr "{who} · beantwoord door {name}"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} answered your forward"
-msgstr ""
+msgstr "{who} heeft op je doorgestuurde mail geantwoord"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} assigned {contact}’s conversation to you"
-msgstr ""
+msgstr "{who} heeft het gesprek van {contact} aan jou toegewezen"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "{who} is looking"
@@ -922,7 +918,7 @@ msgstr "{who} typt…"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} mentioned you"
-msgstr ""
+msgstr "{who} heeft je genoemd"
 
 #: src/features/account/AccountLists.tsx
 msgid "{who} replied in <0>{title}</0>"
@@ -1027,7 +1023,7 @@ msgstr "Een catch-all, of een adres op het doorstuurdomein, kan alleen met een D
 
 #: src/features/public/errors.ts
 msgid "A changelog holds at most 50 scheduled entries."
-msgstr ""
+msgstr "Een wijzigingslogboek bevat maximaal 50 geplande vermeldingen."
 
 #: src/features/overview/SetupSteps.tsx
 #: src/features/setup/kinds.ts
@@ -1052,7 +1048,7 @@ msgstr "Een Conditional Access-beleid van je Microsoft 365-organisatie staat dez
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "a contact"
-msgstr ""
+msgstr "een contact"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
@@ -1247,7 +1243,7 @@ msgstr "Er komt een mail binnen"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "A mail filter forwarded {contact}’s e-mail to you"
-msgstr ""
+msgstr "Een mailfilter heeft de e-mail van {contact} naar jou doorgestuurd"
 
 #: src/features/settings/you/events.ts
 msgid "A mail filter notifies me"
@@ -1293,11 +1289,11 @@ msgstr "Een bericht is uit een gesprek verwijderd"
 
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
-msgstr ""
+msgstr "Een monitor merkt een probleem op voordat je klanten dat doen en past de pagina voor je aan."
 
 #: src/features/status/MonitorForm.tsx
 msgid "A monitor sets the state of a component. Add a component to the status page first."
-msgstr ""
+msgstr "Een monitor bepaalt de status van een onderdeel. Voeg eerst een onderdeel toe aan de statuspagina."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -1313,7 +1309,7 @@ msgstr "Een nieuwe versie van Yuva staat klaar."
 
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
-msgstr ""
+msgstr "Een pagina verschijnt hier met de eerste beoordeling of vraag."
 
 #: src/features/status/StatusSettings.tsx
 msgid "A page or a mailto: link where customers get help."
@@ -1329,7 +1325,7 @@ msgstr "Een deel van het bestand was groter dan de server aanneemt. Laad de pagi
 
 #: src/features/status/ComponentForms.tsx
 msgid "A part of your product customers depend on."
-msgstr ""
+msgstr "Een onderdeel van je product waar klanten van afhankelijk zijn."
 
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
@@ -1381,7 +1377,7 @@ msgstr "Een echt adres waar je post ontvangt"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
-msgstr ""
+msgstr "Een antwoord aan de mensen die het vroegen is klaar. Open gesprekken: {open}"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A reply was written in a discussion"
@@ -1512,7 +1508,7 @@ msgstr "Een werkruimte bevat je team, mailboxen en gesprekken. Jij bent de eigen
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
-msgstr ""
+msgstr "Over"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
@@ -1574,7 +1570,7 @@ msgstr "ACS URL"
 
 #: src/features/settings/RowMenu.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Acties voor {name}"
 
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
@@ -1619,10 +1615,6 @@ msgstr "Voorwaarde toevoegen"
 msgid "Add a contact point of type Webhook, paste the address above, keep the method POST and use the contact point in a notification policy. Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Voeg een contactpunt van het type Webhook toe, plak het adres hierboven, laat de methode op POST staan en gebruik het contactpunt in een meldingsbeleid. Actieve alerts laten de monitor uitvallen, opgeloste herstellen hem."
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Add a description"
-#~ msgstr ""
-
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
 msgstr "Add a domain"
@@ -1652,7 +1644,7 @@ msgstr "Passkey toevoegen"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add a person"
-msgstr ""
+msgstr "Persoon toevoegen"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
@@ -1672,7 +1664,7 @@ msgstr "Abonnee toevoegen aan {listName}"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Add a web chat channel"
-msgstr ""
+msgstr "Webchatkanaal toevoegen"
 
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Add a website chat in the inbox settings"
@@ -1690,7 +1682,7 @@ msgstr "Adres toevoegen"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Add an e-mail address"
-msgstr ""
+msgstr "E-mailadres toevoegen"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -1718,7 +1710,7 @@ msgstr "Kanaal toevoegen"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
-msgstr ""
+msgstr "Chat aan je website toevoegen"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -1753,7 +1745,7 @@ msgstr "Add image"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add inboxes"
-msgstr ""
+msgstr "Mailboxen toevoegen"
 
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
@@ -1770,11 +1762,11 @@ msgstr "Labels toevoegen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add member"
-msgstr ""
+msgstr "Lid toevoegen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add members"
-msgstr ""
+msgstr "Leden toevoegen"
 
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/StatusPage.tsx
@@ -1797,7 +1789,7 @@ msgstr "Add people on their first sign-in"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
-msgstr ""
+msgstr "Persoon toevoegen"
 
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/setup/AddChannelPage.tsx
@@ -1806,7 +1798,7 @@ msgstr "Product toevoegen"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
-msgstr ""
+msgstr "Voeg beoordelingen en vragen toe onder de documentatie op je eigen site. Ze komen hier binnen met de pagina waar ze over gaan."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -1815,11 +1807,11 @@ msgstr "Abonnee toevoegen"
 
 #: src/features/status/Components.tsx
 msgid "Add the parts of your product customers depend on: the app, the API, payments."
-msgstr ""
+msgstr "Voeg de onderdelen van je product toe waar klanten van afhankelijk zijn: de app, de API, betalingen."
 
 #: src/features/overview/Aside.tsx
 msgid "Add the SDK to your app"
-msgstr ""
+msgstr "Voeg de SDK toe aan je app"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add the server in a terminal:"
@@ -1831,19 +1823,19 @@ msgstr "Toevoegen aan Cursor"
 
 #: src/features/status/UpdateForm.tsx
 msgid "Add to the draft"
-msgstr ""
+msgstr "Aan het concept toevoegen"
 
 #: src/features/product/ProductParts.tsx
 msgid "Add to this product"
-msgstr ""
+msgstr "Aan dit product toevoegen"
 
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
-msgstr ""
+msgstr "Voeg je handtekening toe"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "added"
-msgstr ""
+msgstr "toegevoegd"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
@@ -1883,7 +1875,7 @@ msgstr "Het domein {domain} toegevoegd voor single sign-on"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once."
-msgstr ""
+msgstr "Toevoegen en verwijderen gaan meteen in."
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/public/CreatePage.tsx
@@ -1894,13 +1886,9 @@ msgstr ""
 msgid "Address"
 msgstr "Adres"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Address approved"
-#~ msgstr "Adres goedgekeurd"
-
 #: src/features/public/writing/SlugField.tsx
 msgid "Address ending"
-msgstr ""
+msgstr "Adres eindigt op"
 
 #: src/features/settings/products/ChannelText.tsx
 msgid "Address lost"
@@ -1912,7 +1900,7 @@ msgstr "Adres niet geverifieerd"
 
 #: src/features/status/MonitorToken.tsx
 msgid "Address of {name}"
-msgstr ""
+msgstr "Adres van {name}"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Address of your {provider}"
@@ -1939,15 +1927,7 @@ msgstr "Adressen"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves."
-msgstr ""
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
-#~ msgstr "Adressen die {name} heeft toegevoegd om mail te versturen. Adressen die op goedkeuring wachten, hebben een eigenaar of beheerder nodig."
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses to send from"
-#~ msgstr "Adressen om vanaf te versturen"
+msgstr "Adressen die {name} heeft toegevoegd om mail vanaf te verzenden. Goedkeuren gaat meteen in; een eigenaar of beheerder keurt goed."
 
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/lib/enums.ts
@@ -1981,7 +1961,7 @@ msgstr "Medewerkers vullen ze naast het gesprek in, zoals een bestelnummer."
 
 #: src/features/public/SettingsForm.tsx
 msgid "Agents may publish"
-msgstr ""
+msgstr "Agents mogen publiceren"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Agents see the inboxes they were given and answer in them."
@@ -2032,7 +2012,7 @@ msgstr "Alle componenten"
 
 #: src/features/inbox/EmptyList.tsx
 msgid "All done"
-msgstr ""
+msgstr "Alles klaar"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -2054,7 +2034,7 @@ msgstr "Alle gesprekken, berichten en bijlagen worden mee verwijderd. Dit kan ni
 
 #: src/features/contact/MergeDialog.tsx
 msgid "All of this moves from {gone} to {kept}, and {gone} is deleted. This cannot be undone."
-msgstr ""
+msgstr "Dit alles gaat van {gone} naar {kept}, en {gone} wordt verwijderd. Dit kan niet ongedaan worden gemaakt."
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "All parts arrived. Reading the file…"
@@ -2062,7 +2042,7 @@ msgstr "Alle delen zijn aangekomen. Bestand lezen…"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "All people"
-msgstr ""
+msgstr "Alle personen"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
@@ -2080,7 +2060,7 @@ msgstr "Alle scopes"
 
 #: src/features/overview/Aside.tsx
 msgid "All setup steps"
-msgstr ""
+msgstr "Alle installatiestappen"
 
 #: src/features/docs/DocsPage.tsx
 msgid "All sites"
@@ -2092,7 +2072,7 @@ msgstr "Toestaan"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Allow again"
-msgstr ""
+msgstr "Weer toestaan"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous users"
@@ -2109,7 +2089,7 @@ msgstr "Bureaubladmeldingen toestaan"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Allow e-mail to {email} again"
-msgstr ""
+msgstr "E-mail naar {email} weer toestaan"
 
 #: src/features/oauth/Consent.tsx
 msgid "Allow it to"
@@ -2308,7 +2288,7 @@ msgstr "Een https-afbeelding."
 
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
-msgstr ""
+msgstr "Er loopt al een import in dit helpcentrum."
 
 #: src/features/settings/connections/apiText.ts
 msgid "An incident or maintenance changed or got an update"
@@ -2340,7 +2320,7 @@ msgstr "Een eigenaar of beheerder moet dit adres goedkeuren, omdat mail naar het
 
 #: src/features/overview/OverviewPage.tsx
 msgid "An owner or admin of the workspace can give you access."
-msgstr ""
+msgstr "Een eigenaar of beheerder van de werkruimte kan je toegang geven."
 
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/you/events.ts
@@ -2354,7 +2334,7 @@ msgstr "Een SLA-doel is overschreden"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "An SLA target was missed in {contact}’s conversation"
-msgstr ""
+msgstr "Een SLA-doel is gemist in het gesprek van {contact}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "an unknown person"
@@ -2433,7 +2413,7 @@ msgstr "Another member has already linked this Slack user."
 
 #: src/features/public/errors.ts
 msgid "Another page already uses this address, now or before."
-msgstr ""
+msgstr "Een andere pagina gebruikt dit adres al, nu of eerder."
 
 #: src/features/public/DomainState.tsx
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
@@ -2482,7 +2462,7 @@ msgstr "Antwoord gewist"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
-msgstr ""
+msgstr "Beantwoord lezers waar ze vastlopen"
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "Answer to a forward from {author}"
@@ -2490,7 +2470,7 @@ msgstr "Antwoord op een doorgestuurd bericht van {author}"
 
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
-msgstr ""
+msgstr "Beantwoord je supportadres"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
@@ -2503,7 +2483,7 @@ msgstr "Antwoorden"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
-msgstr ""
+msgstr "Alle"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 msgid "Any of the labels you pick."
@@ -2620,13 +2600,9 @@ msgstr "Geldt voor de volgende mail."
 msgid "Approve"
 msgstr "Goedkeuren"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Approve {address}"
-#~ msgstr "{address} goedkeuren"
-
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
-msgstr ""
+msgstr "Het bericht goedkeuren of tonen"
 
 #: src/features/discussions/useModeration.tsx
 msgid "Approved"
@@ -2653,7 +2629,7 @@ msgstr "Gearchiveerd"
 
 #: src/features/overview/ActivityCard.tsx
 msgid "Are we keeping up?"
-msgstr ""
+msgstr "Houden we het bij?"
 
 #: src/features/migrations/Probe.tsx
 msgid "Arrived at {address} directly, {verifiedAt}."
@@ -2669,7 +2645,7 @@ msgstr "Zo snel als toegestaan"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "As for every inbox ({usual})"
-msgstr ""
+msgstr "Zoals voor elke mailbox ({usual})"
 
 #: src/features/status/MonitorForm.tsx
 msgid "As often as allowed"
@@ -2725,11 +2701,11 @@ msgstr "Gevraagd zich aan te melden"
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
 msgid "Assign"
-msgstr ""
+msgstr "Toewijzen"
 
 #: src/features/overview/Todo.tsx
 msgid "Assign them so nobody answers twice"
-msgstr ""
+msgstr "Wijs ze toe zodat niemand dubbel antwoordt"
 
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Assign to {name}"
@@ -2753,7 +2729,7 @@ msgstr "Aan mij toewijzen"
 
 #: src/features/conversation/details/Settings.tsx
 msgid "assign yourself"
-msgstr ""
+msgstr "jezelf toewijzen"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -2761,7 +2737,7 @@ msgstr "Automatisch toegewezen aan {assignee}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Assigned conversations"
-msgstr ""
+msgstr "Toegewezen gesprekken"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/migrations/PreviewThread.tsx
@@ -2794,10 +2770,6 @@ msgstr "Toegewezene"
 msgid "assignee skipped"
 msgstr "toegewezene overgeslagen"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Assigning by hand ignores the limit."
-#~ msgstr ""
-
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Assistants"
@@ -2829,16 +2801,12 @@ msgid "At most {n} an hour"
 msgstr "Maximaal {n} per uur"
 
 #: src/features/settings/team/MemberPage.tsx
-#~ msgid "At most 100 characters."
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "At most 100 characters. Leave it empty to remove it."
-msgstr ""
+msgstr "Maximaal 100 tekens. Laat leeg om te verwijderen."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "At most 500 characters."
-msgstr ""
+msgstr "Maximaal 500 tekens."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -2854,7 +2822,7 @@ msgstr "Op dat tempo zou de mail die nog moet uitgaan meer dan 365 dagen duren. 
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "At this pace, sending takes about {duration}."
-msgstr ""
+msgstr "In dit tempo duurt het verzenden ongeveer {duration}."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "At this pace, sending would take about {paceDays} days. A broadcast may take at most 365 days: raise the pace or send to fewer people."
@@ -2924,7 +2892,7 @@ msgstr "Automatisch antwoord"
 
 #: src/features/status/Updates.tsx
 msgid "Automatic"
-msgstr ""
+msgstr "Automatisch"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -2968,7 +2936,7 @@ msgstr "Back to the other workspace"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
-msgstr ""
+msgstr "Terug naar Te doen"
 
 #: src/features/reports/Ratings.tsx
 msgid "Bad"
@@ -3033,7 +3001,7 @@ msgstr "Factureringsgebeurtenissen"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Block"
-msgstr ""
+msgstr "Blokkeren"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Block contact"
@@ -3058,7 +3026,7 @@ msgstr "Geblokkeerde contacten"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Blocked. Their mail is refused and nothing new reaches the inbox."
-msgstr ""
+msgstr "Geblokkeerd. Mail van deze afzender wordt geweigerd en er komt niets nieuws binnen in de mailbox."
 
 #: src/features/status/HttpFields.tsx
 msgid "Body"
@@ -3124,7 +3092,7 @@ msgstr "Eerder gebounced of als spam gemeld"
 
 #: src/features/status/Notices.tsx
 msgid "Bounced: {bounced}"
-msgstr ""
+msgstr "Gebounced: {bounced}"
 
 #: src/features/migrations/parts.tsx
 msgid "Brands"
@@ -3182,7 +3150,7 @@ msgstr "Browser"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
-msgstr ""
+msgstr "Lijst met opsommingstekens"
 
 #: src/features/settings/products/Push.tsx
 msgid "Bundle ID"
@@ -3194,7 +3162,7 @@ msgstr "Kantooruren"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By channel"
-msgstr ""
+msgstr "Per kanaal"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "By e-mail"
@@ -3202,7 +3170,7 @@ msgstr "Per e-mail"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By label"
-msgstr ""
+msgstr "Per label"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "By language"
@@ -3210,11 +3178,11 @@ msgstr "Per taal"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By member"
-msgstr ""
+msgstr "Per lid"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By product"
-msgstr ""
+msgstr "Per product"
 
 #: src/features/conversation/messages/parts.tsx
 msgid "by rule {rule}"
@@ -3222,7 +3190,7 @@ msgstr "door regel {rule}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By team"
-msgstr ""
+msgstr "Per team"
 
 #: src/lib/enums.ts
 msgid "By the team"
@@ -3232,7 +3200,7 @@ msgstr "Door het team"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Came in"
-msgstr ""
+msgstr "Binnengekomen"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -3365,12 +3333,12 @@ msgstr "Certificaat"
 
 #: src/features/status/Monitors.tsx
 msgid "Certificate expires {date}"
-msgstr ""
+msgstr "Certificaat verloopt op {date}"
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 msgid "Change"
-msgstr ""
+msgstr "Wijzigen"
 
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
@@ -3384,37 +3352,9 @@ msgstr "Tempo wijzigen"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Wijzig dat doorsturen naar het adres hieronder, zodat de mail van {address} bij Yuva aankomt in plaats van bij {provider}."
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the assignment method"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the description"
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the job title"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the limit per member"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the name"
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the role"
-#~ msgstr ""
-
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the teams"
-#~ msgstr ""
+msgstr "De status van {name} wijzigen"
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -3494,7 +3434,7 @@ msgstr "Kanaal"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "Channel that cannot send"
-msgstr ""
+msgstr "Kanaal dat niet kan verzenden"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -3507,7 +3447,7 @@ msgstr "Kanalen en inboxen"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
-msgstr ""
+msgstr "Grafiek"
 
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -3630,11 +3570,11 @@ msgstr "Kies een werkruimte"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
-msgstr ""
+msgstr "Kies hoe klanten je bereiken."
 
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
-msgstr ""
+msgstr "Het gesprek met {name} kiezen"
 
 #: src/features/migrations/guides.ts
 msgid "Choose the feature Access resources, the namespaces Global resources and Shared resources (add Private resources only if personal inboxes should move), and the permission Read only."
@@ -3642,7 +3582,7 @@ msgstr "Kies de functie Access resources, de naamruimten Global resources en Sha
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Choose what happens"
-msgstr ""
+msgstr "Kies wat er gebeurt"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Choose what starts the e-mail and how long after it the mail goes out."
@@ -3650,11 +3590,11 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Choose which inboxes the team can see."
-msgstr ""
+msgstr "Kies welke mailboxen het team kan zien."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Choose who joins this team."
-msgstr ""
+msgstr "Kies wie bij dit team komt."
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
@@ -3675,7 +3615,7 @@ msgstr "Het antwoord wissen"
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Filters wissen"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Clear the search"
@@ -3695,7 +3635,7 @@ msgstr "Klikken tellen"
 
 #: src/components/CopyValue.tsx
 msgid "Click to copy"
-msgstr ""
+msgstr "Klik om te kopiëren"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Click tracking"
@@ -3737,11 +3677,11 @@ msgstr "Sluiten"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Close as done"
-msgstr ""
+msgstr "Sluiten als afgerond"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
-msgstr ""
+msgstr "Gesprekken ouder dan {days} dagen sluiten"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Close each conversation after replying"
@@ -3775,10 +3715,6 @@ msgstr "Gesloten vóór een antwoord"
 msgid "Closed conversations"
 msgstr "Gesloten gesprekken"
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Closed today"
-#~ msgstr ""
-
 #: src/features/settings/products/HoursTab.tsx
 msgid "Closes"
 msgstr "Sluit"
@@ -3796,7 +3732,7 @@ msgstr "Code"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Code block"
-msgstr ""
+msgstr "Codeblok"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Code sent"
@@ -3808,11 +3744,11 @@ msgstr "Inklappen"
 
 #: src/features/overview/Aside.tsx
 msgid "Collect feedback on your docs"
-msgstr ""
+msgstr "Verzamel feedback op je documentatie"
 
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
-msgstr ""
+msgstr "Ideeën verzamelen"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -3838,7 +3774,7 @@ msgstr "Komt later"
 
 #: src/features/overview/Aside.tsx
 msgid "Coming up"
-msgstr ""
+msgstr "Binnenkort"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "commas"
@@ -3929,7 +3865,7 @@ msgstr "Confirmed by"
 
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "Confirmed their address"
-msgstr ""
+msgstr "Heeft het adres bevestigd"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
@@ -3959,7 +3895,7 @@ msgstr "Connect a provider and verify a domain first."
 
 #: src/features/docs/DocsPage.tsx
 msgid "Connect a site"
-msgstr ""
+msgstr "Een site verbinden"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3984,7 +3920,7 @@ msgstr "Verbinden met {host}"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Connect your documentation"
-msgstr ""
+msgstr "Verbind je documentatie"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Connect, change and disconnect GitHub and Linear trackers"
@@ -4006,7 +3942,7 @@ msgstr "Verbonden {created}"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Connected {since}"
-msgstr ""
+msgstr "Verbonden {since}"
 
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/pages.ts
@@ -4063,7 +3999,7 @@ msgstr "Toestemmingsbewijs"
 
 #: src/features/contact/PersonLists.tsx
 msgid "Consent records"
-msgstr ""
+msgstr "Toestemmingsregistraties"
 
 #: src/features/inbox/authors.ts
 #: src/features/settings/products/SenderTab.tsx
@@ -4158,15 +4094,15 @@ msgstr "Gesprekken gekopieerd"
 
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "Conversations in mailboxes you cannot read are deleted too."
-msgstr ""
+msgstr "Gesprekken in mailboxen die je niet kunt lezen worden ook verwijderd."
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
-msgstr ""
+msgstr "Gesprekken waarin niemand na de import heeft geschreven, worden verwijderd. In {source} verandert niets."
 
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "Conversations that follow them lose their SLA unless another policy matches. This cannot be undone."
-msgstr ""
+msgstr "Gesprekken die erop volgen verliezen hun SLA, tenzij een ander beleid van toepassing is. Dit kan niet ongedaan worden gemaakt."
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Conversations that started on it keep their messages."
@@ -4178,7 +4114,7 @@ msgstr "Gesprekken die op dit kanaal zijn begonnen, behouden hun berichten."
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
-msgstr ""
+msgstr "Gesprekken waarin je team heeft geschreven, blijven. In {source} verandert niets."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Conversations, attachments and raw e-mails stay until someone deletes them."
@@ -4201,7 +4137,7 @@ msgstr "Kopiëren"
 
 #: src/components/CopyValue.tsx
 msgid "Copy {value}"
-msgstr ""
+msgstr "{value} kopiëren"
 
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -4242,7 +4178,7 @@ msgstr "De feedbackdetails kopiëren"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Copy the id"
-msgstr ""
+msgstr "De id kopiëren"
 
 #: src/features/migrations/guides.ts
 msgid "Copy the key under “Your API Key”. A Freshdesk key cannot be limited to reading; Yuva's connection only sends read requests."
@@ -4304,7 +4240,7 @@ msgstr "Land"
 
 #: src/features/public/usePropertyOptions.tsx
 msgid "Counts page views of the public page without cookies."
-msgstr ""
+msgstr "Telt paginaweergaven van de openbare pagina zonder cookies."
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
@@ -4474,7 +4410,7 @@ msgstr "Creates an issue in your tracker and links it to this idea. Only the tex
 
 #: src/features/migrations/Access.tsx
 msgid "Credentials deleted {deleted}. Yuva can no longer read {address}."
-msgstr ""
+msgstr "Inloggegevens verwijderd {deleted}. Yuva kan {address} niet meer lezen."
 
 #: src/features/migrations/Access.tsx
 msgid "Credentials deleted. Yuva can no longer read {address}."
@@ -4505,11 +4441,11 @@ msgstr "Aangepast veld"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
-msgstr ""
+msgstr "Aangepast bereik…"
 
 #: src/features/conversation/messages/Said.tsx
 msgid "Customer"
-msgstr ""
+msgstr "Klant"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Customers"
@@ -4517,15 +4453,15 @@ msgstr "Klanten"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
-msgstr ""
+msgstr "Klanten kunnen dit nog niet zien."
 
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
-msgstr ""
+msgstr "Klanten lezen daar over storingen zodra het kan"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
-msgstr ""
+msgstr "Klanten zien het meteen op de pagina."
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
@@ -4542,13 +4478,13 @@ msgstr "Daglimiet"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Daily limit reached · continues at {limit} {city} time"
-msgstr ""
+msgstr "Daglimiet bereikt · gaat verder om {limit} {city}-tijd"
 
 #: src/features/settings/products/DeveloperTab.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 msgid "Danger zone"
-msgstr ""
+msgstr "Gevarenzone"
 
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -4564,17 +4500,13 @@ msgstr "Donker uiterlijk"
 msgid "Dark mode logo URL"
 msgstr "Logo-URL voor donkere modus"
 
-#: src/app/AppSidebar.tsx
-#~ msgid "Dark theme"
-#~ msgstr ""
-
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
 msgstr "Donkerder maken"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "Data up to {built}"
-msgstr ""
+msgstr "Gegevens tot {built}"
 
 #: src/features/status/IncidentForm.tsx
 msgid "Database upgrade"
@@ -4593,7 +4525,7 @@ msgstr "Datums"
 
 #: src/features/overview/ActivityChart.tsx
 msgid "Day"
-msgstr ""
+msgstr "Dag"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "days"
@@ -4693,7 +4625,7 @@ msgstr "{name} verwijderen…"
 
 #: src/features/status/IncidentPage.tsx
 msgid "Delete {title}?"
-msgstr ""
+msgstr "{title} verwijderen?"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete after (days)"
@@ -4749,7 +4681,7 @@ msgstr "Product verwijderen"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Delete status page"
-msgstr ""
+msgstr "Statuspagina verwijderen"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Delete subscription"
@@ -4769,7 +4701,7 @@ msgstr "Verwijder de OAuth-client die je voor Yuva hebt gemaakt"
 
 #: src/components/SelectList.tsx
 msgid "Delete the selected"
-msgstr ""
+msgstr "De geselecteerde verwijderen"
 
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 msgid "Delete the selected broadcasts ({n})?"
@@ -4785,7 +4717,7 @@ msgstr "De geselecteerde discussies verwijderen ({n})?"
 
 #: src/features/contact/DeletePeople.tsx
 msgid "Delete the selected people ({n})?"
-msgstr ""
+msgstr "De geselecteerde personen ({n}) verwijderen?"
 
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 msgid "Delete the selected subscriptions ({n})?"
@@ -4793,11 +4725,11 @@ msgstr "De geselecteerde abonnementen verwijderen ({n})?"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team"
-msgstr ""
+msgstr "Het team verwijderen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team…"
-msgstr ""
+msgstr "Het team verwijderen…"
 
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
@@ -4839,7 +4771,7 @@ msgstr "Weergave verwijderen"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Delete with everything in it"
-msgstr ""
+msgstr "Verwijderen met alles erin"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete workspace"
@@ -4859,13 +4791,13 @@ msgstr "Je account verwijderen?"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete…"
-msgstr ""
+msgstr "Verwijderen…"
 
 #: src/features/docs/DiscussionBulk.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Verwijderd"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a contact"
@@ -4943,7 +4875,7 @@ msgstr "Verwijdert zijn kanalen, gesprekken, berichten en bijlagen. Dit kan niet
 
 #: src/features/status/StatusSettings.tsx
 msgid "Deletes its components, incidents, monitors and day history. The public address stops working."
-msgstr ""
+msgstr "Verwijdert de onderdelen, incidenten, monitors en dagelijkse historie. Het openbare adres werkt niet meer."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -5032,7 +4964,7 @@ msgstr "Taal van het apparaat"
 #: src/features/settings/you/PushDevices.tsx
 #: src/features/settings/you/Sessions.tsx
 msgid "Devices"
-msgstr ""
+msgstr "Apparaten"
 
 #: src/features/contact/PersonVisits.tsx
 #: src/features/product/ProductVisitors.tsx
@@ -5066,7 +4998,7 @@ msgstr "Disconnect {name}?"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Disconnect {team}?"
-msgstr ""
+msgstr "{team} loskoppelen?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Disconnected {client}"
@@ -5149,7 +5081,7 @@ msgstr "DNS antwoordt nog niet met deze sleutel op de naam hierboven. Publiceer 
 
 #: src/features/status/Notices.tsx
 msgid "Do not send"
-msgstr ""
+msgstr "Niet verzenden"
 
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -5285,7 +5217,7 @@ msgstr "Concepten, nooit geïmporteerd"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
-msgstr ""
+msgstr "Sleep bestanden hierheen. <0>/</0> opgeslagen antwoorden. <1>{sendKeys}</1> verzendt."
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5415,7 +5347,7 @@ msgstr "Elk met al zijn berichten en notities"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Earlier"
-msgstr ""
+msgstr "Eerder"
 
 #: src/features/conversation/details/Earlier.tsx
 msgid "Earlier conversations"
@@ -5423,7 +5355,7 @@ msgstr "Eerdere gesprekken"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
-msgstr ""
+msgstr "Eerdere thread"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
@@ -5481,7 +5413,7 @@ msgstr "Monitor bewerken"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Edit person"
-msgstr ""
+msgstr "Persoon bewerken"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 msgid "Edit policy"
@@ -5495,13 +5427,9 @@ msgstr "Regel bewerken"
 msgid "Edit saved reply"
 msgstr "Opgeslagen antwoord bewerken"
 
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Edit team"
-#~ msgstr "Team bewerken"
-
 #: src/features/conversation/useActions.ts
 msgid "Edit the draft"
-msgstr ""
+msgstr "Het concept bewerken"
 
 #: src/features/discussions/ThreadPage.tsx
 msgid "Edit the title"
@@ -5601,7 +5529,7 @@ msgstr "Voer een hostnaam of IP-adres in."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Enter a name for the team."
-msgstr ""
+msgstr "Geef het team een naam."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
@@ -5622,11 +5550,11 @@ msgstr "Voer een geldig e-mailadres in."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Enter a whole number from 1 to {CAP_MAX}, or leave it empty."
-msgstr ""
+msgstr "Voer een geheel getal van 1 tot {CAP_MAX} in, of laat het leeg."
 
 #: src/features/public/SettingsForm.tsx
 msgid "Enter an address like https://example.com."
-msgstr ""
+msgstr "Voer een adres in zoals https://example.com."
 
 #: src/features/status/monitorErrors.ts
 msgid "Enter an http or https address with a host and without a user name or password."
@@ -5674,11 +5602,11 @@ msgstr "Gebeurtenissen"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Every"
-msgstr ""
+msgstr "Elke"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
-msgstr ""
+msgstr "Elk adres van dit contact is onbezorgbaar."
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}. After 24 hours of failures Yuva turns the endpoint off."
@@ -5703,7 +5631,7 @@ msgstr "Elke mailbox"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
-msgstr ""
+msgstr "Elke taal. Voeg er een toe om alleen contacten te houden die die taal gebruiken; Turks behoudt ook Turks (Turkije)."
 
 #: src/features/docs/DocsPage.tsx
 msgid "Every open discussion has an answer."
@@ -5734,7 +5662,7 @@ msgstr "Iedereen"
 
 #: src/features/overview/Headline.tsx
 msgid "Everyone has an answer."
-msgstr ""
+msgstr "Iedereen heeft een antwoord."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Everyone in this file agreed to receive {listName} from {inboxName}, and I can show how and when if asked."
@@ -5754,7 +5682,7 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
-msgstr ""
+msgstr "Iedereen die je schrijft, of inlogt waar je chat draait, verschijnt hier."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -5778,7 +5706,7 @@ msgstr "Alles in deze werkruimte wordt voor elk lid verwijderd, en de widgets, a
 
 #: src/features/status/Now.tsx
 msgid "Everything works"
-msgstr ""
+msgstr "Alles werkt"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -5811,7 +5739,7 @@ msgstr "Verloopt (optioneel)"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "Verloopt {expires}"
 
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
@@ -5857,7 +5785,7 @@ msgstr "Vijf keer mislukt"
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Failed: {failed}"
-msgstr ""
+msgstr "Mislukt: {failed}"
 
 #: src/features/settings/connections/EndpointStatus.tsx
 msgid "Failing"
@@ -5874,7 +5802,7 @@ msgstr "Fouten tot uitval"
 
 #: src/features/broadcasts/TestForm.tsx
 msgid "Fallback language"
-msgstr ""
+msgstr "Terugvaltaal"
 
 #: src/features/conversation/composer/DesignChip.tsx
 msgid "Fallback: {tagName}"
@@ -5892,7 +5820,7 @@ msgstr "Feedback"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Feedback about this product that belongs to no idea yet."
-msgstr ""
+msgstr "Feedback over dit product die nog bij geen idee hoort."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Feedback already sent as {name} moves to Other when you save."
@@ -5970,7 +5898,7 @@ msgstr "Filters markeren met een ster, archiveren, verwijderen, labelen of geven
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Find duplicates"
-msgstr ""
+msgstr "Duplicaten zoeken"
 
 #: src/features/migrations/guides.ts
 msgid "Find the account number in Chatwoot's address: the number after /app/accounts/."
@@ -6036,7 +5964,7 @@ msgstr "Voornaam"
 
 #: src/features/overview/Sections.tsx
 msgid "first reply"
-msgstr ""
+msgstr "eerste antwoord"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/overview/Figures.tsx
@@ -6054,7 +5982,7 @@ msgstr "Eerste antwoord {first}"
 
 #: src/features/contact/PersonConversations.tsx
 msgid "First reply after {reply}."
-msgstr ""
+msgstr "Eerste antwoord na {reply}."
 
 #: src/features/reports/SupportOverview.tsx
 msgid "First reply, 90th percentile"
@@ -6062,7 +5990,7 @@ msgstr "Eerste antwoord, 90e percentiel"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "First reply, median"
-msgstr ""
+msgstr "Eerste antwoord, mediaan"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "First rows of the file"
@@ -6070,7 +5998,7 @@ msgstr "Eerste rijen van het bestand"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
-msgstr ""
+msgstr "Voor het eerst gezien"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -6173,7 +6101,7 @@ msgstr "Formulier"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
-msgstr ""
+msgstr "Opmaak"
 
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Forms run on a website chat channel of this inbox, which lists the sites they may be used on. This inbox has none yet."
@@ -6239,7 +6167,7 @@ msgstr "Doorstuuradres"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Forwards"
-msgstr ""
+msgstr "Doorsturen"
 
 #: src/features/migrations/Detection.tsx
 msgid "Found from the domain's IMAP record."
@@ -6252,7 +6180,7 @@ msgstr "Gevonden via de mailservers van het domein."
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/Pages.tsx
 msgid "Found helpful"
-msgstr ""
+msgstr "Nuttig gevonden"
 
 #: src/features/migrations/Detection.tsx
 msgid "Found in the domain's mail settings file."
@@ -6407,10 +6335,6 @@ msgstr "Gmail laat andere apps ongeveer 1,5 GB per dag via IMAP lezen, dus een m
 msgid "Go to"
 msgstr "Ga naar"
 
-#: src/features/conversation/messages/Timeline.tsx
-#~ msgid "Go to the latest message"
-#~ msgstr "Naar het laatste bericht"
-
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
 msgstr "Naar de lijsten"
@@ -6482,7 +6406,7 @@ msgstr "{name} overdragen"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Hand over to {who}"
-msgstr ""
+msgstr "Overdragen aan {who}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -6527,7 +6451,7 @@ msgstr "Headers"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Heading"
-msgstr ""
+msgstr "Kop"
 
 #: src/features/status/text.ts
 msgid "Heartbeat"
@@ -6535,7 +6459,7 @@ msgstr "Heartbeat"
 
 #: src/features/status/ComponentRow.tsx
 msgid "Held by an incident since {since}"
-msgstr ""
+msgstr "Vastgehouden door een incident sinds {since}"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Hello, I am moving the mailbox {address} to Yuva, our support inbox. Our Microsoft 365 organization lets only an admin allow apps. Please open this link as an admin and accept, so Yuva may read the mailbox over IMAP: {url}"
@@ -6562,11 +6486,11 @@ msgstr "Helpcentrum"
 
 #: src/features/public/errors.ts
 msgid "Help centers are turned off on this server."
-msgstr ""
+msgstr "Helpcentra zijn uitgeschakeld op deze server."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Help desk"
-msgstr ""
+msgstr "Helpdesk"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -6614,7 +6538,7 @@ msgstr "Geciteerde tekst verbergen"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Hide recipients"
-msgstr ""
+msgstr "Ontvangers verbergen"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Hide revoked"
@@ -6626,7 +6550,7 @@ msgstr "Mail zoals verzonden verbergen"
 
 #: src/features/discussions/Thread.tsx
 msgid "Hide the post"
-msgstr ""
+msgstr "Het bericht verbergen"
 
 #: src/features/settings/products/SenderTab.tsx
 #: src/lib/enums.ts
@@ -6636,7 +6560,7 @@ msgstr "Hoog"
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
-msgstr ""
+msgstr "Geschiedenis"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -6673,7 +6597,7 @@ msgstr "Openingstijden"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "How conversations given to the team without a member are handed out."
-msgstr ""
+msgstr "Hoe gesprekken die aan het team zijn gegeven zonder lid, worden verdeeld."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How did they agree?"
@@ -6698,7 +6622,7 @@ msgstr "Hoe html-e-mails openen. Je kunt nog steeds elk bericht omschakelen."
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/MonitorPage.tsx
 msgid "How late it may be"
-msgstr ""
+msgstr "Hoe laat het mag zijn"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
@@ -6710,7 +6634,7 @@ msgstr "Hoe de nieuwste gesprekken eruit gaan zien"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "How the team is named in assignment and filters."
-msgstr ""
+msgstr "Hoe het team heet bij toewijzing en in filters."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How they agreed, or your own record (optional)"
@@ -6718,7 +6642,7 @@ msgstr "Hoe ze instemden, of je eigen vastlegging (optioneel)"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "How they left"
-msgstr ""
+msgstr "Hoe ze vertrokken"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
@@ -6814,7 +6738,7 @@ msgstr "Als je mailprovider een bevestiging naar dat adres mailt, komt die als g
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Image"
-msgstr ""
+msgstr "Afbeelding"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Image descriptions"
@@ -6894,7 +6818,7 @@ msgstr "Imports lopen in de werkruimte één voor één. Probeer het opnieuw als
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only. Your signature can show it."
-msgstr ""
+msgstr "Alleen in {workspace}. Je handtekening kan het tonen."
 
 #: src/features/conversation/snooze.ts
 msgid "In 1 hour"
@@ -7030,10 +6954,6 @@ msgstr "Open in Zoho Mail Instellingen › Mailaccounts › IMAP-toegang en zet 
 msgid "Inbox"
 msgstr "Mailbox"
 
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Inbox access"
-#~ msgstr "Toegang tot mailboxen"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Inbox for {name}"
 msgstr "Mailbox voor {name}"
@@ -7074,7 +6994,7 @@ msgstr "Include the start of the message"
 #: src/features/reports/SummaryPage.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Bevat vandaag tot nu toe; de dagen waarmee wordt vergeleken zijn volledig"
 
 #: src/features/settings/rules/text.ts
 msgid "Inside business hours"
@@ -7117,7 +7037,7 @@ msgstr "Een teamgenoot uitnodigen"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Invite sent to {email}."
-msgstr ""
+msgstr "Uitnodiging verzonden naar {email}."
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Invite sent to {sent}."
@@ -7206,7 +7126,7 @@ msgstr "Hij vroeg ook toegang die je rol hier niet kan geven:"
 
 #: src/features/status/MonitorPage.tsx
 msgid "It answers normally again, and an incident is still open."
-msgstr ""
+msgstr "Het antwoordt weer normaal, en een incident is nog open."
 
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
@@ -7235,7 +7155,7 @@ msgstr "Hij wordt voor je toegevoegd in het huidige project. Voeg <0>--scope use
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "It is deleted for the whole team."
-msgstr ""
+msgstr "Het wordt voor het hele team verwijderd."
 
 #: src/features/discussions/useModeration.tsx
 msgid "It is hidden with every other post of its author still waiting for approval, and their later posts always wait for a member."
@@ -7279,7 +7199,7 @@ msgstr "Hij stopt over een ogenblik. Abonnees die hij al heeft toegevoegd, blijv
 
 #: src/features/status/CreateStatusPage.tsx
 msgid "It tells your customers whether the product works. Nothing is public yet."
-msgstr ""
+msgstr "Het vertelt je klanten of het product werkt. Er is nog niets openbaar."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "It was {name} ({total}). Pick it again to send only what is missing."
@@ -7295,7 +7215,7 @@ msgstr "Het was verwijderd."
 
 #: src/features/compose/NewMail.tsx
 msgid "It was sent or discarded."
-msgstr ""
+msgstr "Het is verzonden of verworpen."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was skipped."
@@ -7303,7 +7223,7 @@ msgstr "Het is overgeslagen."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was unlinked from the idea."
-msgstr ""
+msgstr "De koppeling met het idee is verbroken."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was unlinked from the incident."
@@ -7348,7 +7268,7 @@ msgstr "De leden verliezen de toegang tot mailboxen die het team gaf, en de gesp
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them."
-msgstr ""
+msgstr "De leden verliezen de toegang tot mailboxen die het team ze gaf."
 
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Its report and the list of recipients are deleted. Conversations opened by replies stay."
@@ -7385,7 +7305,7 @@ msgstr "Alles bewaren"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Keep mine"
-msgstr ""
+msgstr "Mijn versie houden"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Keep original messages"
@@ -7401,7 +7321,7 @@ msgstr "Alleen de naam bewaren"
 
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
-msgstr ""
+msgstr "Houd de statuspagina up-to-date tot het is opgelost"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -7472,7 +7392,7 @@ msgstr "Alleen bekend uit de resultaten van de ontvangende server voor de testma
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
-msgstr ""
+msgstr "Bekend sinds"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -7565,7 +7485,7 @@ msgstr "Laatste 12 maanden"
 
 #: src/features/overview/ActivityCard.tsx
 msgid "Last 14 days: {came} came in, {finished} finished"
-msgstr ""
+msgstr "Laatste 14 dagen: {came} binnengekomen, {finished} afgerond"
 
 #: src/features/reports/period.ts
 msgid "Last 3 months"
@@ -7585,7 +7505,7 @@ msgstr "Afgelopen 7 dagen"
 
 #: src/features/docs/Discussions.tsx
 msgid "Last activity"
-msgstr ""
+msgstr "Laatste activiteit"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
@@ -7625,11 +7545,11 @@ msgstr "Laatst gezien"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Last seen {when}"
-msgstr ""
+msgstr "Laatst gezien {when}"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Last seen first"
-msgstr ""
+msgstr "Laatst gezien eerst"
 
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
@@ -7641,7 +7561,7 @@ msgstr "Laatste test {last}"
 
 #: src/features/product/ProductParts.tsx
 msgid "Last update"
-msgstr ""
+msgstr "Laatste update"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -7650,7 +7570,7 @@ msgstr "laatst gebruikt {used}"
 
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
-msgstr ""
+msgstr "Duurde"
 
 #: src/components/SendLater.tsx
 msgid "Later today"
@@ -7658,7 +7578,7 @@ msgstr "Later vandaag"
 
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
-msgstr ""
+msgstr "Laatste activiteit"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -7670,7 +7590,7 @@ msgstr "Launcherpositie"
 
 #: src/app/UnsavedGuard.tsx
 msgid "Leave"
-msgstr ""
+msgstr "Verlaten"
 
 #: src/features/settings/inbox/MacroDialog.tsx
 msgid "Leave as is"
@@ -7681,12 +7601,8 @@ msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/
 msgstr "Leave empty for github.com. Otherwise the server's API, https://host/api/v3."
 
 #: src/features/settings/team/TeamPage.tsx
-#~ msgid "Leave empty for no limit."
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
 msgid "Leave empty for no limit. Assigning by hand ignores the limit."
-msgstr ""
+msgstr "Laat leeg voor geen limiet. Handmatig toewijzen negeert de limiet."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Leave empty when the NameID is the e-mail address."
@@ -7706,11 +7622,11 @@ msgstr "Overlaten aan {name}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Leave the reply box"
-msgstr ""
+msgstr "Het antwoordvak verlaten"
 
 #: src/app/UnsavedGuard.tsx
 msgid "Leave without saving?"
-msgstr ""
+msgstr "Verlaten zonder op te slaan?"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -7756,7 +7672,7 @@ msgstr "Let your team sign in through your company's identity provider. Their e-
 
 #: src/features/settings/products/Push.tsx
 msgid "Let Yuva send the reply push to your app's users."
-msgstr ""
+msgstr "Laat Yuva de antwoordpush naar de gebruikers van je app sturen."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -7767,17 +7683,13 @@ msgstr "Licht"
 msgid "Light appearance"
 msgstr "Licht uiterlijk"
 
-#: src/app/AppSidebar.tsx
-#~ msgid "Light theme"
-#~ msgstr ""
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
 msgstr "Limit it to the repositories issues go to, with read and write access to Issues."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Limit per member"
-msgstr ""
+msgstr "Limiet per lid"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Limit the pace"
@@ -7796,11 +7708,11 @@ msgstr "Koppelen"
 #: src/features/linked/LinkPicker.tsx
 msgctxt "link a conversation"
 msgid "Link"
-msgstr ""
+msgstr "Koppelen"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Link {name}"
-msgstr ""
+msgstr "{name} koppelen"
 
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Link a mailbox"
@@ -7818,7 +7730,7 @@ msgstr "Gesprekken koppelen"
 #: src/features/linked/LinkedConversations.tsx
 #: src/features/linked/LinkPicker.tsx
 msgid "Link feedback"
-msgstr ""
+msgstr "Feedback koppelen"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Link feedback to ideas, reply to linked customers and manage roadmap boards"
@@ -7870,7 +7782,7 @@ msgstr "Gekoppelde gesprekken"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "Linked feedback"
-msgstr ""
+msgstr "Gekoppelde feedback"
 
 #: src/features/linking/IncidentDialog.tsx
 msgid "Linked the selected conversations to {title}"
@@ -7964,7 +7876,7 @@ msgstr "Oudere berichten laden"
 
 #: src/features/overview/Loading.tsx
 msgid "Loading"
-msgstr ""
+msgstr "Laden"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -8004,7 +7916,7 @@ msgstr "Logo-URL"
 
 #: src/features/overview/Todo.tsx
 msgid "Longest:"
-msgstr ""
+msgstr "Langste:"
 
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 msgid "Look at conversations, contacts, inboxes, lists, broadcasts and analytics. Change nothing."
@@ -8012,11 +7924,11 @@ msgstr "Bekijk gesprekken, contacten, mailboxen, lijsten, mailings en analytics.
 
 #: src/features/contact/Duplicates.tsx
 msgid "Look through more people"
-msgstr ""
+msgstr "Meer personen doorzoeken"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
-msgstr ""
+msgstr "Kijkt naar een gesprek"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Lost the address {address}: another workspace proved it later"
@@ -8052,7 +7964,7 @@ msgstr "Macro's"
 
 #: src/features/public/writing/SlugField.tsx
 msgid "Made from the title when empty."
-msgstr ""
+msgstr "Wordt gemaakt van de titel als het leeg is."
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Made single sign-on optional"
@@ -8064,7 +7976,7 @@ msgstr "Single sign-on verplicht gemaakt"
 
 #: src/features/inbox/InboxNav.tsx
 msgid "Mail"
-msgstr ""
+msgstr "Mail"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "Mail arrives here; add a reply account when you are ready"
@@ -8108,7 +8020,7 @@ msgstr "mail made"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail queued from them fails instead of going out from another address."
-msgstr ""
+msgstr "Mail die ervoor in de wachtrij staat mislukt in plaats van vanaf een ander adres te worden verzonden."
 
 #: src/features/compose/useSendMail.ts
 msgid "Mail sent"
@@ -8153,7 +8065,7 @@ msgstr "Mail aan je supportadres, ervandaan beantwoord"
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Mailbox"
-msgstr ""
+msgstr "Mailbox"
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
@@ -8182,11 +8094,11 @@ msgstr "Mails gaan tussen {start} en {end} {city}-tijd ({utcStart}–{utcEnd} UT
 
 #: src/features/public/Languages.tsx
 msgid "Main"
-msgstr ""
+msgstr "Hoofd"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Main language"
-msgstr ""
+msgstr "Hoofdtaal"
 
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
@@ -8265,7 +8177,7 @@ msgstr "handmatig"
 #: src/features/migrations/Frame.tsx
 msgctxt "migration step"
 msgid "Map"
-msgstr ""
+msgstr "Koppelen"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/inbox/MentionList.tsx
@@ -8297,11 +8209,11 @@ msgstr "Als ongelezen markeren"
 
 #: src/features/discussions/Thread.tsx
 msgid "Mark the post as spam"
-msgstr ""
+msgstr "Het bericht als spam markeren"
 
 #: src/features/discussions/Thread.tsx
 msgid "Mark the post as the answer, or clear it"
-msgstr ""
+msgstr "Het bericht als antwoord markeren, of wissen"
 
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Mark the selected discussions as spam ({n})?"
@@ -8313,7 +8225,7 @@ msgstr "Dit bericht als spam markeren?"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
-msgstr ""
+msgstr "Als actueel markeren"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -8341,7 +8253,7 @@ msgstr "Gemarkeerd als oplossing"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Marked your mail as spam on {date}"
-msgstr ""
+msgstr "Heeft je mail als spam gemarkeerd op {date}"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
@@ -8370,7 +8282,7 @@ msgstr "Alleen MCP: de assistenttools van deze werkruimte."
 
 #: src/features/overview/Aside.tsx
 msgid "Measure visitors"
-msgstr ""
+msgstr "Bezoekers meten"
 
 #: src/features/conversation/details/Media.tsx
 msgid "Media, links and docs"
@@ -8411,7 +8323,7 @@ msgstr "Leden en uitnodigingen"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Members of this team can see it."
-msgstr ""
+msgstr "Leden van dit team kunnen het zien."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Members you let into this mailbox. They can read it, or read and send mail on your behalf. They never change its settings, filters or migrations."
@@ -8419,11 +8331,11 @@ msgstr "Leden die je in dit postvak laat. Ze kunnen het lezen, of lezen en namen
 
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Members, inboxes and assignment are set on the team's page."
-msgstr ""
+msgstr "Leden, mailboxen en toewijzing worden ingesteld op de pagina van het team."
 
 #: src/app/ShortcutSheet.tsx
 msgid "Mention a teammate, in a note"
-msgstr ""
+msgstr "Een collega noemen, in een notitie"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/inbox/MentionList.tsx
@@ -8449,19 +8361,19 @@ msgstr "Samenvoegvelden"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Merge fields work here too, for example {MERGE}."
-msgstr ""
+msgstr "Samenvoegvelden werken hier ook, bijvoorbeeld {MERGE}."
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Merge into {kept}"
-msgstr ""
+msgstr "Samenvoegen met {kept}"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Merge with another"
-msgstr ""
+msgstr "Met een ander samenvoegen"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Merged"
-msgstr ""
+msgstr "Samengevoegd"
 
 #: src/features/compose/MailForm.tsx
 msgid "Message"
@@ -8473,7 +8385,7 @@ msgstr "Berichtblok"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
-msgstr ""
+msgstr "Bericht voor je beheerder"
 
 #: src/lib/enums.ts
 msgid "Message removed"
@@ -8581,7 +8493,7 @@ msgstr "Minuten vóór de deadline. 0 stuurt geen waarschuwing."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Missed and failed"
-msgstr ""
+msgstr "Gemist en mislukt"
 
 #: src/features/status/text.ts
 msgid "Missed beat"
@@ -8631,7 +8543,7 @@ msgstr "Maanden"
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
-msgstr ""
+msgstr "Meer"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/PageBar.tsx
@@ -8649,11 +8561,11 @@ msgstr "Meer voor {name}"
 
 #: src/features/status/MonitorForm.tsx
 msgid "More settings"
-msgstr ""
+msgstr "Meer instellingen"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "More than {count}"
-msgstr ""
+msgstr "Meer dan {count}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
@@ -8907,7 +8819,7 @@ msgstr "Nieuwe API-sleutel"
 
 #: src/app/NewItems.tsx
 msgid "New article"
-msgstr ""
+msgstr "Nieuw artikel"
 
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -8941,7 +8853,7 @@ msgstr "Nieuw gesprek in een asynchrone mailbox"
 
 #: src/features/overview/Sections.tsx
 msgid "new conversations"
-msgstr ""
+msgstr "nieuwe gesprekken"
 
 #: src/features/reports/SummaryPage.tsx
 #: src/features/reports/SummaryTop.tsx
@@ -8960,7 +8872,7 @@ msgstr "Nieuwe gesprekken per uur"
 
 #: src/features/reports/SummaryPage.tsx
 msgid "New conversations, last 7 days"
-msgstr ""
+msgstr "Nieuwe gesprekken, laatste 7 dagen"
 
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "New counts every subscription that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -8972,11 +8884,11 @@ msgstr "Nieuw ontwerp"
 
 #: src/features/docs/Pages.tsx
 msgid "New discussions"
-msgstr ""
+msgstr "Nieuwe discussies"
 
 #: src/app/NewItems.tsx
 msgid "New e-mail"
-msgstr ""
+msgstr "Nieuwe e-mail"
 
 #: src/features/settings/inbox/FieldDialog.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9076,7 +8988,7 @@ msgstr "Nieuw team"
 
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "New this month"
-msgstr ""
+msgstr "Nieuw deze maand"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -9085,7 +8997,7 @@ msgstr "New triggered e-mail"
 
 #: src/features/status/UpdateForm.tsx
 msgid "New update"
-msgstr ""
+msgstr "Nieuwe update"
 
 #: src/features/status/HttpFields.tsx
 msgid "New value"
@@ -9134,7 +9046,7 @@ msgstr "Nieuwsbriefvinkje op de afrekenpagina van onze winkel, 2023 tot 2026"
 
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
-msgstr ""
+msgstr "Nieuwsbrieven"
 
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
@@ -9146,7 +9058,7 @@ msgstr "Volgende controle {next}."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Volgende taal"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
@@ -9154,7 +9066,7 @@ msgstr "Volgende mail op {local} ({utc} UTC), in het tempo van deze mailing."
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
-msgstr ""
+msgstr "Volgend bericht"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/settings/inbox/PolicyDialog.tsx
@@ -9239,7 +9151,7 @@ msgstr "Nog geen kanalen"
 
 #: src/features/product/ProductAbout.tsx
 msgid "No channels yet."
-msgstr ""
+msgstr "Nog geen kanalen."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductChannels.tsx
@@ -9252,7 +9164,7 @@ msgstr "Geen chatkanaal van deze mailbox staat de site van de pagina toe met dis
 
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
-msgstr ""
+msgstr "Nog geen controles in dit bereik."
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -9261,10 +9173,6 @@ msgstr "Geen voorwaarden: de regel draait voor elk gesprek waar de trigger bij p
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Geen bevestiging"
-
-#: src/features/inbox/InboxPage.tsx
-#~ msgid "No conversation is open"
-#~ msgstr ""
 
 #: src/features/contact/PersonConversations.tsx
 msgid "No conversations here."
@@ -9357,7 +9265,7 @@ msgstr "Geen imports passen bij dit filter."
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
-msgstr ""
+msgstr "Nog geen imports"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "No imports yet."
@@ -9365,7 +9273,7 @@ msgstr "Nog geen imports."
 
 #: src/features/overview/OverviewPage.tsx
 msgid "No inbox is open to you yet"
-msgstr ""
+msgstr "Er is nog geen mailbox voor je open"
 
 #: src/features/linking/IncidentDialog.tsx
 msgid "No incident matches."
@@ -9377,7 +9285,7 @@ msgstr "Op geen enkele statuspagina is een incident of onderhoud open."
 
 #: src/features/status/Incidents.tsx
 msgid "No incidents and no maintenance so far."
-msgstr ""
+msgstr "Tot nu toe geen incidenten en geen onderhoud."
 
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
@@ -9437,7 +9345,7 @@ msgstr "Geen monitor komt overeen met dit filter."
 
 #: src/app/MemberItems.tsx
 msgid "No new conversations are assigned to you"
-msgstr ""
+msgstr "Er zijn geen nieuwe gesprekken aan jou toegewezen"
 
 #: src/features/account/AccountLists.tsx
 msgid "No notifications in the last 90 days."
@@ -9445,7 +9353,7 @@ msgstr "Geen meldingen in de afgelopen 90 dagen."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "No notifications yet"
-msgstr ""
+msgstr "Nog geen meldingen"
 
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -9473,7 +9381,7 @@ msgstr "Nog geen producten"
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/Pages.tsx
 msgid "No ratings"
-msgstr ""
+msgstr "Geen beoordelingen"
 
 #: src/features/reports/Ratings.tsx
 msgid "No ratings in this period"
@@ -9580,16 +9488,12 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "Er wordt geen welkoms- of bevestigingsmail verzonden. Elk abonnement behoudt de toestemming die je opgaf en de import waar het vandaan komt."
 
 #: src/features/conversation/details/Settings.tsx
-#~ msgid "Nobody"
-#~ msgstr ""
-
-#: src/features/conversation/details/Settings.tsx
 msgid "Nobody assigned"
-msgstr ""
+msgstr "Niemand toegewezen"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert them any more."
-msgstr ""
+msgstr "Niemand kan ze nog invoegen."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Nobody else reads it unless you let them. Owners and admins see only that it exists."
@@ -9602,11 +9506,11 @@ msgstr "Niemand anders leest dit postvak."
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
-msgstr ""
+msgstr "Niemand gevonden"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found so far"
-msgstr ""
+msgstr "Tot nu toe niemand gevonden"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -9618,11 +9522,11 @@ msgstr "Niemand heeft in deze periode geantwoord of iets gesloten."
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
-msgstr ""
+msgstr "Nog niemand hier"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Nobody is in this team yet."
-msgstr ""
+msgstr "Er zit nog niemand in dit team."
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
@@ -9634,7 +9538,7 @@ msgstr "Er is nog niemand aangemeld: elk nieuw adres krijgt de bevestigingsmail 
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Nobody is waiting for your reply."
-msgstr ""
+msgstr "Niemand wacht op jouw antwoord."
 
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/overview/Headline.tsx
@@ -9652,7 +9556,7 @@ msgstr "Niemand liet in deze periode een opmerking met een beoordeling achter."
 
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
-msgstr ""
+msgstr "Niemand lijkt een duplicaat"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
@@ -9679,7 +9583,7 @@ msgstr "Niemand zou deze mail krijgen. Kies lijsten met abonnees, of versoepel d
 
 #: src/features/overview/Sections.tsx
 msgid "Nobody yet. People appear when they write to you."
-msgstr ""
+msgstr "Nog niemand. Personen verschijnen wanneer ze je schrijven."
 
 #: src/components/ChartBlock.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -9704,11 +9608,11 @@ msgstr "Niets gekozen: de sleutel ziet elke mailbox."
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
-msgstr ""
+msgstr "Niets wachtend"
 
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
-msgstr ""
+msgstr "Nog geen"
 
 #: src/lib/enums.ts
 msgid "Normal"
@@ -9740,7 +9644,7 @@ msgstr "Geen origin: {notOrigins}. Gebruik alleen schema en host, zoals https://
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
-msgstr ""
+msgstr "Helemaal niet"
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -9779,12 +9683,12 @@ msgstr "Niet aangeboden op deze server"
 
 #: src/features/public/PageList.tsx
 msgid "Not published"
-msgstr ""
+msgstr "Niet gepubliceerd"
 
 #: src/features/product/ProductParts.tsx
 #: src/features/public/usePageMenu.tsx
 msgid "Not published yet"
-msgstr ""
+msgstr "Nog niet gepubliceerd"
 
 #: src/features/broadcasts/Checklist.tsx
 msgid "Not ready"
@@ -9860,7 +9764,7 @@ msgstr "Niet bijgehouden"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
-msgstr ""
+msgstr "Niet geschreven"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -9877,7 +9781,7 @@ msgstr "Notitie over dit contact"
 
 #: src/features/contact/PersonNotes.tsx
 msgid "Note about this person"
-msgstr ""
+msgstr "Notitie over deze persoon"
 
 #: src/features/conversation/header/AssignList.tsx
 msgid "Note for the teammate"
@@ -9893,7 +9797,7 @@ msgstr "Notities"
 
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
-msgstr ""
+msgstr "Notities over deze persoon"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Notes are never forwarded. The contact does not see the forward or the answers; only your team does."
@@ -9915,7 +9819,7 @@ msgstr "Er is niets gewijzigd bij {provider}; bewaar het account desgewenst als 
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
 msgid "Nothing found"
-msgstr ""
+msgstr "Niets gevonden"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Nothing from the file is added, and the uploaded file is deleted."
@@ -9977,19 +9881,19 @@ msgstr "Er wacht niets op goedkeuring."
 
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
-msgstr ""
+msgstr "Er wacht niets op je. Iedereen heeft een antwoord."
 
 #: src/features/status/Monitors.tsx
 msgid "Nothing is watched yet"
-msgstr ""
+msgstr "Er wordt nog niets bewaakt"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Nothing left to add."
-msgstr ""
+msgstr "Er valt niets meer toe te voegen."
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Nothing left to link."
-msgstr ""
+msgstr "Er valt niets meer te koppelen."
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches these filters."
@@ -10005,15 +9909,15 @@ msgstr "Op dit moment heeft niets aandacht nodig."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
-msgstr ""
+msgstr "Niets opent vanzelf."
 
 #: src/features/product/ProductParts.tsx
 msgid "Nothing published yet"
-msgstr ""
+msgstr "Nog niets gepubliceerd"
 
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
-msgstr ""
+msgstr "Nog niets verzonden."
 
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -10022,11 +9926,11 @@ msgstr "Er valt nog niets te kiezen."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
-msgstr ""
+msgstr "Niets om te bekijken"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
-msgstr ""
+msgstr "Niets ongelezen"
 
 #: src/features/account/AccountLists.tsx
 msgid "Nothing unread."
@@ -10052,7 +9956,7 @@ msgstr "Berichten naar abonnees"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
-msgstr ""
+msgstr "Meldingsinstellingen"
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
@@ -10073,7 +9977,7 @@ msgstr "Meldingen zijn niet toegestaan."
 
 #: src/app/BellLink.tsx
 msgid "Notifications, {count} unread"
-msgstr ""
+msgstr "Meldingen, {count} ongelezen"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -10094,7 +9998,7 @@ msgstr "Getal"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Numbered list"
-msgstr ""
+msgstr "Genummerde lijst"
 
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
@@ -10131,11 +10035,11 @@ msgstr "Uit: een redirect wordt beoordeeld aan de hand van de verwachte status."
 
 #: src/features/public/SettingsForm.tsx
 msgid "Off, agents submit drafts and owners and admins publish them."
-msgstr ""
+msgstr "Uit: agents dienen concepten in en eigenaren en beheerders publiceren ze."
 
 #: src/features/status/IncidentForm.tsx
 msgid "Off, it is a draft only your team sees, and no component changes."
-msgstr ""
+msgstr "Uit: het is een concept dat alleen je team ziet, en er verandert geen onderdeel."
 
 #: src/features/settings/products/Push.tsx
 msgid "Off: the notification only says there is a new reply, in the contact's language."
@@ -10219,10 +10123,6 @@ msgstr "Eén mailbox"
 msgid "One mail every {every}"
 msgstr "Eén mail per {every}"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "One or two sentences on what this team handles."
-#~ msgstr ""
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
 msgstr "Eén per regel, 1 tot 20. Alleen pagina’s op deze origins kunnen de widget gebruiken."
@@ -10241,7 +10141,7 @@ msgstr "Eén record bewijst alle kanalen van deze werkruimte op het domein."
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "One reply, written once, goes to every open linked conversation, as you, on each conversation’s own channel."
-msgstr ""
+msgstr "Eén antwoord, één keer geschreven, gaat naar elk open gekoppeld gesprek, als jij, via het eigen kanaal van elk gesprek."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
@@ -10334,7 +10234,7 @@ msgstr "Alleen ik"
 
 #: src/features/public/errors.ts
 msgid "Only owners and admins can do this."
-msgstr ""
+msgstr "Alleen eigenaren en beheerders kunnen dit doen."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Only owners can change this."
@@ -10407,11 +10307,11 @@ msgstr "Alleen je team ziet het."
 
 #: src/features/conversation/messages/Note.tsx
 msgid "only your team sees this"
-msgstr ""
+msgstr "alleen je team ziet dit"
 
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
-msgstr ""
+msgstr "Alleen je team ziet dit. Typ @ om iemand te noemen."
 
 #: src/features/account/AccountLists.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -10478,11 +10378,7 @@ msgstr "Open gesprekken"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Open conversations about this product. Everyone linked can get one reply."
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open conversations assigned"
-#~ msgstr "Open toegewezen gesprekken"
+msgstr "Open gesprekken over dit product. Iedereen die is gekoppeld kan één antwoord krijgen."
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Open conversations that get this reply: {open}"
@@ -10490,15 +10386,15 @@ msgstr "Open gesprekken die dit antwoord krijgen: {open}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Open conversations this member is assigned to."
-msgstr ""
+msgstr "Open gesprekken die aan dit lid zijn toegewezen."
 
 #: src/features/docs/Pages.tsx
 msgid "Open discussions"
-msgstr ""
+msgstr "Open discussies"
 
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
-msgstr ""
+msgstr "Concept openen"
 
 #: src/features/migrations/Access.tsx
 msgid "Open Enterprise applications"
@@ -10506,7 +10402,7 @@ msgstr "Bedrijfstoepassingen openen"
 
 #: src/features/docs/Pages.tsx
 msgid "Open feedback"
-msgstr ""
+msgstr "Open feedback"
 
 #: src/features/migrations/guides.ts
 msgid "Open Google Takeout"
@@ -10526,11 +10422,11 @@ msgstr "Openen in People"
 
 #: src/features/docs/Traffic.tsx
 msgid "Open in Visitors"
-msgstr ""
+msgstr "Openen in Bezoekers"
 
 #: src/features/product/ProductPage.tsx
 msgid "Open inbox"
-msgstr ""
+msgstr "Mailbox openen"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Open incident"
@@ -10550,19 +10446,15 @@ msgstr "Niets openen"
 
 #: src/features/conversation/useActions.ts
 msgid "Open or fold all messages"
-msgstr ""
+msgstr "Alle berichten openen of inklappen"
 
 #: src/features/migrations/guides.ts
 msgid "Open Privacy & Security"
 msgstr "Privacy en beveiliging openen"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Open site"
-#~ msgstr ""
-
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
-msgstr ""
+msgstr "Statuspagina openen"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Open the contact"
@@ -10593,7 +10485,7 @@ msgstr "De mailboxinstellingen openen"
 
 #: src/app/AppSidebar.tsx
 msgid "Open the menu"
-msgstr ""
+msgstr "Het menu openen"
 
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
@@ -10602,7 +10494,7 @@ msgstr "Open het Microsoft Entra-beheercentrum of de Azure-portal, ga naar App-r
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
-msgstr ""
+msgstr "De pagina openen"
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Open the reply"
@@ -10611,10 +10503,6 @@ msgstr "Het antwoord openen"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "De instellingen openen"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open what they see"
-#~ msgstr "Openen wat ze zien"
 
 #: src/features/migrations/guides.ts
 msgid "Open your Apple Account"
@@ -10652,7 +10540,7 @@ msgstr "Operator"
 
 #: src/components/InlineEdit.tsx
 msgid "Optional"
-msgstr ""
+msgstr "Optioneel"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Optional. Shown on the public page."
@@ -10701,7 +10589,7 @@ msgstr "Of upload een exportbestand"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Order"
-msgstr ""
+msgstr "Volgorde"
 
 #: src/features/settings/inbox/FieldDialog.tsx
 msgid "Order number"
@@ -10723,15 +10611,15 @@ msgstr "Origineel"
 
 #: src/features/public/writing/ReadText.tsx
 msgid "Original in {language}"
-msgstr ""
+msgstr "Origineel in {language}"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Original text"
-msgstr ""
+msgstr "Originele tekst"
 
 #: src/features/status/Components.tsx
 msgid "Other"
-msgstr ""
+msgstr "Overig"
 
 #: src/features/conversation/useActions.ts
 msgid "Other conversations"
@@ -10745,17 +10633,13 @@ msgstr "Andere IMAP-server"
 msgid "Other MCP client"
 msgstr "Andere MCP-client"
 
-#: src/features/overview/Headline.tsx
-#~ msgid "Other products"
-#~ msgstr ""
-
 #: src/features/status/useReport.tsx
 msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into it."
 msgstr "Onze monitor {monitor} ziet sinds {at} een probleem. We zoeken het uit."
 
 #: src/features/public/writing/states.tsx
 msgid "Out of date"
-msgstr ""
+msgstr "Verouderd"
 
 #: src/features/settings/rules/RunLog.tsx
 msgid "Outcome"
@@ -10818,11 +10702,11 @@ msgstr "Eigenaar"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Owners and admins change roles."
-msgstr ""
+msgstr "Eigenaren en beheerders wijzigen rollen."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Owners and admins change this."
-msgstr ""
+msgstr "Eigenaren en beheerders wijzigen dit."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Owners and admins create lists, add subscribers and send broadcasts."
@@ -10866,7 +10750,7 @@ msgstr "Pagina’s die de oude sleutel insluiten, kunnen geen chats meer starten
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
-msgstr ""
+msgstr "Paginaweergaven"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Panel language"
@@ -10884,11 +10768,11 @@ msgstr "Deelnemers"
 
 #: src/features/product/ProductPage.tsx
 msgid "Parts"
-msgstr ""
+msgstr "Onderdelen"
 
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
-msgstr ""
+msgstr "Onderdelen van dit product"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -10998,7 +10882,7 @@ msgstr "Uit zichzelf gepauzeerd: de SMTP-server weigerde het account, de versleu
 
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
-msgstr ""
+msgstr "Gepauzeerd. Er wordt niets gelezen uit {from} tot je hervat."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Paused. Results are ignored and the component goes back to how you set it."
@@ -11100,11 +10984,11 @@ msgstr "Toestemming om te verzenden"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Person"
-msgstr ""
+msgstr "Persoon"
 
 #: src/features/contact/AddContactDialog.tsx
 msgid "Person added"
-msgstr ""
+msgstr "Persoon toegevoegd"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Personal"
@@ -11263,7 +11147,7 @@ msgstr "Kies er minstens één."
 
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
-msgstr ""
+msgstr "Kies maximaal {longest} dagen."
 
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 msgid "Pick each scope yourself."
@@ -11308,7 +11192,7 @@ msgstr "Pick the lists whose subscribers get this mail."
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Pick the other entry for the same person."
-msgstr ""
+msgstr "Kies de andere vermelding voor dezelfde persoon."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "Pick the same file again"
@@ -11348,15 +11232,15 @@ msgstr "Bovenaan je lijst vastgezet"
 
 #: src/features/conversation/details/Person.tsx
 msgid "Place"
-msgstr ""
+msgstr "Plaats"
 
 #: src/app/AppHeader.tsx
 msgid "Places"
-msgstr ""
+msgstr "Plaatsen"
 
 #: src/features/status/IncidentForm.tsx
 msgid "Plain text. Links work."
-msgstr ""
+msgstr "Platte tekst. Links werken."
 
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
@@ -11427,7 +11311,7 @@ msgstr "Voorkeurenpagina"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
-msgstr ""
+msgstr "Voorkeur: Yuva leest het opnieuw wanneer de provider het certificaat vernieuwt."
 
 #: src/lib/enums.ts
 msgid "Preparing"
@@ -11457,11 +11341,11 @@ msgstr "Voorbeeldtekst"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"
-msgstr ""
+msgstr "Vorige taal"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
-msgstr ""
+msgstr "Vorig bericht"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -11555,7 +11439,7 @@ msgstr "Voortgang"
 
 #: src/features/settings/products/Push.tsx
 msgid "Project"
-msgstr ""
+msgstr "Project"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
@@ -11618,7 +11502,7 @@ msgstr "Openbare sleutel"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Public page"
-msgstr ""
+msgstr "Openbare pagina"
 
 #: src/app/places.ts
 #: src/features/docs/DocsPage.tsx
@@ -11646,7 +11530,7 @@ msgstr "Nu publiceren"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Publish the page"
-msgstr ""
+msgstr "De pagina publiceren"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Publish this TXT record in your domain’s DNS:"
@@ -11716,7 +11600,7 @@ msgstr "Zet de gesprekkenweergave van de SDK achter een Help-knop in je app en v
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Put these two elements under every page. Readers rate the page and ask questions there, and you answer here."
-msgstr ""
+msgstr "Plaats deze twee elementen onder elke pagina. Lezers beoordelen de pagina en stellen er vragen, en jij antwoordt hier."
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Question"
@@ -11736,7 +11620,7 @@ msgstr "Stil gedurende (minuten)"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
-msgstr ""
+msgstr "Citaat"
 
 #: src/features/status/Responses.tsx
 msgid "Range"
@@ -11752,7 +11636,7 @@ msgstr "Beoordeeld als goed"
 
 #: src/features/contact/PersonConversations.tsx
 msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr ""
+msgstr "{good} van {rated, plural, one {# keer} other {# keer}} goed beoordeeld."
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Rating"
@@ -11769,7 +11653,7 @@ msgstr "Beoordelingen in de tijd"
 
 #: src/features/docs/Traffic.tsx
 msgid "Ratings per 1,000 views"
-msgstr ""
+msgstr "Beoordelingen per 1.000 weergaven"
 
 #: src/features/docs/DocPage.tsx
 msgid "Ratings per day"
@@ -11928,7 +11812,7 @@ msgstr "ontvangt alleen, geen SMTP-account"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Receives the events of: {product}"
-msgstr ""
+msgstr "Ontvangt de gebeurtenissen van: {product}"
 
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/products/Install.tsx
@@ -12024,7 +11908,7 @@ msgstr "Aanmelding met single sign-on ({protocol}) door {who} geweigerd: {reason
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Refused your mail on {date}"
-msgstr ""
+msgstr "Heeft je mail geweigerd op {date}"
 
 #: src/features/migrations/TokenStep.tsx
 #: src/features/setup/ChannelFields.tsx
@@ -12093,7 +11977,7 @@ msgstr "{name} verwijderen"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Remove {name} from the workspace?"
-msgstr ""
+msgstr "{name} uit de werkruimte verwijderen?"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Remove {name}?"
@@ -12137,11 +12021,11 @@ msgstr "Verwijderen uit de werkruimte"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from the workspace…"
-msgstr ""
+msgstr "Uit de werkruimte verwijderen…"
 
 #: src/features/status/HttpFields.tsx
 msgid "Remove header {name}"
-msgstr ""
+msgstr "Header {name} verwijderen"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "Remove history"
@@ -12188,20 +12072,20 @@ msgstr "FCM-serviceaccount verwijderen?"
 
 #: src/features/inbox/filters/ActiveFilters.tsx
 msgid "Remove the filter {label}"
-msgstr ""
+msgstr "Het filter {label} verwijderen"
 
 #: src/features/inbox/filters/ActiveFilters.tsx
 msgid "Remove the filter {product}"
-msgstr ""
+msgstr "Het filter {product} verwijderen"
 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Remove the filter {text}"
-msgstr ""
+msgstr "Het filter {text} verwijderen"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Remove the provider"
-msgstr ""
+msgstr "De provider verwijderen"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Remove the provider?"
@@ -12238,11 +12122,11 @@ msgstr "De toegang van Yuva in Microsoft intrekken"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove…"
-msgstr ""
+msgstr "Verwijderen…"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "removed"
-msgstr ""
+msgstr "verwijderd"
 
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
@@ -12371,10 +12255,6 @@ msgstr "Antwoorden op {mxDomain} worden ontvangen door {hosts}."
 msgid "Replies to mail we sent"
 msgstr "Antwoorden op e-mails die we hebben verstuurd"
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Replies today"
-#~ msgstr ""
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "Replies when available"
 msgstr "Antwoordt wanneer beschikbaar"
@@ -12455,7 +12335,7 @@ msgstr "In plaats daarvan op de discussie antwoorden"
 
 #: src/features/discussions/Thread.tsx
 msgid "Reply to the post under the cursor"
-msgstr ""
+msgstr "Antwoorden op het bericht onder de cursor"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -12468,7 +12348,7 @@ msgstr "Antwoorden met citaat"
 
 #: src/features/discussions/Composer.tsx
 msgid "Replying to {name}"
-msgstr ""
+msgstr "Antwoord aan {name}"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -12483,7 +12363,7 @@ msgstr "Een mislukte run melden"
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Report a problem"
-msgstr ""
+msgstr "Een probleem melden"
 
 #: src/lib/enums.ts
 msgid "Reported a mail as spam"
@@ -12566,7 +12446,7 @@ msgstr "Reactietijd"
 
 #: src/features/status/Monitors.tsx
 msgid "Response, 24 hours"
-msgstr ""
+msgstr "Reactie, 24 uur"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12586,7 +12466,7 @@ msgstr "Uit de prullenbak hersteld"
 
 #: src/features/status/Checks.tsx
 msgid "Result"
-msgstr ""
+msgstr "Resultaat"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -12600,7 +12480,7 @@ msgstr "Hervatten"
 
 #: src/features/status/Monitors.tsx
 msgid "Resumed"
-msgstr ""
+msgstr "Hervat"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -12639,7 +12519,7 @@ msgstr "Review and start"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "Review the reply"
-msgstr ""
+msgstr "Het antwoord nakijken"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -12751,7 +12631,7 @@ msgstr "Regels labelen, wijzen toe, antwoorden of roepen een webhook aan wanneer
 
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Rules run in the order of this list, each at most once per trigger, and what a rule changes never starts another rule."
-msgstr ""
+msgstr "Regels worden uitgevoerd in de volgorde van deze lijst, elk hooguit één keer per trigger, en wat een regel wijzigt start nooit een andere regel."
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Run a check"
@@ -12780,7 +12660,7 @@ msgstr "Sandbox (ontwikkelbuilds)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "Satisfaction"
-msgstr ""
+msgstr "Tevredenheid"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/Members.tsx
@@ -12849,11 +12729,11 @@ msgstr "Sla het op en kopieer de identificatie en het secret, die Zendesk maar �
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Save note"
-msgstr ""
+msgstr "Notitie opslaan"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
-msgstr ""
+msgstr "Nu opslaan"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Save the answers you write often, then insert them in the composer with a shortcut."
@@ -13013,7 +12893,7 @@ msgstr "Zoeken"
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Search all conversations"
-msgstr ""
+msgstr "Alle gesprekken doorzoeken"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Search broadcasts"
@@ -13021,16 +12901,16 @@ msgstr "Verzendingen zoeken"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
-msgstr ""
+msgstr "Zoeken op"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
-msgstr ""
+msgstr "Zoeken op naam of e-mailadres"
 
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
-msgstr ""
+msgstr "Zoeken op naam, e-mail of id"
 
 #: src/features/docs/FromConversation.tsx
 #: src/features/inbox/Search.tsx
@@ -13040,7 +12920,7 @@ msgstr "Gesprekken zoeken"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Search conversations, in the inbox"
-msgstr ""
+msgstr "Gesprekken doorzoeken, in de mailbox"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 msgid "Search designs"
@@ -13085,17 +12965,17 @@ msgstr "Lijsten zoeken"
 
 #: src/app/AppHeader.tsx
 msgid "Search or jump to…"
-msgstr ""
+msgstr "Zoeken of springen naar…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search people"
-msgstr ""
+msgstr "Personen zoeken"
 
 #: src/features/inbox/Search.tsx
 msgid "Search people or subjects"
-msgstr ""
+msgstr "Personen of onderwerpen zoeken"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -13104,7 +12984,7 @@ msgstr "Mensen, acties of instellingen zoeken"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Search people, actions or settings, outside the inbox"
-msgstr ""
+msgstr "Personen, acties of instellingen zoeken, buiten de mailbox"
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
@@ -13121,7 +13001,7 @@ msgstr "Automatische e-mails zoeken"
 #: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
-msgstr ""
+msgstr "Zoeken…"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
@@ -13133,7 +13013,7 @@ msgstr "Seconden, 1 tot 30."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
-msgstr ""
+msgstr "Zie wie je site en app bezoekt, zonder cookies."
 
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
@@ -13146,11 +13026,11 @@ msgstr "Keuze"
 #. placeholder {0}: r.name
 #: src/components/SelectList.tsx
 msgid "Select {0}"
-msgstr ""
+msgstr "{0} selecteren"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Select {email}"
-msgstr ""
+msgstr "{email} selecteren"
 
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/Row.tsx
@@ -13159,11 +13039,11 @@ msgstr "{name} selecteren"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "Select {person}"
-msgstr ""
+msgstr "{person} selecteren"
 
 #: src/components/RowTable.tsx
 msgid "Select {title}"
-msgstr ""
+msgstr "{title} selecteren"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all"
@@ -13173,15 +13053,15 @@ msgstr "Alles selecteren"
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Select all shown"
-msgstr ""
+msgstr "Alles wat wordt getoond selecteren"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
-msgstr ""
+msgstr "Gesprekken selecteren"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "Select everyone shown"
-msgstr ""
+msgstr "Iedereen die wordt getoond selecteren"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Select the conversation under the cursor"
@@ -13189,18 +13069,18 @@ msgstr "Het gesprek onder de cursor selecteren"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Select the person under the cursor"
-msgstr ""
+msgstr "De persoon onder de cursor selecteren"
 
 #: src/components/SelectList.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/hooks/use-rows.ts
 msgid "Select the row under the cursor"
-msgstr ""
+msgstr "De rij onder de cursor selecteren"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Selected conversations"
-msgstr ""
+msgstr "Geselecteerde gesprekken"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Selector"
@@ -13274,7 +13154,7 @@ msgstr "Verzenden en sluiten"
 
 #: src/features/conversation/composer/SendItems.tsx
 msgid "Send and done"
-msgstr ""
+msgstr "Verzenden en klaar"
 
 #: src/features/migrations/Probe.tsx
 msgid "Send another test message"
@@ -13374,7 +13254,7 @@ msgstr "De e-mail verzenden na"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Send the invite for {email} again"
-msgstr ""
+msgstr "De uitnodiging voor {email} opnieuw verzenden"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "Send this file from the start"
@@ -13382,7 +13262,7 @@ msgstr "Dit bestand opnieuw vanaf het begin verzenden"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Send this reply?"
-msgstr ""
+msgstr "Dit antwoord verzenden?"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "Send through your Amazon SES account with its SMTP credentials"
@@ -13415,7 +13295,7 @@ msgstr "adres of naam van de afzender"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Sender addresses"
-msgstr ""
+msgstr "Afzenderadressen"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Sender details for the footer"
@@ -13501,7 +13381,7 @@ msgstr "Het verzenden stopt binnen enkele seconden en kan niet opnieuw beginnen.
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Sending the reply"
-msgstr ""
+msgstr "Het antwoord wordt verzonden"
 
 #: src/features/conversation/messages/lines.tsx
 msgid "Sending, then closing…"
@@ -13588,7 +13468,7 @@ msgstr "Per e-mail verzonden"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "Sent from"
-msgstr ""
+msgstr "Verzonden vanaf"
 
 #: src/features/migrations/text.ts
 msgid "Sent mail"
@@ -13612,12 +13492,12 @@ msgstr "Verstuurd naar {first} en opgelost"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Sent today"
-msgstr ""
+msgstr "Vandaag verzonden"
 
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Sent: {sent}"
-msgstr ""
+msgstr "Verzonden: {sent}"
 
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
@@ -13663,7 +13543,7 @@ msgstr "SES-tenant"
 
 #: src/features/status/ComponentRow.tsx
 msgid "Set by a monitor since {since}"
-msgstr ""
+msgstr "Door een monitor ingesteld sinds {since}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -13677,7 +13557,7 @@ msgstr "De status instellen"
 
 #: src/features/overview/Sections.tsx
 msgid "Set up"
-msgstr ""
+msgstr "Instellen"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Set up single sign-on with {protocol}"
@@ -13730,7 +13610,7 @@ msgstr "SHA-256-vingerafdruk van het certificaat dat de server stuurde"
 
 #: src/features/overview/Aside.tsx
 msgid "Share a team mailbox"
-msgstr ""
+msgstr "Een teammailbox delen"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Shared"
@@ -13738,7 +13618,7 @@ msgstr "Gedeeld"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Shared macros are gone for everyone."
-msgstr ""
+msgstr "Gedeelde macro's zijn voor iedereen weg."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Shared with the team"
@@ -13755,15 +13635,15 @@ msgstr "Sneltoets"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Shorten the description to 500 characters or fewer."
-msgstr ""
+msgstr "Kort de beschrijving in tot maximaal 500 tekens."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Shorten the name to 64 characters or fewer."
-msgstr ""
+msgstr "Kort de naam in tot maximaal 64 tekens."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shorten the title to 100 characters or fewer."
-msgstr ""
+msgstr "Kort de titel in tot maximaal 100 tekens."
 
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
@@ -13784,23 +13664,23 @@ msgstr "Tonen"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Show {revoked} revoked"
-msgstr ""
+msgstr "{revoked} ingetrokken tonen"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
-msgstr ""
+msgstr "Alle personen tonen"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
-msgstr ""
+msgstr "Alle producten tonen, niet alleen {name}"
 
 #: src/components/ChartBlock.tsx
 msgid "Show as a chart"
-msgstr ""
+msgstr "Als grafiek tonen"
 
 #: src/components/ChartBlock.tsx
 msgid "Show as a table"
-msgstr ""
+msgstr "Als tabel tonen"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Show as sent"
@@ -13832,7 +13712,7 @@ msgstr "Geciteerde tekst tonen of verbergen"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Show or hide the sidebar"
-msgstr ""
+msgstr "De zijbalk tonen of verbergen"
 
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -13850,7 +13730,7 @@ msgstr "Leesweergave tonen"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Show recipients"
-msgstr ""
+msgstr "Ontvangers tonen"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show response times"
@@ -13858,7 +13738,7 @@ msgstr "Reactietijden tonen"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
-msgstr ""
+msgstr "De dagen tonen"
 
 #: src/features/reports/Ratings.tsx
 msgid "Show the last 30 days"
@@ -13942,7 +13822,7 @@ msgstr "Getoond onder de naam op de openbare pagina."
 
 #: src/features/public/SettingsForm.tsx
 msgid "Shown when there is no text in the visitor’s language."
-msgstr ""
+msgstr "Wordt getoond als er geen tekst is in de taal van de bezoeker."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
@@ -14094,11 +13974,7 @@ msgstr "Signature"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Signatures use it as the member's title."
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Signatures use it as the member's title. Leave it empty to remove it."
-#~ msgstr ""
+msgstr "Handtekeningen gebruiken het als functietitel van het lid."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
@@ -14209,7 +14085,7 @@ msgstr "Overgeslagen of mislukt"
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Skipped: {skipped}"
-msgstr ""
+msgstr "Overgeslagen: {skipped}"
 
 #: src/features/inbox/filters/useChoices.ts
 msgid "SLA"
@@ -14231,7 +14107,7 @@ msgstr "SLA gehaald / overschreden"
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
-msgstr ""
+msgstr "SLA-doelen"
 
 #: src/features/settings/pages.ts
 msgid "Slack"
@@ -14385,11 +14261,11 @@ msgstr "Iemand op meerdere lijsten krijgt één mail, onder de eerste lijst waar
 
 #: src/features/public/errors.ts
 msgid "Someone saved this text in the meantime."
-msgstr ""
+msgstr "Iemand heeft deze tekst intussen opgeslagen."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Someone saved this text while you were editing."
-msgstr ""
+msgstr "Iemand heeft deze tekst opgeslagen terwijl je aan het bewerken was."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone starts to match a condition"
@@ -14405,7 +14281,7 @@ msgstr "Iemand die nog niet heeft geschreven. Je kunt hierna een gesprek met die
 
 #: src/features/contact/PersonNotes.tsx
 msgid "Something the team should know"
-msgstr ""
+msgstr "Iets wat het team moet weten"
 
 #: src/features/conversation/details/Notes.tsx
 msgid "Something the team should know…"
@@ -14427,7 +14303,7 @@ msgstr "Sorteren"
 #: src/components/DataTable.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
-msgstr ""
+msgstr "Op deze kolom sorteren"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -14511,7 +14387,7 @@ msgstr "Start “{name}” on {when}?"
 
 #: src/features/overview/Aside.tsx
 msgid "Start a newsletter"
-msgstr ""
+msgstr "Een nieuwsbrief starten"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Start conversation"
@@ -14519,11 +14395,11 @@ msgstr "Gesprek starten"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Start from a conversation"
-msgstr ""
+msgstr "Beginnen vanuit een gesprek"
 
 #: src/features/overview/Sections.tsx
 msgid "Start measuring"
-msgstr ""
+msgstr "Beginnen met meten"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Start migration"
@@ -14541,7 +14417,7 @@ msgstr "Opnieuw beginnen"
 #: src/features/overview/Headline.tsx
 #: src/features/overview/Todo.tsx
 msgid "Start replying"
-msgstr ""
+msgstr "Beginnen met antwoorden"
 
 #: src/features/linking/IdeaDialog.tsx
 msgid "Start the idea"
@@ -14563,12 +14439,12 @@ msgstr "Gestart {when}"
 
 #: src/features/conversation/messages/Timeline.tsx
 msgid "started the conversation"
-msgstr ""
+msgstr "heeft het gesprek gestart"
 
 #. placeholder {0}: sourceText[source]
 #: src/features/conversation/messages/Timeline.tsx
 msgid "started the conversation from {0}"
-msgstr ""
+msgstr "heeft het gesprek gestart vanuit {0}"
 
 #: src/features/migrations/parts.tsx
 msgid "Starting"
@@ -14613,7 +14489,7 @@ msgstr "Status"
 
 #: src/features/status/TouchedComponents.tsx
 msgid "State of {name} while it is open"
-msgstr ""
+msgstr "Status van {name} zolang het open is"
 
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/MonitorPage.tsx
@@ -14643,7 +14519,7 @@ msgstr "Status"
 
 #: src/features/status/CreateStatusPage.tsx
 msgid "Status page created"
-msgstr ""
+msgstr "Statuspagina aangemaakt"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Status page deleted"
@@ -14651,7 +14527,7 @@ msgstr "Statuspagina verwijderd"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Status page settings"
-msgstr ""
+msgstr "Instellingen van de statuspagina"
 
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/messages/Events.tsx
@@ -14712,7 +14588,7 @@ msgstr "Stored encrypted and never shown again."
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Struck-out values are not taken over, because there is already a value."
-msgstr ""
+msgstr "Doorgestreepte waarden worden niet overgenomen, omdat er al een waarde is."
 
 #: src/features/migrations/SignInStep.tsx
 #: src/features/migrations/TokenStep.tsx
@@ -14749,7 +14625,7 @@ msgstr "Aangemeld"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Subscriber"
-msgstr ""
+msgstr "Abonnee"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
@@ -14798,11 +14674,11 @@ msgstr "Voorstel weggegooid"
 
 #: src/components/TriggerMenu.tsx
 msgid "Suggestions"
-msgstr ""
+msgstr "Suggesties"
 
 #: src/app/places.ts
 msgid "Summary"
-msgstr ""
+msgstr "Samenvatting"
 
 #: src/lib/enums.ts
 msgid "Sunday"
@@ -14966,16 +14842,12 @@ msgid "Teams"
 msgstr "Teams"
 
 #: src/features/settings/team/MemberPage.tsx
-#~ msgid "Teams give their members the inboxes they are granted."
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "Teams group members and give them inboxes."
-msgstr ""
+msgstr "Teams groeperen leden en geven ze mailboxen."
 
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
-msgstr ""
+msgstr "Vertel je klanten wat werkt voordat ze het vragen."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test"
@@ -15101,7 +14973,7 @@ msgstr "De wijziging is geweigerd"
 
 #: src/app/UnsavedGuard.tsx
 msgid "The changes you made on this page have not been saved."
-msgstr ""
+msgstr "De wijzigingen die je op deze pagina hebt gemaakt, zijn niet opgeslagen."
 
 #: src/lib/errors.ts
 msgid "The channel already has a DKIM key. Delete it before creating another."
@@ -15178,7 +15050,7 @@ msgstr "Het gesprek"
 
 #: src/features/conversation/actions.ts
 msgid "The conversation with {contactName} is done"
-msgstr ""
+msgstr "Het gesprek met {contactName} is afgerond"
 
 #: src/features/conversation/actions.ts
 msgid "The conversation with {first} was not changed. {reason}"
@@ -15202,12 +15074,12 @@ msgstr "De klant tikt op duim omhoog of omlaag wanneer een gesprek wordt geslote
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
-msgstr ""
+msgstr "Het gestippelde deel is nog niet compleet, de vergeleken dagen wel."
 
 #: src/components/ChartBlock.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "The dashed part is not complete yet."
-msgstr ""
+msgstr "Het gestippelde deel is nog niet compleet."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The deliverability check has not finished yet."
@@ -15263,7 +15135,7 @@ msgstr "het e-maildomein is niet geverifieerd voor deze workspace"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "De elementen gebruiken de webchat van het product, en die heeft het nog niet."
 
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
@@ -15359,7 +15231,7 @@ msgstr "Het eerste bericht van een gesprek in een mailbox die toont wie beschikb
 
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "The first policy that matches a conversation applies, so keep the most specific ones on top."
-msgstr ""
+msgstr "Het eerste beleid dat bij een gesprek past, geldt, dus houd de meest specifieke bovenaan."
 
 #: src/features/migrations/text.ts
 msgid "The folder was recreated and read again"
@@ -15499,7 +15371,7 @@ msgstr "De laatste controle vond geen geslaagde DKIM-handtekening. Stel DKIM in 
 
 #: src/features/public/DomainState.tsx
 msgid "The last check saw: {seen}"
-msgstr ""
+msgstr "De laatste controle zag: {seen}"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
@@ -15515,7 +15387,7 @@ msgstr "De wet vraagt dat elke marketingmail zegt wie hem verzendt en hoe die te
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The links in their e-mails stop working."
-msgstr ""
+msgstr "De links in hun e-mails werken niet meer."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "The list sends in this inbox's name, and replies to its mail land there."
@@ -15572,7 +15444,7 @@ msgstr "De mailbox weigerde de aanmelding via IMAP"
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
-msgstr ""
+msgstr "De hoofdtaal heeft nog geen tekst."
 
 #: src/features/status/IncidentPage.tsx
 msgid "The maintenance is complete. Everything works as before."
@@ -15608,15 +15480,15 @@ msgstr "De migratie is ondertussen verder gegaan. Bekijk zijn status en probeer 
 
 #: src/features/status/IncidentPage.tsx
 msgid "The monitor answers normally again. Post the all-clear when you are sure."
-msgstr ""
+msgstr "De monitor antwoordt weer normaal. Meld dat alles in orde is als je het zeker weet."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The most open conversations a member gets from this pool, from 1 to 500."
-msgstr ""
+msgstr "Het hoogste aantal open gesprekken dat een lid uit deze groep krijgt, van 1 tot 500."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The name is unique in the workspace."
-msgstr ""
+msgstr "De naam is uniek in de werkruimte."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -15632,7 +15504,7 @@ msgstr "Het aantal ontvangers veranderde terwijl je keek. Het is nu {recipients}
 
 #: src/features/public/SettingsForm.tsx
 msgid "The old address keeps redirecting if you change it."
-msgstr ""
+msgstr "Het oude adres blijft doorverwijzen als je het wijzigt."
 
 #: src/features/migrations/Access.tsx
 msgid "The old mailbox is untouched; keep it as an archive if you like."
@@ -15648,7 +15520,7 @@ msgstr "De oude mailbox ontvangt geen mail meer voor dat domein."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
-msgstr ""
+msgstr "Het origineel is gewijzigd nadat deze vertaling is geschreven."
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -15668,7 +15540,7 @@ msgstr "De pagina antwoordt op"
 
 #: src/features/public/errors.ts
 msgid "The page does not offer this language. Add it in the settings first."
-msgstr ""
+msgstr "De pagina biedt deze taal niet aan. Voeg hem eerst toe in de instellingen."
 
 #: src/lib/errors.ts
 msgid "The page is not on a site the chat channel allows."
@@ -15712,7 +15584,7 @@ msgstr "de persoon is geen lid van deze workspace"
 
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "The person, the notes about them and everything they wrote are deleted for good."
-msgstr ""
+msgstr "De persoon, de notities over die persoon en alles wat die schreef worden definitief verwijderd."
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "The personal mailbox {inbox} lost its owner {who}"
@@ -15736,7 +15608,7 @@ msgstr "De poort moet tussen 1 en 65535 liggen."
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "The previous secret also signs until {oldUntil}."
-msgstr ""
+msgstr "Het vorige geheim ondertekent ook tot {oldUntil}."
 
 #: src/features/status/IncidentPage.tsx
 msgid "The problem is fixed. Sorry for the trouble."
@@ -15752,7 +15624,7 @@ msgstr "Het product kan later niet meer worden gewijzigd."
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
-msgstr ""
+msgstr "Het product heeft eerst een e-mailkanaal nodig dat kan verzenden."
 
 #: src/features/migrations/text.ts
 msgid "The provider asked to slow down"
@@ -15776,11 +15648,11 @@ msgstr "het antwoord van de provider is niet geaccepteerd"
 
 #: src/features/public/usePageMenu.tsx
 msgid "The public address answers “not found” until you publish it again. Nothing is deleted."
-msgstr ""
+msgstr "Het openbare adres antwoordt “niet gevonden” tot je het opnieuw publiceert. Er wordt niets verwijderd."
 
 #: src/features/public/usePageMenu.tsx
 msgid "The public page is not published. Only your team sees what is here."
-msgstr ""
+msgstr "De openbare pagina is niet gepubliceerd. Alleen je team ziet wat hier staat."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "The quiet period is over; the migration finishes at the next sync."
@@ -15824,7 +15696,7 @@ msgstr "De regio van je SES-account."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "The reply was sent"
-msgstr ""
+msgstr "Het antwoord is verzonden"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
@@ -15833,10 +15705,6 @@ msgstr "De verplichte voettekst is in het Engels voor: {languages}."
 #: src/lib/errors.ts
 msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "De controle vond iets dat het verzenden blokkeert. Herstel eerst de rode items."
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "The role decides what this member can see and manage."
-#~ msgstr ""
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
@@ -15860,7 +15728,7 @@ msgstr "Het verzendkanaal kan niet verzenden"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "The sending channel cannot send, so nobody gets notices. Choose another one."
-msgstr ""
+msgstr "Het verzendkanaal kan niet verzenden, dus niemand krijgt meldingen. Kies een ander kanaal."
 
 #: src/lib/errors.ts
 msgid "The sending channel has no SMTP account or address to send from yet. Set it up in the inbox settings."
@@ -15950,7 +15818,7 @@ msgstr "De status verandert"
 #. placeholder {0}: name(p.inbox_id) || p.name
 #: src/features/overview/Todo.tsx
 msgid "The status page of {0} is not published"
-msgstr ""
+msgstr "De statuspagina van {0} is niet gepubliceerd"
 
 #: src/app/MemberItems.tsx
 msgid "The status was not changed. Try again."
@@ -15966,15 +15834,11 @@ msgstr "Het team dekt deze inbox niet"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team has no inbox yet."
-msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "The team's members get access to these inboxes."
-#~ msgstr ""
+msgstr "Het team heeft nog geen mailbox."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
-msgstr ""
+msgstr "De leden van het team zien de gesprekken van deze mailboxen. Toevoegen en verwijderen gaan meteen in."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "The tenant is gone from Amazon SES. Broadcasts are blocked until the server sets it up again."
@@ -16010,7 +15874,7 @@ msgstr "De time-out moet 1 tot 30 seconden zijn."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The title needs at least 3 characters"
-msgstr ""
+msgstr "De titel heeft minstens 3 tekens nodig"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "The token is removed and every link to its issues is deleted. Progress already set on feedback stays."
@@ -16046,7 +15910,7 @@ msgstr "Het geüploade bestand wordt verwijderd wanneer de migratie eindigt. Yuv
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file was deleted {fileDeleted}. Yuva keeps only what it imported."
-msgstr ""
+msgstr "Het geüploade bestand is verwijderd {fileDeleted}. Yuva bewaart alleen wat het heeft geïmporteerd."
 
 #: src/features/migrations/guides.ts
 msgid "The user name is your iCloud address without @icloud.com."
@@ -16058,7 +15922,7 @@ msgstr "De waarden van een verwijderd veld met deze sleutel worden nog gewist. P
 
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "The view appears in their inbox menu."
-msgstr ""
+msgstr "De weergave verschijnt in hun mailboxmenu."
 
 #. placeholder {0}: e.from
 #: src/features/conversation/messages/Warnings.tsx
@@ -16075,7 +15939,7 @@ msgstr "Het aantal nieuwigheden staat op de chatknop zolang er geen ongelezen be
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "The workspace has no teams yet."
-msgstr ""
+msgstr "De werkruimte heeft nog geen teams."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The workspace may not send broadcasts for now."
@@ -16121,18 +15985,13 @@ msgstr "Hun controles worden verwijderd. Een incident dat een monitor opende, wo
 msgid "Their consent records are deleted with them, so you can no longer show how they agreed. To stop mailing them, unsubscribe them instead."
 msgstr "Hun toestemmingsgegevens worden mee verwijderd, dus u kunt niet meer laten zien hoe ze hebben ingestemd. Om ze geen mail meer te sturen, kunt u ze beter uitschrijven."
 
-#: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/RemoveMember.tsx
-#~ msgid "Their conversations stay; they lose access at once."
-#~ msgstr "Hun gesprekken blijven; ze verliezen meteen de toegang."
-
 #: src/features/settings/rules/useRules.tsx
 msgid "Their log goes with them. What they already changed stays. This cannot be undone."
-msgstr ""
+msgstr "Hun logboek gaat met hen mee. Wat ze al hebben gewijzigd, blijft. Dit kan niet ongedaan worden gemaakt."
 
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
-msgstr ""
+msgstr "Hun berichten komen dan binnen in je mailbox."
 
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
@@ -16140,7 +15999,7 @@ msgstr "Hun rapporten en ontvangerslijsten worden verwijderd. Gesprekken die doo
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Their values are cleared from every conversation, in the background. This cannot be undone."
-msgstr ""
+msgstr "Hun waarden worden op de achtergrond uit elk gesprek gewist. Dit kan niet ongedaan worden gemaakt."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -16150,7 +16009,7 @@ msgstr "Thema"
 #: src/features/account/AccountPage.tsx
 #: src/features/auth/AuthLayout.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Thema en taal"
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "Then"
@@ -16159,7 +16018,7 @@ msgstr "Dan"
 #. placeholder {0}: name(other)
 #: src/features/contact/ContactPage.tsx
 msgid "There is another <0>{0}</0>. Are they the same person?"
-msgstr ""
+msgstr "Er is nog een <0>{0}</0>. Zijn dit dezelfde persoon?"
 
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
@@ -16167,15 +16026,15 @@ msgstr "Er is geen adres om dit gesprek vanaf te versturen. Vul een afzenderadre
 
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
-msgstr ""
+msgstr "Er is hier nog geen pagina. Eigenaren en beheerders maken die aan."
 
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
-msgstr ""
+msgstr "Dit product bestaat niet, of het is niet voor je geopend"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
-msgstr ""
+msgstr "Deze eerst"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
@@ -16199,7 +16058,7 @@ msgstr "Ze worden uit elk gesprek verwijderd."
 
 #: src/features/compose/NewConversation.tsx
 msgid "They can only be reached by e-mail until they sign in."
-msgstr ""
+msgstr "Ze zijn alleen per e-mail te bereiken tot ze inloggen."
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "They disappear for your team and for the customers. You can restore them from the Trash for 30 days, then they are deleted for good with their messages and files."
@@ -16222,13 +16081,9 @@ msgstr "They get no mail from this triggered e-mail, and it never counts them ag
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
 msgstr "Ze krijgen geen mail meer van deze lijst en er wordt vastgelegd dat het team ze heeft afgemeld. Alleen zij kunnen zich weer aanmelden, door een mail te bevestigen."
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "They join the team and get the inbox access it has."
-#~ msgstr ""
-
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
-msgstr ""
+msgstr "Ze verliezen meteen de toegang; hun toegewezen gesprekken worden niet meer toegewezen."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "They signed up on our website and confirmed their address."
@@ -16240,15 +16095,15 @@ msgstr "Ze lezen dit postvak meteen niet meer."
 
 #: src/features/status/Incidents.tsx
 msgid "They were never shown on the page."
-msgstr ""
+msgstr "Ze zijn nooit op de pagina getoond."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "They will no longer receive notifications."
-msgstr ""
+msgstr "Ze ontvangen geen meldingen meer."
 
 #: src/features/contact/DeletePeople.tsx
 msgid "They, their conversations, notes and files are deleted for good. This cannot be undone."
-msgstr ""
+msgstr "Zij, hun gesprekken, notities en bestanden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt."
 
 #: src/features/migrations/text.ts
 msgid "This {provider} account's plan has no API access, which Yuva reads through."
@@ -16353,7 +16208,7 @@ msgstr "Dit botst met iets dat al bestaat."
 
 #: src/features/compose/NewConversation.tsx
 msgid "This contact has no e-mail address yet."
-msgstr ""
+msgstr "Dit contact heeft nog geen e-mailadres."
 
 #: src/features/conversation/ConversationView.tsx
 msgid "This conversation"
@@ -16415,7 +16270,7 @@ msgstr "This domain is already in the list."
 
 #: src/features/compose/NewMail.tsx
 msgid "This draft is gone"
-msgstr ""
+msgstr "Dit concept is weg"
 
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
@@ -16423,7 +16278,7 @@ msgstr "Dit e-mailadres bounceerde of klaagde, dus het antwoord is niet verzonde
 
 #: src/features/public/errors.ts
 msgid "This entry is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "Dit item is gepland. Een lid dat mag publiceren doet dat."
 
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
@@ -16439,11 +16294,11 @@ msgstr "Dit doel is een stap van een funnel. Haal het eerst uit de funnel, of ve
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a changelog."
-msgstr ""
+msgstr "Deze mailbox heeft al een wijzigingslogboek."
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a help center."
-msgstr ""
+msgstr "Deze mailbox heeft al een helpcentrum."
 
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/lib/errors.ts
@@ -16452,7 +16307,7 @@ msgstr "Deze mailbox heeft al een lijst met deze naam."
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a roadmap board."
-msgstr ""
+msgstr "Deze mailbox heeft al een roadmapbord."
 
 #: src/features/public/errors.ts
 #: src/lib/errors.ts
@@ -16526,11 +16381,11 @@ msgstr "Dit is de naam die de app zichzelf geeft. Yuva heeft hem niet geverifiee
 
 #: src/features/public/errors.ts
 msgid "This is the only text left. Delete the whole item instead."
-msgstr ""
+msgstr "Dit is de enige tekst die nog over is. Verwijder in plaats daarvan het hele item."
 
 #: src/features/conversation/details/Earlier.tsx
 msgid "This is their first conversation."
-msgstr ""
+msgstr "Dit is hun eerste gesprek."
 
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
@@ -16591,11 +16446,11 @@ msgstr "Deze migratie is beëindigd, dus er kan niets meer worden geüpload. Sta
 
 #: src/features/public/errors.ts
 msgid "This migration is no longer signed in to Zendesk. Start a new one in Moving to Yuva."
-msgstr ""
+msgstr "Deze migratie is niet meer aangemeld bij Zendesk. Start een nieuwe in Verhuizen naar Yuva."
 
 #: src/features/public/errors.ts
 msgid "This migration is not a Zendesk migration."
-msgstr ""
+msgstr "Deze migratie is geen Zendesk-migratie."
 
 #: src/features/reports/period.ts
 msgid "This month"
@@ -16631,7 +16486,7 @@ msgstr "Deze property heeft al een segment met deze naam."
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "This reply will not be sent until an owner or admin saves {held}, or bots may send is turned on in the API key settings."
-msgstr ""
+msgstr "Dit antwoord wordt niet verzonden tot een eigenaar of beheerder {held} opslaat, of tot bots mogen verzenden is ingeschakeld in de instellingen van de API-sleutel."
 
 #: src/features/settings/rules/useRules.tsx
 msgid "This reply will not be sent until an owner or admin saves both this rule and the canned reply {title}, or bots may send is turned on in the API key settings."
@@ -16723,7 +16578,7 @@ msgstr "Dit team dekt het mailbox van het gesprek niet."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
-msgstr ""
+msgstr "Dit team bestaat niet meer."
 
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
@@ -16735,7 +16590,7 @@ msgstr "Dit was een afsluitende melding en er is geen eerdere melding verzonden,
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "This week"
-msgstr ""
+msgstr "Deze week"
 
 #: src/features/account/ConnectPage.tsx
 msgid "This window lost the page that opened it. Close it and sign in again from {host}."
@@ -16751,7 +16606,7 @@ msgstr "This workspace has as many domains as allowed."
 
 #: src/features/public/errors.ts
 msgid "This workspace has as many of these as the server allows. Delete old ones first."
-msgstr ""
+msgstr "Deze werkruimte heeft er al zoveel als de server toestaat. Verwijder eerst oude."
 
 #: src/lib/errors.ts
 msgid "This workspace has as many own domains as the server allows. Remove one first."
@@ -16927,7 +16782,7 @@ msgstr "Voorlopig te veel eerste mails in een ontwerp: 20 per uur voor jou, 200 
 
 #: src/features/public/errors.ts
 msgid "Too many requests. Wait a moment and try again."
-msgstr ""
+msgstr "Te veel verzoeken. Wacht even en probeer het opnieuw."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Too many workspaces were created from your network today. Try again tomorrow."
@@ -16935,7 +16790,7 @@ msgstr "Vanaf je netwerk zijn vandaag te veel werkruimtes gemaakt. Probeer het m
 
 #: src/features/status/Checks.tsx
 msgid "Took"
-msgstr ""
+msgstr "Duurde"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Took {who}'s access to the personal mailbox {inbox} away"
@@ -16973,7 +16828,7 @@ msgstr "Trigger"
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/overview/Sections.tsx
 msgid "Triggered"
-msgstr ""
+msgstr "Geactiveerd"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -17004,7 +16859,7 @@ msgstr "Probeer het opnieuw; als dit blijft gebeuren, vertel het dan aan de behe
 
 #: src/features/settings/products/Install.tsx
 msgid "Try the chat here"
-msgstr ""
+msgstr "Probeer de chat hier"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
@@ -17094,7 +16949,7 @@ msgstr "Automatisch niet meer toegewezen"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Unblock"
-msgstr ""
+msgstr "Deblokkeren"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
@@ -17103,7 +16958,7 @@ msgstr "Onbezorgbaar"
 
 #: src/features/contact/filterNames.ts
 msgid "Undeliverable address"
-msgstr ""
+msgstr "Onbezorgbaar adres"
 
 #: src/features/migrations/guides.ts
 msgid "Under Configure › Authentication, turn on only the read permissions: read conversations, read users and companies, read admins and read tags."
@@ -17213,11 +17068,11 @@ msgstr "Intrekken"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublish {name}?"
-msgstr ""
+msgstr "{name} niet meer publiceren?"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublish the page"
-msgstr ""
+msgstr "De pagina niet meer publiceren"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublished"
@@ -17225,7 +17080,7 @@ msgstr "Niet gepubliceerd"
 
 #: src/features/public/writing/states.tsx
 msgid "Unpublished changes"
-msgstr ""
+msgstr "Niet-gepubliceerde wijzigingen"
 
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/NotificationsPage.tsx
@@ -17287,7 +17142,7 @@ msgstr "Tot"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "until {until}"
-msgstr ""
+msgstr "tot {until}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Until it starts you can go back to a draft."
@@ -17307,7 +17162,7 @@ msgstr "Tot ze op de link klikken, wachten ze op bevestiging. Onbevestigde adres
 
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
-msgstr ""
+msgstr "Mailing zonder titel"
 
 #: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
@@ -17320,7 +17175,7 @@ msgstr "Tot {max} en 100.000 rijen, met een koprij. Excelbestanden in Turkse of 
 
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
-msgstr ""
+msgstr "Update geplaatst"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -17425,7 +17280,7 @@ msgstr "Een apart account voor mailings gebruiken"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Use a whole number from {min} to {max}."
-msgstr ""
+msgstr "Gebruik een geheel getal van {min} tot {max}."
 
 #: src/features/broadcasts/StartFields.tsx
 msgid "Use a whole number from 0 to 30."
@@ -17492,7 +17347,7 @@ msgstr "Gebruik de gebruikersnaam en het wachtwoord van de mailbox, of een app-w
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Use the settings of every inbox"
-msgstr ""
+msgstr "De instellingen van elke mailbox gebruiken"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Use the suggested reply"
@@ -17504,7 +17359,7 @@ msgstr "De gebruikelijke keuze gebruiken"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Use their version"
-msgstr ""
+msgstr "Hun versie gebruiken"
 
 #: src/features/conversation/composer/Suggestion.tsx
 msgid "Use this reply"
@@ -17526,7 +17381,7 @@ msgstr "Gebruikt in adressen en de widget"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
-msgstr ""
+msgstr "Gebruikers-id"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "User name"
@@ -17580,7 +17435,7 @@ msgstr "Het domein {domain} geverifieerd voor single sign-on"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Verified, mail can be sent from it."
-msgstr ""
+msgstr "Geverifieerd, er kan mail vanaf worden verzonden."
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
@@ -17590,7 +17445,7 @@ msgstr "Verify"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
-msgstr ""
+msgstr "Verifieer elk verzoek voordat je het vertrouwt: de webhook-signature-header volgt de specificatie van <0>Standard Webhooks</0>."
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -17598,16 +17453,16 @@ msgstr "Zeer grote mailbox? Begin met een Google Takeout-bestand"
 
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
-msgstr ""
+msgstr "via {app}"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
-msgstr ""
+msgstr "Weergaveopties"
 
 #: src/features/public/usePageMenu.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "De openbare pagina bekijken"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -17641,7 +17496,7 @@ msgstr "Bezoekers"
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Visitors a day"
-msgstr ""
+msgstr "Bezoekers per dag"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Visitors can chat without an identity token from your backend."
@@ -17650,7 +17505,7 @@ msgstr "Bezoekers kunnen chatten zonder identiteitstoken van je backend."
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
 msgid "Visitors of {0}, last 7 days"
-msgstr ""
+msgstr "Bezoekers van {0}, laatste 7 dagen"
 
 #: src/features/overview/SetupSteps.tsx
 msgid "Visitors of your website or app, without cookies"
@@ -17663,21 +17518,21 @@ msgstr "Bezoekers abonneren zich op de pagina en krijgen een mail wanneer een in
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "Visitors today"
-msgstr ""
+msgstr "Bezoekers vandaag"
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
-msgstr ""
+msgstr "bezoekers, laatste 7 dagen"
 
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Visitors, last 7 days"
-msgstr ""
+msgstr "Bezoekers, laatste 7 dagen"
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"
-msgstr ""
+msgstr "Bezoeken"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Visits from this campaign"
@@ -17698,7 +17553,7 @@ msgstr "Op {when} bevestigd door de beheerder van de server."
 
 #: src/features/overview/Sections.tsx
 msgid "waiting"
-msgstr ""
+msgstr "wachtend"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -17714,7 +17569,7 @@ msgstr "Wachten"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting by product"
-msgstr ""
+msgstr "Wachtend per product"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "Waiting for {provider}'s limit; continues at {waiting}."
@@ -17722,19 +17577,15 @@ msgstr "Wachten op de limiet van {provider}; gaat verder om {waiting}."
 
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
-msgstr ""
-
-#: src/features/conversation/header/Facts.tsx
-#~ msgid "Waiting for {waited}"
-#~ msgstr "Wacht al {waited}"
+msgstr "Wacht op {spoken}"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
-msgstr ""
+msgstr "Wacht op een antwoord"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
-msgstr ""
+msgstr "Wacht al {waited} op een antwoord"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17742,7 +17593,7 @@ msgstr "Wacht sinds {since} op een beschikbare collega"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Waiting for an owner or admin to approve it."
-msgstr ""
+msgstr "Wacht op goedkeuring van een eigenaar of beheerder."
 
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
@@ -17769,7 +17620,7 @@ msgstr "Wachten op de bevestigingscode van Google…"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Waiting for sending hours · opens at {opens} {city} time ({relative})"
-msgstr ""
+msgstr "Wacht op verzenduren · opent om {opens} {city}-tijd ({relative})"
 
 #: src/features/settings/AddressState.tsx
 msgid "Waiting for the code"
@@ -17789,11 +17640,11 @@ msgstr "Wacht op het eerste resultaat"
 
 #: src/features/product/ProductParts.tsx
 msgid "Waiting for the first visit"
-msgstr ""
+msgstr "Wacht op het eerste bezoek"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Waiting for the member to enter the code sent to it."
-msgstr ""
+msgstr "Wacht tot het lid de verzonden code invoert."
 
 #: src/features/migrations/parts.tsx
 msgid "Waiting for the provider's limit; continues at {time}."
@@ -17817,7 +17668,7 @@ msgstr "Wachten op validatie"
 
 #: src/features/overview/Todo.tsx
 msgid "Waiting for you"
-msgstr ""
+msgstr "Wacht op jou"
 
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/SummaryTop.tsx
@@ -17826,11 +17677,11 @@ msgstr "Wacht het langst"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"
-msgstr ""
+msgstr "Wacht het langst"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Waiting: {pending}"
-msgstr ""
+msgstr "Wachtend: {pending}"
 
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
@@ -17851,7 +17702,7 @@ msgstr "We mailen je een eenmalige code. Geen wachtwoord om te onthouden."
 #. placeholder {0}: a.address
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to {0}. It is valid for 10 minutes."
-msgstr ""
+msgstr "We hebben een code van 6 cijfers gemaild naar {0}. Hij is 10 minuten geldig."
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "We send a sign-in link that is valid for 7 days."
@@ -17859,7 +17710,7 @@ msgstr "We sturen een inloglink die 7 dagen geldig is."
 
 #: src/features/auth/SignInPage.tsx
 msgid "We sent a 6-digit code to {address}. It is valid for 10 minutes."
-msgstr ""
+msgstr "We hebben een code van 6 cijfers gestuurd naar {address}. Hij is 10 minuten geldig."
 
 #: src/features/auth/CodeStep.tsx
 msgid "We sent a new code. Only the newest code works."
@@ -17876,7 +17727,7 @@ msgstr "Webhook-endpoint"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Webhook secret for {name}"
-msgstr ""
+msgstr "Webhookgeheim voor {name}"
 
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17931,7 +17782,7 @@ msgstr "Wat"
 
 #: src/features/status/Components.tsx
 msgid "What can break?"
-msgstr ""
+msgstr "Wat kan er misgaan?"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "What comes over"
@@ -17952,7 +17803,7 @@ msgstr "Wat moeten deze klanten weten?"
 
 #: src/features/status/TouchedComponents.tsx
 msgid "What does not work?"
-msgstr ""
+msgstr "Wat werkt er niet?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "What each column holds"
@@ -18002,15 +17853,15 @@ msgstr "Waarmee ze instemden"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "What this team handles."
-msgstr ""
+msgstr "Wat dit team afhandelt."
 
 #: src/features/migrations/DoneStep.tsx
 msgid "What was imported stays. Nothing changed in {source}."
-msgstr ""
+msgstr "Wat is geïmporteerd, blijft. In {source} is niets gewijzigd."
 
 #: src/features/status/IncidentForm.tsx
 msgid "What will happen?"
-msgstr ""
+msgstr "Wat gaat er gebeuren?"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What your e-mailed replies end with, per inbox. Chat replies and notes carry none."
@@ -18027,7 +17878,7 @@ msgstr "Wanneer {first} weer schrijft"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
-msgstr ""
+msgstr "Wanneer een gesprek aan jou is toegewezen, iemand je noemt of iets je nodig heeft, verschijnt het hier."
 
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
@@ -18124,7 +17975,7 @@ msgstr "Waar de API de waarde opslaat. Kleine letters, cijfers en underscores; d
 
 #: src/features/product/ProductVisitors.tsx
 msgid "Where they come from"
-msgstr ""
+msgstr "Waar ze vandaan komen"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
@@ -18140,7 +17991,7 @@ msgstr "Zolang het uit staat, worden er geen leveringen gedaan."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "While your status is Away, only new messages in conversations assigned to you and new assignments notify you."
-msgstr ""
+msgstr "Zolang je status Afwezig is, krijg je alleen meldingen over nieuwe berichten in gesprekken die aan jou zijn toegewezen en over nieuwe toewijzingen."
 
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Who"
@@ -18198,7 +18049,7 @@ msgstr "Met {assigned}"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "With an open conversation"
-msgstr ""
+msgstr "Met een open gesprek"
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
@@ -18263,11 +18114,11 @@ msgstr "Naam van de werkruimte"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
-msgstr ""
+msgstr "Schrijven"
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
-msgstr ""
+msgstr "Een notitie schrijven"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a note for the team"
@@ -18279,15 +18130,15 @@ msgstr "Schrijf een openbaar antwoord. Markdown werkt."
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}"
-msgstr ""
+msgstr "Schrijf een antwoord aan {first}"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}, it goes out as an e-mail"
-msgstr ""
+msgstr "Schrijf een antwoord aan {first}, het gaat als e-mail weg"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}, it shows when they come back"
-msgstr ""
+msgstr "Schrijf een antwoord aan {first}, het verschijnt wanneer ze terugkomen"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
@@ -18299,11 +18150,11 @@ msgstr "Mailings en e-mailontwerpen schrijven"
 
 #: src/features/compose/NewMail.tsx
 msgid "Write in a chat or app instead"
-msgstr ""
+msgstr "In plaats daarvan in een chat of app schrijven"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
-msgstr ""
+msgstr "Schrijf in Markdown…"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
@@ -18319,7 +18170,7 @@ msgstr "Schrijf het automatische antwoord, of zet het uit."
 
 #: src/features/public/errors.ts
 msgid "Write the entry in the main language before publishing."
-msgstr ""
+msgstr "Schrijf het item in de hoofdtaal voordat je publiceert."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -18335,19 +18186,19 @@ msgstr "Schrijf je mail…"
 
 #: src/features/inbox/DraftList.tsx
 msgid "Written by"
-msgstr ""
+msgstr "Geschreven door"
 
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
-msgstr ""
+msgstr "schreef"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "wrote from {from} on {day}"
-msgstr ""
+msgstr "schreef vanuit {from} op {day}"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "wrote on {day}"
-msgstr ""
+msgstr "schreef op {day}"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
@@ -18395,11 +18246,11 @@ msgstr "Je zit nog in geen werkruimte"
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
-msgstr ""
+msgstr "Je krijgt hier een melding wanneer iemand je noemt of het aan jou toewijst."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
-msgstr ""
+msgstr "Je krijgt hier een melding van elk antwoord omdat het aan jou is toegewezen."
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."
@@ -18495,11 +18346,11 @@ msgstr "Jij hebt hem gestart"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "You were mentioned"
-msgstr ""
+msgstr "Je bent genoemd"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "You will no longer be able to sign in with them. This also signs you out on every other device."
-msgstr ""
+msgstr "Je kunt er niet meer mee inloggen. Dit logt je ook uit op elk ander apparaat."
 
 #: src/features/auth/EmailStep.tsx
 msgid "you@company.com"
@@ -18563,7 +18414,7 @@ msgstr "Je mappen en labels worden Yuva-labels op de gesprekken die ze bevatten.
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Your forward was answered"
-msgstr ""
+msgstr "Er is op je doorgestuurde mail geantwoord"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Your identity provider"
@@ -18583,7 +18434,7 @@ msgstr "Die van je mailprovider of je eigen SMTP-server"
 
 #: src/features/compose/useSendMail.ts
 msgid "Your mail was not sent and is in Drafts. {reason}"
-msgstr ""
+msgstr "Je mail is niet verzonden en staat in Concepten. {reason}"
 
 #: src/features/migrations/signInResults.ts
 msgid "Your Microsoft 365 organization lets only an admin consent to apps. Send your admin the link below; once they accept, sign in again."
@@ -18617,7 +18468,7 @@ msgstr "De beheerder van je organisatie moet Yuva toestaan"
 
 #: src/features/setup/kinds.ts
 msgid "Your own code writes the conversations through the API"
-msgstr ""
+msgstr "Je eigen code schrijft de gesprekken via de API"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Your own monitoring sends its state, including Alertmanager and Grafana alerts."
@@ -18641,7 +18492,7 @@ msgstr "Je product."
 
 #: src/app/MemberItems.tsx
 msgid "Your profile"
-msgstr ""
+msgstr "Je profiel"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Your replies by e-mail end with"
@@ -18658,7 +18509,7 @@ msgstr "Je rol in deze werkruimte kan geen van de toegangen geven die deze app v
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Your scheduled message to {contact} was not sent"
-msgstr ""
+msgstr "Je geplande bericht aan {contact} is niet verzonden"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Your service provider details"
@@ -18674,7 +18525,7 @@ msgstr "Your signature"
 
 #: src/app/MemberItems.tsx
 msgid "Your status"
-msgstr ""
+msgstr "Je status"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Your team"
@@ -18682,7 +18533,7 @@ msgstr "Je team"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
-msgstr ""
+msgstr "Je team bekijkt het concept. Klanten zien niets tot een lid het publiceert."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
@@ -18732,7 +18583,7 @@ msgstr "Yuva heeft zijn sleutel verwijderd, maar kan hem in Freshdesk niet reset
 
 #: src/features/migrations/Access.tsx
 msgid "Yuva deleted its token {deleted} and can no longer read {provider}."
-msgstr ""
+msgstr "Yuva heeft het token {deleted} verwijderd en kan {provider} niet meer lezen."
 
 #: src/features/migrations/Access.tsx
 msgid "Yuva deleted its token and can no longer read {provider}."
@@ -18846,7 +18697,7 @@ msgstr "Yuva heeft niets opgeslagen. Log opnieuw in; als dit blijft gebeuren, ve
 
 #: src/features/public/OwnDomain.tsx
 msgid "Yuva then shows two DNS records to add, and the page answers once it has seen them."
-msgstr ""
+msgstr "Yuva toont dan twee DNS-records om toe te voegen, en de pagina antwoordt zodra het ze heeft gezien."
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Yuva turned this endpoint off on {disabledAt}."

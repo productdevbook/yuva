@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# Text nicht übersetzt} other {# Texte nicht übersetzt}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Eine neuere Version von Yuva hat dieses Design erstellt. Sie können es 
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "Ein Test geht über einen Broadcast-Entwurf raus, und keiner nutzt dieses Design bisher. Der Entwurf erreicht niemanden sonst, bis Sie ihn prüfen und senden."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "Eine Version wird höchstens alle zehn Minuten beim Bearbeiten behalten,
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "Block hinzufügen"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "Schaltflächen"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "Kampagnen"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "Abbrechen"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "Abgebrochen. {name} bleibt, wo es war."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "Prüfungen"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Auswählen"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "Farben"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "Spalte {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "Ziehen Sie einen Block hierher oder wählen Sie einen aus der Liste."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "Ziehen Sie einen Block auf die E-Mail oder drücken Sie die Eingabetaste, um ihn nach dem ausgewählten Block einzufügen. Um den ausgewählten Block mit der Tastatur zu verschieben, drücken Sie M, dann die Leertaste, die Pfeiltasten und die Leertaste."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "Blöcke hier ablegen"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} abgelegt."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "Bilder dürfen höchstens 10 MB groß sein."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "In Verwendung"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "Kopie erstellen"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "Entwurf erstellen"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "Nach unten"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "Block verschieben"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "Newsletter"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Nächste Sprache"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "Offline. Ihre Änderungen bleiben auf diesem Gerät und werden gespeiche
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "Auf einem Telefon können Sie die Texte ändern und die E-Mail ansehen. Blöcke und Layout ändern Sie an einem Computer."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "Wählen Sie ein Bild aus Ihrer Bibliothek."
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} aufgenommen."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "Vorschau"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "Vorschau von {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "Vorschau von {title}"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "Vorschau am Computer"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "Vorschau am Telefon"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} auswählen"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "Alle auswählen"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "Alle angezeigten Designs auswählen"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "Design unter dem Cursor auswählen"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "Test senden"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "Serif"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "Dunkle Farben anzeigen"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "Anzeigen auf"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "Die Pflichtfußzeile dieser Version ist auf Englisch: Yuva hat keine Fu�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "Der Test wird von diesem Postfach gesendet."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "Das ist zu lang."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "Diese E-Mail hat noch keinen Text."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "Drei"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "Um einen Block aufzunehmen, drücken Sie die Leertaste. Verschieben Sie ihn dann mit den Pfeiltasten nach oben und unten, legen Sie ihn mit der Leertaste ab und brechen Sie mit Escape ab."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

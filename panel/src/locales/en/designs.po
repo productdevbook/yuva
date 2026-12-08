@@ -1187,10 +1187,6 @@ msgstr "Show dark colours"
 msgid "Show on"
 msgstr "Show on"
 
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr "Show or hide the sidebar"
-
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
 msgstr "Show their version. Undo brings yours back."

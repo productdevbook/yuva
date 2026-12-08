@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {#টি লেখা অনূদিত নয়} other {#টি লেখা অনূদিত নয়}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Yuva-র নতুন সংস্করণ এই ডিজাইন �
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "পরীক্ষা একটি খসড়া ব্রডকাস্টের মাধ্যমে যায়, আর এখনও কেউ এই ডিজাইন ব্যবহার করে না। আপনি পর্যালোচনা করে না পাঠানো পর্যন্ত খসড়া আর কারও কাছে পৌঁছায় না।"
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "সম্পাদনার সময় সর্বোচ্চ প্
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "ব্লক যোগ করুন"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "বোতাম"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "ক্যাম্পেইন"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "বাতিল"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "বাতিল। {name} যেখানে ছিল সেখানেই থাকে।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "পরীক্ষা"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "বেছে নিন"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "রং"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "কলাম {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "এখানে একটি ব্লক টানুন, বা তা
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "একটি ব্লক মেইলে টেনে আনুন, অথবা নির্বাচিত ব্লকের পরে যোগ করতে Enter চাপুন। নির্বাচিত ব্লক কীবোর্ডে সরাতে M চাপুন, তারপর Space, তীর কী এবং Space।"
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "ব্লক এখানে ছাড়ুন"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} ছাড়া হয়েছে।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "ছবি সর্বোচ্চ 10 MB হতে পারে।"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "ব্যবহারে আছে"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "একটি কপি করুন"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "খসড়া তৈরি করুন"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "নিচে নামান"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "ব্লক সরান"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "নিউজলেটার"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "পরের ভাষা"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "অফলাইন। আপনার পরিবর্তন এই �
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ফোনে আপনি লেখা বদলাতে ও মেইল দেখতে পারেন। ব্লক ও লেআউট কম্পিউটারে বদলাতে হয়।"
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "আপনার লাইব্রেরি থেকে একটি �
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} তোলা হয়েছে।"
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "প্রিভিউ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name}-এর প্রিভিউ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title}-এর প্রিভিউ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "কম্পিউটারে প্রিভিউ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ফোনে প্রিভিউ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} নির্বাচন করুন"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "সব বেছে নিন"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "দেখানো সব ডিজাইন বেছে নিন"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "কার্সরের নিচের ডিজাইন বেছে নিন"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "পরীক্ষা পাঠান"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "সেরিফ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "সেটিংস"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "গাঢ় রং দেখান"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "এতে দেখান"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "এই সংস্করণের আবশ্যিক ফুটার
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "পরীক্ষা এই ইনবক্স থেকে পাঠানো হয়।"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "এটি অনেক লম্বা।"
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "এই মেইলে এখনও কোনো লেখা নেই।"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "তিন"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "ব্লক তুলতে Space চাপুন। তারপর সরাতে ওপর-নিচ তীর কী, ছাড়তে Space এবং বাতিল করতে Escape ব্যবহার করুন।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

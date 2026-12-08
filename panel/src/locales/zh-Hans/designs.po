@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, other {# 处文本未翻译}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "此设计由较新版本的 Yuva 创建。你可以在这里查看,但�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "测试会通过群发草稿发出,目前还没有草稿使用此设计。在你审核并发送之前,草稿不会发给其他任何人。"
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "编辑时最多每十分钟保留一个版本,手动保存、恢复版�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "添加区块"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "按钮"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "营销活动"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "取消"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "已取消。{name} 保持在原处。"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "检查"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "选择"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "颜色"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "第 {n} 列"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "把区块拖到这里,或从列表中选一个。"
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "将区块拖到邮件上,或按 Enter 将其添加到所选区块之后。要用键盘移动所选区块,请依次按 M、空格键、方向键、空格键。"
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "把区块拖放到这里"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "已放下 {name}。"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "图片最大 10 MB。"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "使用中"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "创建副本"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "创建草稿"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "下移"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "移动区块"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "新闻简报"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "下一种语言"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "离线。你的更改保存在此设备上,恢复连接后会保存。"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "在手机上可以修改文字并查看邮件。区块和布局请在电脑上更改。"
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "从你的图库中选择图片。"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "已拿起 {name}。"
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "预览"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} 的预览"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title} 的预览"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "在电脑上预览"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "在手机上预览"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "选择 {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "全选"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "选择显示的所有设计"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "选择光标所在的设计"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "发送测试"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "衬线"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "显示深色"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "显示在"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "此版本的必需页脚为英文：Yuva 没有这种语言的页脚文�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "测试将从此收件箱发送。"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "太长了。"
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "此邮件还没有文本。"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "三列"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "按空格键拿起区块,然后用上下方向键移动,按空格键放下,按 Esc 取消。"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

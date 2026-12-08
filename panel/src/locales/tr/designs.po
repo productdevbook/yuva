@@ -1187,10 +1187,6 @@ msgstr "Koyu renkleri göster"
 msgid "Show on"
 msgstr "Göster"
 
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr "Kenar çubuğunu göster veya gizle"
-
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
 msgstr "Onların sürümünü gösterir. Geri al sizinkini geri getirir."

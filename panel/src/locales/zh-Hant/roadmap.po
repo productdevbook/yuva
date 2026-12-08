@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} 則已關聯意見回饋"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} 則貼文等待核准"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "新增網頁聊天管道"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "新增創意"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "所有階段"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "批准"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "看板已建立"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "聊天管道"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "建立問題"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "建立看板"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "客戶可以在公開看板上閱讀並為其投票。"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "隱藏"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "創意已新增"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "創意、投票和階段,以及每個創意背後的意見回饋。目前尚未公開任何內容。"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "問題"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "關聯問題"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "移動「{title}」"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "移動 {title}"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "將創意移到某個階段"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "將創意移到下一階段"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "將創意移到上一階段"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "移動到"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "沒有符合的想法。"
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "還沒有創意"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "關"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "選填。將作為你對該創意的公開回覆發佈。支援 Markdown。"
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "產品"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "公開頁面"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "核准作者一次後即發佈"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "立即發佈"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "路線圖"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "路線圖設定"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "設定"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "展示你的計畫,讓客戶投票,並在上線時通知他們。"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "階段歷史"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "讀者提議"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "讀者的建議"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "通知追蹤者"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "已連結反饋的進度不會改變。已連結的反饋：{linked}"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "公開看板會嵌入產品的網頁聊天,而該產品還沒有。"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "標題"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "取消關聯 {key}"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "在公開看板上檢視"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "票數"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "無論哪種方式,投票和回覆都可用。被標記為垃圾內容的作者始終需要等待。"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "寫下你可能要做的事情。客戶投票,上線時由你通知他們。"

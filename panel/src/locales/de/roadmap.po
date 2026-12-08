@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} verknüpftes Feedback"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} Beiträge warten auf Freigabe"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "Web-Chat-Kanal hinzufügen"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "Idee hinzufügen"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "Alle Phasen"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "Freigeben"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "Board erstellt"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "Chat-Kanal"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "Issue erstellen"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "Board erstellen"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "Kunden lesen sie auf dem öffentlichen Board und stimmen dafür ab."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "Ausblenden"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "Idee hinzugefügt"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "Ideen, Stimmen und Phasen, mit dem Feedback hinter jeder Idee. Noch ist nichts öffentlich."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "Issues"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "Issue verknüpfen"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "„{title}“ verschieben"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} verschieben"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "Idee in eine Phase verschieben"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "Idee in die nächste Phase verschieben"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "Idee in die vorherige Phase verschieben"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "Verschieben nach"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "Keine Idee passt."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "Noch keine Ideen"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "Aus"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "Optional. Wird als Ihre öffentliche Antwort auf die Idee veröffentlicht. Markdown funktioniert."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "Produkt"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Öffentliche Seiten"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "Veröffentlicht, nachdem Sie den Autor einmal freigegeben haben"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "Sofort veröffentlicht"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "Roadmap"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "Roadmap-Einstellungen"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "Einstellungen"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "Zeigen Sie, was Sie planen, lassen Sie Kunden abstimmen und sagen Sie ihnen, wann es erscheint."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "Phasenverlauf"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "Von Lesern vorgeschlagen"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "Vorschläge von Lesern"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "Den Personen Bescheid geben, die ihr folgen"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "Der Fortschritt des verknüpften Feedbacks ändert sich nicht. Verknüpf
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "Das öffentliche Board bettet den Web-Chat des Produkts ein, und es hat noch keinen."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "Titel"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "Verknüpfung mit {key} aufheben"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "Auf dem öffentlichen Board ansehen"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "Stimmen"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "Stimmen und Antworten funktionieren in beiden Fällen. Autoren, die als Spam markiert sind, warten immer."
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "Schreiben Sie, was Sie bauen könnten. Kunden stimmen ab, und Sie sagen ihnen, wann es erscheint."

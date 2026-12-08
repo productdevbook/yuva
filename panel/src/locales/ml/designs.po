@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# വാചകം വിവർത്തനം ചെയ്തിട്ടില്ല} other {# വാചകങ്ങൾ വിവർത്തനം ചെയ്തിട്ടില്ല}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Yuva-യുടെ പുതിയ പതിപ്പ് ഈ ഡിസൈ
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "ടെസ്റ്റ് ഒരു ഡ്രാഫ്റ്റ് ബ്രോഡ്കാസ്റ്റ് വഴിയാണ് പോകുന്നത്, ഇതുവരെ ഒന്നും ഈ ഡിസൈൻ ഉപയോഗിക്കുന്നില്ല. നിങ്ങൾ അവലോകനം ചെയ്ത് അയയ്ക്കുന്നതുവരെ ഡ്രാഫ്റ്റ് മറ്റാർക്കും എത്തില്ല."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "നിങ്ങൾ എഡിറ്റ് ചെയ്യുമ്പോ�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "ഒരു ബ്ലോക്ക് ചേർക്കുക"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "ബട്ടണുകൾ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "കാമ്പെയ്‌നുകൾ"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "റദ്ദാക്കുക"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "റദ്ദാക്കി. {name} ഉണ്ടായിരുന്നിടത്ത് തന്നെ നിൽക്കും."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "പരിശോധനകൾ"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "നിറങ്ങൾ"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "കോളം {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "ഒരു ബ്ലോക്ക് ഇവിടേക്ക് വലി
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "ഒരു ബ്ലോക്ക് മെയിലിലേക്ക് വലിച്ചിടുക, അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത ബ്ലോക്കിന് ശേഷം ചേർക്കാൻ Enter അമർത്തുക. കീബോർഡ് ഉപയോഗിച്ച് തിരഞ്ഞെടുത്ത ബ്ലോക്ക് നീക്കാൻ M, പിന്നെ Space, ആരോ കീകൾ, Space എന്നിവ അമർത്തുക."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "ബ്ലോക്കുകൾ ഇവിടെ ഇടുക"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} താഴെ വച്ചു."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "ചിത്രങ്ങൾക്ക് പരമാവധി 10 MB ഉ�
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "ഉപയോഗത്തിലാണ്"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "പകർപ്പ് ഉണ്ടാക്കുക"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "ഡ്രാഫ്റ്റ് ഉണ്ടാക്കുക"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "താഴേക്ക് നീക്കുക"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "ബ്ലോക്ക് നീക്കുക"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "ന്യൂസ്‌ലെറ്റർ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "അടുത്ത ഭാഷ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "ഓഫ്‌ലൈൻ. നിങ്ങളുടെ മാറ്റങ്
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ഫോണിൽ നിങ്ങൾക്ക് വാചകങ്ങൾ മാറ്റാനും മെയിൽ കാണാനും കഴിയും. ബ്ലോക്കുകളും ലേഔട്ടും കമ്പ്യൂട്ടറിലാണ് മാറ്റേണ്ടത്."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "നിങ്ങളുടെ ലൈബ്രറിയിൽ നിന്�
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} എടുത്തു."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "പ്രിവ്യൂ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name}-ന്റെ പ്രിവ്യൂ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title}-ന്റെ പ്രിവ്യൂ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "കമ്പ്യൂട്ടറിൽ പ്രിവ്യൂ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ഫോണിൽ പ്രിവ്യൂ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "കാണിച്ചിരിക്കുന്ന എല്ലാ ഡിസൈനുകളും തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "കഴ്സറിന് താഴെയുള്ള ഡിസൈൻ തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "ഒരു ടെസ്റ്റ് അയയ്ക്കുക"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "സെരിഫ്"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "ക്രമീകരണങ്ങൾ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "ഇരുണ്ട നിറങ്ങൾ കാണിക്കുക"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "ഇതിൽ കാണിക്കുക"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "ഈ പതിപ്പിന്റെ നിർബന്ധിത ഫൂ
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "ടെസ്റ്റ് ഈ ഇൻബോക്സിൽ നിന്നാണ് അയയ്ക്കുന്നത്."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "ഇത് വളരെ നീണ്ടതാണ്."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "ഈ മെയിലിൽ ഇതുവരെ വാചകമില്ല."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "മൂന്ന്"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "ഒരു ബ്ലോക്ക് എടുക്കാൻ Space അമർത്തുക. തുടർന്ന് നീക്കാൻ മുകളിലേക്കും താഴേക്കുമുള്ള ആരോ കീകളും താഴെ വയ്ക്കാൻ Space-ഉം റദ്ദാക്കാൻ Escape-ഉം ഉപയോഗിക്കുക."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

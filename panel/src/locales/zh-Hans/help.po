@@ -62,7 +62,7 @@ msgstr "前团队成员"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "一组文章。只需一个名称即可开始。"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,20 +74,20 @@ msgstr "添加子集合"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "请先在设置中添加语言,然后重新导入。"
 
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "所有文章"
 
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "地址、链接或数字"
 
 #: src/features/help/Revisions.tsx
 msgid "An API key"
@@ -130,11 +130,11 @@ msgstr "没有帮助的文章"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "客户在联系你之前阅读的文章。"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "客户在联系你之前阅读的文章。目前尚未公开任何内容。"
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +150,11 @@ msgstr "书"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "带上你的文章"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "将另一个帮助中心的合集和文章作为草稿导入。仅读取来源,不会修改。"
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +190,7 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "清除筛选"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -210,7 +210,7 @@ msgstr "集合"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "合集将文章分组,方便访客浏览。文章也可以不属于任何合集。"
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,11 +268,11 @@ msgstr "删除翻译"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "已删除"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "将删除其合集、文章、修订版本和计数器。公开地址将失效。"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
@@ -292,7 +292,7 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "下载为 CSV"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
@@ -308,7 +308,7 @@ msgstr "草稿"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "以往的导入"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -342,7 +342,7 @@ msgstr "Failed"
 
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "从 Zendesk Guide 或 Help Scout Docs 站点导入,包含翻译和图片,作为草稿。"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +361,7 @@ msgstr "帮助中心"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "帮助中心已创建"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,7 +369,7 @@ msgstr "帮助中心已删除"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "帮助中心设置"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -385,7 +385,7 @@ msgstr "图标"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "导入"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +407,7 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "在 Help Scout 中打开 Your Profile,然后进入 API Keys。导入结束时该密钥会被删除。"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -458,7 +458,7 @@ msgstr "邮件"
 
 #: src/features/help/HelpAside.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "管理合集"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +482,11 @@ msgstr "上移"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "已移动"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "已移回"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -539,19 +539,19 @@ msgstr "还没有早期版本。"
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "没有已登录的 Zendesk 账户。请先由所有者或管理员发起 Zendesk 迁移,这里会复用其只读访问权限。"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "因帮助中心未提供而未导入:{skipped}。"
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "并非每种语言都有名称"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "关闭时,上次导入后你编辑过的草稿会被保留。"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +559,7 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "每行一个路径。聊天小组件会在这些路径上推荐这篇文章。"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +591,7 @@ msgstr "文章预览"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "公开页面"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,7 +600,7 @@ msgstr "发布"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "发布更改"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -632,7 +632,7 @@ msgstr "已恢复"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "恢复某个版本会替换草稿。已发布的文本在你发布之前保持不变。"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
@@ -665,11 +665,11 @@ msgstr "已保存"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "搜索文章"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -690,7 +690,7 @@ msgstr "无结果的搜索"
 
 #: src/features/help/HelpAside.tsx
 msgid "See the full report"
-msgstr ""
+msgstr "查看完整报告"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -723,11 +723,11 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "先写标题,接下来再写正文。"
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "开始时间"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpImport.tsx
@@ -761,11 +761,11 @@ msgstr "这些页面将对访客停止工作。草稿会保留,你可以再次�
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "将复用此迁移的只读登录。"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "此帮助中心已不存在。"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -807,7 +807,7 @@ msgstr "版本已恢复到草稿"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "查看公开页面"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
@@ -815,7 +815,7 @@ msgstr "浏览量"
 
 #: src/features/help/Articles.tsx
 msgid "Views, 7 days"
-msgstr ""
+msgstr "浏览量,7 天"
 
 #: src/features/help/importText.ts
 msgid "Waiting to start"
@@ -823,7 +823,7 @@ msgstr "Waiting to start"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "访客阅读的内容"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

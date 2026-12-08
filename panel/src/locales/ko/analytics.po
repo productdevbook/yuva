@@ -18,7 +18,7 @@ msgstr "{0, plural, other {#행}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed}명이 동의함(방문과 날짜 전체 기준)"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -58,7 +58,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} 이탈({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +106,7 @@ msgstr "결제 {n}건, 평균 {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "최근 30분 동안 방문자 {n}명"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +114,7 @@ msgstr "{name}은(는) 이 속성의 플랫폼이 아니므로 서버가 앱의 
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "방문자의 {part}"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +198,7 @@ msgstr "어제 사이트에서 방문이 10회 이상 있었고 그 전 28일간
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "추적된 속성은 일별 합계에도 보관되므로 상세 기록이 사라진 뒤에도 구성 내역이 남습니다."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +214,11 @@ msgstr "하루 안에서 30분 이상 간격이 없는 방문자의 화면 조�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "1년 전"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "{name} 작업"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +284,7 @@ msgstr "경고와 보고서"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "전체"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,7 +292,7 @@ msgstr "모든 이벤트"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "모든 퍼널"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "All goals"
@@ -381,11 +381,11 @@ msgstr "브라우저에서 한 번 호출하세요. 서버 렌더링 중에는 �
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "필터 변경"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "이 메모 변경"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +429,7 @@ msgstr "컬렉션"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "비교 대상"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -577,7 +577,7 @@ msgstr "일"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "{i}일째"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +617,7 @@ msgstr "{name}을(를) 삭제할까요?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "세그먼트 삭제"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -911,7 +911,7 @@ msgstr "파일은 백그라운드에서 만들어지며 7일 후에 삭제됩니
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "필터"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1010,7 +1010,7 @@ msgstr "목표"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "주소가 삭제됨"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1059,7 +1059,7 @@ msgstr "받은 편지함"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "오늘 현재까지를 포함합니다. 비교 대상 날짜는 하루 전체입니다"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1228,7 +1228,7 @@ msgstr "모바일"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "{i}개월째"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1416,7 +1416,7 @@ msgstr "알림 받기"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "첫 단계에 도달한 방문자 중 마지막 단계까지 도달한 비율: {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1488,7 +1488,7 @@ msgstr "속성이 있을 때만"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "스니펫을 넣은 사이트의 페이지를 여세요. Do Not Track이나 Global Privacy Control을 켠 브라우저는 아무것도 보내지 않으므로 테스트에는 다른 브라우저를 사용하세요."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
@@ -1520,7 +1520,7 @@ msgstr "기타"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "다른 날짜…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1668,7 +1668,7 @@ msgstr "주별"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "이전 기간"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1755,7 +1755,7 @@ msgstr "이 링크를 개인정보 처리 페이지에 넣으세요. 수신 거�
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "질문"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1793,7 @@ msgstr "실시간"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "매시간 다시 생성되며 마지막은 {built}입니다."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1847,7 +1847,7 @@ msgstr "보고서"
 #: src/features/analytics/PropertiesPage.tsx
 #: src/features/analytics/PropertyPage.tsx
 msgid "Reports"
-msgstr ""
+msgstr "보고서"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +1955,7 @@ msgstr "스크롤"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "세그먼트: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2123,7 +2123,7 @@ msgstr "파일이 1GiB보다 커집니다. 더 짧은 범위를 내보내세요.
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "파일이 모든 사람에게서 사라집니다."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
@@ -2203,7 +2203,7 @@ msgstr "그 수치도 함께 삭제됩니다. 이 작업은 되돌릴 수 없습
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "테마 및 언어"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2513,7 +2513,7 @@ msgstr "웹사이트 또는 앱"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "{i}주째"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Weekly"
@@ -2529,7 +2529,7 @@ msgstr "변경된 점"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "집계 대상"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."

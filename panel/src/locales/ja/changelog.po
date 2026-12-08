@@ -9,15 +9,15 @@ msgstr ""
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "公開権限のあるメンバーは、公開済みの投稿のラベルを変更できます。"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "公開ページ、フィード、ウィジェットで新着情報を顧客に伝えます。まだ何も公開されていません。"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -37,11 +37,11 @@ msgstr "時刻を変更"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "変更履歴を作成しました"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "変更履歴を削除しました"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +49,7 @@ msgstr "画像を選択"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "フィルターをクリア"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +62,11 @@ msgstr "一斉配信のドラフトを作成"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "投稿を作成"
 
 #: src/features/changelog/Entries.tsx
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +78,7 @@ msgstr "更新履歴を削除"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "投稿を削除"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +86,11 @@ msgstr "{name} の翻訳を削除しますか?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "選択した投稿 ({n}) を削除しますか?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "この投稿を削除しますか?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,11 +102,11 @@ msgstr "翻訳を削除"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "削除済み"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "投稿と翻訳が削除されます。公開アドレス、フィード、ウィジェットの該当部分は停止します。"
 
 #: src/features/changelog/text.tsx
 msgid "Draft"
@@ -131,7 +131,7 @@ msgstr "修正"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at} に自動で公開されます。"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,7 +139,7 @@ msgstr "改善"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "公開ページ、フィード、ウィジェットから消えます。下書きは残ります。"
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
@@ -183,7 +183,7 @@ msgstr "登録者に送信済み"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "一斉配信の下書きを作成して開きます。確認するまで何も送信されません。"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,11 +196,11 @@ msgstr "新規投稿"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "一致する投稿はありません。"
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "まだ何も知らせていません"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
@@ -209,23 +209,23 @@ msgstr "画像"
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Post"
-msgstr ""
+msgstr "投稿"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "投稿を削除しました"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "投稿のプレビュー"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "製品"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "公開ページ"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -234,7 +234,7 @@ msgstr "公開"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "変更を公開"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
@@ -266,11 +266,11 @@ msgstr "再度予約"
 
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "予約に失敗しました"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "この投稿を予約"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -280,11 +280,11 @@ msgstr "予約済み"
 
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "投稿を検索"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "ページで見る"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -296,11 +296,11 @@ msgstr "設定"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "まずタイトルから始めます。本文は次に書きます。"
 
 #: src/features/changelog/Entries.tsx
 msgid "Status"
-msgstr ""
+msgstr "ステータス"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +312,11 @@ msgstr "購読者: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "購読者"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "公開ページ、ウィジェット、メールで新着情報を顧客に伝えます。"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +332,15 @@ msgstr "予約したメンバーは、もう公開できないかもしれませ
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "この変更履歴はもう存在しません。"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "この投稿は予約済みです。公開権限のあるメンバーが公開します。"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "この製品にはまだメーリングリストがありません。「キャンペーン」で作成してください。"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -356,7 +356,7 @@ msgstr "非公開にする"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "この投稿の公開を取り消しますか?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
@@ -375,16 +375,16 @@ msgstr "アップデート"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "更新情報の設定"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "公開ページを見る"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "新着情報"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "変更内容を書いてください。顧客はページ、ウィジェット、アプリで確認できます。"

@@ -33,22 +33,22 @@ msgstr "(件名なし)"
 #. placeholder {0}: center.counts.published_articles
 #: src/features/product/ProductParts.tsx
 msgid "{0, plural, =0 {No articles yet} one {# article} other {# articles}}"
-msgstr ""
+msgstr "{0, plural, =0 {まだ記事はありません} other {# 件の記事}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
 #: src/features/product/ProductParts.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
-msgstr ""
+msgstr "{0, plural, =0 {まだ購読者はいません} other {# 人の購読者}}"
 
 #. placeholder {0}: p.conversation_count
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "{0, plural, =0 {There are no conversations with them.} one {# conversation is deleted too.} other {# conversations are deleted too.}}"
-msgstr ""
+msgstr "{0, plural, =0 {この人との会話はありません。} other {# 件の会話も削除されます。}}"
 
 #. placeholder {0}: a.messages
 #: src/features/migrations/MapStep.tsx
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
-msgstr ""
+msgstr "{0, plural, other {割り当て済みの会話 # 件}}"
 
 #. placeholder {0}: msg.attachments
 #: src/features/migrations/PreviewThread.tsx
@@ -58,7 +58,7 @@ msgstr "{0, plural, other {添付ファイル # 件}}"
 #. placeholder {0}: c.auto_replied
 #: src/features/broadcasts/Report.tsx
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
-msgstr ""
+msgstr "{0, plural, other {自動返信 # 件(カウントのみ)}}"
 
 #. placeholder {0}: f.messages
 #. placeholder {0}: l.conversations
@@ -110,7 +110,7 @@ msgstr "{0, plural, other {うち # 人は、言語に対応するバージョ�
 #. placeholder {0}: c.recipients
 #: src/features/broadcasts/Report.tsx
 msgid "{0, plural, one {# recipient} other {# recipients}}"
-msgstr ""
+msgstr "{0, plural, other {# 人の受信者}}"
 
 #. placeholder {0}: d.reply_count
 #: src/features/account/AccountLists.tsx
@@ -125,12 +125,12 @@ msgstr "{0, plural, other {リクエスト # 件}}"
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
 msgid "{0, plural, one {# view} other {# views}}"
-msgstr ""
+msgstr "{0, plural, other {# 回表示}}"
 
 #. placeholder {0}: d.votes
 #: src/features/account/AccountLists.tsx
 msgid "{0, plural, one {# vote} other {# votes}}"
-msgstr ""
+msgstr "{0, plural, other {# 票}}"
 
 #. placeholder {0}: count.recipients
 #: src/features/broadcasts/AudienceSummary.tsx
@@ -140,13 +140,13 @@ msgstr "{0, plural, other {宛先}}"
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
-msgstr ""
+msgstr "{0, plural, other {# 人に送信}}"
 
 #. placeholder {0}: rows.length
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "{0, plural, one {Show # product} other {Show all # products}}"
-msgstr ""
+msgstr "{0, plural, other {製品 # 件を表示}}"
 
 #. placeholder {0}: c.name
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -156,12 +156,12 @@ msgstr "{0} (private)"
 #. placeholder {0}: failed.length
 #: src/features/contact/DeletePeople.tsx
 msgid "{0} could not be deleted"
-msgstr ""
+msgstr "{0} を削除できませんでした"
 
 #. placeholder {0}: d.name || t`Untitled broadcast`
 #: src/features/overview/Todo.tsx
 msgid "{0} is a draft"
-msgstr ""
+msgstr "{0} は下書きです"
 
 #. placeholder {0}: bad[0]
 #: src/components/AddressInput.tsx
@@ -171,17 +171,17 @@ msgstr "{0} はメールアドレスではありません"
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
 msgid "{0} pages"
-msgstr ""
+msgstr "{0} ページ"
 
 #. placeholder {0}: name(p.inbox_id) || p.name
 #: src/features/overview/Todo.tsx
 msgid "{0} reports a problem"
-msgstr ""
+msgstr "{0} で問題が報告されています"
 
 #. placeholder {0}: home.inbox.waiting
 #: src/app/ProductItems.tsx
 msgid "{0} waiting"
-msgstr ""
+msgstr "{0} 件待機中"
 
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
@@ -190,7 +190,7 @@ msgstr ""
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
-msgstr ""
+msgstr "{0}、現時点まで"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "{address} bounced or complained before. Remove it here, or clear it on the contact to forward there."
@@ -206,11 +206,11 @@ msgstr "{address} は Yuva にあります"
 
 #: src/features/auth/SignInPage.tsx
 msgid "{address} signs in through your organisation's identity provider."
-msgstr ""
+msgstr "{address} は組織の ID プロバイダー経由でサインインします。"
 
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
-msgstr ""
+msgstr "{articles, plural, =0 {まだ記事はありません} other {# 件の記事}}"
 
 #. placeholder {0}: find.count
 #: src/features/conversation/FindBar.tsx
@@ -239,11 +239,11 @@ msgstr "{total} 人中 {available} 人が対応可能"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{contact}’s conversation was assigned to you"
-msgstr ""
+msgstr "{contact} さんの会話があなたに割り当てられました"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "{count, plural, =0 {None} one {#} other {#}}"
-msgstr ""
+msgstr "{count, plural, =0 {なし} other {#}}"
 
 #: src/features/migrations/SignInStep.tsx
 msgid "{count, plural, one {# brand} other {# brands}}"
@@ -260,7 +260,7 @@ msgstr "{count, plural, other {# メールボックス}}"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
-msgstr ""
+msgstr "{count, plural, other {# 件のメッセージ}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -313,15 +313,11 @@ msgstr "{count} 件の設定"
 
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
-msgstr ""
+msgstr "候補 {count} 件"
 
 #: src/app/AppSidebar.tsx
 msgid "{count} to do"
-msgstr ""
-
-#: src/app/AppHeader.tsx
-#~ msgid "{count} to do, open the inbox"
-#~ msgstr ""
+msgstr "未対応 {count} 件"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -334,7 +330,7 @@ msgstr "{d, plural, other {# 日}}"
 
 #: src/features/status/NotifyField.tsx
 msgid "{data, plural, one {E-mail # subscriber} other {E-mail # subscribers}}"
-msgstr ""
+msgstr "{data, plural, other {購読者 # 人にメール}}"
 
 #: src/features/broadcasts/Details.tsx
 msgid "{days, plural, one {people who confirmed a subscription during the last # day} other {people who confirmed a subscription during the last # days}}"
@@ -346,11 +342,11 @@ msgstr "{days, plural, one {people who signed in during the last # day} other {p
 
 #: src/features/overview/Headline.tsx
 msgid "{days, plural, one {The longest has waited # day.} other {The longest has waited # days.}}"
-msgstr ""
+msgstr "{days, plural, other {最長で # 日待機中です。}}"
 
 #: src/features/docs/Pages.tsx
 msgid "{days} days"
-msgstr ""
+msgstr "{days} 日間"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/inbox/bulk/useBulk.tsx
@@ -359,7 +355,7 @@ msgstr "{deleted} 件を削除しました"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{total} 件中 {done} 件"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "{done} of {total} rows"
@@ -375,7 +371,7 @@ msgstr "Yuva に登録済み: {existing}"
 
 #: src/features/broadcasts/Report.tsx
 msgid "{failed} refused by the mail server"
-msgstr ""
+msgstr "メールサーバーが {failed} 件を拒否しました"
 
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
@@ -408,7 +404,7 @@ msgstr "{hidden, plural, other {これより前のメッセージ # 件}}"
 
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
-msgstr ""
+msgstr "{hidden, plural, other {# 件が未公開}}"
 
 #: src/features/migrations/text.ts
 msgid "{host} does not resolve. Check the server's name."
@@ -428,11 +424,11 @@ msgstr "{host} はディスカッションに Yuva を使っています。サ�
 
 #: src/features/overview/Headline.tsx
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
-msgstr ""
+msgstr "{hours, plural, other {最長で # 時間待機中です。}}"
 
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr ""
+msgstr "{ideas, plural, other {# 件のアイデア}}"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "{imported} imported · {already} already in Yuva · {skipped} skipped · {failed} failed"
@@ -444,7 +440,7 @@ msgstr "{imported} 件をインポート · スキップ {skipped} 件 · 失敗
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "{inboxes, plural, one {# inbox} other {# inboxes}}"
-msgstr ""
+msgstr "{inboxes, plural, other {# 件の受信トレイ}}"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -460,11 +456,11 @@ msgstr "再開時に残り {left}"
 
 #: src/features/broadcasts/Report.tsx
 msgid "{left} skipped"
-msgstr ""
+msgstr "{left} 件をスキップ"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "{members, plural, one {# member} other {# members}}"
-msgstr ""
+msgstr "{members, plural, other {# 人のメンバー}}"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "{met} met, {breached} breached"
@@ -484,7 +480,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 
 #: src/features/overview/Headline.tsx
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
-msgstr ""
+msgstr "{minutes, plural, other {最長で # 分待機中です。}}"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{mxDomain} has no MX record, so replies to broadcasts cannot arrive. Publish the MX records of your mail service."
@@ -496,7 +492,7 @@ msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {#
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {# day} other {# days}}"
-msgstr ""
+msgstr "{n, plural, other {# 日}}"
 
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
@@ -512,11 +508,11 @@ msgstr "{n, plural, other {1 日あたり # 人の宛先}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr ""
+msgstr "{n, plural, other {# 件の下書きを削除しますか?}}"
 
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
-msgstr ""
+msgstr "{n, plural, other {# 件のモニターを削除しますか?}}"
 
 #: src/features/broadcasts/pace.ts
 msgid "{n} a day"
@@ -570,7 +566,7 @@ msgstr "{n} 件を復元しました"
 #: src/components/SelectList.tsx
 #: src/features/contact/DeletePeople.tsx
 msgid "{n} selected"
-msgstr ""
+msgstr "{n} 件を選択中"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "{n} snoozed, back {when}"
@@ -594,7 +590,7 @@ msgstr "{name} が返信できます"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "{name} changes this in their own account."
-msgstr ""
+msgstr "{name} は自分のアカウントでこれを変更します。"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} connects from its vendor's cloud, so it needs this server at a public https address. The panel is open at {url}, which it probably cannot reach."
@@ -614,15 +610,15 @@ msgstr "{name} のドキュメント"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "{name} has not added an address to send from."
-msgstr ""
+msgstr "{name} は送信元アドレスを追加していません。"
 
 #: src/features/contact/ContactPage.tsx
 msgid "{name} is blocked. Their mail is refused."
-msgstr ""
+msgstr "{name} はブロックされています。メールは拒否されます。"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "{name} is connected"
-msgstr ""
+msgstr "{name} は接続済みです"
 
 #: src/features/conversation/Collision.tsx
 msgid "{name} is looking at this too."
@@ -630,7 +626,7 @@ msgstr "{name} もこれを見ています。"
 
 #: src/features/contact/ContactPage.tsx
 msgid "{name} is no longer blocked"
-msgstr ""
+msgstr "{name} のブロックを解除しました"
 
 #: src/features/conversation/Collision.tsx
 msgid "{name} is typing a reply too."
@@ -654,7 +650,7 @@ msgstr "{name} さんがチャットを離れました · {time} · 戻るまで
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} loses access at once. Their assigned conversations become unassigned and stay in the inbox."
-msgstr ""
+msgstr "{name} はすぐにアクセスできなくなります。割り当てられていた会話は未割り当てになり、受信トレイに残ります。"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "{name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to another member. You do not read them either way."
@@ -675,7 +671,7 @@ msgstr "{name} (経由: {via})"
 
 #: src/features/status/ComponentRow.tsx
 msgid "{name}, last {days} days"
-msgstr ""
+msgstr "{name}、過去 {days} 日間"
 
 #: src/features/conversation/composer/useReply.ts
 msgid "{names} will be notified"
@@ -696,15 +692,15 @@ msgstr "{open} 件オープン"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
-msgstr ""
+msgstr "{out, plural, other {# 行が除外されます。}}"
 
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
-msgstr ""
+msgstr "{part} が動作していません"
 
 #: src/features/broadcasts/Checklist.tsx
 msgid "{passed, plural, one {# check passed} other {# checks passed}}"
-msgstr ""
+msgstr "{passed, plural, other {# 件のチェックに合格}}"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
@@ -809,7 +805,7 @@ msgstr "{rated, plural, other {評価 # 件}}"
 
 #: src/features/reports/Members.tsx
 msgid "{rated} rated"
-msgstr ""
+msgstr "{rated} 件が評価"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "{refused} could not be changed"
@@ -821,7 +817,7 @@ msgstr "{removable, plural, other {その後誰も書き込んでいないイン
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{replies} replies today"
-msgstr ""
+msgstr "本日の返信 {replies} 件"
 
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
@@ -829,7 +825,7 @@ msgstr "{rest, plural, other {ほか # ページ}}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "{role} · member since {since}"
-msgstr ""
+msgstr "{role} · {since} からメンバー"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{rows} rows, read as {encoding}, separated by {delimiter}."
@@ -854,11 +850,11 @@ msgstr "登録 {subscribed} 件"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
-msgstr ""
+msgstr "{unassigned, plural, other {担当者のいない会話が # 件あります}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{unassigned} open, unassigned"
-msgstr ""
+msgstr "未割り当てのオープン {unassigned} 件"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{utc} UTC. Nobody is counted until then; you can go back to the draft until it starts."
@@ -886,19 +882,19 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
-msgstr ""
+msgstr "{waiting, plural, other {# 人が返信を待っています}}"
 
 #: src/features/overview/Headline.tsx
 msgid "{waiting, plural, one {# person is waiting for your reply.} other {# people are waiting for your reply.}}"
-msgstr ""
+msgstr "{waiting, plural, other {# 人があなたの返信を待っています。}}"
 
 #: src/features/docs/DocsPage.tsx
 msgid "{waiting, plural, one {# post waiting for approval} other {# posts waiting for approval}}"
-msgstr ""
+msgstr "{waiting, plural, other {承認待ちの投稿 # 件}}"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "{waiting} open"
-msgstr ""
+msgstr "オープン {waiting} 件"
 
 #: src/features/reports/Ratings.tsx
 msgid "{who} · answered by {name}"
@@ -906,11 +902,11 @@ msgstr "{who} · 回答者: {name}"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} answered your forward"
-msgstr ""
+msgstr "{who} があなたの転送に返信しました"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} assigned {contact}’s conversation to you"
-msgstr ""
+msgstr "{who} が {contact} さんの会話をあなたに割り当てました"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "{who} is looking"
@@ -922,7 +918,7 @@ msgstr "{who} が入力中…"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "{who} mentioned you"
-msgstr ""
+msgstr "{who} があなたにメンションしました"
 
 #: src/features/account/AccountLists.tsx
 msgid "{who} replied in <0>{title}</0>"
@@ -1027,7 +1023,7 @@ msgstr "キャッチオールアドレスと転送ドメインのアドレスは
 
 #: src/features/public/errors.ts
 msgid "A changelog holds at most 50 scheduled entries."
-msgstr ""
+msgstr "変更履歴に予約できるエントリは最大 50 件です。"
 
 #: src/features/overview/SetupSteps.tsx
 #: src/features/setup/kinds.ts
@@ -1052,7 +1048,7 @@ msgstr "Microsoft 365 組織の条件付きアクセスポリシーが、この�
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "a contact"
-msgstr ""
+msgstr "連絡先"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
@@ -1247,7 +1243,7 @@ msgstr "メールが届いたとき"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "A mail filter forwarded {contact}’s e-mail to you"
-msgstr ""
+msgstr "メールフィルターが {contact} さんのメールをあなたに転送しました"
 
 #: src/features/settings/you/events.ts
 msgid "A mail filter notifies me"
@@ -1293,11 +1289,11 @@ msgstr "スレッドからメッセージが削除されました"
 
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
-msgstr ""
+msgstr "モニターが顧客より先に問題を検知し、ページを自動で更新します。"
 
 #: src/features/status/MonitorForm.tsx
 msgid "A monitor sets the state of a component. Add a component to the status page first."
-msgstr ""
+msgstr "モニターはコンポーネントの状態を設定します。先にステータスページへコンポーネントを追加してください。"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -1313,7 +1309,7 @@ msgstr "Yuva の新しいバージョンが利用できます。"
 
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
-msgstr ""
+msgstr "最初の評価または質問が届くと、ページがここに表示されます。"
 
 #: src/features/status/StatusSettings.tsx
 msgid "A page or a mailto: link where customers get help."
@@ -1329,7 +1325,7 @@ msgstr "ファイルの一部がサーバーの受け付けるサイズを超え
 
 #: src/features/status/ComponentForms.tsx
 msgid "A part of your product customers depend on."
-msgstr ""
+msgstr "顧客が頼りにしている製品の一部です。"
 
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
@@ -1381,7 +1377,7 @@ msgstr "郵便物を受け取れる実際の住所"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
-msgstr ""
+msgstr "質問した人への返信が用意できました。オープンな会話: {open}"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A reply was written in a discussion"
@@ -1512,7 +1508,7 @@ msgstr "ワークスペースには、チーム、受信トレイ、会話が含
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
-msgstr ""
+msgstr "概要"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
@@ -1574,7 +1570,7 @@ msgstr "ACS URL"
 
 #: src/features/settings/RowMenu.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "{name} の操作"
 
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
@@ -1619,10 +1615,6 @@ msgstr "条件を追加"
 msgid "Add a contact point of type Webhook, paste the address above, keep the method POST and use the contact point in a notification policy. Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Webhook タイプのコンタクトポイントを追加し、上のアドレスを貼り付け、メソッドは POST のままにして、通知ポリシーでそのコンタクトポイントを使います。発生したアラートはモニターをダウンさせ、解決したアラートは復旧させます。"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Add a description"
-#~ msgstr ""
-
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
 msgstr "Add a domain"
@@ -1652,7 +1644,7 @@ msgstr "パスキーを追加"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add a person"
-msgstr ""
+msgstr "人を追加"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
@@ -1672,7 +1664,7 @@ msgstr "{listName} に登録者を追加"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Add a web chat channel"
-msgstr ""
+msgstr "Web チャットチャンネルを追加"
 
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Add a website chat in the inbox settings"
@@ -1690,7 +1682,7 @@ msgstr "アドレスを追加"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Add an e-mail address"
-msgstr ""
+msgstr "メールアドレスを追加"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -1718,7 +1710,7 @@ msgstr "チャネルを追加"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
-msgstr ""
+msgstr "サイトにチャットを追加"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -1753,7 +1745,7 @@ msgstr "Add image"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add inboxes"
-msgstr ""
+msgstr "受信トレイを追加"
 
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Add label"
@@ -1770,11 +1762,11 @@ msgstr "ラベルを追加"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add member"
-msgstr ""
+msgstr "メンバーを追加"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Add members"
-msgstr ""
+msgstr "メンバーを追加"
 
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/StatusPage.tsx
@@ -1797,7 +1789,7 @@ msgstr "Add people on their first sign-in"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
-msgstr ""
+msgstr "人を追加"
 
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/setup/AddChannelPage.tsx
@@ -1806,7 +1798,7 @@ msgstr "製品を追加"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
-msgstr ""
+msgstr "自社サイトのドキュメントの下に評価と質問を追加します。対象のページとともにここに届きます。"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -1815,11 +1807,11 @@ msgstr "登録者を追加"
 
 #: src/features/status/Components.tsx
 msgid "Add the parts of your product customers depend on: the app, the API, payments."
-msgstr ""
+msgstr "顧客が頼りにしている製品の構成要素(アプリ、API、決済など)を追加します。"
 
 #: src/features/overview/Aside.tsx
 msgid "Add the SDK to your app"
-msgstr ""
+msgstr "アプリに SDK を追加"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add the server in a terminal:"
@@ -1831,19 +1823,19 @@ msgstr "Cursor に追加"
 
 #: src/features/status/UpdateForm.tsx
 msgid "Add to the draft"
-msgstr ""
+msgstr "下書きに追加"
 
 #: src/features/product/ProductParts.tsx
 msgid "Add to this product"
-msgstr ""
+msgstr "この製品に追加"
 
 #: src/features/conversation/composer/SignatureRow.tsx
 msgid "Add your signature"
-msgstr ""
+msgstr "署名を追加"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "added"
-msgstr ""
+msgstr "追加しました"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
@@ -1883,7 +1875,7 @@ msgstr "シングルサインオン用にドメイン {domain} を追加しま�
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once."
-msgstr ""
+msgstr "追加と削除はすぐに反映されます。"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/public/CreatePage.tsx
@@ -1894,13 +1886,9 @@ msgstr ""
 msgid "Address"
 msgstr "アドレス"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Address approved"
-#~ msgstr "アドレスを承認しました"
-
 #: src/features/public/writing/SlugField.tsx
 msgid "Address ending"
-msgstr ""
+msgstr "末尾"
 
 #: src/features/settings/products/ChannelText.tsx
 msgid "Address lost"
@@ -1912,7 +1900,7 @@ msgstr "アドレス未確認"
 
 #: src/features/status/MonitorToken.tsx
 msgid "Address of {name}"
-msgstr ""
+msgstr "{name} のアドレス"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Address of your {provider}"
@@ -1939,15 +1927,7 @@ msgstr "アドレス"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves."
-msgstr ""
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
-#~ msgstr "{name} さんがメール送信用に追加したアドレスです。承認待ちのものはオーナーまたは管理者の承認が必要です。"
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses to send from"
-#~ msgstr "送信に使うアドレス"
+msgstr "{name} が送信元として追加したアドレスです。承認はすぐに反映されます。承認できるのはオーナーまたは管理者です。"
 
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/lib/enums.ts
@@ -1981,7 +1961,7 @@ msgstr "担当者がスレッドの横で入力します。例: 注文番号。"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Agents may publish"
-msgstr ""
+msgstr "エージェントによる公開を許可"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Agents see the inboxes they were given and answer in them."
@@ -2032,7 +2012,7 @@ msgstr "すべてのコンポーネント"
 
 #: src/features/inbox/EmptyList.tsx
 msgid "All done"
-msgstr ""
+msgstr "すべて完了"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -2054,7 +2034,7 @@ msgstr "その会話、メッセージ、添付ファイルもすべて一緒に
 
 #: src/features/contact/MergeDialog.tsx
 msgid "All of this moves from {gone} to {kept}, and {gone} is deleted. This cannot be undone."
-msgstr ""
+msgstr "これらすべてが {gone} から {kept} に移され、{gone} は削除されます。この操作は元に戻せません。"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "All parts arrived. Reading the file…"
@@ -2062,7 +2042,7 @@ msgstr "すべてのパートが届きました。ファイルを読み込んで
 
 #: src/features/contact/ContactsPage.tsx
 msgid "All people"
-msgstr ""
+msgstr "すべての人"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
@@ -2080,7 +2060,7 @@ msgstr "すべてのスコープ"
 
 #: src/features/overview/Aside.tsx
 msgid "All setup steps"
-msgstr ""
+msgstr "すべてのセットアップ手順"
 
 #: src/features/docs/DocsPage.tsx
 msgid "All sites"
@@ -2092,7 +2072,7 @@ msgstr "許可"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Allow again"
-msgstr ""
+msgstr "再度許可"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous users"
@@ -2109,7 +2089,7 @@ msgstr "デスクトップ通知を許可"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Allow e-mail to {email} again"
-msgstr ""
+msgstr "{email} へのメールを再度許可"
 
 #: src/features/oauth/Consent.tsx
 msgid "Allow it to"
@@ -2308,7 +2288,7 @@ msgstr "https の画像。"
 
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
-msgstr ""
+msgstr "このヘルプセンターではすでにインポートが実行中です。"
 
 #: src/features/settings/connections/apiText.ts
 msgid "An incident or maintenance changed or got an update"
@@ -2340,7 +2320,7 @@ msgstr "このアドレスのドメイン宛てのメールは共有の受信箱
 
 #: src/features/overview/OverviewPage.tsx
 msgid "An owner or admin of the workspace can give you access."
-msgstr ""
+msgstr "ワークスペースのオーナーまたは管理者がアクセス権を付与できます。"
 
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/you/events.ts
@@ -2354,7 +2334,7 @@ msgstr "SLA の目標に違反しました"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "An SLA target was missed in {contact}’s conversation"
-msgstr ""
+msgstr "{contact} さんの会話で SLA 目標を達成できませんでした"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "an unknown person"
@@ -2433,7 +2413,7 @@ msgstr "Another member has already linked this Slack user."
 
 #: src/features/public/errors.ts
 msgid "Another page already uses this address, now or before."
-msgstr ""
+msgstr "このアドレスは、現在または過去に別のページで使われています。"
 
 #: src/features/public/DomainState.tsx
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
@@ -2482,7 +2462,7 @@ msgstr "回答を解除しました"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
-msgstr ""
+msgstr "読者がつまずく場所で答える"
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "Answer to a forward from {author}"
@@ -2490,7 +2470,7 @@ msgstr "{author} の転送への返信"
 
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
-msgstr ""
+msgstr "サポートアドレスに返信する"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
@@ -2503,7 +2483,7 @@ msgstr "回答中"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
-msgstr ""
+msgstr "すべて"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 msgid "Any of the labels you pick."
@@ -2620,13 +2600,9 @@ msgstr "次のメールから適用されます。"
 msgid "Approve"
 msgstr "承認"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Approve {address}"
-#~ msgstr "{address} を承認"
-
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
-msgstr ""
+msgstr "投稿を承認または表示する"
 
 #: src/features/discussions/useModeration.tsx
 msgid "Approved"
@@ -2653,7 +2629,7 @@ msgstr "アーカイブ済み"
 
 #: src/features/overview/ActivityCard.tsx
 msgid "Are we keeping up?"
-msgstr ""
+msgstr "対応は追いついていますか?"
 
 #: src/features/migrations/Probe.tsx
 msgid "Arrived at {address} directly, {verifiedAt}."
@@ -2669,7 +2645,7 @@ msgstr "許可される最速で"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "As for every inbox ({usual})"
-msgstr ""
+msgstr "すべての受信トレイと同じ({usual})"
 
 #: src/features/status/MonitorForm.tsx
 msgid "As often as allowed"
@@ -2725,11 +2701,11 @@ msgstr "登録をリクエスト済み"
 #: src/features/conversation/useActions.ts
 #: src/features/overview/Todo.tsx
 msgid "Assign"
-msgstr ""
+msgstr "割り当て"
 
 #: src/features/overview/Todo.tsx
 msgid "Assign them so nobody answers twice"
-msgstr ""
+msgstr "担当者を決めて、二重対応を防ぎましょう"
 
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Assign to {name}"
@@ -2753,7 +2729,7 @@ msgstr "自分に割り当て"
 
 #: src/features/conversation/details/Settings.tsx
 msgid "assign yourself"
-msgstr ""
+msgstr "自分に割り当てる"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned automatically to {assignee}"
@@ -2761,7 +2737,7 @@ msgstr "{assignee}に自動で割り当てました"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Assigned conversations"
-msgstr ""
+msgstr "割り当て済みの会話"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/migrations/PreviewThread.tsx
@@ -2794,10 +2770,6 @@ msgstr "担当者"
 msgid "assignee skipped"
 msgstr "担当者はスキップ"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Assigning by hand ignores the limit."
-#~ msgstr ""
-
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Assistants"
@@ -2829,16 +2801,12 @@ msgid "At most {n} an hour"
 msgstr "1 時間に最大 {n} 件"
 
 #: src/features/settings/team/MemberPage.tsx
-#~ msgid "At most 100 characters."
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "At most 100 characters. Leave it empty to remove it."
-msgstr ""
+msgstr "最大 100 文字。空にすると削除されます。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "At most 500 characters."
-msgstr ""
+msgstr "最大 500 文字。"
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -2854,7 +2822,7 @@ msgstr "このペースでは、残りのメールの送信に 365 日以上か�
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "At this pace, sending takes about {duration}."
-msgstr ""
+msgstr "このペースだと、送信には約 {duration} かかります。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "At this pace, sending would take about {paceDays} days. A broadcast may take at most 365 days: raise the pace or send to fewer people."
@@ -2924,7 +2892,7 @@ msgstr "自動返信"
 
 #: src/features/status/Updates.tsx
 msgid "Automatic"
-msgstr ""
+msgstr "自動"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -2968,7 +2936,7 @@ msgstr "Back to the other workspace"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
-msgstr ""
+msgstr "「未対応」に戻る"
 
 #: src/features/reports/Ratings.tsx
 msgid "Bad"
@@ -3033,7 +3001,7 @@ msgstr "請求イベント"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Block"
-msgstr ""
+msgstr "ブロック"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Block contact"
@@ -3058,7 +3026,7 @@ msgstr "ブロックした連絡先"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Blocked. Their mail is refused and nothing new reaches the inbox."
-msgstr ""
+msgstr "ブロック済み。メールは拒否され、新しいものは受信トレイに届きません。"
 
 #: src/features/status/HttpFields.tsx
 msgid "Body"
@@ -3124,7 +3092,7 @@ msgstr "以前にバウンスまたはスパム報告"
 
 #: src/features/status/Notices.tsx
 msgid "Bounced: {bounced}"
-msgstr ""
+msgstr "バウンス: {bounced}"
 
 #: src/features/migrations/parts.tsx
 msgid "Brands"
@@ -3182,7 +3150,7 @@ msgstr "ブラウザー"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
-msgstr ""
+msgstr "箇条書きリスト"
 
 #: src/features/settings/products/Push.tsx
 msgid "Bundle ID"
@@ -3194,7 +3162,7 @@ msgstr "営業時間"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By channel"
-msgstr ""
+msgstr "チャンネル別"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "By e-mail"
@@ -3202,7 +3170,7 @@ msgstr "メール経由"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By label"
-msgstr ""
+msgstr "ラベル別"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "By language"
@@ -3210,11 +3178,11 @@ msgstr "言語別"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By member"
-msgstr ""
+msgstr "メンバー別"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By product"
-msgstr ""
+msgstr "製品別"
 
 #: src/features/conversation/messages/parts.tsx
 msgid "by rule {rule}"
@@ -3222,7 +3190,7 @@ msgstr "ルール {rule} による"
 
 #: src/features/reports/GroupTable.tsx
 msgid "By team"
-msgstr ""
+msgstr "チーム別"
 
 #: src/lib/enums.ts
 msgid "By the team"
@@ -3232,7 +3200,7 @@ msgstr "チームによる"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Came in"
-msgstr ""
+msgstr "受信"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -3365,12 +3333,12 @@ msgstr "証明書"
 
 #: src/features/status/Monitors.tsx
 msgid "Certificate expires {date}"
-msgstr ""
+msgstr "証明書の有効期限: {date}"
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 msgid "Change"
-msgstr ""
+msgstr "変更"
 
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
@@ -3384,37 +3352,9 @@ msgstr "ペースを変更"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "下のアドレスへの転送に変更し、{address} のメールが {provider} ではなく Yuva に届くようにします。"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the assignment method"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the description"
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the job title"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the limit per member"
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the name"
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the role"
-#~ msgstr ""
-
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the teams"
-#~ msgstr ""
+msgstr "{name} の状態を変更"
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -3494,7 +3434,7 @@ msgstr "チャネル"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "Channel that cannot send"
-msgstr ""
+msgstr "送信できないチャンネル"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -3507,7 +3447,7 @@ msgstr "チャンネルと受信トレイ"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
-msgstr ""
+msgstr "グラフ"
 
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -3630,11 +3570,11 @@ msgstr "ワークスペースを選択"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
-msgstr ""
+msgstr "顧客があなたに連絡する方法を選びます。"
 
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
-msgstr ""
+msgstr "{name} との会話を選択"
 
 #: src/features/migrations/guides.ts
 msgid "Choose the feature Access resources, the namespaces Global resources and Shared resources (add Private resources only if personal inboxes should move), and the permission Read only."
@@ -3642,7 +3582,7 @@ msgstr "機能は Access resources、名前空間は Global resources と Shared
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Choose what happens"
-msgstr ""
+msgstr "動作を選択"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Choose what starts the e-mail and how long after it the mail goes out."
@@ -3650,11 +3590,11 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Choose which inboxes the team can see."
-msgstr ""
+msgstr "チームが閲覧できる受信トレイを選びます。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Choose who joins this team."
-msgstr ""
+msgstr "このチームに参加する人を選びます。"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
@@ -3675,7 +3615,7 @@ msgstr "回答を解除"
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "フィルターをクリア"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Clear the search"
@@ -3695,7 +3635,7 @@ msgstr "クリックの集計"
 
 #: src/components/CopyValue.tsx
 msgid "Click to copy"
-msgstr ""
+msgstr "クリックしてコピー"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Click tracking"
@@ -3737,11 +3677,11 @@ msgstr "閉じる"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Close as done"
-msgstr ""
+msgstr "完了として閉じる"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
-msgstr ""
+msgstr "{days} 日より古い会話を閉じる"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Close each conversation after replying"
@@ -3775,10 +3715,6 @@ msgstr "返信前にクローズ"
 msgid "Closed conversations"
 msgstr "クローズした会話"
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Closed today"
-#~ msgstr ""
-
 #: src/features/settings/products/HoursTab.tsx
 msgid "Closes"
 msgstr "完了する日時"
@@ -3796,7 +3732,7 @@ msgstr "コード"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Code block"
-msgstr ""
+msgstr "コードブロック"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Code sent"
@@ -3808,11 +3744,11 @@ msgstr "折りたたむ"
 
 #: src/features/overview/Aside.tsx
 msgid "Collect feedback on your docs"
-msgstr ""
+msgstr "ドキュメントへのフィードバックを集める"
 
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
-msgstr ""
+msgstr "アイデアを集める"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -3838,7 +3774,7 @@ msgstr "近日対応"
 
 #: src/features/overview/Aside.tsx
 msgid "Coming up"
-msgstr ""
+msgstr "近日中"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "commas"
@@ -3929,7 +3865,7 @@ msgstr "Confirmed by"
 
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "Confirmed their address"
-msgstr ""
+msgstr "アドレスを確認済み"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
@@ -3959,7 +3895,7 @@ msgstr "Connect a provider and verify a domain first."
 
 #: src/features/docs/DocsPage.tsx
 msgid "Connect a site"
-msgstr ""
+msgstr "サイトを接続"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3984,7 +3920,7 @@ msgstr "{host} に接続"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Connect your documentation"
-msgstr ""
+msgstr "ドキュメントを接続"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Connect, change and disconnect GitHub and Linear trackers"
@@ -4006,7 +3942,7 @@ msgstr "{created} に接続"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Connected {since}"
-msgstr ""
+msgstr "{since} に接続"
 
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/pages.ts
@@ -4063,7 +3999,7 @@ msgstr "同意記録"
 
 #: src/features/contact/PersonLists.tsx
 msgid "Consent records"
-msgstr ""
+msgstr "同意の記録"
 
 #: src/features/inbox/authors.ts
 #: src/features/settings/products/SenderTab.tsx
@@ -4158,15 +4094,15 @@ msgstr "会話をコピーしました"
 
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "Conversations in mailboxes you cannot read are deleted too."
-msgstr ""
+msgstr "読み取れないメールボックスの会話も削除されます。"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
-msgstr ""
+msgstr "インポート後に誰も書き込んでいない会話は削除されます。{source} は変更されません。"
 
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "Conversations that follow them lose their SLA unless another policy matches. This cannot be undone."
-msgstr ""
+msgstr "これらに紐づく会話は、他のポリシーに一致しない限り SLA がなくなります。この操作は元に戻せません。"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Conversations that started on it keep their messages."
@@ -4178,7 +4114,7 @@ msgstr "このチャネルで始まった会話はメッセージが保持され
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
-msgstr ""
+msgstr "チームが書き込んだ会話は残ります。{source} は変更されません。"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Conversations, attachments and raw e-mails stay until someone deletes them."
@@ -4201,7 +4137,7 @@ msgstr "コピー"
 
 #: src/components/CopyValue.tsx
 msgid "Copy {value}"
-msgstr ""
+msgstr "{value} をコピー"
 
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -4242,7 +4178,7 @@ msgstr "フィードバックの詳細をコピー"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Copy the id"
-msgstr ""
+msgstr "ID をコピー"
 
 #: src/features/migrations/guides.ts
 msgid "Copy the key under “Your API Key”. A Freshdesk key cannot be limited to reading; Yuva's connection only sends read requests."
@@ -4304,7 +4240,7 @@ msgstr "国"
 
 #: src/features/public/usePropertyOptions.tsx
 msgid "Counts page views of the public page without cookies."
-msgstr ""
+msgstr "Cookie を使わずに公開ページの閲覧数をカウントします。"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
@@ -4474,7 +4410,7 @@ msgstr "Creates an issue in your tracker and links it to this idea. Only the tex
 
 #: src/features/migrations/Access.tsx
 msgid "Credentials deleted {deleted}. Yuva can no longer read {address}."
-msgstr ""
+msgstr "認証情報 {deleted} を削除しました。Yuva は {address} を読み取れなくなります。"
 
 #: src/features/migrations/Access.tsx
 msgid "Credentials deleted. Yuva can no longer read {address}."
@@ -4505,11 +4441,11 @@ msgstr "カスタムフィールド"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
-msgstr ""
+msgstr "期間を指定…"
 
 #: src/features/conversation/messages/Said.tsx
 msgid "Customer"
-msgstr ""
+msgstr "顧客"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Customers"
@@ -4517,15 +4453,15 @@ msgstr "顧客"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
-msgstr ""
+msgstr "顧客にはまだ表示されません。"
 
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
-msgstr ""
+msgstr "公開すると、顧客はそこで障害情報を確認できます"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
-msgstr ""
+msgstr "顧客にはページ上で即座に表示されます。"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
@@ -4542,13 +4478,13 @@ msgstr "1 日の上限"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Daily limit reached · continues at {limit} {city} time"
-msgstr ""
+msgstr "1 日の上限に達しました · {city} 時間の {limit} に再開します"
 
 #: src/features/settings/products/DeveloperTab.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 msgid "Danger zone"
-msgstr ""
+msgstr "危険な操作"
 
 #: src/components/PreferenceItems.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -4564,17 +4500,13 @@ msgstr "ダーク外観"
 msgid "Dark mode logo URL"
 msgstr "ダークモード用ロゴの URL"
 
-#: src/app/AppSidebar.tsx
-#~ msgid "Dark theme"
-#~ msgstr ""
-
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
 msgstr "暗くする"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "Data up to {built}"
-msgstr ""
+msgstr "{built} までのデータ"
 
 #: src/features/status/IncidentForm.tsx
 msgid "Database upgrade"
@@ -4593,7 +4525,7 @@ msgstr "日付"
 
 #: src/features/overview/ActivityChart.tsx
 msgid "Day"
-msgstr ""
+msgstr "日"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "days"
@@ -4693,7 +4625,7 @@ msgstr "{name} を削除…"
 
 #: src/features/status/IncidentPage.tsx
 msgid "Delete {title}?"
-msgstr ""
+msgstr "{title} を削除しますか?"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete after (days)"
@@ -4749,7 +4681,7 @@ msgstr "製品を削除"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Delete status page"
-msgstr ""
+msgstr "ステータスページを削除"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Delete subscription"
@@ -4769,7 +4701,7 @@ msgstr "Yuva 用に作成した OAuth クライアントを削除"
 
 #: src/components/SelectList.tsx
 msgid "Delete the selected"
-msgstr ""
+msgstr "選択したものを削除"
 
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 msgid "Delete the selected broadcasts ({n})?"
@@ -4785,7 +4717,7 @@ msgstr "選択したディスカッション ({n}) を削除しますか?"
 
 #: src/features/contact/DeletePeople.tsx
 msgid "Delete the selected people ({n})?"
-msgstr ""
+msgstr "選択した人 ({n}) を削除しますか?"
 
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 msgid "Delete the selected subscriptions ({n})?"
@@ -4793,11 +4725,11 @@ msgstr "選択した購読 ({n}) を削除しますか?"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team"
-msgstr ""
+msgstr "チームを削除"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete the team…"
-msgstr ""
+msgstr "チームを削除…"
 
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
@@ -4839,7 +4771,7 @@ msgstr "ビューを削除"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Delete with everything in it"
-msgstr ""
+msgstr "中身ごと削除"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete workspace"
@@ -4859,13 +4791,13 @@ msgstr "アカウントを削除しますか?"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Delete…"
-msgstr ""
+msgstr "削除…"
 
 #: src/features/docs/DiscussionBulk.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "削除済み"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a contact"
@@ -4943,7 +4875,7 @@ msgstr "チャネル、会話、メッセージ、添付ファイルも削除さ
 
 #: src/features/status/StatusSettings.tsx
 msgid "Deletes its components, incidents, monitors and day history. The public address stops working."
-msgstr ""
+msgstr "コンポーネント、インシデント、モニター、日ごとの履歴が削除されます。公開アドレスは使えなくなります。"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -5032,7 +4964,7 @@ msgstr "デバイスの言語"
 #: src/features/settings/you/PushDevices.tsx
 #: src/features/settings/you/Sessions.tsx
 msgid "Devices"
-msgstr ""
+msgstr "デバイス"
 
 #: src/features/contact/PersonVisits.tsx
 #: src/features/product/ProductVisitors.tsx
@@ -5066,7 +4998,7 @@ msgstr "Disconnect {name}?"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Disconnect {team}?"
-msgstr ""
+msgstr "{team} を切断しますか?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Disconnected {client}"
@@ -5149,7 +5081,7 @@ msgstr "DNS が上の名前のこのキーでまだ応答していません。�
 
 #: src/features/status/Notices.tsx
 msgid "Do not send"
-msgstr ""
+msgstr "送信しない"
 
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -5285,7 +5217,7 @@ msgstr "ドラフト(インポート対象外)"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies. <1>{sendKeys}</1> sends."
-msgstr ""
+msgstr "ファイルをここにドロップ。<0>/</0> で定型返信。<1>{sendKeys}</1> で送信。"
 
 #: src/features/conversation/ConversationView.tsx
 msgid "Drop files to attach them to your reply"
@@ -5415,7 +5347,7 @@ msgstr "すべてのメッセージとメモを含む各会話"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Earlier"
-msgstr ""
+msgstr "以前"
 
 #: src/features/conversation/details/Earlier.tsx
 msgid "Earlier conversations"
@@ -5423,7 +5355,7 @@ msgstr "以前の会話"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
-msgstr ""
+msgstr "以前のスレッド"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
@@ -5481,7 +5413,7 @@ msgstr "モニターを編集"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Edit person"
-msgstr ""
+msgstr "人を編集"
 
 #: src/features/settings/inbox/PolicyDialog.tsx
 msgid "Edit policy"
@@ -5495,13 +5427,9 @@ msgstr "ルールを編集"
 msgid "Edit saved reply"
 msgstr "保存済み返信を編集"
 
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Edit team"
-#~ msgstr "チームを編集"
-
 #: src/features/conversation/useActions.ts
 msgid "Edit the draft"
-msgstr ""
+msgstr "下書きを編集"
 
 #: src/features/discussions/ThreadPage.tsx
 msgid "Edit the title"
@@ -5601,7 +5529,7 @@ msgstr "ホスト名または IP アドレスを入力してください。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Enter a name for the team."
-msgstr ""
+msgstr "チーム名を入力してください。"
 
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
@@ -5622,11 +5550,11 @@ msgstr "有効なメールアドレスを入力してください。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Enter a whole number from 1 to {CAP_MAX}, or leave it empty."
-msgstr ""
+msgstr "1 から {CAP_MAX} までの整数を入力するか、空のままにしてください。"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Enter an address like https://example.com."
-msgstr ""
+msgstr "https://example.com のようなアドレスを入力してください。"
 
 #: src/features/status/monitorErrors.ts
 msgid "Enter an http or https address with a host and without a user name or password."
@@ -5674,11 +5602,11 @@ msgstr "イベント"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Every"
-msgstr ""
+msgstr "すべて"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
-msgstr ""
+msgstr "この連絡先のすべてのアドレスに配信できません。"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}. After 24 hours of failures Yuva turns the endpoint off."
@@ -5703,7 +5631,7 @@ msgstr "すべての受信トレイ"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
-msgstr ""
+msgstr "すべての言語。言語を追加すると、その言語を使う連絡先のみに絞り込みます。トルコ語にはトルコ語(トルコ)も含まれます。"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Every open discussion has an answer."
@@ -5734,7 +5662,7 @@ msgstr "全員"
 
 #: src/features/overview/Headline.tsx
 msgid "Everyone has an answer."
-msgstr ""
+msgstr "すべての人に回答済みです。"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Everyone in this file agreed to receive {listName} from {inboxName}, and I can show how and when if asked."
@@ -5754,7 +5682,7 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
-msgstr ""
+msgstr "あなたに書き込んだ人や、チャットを設置した場所でサインインした人がここに表示されます。"
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -5778,7 +5706,7 @@ msgstr "このワークスペースのすべてが全メンバーに対して削
 
 #: src/features/status/Now.tsx
 msgid "Everything works"
-msgstr ""
+msgstr "すべて正常です"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -5811,7 +5739,7 @@ msgstr "有効期限(任意)"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "{expires} に期限切れ"
 
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
@@ -5857,7 +5785,7 @@ msgstr "5 回失敗"
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Failed: {failed}"
-msgstr ""
+msgstr "失敗: {failed}"
 
 #: src/features/settings/connections/EndpointStatus.tsx
 msgid "Failing"
@@ -5874,7 +5802,7 @@ msgstr "ダウンまでの連続失敗回数"
 
 #: src/features/broadcasts/TestForm.tsx
 msgid "Fallback language"
-msgstr ""
+msgstr "フォールバック言語"
 
 #: src/features/conversation/composer/DesignChip.tsx
 msgid "Fallback: {tagName}"
@@ -5892,7 +5820,7 @@ msgstr "フィードバック"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Feedback about this product that belongs to no idea yet."
-msgstr ""
+msgstr "まだどのアイデアにも属さない、この製品へのフィードバックです。"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Feedback already sent as {name} moves to Other when you save."
@@ -5970,7 +5898,7 @@ msgstr "フィルターは届いたメールにスター付け、アーカイブ
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Find duplicates"
-msgstr ""
+msgstr "重複を探す"
 
 #: src/features/migrations/guides.ts
 msgid "Find the account number in Chatwoot's address: the number after /app/accounts/."
@@ -6036,7 +5964,7 @@ msgstr "名"
 
 #: src/features/overview/Sections.tsx
 msgid "first reply"
-msgstr ""
+msgstr "最初の返信"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/overview/Figures.tsx
@@ -6054,7 +5982,7 @@ msgstr "最初の返信 {first}"
 
 #: src/features/contact/PersonConversations.tsx
 msgid "First reply after {reply}."
-msgstr ""
+msgstr "{reply} 後の最初の返信。"
 
 #: src/features/reports/SupportOverview.tsx
 msgid "First reply, 90th percentile"
@@ -6062,7 +5990,7 @@ msgstr "初回返信、90パーセンタイル"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "First reply, median"
-msgstr ""
+msgstr "最初の返信(中央値)"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "First rows of the file"
@@ -6070,7 +5998,7 @@ msgstr "ファイルの最初の行"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
-msgstr ""
+msgstr "初回確認"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -6173,7 +6101,7 @@ msgstr "フォーム"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
-msgstr ""
+msgstr "書式"
 
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Forms run on a website chat channel of this inbox, which lists the sites they may be used on. This inbox has none yet."
@@ -6239,7 +6167,7 @@ msgstr "転送先アドレス"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Forwards"
-msgstr ""
+msgstr "転送"
 
 #: src/features/migrations/Detection.tsx
 msgid "Found from the domain's IMAP record."
@@ -6252,7 +6180,7 @@ msgstr "ドメインのメールサーバーから検出しました。"
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/Pages.tsx
 msgid "Found helpful"
-msgstr ""
+msgstr "役に立った"
 
 #: src/features/migrations/Detection.tsx
 msgid "Found in the domain's mail settings file."
@@ -6407,10 +6335,6 @@ msgstr "Gmail では、IMAP 経由で他のアプリが 1 日に読み取れる�
 msgid "Go to"
 msgstr "移動"
 
-#: src/features/conversation/messages/Timeline.tsx
-#~ msgid "Go to the latest message"
-#~ msgstr "最新のメッセージへ移動"
-
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
 msgstr "リストへ移動"
@@ -6482,7 +6406,7 @@ msgstr "{name}を引き継ぐ"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Hand over to {who}"
-msgstr ""
+msgstr "{who} に引き継ぐ"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -6527,7 +6451,7 @@ msgstr "ヘッダー"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Heading"
-msgstr ""
+msgstr "見出し"
 
 #: src/features/status/text.ts
 msgid "Heartbeat"
@@ -6535,7 +6459,7 @@ msgstr "ハートビート"
 
 #: src/features/status/ComponentRow.tsx
 msgid "Held by an incident since {since}"
-msgstr ""
+msgstr "{since} からインシデントにより保留中"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Hello, I am moving the mailbox {address} to Yuva, our support inbox. Our Microsoft 365 organization lets only an admin allow apps. Please open this link as an admin and accept, so Yuva may read the mailbox over IMAP: {url}"
@@ -6562,11 +6486,11 @@ msgstr "ヘルプセンター"
 
 #: src/features/public/errors.ts
 msgid "Help centers are turned off on this server."
-msgstr ""
+msgstr "このサーバーではヘルプセンターが無効になっています。"
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Help desk"
-msgstr ""
+msgstr "ヘルプデスク"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -6614,7 +6538,7 @@ msgstr "引用部分を隠す"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Hide recipients"
-msgstr ""
+msgstr "受信者を隠す"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Hide revoked"
@@ -6626,7 +6550,7 @@ msgstr "送信時のメールを隠す"
 
 #: src/features/discussions/Thread.tsx
 msgid "Hide the post"
-msgstr ""
+msgstr "投稿を非表示にする"
 
 #: src/features/settings/products/SenderTab.tsx
 #: src/lib/enums.ts
@@ -6636,7 +6560,7 @@ msgstr "高"
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
-msgstr ""
+msgstr "履歴"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -6673,7 +6597,7 @@ msgstr "営業時間"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "How conversations given to the team without a member are handed out."
-msgstr ""
+msgstr "メンバーを指定せずチームに割り当てられた会話の振り分け方法です。"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How did they agree?"
@@ -6698,7 +6622,7 @@ msgstr "HTML メールの開き方。メッセージごとに切り替えるこ�
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/MonitorPage.tsx
 msgid "How late it may be"
-msgstr ""
+msgstr "許容される遅れ"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
@@ -6710,7 +6634,7 @@ msgstr "最新の会話の表示イメージ"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "How the team is named in assignment and filters."
-msgstr ""
+msgstr "割り当てやフィルターでのチームの表示名です。"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How they agreed, or your own record (optional)"
@@ -6718,7 +6642,7 @@ msgstr "同意の経緯、または独自の記録(任意)"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "How they left"
-msgstr ""
+msgstr "離脱の経緯"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
@@ -6814,7 +6738,7 @@ msgstr "メールプロバイダーがそのアドレスに確認メールを送
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Image"
-msgstr ""
+msgstr "画像"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Image descriptions"
@@ -6894,7 +6818,7 @@ msgstr "インポートはワークスペース内で 1 つずつ実行されま
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only. Your signature can show it."
-msgstr ""
+msgstr "{workspace} のみ。署名に表示できます。"
 
 #: src/features/conversation/snooze.ts
 msgid "In 1 hour"
@@ -7030,10 +6954,6 @@ msgstr "Zoho Mail で、設定 › メールアカウント › IMAP アクセ�
 msgid "Inbox"
 msgstr "受信トレイ"
 
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Inbox access"
-#~ msgstr "受信トレイへのアクセス"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Inbox for {name}"
 msgstr "{name} の受信トレイ"
@@ -7074,7 +6994,7 @@ msgstr "Include the start of the message"
 #: src/features/reports/SummaryPage.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "今日これまでを含みます。比較対象の日は丸一日分です"
 
 #: src/features/settings/rules/text.ts
 msgid "Inside business hours"
@@ -7117,7 +7037,7 @@ msgstr "チームメイトを招待"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Invite sent to {email}."
-msgstr ""
+msgstr "{email} に招待を送信しました。"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Invite sent to {sent}."
@@ -7206,7 +7126,7 @@ msgstr "このロールでは付与できないアクセスも求められまし
 
 #: src/features/status/MonitorPage.tsx
 msgid "It answers normally again, and an incident is still open."
-msgstr ""
+msgstr "通常どおり応答していますが、インシデントはまだ継続中です。"
 
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
@@ -7235,7 +7155,7 @@ msgstr "現在のプロジェクトに追加されます。すべてのプロジ
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "It is deleted for the whole team."
-msgstr ""
+msgstr "チーム全体で削除されます。"
 
 #: src/features/discussions/useModeration.tsx
 msgid "It is hidden with every other post of its author still waiting for approval, and their later posts always wait for a member."
@@ -7279,7 +7199,7 @@ msgstr "まもなく停止します。すでに追加された登録者はリス
 
 #: src/features/status/CreateStatusPage.tsx
 msgid "It tells your customers whether the product works. Nothing is public yet."
-msgstr ""
+msgstr "製品が正常に動いているかを顧客に伝えます。まだ何も公開されていません。"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "It was {name} ({total}). Pick it again to send only what is missing."
@@ -7295,7 +7215,7 @@ msgstr "削除されていました。"
 
 #: src/features/compose/NewMail.tsx
 msgid "It was sent or discarded."
-msgstr ""
+msgstr "送信済みか破棄されました。"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was skipped."
@@ -7303,7 +7223,7 @@ msgstr "スキップされました。"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was unlinked from the idea."
-msgstr ""
+msgstr "アイデアとのリンクを解除しました。"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "It was unlinked from the incident."
@@ -7348,7 +7268,7 @@ msgstr "メンバーはチームが付与した受信トレイへのアクセス
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them."
-msgstr ""
+msgstr "メンバーはチーム経由で得た受信トレイへのアクセスを失います。"
 
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Its report and the list of recipients are deleted. Conversations opened by replies stay."
@@ -7385,7 +7305,7 @@ msgstr "すべて保持"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Keep mine"
-msgstr ""
+msgstr "自分の変更を残す"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Keep original messages"
@@ -7401,7 +7321,7 @@ msgstr "名前のみ保持"
 
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
-msgstr ""
+msgstr "解決するまでステータスページを最新に保つ"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -7472,7 +7392,7 @@ msgstr "テストメールに対する受信サーバーの結果からのみわ
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
-msgstr ""
+msgstr "把握した時期"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -7565,7 +7485,7 @@ msgstr "過去12か月"
 
 #: src/features/overview/ActivityCard.tsx
 msgid "Last 14 days: {came} came in, {finished} finished"
-msgstr ""
+msgstr "過去 14 日間: 受信 {came} 件、完了 {finished} 件"
 
 #: src/features/reports/period.ts
 msgid "Last 3 months"
@@ -7585,7 +7505,7 @@ msgstr "過去 7 日間"
 
 #: src/features/docs/Discussions.tsx
 msgid "Last activity"
-msgstr ""
+msgstr "最終アクティビティ"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
@@ -7625,11 +7545,11 @@ msgstr "最終確認"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Last seen {when}"
-msgstr ""
+msgstr "最終確認 {when}"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Last seen first"
-msgstr ""
+msgstr "最近確認した順"
 
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
@@ -7641,7 +7561,7 @@ msgstr "最終テスト {last}"
 
 #: src/features/product/ProductParts.tsx
 msgid "Last update"
-msgstr ""
+msgstr "最終更新"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -7650,7 +7570,7 @@ msgstr "最終使用 {used}"
 
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
-msgstr ""
+msgstr "継続時間"
 
 #: src/components/SendLater.tsx
 msgid "Later today"
@@ -7658,7 +7578,7 @@ msgstr "今日の後ほど"
 
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
-msgstr ""
+msgstr "最新のアクティビティ"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -7670,7 +7590,7 @@ msgstr "ランチャーの位置"
 
 #: src/app/UnsavedGuard.tsx
 msgid "Leave"
-msgstr ""
+msgstr "退出"
 
 #: src/features/settings/inbox/MacroDialog.tsx
 msgid "Leave as is"
@@ -7681,12 +7601,8 @@ msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/
 msgstr "Leave empty for github.com. Otherwise the server's API, https://host/api/v3."
 
 #: src/features/settings/team/TeamPage.tsx
-#~ msgid "Leave empty for no limit."
-#~ msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
 msgid "Leave empty for no limit. Assigning by hand ignores the limit."
-msgstr ""
+msgstr "空欄の場合は制限なし。手動での割り当てには制限が適用されません。"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Leave empty when the NameID is the e-mail address."
@@ -7706,11 +7622,11 @@ msgstr "{name} に任せる"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Leave the reply box"
-msgstr ""
+msgstr "返信ボックスを離れる"
 
 #: src/app/UnsavedGuard.tsx
 msgid "Leave without saving?"
-msgstr ""
+msgstr "保存せずに移動しますか?"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -7756,7 +7672,7 @@ msgstr "Let your team sign in through your company's identity provider. Their e-
 
 #: src/features/settings/products/Push.tsx
 msgid "Let Yuva send the reply push to your app's users."
-msgstr ""
+msgstr "アプリのユーザーへの返信プッシュを Yuva に送信させます。"
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -7767,17 +7683,13 @@ msgstr "ライト"
 msgid "Light appearance"
 msgstr "ライト外観"
 
-#: src/app/AppSidebar.tsx
-#~ msgid "Light theme"
-#~ msgstr ""
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
 msgstr "Limit it to the repositories issues go to, with read and write access to Issues."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Limit per member"
-msgstr ""
+msgstr "メンバーごとの上限"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Limit the pace"
@@ -7796,11 +7708,11 @@ msgstr "リンク"
 #: src/features/linked/LinkPicker.tsx
 msgctxt "link a conversation"
 msgid "Link"
-msgstr ""
+msgstr "リンク"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Link {name}"
-msgstr ""
+msgstr "{name} をリンク"
 
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Link a mailbox"
@@ -7818,7 +7730,7 @@ msgstr "会話をリンク"
 #: src/features/linked/LinkedConversations.tsx
 #: src/features/linked/LinkPicker.tsx
 msgid "Link feedback"
-msgstr ""
+msgstr "フィードバックをリンク"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Link feedback to ideas, reply to linked customers and manage roadmap boards"
@@ -7870,7 +7782,7 @@ msgstr "リンクされた会話"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "Linked feedback"
-msgstr ""
+msgstr "リンク済みのフィードバック"
 
 #: src/features/linking/IncidentDialog.tsx
 msgid "Linked the selected conversations to {title}"
@@ -7964,7 +7876,7 @@ msgstr "古いメッセージを読み込む"
 
 #: src/features/overview/Loading.tsx
 msgid "Loading"
-msgstr ""
+msgstr "読み込み中"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -8004,7 +7916,7 @@ msgstr "ロゴの URL"
 
 #: src/features/overview/Todo.tsx
 msgid "Longest:"
-msgstr ""
+msgstr "最長:"
 
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 msgid "Look at conversations, contacts, inboxes, lists, broadcasts and analytics. Change nothing."
@@ -8012,11 +7924,11 @@ msgstr "会話、連絡先、受信トレイ、リスト、一斉配信、アナ
 
 #: src/features/contact/Duplicates.tsx
 msgid "Look through more people"
-msgstr ""
+msgstr "さらに人を探す"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
-msgstr ""
+msgstr "会話を表示中"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Lost the address {address}: another workspace proved it later"
@@ -8052,7 +7964,7 @@ msgstr "マクロ"
 
 #: src/features/public/writing/SlugField.tsx
 msgid "Made from the title when empty."
-msgstr ""
+msgstr "空欄の場合はタイトルから作成されます。"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Made single sign-on optional"
@@ -8064,7 +7976,7 @@ msgstr "シングルサインオンを必須にしました"
 
 #: src/features/inbox/InboxNav.tsx
 msgid "Mail"
-msgstr ""
+msgstr "メール"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "Mail arrives here; add a reply account when you are ready"
@@ -8108,7 +8020,7 @@ msgstr "mail made"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail queued from them fails instead of going out from another address."
-msgstr ""
+msgstr "キューに入ったメールは、別のアドレスから送信されず失敗します。"
 
 #: src/features/compose/useSendMail.ts
 msgid "Mail sent"
@@ -8153,7 +8065,7 @@ msgstr "サポート用アドレス宛のメールを、そのアドレスから
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Mailbox"
-msgstr ""
+msgstr "メールボックス"
 
 #: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
@@ -8182,11 +8094,11 @@ msgstr "メールは{city}時間の {start}～{end}（{utcStart}～{utcEnd} UTC�
 
 #: src/features/public/Languages.tsx
 msgid "Main"
-msgstr ""
+msgstr "メイン"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Main language"
-msgstr ""
+msgstr "メイン言語"
 
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
@@ -8265,7 +8177,7 @@ msgstr "手動"
 #: src/features/migrations/Frame.tsx
 msgctxt "migration step"
 msgid "Map"
-msgstr ""
+msgstr "マッピング"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/inbox/MentionList.tsx
@@ -8297,11 +8209,11 @@ msgstr "未読にする"
 
 #: src/features/discussions/Thread.tsx
 msgid "Mark the post as spam"
-msgstr ""
+msgstr "投稿をスパムとしてマーク"
 
 #: src/features/discussions/Thread.tsx
 msgid "Mark the post as the answer, or clear it"
-msgstr ""
+msgstr "投稿を回答としてマーク、または解除"
 
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Mark the selected discussions as spam ({n})?"
@@ -8313,7 +8225,7 @@ msgstr "この投稿をスパムにしますか?"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
-msgstr ""
+msgstr "最新としてマーク"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -8341,7 +8253,7 @@ msgstr "回答にしました"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Marked your mail as spam on {date}"
-msgstr ""
+msgstr "{date} にメールをスパムとしてマーク"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
@@ -8370,7 +8282,7 @@ msgstr "MCP のみ: このワークスペースのアシスタントツール。
 
 #: src/features/overview/Aside.tsx
 msgid "Measure visitors"
-msgstr ""
+msgstr "訪問者を計測"
 
 #: src/features/conversation/details/Media.tsx
 msgid "Media, links and docs"
@@ -8411,7 +8323,7 @@ msgstr "メンバーと招待"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Members of this team can see it."
-msgstr ""
+msgstr "このチームのメンバーが閲覧できます。"
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Members you let into this mailbox. They can read it, or read and send mail on your behalf. They never change its settings, filters or migrations."
@@ -8419,11 +8331,11 @@ msgstr "このメールボックスに入れるメンバーです。読むだけ
 
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Members, inboxes and assignment are set on the team's page."
-msgstr ""
+msgstr "メンバー、受信トレイ、割り当てはチームのページで設定します。"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Mention a teammate, in a note"
-msgstr ""
+msgstr "メモ内でチームメイトにメンション"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/inbox/MentionList.tsx
@@ -8449,19 +8361,19 @@ msgstr "差し込み項目"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Merge fields work here too, for example {MERGE}."
-msgstr ""
+msgstr "差し込みフィールドもここで使えます(例: {MERGE})。"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Merge into {kept}"
-msgstr ""
+msgstr "{kept} に統合"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Merge with another"
-msgstr ""
+msgstr "別の人と統合"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Merged"
-msgstr ""
+msgstr "統合済み"
 
 #: src/features/compose/MailForm.tsx
 msgid "Message"
@@ -8473,7 +8385,7 @@ msgstr "メッセージブロック"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
-msgstr ""
+msgstr "管理者へのメッセージ"
 
 #: src/lib/enums.ts
 msgid "Message removed"
@@ -8581,7 +8493,7 @@ msgstr "期限の何分前に通知するか。0 の場合は通知しません�
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Missed and failed"
-msgstr ""
+msgstr "失敗・未達"
 
 #: src/features/status/text.ts
 msgid "Missed beat"
@@ -8631,7 +8543,7 @@ msgstr "月"
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
-msgstr ""
+msgstr "その他"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/PageBar.tsx
@@ -8649,11 +8561,11 @@ msgstr "{name} のその他の操作"
 
 #: src/features/status/MonitorForm.tsx
 msgid "More settings"
-msgstr ""
+msgstr "その他の設定"
 
 #: src/features/contact/MergeDialog.tsx
 msgid "More than {count}"
-msgstr ""
+msgstr "{count} 件以上"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
@@ -8907,7 +8819,7 @@ msgstr "新しい API キー"
 
 #: src/app/NewItems.tsx
 msgid "New article"
-msgstr ""
+msgstr "新しい記事"
 
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -8941,7 +8853,7 @@ msgstr "非同期受信トレイの新しい会話"
 
 #: src/features/overview/Sections.tsx
 msgid "new conversations"
-msgstr ""
+msgstr "新規の会話"
 
 #: src/features/reports/SummaryPage.tsx
 #: src/features/reports/SummaryTop.tsx
@@ -8960,7 +8872,7 @@ msgstr "時間別の新しい会話"
 
 #: src/features/reports/SummaryPage.tsx
 msgid "New conversations, last 7 days"
-msgstr ""
+msgstr "新規の会話(過去 7 日間)"
 
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "New counts every subscription that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -8972,11 +8884,11 @@ msgstr "新しいデザイン"
 
 #: src/features/docs/Pages.tsx
 msgid "New discussions"
-msgstr ""
+msgstr "新しいディスカッション"
 
 #: src/app/NewItems.tsx
 msgid "New e-mail"
-msgstr ""
+msgstr "新規メール"
 
 #: src/features/settings/inbox/FieldDialog.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9076,7 +8988,7 @@ msgstr "新しいチーム"
 
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "New this month"
-msgstr ""
+msgstr "今月の新規"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -9085,7 +8997,7 @@ msgstr "New triggered e-mail"
 
 #: src/features/status/UpdateForm.tsx
 msgid "New update"
-msgstr ""
+msgstr "新しい更新"
 
 #: src/features/status/HttpFields.tsx
 msgid "New value"
@@ -9134,7 +9046,7 @@ msgstr "当店のチェックアウトページのニュースレター用チェ
 
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
-msgstr ""
+msgstr "ニュースレター"
 
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
@@ -9146,7 +9058,7 @@ msgstr "次回の確認: {next}。"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Next language"
-msgstr ""
+msgstr "次の言語"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
@@ -9154,7 +9066,7 @@ msgstr "次のメールは {local}({utc} UTC)に、この一斉配信のペー�
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
-msgstr ""
+msgstr "次の投稿"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/settings/inbox/PolicyDialog.tsx
@@ -9239,7 +9151,7 @@ msgstr "チャネルはまだありません"
 
 #: src/features/product/ProductAbout.tsx
 msgid "No channels yet."
-msgstr ""
+msgstr "チャンネルはまだありません。"
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductChannels.tsx
@@ -9252,7 +9164,7 @@ msgstr "この受信トレイのチャットチャネルに、ディスカッシ
 
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
-msgstr ""
+msgstr "この期間のチェックはまだありません。"
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -9261,10 +9173,6 @@ msgstr "条件なし: トリガーに合うすべての会話でルールが実�
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "確認なし"
-
-#: src/features/inbox/InboxPage.tsx
-#~ msgid "No conversation is open"
-#~ msgstr ""
 
 #: src/features/contact/PersonConversations.tsx
 msgid "No conversations here."
@@ -9357,7 +9265,7 @@ msgstr "このフィルターに一致するインポートはありません。
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
-msgstr ""
+msgstr "インポートはまだありません"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "No imports yet."
@@ -9365,7 +9273,7 @@ msgstr "インポートはまだありません。"
 
 #: src/features/overview/OverviewPage.tsx
 msgid "No inbox is open to you yet"
-msgstr ""
+msgstr "利用できる受信トレイがまだありません"
 
 #: src/features/linking/IncidentDialog.tsx
 msgid "No incident matches."
@@ -9377,7 +9285,7 @@ msgstr "どのステータスページにも、開いているインシデント
 
 #: src/features/status/Incidents.tsx
 msgid "No incidents and no maintenance so far."
-msgstr ""
+msgstr "インシデントもメンテナンスもまだありません。"
 
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
@@ -9437,7 +9345,7 @@ msgstr "このフィルターに一致するモニターはありません。"
 
 #: src/app/MemberItems.tsx
 msgid "No new conversations are assigned to you"
-msgstr ""
+msgstr "あなたに割り当てられた新しい会話はありません"
 
 #: src/features/account/AccountLists.tsx
 msgid "No notifications in the last 90 days."
@@ -9445,7 +9353,7 @@ msgstr "過去 90 日間に通知はありません。"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "No notifications yet"
-msgstr ""
+msgstr "通知はまだありません"
 
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -9473,7 +9381,7 @@ msgstr "製品はまだありません"
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/Pages.tsx
 msgid "No ratings"
-msgstr ""
+msgstr "評価なし"
 
 #: src/features/reports/Ratings.tsx
 msgid "No ratings in this period"
@@ -9580,16 +9488,12 @@ msgid "No welcome or confirmation mail is sent. Every subscription keeps the con
 msgstr "ウェルカムメールも確認メールも送信されません。すべての登録に、宣言した同意と取り込み元のインポートが保持されます。"
 
 #: src/features/conversation/details/Settings.tsx
-#~ msgid "Nobody"
-#~ msgstr ""
-
-#: src/features/conversation/details/Settings.tsx
 msgid "Nobody assigned"
-msgstr ""
+msgstr "担当者なし"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert them any more."
-msgstr ""
+msgstr "今後は誰も挿入できません。"
 
 #: src/features/setup/OwnerField.tsx
 msgid "Nobody else reads it unless you let them. Owners and admins see only that it exists."
@@ -9602,11 +9506,11 @@ msgstr "このメールボックスを読む人は他にいません。"
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
-msgstr ""
+msgstr "該当者なし"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found so far"
-msgstr ""
+msgstr "これまでに該当者なし"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -9618,11 +9522,11 @@ msgstr "この期間に返信や解決をした人はいません。"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
-msgstr ""
+msgstr "まだ誰もいません"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Nobody is in this team yet."
-msgstr ""
+msgstr "このチームにはまだ誰もいません。"
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
@@ -9634,7 +9538,7 @@ msgstr "登録者はまだいません。新しいアドレスには、リスト
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Nobody is waiting for your reply."
-msgstr ""
+msgstr "あなたの返信を待っている人はいません。"
 
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/overview/Headline.tsx
@@ -9652,7 +9556,7 @@ msgstr "この期間に評価付きのコメントを残した人はいません
 
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
-msgstr ""
+msgstr "重複していそうな人はいません"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
@@ -9679,7 +9583,7 @@ msgstr "このメールを受け取る人がいません。登録者のいるリ
 
 #: src/features/overview/Sections.tsx
 msgid "Nobody yet. People appear when they write to you."
-msgstr ""
+msgstr "まだ誰もいません。連絡があると表示されます。"
 
 #: src/components/ChartBlock.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -9704,11 +9608,11 @@ msgstr "選択なし: このキーはすべての受信トレイを参照でき�
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
-msgstr ""
+msgstr "待機中なし"
 
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
-msgstr ""
+msgstr "まだありません"
 
 #: src/lib/enums.ts
 msgid "Normal"
@@ -9740,7 +9644,7 @@ msgstr "オリジンではありません: {notOrigins}。https://www.example.co
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
-msgstr ""
+msgstr "まったくない"
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -9779,12 +9683,12 @@ msgstr "このサーバーでは利用できません"
 
 #: src/features/public/PageList.tsx
 msgid "Not published"
-msgstr ""
+msgstr "未公開"
 
 #: src/features/product/ProductParts.tsx
 #: src/features/public/usePageMenu.tsx
 msgid "Not published yet"
-msgstr ""
+msgstr "まだ公開されていません"
 
 #: src/features/broadcasts/Checklist.tsx
 msgid "Not ready"
@@ -9860,7 +9764,7 @@ msgstr "追跡しない"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
-msgstr ""
+msgstr "未記入"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -9877,7 +9781,7 @@ msgstr "この連絡先についてのメモ"
 
 #: src/features/contact/PersonNotes.tsx
 msgid "Note about this person"
-msgstr ""
+msgstr "この人に関するメモ"
 
 #: src/features/conversation/header/AssignList.tsx
 msgid "Note for the teammate"
@@ -9893,7 +9797,7 @@ msgstr "メモ"
 
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
-msgstr ""
+msgstr "この人に関するメモ"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Notes are never forwarded. The contact does not see the forward or the answers; only your team does."
@@ -9915,7 +9819,7 @@ msgstr "{provider} には何も変更はありません。必要であればア�
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
 msgid "Nothing found"
-msgstr ""
+msgstr "見つかりません"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Nothing from the file is added, and the uploaded file is deleted."
@@ -9977,19 +9881,19 @@ msgstr "承認待ちのものはありません。"
 
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
-msgstr ""
+msgstr "対応待ちはありません。すべての人に回答済みです。"
 
 #: src/features/status/Monitors.tsx
 msgid "Nothing is watched yet"
-msgstr ""
+msgstr "まだ何も監視していません"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Nothing left to add."
-msgstr ""
+msgstr "追加できるものはもうありません。"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Nothing left to link."
-msgstr ""
+msgstr "リンクできるものはもうありません。"
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches these filters."
@@ -10005,15 +9909,15 @@ msgstr "現在、対応が必要なものはありません。"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
-msgstr ""
+msgstr "自動では何も開きません。"
 
 #: src/features/product/ProductParts.tsx
 msgid "Nothing published yet"
-msgstr ""
+msgstr "まだ何も公開されていません"
 
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
-msgstr ""
+msgstr "まだ何も送信されていません。"
 
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -10022,11 +9926,11 @@ msgstr "選べるものがまだありません。"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
-msgstr ""
+msgstr "プレビューできるものがありません"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing unread"
-msgstr ""
+msgstr "未読はありません"
 
 #: src/features/account/AccountLists.tsx
 msgid "Nothing unread."
@@ -10052,7 +9956,7 @@ msgstr "購読者への通知"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 msgid "Notification settings"
-msgstr ""
+msgstr "通知設定"
 
 #: src/app/BellLink.tsx
 #: src/components/Toasts.tsx
@@ -10073,7 +9977,7 @@ msgstr "通知は許可されませんでした。"
 
 #: src/app/BellLink.tsx
 msgid "Notifications, {count} unread"
-msgstr ""
+msgstr "通知(未読 {count} 件)"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -10094,7 +9998,7 @@ msgstr "数値"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Numbered list"
-msgstr ""
+msgstr "番号付きリスト"
 
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
@@ -10131,11 +10035,11 @@ msgstr "オフの場合、リダイレクトは期待するステータスで判
 
 #: src/features/public/SettingsForm.tsx
 msgid "Off, agents submit drafts and owners and admins publish them."
-msgstr ""
+msgstr "オフの場合、エージェントは下書きを提出し、オーナーと管理者が公開します。"
 
 #: src/features/status/IncidentForm.tsx
 msgid "Off, it is a draft only your team sees, and no component changes."
-msgstr ""
+msgstr "オフの場合、チームだけが見られる下書きとなり、コンポーネントは変更されません。"
 
 #: src/features/settings/products/Push.tsx
 msgid "Off: the notification only says there is a new reply, in the contact's language."
@@ -10219,10 +10123,6 @@ msgstr "1 つの受信トレイ"
 msgid "One mail every {every}"
 msgstr "{every} ごとに 1 通"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "One or two sentences on what this team handles."
-#~ msgstr ""
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
 msgstr "1 行に 1 件、1 〜 20 件。これらのオリジンのページだけがウィジェットを使えます。"
@@ -10241,7 +10141,7 @@ msgstr "1つのレコードで、このワークスペースのドメイン上�
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "One reply, written once, goes to every open linked conversation, as you, on each conversation’s own channel."
-msgstr ""
+msgstr "一度書いた返信が、リンクされたすべてのオープンな会話に、あなた名義で、各会話のチャンネルから送られます。"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
@@ -10334,7 +10234,7 @@ msgstr "自分のみ"
 
 #: src/features/public/errors.ts
 msgid "Only owners and admins can do this."
-msgstr ""
+msgstr "オーナーと管理者のみ実行できます。"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Only owners can change this."
@@ -10407,11 +10307,11 @@ msgstr "チームのみ閲覧できます。"
 
 #: src/features/conversation/messages/Note.tsx
 msgid "only your team sees this"
-msgstr ""
+msgstr "チームのみ閲覧可能"
 
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
-msgstr ""
+msgstr "チームだけが閲覧できます。@ でメンションできます。"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -10478,11 +10378,7 @@ msgstr "未完了の会話"
 
 #: src/features/linked/LinkPicker.tsx
 msgid "Open conversations about this product. Everyone linked can get one reply."
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open conversations assigned"
-#~ msgstr "割り当て済みの未完了の会話"
+msgstr "この製品に関するオープンな会話です。リンクされた全員に 1 件の返信を送れます。"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Open conversations that get this reply: {open}"
@@ -10490,15 +10386,15 @@ msgstr "この返信を受け取る開いている会話: {open}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Open conversations this member is assigned to."
-msgstr ""
+msgstr "このメンバーに割り当てられているオープンな会話です。"
 
 #: src/features/docs/Pages.tsx
 msgid "Open discussions"
-msgstr ""
+msgstr "オープンなディスカッション"
 
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
-msgstr ""
+msgstr "下書きを開く"
 
 #: src/features/migrations/Access.tsx
 msgid "Open Enterprise applications"
@@ -10506,7 +10402,7 @@ msgstr "エンタープライズ アプリケーションを開く"
 
 #: src/features/docs/Pages.tsx
 msgid "Open feedback"
-msgstr ""
+msgstr "オープンなフィードバック"
 
 #: src/features/migrations/guides.ts
 msgid "Open Google Takeout"
@@ -10526,11 +10422,11 @@ msgstr "People で開く"
 
 #: src/features/docs/Traffic.tsx
 msgid "Open in Visitors"
-msgstr ""
+msgstr "訪問者で開く"
 
 #: src/features/product/ProductPage.tsx
 msgid "Open inbox"
-msgstr ""
+msgstr "受信トレイを開く"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Open incident"
@@ -10550,19 +10446,15 @@ msgstr "何も開かない"
 
 #: src/features/conversation/useActions.ts
 msgid "Open or fold all messages"
-msgstr ""
+msgstr "すべてのメッセージを開く/折りたたむ"
 
 #: src/features/migrations/guides.ts
 msgid "Open Privacy & Security"
 msgstr "プライバシーとセキュリティを開く"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Open site"
-#~ msgstr ""
-
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
-msgstr ""
+msgstr "ステータスページを開く"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Open the contact"
@@ -10593,7 +10485,7 @@ msgstr "受信トレイの設定を開く"
 
 #: src/app/AppSidebar.tsx
 msgid "Open the menu"
-msgstr ""
+msgstr "メニューを開く"
 
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
@@ -10602,7 +10494,7 @@ msgstr "Microsoft Entra 管理センターまたは Azure portal を開き、ア
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
-msgstr ""
+msgstr "ページを開く"
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Open the reply"
@@ -10611,10 +10503,6 @@ msgstr "返信を開く"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "設定を開く"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open what they see"
-#~ msgstr "相手に見える画面を開く"
 
 #: src/features/migrations/guides.ts
 msgid "Open your Apple Account"
@@ -10652,7 +10540,7 @@ msgstr "オペレーター"
 
 #: src/components/InlineEdit.tsx
 msgid "Optional"
-msgstr ""
+msgstr "任意"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Optional. Shown on the public page."
@@ -10701,7 +10589,7 @@ msgstr "またはエクスポートファイルをアップロード"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Order"
-msgstr ""
+msgstr "順序"
 
 #: src/features/settings/inbox/FieldDialog.tsx
 msgid "Order number"
@@ -10723,15 +10611,15 @@ msgstr "元のメール"
 
 #: src/features/public/writing/ReadText.tsx
 msgid "Original in {language}"
-msgstr ""
+msgstr "{language} の原文"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Original text"
-msgstr ""
+msgstr "原文"
 
 #: src/features/status/Components.tsx
 msgid "Other"
-msgstr ""
+msgstr "その他"
 
 #: src/features/conversation/useActions.ts
 msgid "Other conversations"
@@ -10745,17 +10633,13 @@ msgstr "その他の IMAP サーバー"
 msgid "Other MCP client"
 msgstr "その他の MCP クライアント"
 
-#: src/features/overview/Headline.tsx
-#~ msgid "Other products"
-#~ msgstr ""
-
 #: src/features/status/useReport.tsx
 msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into it."
 msgstr "モニター「{monitor}」が {at} から問題を検知しています。調査中です。"
 
 #: src/features/public/writing/states.tsx
 msgid "Out of date"
-msgstr ""
+msgstr "古い"
 
 #: src/features/settings/rules/RunLog.tsx
 msgid "Outcome"
@@ -10818,11 +10702,11 @@ msgstr "オーナー"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Owners and admins change roles."
-msgstr ""
+msgstr "ロールの変更はオーナーと管理者が行います。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Owners and admins change this."
-msgstr ""
+msgstr "これはオーナーと管理者が変更します。"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Owners and admins create lists, add subscribers and send broadcasts."
@@ -10866,7 +10750,7 @@ msgstr "古いキーを埋め込んでいるページは、スニペットを更
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
-msgstr ""
+msgstr "ページビュー"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Panel language"
@@ -10884,11 +10768,11 @@ msgstr "参加者"
 
 #: src/features/product/ProductPage.tsx
 msgid "Parts"
-msgstr ""
+msgstr "パーツ"
 
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
-msgstr ""
+msgstr "この製品のパーツ"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -10998,7 +10882,7 @@ msgstr "自動で一時停止しました。SMTP サーバーがアカウント�
 
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
-msgstr ""
+msgstr "一時停止中。再開するまで {from} から何も読み取りません。"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Paused. Results are ignored and the component goes back to how you set it."
@@ -11100,11 +10984,11 @@ msgstr "送信の許可"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Person"
-msgstr ""
+msgstr "人物"
 
 #: src/features/contact/AddContactDialog.tsx
 msgid "Person added"
-msgstr ""
+msgstr "人を追加しました"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Personal"
@@ -11263,7 +11147,7 @@ msgstr "1 つ以上選択してください。"
 
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
-msgstr ""
+msgstr "最大 {longest} 日まで選択できます。"
 
 #: src/features/settings/connections/ApiKeyDialogs.tsx
 msgid "Pick each scope yourself."
@@ -11308,7 +11192,7 @@ msgstr "Pick the lists whose subscribers get this mail."
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Pick the other entry for the same person."
-msgstr ""
+msgstr "同じ人のもう一方のエントリを選んでください。"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "Pick the same file again"
@@ -11348,15 +11232,15 @@ msgstr "リストの先頭に固定済み"
 
 #: src/features/conversation/details/Person.tsx
 msgid "Place"
-msgstr ""
+msgstr "場所"
 
 #: src/app/AppHeader.tsx
 msgid "Places"
-msgstr ""
+msgstr "場所"
 
 #: src/features/status/IncidentForm.tsx
 msgid "Plain text. Links work."
-msgstr ""
+msgstr "プレーンテキスト。リンクは使えます。"
 
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
@@ -11427,7 +11311,7 @@ msgstr "配信設定ページ"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
-msgstr ""
+msgstr "推奨: プロバイダーが証明書を更新したとき、Yuva が再度読み取ります。"
 
 #: src/lib/enums.ts
 msgid "Preparing"
@@ -11457,11 +11341,11 @@ msgstr "プレビューテキスト"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"
-msgstr ""
+msgstr "前の言語"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
-msgstr ""
+msgstr "前の投稿"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -11555,7 +11439,7 @@ msgstr "進捗"
 
 #: src/features/settings/products/Push.tsx
 msgid "Project"
-msgstr ""
+msgstr "プロジェクト"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
@@ -11618,7 +11502,7 @@ msgstr "公開キー"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Public page"
-msgstr ""
+msgstr "公開ページ"
 
 #: src/app/places.ts
 #: src/features/docs/DocsPage.tsx
@@ -11646,7 +11530,7 @@ msgstr "今すぐ公開"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Publish the page"
-msgstr ""
+msgstr "ページを公開"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Publish this TXT record in your domain’s DNS:"
@@ -11716,7 +11600,7 @@ msgstr "アプリのヘルプボタンから SDK の会話ビューを開き、�
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Put these two elements under every page. Readers rate the page and ask questions there, and you answer here."
-msgstr ""
+msgstr "この 2 つの要素をすべてのページの下に置きます。読者はそこでページを評価し質問でき、回答はここで行います。"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Question"
@@ -11736,7 +11620,7 @@ msgstr "静かな時間(分)"
 
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
-msgstr ""
+msgstr "引用"
 
 #: src/features/status/Responses.tsx
 msgid "Range"
@@ -11752,7 +11636,7 @@ msgstr "高評価"
 
 #: src/features/contact/PersonConversations.tsx
 msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr ""
+msgstr "{rated, plural, other {# 回}}中 {good} 回が良い評価でした。"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Rating"
@@ -11769,7 +11653,7 @@ msgstr "評価の推移"
 
 #: src/features/docs/Traffic.tsx
 msgid "Ratings per 1,000 views"
-msgstr ""
+msgstr "1,000 ビューあたりの評価数"
 
 #: src/features/docs/DocPage.tsx
 msgid "Ratings per day"
@@ -11928,7 +11812,7 @@ msgstr "受信のみ、SMTP アカウントなし"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Receives the events of: {product}"
-msgstr ""
+msgstr "{product} のイベントを受け取ります"
 
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/products/Install.tsx
@@ -12024,7 +11908,7 @@ msgstr "{who} のシングルサインオン ({protocol}) でのサインイン�
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Refused your mail on {date}"
-msgstr ""
+msgstr "{date} にメールを拒否"
 
 #: src/features/migrations/TokenStep.tsx
 #: src/features/setup/ChannelFields.tsx
@@ -12093,7 +11977,7 @@ msgstr "{name} を削除"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Remove {name} from the workspace?"
-msgstr ""
+msgstr "{name} をワークスペースから削除しますか?"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Remove {name}?"
@@ -12137,11 +12021,11 @@ msgstr "ワークスペースから削除"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from the workspace…"
-msgstr ""
+msgstr "ワークスペースから削除…"
 
 #: src/features/status/HttpFields.tsx
 msgid "Remove header {name}"
-msgstr ""
+msgstr "ヘッダー {name} を削除"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "Remove history"
@@ -12188,20 +12072,20 @@ msgstr "FCM サービスアカウントを削除しますか？"
 
 #: src/features/inbox/filters/ActiveFilters.tsx
 msgid "Remove the filter {label}"
-msgstr ""
+msgstr "フィルター {label} を削除"
 
 #: src/features/inbox/filters/ActiveFilters.tsx
 msgid "Remove the filter {product}"
-msgstr ""
+msgstr "フィルター {product} を削除"
 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Remove the filter {text}"
-msgstr ""
+msgstr "フィルター {text} を削除"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Remove the provider"
-msgstr ""
+msgstr "プロバイダーを削除"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Remove the provider?"
@@ -12238,11 +12122,11 @@ msgstr "Microsoft で Yuva のアクセスを削除"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove…"
-msgstr ""
+msgstr "削除…"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "removed"
-msgstr ""
+msgstr "削除しました"
 
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
@@ -12371,10 +12255,6 @@ msgstr "{mxDomain} 宛ての返信は {hosts} が受信します。"
 msgid "Replies to mail we sent"
 msgstr "送信したメールへの返信"
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Replies today"
-#~ msgstr ""
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "Replies when available"
 msgstr "対応できるときに返信"
@@ -12455,7 +12335,7 @@ msgstr "代わりにディスカッションに返信"
 
 #: src/features/discussions/Thread.tsx
 msgid "Reply to the post under the cursor"
-msgstr ""
+msgstr "カーソル位置の投稿に返信"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -12468,7 +12348,7 @@ msgstr "引用して返信"
 
 #: src/features/discussions/Composer.tsx
 msgid "Replying to {name}"
-msgstr ""
+msgstr "{name} に返信中"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -12483,7 +12363,7 @@ msgstr "失敗した実行を報告"
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Report a problem"
-msgstr ""
+msgstr "問題を報告"
 
 #: src/lib/enums.ts
 msgid "Reported a mail as spam"
@@ -12566,7 +12446,7 @@ msgstr "応答時間"
 
 #: src/features/status/Monitors.tsx
 msgid "Response, 24 hours"
-msgstr ""
+msgstr "応答(24 時間)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12586,7 +12466,7 @@ msgstr "ゴミ箱から復元しました"
 
 #: src/features/status/Checks.tsx
 msgid "Result"
-msgstr ""
+msgstr "結果"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -12600,7 +12480,7 @@ msgstr "再開"
 
 #: src/features/status/Monitors.tsx
 msgid "Resumed"
-msgstr ""
+msgstr "再開しました"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -12639,7 +12519,7 @@ msgstr "Review and start"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "Review the reply"
-msgstr ""
+msgstr "返信を確認"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -12751,7 +12631,7 @@ msgstr "ルールは会話が変わったときにラベル付け、割り当て
 
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Rules run in the order of this list, each at most once per trigger, and what a rule changes never starts another rule."
-msgstr ""
+msgstr "ルールはこのリストの順に実行され、各トリガーで最大 1 回ずつ実行されます。ルールによる変更が別のルールを起動することはありません。"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Run a check"
@@ -12780,7 +12660,7 @@ msgstr "Sandbox（開発ビルド）"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "Satisfaction"
-msgstr ""
+msgstr "満足度"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/Members.tsx
@@ -12849,11 +12729,11 @@ msgstr "保存して、識別子とシークレットをコピーしてくださ
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Save note"
-msgstr ""
+msgstr "メモを保存"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
-msgstr ""
+msgstr "今すぐ保存"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Save the answers you write often, then insert them in the composer with a shortcut."
@@ -13013,7 +12893,7 @@ msgstr "検索"
 
 #: src/features/inbox/EmptyList.tsx
 msgid "Search all conversations"
-msgstr ""
+msgstr "すべての会話を検索"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Search broadcasts"
@@ -13021,16 +12901,16 @@ msgstr "一斉配信を検索"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
-msgstr ""
+msgstr "検索条件"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
-msgstr ""
+msgstr "名前またはメールアドレスで検索"
 
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
-msgstr ""
+msgstr "名前、メールアドレス、ID で検索"
 
 #: src/features/docs/FromConversation.tsx
 #: src/features/inbox/Search.tsx
@@ -13040,7 +12920,7 @@ msgstr "会話を検索"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Search conversations, in the inbox"
-msgstr ""
+msgstr "会話を検索(受信トレイ内)"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 msgid "Search designs"
@@ -13085,17 +12965,17 @@ msgstr "リストを検索"
 
 #: src/app/AppHeader.tsx
 msgid "Search or jump to…"
-msgstr ""
+msgstr "検索またはジャンプ…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search people"
-msgstr ""
+msgstr "人を検索"
 
 #: src/features/inbox/Search.tsx
 msgid "Search people or subjects"
-msgstr ""
+msgstr "人または件名を検索"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -13104,7 +12984,7 @@ msgstr "人、操作、設定を検索"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Search people, actions or settings, outside the inbox"
-msgstr ""
+msgstr "人、操作、設定を検索(受信トレイ外)"
 
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
@@ -13121,7 +13001,7 @@ msgstr "自動メールを検索"
 #: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
-msgstr ""
+msgstr "検索中…"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
@@ -13133,7 +13013,7 @@ msgstr "秒単位、1 から 30 まで。"
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
-msgstr ""
+msgstr "Cookie なしで、サイトとアプリの訪問者を確認できます。"
 
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
@@ -13146,11 +13026,11 @@ msgstr "選択"
 #. placeholder {0}: r.name
 #: src/components/SelectList.tsx
 msgid "Select {0}"
-msgstr ""
+msgstr "{0} を選択"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Select {email}"
-msgstr ""
+msgstr "{email} を選択"
 
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/Row.tsx
@@ -13159,11 +13039,11 @@ msgstr "{name} を選択"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "Select {person}"
-msgstr ""
+msgstr "{person} を選択"
 
 #: src/components/RowTable.tsx
 msgid "Select {title}"
-msgstr ""
+msgstr "{title} を選択"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all"
@@ -13173,15 +13053,15 @@ msgstr "すべて選択"
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Select all shown"
-msgstr ""
+msgstr "表示中のすべてを選択"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
-msgstr ""
+msgstr "会話を選択"
 
 #: src/features/contact/PeopleTable.tsx
 msgid "Select everyone shown"
-msgstr ""
+msgstr "表示中の全員を選択"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Select the conversation under the cursor"
@@ -13189,18 +13069,18 @@ msgstr "カーソル位置の会話を選択"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Select the person under the cursor"
-msgstr ""
+msgstr "カーソル位置の人を選択"
 
 #: src/components/SelectList.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/hooks/use-rows.ts
 msgid "Select the row under the cursor"
-msgstr ""
+msgstr "カーソル位置の行を選択"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Selected conversations"
-msgstr ""
+msgstr "選択した会話"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Selector"
@@ -13274,7 +13154,7 @@ msgstr "送信して完了"
 
 #: src/features/conversation/composer/SendItems.tsx
 msgid "Send and done"
-msgstr ""
+msgstr "送信して完了"
 
 #: src/features/migrations/Probe.tsx
 msgid "Send another test message"
@@ -13374,7 +13254,7 @@ msgstr "メールを送るまでの時間"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Send the invite for {email} again"
-msgstr ""
+msgstr "{email} への招待を再送信"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "Send this file from the start"
@@ -13382,7 +13262,7 @@ msgstr "このファイルを最初から送信"
 
 #: src/features/linked/ReplyDialog.tsx
 msgid "Send this reply?"
-msgstr ""
+msgstr "この返信を送信しますか?"
 
 #: src/features/setup/ChannelFields.tsx
 msgid "Send through your Amazon SES account with its SMTP credentials"
@@ -13415,7 +13295,7 @@ msgstr "送信者のアドレスまたは名前"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Sender addresses"
-msgstr ""
+msgstr "送信元アドレス"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Sender details for the footer"
@@ -13501,7 +13381,7 @@ msgstr "送信は数秒以内に停止し、再開できません。すでに送
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Sending the reply"
-msgstr ""
+msgstr "返信を送信中"
 
 #: src/features/conversation/messages/lines.tsx
 msgid "Sending, then closing…"
@@ -13588,7 +13468,7 @@ msgstr "メールで送信"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "Sent from"
-msgstr ""
+msgstr "送信元"
 
 #: src/features/migrations/text.ts
 msgid "Sent mail"
@@ -13612,12 +13492,12 @@ msgstr "{first} さんに送信して解決しました"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Sent today"
-msgstr ""
+msgstr "本日の送信数"
 
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Sent: {sent}"
-msgstr ""
+msgstr "送信済み: {sent}"
 
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
@@ -13663,7 +13543,7 @@ msgstr "SES テナント"
 
 #: src/features/status/ComponentRow.tsx
 msgid "Set by a monitor since {since}"
-msgstr ""
+msgstr "{since} からモニターにより設定"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -13677,7 +13557,7 @@ msgstr "ステータスを設定"
 
 #: src/features/overview/Sections.tsx
 msgid "Set up"
-msgstr ""
+msgstr "設定する"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Set up single sign-on with {protocol}"
@@ -13730,7 +13610,7 @@ msgstr "サーバーが送信した証明書の SHA-256 フィンガープリン
 
 #: src/features/overview/Aside.tsx
 msgid "Share a team mailbox"
-msgstr ""
+msgstr "チームのメールボックスを共有"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Shared"
@@ -13738,7 +13618,7 @@ msgstr "共有"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Shared macros are gone for everyone."
-msgstr ""
+msgstr "共有マクロはすべての人から削除されます。"
 
 #: src/features/setup/OwnerField.tsx
 msgid "Shared with the team"
@@ -13755,15 +13635,15 @@ msgstr "ショートカット"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Shorten the description to 500 characters or fewer."
-msgstr ""
+msgstr "説明を 500 文字以内に短縮してください。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Shorten the name to 64 characters or fewer."
-msgstr ""
+msgstr "名前を 64 文字以内に短縮してください。"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shorten the title to 100 characters or fewer."
-msgstr ""
+msgstr "タイトルを 100 文字以内に短縮してください。"
 
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
@@ -13784,23 +13664,23 @@ msgstr "表示"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Show {revoked} revoked"
-msgstr ""
+msgstr "取り消し済み {revoked} 件を表示"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
-msgstr ""
+msgstr "すべての人を表示"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
-msgstr ""
+msgstr "{name} だけでなくすべての製品を表示"
 
 #: src/components/ChartBlock.tsx
 msgid "Show as a chart"
-msgstr ""
+msgstr "グラフで表示"
 
 #: src/components/ChartBlock.tsx
 msgid "Show as a table"
-msgstr ""
+msgstr "表で表示"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Show as sent"
@@ -13832,7 +13712,7 @@ msgstr "引用部分の表示/非表示"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Show or hide the sidebar"
-msgstr ""
+msgstr "サイドバーの表示/非表示"
 
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/public/writing/WritingPage.tsx
@@ -13850,7 +13730,7 @@ msgstr "閲覧ビューを表示"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Show recipients"
-msgstr ""
+msgstr "受信者を表示"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show response times"
@@ -13858,7 +13738,7 @@ msgstr "応答時間を表示"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
-msgstr ""
+msgstr "日ごとに表示"
 
 #: src/features/reports/Ratings.tsx
 msgid "Show the last 30 days"
@@ -13942,7 +13822,7 @@ msgstr "公開ページの名前の下に表示されます。"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Shown when there is no text in the visitor’s language."
-msgstr ""
+msgstr "訪問者の言語のテキストがない場合に表示されます。"
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
@@ -14094,11 +13974,7 @@ msgstr "Signature"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Signatures use it as the member's title."
-msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Signatures use it as the member's title. Leave it empty to remove it."
-#~ msgstr ""
+msgstr "署名ではメンバーの肩書きとして使われます。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
@@ -14209,7 +14085,7 @@ msgstr "スキップまたは失敗"
 #: src/features/linked/ReplyOutcome.tsx
 #: src/features/status/Notices.tsx
 msgid "Skipped: {skipped}"
-msgstr ""
+msgstr "スキップ: {skipped}"
 
 #: src/features/inbox/filters/useChoices.ts
 msgid "SLA"
@@ -14231,7 +14107,7 @@ msgstr "SLA 達成 / 違反"
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
-msgstr ""
+msgstr "SLA 目標"
 
 #: src/features/settings/pages.ts
 msgid "Slack"
@@ -14385,11 +14261,11 @@ msgstr "複数のリストにいる人には 1 通だけ送信され、この順
 
 #: src/features/public/errors.ts
 msgid "Someone saved this text in the meantime."
-msgstr ""
+msgstr "その間に誰かがこのテキストを保存しました。"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Someone saved this text while you were editing."
-msgstr ""
+msgstr "編集中に誰かがこのテキストを保存しました。"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone starts to match a condition"
@@ -14405,7 +14281,7 @@ msgstr "まだ連絡していない人です。このあと会話を始められ
 
 #: src/features/contact/PersonNotes.tsx
 msgid "Something the team should know"
-msgstr ""
+msgstr "チームが知っておくべきこと"
 
 #: src/features/conversation/details/Notes.tsx
 msgid "Something the team should know…"
@@ -14427,7 +14303,7 @@ msgstr "並べ替え"
 #: src/components/DataTable.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
-msgstr ""
+msgstr "この列で並べ替え"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -14511,7 +14387,7 @@ msgstr "Start “{name}” on {when}?"
 
 #: src/features/overview/Aside.tsx
 msgid "Start a newsletter"
-msgstr ""
+msgstr "ニュースレターを開始"
 
 #: src/features/compose/NewConversation.tsx
 msgid "Start conversation"
@@ -14519,11 +14395,11 @@ msgstr "会話を開始"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Start from a conversation"
-msgstr ""
+msgstr "会話から始める"
 
 #: src/features/overview/Sections.tsx
 msgid "Start measuring"
-msgstr ""
+msgstr "計測を開始"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Start migration"
@@ -14541,7 +14417,7 @@ msgstr "最初からやり直す"
 #: src/features/overview/Headline.tsx
 #: src/features/overview/Todo.tsx
 msgid "Start replying"
-msgstr ""
+msgstr "返信を開始"
 
 #: src/features/linking/IdeaDialog.tsx
 msgid "Start the idea"
@@ -14563,12 +14439,12 @@ msgstr "{when} に開始"
 
 #: src/features/conversation/messages/Timeline.tsx
 msgid "started the conversation"
-msgstr ""
+msgstr "会話を開始しました"
 
 #. placeholder {0}: sourceText[source]
 #: src/features/conversation/messages/Timeline.tsx
 msgid "started the conversation from {0}"
-msgstr ""
+msgstr "{0} から会話を開始しました"
 
 #: src/features/migrations/parts.tsx
 msgid "Starting"
@@ -14613,7 +14489,7 @@ msgstr "状態"
 
 #: src/features/status/TouchedComponents.tsx
 msgid "State of {name} while it is open"
-msgstr ""
+msgstr "開いている間の {name} の状態"
 
 #: src/features/status/MonitorForm.tsx
 #: src/features/status/MonitorPage.tsx
@@ -14643,7 +14519,7 @@ msgstr "ステータス"
 
 #: src/features/status/CreateStatusPage.tsx
 msgid "Status page created"
-msgstr ""
+msgstr "ステータスページを作成しました"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Status page deleted"
@@ -14651,7 +14527,7 @@ msgstr "ステータスページを削除しました"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Status page settings"
-msgstr ""
+msgstr "ステータスページの設定"
 
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/messages/Events.tsx
@@ -14712,7 +14588,7 @@ msgstr "Stored encrypted and never shown again."
 
 #: src/features/contact/MergeDialog.tsx
 msgid "Struck-out values are not taken over, because there is already a value."
-msgstr ""
+msgstr "取り消し線の値は、すでに値があるため引き継がれません。"
 
 #: src/features/migrations/SignInStep.tsx
 #: src/features/migrations/TokenStep.tsx
@@ -14749,7 +14625,7 @@ msgstr "登録"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Subscriber"
-msgstr ""
+msgstr "購読者"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
@@ -14798,11 +14674,11 @@ msgstr "提案を破棄しました"
 
 #: src/components/TriggerMenu.tsx
 msgid "Suggestions"
-msgstr ""
+msgstr "候補"
 
 #: src/app/places.ts
 msgid "Summary"
-msgstr ""
+msgstr "概要"
 
 #: src/lib/enums.ts
 msgid "Sunday"
@@ -14966,16 +14842,12 @@ msgid "Teams"
 msgstr "チーム"
 
 #: src/features/settings/team/MemberPage.tsx
-#~ msgid "Teams give their members the inboxes they are granted."
-#~ msgstr ""
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "Teams group members and give them inboxes."
-msgstr ""
+msgstr "チームはメンバーをまとめ、受信トレイへのアクセスを与えます。"
 
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
-msgstr ""
+msgstr "顧客に聞かれる前に、動いているものを伝えましょう。"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test"
@@ -15101,7 +14973,7 @@ msgstr "変更は拒否されました"
 
 #: src/app/UnsavedGuard.tsx
 msgid "The changes you made on this page have not been saved."
-msgstr ""
+msgstr "このページで行った変更は保存されていません。"
 
 #: src/lib/errors.ts
 msgid "The channel already has a DKIM key. Delete it before creating another."
@@ -15178,7 +15050,7 @@ msgstr "会話"
 
 #: src/features/conversation/actions.ts
 msgid "The conversation with {contactName} is done"
-msgstr ""
+msgstr "{contactName} さんとの会話は完了しました"
 
 #: src/features/conversation/actions.ts
 msgid "The conversation with {first} was not changed. {reason}"
@@ -15202,12 +15074,12 @@ msgstr "会話がクローズされると、顧客は高評価または低評価
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
-msgstr ""
+msgstr "破線部分はまだ完全ではありません。比較対象の日は完全です。"
 
 #: src/components/ChartBlock.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "The dashed part is not complete yet."
-msgstr ""
+msgstr "破線部分はまだ完全ではありません。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The deliverability check has not finished yet."
@@ -15263,7 +15135,7 @@ msgstr "メールのドメインがこのワークスペースで確認されて
 
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "要素は製品の Web チャットを使用しますが、まだありません。"
 
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
@@ -15359,7 +15231,7 @@ msgstr "対応可能な人を表示する受信トレイでの、会話の最初
 
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "The first policy that matches a conversation applies, so keep the most specific ones on top."
-msgstr ""
+msgstr "会話に最初に一致したポリシーが適用されるため、最も具体的なものを上に置いてください。"
 
 #: src/features/migrations/text.ts
 msgid "The folder was recreated and read again"
@@ -15499,7 +15371,7 @@ msgstr "前回のチェックでは、合格した DKIM 署名が見つかりま
 
 #: src/features/public/DomainState.tsx
 msgid "The last check saw: {seen}"
-msgstr ""
+msgstr "最後のチェックの結果: {seen}"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
@@ -15515,7 +15387,7 @@ msgstr "法令により、すべてのマーケティングメールには、送
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The links in their e-mails stop working."
-msgstr ""
+msgstr "メール内のリンクが機能しなくなります。"
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "The list sends in this inbox's name, and replies to its mail land there."
@@ -15572,7 +15444,7 @@ msgstr "メールボックスが IMAP でのサインインを拒否しました
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
-msgstr ""
+msgstr "メイン言語のテキストがまだありません。"
 
 #: src/features/status/IncidentPage.tsx
 msgid "The maintenance is complete. Everything works as before."
@@ -15608,15 +15480,15 @@ msgstr "その間に移行が進みました。状態を確認して、もう一
 
 #: src/features/status/IncidentPage.tsx
 msgid "The monitor answers normally again. Post the all-clear when you are sure."
-msgstr ""
+msgstr "モニターは通常どおり応答しています。確実になったら復旧のお知らせを投稿してください。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The most open conversations a member gets from this pool, from 1 to 500."
-msgstr ""
+msgstr "このプールからメンバーが受け取るオープンな会話の最大数(1〜500)。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The name is unique in the workspace."
-msgstr ""
+msgstr "名前はワークスペース内で一意です。"
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -15632,7 +15504,7 @@ msgstr "確認中に宛先の件数が変わり、現在 {recipients} 件です�
 
 #: src/features/public/SettingsForm.tsx
 msgid "The old address keeps redirecting if you change it."
-msgstr ""
+msgstr "変更しても、古いアドレスはリダイレクトされ続けます。"
 
 #: src/features/migrations/Access.tsx
 msgid "The old mailbox is untouched; keep it as an archive if you like."
@@ -15648,7 +15520,7 @@ msgstr "旧メールボックスは、そのドメインのメールを受信し
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
-msgstr ""
+msgstr "この翻訳の作成後に原文が変更されました。"
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -15668,7 +15540,7 @@ msgstr "ページの公開先"
 
 #: src/features/public/errors.ts
 msgid "The page does not offer this language. Add it in the settings first."
-msgstr ""
+msgstr "このページはこの言語に対応していません。先に設定で追加してください。"
 
 #: src/lib/errors.ts
 msgid "The page is not on a site the chat channel allows."
@@ -15712,7 +15584,7 @@ msgstr "このワークスペースのメンバーではありません"
 
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "The person, the notes about them and everything they wrote are deleted for good."
-msgstr ""
+msgstr "この人、その人に関するメモ、書き込んだ内容がすべて完全に削除されます。"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "The personal mailbox {inbox} lost its owner {who}"
@@ -15736,7 +15608,7 @@ msgstr "ポートは 1 から 65535 にしてください。"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "The previous secret also signs until {oldUntil}."
-msgstr ""
+msgstr "以前のシークレットも {oldUntil} まで署名に使われます。"
 
 #: src/features/status/IncidentPage.tsx
 msgid "The problem is fixed. Sorry for the trouble."
@@ -15752,7 +15624,7 @@ msgstr "製品は後から変更できません。"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
-msgstr ""
+msgstr "製品には、先に送信可能なメールチャンネルが必要です。"
 
 #: src/features/migrations/text.ts
 msgid "The provider asked to slow down"
@@ -15776,11 +15648,11 @@ msgstr "プロバイダーの応答が受け入れられませんでした"
 
 #: src/features/public/usePageMenu.tsx
 msgid "The public address answers “not found” until you publish it again. Nothing is deleted."
-msgstr ""
+msgstr "再公開するまで、公開アドレスは「見つかりません」を返します。何も削除されません。"
 
 #: src/features/public/usePageMenu.tsx
 msgid "The public page is not published. Only your team sees what is here."
-msgstr ""
+msgstr "公開ページは公開されていません。ここにある内容はチームだけが見られます。"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "The quiet period is over; the migration finishes at the next sync."
@@ -15824,7 +15696,7 @@ msgstr "SES アカウントのリージョン。"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "The reply was sent"
-msgstr ""
+msgstr "返信を送信しました"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
@@ -15833,10 +15705,6 @@ msgstr "必須フッターが英語になる言語: {languages}。"
 #: src/lib/errors.ts
 msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "確認の結果、送信を妨げる問題が見つかりました。まず赤い項目を修正してください。"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "The role decides what this member can see and manage."
-#~ msgstr ""
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
@@ -15860,7 +15728,7 @@ msgstr "送信チャンネルで送信できません"
 
 #: src/features/status/EmailSubscribers.tsx
 msgid "The sending channel cannot send, so nobody gets notices. Choose another one."
-msgstr ""
+msgstr "送信チャンネルが送信できないため、誰にも通知が届きません。別のチャンネルを選んでください。"
 
 #: src/lib/errors.ts
 msgid "The sending channel has no SMTP account or address to send from yet. Set it up in the inbox settings."
@@ -15950,7 +15818,7 @@ msgstr "ステータスが変わったとき"
 #. placeholder {0}: name(p.inbox_id) || p.name
 #: src/features/overview/Todo.tsx
 msgid "The status page of {0} is not published"
-msgstr ""
+msgstr "{0} のステータスページは公開されていません"
 
 #: src/app/MemberItems.tsx
 msgid "The status was not changed. Try again."
@@ -15966,15 +15834,11 @@ msgstr "チームはこの受信トレイを担当していません"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team has no inbox yet."
-msgstr ""
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "The team's members get access to these inboxes."
-#~ msgstr ""
+msgstr "チームにはまだ受信トレイがありません。"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
-msgstr ""
+msgstr "チームのメンバーは、これらの受信トレイの会話を閲覧できます。追加と削除はすぐに反映されます。"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "The tenant is gone from Amazon SES. Broadcasts are blocked until the server sets it up again."
@@ -16010,7 +15874,7 @@ msgstr "タイムアウトは 1 秒から 30 秒にしてください。"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The title needs at least 3 characters"
-msgstr ""
+msgstr "タイトルは 3 文字以上必要です"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "The token is removed and every link to its issues is deleted. Progress already set on feedback stays."
@@ -16046,7 +15910,7 @@ msgstr "アップロードしたファイルは、移行の終了時に削除さ
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file was deleted {fileDeleted}. Yuva keeps only what it imported."
-msgstr ""
+msgstr "アップロードしたファイルは {fileDeleted} に削除されました。Yuva はインポートした内容だけを保持します。"
 
 #: src/features/migrations/guides.ts
 msgid "The user name is your iCloud address without @icloud.com."
@@ -16058,7 +15922,7 @@ msgstr "このキーの削除済みフィールドの値がまだ消去されて
 
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "The view appears in their inbox menu."
-msgstr ""
+msgstr "ビューは受信トレイのメニューに表示されます。"
 
 #. placeholder {0}: e.from
 #: src/features/conversation/messages/Warnings.tsx
@@ -16075,7 +15939,7 @@ msgstr "未読メッセージがない間、チャットボタンに新着情報
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "The workspace has no teams yet."
-msgstr ""
+msgstr "ワークスペースにはまだチームがありません。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The workspace may not send broadcasts for now."
@@ -16121,18 +15985,13 @@ msgstr "チェックは削除されます。モニターが開いたインシデ
 msgid "Their consent records are deleted with them, so you can no longer show how they agreed. To stop mailing them, unsubscribe them instead."
 msgstr "同意の記録も一緒に削除されるため、どのように同意したかを示せなくなります。メールを送らないようにするには、代わりに購読を解除してください。"
 
-#: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/RemoveMember.tsx
-#~ msgid "Their conversations stay; they lose access at once."
-#~ msgstr "会話は残りますが、アクセスはすぐに失われます。"
-
 #: src/features/settings/rules/useRules.tsx
 msgid "Their log goes with them. What they already changed stays. This cannot be undone."
-msgstr ""
+msgstr "そのログも一緒に削除されます。すでに行った変更は残ります。この操作は元に戻せません。"
 
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
-msgstr ""
+msgstr "その場合、メッセージはあなたの受信トレイに届きます。"
 
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
@@ -16140,7 +15999,7 @@ msgstr "レポートと受信者リストが削除されます。返信から始
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Their values are cleared from every conversation, in the background. This cannot be undone."
-msgstr ""
+msgstr "値はすべての会話からバックグラウンドで消去されます。この操作は元に戻せません。"
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
@@ -16150,7 +16009,7 @@ msgstr "テーマ"
 #: src/features/account/AccountPage.tsx
 #: src/features/auth/AuthLayout.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "テーマと言語"
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "Then"
@@ -16159,7 +16018,7 @@ msgstr "実行内容"
 #. placeholder {0}: name(other)
 #: src/features/contact/ContactPage.tsx
 msgid "There is another <0>{0}</0>. Are they the same person?"
-msgstr ""
+msgstr "別の <0>{0}</0> がいます。同じ人ですか?"
 
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
@@ -16167,15 +16026,15 @@ msgstr "この会話を送信できるアドレスがありません。チャン
 
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
-msgstr ""
+msgstr "ここにはまだページがありません。オーナーまたは管理者が作成します。"
 
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
-msgstr ""
+msgstr "そのような製品は存在しないか、アクセスできません"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
-msgstr ""
+msgstr "優先して表示"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
@@ -16199,7 +16058,7 @@ msgstr "すべての会話から削除されます。"
 
 #: src/features/compose/NewConversation.tsx
 msgid "They can only be reached by e-mail until they sign in."
-msgstr ""
+msgstr "サインインするまで、メールでしか連絡できません。"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "They disappear for your team and for the customers. You can restore them from the Trash for 30 days, then they are deleted for good with their messages and files."
@@ -16222,13 +16081,9 @@ msgstr "They get no mail from this triggered e-mail, and it never counts them ag
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
 msgstr "このリストのメールは届かなくなり、チームが配信停止にしたことが記録されます。本人だけが、メールを確認して再登録できます。"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "They join the team and get the inbox access it has."
-#~ msgstr ""
-
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
-msgstr ""
+msgstr "すぐにアクセスできなくなり、割り当てられていた会話は未割り当てになります。"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "They signed up on our website and confirmed their address."
@@ -16240,15 +16095,15 @@ msgstr "このメールボックスはすぐに読めなくなります。"
 
 #: src/features/status/Incidents.tsx
 msgid "They were never shown on the page."
-msgstr ""
+msgstr "ページには一度も表示されていませんでした。"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "They will no longer receive notifications."
-msgstr ""
+msgstr "今後、通知を受け取れなくなります。"
 
 #: src/features/contact/DeletePeople.tsx
 msgid "They, their conversations, notes and files are deleted for good. This cannot be undone."
-msgstr ""
+msgstr "その人、会話、メモ、ファイルが完全に削除されます。この操作は元に戻せません。"
 
 #: src/features/migrations/text.ts
 msgid "This {provider} account's plan has no API access, which Yuva reads through."
@@ -16353,7 +16208,7 @@ msgstr "すでに存在するものと競合しています。"
 
 #: src/features/compose/NewConversation.tsx
 msgid "This contact has no e-mail address yet."
-msgstr ""
+msgstr "この連絡先にはまだメールアドレスがありません。"
 
 #: src/features/conversation/ConversationView.tsx
 msgid "This conversation"
@@ -16415,7 +16270,7 @@ msgstr "This domain is already in the list."
 
 #: src/features/compose/NewMail.tsx
 msgid "This draft is gone"
-msgstr ""
+msgstr "この下書きはなくなりました"
 
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
@@ -16423,7 +16278,7 @@ msgstr "このメールアドレスはバウンスまたは苦情が発生した
 
 #: src/features/public/errors.ts
 msgid "This entry is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "このエントリは予約済みです。公開権限のあるメンバーが公開します。"
 
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
@@ -16439,11 +16294,11 @@ msgstr "このゴールはファネルの 1 ステップです。先にファネ
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a changelog."
-msgstr ""
+msgstr "この受信トレイにはすでに変更履歴があります。"
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a help center."
-msgstr ""
+msgstr "この受信トレイにはすでにヘルプセンターがあります。"
 
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/lib/errors.ts
@@ -16452,7 +16307,7 @@ msgstr "この受信トレイには同じ名前のリストがすでにありま
 
 #: src/features/public/errors.ts
 msgid "This inbox already has a roadmap board."
-msgstr ""
+msgstr "この受信トレイにはすでにロードマップボードがあります。"
 
 #: src/features/public/errors.ts
 #: src/lib/errors.ts
@@ -16526,11 +16381,11 @@ msgstr "アプリが自称する名前です。Yuva は検証していません�
 
 #: src/features/public/errors.ts
 msgid "This is the only text left. Delete the whole item instead."
-msgstr ""
+msgstr "残っているテキストはこれだけです。代わりに項目全体を削除してください。"
 
 #: src/features/conversation/details/Earlier.tsx
 msgid "This is their first conversation."
-msgstr ""
+msgstr "これが最初の会話です。"
 
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
@@ -16591,11 +16446,11 @@ msgstr "この移行は終了したため、これ以上アップロードでき
 
 #: src/features/public/errors.ts
 msgid "This migration is no longer signed in to Zendesk. Start a new one in Moving to Yuva."
-msgstr ""
+msgstr "この移行は Zendesk にサインインしていません。「Yuva への移行」で新しく開始してください。"
 
 #: src/features/public/errors.ts
 msgid "This migration is not a Zendesk migration."
-msgstr ""
+msgstr "この移行は Zendesk の移行ではありません。"
 
 #: src/features/reports/period.ts
 msgid "This month"
@@ -16631,7 +16486,7 @@ msgstr "このプロパティにはすでに同じ名前のセグメントがあ
 
 #: src/features/settings/rules/RuleDialog.tsx
 msgid "This reply will not be sent until an owner or admin saves {held}, or bots may send is turned on in the API key settings."
-msgstr ""
+msgstr "オーナーまたは管理者が {held} を保存するか、API キー設定で「ボットによる送信を許可」をオンにするまで、この返信は送信されません。"
 
 #: src/features/settings/rules/useRules.tsx
 msgid "This reply will not be sent until an owner or admin saves both this rule and the canned reply {title}, or bots may send is turned on in the API key settings."
@@ -16723,7 +16578,7 @@ msgstr "このチームは、この会話の受信トレイを対象にしてい
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
-msgstr ""
+msgstr "このチームは存在しません。"
 
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
@@ -16735,7 +16590,7 @@ msgstr "これは終了通知で、それ以前の通知は送信されていな
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "This week"
-msgstr ""
+msgstr "今週"
 
 #: src/features/account/ConnectPage.tsx
 msgid "This window lost the page that opened it. Close it and sign in again from {host}."
@@ -16751,7 +16606,7 @@ msgstr "This workspace has as many domains as allowed."
 
 #: src/features/public/errors.ts
 msgid "This workspace has as many of these as the server allows. Delete old ones first."
-msgstr ""
+msgstr "このワークスペースは、サーバーが許可する上限までこれらを持っています。先に古いものを削除してください。"
 
 #: src/lib/errors.ts
 msgid "This workspace has as many own domains as the server allows. Remove one first."
@@ -16927,7 +16782,7 @@ msgstr "現在、デザイン付きの最初のメールが多すぎます。あ
 
 #: src/features/public/errors.ts
 msgid "Too many requests. Wait a moment and try again."
-msgstr ""
+msgstr "リクエストが多すぎます。しばらく待ってからもう一度お試しください。"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Too many workspaces were created from your network today. Try again tomorrow."
@@ -16935,7 +16790,7 @@ msgstr "今日、あなたのネットワークから作成されたワークス
 
 #: src/features/status/Checks.tsx
 msgid "Took"
-msgstr ""
+msgstr "所要時間"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Took {who}'s access to the personal mailbox {inbox} away"
@@ -16973,7 +16828,7 @@ msgstr "トリガー"
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/overview/Sections.tsx
 msgid "Triggered"
-msgstr ""
+msgstr "発動"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -17004,7 +16859,7 @@ msgstr "もう一度お試しください。繰り返し発生する場合は、
 
 #: src/features/settings/products/Install.tsx
 msgid "Try the chat here"
-msgstr ""
+msgstr "ここでチャットを試す"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
@@ -17094,7 +16949,7 @@ msgstr "自動で割り当てを解除しました"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Unblock"
-msgstr ""
+msgstr "ブロック解除"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
@@ -17103,7 +16958,7 @@ msgstr "配信不能"
 
 #: src/features/contact/filterNames.ts
 msgid "Undeliverable address"
-msgstr ""
+msgstr "配信不能なアドレス"
 
 #: src/features/migrations/guides.ts
 msgid "Under Configure › Authentication, turn on only the read permissions: read conversations, read users and companies, read admins and read tags."
@@ -17213,11 +17068,11 @@ msgstr "非公開にする"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublish {name}?"
-msgstr ""
+msgstr "{name} の公開を取り消しますか?"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublish the page"
-msgstr ""
+msgstr "ページの公開を取り消す"
 
 #: src/features/public/usePageMenu.tsx
 msgid "Unpublished"
@@ -17225,7 +17080,7 @@ msgstr "非公開"
 
 #: src/features/public/writing/states.tsx
 msgid "Unpublished changes"
-msgstr ""
+msgstr "未公開の変更"
 
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/NotificationsPage.tsx
@@ -17287,7 +17142,7 @@ msgstr "終了"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "until {until}"
-msgstr ""
+msgstr "{until} まで"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Until it starts you can go back to a draft."
@@ -17307,7 +17162,7 @@ msgstr "リンクをクリックするまで、確認待ちの状態のままで
 
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
-msgstr ""
+msgstr "無題の一斉配信"
 
 #: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
@@ -17320,7 +17175,7 @@ msgstr "最大 {max}、100,000 行、ヘッダー行あり。トルコ語や西�
 
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
-msgstr ""
+msgstr "更新を投稿しました"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -17425,7 +17280,7 @@ msgstr "一斉配信に別のアカウントを使う"
 
 #: src/features/public/SettingsForm.tsx
 msgid "Use a whole number from {min} to {max}."
-msgstr ""
+msgstr "{min} から {max} までの整数を使用してください。"
 
 #: src/features/broadcasts/StartFields.tsx
 msgid "Use a whole number from 0 to 30."
@@ -17492,7 +17347,7 @@ msgstr "メールボックスのユーザー名とパスワードを使います
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Use the settings of every inbox"
-msgstr ""
+msgstr "すべての受信トレイの設定を使用"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Use the suggested reply"
@@ -17504,7 +17359,7 @@ msgstr "いつもの選択を使う"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Use their version"
-msgstr ""
+msgstr "相手のバージョンを使用"
 
 #: src/features/conversation/composer/Suggestion.tsx
 msgid "Use this reply"
@@ -17526,7 +17381,7 @@ msgstr "アドレスとウィジェットで使われます"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
-msgstr ""
+msgstr "ユーザー ID"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "User name"
@@ -17580,7 +17435,7 @@ msgstr "シングルサインオン用にドメイン {domain} を確認しま�
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Verified, mail can be sent from it."
-msgstr ""
+msgstr "確認済み。ここからメールを送信できます。"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
@@ -17590,7 +17445,7 @@ msgstr "Verify"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
-msgstr ""
+msgstr "信頼する前にすべてのリクエストを検証してください。webhook-signature ヘッダーは <0>Standard Webhooks</0> 仕様に従います。"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -17598,16 +17453,16 @@ msgstr "非常に大きなメールボックスですか?Google Takeout ファ�
 
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
-msgstr ""
+msgstr "{app} 経由"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
-msgstr ""
+msgstr "表示オプション"
 
 #: src/features/public/usePageMenu.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "公開ページを見る"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -17641,7 +17496,7 @@ msgstr "訪問者"
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Visitors a day"
-msgstr ""
+msgstr "1 日の訪問者数"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Visitors can chat without an identity token from your backend."
@@ -17650,7 +17505,7 @@ msgstr "訪問者は、バックエンドからの ID トークンなしでチ�
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
 msgid "Visitors of {0}, last 7 days"
-msgstr ""
+msgstr "{0} の訪問者(過去 7 日間)"
 
 #: src/features/overview/SetupSteps.tsx
 msgid "Visitors of your website or app, without cookies"
@@ -17663,21 +17518,21 @@ msgstr "訪問者はページで購読すると、インシデントやメンテ
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 msgid "Visitors today"
-msgstr ""
+msgstr "本日の訪問者"
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
-msgstr ""
+msgstr "訪問者(過去 7 日間)"
 
 #: src/features/product/ProductVisitors.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Visitors, last 7 days"
-msgstr ""
+msgstr "訪問者(過去 7 日間)"
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"
-msgstr ""
+msgstr "訪問"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Visits from this campaign"
@@ -17698,7 +17553,7 @@ msgstr "{when}にサーバーの運用者が保証しました。"
 
 #: src/features/overview/Sections.tsx
 msgid "waiting"
-msgstr ""
+msgstr "待機中"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -17714,7 +17569,7 @@ msgstr "待機中"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting by product"
-msgstr ""
+msgstr "製品別の待機数"
 
 #: src/features/migrations/CopyStep.tsx
 msgid "Waiting for {provider}'s limit; continues at {waiting}."
@@ -17722,19 +17577,15 @@ msgstr "{provider} の上限を待機中。{waiting} に再開します。"
 
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
-msgstr ""
-
-#: src/features/conversation/header/Facts.tsx
-#~ msgid "Waiting for {waited}"
-#~ msgstr "{waited} 待機中"
+msgstr "{spoken} 待機"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"
-msgstr ""
+msgstr "返信待ち"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
-msgstr ""
+msgstr "{waited} 返信待ち"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -17742,7 +17593,7 @@ msgstr "{since}から対応できるチームメイトを待っています"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Waiting for an owner or admin to approve it."
-msgstr ""
+msgstr "オーナーまたは管理者の承認待ちです。"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
@@ -17769,7 +17620,7 @@ msgstr "Google の確認コードを待機中…"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Waiting for sending hours · opens at {opens} {city} time ({relative})"
-msgstr ""
+msgstr "送信時間帯を待機中 · {city} 時間 {opens} に開始({relative})"
 
 #: src/features/settings/AddressState.tsx
 msgid "Waiting for the code"
@@ -17789,11 +17640,11 @@ msgstr "最初の結果を待っています"
 
 #: src/features/product/ProductParts.tsx
 msgid "Waiting for the first visit"
-msgstr ""
+msgstr "最初の訪問を待機中"
 
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Waiting for the member to enter the code sent to it."
-msgstr ""
+msgstr "メンバーが送信されたコードを入力するのを待っています。"
 
 #: src/features/migrations/parts.tsx
 msgid "Waiting for the provider's limit; continues at {time}."
@@ -17817,7 +17668,7 @@ msgstr "検証を待機中"
 
 #: src/features/overview/Todo.tsx
 msgid "Waiting for you"
-msgstr ""
+msgstr "あなたの対応待ち"
 
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/SummaryTop.tsx
@@ -17826,11 +17677,11 @@ msgstr "最も長く待機中"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"
-msgstr ""
+msgstr "最も長く待機中"
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Waiting: {pending}"
-msgstr ""
+msgstr "待機中: {pending}"
 
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
@@ -17851,7 +17702,7 @@ msgstr "ワンタイムコードをメールでお送りします。覚えるパ
 #. placeholder {0}: a.address
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to {0}. It is valid for 10 minutes."
-msgstr ""
+msgstr "{0} に 6 桁のコードをメールで送信しました。有効期限は 10 分です。"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "We send a sign-in link that is valid for 7 days."
@@ -17859,7 +17710,7 @@ msgstr "7日間有効なサインインリンクを送ります。"
 
 #: src/features/auth/SignInPage.tsx
 msgid "We sent a 6-digit code to {address}. It is valid for 10 minutes."
-msgstr ""
+msgstr "{address} に 6 桁のコードを送信しました。有効期限は 10 分です。"
 
 #: src/features/auth/CodeStep.tsx
 msgid "We sent a new code. Only the newest code works."
@@ -17876,7 +17727,7 @@ msgstr "Webhook エンドポイント"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Webhook secret for {name}"
-msgstr ""
+msgstr "{name} の Webhook シークレット"
 
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17931,7 +17782,7 @@ msgstr "内容"
 
 #: src/features/status/Components.tsx
 msgid "What can break?"
-msgstr ""
+msgstr "何が壊れる可能性がありますか?"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "What comes over"
@@ -17952,7 +17803,7 @@ msgstr "このお客様に伝えるべきことは何ですか？"
 
 #: src/features/status/TouchedComponents.tsx
 msgid "What does not work?"
-msgstr ""
+msgstr "何が動いていませんか?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "What each column holds"
@@ -18002,15 +17853,15 @@ msgstr "同意した内容"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "What this team handles."
-msgstr ""
+msgstr "このチームが担当する内容です。"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "What was imported stays. Nothing changed in {source}."
-msgstr ""
+msgstr "インポートした内容は残ります。{source} は変更されません。"
 
 #: src/features/status/IncidentForm.tsx
 msgid "What will happen?"
-msgstr ""
+msgstr "何が起こりますか?"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What your e-mailed replies end with, per inbox. Chat replies and notes carry none."
@@ -18027,7 +17878,7 @@ msgstr "{first} が再度書き込んだとき"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
-msgstr ""
+msgstr "会話があなたに割り当てられたとき、誰かがあなたにメンションしたとき、対応が必要なことがあるときに、ここに表示されます。"
 
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
@@ -18124,7 +17975,7 @@ msgstr "APIが値を保存する場所です。小文字、数字、アンダー
 
 #: src/features/product/ProductVisitors.tsx
 msgid "Where they come from"
-msgstr ""
+msgstr "流入元"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
@@ -18140,7 +17991,7 @@ msgstr "オフの間は、配信は行われません。"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "While your status is Away, only new messages in conversations assigned to you and new assignments notify you."
-msgstr ""
+msgstr "ステータスが「不在」の間は、自分に割り当てられた会話の新着メッセージと新しい割り当てのみ通知されます。"
 
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Who"
@@ -18198,7 +18049,7 @@ msgstr "{assigned} と"
 
 #: src/features/contact/ContactsPage.tsx
 msgid "With an open conversation"
-msgstr ""
+msgstr "オープンな会話あり"
 
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
@@ -18263,11 +18114,11 @@ msgstr "ワークスペース名"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
-msgstr ""
+msgstr "作成"
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
-msgstr ""
+msgstr "メモを書く"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a note for the team"
@@ -18279,15 +18130,15 @@ msgstr "公開返信を書きます。Markdown が使えます。"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}"
-msgstr ""
+msgstr "{first} への返信を書く"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}, it goes out as an e-mail"
-msgstr ""
+msgstr "{first} への返信を書く(メールとして送信されます)"
 
 #: src/features/conversation/composer/placeholder.ts
 msgid "Write a reply to {first}, it shows when they come back"
-msgstr ""
+msgstr "{first} への返信を書く(戻ってきたときに表示されます)"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
@@ -18299,11 +18150,11 @@ msgstr "一斉配信とメールデザインを作成"
 
 #: src/features/compose/NewMail.tsx
 msgid "Write in a chat or app instead"
-msgstr ""
+msgstr "代わりにチャットまたはアプリで書く"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
-msgstr ""
+msgstr "Markdown で書く…"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
@@ -18319,7 +18170,7 @@ msgstr "自動返信を書くか、オフにします。"
 
 #: src/features/public/errors.ts
 msgid "Write the entry in the main language before publishing."
-msgstr ""
+msgstr "公開する前に、メイン言語でエントリを書いてください。"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -18335,19 +18186,19 @@ msgstr "メールを書く…"
 
 #: src/features/inbox/DraftList.tsx
 msgid "Written by"
-msgstr ""
+msgstr "作成者"
 
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
-msgstr ""
+msgstr "が書き込みました"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "wrote from {from} on {day}"
-msgstr ""
+msgstr "{day} に {from} から書き込みました"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "wrote on {day}"
-msgstr ""
+msgstr "{day} に書き込みました"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/fields/value.ts
@@ -18395,11 +18246,11 @@ msgstr "まだワークスペースに所属していません"
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
-msgstr ""
+msgstr "メンションされたとき、または割り当てられたときにここで通知されます。"
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
-msgstr ""
+msgstr "あなたに割り当てられているため、ここへのすべての返信が通知されます。"
 
 #: src/features/auth/DeleteAccount.tsx
 msgid "You are the only owner of a workspace. Make someone else an owner there, or delete that workspace, before you delete your account."
@@ -18495,11 +18346,11 @@ msgstr "あなたが開始しました"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "You were mentioned"
-msgstr ""
+msgstr "メンションされました"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "You will no longer be able to sign in with them. This also signs you out on every other device."
-msgstr ""
+msgstr "それらではサインインできなくなります。他のすべてのデバイスからもサインアウトされます。"
 
 #: src/features/auth/EmailStep.tsx
 msgid "you@company.com"
@@ -18563,7 +18414,7 @@ msgstr "フォルダーとラベルは、それが保持する会話の Yuva ラ
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Your forward was answered"
-msgstr ""
+msgstr "転送に返信がありました"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Your identity provider"
@@ -18583,7 +18434,7 @@ msgstr "メールプロバイダーまたは自分の SMTP サーバー"
 
 #: src/features/compose/useSendMail.ts
 msgid "Your mail was not sent and is in Drafts. {reason}"
-msgstr ""
+msgstr "メールは送信されず、下書きに保存されています。{reason}"
 
 #: src/features/migrations/signInResults.ts
 msgid "Your Microsoft 365 organization lets only an admin consent to apps. Send your admin the link below; once they accept, sign in again."
@@ -18617,7 +18468,7 @@ msgstr "組織の管理者が Yuva を許可する必要があります"
 
 #: src/features/setup/kinds.ts
 msgid "Your own code writes the conversations through the API"
-msgstr ""
+msgstr "独自のコードが API 経由で会話を書き込みます"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Your own monitoring sends its state, including Alertmanager and Grafana alerts."
@@ -18641,7 +18492,7 @@ msgstr "あなたの製品。"
 
 #: src/app/MemberItems.tsx
 msgid "Your profile"
-msgstr ""
+msgstr "プロフィール"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Your replies by e-mail end with"
@@ -18658,7 +18509,7 @@ msgstr "このワークスペースでのあなたのロールでは、このア
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Your scheduled message to {contact} was not sent"
-msgstr ""
+msgstr "{contact} さんへの予約メッセージは送信されませんでした"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Your service provider details"
@@ -18674,7 +18525,7 @@ msgstr "Your signature"
 
 #: src/app/MemberItems.tsx
 msgid "Your status"
-msgstr ""
+msgstr "あなたのステータス"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Your team"
@@ -18682,7 +18533,7 @@ msgstr "あなたのチーム"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
-msgstr ""
+msgstr "チームが下書きを確認します。メンバーが公開するまで、顧客には何も表示されません。"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
@@ -18732,7 +18583,7 @@ msgstr "Yuvaはキーを削除しましたが、Freshdesk側でリセットす�
 
 #: src/features/migrations/Access.tsx
 msgid "Yuva deleted its token {deleted} and can no longer read {provider}."
-msgstr ""
+msgstr "Yuva は {deleted} にトークンを削除しました。{provider} を読み取れなくなります。"
 
 #: src/features/migrations/Access.tsx
 msgid "Yuva deleted its token and can no longer read {provider}."
@@ -18846,7 +18697,7 @@ msgstr "Yuva は何も保存しませんでした。もう一度サインイン�
 
 #: src/features/public/OwnDomain.tsx
 msgid "Yuva then shows two DNS records to add, and the page answers once it has seen them."
-msgstr ""
+msgstr "Yuva が追加する DNS レコードを 2 つ表示し、確認できるとページが応答します。"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Yuva turned this endpoint off on {disabledAt}."

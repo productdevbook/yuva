@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} ପୋଷ୍ଟ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "ୱେବ୍ ଚାଟ୍ ଚ୍ୟାନେଲ୍ ଯୋଗ କରନ�
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "ଧାରଣା ଯୋଡ଼ନ୍ତୁ"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "ସମସ୍ତ ପର୍ଯ୍ୟାୟ"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "ଅନୁମୋଦନ କରନ୍ତୁ"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "ବୋର୍ଡ୍ ତିଆରି ହେଲା"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "ଚାଟ୍ ଚ୍ୟାନେଲ୍"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "ଏକ ଇସ୍ୟୁ ତିଆରି କରନ୍ତୁ"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "ବୋର୍ଡ ତିଆରି କରନ୍ତୁ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "ଗ୍ରାହକ ଏହାକୁ ସାର୍ବଜନୀନ ବୋର୍ଡ୍‌ରେ ପଢ଼ି ଭୋଟ୍ ଦିଅନ୍ତି।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "ଲୁଚାନ୍ତୁ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "ଧାରଣା ଯୋଡ଼ାଗଲା"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "ଧାରଣା, ଭୋଟ୍ ଓ ପର୍ଯ୍ୟାୟ, ପ୍ରତ୍ୟେକ ଧାରଣା ପଛର ମତାମତ ସହିତ। ଏପର୍ଯ୍ୟନ୍ତ କିଛି ସାର୍ବଜନୀନ ନୁହେଁ।"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ଇସ୍ୟୁ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "ଏକ ଇସ୍ୟୁ ଲିଙ୍କ୍ କରନ୍ତୁ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "“{title}” କୁ ନିଅନ୍ତୁ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} ସ୍ଥାନାନ୍ତର କରନ୍ତୁ"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "ଧାରଣାକୁ ଏକ ପର୍ଯ୍ୟାୟକୁ ନିଅନ୍ତୁ"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "ଧାରଣାକୁ ପରବର୍ତ୍ତୀ ପର୍ଯ୍ୟାୟକୁ ନିଅନ୍ତୁ"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "ଧାରଣାକୁ ପୂର୍ବ ପର୍ଯ୍ୟାୟକୁ ନିଅନ୍ତୁ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "ଏଠାକୁ ନିଅନ୍ତୁ"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "କୌଣସି ଧାରଣା ମେଳ ଖାଉନାହିଁ।"
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଧାରଣା ନାହିଁ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "ବନ୍ଦ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ଐଚ୍ଛିକ। ଧାରଣା ଉପରେ ଆପଣଙ୍କ ସାର୍ବଜନୀନ ଉତ୍ତର ଭାବେ ପୋଷ୍ଟ ହୁଏ। Markdown କାମ କରେ।"
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "ଉତ୍ପାଦ"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "ଲେଖକଙ୍କୁ ଥରେ ଅନୁମୋଦନ କଲା ପରେ ପ୍ରକାଶିତ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "ତୁରନ୍ତ ପ୍ରକାଶିତ"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "ରୋଡମ୍ୟାପ୍"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "ରୋଡମ୍ୟାପ୍ ସେଟିଂସ୍"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "ସେଟିଂସ୍"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "ଆପଣ କ'ଣ ଯୋଜନା କରୁଛନ୍ତି ଦେଖାନ୍ତୁ, ଗ୍ରାହକଙ୍କୁ ଭୋଟ୍ ଦେବାକୁ ଦିଅନ୍ତୁ, ଓ ଏହା ଆସିଲେ ଜଣାନ୍ତୁ।"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "ପର୍ଯ୍ୟାୟର ଇତିହାସ"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "ପାଠକଙ୍କ ଦ୍ୱାରା ପ୍ରସ୍ତାବିତ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "ପାଠକଙ୍କ ପରାମର୍ଶ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "ଏହାକୁ ଅନୁସରଣ କରୁଥିବା ଲୋକଙ୍କୁ ଜଣାନ୍ତୁ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "ଲିଙ୍କ ହୋଇଥିବା ମତାମତର ଅଗ୍ରଗ
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "ସାର୍ବଜନୀନ ବୋର୍ଡ୍ ଉତ୍ପାଦର ୱେବ୍ ଚାଟ୍ ଏମ୍ବେଡ୍ କରେ, ଏବଂ ଏଥିରେ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "ଶୀର୍ଷକ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key} ଅନଲିଙ୍କ୍ କରନ୍ତୁ"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "ସାର୍ବଜନୀନ ବୋର୍ଡ୍‌ରେ ଦେଖନ୍ତୁ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "ଭୋଟ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "ଭୋଟ୍ ଓ ଉତ୍ତର ଉଭୟ ପ୍ରକାରେ କାମ କରେ। ସ୍ପାମ୍ ଚିହ୍ନିତ ଲେଖକ ସର୍ବଦା ଅପେକ୍ଷା କରନ୍ତି।"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "ଆପଣ ଯାହା ତିଆରି କରିପାରନ୍ତି ଲେଖନ୍ତୁ। ଗ୍ରାହକ ଭୋଟ୍ ଦିଅନ୍ତି, ଓ ଏହା ଆସିଲେ ଆପଣ ଜଣାନ୍ତି।"

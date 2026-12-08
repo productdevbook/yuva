@@ -9,15 +9,15 @@ msgstr ""
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "ప్రచురించడానికి అనుమతి ఉన్న సభ్యుడు ప్రచురించిన పోస్ట్ లేబుల్‌లను మారుస్తారు."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "పబ్లిక్ పేజీ, ఫీడ్ మరియు విడ్జెట్ కొత్తదేమిటో కస్టమర్లకు తెలియజేస్తాయి. ఇంకా ఏదీ పబ్లిక్ కాదు."
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "అన్నీ"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -37,11 +37,11 @@ msgstr "సమయం మార్చండి"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "చేంజ్‌లాగ్ సృష్టించబడింది"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "చేంజ్‌లాగ్ తొలగించబడింది"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +49,7 @@ msgstr "చిత్రాన్ని ఎంచుకోండి"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ఫిల్టర్‌లను క్లియర్ చేయండి"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +62,11 @@ msgstr "బ్రాడ్‌కాస్ట్ డ్రాఫ్ట్‌న�
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "పోస్ట్‌ను సృష్టించండి"
 
 #: src/features/changelog/Entries.tsx
 msgid "Date"
-msgstr ""
+msgstr "తేదీ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +78,7 @@ msgstr "చేంజ్‌లాగ్‌ను తొలగించండి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "పోస్ట్‌ను తొలగించండి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +86,11 @@ msgstr "{name} అనువాదాన్ని తొలగించాలా?
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "ఎంచుకున్న పోస్ట్‌లను ({n}) తొలగించాలా?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "ఈ పోస్ట్‌ను తొలగించాలా?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,11 +102,11 @@ msgstr "అనువాదాన్ని తొలగించు"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "తొలగించబడింది"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "దాని పోస్ట్‌లు మరియు అనువాదాలను తొలగిస్తుంది. పబ్లిక్ చిరునామా, ఫీడ్ మరియు విడ్జెట్ భాగం ఆగిపోతాయి."
 
 #: src/features/changelog/text.tsx
 msgid "Draft"
@@ -131,7 +131,7 @@ msgstr "సరిచేశాం"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at}న దానంతట అదే పబ్లిక్ అవుతుంది."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,7 +139,7 @@ msgstr "మెరుగుపరిచాం"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "ఇది పబ్లిక్ పేజీ, ఫీడ్ మరియు విడ్జెట్ నుండి కనుమరుగవుతుంది. డ్రాఫ్ట్‌లు అలాగే ఉంటాయి."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
@@ -183,7 +183,7 @@ msgstr "సబ్‌స్క్రైబర్‌లకు పంపబడి�
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "డ్రాఫ్ట్ బ్రాడ్‌కాస్ట్‌ను తయారు చేసి తెరుస్తుంది. మీరు సమీక్షించే వరకు ఏదీ పంపబడదు."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,11 +196,11 @@ msgstr "కొత్త పోస్ట్"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "సరిపోయే పోస్ట్ లేదు."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "ఇంకా ఎవరికీ చెప్పలేదు"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
@@ -209,23 +209,23 @@ msgstr "చిత్రం"
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Post"
-msgstr ""
+msgstr "పోస్ట్"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "పోస్ట్ తొలగించబడింది"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "పోస్ట్ ప్రివ్యూ"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "ఉత్పత్తి"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "పబ్లిక్ పేజీలు"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -234,7 +234,7 @@ msgstr "ప్రచురించండి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "మార్పులను ప్రచురించండి"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
@@ -266,11 +266,11 @@ msgstr "మళ్లీ షెడ్యూల్ చేయి"
 
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "షెడ్యూల్ విఫలమైంది"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "ఈ పోస్ట్‌ను షెడ్యూల్ చేయండి"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -280,11 +280,11 @@ msgstr "షెడ్యూల్ చేయబడింది"
 
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "పోస్ట్‌లను వెతకండి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "పేజీలో చూడండి"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -296,11 +296,11 @@ msgstr "సెట్టింగ్‌లు"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "శీర్షికతో ప్రారంభించండి. వచనాన్ని తర్వాత రాస్తారు."
 
 #: src/features/changelog/Entries.tsx
 msgid "Status"
-msgstr ""
+msgstr "స్థితి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +312,11 @@ msgstr "సభ్యులు: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "సబ్‌స్క్రైబర్లు"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "కొత్తదేమిటో కస్టమర్లకు చెప్పండి, పబ్లిక్ పేజీలో, విడ్జెట్‌లో మరియు మెయిల్ ద్వారా."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +332,15 @@ msgstr "దీన్ని షెడ్యూల్ చేసిన సభ్య
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "ఈ చేంజ్‌లాగ్ ఇకపై లేదు."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "ఈ పోస్ట్ షెడ్యూల్ చేయబడింది. ప్రచురించడానికి అనుమతి ఉన్న సభ్యుడు దాన్ని చేస్తారు."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "ఈ ఉత్పత్తికి ఇంకా మెయిలింగ్ లిస్ట్ లేదు. క్యాంపెయిన్‌ల కింద ఒకటి సృష్టించండి."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -356,7 +356,7 @@ msgstr "ప్రచురణను వెనక్కి తీసుకోం�
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "ఈ పోస్ట్ ప్రచురణను ఆపాలా?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
@@ -375,16 +375,16 @@ msgstr "అప్‌డేట్‌లు"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "అప్‌డేట్‌ల సెట్టింగ్‌లు"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "పబ్లిక్ పేజీని చూడండి"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "కొత్తదేమిటి?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "ఏమి మారిందో రాయండి. కస్టమర్లు పేజీలో, విడ్జెట్‌లో మరియు యాప్‌లలో చూస్తారు."

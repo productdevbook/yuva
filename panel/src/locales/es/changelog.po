@@ -9,15 +9,15 @@ msgstr ""
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "Un miembro con permiso para publicar cambia las etiquetas de una publicación ya publicada."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "Una página pública, un feed y el widget cuentan a los clientes las novedades. Aún no hay nada público."
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "Todas"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -37,11 +37,11 @@ msgstr "Cambiar la hora"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "Registro de cambios creado"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "Registro de cambios eliminado"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +49,7 @@ msgstr "Elegir una imagen"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Quitar los filtros"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +62,11 @@ msgstr "Crear borrador de envío"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "Crear publicación"
 
 #: src/features/changelog/Entries.tsx
 msgid "Date"
-msgstr ""
+msgstr "Fecha"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +78,7 @@ msgstr "Eliminar registro de cambios"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "Eliminar publicación"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +86,11 @@ msgstr "¿Eliminar la traducción {name}?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "¿Eliminar las publicaciones seleccionadas ({n})?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "¿Eliminar esta publicación?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,11 +102,11 @@ msgstr "Eliminar traducción"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Eliminado"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "Elimina sus publicaciones y traducciones. La dirección pública, el feed y la parte del widget dejan de funcionar."
 
 #: src/features/changelog/text.tsx
 msgid "Draft"
@@ -131,7 +131,7 @@ msgstr "Corregido"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "Se hará pública sola el {at}."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,7 +139,7 @@ msgstr "Mejorado"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "Desaparece de la página pública, del feed y del widget. Los borradores se conservan."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
@@ -183,7 +183,7 @@ msgstr "Enviado a los suscriptores"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "Crea un envío en borrador y lo abre. No se envía nada hasta que lo revises."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,11 +196,11 @@ msgstr "Nueva entrada"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "Ninguna publicación coincide."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "Aún no se ha avisado a nadie"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
@@ -209,23 +209,23 @@ msgstr "Imagen"
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Post"
-msgstr ""
+msgstr "Publicación"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "Publicación eliminada"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "Vista previa de la publicación"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "Producto"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Páginas públicas"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -234,7 +234,7 @@ msgstr "Publicar"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "Publicar cambios"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
@@ -266,11 +266,11 @@ msgstr "Programar de nuevo"
 
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "Error al programar"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "Programar esta publicación"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -280,11 +280,11 @@ msgstr "Programado"
 
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "Buscar publicaciones"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "Verla en la página"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -296,11 +296,11 @@ msgstr "Ajustes"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "Empieza por un título. El texto lo escribes después."
 
 #: src/features/changelog/Entries.tsx
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +312,11 @@ msgstr "Suscritos: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "Suscriptores"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "Cuenta a tus clientes las novedades, en una página pública, en el widget y por correo."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +332,15 @@ msgstr "Puede que el miembro que la programó ya no pueda publicar."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "Este registro de cambios ya no existe."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "Esta publicación está programada. La publica un miembro con permiso para ello."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "Este producto aún no tiene lista de correo. Crea una en Campañas."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -356,7 +356,7 @@ msgstr "Despublicar"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "¿Despublicar esta publicación?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
@@ -375,16 +375,16 @@ msgstr "Actualizaciones"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "Ajustes de novedades"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "Ver la página pública"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "¿Qué hay de nuevo?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "Escribe qué ha cambiado. Los clientes lo ven en la página, en el widget y en las apps."

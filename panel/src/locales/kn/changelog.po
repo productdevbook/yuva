@@ -9,15 +9,15 @@ msgstr ""
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "ಪ್ರಕಟಿಸಲು ಅನುಮತಿ ಇರುವ ಸದಸ್ಯರು ಪ್ರಕಟಿತ ಪೋಸ್ಟ್‌ನ ಲೇಬಲ್‌ಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತಾರೆ."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟ, ಫೀಡ್ ಮತ್ತು ವಿಜೆಟ್ ಹೊಸದೇನೆಂದು ಗ್ರಾಹಕರಿಗೆ ತಿಳಿಸುತ್ತವೆ. ಇನ್ನೂ ಏನೂ ಸಾರ್ವಜನಿಕವಾಗಿಲ್ಲ."
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "ಎಲ್ಲಾ"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -37,11 +37,11 @@ msgstr "ಸಮಯ ಬದಲಾಯಿಸಿ"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "ಚೇಂಜ್‌ಲಾಗ್ ರಚಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "ಚೇಂಜ್‌ಲಾಗ್ ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +49,7 @@ msgstr "ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +62,11 @@ msgstr "ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ನ ಡ್ರಾಫ್ಟ್ �
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್ ರಚಿಸಿ"
 
 #: src/features/changelog/Entries.tsx
 msgid "Date"
-msgstr ""
+msgstr "ದಿನಾಂಕ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +78,7 @@ msgstr "ಚೇಂಜ್‌ಲಾಗ್ ಅಳಿಸಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್ ಅಳಿಸಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +86,11 @@ msgstr "{name} ಅನುವಾದ ಅಳಿಸಬೇಕೇ?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "ಆಯ್ಕೆಮಾಡಿದ ಪೋಸ್ಟ್‌ಗಳನ್ನು ({n}) ಅಳಿಸಬೇಕೇ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "ಈ ಪೋಸ್ಟ್ ಅಳಿಸಬೇಕೇ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,11 +102,11 @@ msgstr "ಅನುವಾದ ಅಳಿಸಿ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "ಇದರ ಪೋಸ್ಟ್‌ಗಳು ಮತ್ತು ಅನುವಾದಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಸಾರ್ವಜನಿಕ ವಿಳಾಸ, ಫೀಡ್ ಮತ್ತು ವಿಜೆಟ್ ಭಾಗ ನಿಲ್ಲುತ್ತವೆ."
 
 #: src/features/changelog/text.tsx
 msgid "Draft"
@@ -131,7 +131,7 @@ msgstr "ಸರಿಪಡಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at} ರಂದು ತಾನಾಗಿ ಸಾರ್ವಜನಿಕವಾಗುತ್ತದೆ."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,7 +139,7 @@ msgstr "ಸುಧಾರಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "ಇದು ಸಾರ್ವಜನಿಕ ಪುಟ, ಫೀಡ್ ಮತ್ತು ವಿಜೆಟ್‌ನಿಂದ ಮಾಯವಾಗುತ್ತದೆ. ಡ್ರಾಫ್ಟ್‌ಗಳು ಉಳಿಯುತ್ತವೆ."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
@@ -183,7 +183,7 @@ msgstr "ಚಂದಾದಾರರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "ಡ್ರಾಫ್ಟ್ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ರಚಿಸಿ ತೆರೆಯುತ್ತದೆ. ನೀವು ಪರಿಶೀಲಿಸುವವರೆಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,11 +196,11 @@ msgstr "ಹೊಸ ಪೋಸ್ಟ್"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "ಯಾವ ಪೋಸ್ಟ್ ಹೊಂದುತ್ತಿಲ್ಲ."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ಏನನ್ನೂ ತಿಳಿಸಿಲ್ಲ"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
@@ -209,23 +209,23 @@ msgstr "ಚಿತ್ರ"
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Post"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್‌ನ ಪೂರ್ವವೀಕ್ಷಣೆ"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "ಉತ್ಪನ್ನ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -234,7 +234,7 @@ msgstr "ಪ್ರಕಟಿಸಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಪ್ರಕಟಿಸಿ"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
@@ -266,11 +266,11 @@ msgstr "ಮತ್ತೆ ನಿಗದಿಪಡಿಸಿ"
 
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "ನಿಗದಿ ವಿಫಲವಾಗಿದೆ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "ಈ ಪೋಸ್ಟ್ ಅನ್ನು ನಿಗದಿಪಡಿಸಿ"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -280,11 +280,11 @@ msgstr "ಶೆಡ್ಯೂಲ್ ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "ಪೋಸ್ಟ್‌ಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "ಪುಟದಲ್ಲಿ ನೋಡಿ"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -296,11 +296,11 @@ msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ಶೀರ್ಷಿಕೆಯಿಂದ ಆರಂಭಿಸಿ. ಪಠ್ಯವನ್ನು ಮುಂದೆ ಬರೆಯುತ್ತೀರಿ."
 
 #: src/features/changelog/Entries.tsx
 msgid "Status"
-msgstr ""
+msgstr "ಸ್ಥಿತಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +312,11 @@ msgstr "ಚಂದಾದಾರರು: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "ಚಂದಾದಾರರು"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "ಹೊಸದೇನೆಂದು ಗ್ರಾಹಕರಿಗೆ ತಿಳಿಸಿ, ಸಾರ್ವಜನಿಕ ಪುಟ, ವಿಜೆಟ್ ಮತ್ತು ಮೇಲ್ ಮೂಲಕ."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +332,15 @@ msgstr "ಇದನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಸದಸ್
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "ಈ ಚೇಂಜ್‌ಲಾಗ್ ಇನ್ನು ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+msgstr "ಈ ಪೋಸ್ಟ್ ಅನ್ನು ನಿಗದಿಪಡಿಸಲಾಗಿದೆ. ಪ್ರಕಟಿಸಲು ಅನುಮತಿ ಇರುವ ಸದಸ್ಯರು ಅದನ್ನು ಮಾಡುತ್ತಾರೆ."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "ಈ ಉತ್ಪನ್ನಕ್ಕೆ ಇನ್ನೂ ಮೇಲಿಂಗ್ ಪಟ್ಟಿ ಇಲ್ಲ. ಅಭಿಯಾನಗಳ ಅಡಿಯಲ್ಲಿ ಒಂದನ್ನು ರಚಿಸಿ."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -356,7 +356,7 @@ msgstr "ಪ್ರಕಟಣೆ ಹಿಂತೆಗೆದುಕೊಳ್ಳಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "ಈ ಪೋಸ್ಟ್‌ನ ಪ್ರಕಟಣೆಯನ್ನು ಹಿಂಪಡೆಯಬೇಕೇ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
@@ -375,16 +375,16 @@ msgstr "ನವೀಕರಣಗಳು"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "ನವೀಕರಣಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟ ವೀಕ್ಷಿಸಿ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "ಹೊಸದೇನು?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "ಏನು ಬದಲಾಯಿತು ಎಂದು ಬರೆಯಿರಿ. ಗ್ರಾಹಕರು ಅದನ್ನು ಪುಟ, ವಿಜೆಟ್ ಮತ್ತು ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ನೋಡುತ್ತಾರೆ."

@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} ಲಿಂಕ್ ಮಾಡಿದ ಪ್ರತಿಕ್ರಿಯೆ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} ಪೋಸ್ಟ್‌ಗಳು ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿವೆ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "ವೆಬ್ ಚಾಟ್ ಚಾನೆಲ್ ಸೇರಿಸಿ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "ಐಡಿಯಾ ಸೇರಿಸಿ"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "ಎಲ್ಲಾ ಹಂತಗಳು"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "ಅನುಮೋದಿಸಿ"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "ಬೋರ್ಡ್ ರಚಿಸಲಾಗಿದೆ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "ಚಾಟ್ ಚಾನೆಲ್"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "ಇಶ್ಯೂ ರಚಿಸಿ"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "ಬೋರ್ಡ್ ರಚಿಸಿ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "ಗ್ರಾಹಕರು ಇದನ್ನು ಸಾರ್ವಜನಿಕ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಓದಿ ಮತ ಹಾಕುತ್ತಾರೆ."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "ಮರೆಮಾಡಿ"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "ಐಡಿಯಾ ಸೇರಿಸಲಾಗಿದೆ"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "ಐಡಿಯಾಗಳು, ಮತಗಳು ಮತ್ತು ಹಂತಗಳು, ಪ್ರತಿ ಐಡಿಯಾದ ಹಿಂದಿನ ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ. ಇನ್ನೂ ಏನೂ ಸಾರ್ವಜನಿಕವಾಗಿಲ್ಲ."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ಇಶ್ಯೂಗಳು"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "ಇಶ್ಯೂ ಲಿಂಕ್ ಮಾಡಿ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "“{title}” ಸರಿಸಿ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} ಸರಿಸಿ"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "ಐಡಿಯಾವನ್ನು ಒಂದು ಹಂತಕ್ಕೆ ಸರಿಸಿ"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "ಐಡಿಯಾವನ್ನು ಮುಂದಿನ ಹಂತಕ್ಕೆ ಸರಿಸಿ"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "ಐಡಿಯಾವನ್ನು ಹಿಂದಿನ ಹಂತಕ್ಕೆ ಸರಿಸಿ"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "ಇಲ್ಲಿಗೆ ಸರಿಸಿ"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "ಯಾವುದೇ ಐಡಿಯಾ ಹೊಂದಿಕೆಯಾಗುತ�
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "ಇನ್ನೂ ಐಡಿಯಾಗಳಿಲ್ಲ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "ಆಫ್"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ಐಚ್ಛಿಕ. ಐಡಿಯಾದ ಮೇಲೆ ನಿಮ್ಮ ಸಾರ್ವಜನಿಕ ಉತ್ತರವಾಗಿ ಪೋಸ್ಟ್ ಆಗುತ್ತದೆ. Markdown ಕೆಲಸ ಮಾಡುತ್ತದೆ."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "ಉತ್ಪನ್ನ"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "ನೀವು ಲೇಖಕರನ್ನು ಒಮ್ಮೆ ಅನುಮೋದಿಸಿದ ನಂತರ ಪ್ರಕಟವಾಗುತ್ತದೆ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "ತಕ್ಷಣ ಪ್ರಕಟವಾಗುತ್ತದೆ"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "ರೋಡ್‌ಮ್ಯಾಪ್"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "ರೋಡ್‌ಮ್ಯಾಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "ನೀವು ಯೋಜಿಸಿರುವುದನ್ನು ತೋರಿಸಿ, ಗ್ರಾಹಕರು ಮತ ಹಾಕಲಿ, ಅದು ಬಿಡುಗಡೆಯಾದಾಗ ಅವರಿಗೆ ತಿಳಿಸಿ."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "ಹಂತಗಳ ಇತಿಹಾಸ"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "ಓದುಗರು ಸೂಚಿಸಿದ್ದು"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "ಓದುಗರ ಸಲಹೆಗಳು"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "ಅದನ್ನು ಅನುಸರಿಸುವವರಿಗೆ ತಿಳಿಸಿ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "ಲಿಂಕ್ ಆದ ಪ್ರತಿಕ್ರಿಯೆಗಳ ಪ್ರ
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಬೋರ್ಡ್ ಉತ್ಪನ್ನದ ವೆಬ್ ಚಾಟ್ ಅನ್ನು ಎಂಬೆಡ್ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಅದಕ್ಕೆ ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "ಶೀರ್ಷಿಕೆ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key} ಅನ್‌ಲಿಂಕ್ ಮಾಡಿ"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಬೋರ್ಡ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "ಮತಗಳು"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "ಮತಗಳು ಮತ್ತು ಉತ್ತರಗಳು ಎರಡೂ ರೀತಿಯಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಸ್ಪ್ಯಾಮ್ ಎಂದು ಗುರುತಿಸಿದ ಲೇಖಕರು ಯಾವಾಗಲೂ ಕಾಯುತ್ತಾರೆ."
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "ನೀವು ನಿರ್ಮಿಸಬಹುದಾದದ್ದನ್ನು ಬರೆಯಿರಿ. ಗ್ರಾಹಕರು ಮತ ಹಾಕುತ್ತಾರೆ, ಅದು ಬಿಡುಗಡೆಯಾದಾಗ ನೀವು ಅವರಿಗೆ ತಿಳಿಸುತ್ತೀರಿ."

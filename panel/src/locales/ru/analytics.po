@@ -18,7 +18,7 @@ msgstr "{0, plural, one {# строка} few {# строки} many {# строк
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "Согласились: {agreed}, за все визиты и дни"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -58,7 +58,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "Ушли: {lost} ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +106,7 @@ msgstr "Платежей: {n}, в среднем {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "Посетителей за последние 30 минут: {n}"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +114,7 @@ msgstr "{name} не входит в платформы этого ресурса
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} посетителей"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +198,7 @@ msgstr "Сайт прислал вчера 10 или более визитов, 
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Отслеживаемое свойство также хранится в дневных итогах, поэтому его разбивка остаётся после удаления подробных записей."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +214,11 @@ msgstr "Просмотры экранов посетителя без перер
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Год назад"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Действия для {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +284,7 @@ msgstr "Оповещения и отчёты"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,7 +292,7 @@ msgstr "Все события"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Все воронки"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "All goals"
@@ -381,11 +381,11 @@ msgstr "Вызовите один раз в браузере. При серве�
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Изменить фильтры"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Изменить эту заметку"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +429,7 @@ msgstr "Коллекция"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Сравнить с"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -577,7 +577,7 @@ msgstr "День"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "День {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +617,7 @@ msgstr "Удалить {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Удалить сегмент"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -911,7 +911,7 @@ msgstr "Файлы создаются в фоне и удаляются чере
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Фильтр"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1010,7 +1010,7 @@ msgstr "Цели"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "С удалённым адресом"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1059,7 +1059,7 @@ msgstr "Входящие"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Включая сегодняшний день на данный момент; дни, с которыми идёт сравнение, полные"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1228,7 +1228,7 @@ msgstr "Мобильный"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Месяц {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1416,7 +1416,7 @@ msgstr "Уведомлять меня"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "из посетителей, дошедших до первого шага, дошли и до последнего, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1488,7 +1488,7 @@ msgstr "Только с параметром"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Откройте страницу своего сайта с установленным сниппетом. Браузеры с Do Not Track или Global Privacy Control ничего не отправляют, поэтому для проверки используйте другой."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
@@ -1520,7 +1520,7 @@ msgstr "Другое"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Другие дни…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1668,7 +1668,7 @@ msgstr "в неделю"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Предыдущий период"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1755,7 +1755,7 @@ msgstr "Поместите эти ссылки на страницу о конф
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Вопросы"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1793,7 @@ msgstr "В реальном времени"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Пересчитывается каждый час, последний раз в {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1847,7 +1847,7 @@ msgstr "Отчёт"
 #: src/features/analytics/PropertiesPage.tsx
 #: src/features/analytics/PropertyPage.tsx
 msgid "Reports"
-msgstr ""
+msgstr "Отчёты"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +1955,7 @@ msgstr "Прокрутки"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Сегмент: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2123,7 +2123,7 @@ msgstr "Файл был бы больше 1 ГиБ. Экспортируйте �
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Файлы исчезнут для всех."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
@@ -2203,7 +2203,7 @@ msgstr "Их показатели тоже удаляются. Это нельз
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Тема и язык"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2513,7 +2513,7 @@ msgstr "Сайт или приложение"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Неделя {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Weekly"
@@ -2529,7 +2529,7 @@ msgstr "Что изменилось"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Что учитывается"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."

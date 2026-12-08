@@ -18,7 +18,7 @@ msgstr "{0, plural, one {# అడ్డు వరుస} other {# అడ్డ�
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} మంది సమ్మతించారు, సందర్శనలు మరియు రోజులు కలిపి"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -58,7 +58,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} వెళ్లిపోయారు ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +106,7 @@ msgstr "{n} చెల్లింపులు, సగటున {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "గత 30 నిమిషాల్లో {n} సందర్శకులు"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +114,7 @@ msgstr "{name} ఈ ప్రాపర్టీ ప్లాట్‌ఫామ్
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "సందర్శకులలో {part}"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +198,7 @@ msgstr "ఒక సైట్ నిన్న 10 లేదా అంతకంట�
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "ట్రాక్ చేసిన ప్రాప్ రోజువారీ మొత్తాలలో కూడా ఉంచబడుతుంది, కాబట్టి వివరణాత్మక రికార్డులు పోయిన తర్వాత కూడా దాని విభజన ఉంటుంది."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +214,11 @@ msgstr "ఒక రోజులో, 30 నిమిషాల అంతరం ల�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "ఒక సంవత్సరం క్రితం"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "{name} కోసం చర్యలు"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +284,7 @@ msgstr "అలర్ట్‌లు మరియు నివేదిక"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "అన్నీ"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,7 +292,7 @@ msgstr "అన్ని ఈవెంట్‌లు"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "అన్ని ఫన్నెల్‌లు"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "All goals"
@@ -381,11 +381,11 @@ msgstr "బ్రౌజర్‌లో ఒకసారి పిలవండి.
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "ఫిల్టర్‌లను మార్చండి"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "ఈ నోట్‌ను మార్చండి"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +429,7 @@ msgstr "సేకరణ"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "దీనితో పోల్చండి"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -577,7 +577,7 @@ msgstr "రోజు"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "రోజు {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +617,7 @@ msgstr "{name} ను తొలగించాలా?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "సెగ్మెంట్‌ను తొలగించండి"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -911,7 +911,7 @@ msgstr "ఫైల్‌లు నేపథ్యంలో తయారవుత�
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "ఫిల్టర్"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1010,7 +1010,7 @@ msgstr "లక్ష్యాలు"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "చిరునామా తొలగించబడినవారు"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1059,7 +1059,7 @@ msgstr "ఇన్‌బాక్స్"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "ఇప్పటివరకు ఈ రోజును కలుపుకొని; పోల్చే రోజులు పూర్తి రోజులు"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1228,7 +1228,7 @@ msgstr "మొబైల్"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "నెల {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1416,7 +1416,7 @@ msgstr "నాకు తెలియజేయండి"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "మొదటి దశకు చేరిన సందర్శకులలో చివరి దశకు కూడా చేరినవారు, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1488,7 +1488,7 @@ msgstr "ప్రాప్‌తో మాత్రమే"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "స్నిప్పెట్‌తో మీ సైట్‌లోని ఒక పేజీని తెరవండి. Do Not Track లేదా Global Privacy Control ఉన్న బ్రౌజర్‌లు ఏమీ పంపవు, కాబట్టి పరీక్షించడానికి మరొకదాన్ని ఉపయోగించండి."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
@@ -1520,7 +1520,7 @@ msgstr "ఇతర"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "ఇతర రోజులు…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1668,7 +1668,7 @@ msgstr "వారానికి"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "ముందటి కాలం"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1755,7 +1755,7 @@ msgstr "ఈ లింక్‌లను మీ గోప్యతా పేజ�
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "ప్రశ్నలు"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1793,7 @@ msgstr "రియల్‌టైమ్"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "ప్రతి గంటకు మళ్లీ నిర్మించబడుతుంది, చివరిగా {built}కు."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1847,7 +1847,7 @@ msgstr "నివేదిక"
 #: src/features/analytics/PropertiesPage.tsx
 #: src/features/analytics/PropertyPage.tsx
 msgid "Reports"
-msgstr ""
+msgstr "నివేదికలు"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +1955,7 @@ msgstr "స్క్రోల్‌లు"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "సెగ్మెంట్: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2123,7 +2123,7 @@ msgstr "ఫైల్ 1 GiB కంటే పెద్దదిగా ఉంటు
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "ఫైల్‌లు అందరికీ పోయాయి."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
@@ -2203,7 +2203,7 @@ msgstr "వాటి సంఖ్యలు కూడా తొలగించబ
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "థీమ్ మరియు భాష"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2513,7 +2513,7 @@ msgstr "వెబ్‌సైట్ లేదా యాప్"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "వారం {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Weekly"
@@ -2529,7 +2529,7 @@ msgstr "ఏమి మారింది"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "ఏది లెక్కించబడుతుంది"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."

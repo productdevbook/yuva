@@ -62,7 +62,7 @@ msgstr "ತಂಡದ ಮಾಜಿ ಸದಸ್ಯ"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "ಲೇಖನಗಳ ಗುಂಪು. ಆರಂಭಿಸಲು ಒಂದು ಹೆಸರು ಸಾಕು."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,20 +74,20 @@ msgstr "ಉಪ-ಸಂಗ್ರಹ ಸೇರಿಸಿ"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಭಾಷೆಗಳನ್ನು ಸೇರಿಸಿ, ನಂತರ ಮತ್ತೆ ಆಮದು ಮಾಡಿ."
 
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "ಎಲ್ಲಾ"
 
 #: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "ಎಲ್ಲಾ ಲೇಖನಗಳು"
 
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "ವಿಳಾಸ, ಲಿಂಕ್ ಅಥವಾ ಸಂಖ್ಯೆ"
 
 #: src/features/help/Revisions.tsx
 msgid "An API key"
@@ -130,11 +130,11 @@ msgstr "ಸಹಾಯ ಮಾಡದ ಲೇಖನಗಳು"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಗ್ರಾಹಕರು ನಿಮಗೆ ಬರೆಯುವ ಮೊದಲು ಓದುವ ಲೇಖನಗಳು."
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "ನಿಮ್ಮ ಗ್ರಾಹಕರು ನಿಮಗೆ ಬರೆಯುವ ಮೊದಲು ಓದುವ ಲೇಖನಗಳು. ಇನ್ನೂ ಏನೂ ಸಾರ್ವಜನಿಕವಾಗಿಲ್ಲ."
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +150,11 @@ msgstr "ಪುಸ್ತಕ"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "ನಿಮ್ಮ ಲೇಖನಗಳನ್ನು ತನ್ನಿ"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "ಇನ್ನೊಂದು ಸಹಾಯ ಕೇಂದ್ರದ ಸಂಗ್ರಹಗಳು ಮತ್ತು ಲೇಖನಗಳನ್ನು ಡ್ರಾಫ್ಟ್‌ಗಳಾಗಿ ತರುತ್ತದೆ. ಮೂಲವನ್ನು ಓದಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ."
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +190,7 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -210,7 +210,7 @@ msgstr "ಸಂಗ್ರಹಗಳು"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "ಸಂಗ್ರಹಗಳು ಸಂದರ್ಶಕರು ಬ್ರೌಸ್ ಮಾಡಲು ಲೇಖನಗಳನ್ನು ಗುಂಪು ಮಾಡುತ್ತವೆ. ಲೇಖನಗಳು ಸಂಗ್ರಹವಿಲ್ಲದೆಯೂ ಇರಬಹುದು."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,11 +268,11 @@ msgstr "ಅನುವಾದ ಅಳಿಸಿ"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "ಇದರ ಸಂಗ್ರಹಗಳು, ಲೇಖನಗಳು, ಆವೃತ್ತಿಗಳು ಮತ್ತು ಕೌಂಟರ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಸಾರ್ವಜನಿಕ ವಿಳಾಸ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
@@ -292,7 +292,7 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "CSV ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
@@ -308,7 +308,7 @@ msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳು"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "ಹಿಂದಿನ ಆಮದುಗಳು"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -342,7 +342,7 @@ msgstr "Failed"
 
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "ಅನುವಾದಗಳು ಮತ್ತು ಚಿತ್ರಗಳೊಂದಿಗೆ, Zendesk Guide ಅಥವಾ Help Scout Docs ಸೈಟ್‌ನಿಂದ, ಡ್ರಾಫ್ಟ್‌ಗಳಾಗಿ."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +361,7 @@ msgstr "ಸಹಾಯ ಕೇಂದ್ರ"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ ರಚಿಸಲಾಗಿದೆ"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,7 +369,7 @@ msgstr "ಸಹಾಯ ಕೇಂದ್ರ ಅಳಿಸಲಾಗಿದೆ"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "ಸಹಾಯ ಕೇಂದ್ರದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -385,7 +385,7 @@ msgstr "ಐಕಾನ್"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "ಆಮದು"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +407,7 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "Help Scout ನಲ್ಲಿ Your Profile ತೆರೆದು, ನಂತರ API Keys ತೆರೆಯಿರಿ. ಆಮದು ಮುಗಿದಾಗ ಇದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -458,7 +458,7 @@ msgstr "ಮೇಲ್"
 
 #: src/features/help/HelpAside.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "ಸಂಗ್ರಹಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +482,11 @@ msgstr "ಮೇಲೆ ಸರಿಸಿ"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "ಸರಿಸಲಾಗಿದೆ"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "ಹಿಂದೆ ಸರಿಸಲಾಗಿದೆ"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -539,19 +539,19 @@ msgstr "ಇನ್ನೂ ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಿಲ್�
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "ಯಾವ Zendesk ಖಾತೆಯೂ ಸೈನ್ ಇನ್ ಆಗಿಲ್ಲ. ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಮೊದಲು Zendesk ಮೈಗ್ರೇಶನ್ ಆರಂಭಿಸುತ್ತಾರೆ; ಅದರ ಓದಲು-ಮಾತ್ರ ಪ್ರವೇಶವನ್ನು ಇಲ್ಲಿ ಮರುಬಳಸಲಾಗುತ್ತದೆ."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "ಸಹಾಯ ಕೇಂದ್ರ ಅವುಗಳನ್ನು ನೀಡದ ಕಾರಣ ಆಮದು ಮಾಡಿಲ್ಲ: {skipped}."
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "ಎಲ್ಲಾ ಭಾಷೆಗಳಲ್ಲಿ ಹೆಸರಿಲ್ಲ"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "ಆಫ್ ಆಗಿದ್ದರೆ, ಕೊನೆಯ ಆಮದಿನ ನಂತರ ನೀವು ಸಂಪಾದಿಸಿದ ಡ್ರಾಫ್ಟ್ ಉಳಿಯುತ್ತದೆ."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +559,7 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ಪಥ. ಚಾಟ್ ವಿಜೆಟ್ ಅಲ್ಲಿ ಈ ಲೇಖನವನ್ನು ಸೂಚಿಸುತ್ತದೆ."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +591,7 @@ msgstr "ಲೇಖನದ ಮುನ್ನೋಟ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,7 +600,7 @@ msgstr "ಪ್ರಕಟಿಸಿ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಪ್ರಕಟಿಸಿ"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -632,7 +632,7 @@ msgstr "ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "ಆವೃತ್ತಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿದರೆ ಡ್ರಾಫ್ಟ್ ಬದಲಾಗುತ್ತದೆ. ನೀವು ಪ್ರಕಟಿಸುವವರೆಗೆ ಪ್ರಕಟಿತ ಪಠ್ಯ ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
@@ -665,11 +665,11 @@ msgstr "ಉಳಿಸಲಾಗಿದೆ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "ಹುಡುಕಿ"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "ಲೇಖನಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -690,7 +690,7 @@ msgstr "ಫಲಿತಾಂಶವಿಲ್ಲದ ಹುಡುಕಾಟಗಳು"
 
 #: src/features/help/HelpAside.tsx
 msgid "See the full report"
-msgstr ""
+msgstr "ಪೂರ್ಣ ವರದಿ ನೋಡಿ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -723,11 +723,11 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ಶೀರ್ಷಿಕೆಯಿಂದ ಆರಂಭಿಸಿ. ಪಠ್ಯವನ್ನು ಮುಂದೆ ಬರೆಯುತ್ತೀರಿ."
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "ಆರಂಭವಾಯಿತು"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpImport.tsx
@@ -761,11 +761,11 @@ msgstr "ಪುಟಗಳು ಸಂದರ್ಶಕರಿಗೆ ಕೆಲಸ ಮಾ
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "ಈ ಮೈಗ್ರೇಶನ್‌ನ ಓದಲು-ಮಾತ್ರ ಸೈನ್-ಇನ್ ಅನ್ನು ಮರುಬಳಸಲಾಗುತ್ತದೆ."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "ಈ ಸಹಾಯ ಕೇಂದ್ರ ಇನ್ನು ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ."
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -807,7 +807,7 @@ msgstr "ಆವೃತ್ತಿಯನ್ನು ಕರಡಿಗೆ ಮರುಸ್�
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟ ವೀಕ್ಷಿಸಿ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
@@ -815,7 +815,7 @@ msgstr "ವೀಕ್ಷಣೆಗಳು"
 
 #: src/features/help/Articles.tsx
 msgid "Views, 7 days"
-msgstr ""
+msgstr "ವೀಕ್ಷಣೆಗಳು, 7 ದಿನಗಳು"
 
 #: src/features/help/importText.ts
 msgid "Waiting to start"
@@ -823,7 +823,7 @@ msgstr "Waiting to start"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "ಸಂದರ್ಶಕರು ಏನು ಓದುತ್ತಾರೆ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

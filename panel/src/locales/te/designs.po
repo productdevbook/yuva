@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# వచనం అనువదించబడలేదు} other {# వచనాలు అనువదించబడలేదు}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Yuva కొత్త వెర్షన్ ఈ డిజైన్‌న�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "పరీక్ష డ్రాఫ్ట్ బ్రాడ్‌కాస్ట్ ద్వారా వెళ్తుంది, మరియు ఇంకా ఏదీ ఈ డిజైన్‌ను ఉపయోగించడం లేదు. మీరు సమీక్షించి పంపే వరకు డ్రాఫ్ట్ మరెవరికీ చేరదు."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "మీరు సవరించేటప్పుడు గరిష్�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "బ్లాక్‌ను జోడించండి"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "బటన్‌లు"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "క్యాంపెయిన్‌లు"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "రద్దు చేయండి"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "రద్దు చేయబడింది. {name} ఉన్న చోటే ఉంటుంది."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "తనిఖీలు"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "ఎంచుకోండి"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "రంగులు"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "నిలువు వరుస {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "బ్లాక్‌ను ఇక్కడికి లాగండి,
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "బ్లాక్‌ను మెయిల్‌పైకి లాగండి, లేదా ఎంచుకున్న బ్లాక్ తర్వాత జోడించడానికి Enter నొక్కండి. ఎంచుకున్న బ్లాక్‌ను కీబోర్డ్‌తో తరలించడానికి M, ఆపై Space, బాణం కీలు మరియు Space నొక్కండి."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "బ్లాక్‌లను ఇక్కడ వదలండి"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} వదిలివేయబడింది."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "చిత్రాలు గరిష్టంగా 10 MB ఉండవ�
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "వాడుకలో ఉంది"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "కాపీ చేయండి"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "డ్రాఫ్ట్ చేయండి"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "కిందకు తరలించండి"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "బ్లాక్‌ను తరలించండి"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "న్యూస్‌లెటర్"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "తదుపరి భాష"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "ఆఫ్‌లైన్. మీ మార్పులు ఈ పరి�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ఫోన్‌లో మీరు వచనాలను మార్చి మెయిల్‌ను చూడవచ్చు. బ్లాక్‌లు మరియు లేఅవుట్‌ను కంప్యూటర్‌లో మార్చాలి."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "మీ లైబ్రరీ నుండి చిత్రాన్న
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} ఎంచుకోబడింది."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "ప్రివ్యూ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} ప్రివ్యూ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title} ప్రివ్యూ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "కంప్యూటర్‌లో ప్రివ్యూ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ఫోన్‌లో ప్రివ్యూ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} ఎంచుకోండి"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "అన్నీ ఎంచుకోండి"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "చూపిన అన్ని డిజైన్‌లను ఎంచుకోండి"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "కర్సర్ కింద ఉన్న డిజైన్‌ను ఎంచుకోండి"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "పరీక్ష పంపండి"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "సెరిఫ్"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "సెట్టింగ్‌లు"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "ముదురు రంగులను చూపండి"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "దీనిపై చూపండి"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "ఈ వెర్షన్ తప్పనిసరి ఫుటర్ �
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "పరీక్ష ఈ ఇన్‌బాక్స్ నుండి పంపబడుతుంది."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "ఇది చాలా పొడవుగా ఉంది."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "ఈ మెయిల్‌లో ఇంకా వచనం లేదు."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "మూడు"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "బ్లాక్‌ను ఎంచుకోవడానికి Space నొక్కండి. తర్వాత దాన్ని తరలించడానికి పైకి, కిందకు బాణం కీలు, వదిలేయడానికి Space మరియు రద్దు చేయడానికి Escape ఉపయోగించండి."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

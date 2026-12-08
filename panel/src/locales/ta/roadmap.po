@@ -9,11 +9,11 @@ msgstr ""
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} இணைக்கப்பட்ட கருத்துகள்"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} இடுகைகள் ஒப்புதலுக்காகக் காத்திருக்கின்றன"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
@@ -25,11 +25,11 @@ msgstr "இணைய அரட்டை சேனலைச் சேர்"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "யோசனையைச் சேர்"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "அனைத்துக் கட்டங்கள்"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
@@ -37,7 +37,7 @@ msgstr "ஒப்புதல் அளி"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "பலகை உருவாக்கப்பட்டது"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -50,7 +50,7 @@ msgstr "அரட்டை சேனல்"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "சிக்கலை உருவாக்கு"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +59,7 @@ msgstr "பலகையை உருவாக்கு"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "வாடிக்கையாளர்கள் அதைப் பொதுப் பலகையில் படித்து வாக்களிக்கிறார்கள்."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -83,19 +83,19 @@ msgstr "மறை"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "யோசனை சேர்க்கப்பட்டது"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "யோசனைகள், வாக்குகள் மற்றும் கட்டங்கள், ஒவ்வொரு யோசனையின் பின்னுள்ள கருத்துகளுடன். இன்னும் எதுவும் பொதுவில் இல்லை."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "சிக்கல்கள்"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "சிக்கலை இணை"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -119,25 +119,25 @@ msgstr "“{title}” ஐ நகர்த்து"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} ஐ நகர்த்து"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "யோசனையை ஒரு கட்டத்துக்கு நகர்த்து"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "யோசனையை அடுத்த கட்டத்துக்கு நகர்த்து"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "யோசனையை முந்தைய கட்டத்துக்கு நகர்த்து"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "இதற்கு நகர்த்து"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -158,7 +158,7 @@ msgstr "பொருந்தும் யோசனை எதுவும் இ
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "இதுவரை யோசனைகள் இல்லை"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -166,24 +166,24 @@ msgstr "அணை"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "விருப்பமானது. யோசனையில் உங்கள் பொதுப் பதிலாக இடுகையிடப்படும். Markdown வேலை செய்யும்."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "தயாரிப்பு"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "பொதுப் பக்கங்கள்"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "ஆசிரியரை ஒருமுறை அங்கீகரித்த பிறகு வெளியிடப்படும்"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "உடனடியாக வெளியிடப்படும்"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,7 +194,7 @@ msgstr "ரோட்மேப்"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "சாலைவரைபட அமைப்புகள்"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Search ideas"
@@ -206,7 +206,7 @@ msgstr "அமைப்புகள்"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "நீங்கள் திட்டமிடுவதைக் காட்டுங்கள், வாடிக்கையாளர்களை வாக்களிக்க விடுங்கள், வெளியானதும் அவர்களுக்குச் சொல்லுங்கள்."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/MoveDialog.tsx
@@ -219,7 +219,7 @@ msgstr "கட்டங்களின் வரலாறு"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggested by readers"
-msgstr ""
+msgstr "வாசகர்கள் பரிந்துரைத்தவை"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
@@ -227,7 +227,7 @@ msgstr "வாசகர்களின் பரிந்துரைகள்"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "அதைப் பின்தொடர்பவர்களுக்குத் தெரிவியுங்கள்"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,7 +235,7 @@ msgstr "இணைக்கப்பட்ட கருத்துகளின�
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "பொதுப் பலகை தயாரிப்பின் வலை அரட்டையை உட்பொதிக்கிறது, அதற்கு இன்னும் இல்லை."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
@@ -247,11 +247,11 @@ msgstr "தலைப்பு"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key} இணைப்பை நீக்கு"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "பொதுப் பலகையில் பார்"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +259,8 @@ msgstr "வாக்குகள்"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "வாக்குகளும் பதில்களும் எப்படியும் வேலை செய்யும். ஸ்பேம் எனக் குறிக்கப்பட்ட ஆசிரியர்கள் எப்போதும் காத்திருப்பார்கள்."
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "நீங்கள் உருவாக்கக்கூடியதை எழுதுங்கள். வாடிக்கையாளர்கள் வாக்களிப்பார்கள், வெளியானதும் நீங்கள் அவர்களுக்குச் சொல்வீர்கள்."

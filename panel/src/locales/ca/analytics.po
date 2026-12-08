@@ -18,7 +18,7 @@ msgstr "{0, plural, one {# fila} other {# files}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} han consentit, entre visites i dies"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -58,7 +58,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} han marxat ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +106,7 @@ msgstr "{n} pagaments, {avg} de mitjana"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} visitants en els darrers 30 minuts"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +114,7 @@ msgstr "{name} no és una de les plataformes d'aquesta propietat, de manera que 
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} dels visitants"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +198,7 @@ msgstr "Un lloc va enviar ahir 10 visites o més i cap en els 28 dies anteriors.
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Una propietat seguida també es guarda als totals diaris, així que el seu desglossament continua quan els registres detallats ja no hi són."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +214,11 @@ msgstr "Les visualitzacions de pantalla d'un visitant sense una pausa de 30 minu
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Un any abans"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Accions per a {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +284,7 @@ msgstr "Alertes i informes"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Tot"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,7 +292,7 @@ msgstr "Tots els esdeveniments"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Tots els embuts"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "All goals"
@@ -381,11 +381,11 @@ msgstr "Crida-la una vegada al navegador. Durant la renderització al servidor n
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Canvia els filtres"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Canvia aquesta nota"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +429,7 @@ msgstr "Recollida"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Compara amb"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -577,7 +577,7 @@ msgstr "Dia"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Dia {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +617,7 @@ msgstr "Elimines {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Elimina un segment"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -911,7 +911,7 @@ msgstr "Els fitxers es fan en segon pla i s'eliminen set dies després."
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Filtra"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1010,7 +1010,7 @@ msgstr "Objectius"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Se’ls ha eliminat l’adreça"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1059,7 +1059,7 @@ msgstr "Safata"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Inclou avui fins ara; els dies amb què es compara són sencers"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1228,7 +1228,7 @@ msgstr "Mòbil"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Mes {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1416,7 +1416,7 @@ msgstr "Avisa'm"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "dels visitants que han arribat al primer pas també han arribat a l’últim, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1488,7 +1488,7 @@ msgstr "Només amb propietat"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Obre una pàgina del teu web amb el fragment instal·lat. Els navegadors amb Do Not Track o Global Privacy Control no envien res, així que fes-ne servir un altre per provar."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
@@ -1520,7 +1520,7 @@ msgstr "Altres"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Altres dies…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1668,7 +1668,7 @@ msgstr "per setmana"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Període anterior"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1755,7 +1755,7 @@ msgstr "Posa aquests enllaços a la teva pàgina de privacitat. Renunciar és l'
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Preguntes"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1793,7 @@ msgstr "Temps real"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Es reconstrueix cada hora; l’última vegada, a les {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1847,7 +1847,7 @@ msgstr "Informe"
 #: src/features/analytics/PropertiesPage.tsx
 #: src/features/analytics/PropertyPage.tsx
 msgid "Reports"
-msgstr ""
+msgstr "Informes"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +1955,7 @@ msgstr "Scrolls"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Segment: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2123,7 +2123,7 @@ msgstr "El fitxer seria més gran d'1 GiB. Exporta un interval més curt."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Els fitxers desapareixen per a tothom."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
@@ -2203,7 +2203,7 @@ msgstr "Les seves xifres també s'eliminen. No es pot desfer."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Tema i idioma"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2513,7 +2513,7 @@ msgstr "Lloc web o aplicació"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Setmana {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Weekly"
@@ -2529,7 +2529,7 @@ msgstr "Què ha canviat"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Què es compta"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."

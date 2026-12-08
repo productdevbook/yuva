@@ -313,10 +313,6 @@ msgstr "{count} suggestions"
 msgid "{count} to do"
 msgstr "{count} to do"
 
-#: src/app/AppHeader.tsx
-#~ msgid "{count} to do, open the inbox"
-#~ msgstr "{count} to do, open the inbox"
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
 msgstr "{created, plural, one {# new} other {# new}}"
@@ -1613,10 +1609,6 @@ msgstr "Add a condition"
 msgid "Add a contact point of type Webhook, paste the address above, keep the method POST and use the contact point in a notification policy. Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Add a contact point of type Webhook, paste the address above, keep the method POST and use the contact point in a notification policy. Firing alerts fail the monitor, resolved ones recover it."
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Add a description"
-#~ msgstr "Add a description"
-
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Add a domain"
 msgstr "Add a domain"
@@ -1888,10 +1880,6 @@ msgstr "Adding and removing take effect at once."
 msgid "Address"
 msgstr "Address"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Address approved"
-#~ msgstr "Address approved"
-
 #: src/features/public/writing/SlugField.tsx
 msgid "Address ending"
 msgstr "Address ending"
@@ -1934,14 +1922,6 @@ msgstr "Addresses"
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves."
 msgstr "Addresses {name} added to send mail from. Approving one takes effect at once; an owner or admin approves."
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
-#~ msgstr "Addresses {name} added to send mail from. Those waiting for approval need an owner or admin."
-
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Addresses to send from"
-#~ msgstr "Addresses to send from"
 
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/lib/enums.ts
@@ -2614,10 +2594,6 @@ msgstr "Applies to the next mail."
 msgid "Approve"
 msgstr "Approve"
 
-#: src/features/settings/team/MemberAddresses.tsx
-#~ msgid "Approve {address}"
-#~ msgstr "Approve {address}"
-
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
 msgstr "Approve or show the post"
@@ -2788,10 +2764,6 @@ msgstr "Assignee"
 msgid "assignee skipped"
 msgstr "assignee skipped"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Assigning by hand ignores the limit."
-#~ msgstr "Assigning by hand ignores the limit."
-
 #: src/features/inbox/DraftList.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Assistants"
@@ -2821,10 +2793,6 @@ msgstr "At most {max} addresses"
 #: src/features/broadcasts/pace.ts
 msgid "At most {n} an hour"
 msgstr "At most {n} an hour"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "At most 100 characters."
-#~ msgstr "At most 100 characters."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "At most 100 characters. Leave it empty to remove it."
@@ -3378,37 +3346,9 @@ msgstr "Change pace"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the assignment method"
-#~ msgstr "Change the assignment method"
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the description"
-#~ msgstr "Change the description"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the job title"
-#~ msgstr "Change the job title"
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the limit per member"
-#~ msgstr "Change the limit per member"
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "Change the name"
-#~ msgstr "Change the name"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the role"
-#~ msgstr "Change the role"
-
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Change the state of {name}"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Change the teams"
-#~ msgstr "Change the teams"
 
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
@@ -3768,10 +3708,6 @@ msgstr "Closed before a reply"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations"
 msgstr "Closed conversations"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Closed today"
-#~ msgstr "Closed today"
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "Closes"
@@ -4557,10 +4493,6 @@ msgstr "Dark appearance"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "Dark mode logo URL"
-
-#: src/app/AppSidebar.tsx
-#~ msgid "Dark theme"
-#~ msgstr "Dark theme"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -5489,10 +5421,6 @@ msgstr "Edit rule"
 msgid "Edit saved reply"
 msgstr "Edit saved reply"
 
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Edit team"
-#~ msgstr "Edit team"
-
 #: src/features/conversation/useActions.ts
 msgid "Edit the draft"
 msgstr "Edit the draft"
@@ -6401,10 +6329,6 @@ msgstr "Gmail lets other apps read about 1.5 GB a day over IMAP, so a mailbox of
 msgid "Go to"
 msgstr "Go to"
 
-#: src/features/conversation/messages/Timeline.tsx
-#~ msgid "Go to the latest message"
-#~ msgstr "Go to the latest message"
-
 #: src/features/broadcasts/ListChecks.tsx
 msgid "Go to the lists"
 msgstr "Go to the lists"
@@ -7023,10 +6947,6 @@ msgstr "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn I
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Inbox"
 msgstr "Inbox"
-
-#: src/features/settings/team/TeamsPage.tsx
-#~ msgid "Inbox access"
-#~ msgstr "Inbox access"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Inbox for {name}"
@@ -7675,10 +7595,6 @@ msgid "Leave empty for github.com. Otherwise the server's API, https://host/api/
 msgstr "Leave empty for github.com. Otherwise the server's API, https://host/api/v3."
 
 #: src/features/settings/team/TeamPage.tsx
-#~ msgid "Leave empty for no limit."
-#~ msgstr "Leave empty for no limit."
-
-#: src/features/settings/team/TeamPage.tsx
 msgid "Leave empty for no limit. Assigning by hand ignores the limit."
 msgstr "Leave empty for no limit. Assigning by hand ignores the limit."
 
@@ -7760,10 +7676,6 @@ msgstr "Light"
 #: src/app/CommandMenu.tsx
 msgid "Light appearance"
 msgstr "Light appearance"
-
-#: src/app/AppSidebar.tsx
-#~ msgid "Light theme"
-#~ msgstr "Light theme"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -9256,10 +9168,6 @@ msgstr "No conditions: the rule runs for every conversation the trigger fits."
 msgid "No confirmation"
 msgstr "No confirmation"
 
-#: src/features/inbox/InboxPage.tsx
-#~ msgid "No conversation is open"
-#~ msgstr "No conversation is open"
-
 #: src/features/contact/PersonConversations.tsx
 msgid "No conversations here."
 msgstr "No conversations here."
@@ -9572,10 +9480,6 @@ msgstr "No welcome mail is sent. Each new address waits for confirmation and joi
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "No welcome or confirmation mail is sent. Every subscription keeps the consent you declared and the import it came from."
 msgstr "No welcome or confirmation mail is sent. Every subscription keeps the consent you declared and the import it came from."
-
-#: src/features/conversation/details/Settings.tsx
-#~ msgid "Nobody"
-#~ msgstr "Nobody"
 
 #: src/features/conversation/details/Settings.tsx
 msgid "Nobody assigned"
@@ -10213,10 +10117,6 @@ msgstr "One inbox"
 msgid "One mail every {every}"
 msgstr "One mail every {every}"
 
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "One or two sentences on what this team handles."
-#~ msgstr "One or two sentences on what this team handles."
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
 msgstr "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -10474,10 +10374,6 @@ msgstr "Open conversations"
 msgid "Open conversations about this product. Everyone linked can get one reply."
 msgstr "Open conversations about this product. Everyone linked can get one reply."
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open conversations assigned"
-#~ msgstr "Open conversations assigned"
-
 #: src/features/linked/ReplyDialog.tsx
 msgid "Open conversations that get this reply: {open}"
 msgstr "Open conversations that get this reply: {open}"
@@ -10550,10 +10446,6 @@ msgstr "Open or fold all messages"
 msgid "Open Privacy & Security"
 msgstr "Open Privacy & Security"
 
-#: src/features/product/ProductPage.tsx
-#~ msgid "Open site"
-#~ msgstr "Open site"
-
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Open status page"
@@ -10605,10 +10497,6 @@ msgstr "Open the reply"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Open the settings"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Open what they see"
-#~ msgstr "Open what they see"
 
 #: src/features/migrations/guides.ts
 msgid "Open your Apple Account"
@@ -10738,10 +10626,6 @@ msgstr "Other IMAP server"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Other MCP client"
-
-#: src/features/overview/Headline.tsx
-#~ msgid "Other products"
-#~ msgstr "Other products"
 
 #: src/features/status/useReport.tsx
 msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into it."
@@ -12364,10 +12248,6 @@ msgstr "Replies to {mxDomain} are received by {hosts}."
 #: src/features/reports/ReportFilters.tsx
 msgid "Replies to mail we sent"
 msgstr "Replies to mail we sent"
-
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Replies today"
-#~ msgstr "Replies today"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Replies when available"
@@ -14090,10 +13970,6 @@ msgstr "Signature"
 msgid "Signatures use it as the member's title."
 msgstr "Signatures use it as the member's title."
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "Signatures use it as the member's title. Leave it empty to remove it."
-#~ msgstr "Signatures use it as the member's title. Leave it empty to remove it."
-
 #: src/features/broadcasts/Waiting.tsx
 msgid "Signed in"
 msgstr "Signed in"
@@ -14960,10 +14836,6 @@ msgid "Teams"
 msgstr "Teams"
 
 #: src/features/settings/team/MemberPage.tsx
-#~ msgid "Teams give their members the inboxes they are granted."
-#~ msgstr "Teams give their members the inboxes they are granted."
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "Teams group members and give them inboxes."
 msgstr "Teams group members and give them inboxes."
 
@@ -15828,10 +15700,6 @@ msgstr "The required footer is in English for: {languages}."
 msgid "The review found something that blocks sending. Fix the red items first."
 msgstr "The review found something that blocks sending. Fix the red items first."
 
-#: src/features/settings/team/MemberPage.tsx
-#~ msgid "The role decides what this member can see and manage."
-#~ msgstr "The role decides what this member can see and manage."
-
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "The rows left out are no longer kept."
 msgstr "The rows left out are no longer kept."
@@ -15961,10 +15829,6 @@ msgstr "The team does not cover this inbox"
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team has no inbox yet."
 msgstr "The team has no inbox yet."
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "The team's members get access to these inboxes."
-#~ msgstr "The team's members get access to these inboxes."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team's members see the conversations of these inboxes. Adding and removing take effect at once."
@@ -16115,11 +15979,6 @@ msgstr "Their checks are deleted. An incident a monitor opened is resolved."
 msgid "Their consent records are deleted with them, so you can no longer show how they agreed. To stop mailing them, unsubscribe them instead."
 msgstr "Their consent records are deleted with them, so you can no longer show how they agreed. To stop mailing them, unsubscribe them instead."
 
-#: src/features/settings/team/MemberPage.tsx
-#: src/features/settings/team/RemoveMember.tsx
-#~ msgid "Their conversations stay; they lose access at once."
-#~ msgstr "Their conversations stay; they lose access at once."
-
 #: src/features/settings/rules/useRules.tsx
 msgid "Their log goes with them. What they already changed stays. This cannot be undone."
 msgstr "Their log goes with them. What they already changed stays. This cannot be undone."
@@ -16215,10 +16074,6 @@ msgstr "They get no mail from this triggered e-mail, and it never counts them ag
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
 msgstr "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
-
-#: src/features/settings/team/TeamPage.tsx
-#~ msgid "They join the team and get the inbox access it has."
-#~ msgstr "They join the team and get the inbox access it has."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "They lose access at once; their assigned conversations become unassigned."
@@ -17717,10 +17572,6 @@ msgstr "Waiting for {provider}'s limit; continues at {waiting}."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Waiting for {spoken}"
-
-#: src/features/conversation/header/Facts.tsx
-#~ msgid "Waiting for {waited}"
-#~ msgstr "Waiting for {waited}"
 
 #: src/features/reports/SummaryTop.tsx
 msgid "Waiting for a reply"

@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# உரை மொழிபெயர்க்கப்படவில்லை} other {# உரைகள் மொழிபெயர்க்கப்படவில்லை}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Yuva-வின் புதிய பதிப்பு இந்த வ
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "சோதனை ஒரு வரைவு ஒளிபரப்பு வழியாகச் செல்கிறது, இந்த வடிவமைப்பை இன்னும் எதுவும் பயன்படுத்தவில்லை. நீங்கள் மதிப்பாய்வு செய்து அனுப்பும் வரை வரைவு வேறு யாரையும் சென்றடையாது."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "நீங்கள் திருத்தும்போது அத�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "தொகுதியைச் சேர்"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "பொத்தான்கள்"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "பிரசாரங்கள்"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "ரத்துசெய்"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "ரத்து செய்யப்பட்டது. {name} இருந்த இடத்திலேயே இருக்கும்."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "சோதனைகள்"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "தேர்ந்தெடு"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "வண்ணங்கள்"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "நெடுவரிசை {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "ஒரு தொகுதியை இங்கே இழுங்கள
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "ஒரு தொகுதியை அஞ்சலின் மேல் இழுக்கவும், அல்லது தேர்ந்தெடுத்த தொகுதிக்குப் பிறகு சேர்க்க Enter ஐ அழுத்தவும். தேர்ந்தெடுத்த தொகுதியை விசைப்பலகையால் நகர்த்த, M, பின்னர் Space, அம்புக்குறி விசைகள் மற்றும் Space ஐ அழுத்தவும்."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "தொகுதிகளை இங்கே விடுங்கள்"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} விடப்பட்டது."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "படங்கள் அதிகபட்சம் 10 MB இருக�
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "பயன்பாட்டில் உள்ளது"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "நகல் உருவாக்கு"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "வரைவு உருவாக்கு"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "கீழே நகர்த்து"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "தொகுதியை நகர்த்து"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "செய்திமடல்"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "அடுத்த மொழி"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "ஆஃப்லைன். உங்கள் மாற்றங்கள
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "தொலைபேசியில் உரைகளை மாற்றி அஞ்சலைப் பார்க்கலாம். தொகுதிகளும் அமைப்பும் கணினியில் மாற்றப்படும்."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "உங்கள் நூலகத்திலிருந்து ப�
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} எடுக்கப்பட்டது."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "முன்னோட்டம்"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} இன் முன்னோட்டம்"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title}-இன் முன்னோட்டம்"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "கணினியில் முன்னோட்டம்"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "தொலைபேசியில் முன்னோட்டம்"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} ஐத் தேர்ந்தெடு"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "அனைத்தையும் தேர்ந்தெடு"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "காட்டப்பட்ட அனைத்து வடிவமைப்புகளையும் தேர்ந்தெடு"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "கர்சரின் கீழுள்ள வடிவமைப்பைத் தேர்ந்தெடு"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "சோதனை அனுப்பு"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "செரிஃப்"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "அமைப்புகள்"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "இருண்ட வண்ணங்களைக் காட்டு"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "இதில் காட்டு"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "இந்தப் பதிப்பின் கட்டாய அட
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "சோதனை இந்த இன்பாக்ஸிலிருந்து அனுப்பப்படுகிறது."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "இது மிக நீளமாக உள்ளது."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "இந்த அஞ்சலில் இன்னும் உரை இல்லை."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "மூன்று"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "ஒரு தொகுதியை எடுக்க Space ஐ அழுத்தவும். பின்னர் மேல், கீழ் அம்புக்குறி விசைகளால் நகர்த்தவும், விட Space, ரத்து செய்ய Escape ஐப் பயன்படுத்தவும்."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"

@@ -18,7 +18,7 @@ msgstr "{0, plural, one {# redak} few {# retka} other {# redaka}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} pristalo, kroz posjete i dane"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -58,7 +58,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "Otišlo: {lost} ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +106,7 @@ msgstr "Plaćanja: {n}, u prosjeku {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} posjetitelja u zadnjih 30 minuta"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +114,7 @@ msgstr "{name} nije jedna od platformi ovog svojstva pa poslužitelj odbija doga
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} posjetitelja"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +198,7 @@ msgstr "Web-mjesto je jučer poslalo 10 ili više posjeta, a u prethodnih 28 dan
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Praćeno svojstvo čuva se i u dnevnim zbrojevima pa njegova raspodjela ostaje i nakon što detaljni zapisi nestanu."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +214,11 @@ msgstr "Prikazi zaslona posjetitelja bez pauze od 30 minuta, unutar jednog dana.
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Godinu ranije"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Radnje za {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +284,7 @@ msgstr "Upozorenja i izvješća"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Sve"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,7 +292,7 @@ msgstr "Svi događaji"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Svi lijevci"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "All goals"
@@ -381,11 +381,11 @@ msgstr "Pozovite ovo jednom u pregledniku. Tijekom renderiranja na strani poslu�
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Promijenite filtre"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Promijeni ovu bilješku"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +429,7 @@ msgstr "Zbirka"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Usporedi s"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -577,7 +577,7 @@ msgstr "Dan"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Dan {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +617,7 @@ msgstr "Izbrisati {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Izbriši segment"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -911,7 +911,7 @@ msgstr "Datoteke se izrađuju u pozadini i brišu sedam dana poslije."
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Filtriraj"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1010,7 +1010,7 @@ msgstr "Ciljevi"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Imali uklonjenu adresu"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1059,7 +1059,7 @@ msgstr "Pretinac"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Uključuje dosadašnji dio današnjeg dana; dani s kojima se uspoređuje su cjeloviti"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1228,7 +1228,7 @@ msgstr "Mobitel"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Mjesec {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1416,7 +1416,7 @@ msgstr "Obavijesti me"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "posjetitelja koji su došli do prvog koraka došlo je i do zadnjeg, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1488,7 +1488,7 @@ msgstr "Samo s propom"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Otvorite stranicu svojeg web-mjesta s ugrađenim isječkom. Preglednici s uključenim Do Not Track ili Global Privacy Control ne šalju ništa, pa za testiranje upotrijebite neki drugi."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
@@ -1520,7 +1520,7 @@ msgstr "Ostalo"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Drugi dani…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1668,7 +1668,7 @@ msgstr "tjedno"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Prethodno razdoblje"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1755,7 +1755,7 @@ msgstr "Stavite ove poveznice na svoju stranicu o privatnosti. Odbijanje je jedi
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Pitanja"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1793,7 @@ msgstr "Stvarno vrijeme"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Obnavlja se svakog sata, zadnji put u {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1847,7 +1847,7 @@ msgstr "Izvješće"
 #: src/features/analytics/PropertiesPage.tsx
 #: src/features/analytics/PropertyPage.tsx
 msgid "Reports"
-msgstr ""
+msgstr "Izvješća"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +1955,7 @@ msgstr "Listanja"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Segment: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2123,7 +2123,7 @@ msgstr "Datoteka bi bila veća od 1 GiB. Izvezite kraći raspon."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Datoteke nestaju za sve."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
@@ -2203,7 +2203,7 @@ msgstr "Brišu se i njihove brojke. Ovo se ne može poništiti."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Tema i jezik"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2513,7 +2513,7 @@ msgstr "Web-mjesto ili aplikacija"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Tjedan {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Weekly"
@@ -2529,7 +2529,7 @@ msgstr "Što se promijenilo"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Što se broji"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."

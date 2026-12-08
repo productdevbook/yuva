@@ -62,7 +62,7 @@ msgstr "குழுவின் முன்னாள் உறுப்பி�
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "கட்டுரைகளின் குழு. தொடங்க ஒரு பெயரே போதும்."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,20 +74,20 @@ msgstr "துணைத் தொகுப்பைச் சேர்"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "அமைப்புகளில் மொழிகளைச் சேர்த்து, மீண்டும் இறக்குமதி செய்யவும்."
 
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "அனைத்தும்"
 
 #: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "அனைத்துக் கட்டுரைகள்"
 
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "ஒரு முகவரி, இணைப்பு அல்லது எண்"
 
 #: src/features/help/Revisions.tsx
 msgid "An API key"
@@ -130,11 +130,11 @@ msgstr "உதவாத கட்டுரைகள்"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "உங்கள் வாடிக்கையாளர்கள் உங்களுக்கு எழுதுவதற்கு முன் படிக்கும் கட்டுரைகள்."
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "உங்கள் வாடிக்கையாளர்கள் உங்களுக்கு எழுதுவதற்கு முன் படிக்கும் கட்டுரைகள். இன்னும் எதுவும் பொதுவில் இல்லை."
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +150,11 @@ msgstr "புத்தகம்"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "உங்கள் கட்டுரைகளைக் கொண்டு வாருங்கள்"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "மற்றொரு உதவி மையத்தின் தொகுப்புகளையும் கட்டுரைகளையும் வரைவுகளாகக் கொண்டுவருகிறது. மூலம் படிக்க மட்டுமே படுகிறது."
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +190,7 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "வடிகட்டிகளை அழி"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -210,7 +210,7 @@ msgstr "தொகுப்புகள்"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "தொகுப்புகள் பார்வையாளர்கள் உலாவ கட்டுரைகளைத் தொகுக்கின்றன. கட்டுரைகள் தொகுப்பு இல்லாமலும் இருக்கலாம்."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,11 +268,11 @@ msgstr "மொழிபெயர்ப்பை நீக்கு"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "நீக்கப்பட்டது"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "இதன் தொகுப்புகள், கட்டுரைகள், திருத்தங்கள் மற்றும் கவுண்டர்களை நீக்கும். பொது முகவரி வேலை செய்யாது."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
@@ -292,7 +292,7 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "CSV ஆகப் பதிவிறக்கு"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
@@ -308,7 +308,7 @@ msgstr "வரைவுகள்"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "முந்தைய இறக்குமதிகள்"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -342,7 +342,7 @@ msgstr "Failed"
 
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "Zendesk Guide அல்லது Help Scout Docs தளத்திலிருந்து, மொழிபெயர்ப்புகள் மற்றும் படங்களுடன், வரைவுகளாக."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +361,7 @@ msgstr "உதவி மையம்"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "உதவி மையம் உருவாக்கப்பட்டது"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,7 +369,7 @@ msgstr "உதவி மையம் நீக்கப்பட்டது"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "உதவி மைய அமைப்புகள்"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -385,7 +385,7 @@ msgstr "ஐகான்"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "இறக்குமதி"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +407,7 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "Help Scout இல் Your Profile, பின்னர் API Keys ஐத் திறக்கவும். இறக்குமதி முடிந்ததும் அது நீக்கப்படும்."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -458,7 +458,7 @@ msgstr "அஞ்சல்"
 
 #: src/features/help/HelpAside.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "தொகுப்புகளை நிர்வகி"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +482,11 @@ msgstr "மேலே நகர்த்து"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "நகர்த்தப்பட்டது"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "திரும்ப நகர்த்தப்பட்டது"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -539,19 +539,19 @@ msgstr "இன்னும் முந்தைய பதிப்புகள�
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "எந்த Zendesk கணக்கும் உள்நுழைந்திருக்கவில்லை. உரிமையாளர் அல்லது நிர்வாகி முதலில் Zendesk இடம்பெயர்வைத் தொடங்குகிறார்; அதன் படிக்க மட்டும் அணுகல் இங்கே மீண்டும் பயன்படுத்தப்படும்."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "உதவி மையம் வழங்காததால் இறக்குமதி செய்யப்படவில்லை: {skipped}."
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "எல்லா மொழிகளிலும் பெயரிடப்படவில்லை"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "அணைக்கப்பட்டுள்ளது, கடைசி இறக்குமதிக்குப் பிறகு நீங்கள் திருத்திய வரைவு வைக்கப்படும்."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +559,7 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "ஒரு வரிக்கு ஒரு பாதை. அரட்டை விட்ஜெட் அங்கே இந்தக் கட்டுரையைப் பரிந்துரைக்கும்."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +591,7 @@ msgstr "கட்டுரையின் முன்னோட்டம்"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "பொதுப் பக்கங்கள்"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,7 +600,7 @@ msgstr "வெளியிடு"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "மாற்றங்களை வெளியிடு"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -632,7 +632,7 @@ msgstr "மீட்டமைக்கப்பட்டது"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "ஒரு பதிப்பை மீட்டெடுத்தால் வரைவு மாற்றப்படும். நீங்கள் வெளியிடும் வரை வெளியிடப்பட்ட உரை அப்படியே இருக்கும்."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
@@ -665,11 +665,11 @@ msgstr "சேமிக்கப்பட்டது"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "தேடு"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "கட்டுரைகளைத் தேடு"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -690,7 +690,7 @@ msgstr "முடிவில்லாத தேடல்கள்"
 
 #: src/features/help/HelpAside.tsx
 msgid "See the full report"
-msgstr ""
+msgstr "முழு அறிக்கையைப் பார்"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -723,11 +723,11 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ஒரு தலைப்புடன் தொடங்குங்கள். அடுத்து உரையை எழுதுவீர்கள்."
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "தொடங்கியது"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpImport.tsx
@@ -761,11 +761,11 @@ msgstr "பக்கங்கள் பார்வையாளர்களு�
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "இந்த இடம்பெயர்வின் படிக்க மட்டும் உள்நுழைவு மீண்டும் பயன்படுத்தப்படும்."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "இந்த உதவி மையம் இனி இல்லை."
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -807,7 +807,7 @@ msgstr "பதிப்பு வரைவில் மீட்டமைக்�
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "பொதுப் பக்கத்தைப் பார்"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
@@ -815,7 +815,7 @@ msgstr "பார்வைகள்"
 
 #: src/features/help/Articles.tsx
 msgid "Views, 7 days"
-msgstr ""
+msgstr "பார்வைகள், 7 நாட்கள்"
 
 #: src/features/help/importText.ts
 msgid "Waiting to start"
@@ -823,7 +823,7 @@ msgstr "Waiting to start"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "பார்வையாளர்கள் படிப்பவை"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

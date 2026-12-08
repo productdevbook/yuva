@@ -62,7 +62,7 @@ msgstr "టీమ్ మాజీ సభ్యుడు"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "కథనాల సమూహం. ప్రారంభించడానికి ఒక పేరు చాలు."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,20 +74,20 @@ msgstr "ఉప-సేకరణను జోడించండి"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "సెట్టింగ్‌లలో భాషలను జోడించి, ఆపై మళ్లీ ఇంపోర్ట్ చేయండి."
 
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "అన్నీ"
 
 #: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "అన్ని కథనాలు"
 
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "ఒక చిరునామా, లింక్ లేదా సంఖ్య"
 
 #: src/features/help/Revisions.tsx
 msgid "An API key"
@@ -130,11 +130,11 @@ msgstr "సహాయపడని కథనాలు"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "మీ కస్టమర్లు మీకు రాసే ముందు చదివే కథనాలు."
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "మీ కస్టమర్లు మీకు రాసే ముందు చదివే కథనాలు. ఇంకా ఏదీ పబ్లిక్ కాదు."
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +150,11 @@ msgstr "పుస్తకం"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "మీ కథనాలను తీసుకురండి"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "మరొక హెల్ప్ సెంటర్ కలెక్షన్‌లు మరియు కథనాలను డ్రాఫ్ట్‌లుగా తీసుకువస్తుంది. మూలం చదవబడుతుంది మాత్రమే."
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +190,7 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ఫిల్టర్‌లను క్లియర్ చేయండి"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -210,7 +210,7 @@ msgstr "సేకరణలు"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "సందర్శకులు బ్రౌజ్ చేయడానికి కలెక్షన్‌లు కథనాలను సమూహపరుస్తాయి. కథనాలు కలెక్షన్ లేకుండా కూడా ఉండవచ్చు."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,11 +268,11 @@ msgstr "అనువాదాన్ని తొలగించు"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "తొలగించబడింది"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "దాని కలెక్షన్‌లు, కథనాలు, రివిజన్‌లు మరియు కౌంటర్‌లను తొలగిస్తుంది. పబ్లిక్ చిరునామా పని చేయడం ఆగిపోతుంది."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
@@ -292,7 +292,7 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "CSVగా డౌన్‌లోడ్ చేయండి"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
@@ -308,7 +308,7 @@ msgstr "డ్రాఫ్ట్‌లు"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "ఇంతకు ముందటి ఇంపోర్ట్‌లు"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -342,7 +342,7 @@ msgstr "Failed"
 
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "Zendesk Guide లేదా Help Scout Docs సైట్ నుండి, అనువాదాలు మరియు చిత్రాలతో, డ్రాఫ్ట్‌లుగా."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +361,7 @@ msgstr "సహాయ కేంద్రం"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "హెల్ప్ సెంటర్ సృష్టించబడింది"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,7 +369,7 @@ msgstr "సహాయ కేంద్రం తొలగించబడింద�
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "హెల్ప్ సెంటర్ సెట్టింగ్‌లు"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -385,7 +385,7 @@ msgstr "చిహ్నం"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "ఇంపోర్ట్"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +407,7 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "Help Scoutలో, Your Profile ఆపై API Keys తెరవండి. ఇంపోర్ట్ ముగిసినప్పుడు ఇది తొలగించబడుతుంది."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -458,7 +458,7 @@ msgstr "మెయిల్"
 
 #: src/features/help/HelpAside.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "కలెక్షన్‌లను నిర్వహించండి"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +482,11 @@ msgstr "పైకి తరలించు"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "తరలించబడింది"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "తిరిగి తరలించబడింది"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -539,19 +539,19 @@ msgstr "ఇంకా మునుపటి సంస్కరణలు లేవ
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "ఏ Zendesk ఖాతా సైన్ ఇన్ అయి లేదు. యజమాని లేదా అడ్మిన్ ముందుగా Zendesk మైగ్రేషన్‌ను ప్రారంభించాలి; దాని చదవడానికి మాత్రమే ఉన్న యాక్సెస్ ఇక్కడ మళ్లీ ఉపయోగించబడుతుంది."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "హెల్ప్ సెంటర్ వాటిని అందించనందున ఇంపోర్ట్ చేయలేదు: {skipped}."
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "ప్రతి భాషలో పేరు పెట్టలేదు"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "ఆఫ్‌లో ఉంటే, చివరి ఇంపోర్ట్ తర్వాత మీరు సవరించిన డ్రాఫ్ట్ అలాగే ఉంటుంది."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +559,7 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "ప్రతి లైన్‌కు ఒక పాత్. చాట్ విడ్జెట్ అక్కడ ఈ కథనాన్ని సూచిస్తుంది."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +591,7 @@ msgstr "కథనం ప్రివ్యూ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "పబ్లిక్ పేజీలు"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,7 +600,7 @@ msgstr "ప్రచురించు"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "మార్పులను ప్రచురించండి"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -632,7 +632,7 @@ msgstr "పునరుద్ధరించబడింది"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "వెర్షన్‌ను పునరుద్ధరిస్తే డ్రాఫ్ట్ భర్తీ అవుతుంది. మీరు ప్రచురించే వరకు ప్రచురించిన వచనం అలాగే ఉంటుంది."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
@@ -665,11 +665,11 @@ msgstr "సేవ్ చేయబడింది"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "వెతకండి"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "కథనాలను వెతకండి"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -690,7 +690,7 @@ msgstr "ఫలితం లేని శోధనలు"
 
 #: src/features/help/HelpAside.tsx
 msgid "See the full report"
-msgstr ""
+msgstr "పూర్తి నివేదికను చూడండి"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -723,11 +723,11 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "శీర్షికతో ప్రారంభించండి. వచనాన్ని తర్వాత రాస్తారు."
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "ప్రారంభమైంది"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpImport.tsx
@@ -761,11 +761,11 @@ msgstr "పేజీలు సందర్శకులకు పని చేయ
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "ఈ మైగ్రేషన్ చదవడానికి మాత్రమే ఉన్న సైన్-ఇన్ మళ్లీ ఉపయోగించబడుతుంది."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "ఈ హెల్ప్ సెంటర్ ఇకపై లేదు."
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -807,7 +807,7 @@ msgstr "సంస్కరణ చిత్తుప్రతిలో పున�
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "పబ్లిక్ పేజీని చూడండి"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
@@ -815,7 +815,7 @@ msgstr "వీక్షణలు"
 
 #: src/features/help/Articles.tsx
 msgid "Views, 7 days"
-msgstr ""
+msgstr "వీక్షణలు, 7 రోజులు"
 
 #: src/features/help/importText.ts
 msgid "Waiting to start"
@@ -823,7 +823,7 @@ msgstr "Waiting to start"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "సందర్శకులు ఏమి చదువుతారు"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

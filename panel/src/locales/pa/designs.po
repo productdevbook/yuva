@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# ਪਾਠ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ} other {# ਪਾਠਾਂ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -77,7 +77,7 @@ msgstr "Yuva ਦੇ ਨਵੇਂ ਵਰਜਨ ਨੇ ਇਹ ਡਿਜ਼ਾਈ�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "ਜਾਂਚ ਇੱਕ ਡਰਾਫ਼ਟ ਬ੍ਰਾਡਕਾਸਟ ਰਾਹੀਂ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਹਾਲੇ ਕੋਈ ਇਹ ਡਿਜ਼ਾਈਨ ਨਹੀਂ ਵਰਤਦਾ। ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਅਤੇ ਭੇਜਣ ਤੱਕ ਡਰਾਫ਼ਟ ਕਿਸੇ ਹੋਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਦਾ।"
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -97,7 +97,7 @@ msgstr "ਸੰਪਾਦਨ ਦੌਰਾਨ ਵੱਧ ਤੋਂ ਵੱਧ ਹਰ 
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "ਬਲਾਕ ਜੋੜੋ"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +244,7 @@ msgstr "ਬਟਨ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "ਮੁਹਿੰਮਾਂ"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,7 +252,7 @@ msgstr "ਰੱਦ ਕਰੋ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "ਰੱਦ ਕੀਤਾ। {name} ਜਿੱਥੇ ਸੀ ਉੱਥੇ ਹੀ ਰਹਿੰਦਾ ਹੈ।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
@@ -273,7 +273,7 @@ msgstr "ਜਾਂਚਾਂ"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "ਚੁਣੋ"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -303,7 +303,7 @@ msgstr "ਰੰਗ"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "ਕਾਲਮ {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +470,7 @@ msgstr "ਇੱਥੇ ਕੋਈ ਬਲਾਕ ਖਿੱਚੋ, ਜਾਂ ਸੂਚ
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "ਕਿਸੇ ਬਲਾਕ ਨੂੰ ਮੇਲ ਉੱਤੇ ਖਿੱਚੋ, ਜਾਂ ਚੁਣੇ ਬਲਾਕ ਤੋਂ ਬਾਅਦ ਜੋੜਨ ਲਈ Enter ਦਬਾਓ। ਚੁਣੇ ਬਲਾਕ ਨੂੰ ਕੀਬੋਰਡ ਨਾਲ ਹਿਲਾਉਣ ਲਈ M ਦਬਾਓ, ਫਿਰ Space, ਤੀਰ ਕੁੰਜੀਆਂ ਅਤੇ Space।"
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +478,7 @@ msgstr "ਬਲਾਕ ਇੱਥੇ ਸੁੱਟੋ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} ਛੱਡਿਆ ਗਿਆ।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -645,7 +645,7 @@ msgstr "ਚਿੱਤਰ ਵੱਧ ਤੋਂ ਵੱਧ 10 MB ਦੇ ਹੋ ਸਕ
 
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "ਵਰਤੋਂ ਵਿੱਚ"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -805,7 +805,7 @@ msgstr "ਕਾਪੀ ਬਣਾਓ"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "ਡਰਾਫ਼ਟ ਬਣਾਓ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +841,7 @@ msgstr "ਹੇਠਾਂ ਲਿਜਾਓ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "ਬਲਾਕ ਹਿਲਾਓ"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +871,7 @@ msgstr "ਨਿਊਜ਼ਲੈਟਰ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "ਅਗਲੀ ਭਾਸ਼ਾ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +931,7 @@ msgstr "ਆਫ਼ਲਾਈਨ। ਤੁਹਾਡੇ ਬਦਲਾਅ ਇਸ ਡ�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ਫ਼ੋਨ ਉੱਤੇ ਤੁਸੀਂ ਪਾਠ ਬਦਲ ਸਕਦੇ ਹੋ ਅਤੇ ਮੇਲ ਵੇਖ ਸਕਦੇ ਹੋ। ਬਲਾਕ ਅਤੇ ਲੇਆਉਟ ਕੰਪਿਊਟਰ ਉੱਤੇ ਬਦਲੇ ਜਾਂਦੇ ਹਨ।"
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -979,7 +979,7 @@ msgstr "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚੋਂ ਚਿੱਤ
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} ਚੁੱਕਿਆ ਗਿਆ।"
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +996,7 @@ msgstr "ਪ੍ਰੀਵਿਊ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} ਦੀ ਝਲਕ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1004,11 @@ msgstr "{title} ਦਾ ਪ੍ਰੀਵਿਊ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "ਕੰਪਿਊਟਰ ਉੱਤੇ ਝਲਕ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ਫ਼ੋਨ ਉੱਤੇ ਝਲਕ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1136,20 +1136,20 @@ msgstr "{name} ਚੁਣੋ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "ਸਭ ਚੁਣੋ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "ਵਿਖਾਏ ਸਾਰੇ ਡਿਜ਼ਾਈਨ ਚੁਣੋ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "ਕਰਸਰ ਹੇਠਲਾ ਡਿਜ਼ਾਈਨ ਚੁਣੋ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "ਜਾਂਚ ਭੇਜੋ"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1161,7 @@ msgstr "ਸੇਰਿਫ਼"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "ਸੈਟਿੰਗਾਂ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1186,6 @@ msgstr "ਗੂੜ੍ਹੇ ਰੰਗ ਵਿਖਾਓ"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "ਇਹਨਾਂ ਉੱਤੇ ਵਿਖਾਓ"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1337,7 +1333,7 @@ msgstr "ਇਸ ਸੰਸਕਰਣ ਦਾ ਲਾਜ਼ਮੀ ਫੁੱਟਰ ਅ�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "ਜਾਂਚ ਇਸ ਇਨਬਾਕਸ ਤੋਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1422,7 @@ msgstr "ਇਹ ਬਹੁਤ ਲੰਮਾ ਹੈ।"
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "ਇਸ ਮੇਲ ਵਿੱਚ ਹਾਲੇ ਕੋਈ ਪਾਠ ਨਹੀਂ।"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1454,7 @@ msgstr "ਤਿੰਨ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "ਬਲਾਕ ਚੁੱਕਣ ਲਈ Space ਦਬਾਓ। ਫਿਰ ਉਸਨੂੰ ਹਿਲਾਉਣ ਲਈ ਉੱਪਰ-ਹੇਠਾਂ ਤੀਰ ਕੁੰਜੀਆਂ, ਛੱਡਣ ਲਈ Space ਅਤੇ ਰੱਦ ਕਰਨ ਲਈ Escape ਵਰਤੋ।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
