@@ -32,11 +32,11 @@ export function MailPreview({
   preheader: string
 }) {
   const { t } = useLingui()
-  const [phone, setPhone] = useState(false)
+  const [look, setLook] = useState<"desktop" | "phone" | "dark">("desktop")
   const render = useRender(doc ? { document: doc, inbox_id: inboxId, locale } : null)
   return (
     <section aria-label={t`Preview`} className="flex min-w-0 flex-col gap-3">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <PersonAvatar name={sender || "?"} />
         <p className="flex min-w-0 flex-1 flex-col text-sm">
           <span className="truncate">{sender || t`Your name`}</span>
@@ -50,12 +50,13 @@ export function MailPreview({
         <Choices
           size="sm"
           label={t`Preview`}
-          value={phone ? "phone" : "desktop"}
+          value={look}
           options={[
             ["desktop", t`Desktop`],
             ["phone", t`Phone`],
+            ["dark", t`Dark`],
           ]}
-          onChange={(v) => setPhone(v === "phone")}
+          onChange={setLook}
         />
       </div>
       <div className="max-h-[70svh] overflow-y-auto rounded-xl border bg-muted">
@@ -63,8 +64,8 @@ export function MailPreview({
           <Preview
             html={render.data?.html}
             width={doc.theme.width}
-            phone={phone}
-            dark={false}
+            phone={look === "phone"}
+            dark={look === "dark"}
             error={render.error}
             stale={render.isPlaceholderData}
           />

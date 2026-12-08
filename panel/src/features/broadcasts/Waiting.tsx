@@ -6,6 +6,7 @@ import { DataTable, type Column } from "@/components/DataTable"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
 import { useEnrollments, useRemoveEnrollment } from "@/features/broadcasts/broadcastQueries"
+import { Part } from "@/features/broadcasts/ReportParts"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import type { Broadcast } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -75,14 +76,24 @@ export function Waiting({ b }: { b: Broadcast }) {
   return (
     <>
       <ErrorAlert error={remove.error ?? waiting.error} />
-      <DataTable
-        label={t`Waiting`}
-        columns={columns}
-        rows={rows}
-        rowKey={(e) => e.contact.id}
-        loading={waiting.isPending}
-        empty={<Trans>Nobody is waiting.</Trans>}
-      />
+      <Part
+        title={<Trans>Waiting</Trans>}
+        text={
+          <Trans>
+            When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone
+            you remove never gets this e-mail.
+          </Trans>
+        }
+      >
+        <DataTable
+          label={t`Waiting`}
+          columns={columns}
+          rows={rows}
+          rowKey={(e) => e.contact.id}
+          loading={waiting.isPending}
+          empty={<Trans>Nobody is waiting.</Trans>}
+        />
+      </Part>
       <MoreButton query={waiting} />
       {dialog}
     </>

@@ -53,7 +53,6 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const tabs: [Tab, string][] = [
     ["report", t`Report`],
     ...(canManage ? [["recipients", t`Recipients`] as [Tab, string]] : []),
-    ["broadcast", t`Details`],
   ]
   const asked = params.get("tab")
   const tab = scheduled ? "broadcast" : (tabs.find(([v]) => v === asked)?.[0] ?? "report")
@@ -124,8 +123,8 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
           <span dir="auto">{b.subject}</span>
         </>
       }
-      nav={!scheduled && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
-      aside={<BroadcastAside b={b} />}
+      nav={!scheduled && tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
+      aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={
         <>
           {main && (
