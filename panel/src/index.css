@@ -57,6 +57,9 @@
 }
 
 :root {
+    --header-h: 0px;
+    --tab-bar: calc(3.5rem + env(safe-area-inset-bottom));
+    --tab-inset: 0px;
     --background: oklch(1 0 0);
     --foreground: #33312e;
     --card: oklch(1 0 0);

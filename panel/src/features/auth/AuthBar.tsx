@@ -1,17 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
 import { GlobeIcon, MoonIcon, SunIcon } from "lucide-react"
+import { lazy } from "react"
 
+import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { locales, type Locale } from "@/i18n"
 import { setTheme, useTheme } from "@/lib/theme"
-import { useChangeLocale } from "@/lib/useChangeLocale"
+
+const LanguageItems = lazy(() => import("@/features/auth/LanguageItems").then((m) => ({ default: m.LanguageItems })))
 
 function isDark() {
   return document.documentElement.classList.contains("dark")
@@ -20,7 +16,6 @@ function isDark() {
 export function AuthBar({ context }: { context?: React.ReactNode }) {
   const { t, i18n } = useLingui()
   useTheme()
-  const changeLocale = useChangeLocale()
   const dark = isDark()
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
@@ -28,21 +23,18 @@ export function AuthBar({ context }: { context?: React.ReactNode }) {
       <span className="font-semibold">Yuva</span>
       {context && <span className="ms-1 min-w-0 truncate text-sm text-muted-foreground">{context}</span>}
       <div className="ms-auto flex shrink-0 items-center gap-1">
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="sm" aria-label={t`Language`} />}>
-            <GlobeIcon data-icon="inline-start" />
-            <span className="max-sm:sr-only">{locales[i18n.locale as Locale] ?? i18n.locale}</span>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="max-h-80 w-48 overflow-y-auto">
-            <DropdownMenuRadioGroup value={i18n.locale} onValueChange={(v) => changeLocale(v as Locale)}>
-              {Object.entries(locales).map(([value, label]) => (
-                <DropdownMenuRadioItem closeOnClick key={value} value={value}>
-                  {label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <MenuButton
+          align="end"
+          className="max-h-80 w-48 overflow-y-auto"
+          button={
+            <Button variant="ghost" size="sm" aria-label={t`Language`}>
+              <GlobeIcon data-icon="inline-start" />
+              <span className="max-sm:sr-only">{locales[i18n.locale as Locale] ?? i18n.locale}</span>
+            </Button>
+          }
+        >
+          <LanguageItems />
+        </MenuButton>
         <Button
           variant="ghost"
           size="icon-sm"

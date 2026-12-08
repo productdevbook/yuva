@@ -151,7 +151,7 @@ export function ListHead({
       {!action && (
         <Button
           size="icon-lg"
-          className="fixed end-4 bottom-20 z-20 size-14 rounded-2xl shadow-lg md:hidden"
+          className="fixed end-4 bottom-[calc(var(--tab-inset)+1.5rem)] z-20 size-14 rounded-2xl shadow-lg md:hidden"
           aria-label={t`New conversation`}
           onClick={write}
         >

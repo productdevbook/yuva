@@ -5,10 +5,9 @@ import { AppHeader } from "@/app/AppHeader"
 import { AppSidebar } from "@/app/AppSidebar"
 import { ConnectionBanner } from "@/app/ConnectionBanner"
 import { useIsPhone, usePhoneChrome } from "@/app/frame"
+import { toggleNavSheet } from "@/app/navSheet"
 import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
 import { TabBar } from "@/app/TabBar"
-import { SidebarProvider } from "@/components/ui/sidebar"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { useInboxLink } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -72,6 +71,9 @@ export function AppShell() {
       if (key === "k") {
         e.preventDefault()
         setLayer((l) => (l === "commands" ? null : "commands"))
+      } else if (key === "b") {
+        e.preventDefault()
+        toggleNavSheet()
       } else if (key === ",") {
         e.preventDefault()
         navigate("/settings")
@@ -82,9 +84,12 @@ export function AppShell() {
   }, [navigate])
 
   return (
-    <TooltipProvider>
+    <>
       <Title />
-      <SidebarProvider defaultOpen={false} className={cn("flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}>
+      <div
+        className={cn("flex w-full flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}
+        style={{ "--tab-inset": tabBar ? "var(--tab-bar)" : "0px" } as React.CSSProperties}
+      >
         {header ? (
           <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
         ) : (
@@ -94,7 +99,7 @@ export function AppShell() {
           className={cn(
             "flex min-w-0 flex-1 flex-col bg-background",
             pane && "min-h-0 overflow-hidden",
-            tabBar && "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"
+            tabBar && "pb-(--tab-bar)"
           )}
         >
           <ConnectionBanner />
@@ -103,12 +108,12 @@ export function AppShell() {
           </Suspense>
         </main>
         {tabBar && <TabBar />}
-      </SidebarProvider>
+      </div>
       <Suspense fallback={null}>
         {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}
         {layer === "keys" && <ShortcutSheet onClose={() => setLayer(null)} />}
         <RequiredFieldsHost />
       </Suspense>
-    </TooltipProvider>
+    </>
   )
 }

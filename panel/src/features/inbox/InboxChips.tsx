@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { Link, useNavigate } from "react-router"
+import { lazy } from "react"
+import { Link } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
 import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { useInboxNavGroups, useInboxNavKey } from "@/features/inbox/InboxNav"
 import { useViewNames } from "@/features/inbox/viewNames"
@@ -13,9 +13,10 @@ import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
+const ProductItems = lazy(() => import("@/features/inbox/ProductItems").then((m) => ({ default: m.ProductItems })))
+
 export function InboxChips({ address, views }: { address: InboxAddress; views: ViewActions }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
   const names = useViewNames()
   const products = useProducts() ?? []
   const { main, saved, mail } = useInboxNavGroups(address, views, true)
@@ -47,19 +48,7 @@ export function InboxChips({ address, views }: { address: InboxAddress; views: V
             </Button>
           }
         >
-          <DropdownMenuRadioGroup
-            value={address.product}
-            onValueChange={(v: string) => void navigate(address.href({ product: v || undefined }))}
-          >
-            <DropdownMenuRadioItem closeOnClick value="">
-              {t`All products`}
-            </DropdownMenuRadioItem>
-            {products.map((p) => (
-              <DropdownMenuRadioItem closeOnClick key={p.id} value={p.id}>
-                <span className="truncate">{p.inbox.name}</span>
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
+          <ProductItems address={address} products={products} />
         </MenuButton>
       )}
       {chips.map((c) => {

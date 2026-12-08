@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useSyncExternalStore } from "react"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
 
@@ -42,4 +42,19 @@ export const PHONE = "(max-width: 639px)"
 
 export function useIsPhone() {
   return useMediaQuery(PHONE)
+}
+
+export function useHeaderHeight() {
+  return useCallback((el: HTMLElement | null) => {
+    if (!el) return
+    const root = document.documentElement
+    const set = () => root.style.setProperty("--header-h", `${el.offsetHeight}px`)
+    set()
+    const watch = new ResizeObserver(set)
+    watch.observe(el)
+    return () => {
+      watch.disconnect()
+      root.style.removeProperty("--header-h")
+    }
+  }, [])
 }
