@@ -20,6 +20,7 @@ const FieldsPage = page(() => import("@/features/settings/inbox/FieldsPage"), "F
 const InvitesPage = page(() => import("@/features/settings/team/InvitesPage"), "InvitesPage")
 const IssueTrackersPage = page(() => import("@/features/settings/connections/IssueTrackersPage"), "IssueTrackersPage")
 const LabelsPage = page(() => import("@/features/settings/inbox/LabelsPage"), "LabelsPage")
+const MacroPage = page(() => import("@/features/settings/inbox/MacroPage"), "MacroPage")
 const MacrosPage = page(() => import("@/features/settings/inbox/MacrosPage"), "MacrosPage")
 const MemberPage = page(() => import("@/features/settings/team/MemberPage"), "MemberPage")
 const MembersPage = page(() => import("@/features/settings/team/MembersPage"), "MembersPage")
@@ -27,12 +28,14 @@ const MigrationPage = page(() => import("@/features/migrations/MigrationPage"), 
 const MigrationsPage = page(() => import("@/features/migrations/MigrationsPage"), "default")
 const NewMigrationPage = page(() => import("@/features/migrations/MigrationPage"), "NewMigrationPage")
 const NotificationsPage = page(() => import("@/features/settings/you/NotificationsPage"), "NotificationsPage")
+const PolicyPage = page(() => import("@/features/settings/inbox/PolicyPage"), "PolicyPage")
 const ProductSettingsPage = page(
   () => import("@/features/settings/products/ProductSettingsPage"),
   "ProductSettingsPage"
 )
 const ProductsPage = page(() => import("@/features/settings/products/ProductsPage"), "ProductsPage")
 const ProfilePage = page(() => import("@/features/settings/you/ProfilePage"), "ProfilePage")
+const RulePage = page(() => import("@/features/settings/rules/RulePage"), "RulePage")
 const RulesPage = page(() => import("@/features/settings/rules/RulesPage"), "RulesPage")
 const SavedRepliesPage = page(() => import("@/features/settings/inbox/SavedRepliesPage"), "SavedRepliesPage")
 const SignaturePage = page(() => import("@/features/settings/you/SignaturePage"), "SignaturePage")
@@ -67,8 +70,11 @@ export function SettingsRoutes() {
       <Route path="labels" element={<LabelsPage />} />
       <Route path="canned-replies" element={<SavedRepliesPage />} />
       <Route path="macros" element={<MacrosPage />} />
+      <Route path="macros/:macroId" element={<MacroPage />} />
       <Route path="automation" element={<RulesPage />} />
+      <Route path="automation/:ruleId" element={<RulePage />} />
       <Route path="sla" element={<SlaPage />} />
+      <Route path="sla/:policyId" element={<PolicyPage />} />
       <Route path="fields" element={<FieldsPage />} />
       <Route path="members" element={<Navigate to="/team" replace />} />
       <Route path="teams" element={<Navigate to="/team/teams" replace />} />
