@@ -15,7 +15,8 @@ import { CurrentContext, type Current } from "@/features/conversation/current"
 import { Panel } from "@/features/conversation/details/Panel"
 import { usePanel } from "@/features/conversation/details/usePanel"
 import { FindBar } from "@/features/conversation/FindBar"
-import { Header } from "@/features/conversation/header/Header"
+import { Header, PhoneFacts, useTitle } from "@/features/conversation/header/Header"
+import { TopBar, type ListPlace } from "@/features/conversation/header/TopBar"
 import { useChatFallback } from "@/features/conversation/messages/fallback"
 import { Timeline } from "@/features/conversation/messages/Timeline"
 import { Notices } from "@/features/conversation/Notices"
@@ -47,6 +48,8 @@ type Props = {
   id: string
   active: boolean
   back?: string
+  place?: string
+  list?: ListPlace
   onNext: () => void
   onReturn: () => void
   onLeave: () => void
@@ -81,6 +84,8 @@ function Loaded({
   channel,
   active,
   back,
+  place,
+  list,
   onNext,
   onReturn,
   onLeave,
@@ -139,19 +144,24 @@ function Loaded({
   usePageActions({ title: t`This conversation`, actions: groups.flat() }, active)
   const drop = useFileDrop(editable, (files) => composer.call((h) => h.addFiles(files)))
   useOpenRequests(thread, composer)
+  const title = useTitle(messages.hasNextPage ? undefined : thread.inbound[0]?.body)
+  const waiting = unanswered(c, thread.shown)
+  const count = messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length
   return (
     <CurrentContext value={current}>
+      <TopBar
+        title={title}
+        back={back}
+        place={place}
+        list={list}
+        open={open}
+        onOpen={setOpen}
+        groups={groups}
+        keys={active}
+      />
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 lg:px-6" data-conversation-id={c.id}>
-        <Header
-          back={back}
-          waiting={unanswered(c, thread.shown)}
-          opening={messages.hasNextPage ? undefined : thread.inbound[0]?.body}
-          count={messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length}
-          open={open}
-          onOpen={setOpen}
-          groups={groups}
-          keys={active}
-        />
+        <Header title={title} waiting={waiting} count={count} />
+        <PhoneFacts waiting={waiting} count={count} />
         <div
           ref={box}
           className={cn(
