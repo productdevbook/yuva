@@ -3,18 +3,21 @@ import { HourglassIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Input } from "@/components/ui/input"
+import { NewConversation } from "@/features/compose/NewConversation"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { THREAD_KEYS } from "@/features/discussions/keys"
-import { useDiscussion, useUpdateDiscussion } from "@/features/discussions/queries"
+import { useDiscussion, useModerate, useUpdateDiscussion } from "@/features/discussions/queries"
 import { Thread } from "@/features/discussions/Thread"
 import { LinkField, LinkForm } from "@/features/linking/LinkForm"
 import { Callout } from "@/features/public/Callout"
 import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
 import { Opening } from "@/features/public/writing/Opening"
+import { useAltKey } from "@/hooks/use-alt-key"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Discussion } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
+import { alt } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
 
 function TitleForm({ d, onClose }: { d: Discussion; onClose: () => void }) {
@@ -68,8 +71,25 @@ export function ThreadPage({
   const { data, error, refetch } = useDiscussion(id)
   const update = useUpdateDiscussion(id)
   const [naming, setNaming] = useState(false)
+  const [privately, setPrivately] = useState(false)
+  const moderate = useModerate()
   useHotkeys({ Escape: onBack })
   const d = data?.discussion
+  const hideable = d?.state === "published" || d?.state === "hidden"
+  const toggleHidden = () => {
+    if (!d || !hideable) return
+    const hidden = d.state === "hidden"
+    moderate.mutate(
+      { postId: d.opening_post_id, to: hidden ? "published" : "hidden" },
+      {
+        onSuccess: () => void toast(hidden ? t`Shown to readers` : t`Hidden from readers`),
+        onError: (e) => void toast(errorText(e)),
+      }
+    )
+  }
+  const contactId = d?.author.contact_id
+  useAltKey("KeyH", toggleHidden)
+  useAltKey("KeyC", () => contactId && setPrivately(true))
   const look = d ? view(d) : []
   const change: PageAction[] = d
     ? [
@@ -87,6 +107,26 @@ export function ThreadPage({
               }
             ),
         },
+        ...(hideable
+          ? [
+              {
+                id: "thread-hide",
+                label: d.state === "hidden" ? t`Show to readers` : t`Hide from readers`,
+                keys: `${alt} h`,
+                run: toggleHidden,
+              },
+            ]
+          : []),
+        ...(contactId
+          ? [
+              {
+                id: "thread-private",
+                label: t`Turn into a private conversation`,
+                keys: `${alt} c`,
+                run: () => setPrivately(true),
+              },
+            ]
+          : []),
       ]
     : []
   usePageActions({ title: from, actions: [...look, ...change] })
@@ -118,6 +158,9 @@ export function ThreadPage({
       <Thread discussion={d} posts={data.posts} />
       {after?.(d)}
       {naming && <TitleForm d={d} onClose={() => setNaming(false)} />}
+      {privately && contactId && (
+        <NewConversation contactId={contactId} subject={d.title} onClose={() => setPrivately(false)} />
+      )}
     </ItemFrame>
   )
 }
