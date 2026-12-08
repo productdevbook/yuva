@@ -1,3 +1,4 @@
+import { usePhoneFrame, type PhoneFrame } from "@/app/frame"
 import { usePlacePage } from "@/app/PlaceTabs"
 import { cn } from "@/lib/utils"
 
@@ -13,6 +14,8 @@ export function Page({
   measure,
   aside,
   scroller,
+  phone,
+  titleOnPhone = true,
   children,
 }: {
   title: React.ReactNode
@@ -26,8 +29,11 @@ export function Page({
   measure?: string
   aside?: React.ReactNode
   scroller?: React.Ref<HTMLDivElement>
+  phone?: PhoneFrame
+  titleOnPhone?: boolean
   children: React.ReactNode
 }) {
+  usePhoneFrame(phone ?? (back ? { header: false, tabBar: false } : {}))
   const here = usePlacePage().page
   const heading = named ?? (tabs && here ? here.label : title)
   const body = aside ? (
@@ -42,7 +48,7 @@ export function Page({
   const head = item ? (
     <div className="flex flex-col">
       {back && <div className="mb-1">{back}</div>}
-      <header className="flex flex-wrap items-start gap-x-4 gap-y-2">
+      <header className={cn("flex flex-wrap items-start gap-x-4 gap-y-2", !titleOnPhone && "max-sm:[&>h1]:hidden")}>
         <h1 className="min-w-0 flex-1 text-2xl leading-tight font-normal break-words md:text-[2rem]" dir="auto">
           {heading}
           {note !== undefined && <span className="ms-2 font-light text-muted-foreground tabular-nums">{note}</span>}
@@ -56,7 +62,12 @@ export function Page({
     </div>
   ) : (
     <>
-      <header className="flex min-h-9 flex-wrap items-center gap-2">
+      <header
+        className={cn(
+          "flex min-h-9 flex-wrap items-center gap-2",
+          !titleOnPhone && "max-sm:min-h-0 max-sm:[&>h1]:hidden"
+        )}
+      >
         <h1 className="min-w-0 truncate text-xl font-medium" dir="auto">
           {heading}
           {note !== undefined && (
@@ -67,23 +78,29 @@ export function Page({
       </header>
     </>
   )
+  const column = (width?: string) => (
+    <div className={cn("mx-auto flex w-full flex-col gap-4 lg:gap-6", width)}>
+      {head}
+      {body}
+    </div>
+  )
+  if (tabs)
+    return (
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div className="grid flex-1 md:grid-cols-[15rem_minmax(0,1fr)]">
+          <div className="px-4 pt-4 md:border-e md:bg-sidebar md:px-4 md:py-5 md:[&_[aria-current=page]]:bg-sidebar-accent">
+            {tabs}
+          </div>
+          <div className="flex min-w-0 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+            <div className="mx-auto w-full max-w-6xl">{column()}</div>
+          </div>
+        </div>
+      </div>
+    )
   return (
     <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-        {tabs ? (
-          <div className="grid items-start gap-6 md:grid-cols-[200px_minmax(0,1fr)]">
-            {tabs}
-            <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-              {head}
-              {body}
-            </div>
-          </div>
-        ) : (
-          <div className={cn("mx-auto flex w-full flex-col gap-4 lg:gap-6", !aside && measure)}>
-            {head}
-            {body}
-          </div>
-        )}
+        {column(aside ? undefined : measure)}
       </div>
     </div>
   )

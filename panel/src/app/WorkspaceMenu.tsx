@@ -20,17 +20,17 @@ export function WorkspaceMark({ name }: { name: string }) {
   )
 }
 
-export function WorkspaceMenu() {
+export function WorkspaceMenu({ compact }: { compact?: boolean }) {
   const { membership } = useSession()
   const { name } = membership.workspace
   const product = useProduct().id
   const face = (
     <>
       <WorkspaceMark name={name} />
-      <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>
+      {!compact && <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>}
     </>
   )
-  const look = "h-9 gap-2 px-1.5"
+  const look = compact ? "size-10 p-0" : "h-9 gap-2 px-1.5"
   return (
     <MenuButton
       align="start"
@@ -38,7 +38,7 @@ export function WorkspaceMenu() {
       button={
         <Button variant="ghost" className={look} aria-label={name}>
           {face}
-          <ChevronDownIcon className="size-3! text-muted-foreground max-sm:hidden" />
+          {!compact && <ChevronDownIcon className="size-3! text-muted-foreground max-sm:hidden" />}
         </Button>
       }
     >

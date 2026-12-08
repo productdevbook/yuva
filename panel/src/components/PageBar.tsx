@@ -23,7 +23,7 @@ export function PageBar({
 }) {
   const { t } = useLingui()
   return (
-    <div className="sticky top-0 z-20 flex h-[52px] shrink-0 items-center gap-4 border-b bg-background px-6">
+    <div className="sticky top-0 z-20 flex h-[52px] shrink-0 items-center gap-4 border-b bg-background px-4 sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-2">
         {parent && (
           <>
@@ -46,7 +46,7 @@ export function PageBar({
           <MenuButton
             align="end"
             button={
-              <Button variant="outline" size="icon" aria-label={t`More actions`}>
+              <Button variant="outline" size="icon" className="max-sm:size-10" aria-label={t`More actions`}>
                 <EllipsisIcon />
               </Button>
             }

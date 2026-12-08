@@ -2,8 +2,11 @@ import { lazy, Suspense, useEffect, useState } from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 
 import { AppHeader } from "@/app/AppHeader"
+import { AppSidebar } from "@/app/AppSidebar"
 import { ConnectionBanner } from "@/app/ConnectionBanner"
+import { useIsPhone, usePhoneChrome } from "@/app/frame"
 import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
+import { TabBar } from "@/app/TabBar"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { useInboxLink } from "@/features/inbox/address"
@@ -41,6 +44,10 @@ export function AppShell() {
   const inInbox = /^\/inbox(\/|$)/.test(path)
   const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path)
   const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
+  const phone = useIsPhone()
+  const chrome = usePhoneChrome()
+  const header = !phone || chrome.header
+  const tabBar = phone && chrome.tabBar && !pane
   useRealtime(workspaceId, membership.member_id)
   useRegisterPushOnStart()
 
@@ -76,13 +83,24 @@ export function AppShell() {
     <TooltipProvider>
       <Title />
       <SidebarProvider defaultOpen={false} className={cn("flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}>
-        <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
-        <main className={cn("flex min-w-0 flex-1 flex-col bg-background", pane && "min-h-0 overflow-hidden")}>
+        {header ? (
+          <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
+        ) : (
+          <AppSidebar onKeys={() => setLayer("keys")} className="hidden" />
+        )}
+        <main
+          className={cn(
+            "flex min-w-0 flex-1 flex-col bg-background",
+            pane && "min-h-0 overflow-hidden",
+            tabBar && "pb-[calc(3.5rem+env(safe-area-inset-bottom))]"
+          )}
+        >
           <ConnectionBanner />
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>
         </main>
+        {tabBar && <TabBar />}
       </SidebarProvider>
       <Suspense fallback={null}>
         {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}

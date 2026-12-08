@@ -17,7 +17,7 @@ const NewBroadcastDialog = lazy(() =>
   import("@/features/broadcasts/NewBroadcastDialog").then((m) => ({ default: m.NewBroadcastDialog }))
 )
 
-export function NewMenu() {
+export function NewMenu({ compact }: { compact?: boolean }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const inboxLink = useInboxLink()
@@ -35,10 +35,16 @@ export function NewMenu() {
         align="end"
         className="w-52"
         button={
-          <Button variant="outline">
-            <PlusIcon data-icon="inline-start" />
-            {t`New`}
-          </Button>
+          compact ? (
+            <Button variant="ghost" size="icon" className="size-10" aria-label={t`New`} title={t`New`}>
+              <PlusIcon />
+            </Button>
+          ) : (
+            <Button variant="outline">
+              <PlusIcon data-icon="inline-start" />
+              {t`New`}
+            </Button>
+          )
         }
       >
         <NewItems broadcasts={broadcasts} onPick={pick} />

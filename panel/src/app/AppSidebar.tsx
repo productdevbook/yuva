@@ -81,7 +81,7 @@ function Products() {
   )
 }
 
-export function AppSidebar({ onKeys }: { onKeys: () => void }) {
+export function AppSidebar({ onKeys, className }: { onKeys: () => void; className?: string }) {
   const { t } = useLingui()
   const { pathname } = useLocation()
   const [shown, show] = useNavSheet()
@@ -94,7 +94,15 @@ export function AppSidebar({ onKeys }: { onKeys: () => void }) {
   return (
     <Sheet open={shown} onOpenChange={show}>
       <SheetTrigger
-        render={<Button variant="outline" size="icon" aria-label={t`Open the menu`} title={t`Open the menu`} />}
+        render={
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label={t`Open the menu`}
+            title={t`Open the menu`}
+            className={className}
+          />
+        }
       >
         <MenuIcon />
       </SheetTrigger>
