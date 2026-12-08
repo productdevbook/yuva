@@ -2,16 +2,14 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ChartLineIcon, PlusIcon } from "lucide-react"
 import { Link, Navigate, useLocation, useNavigate } from "react-router"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
 import { DataTable } from "@/components/DataTable"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { Page } from "@/components/Page"
-import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { AddProperty } from "@/features/analytics/AddProperty"
 import { UsageNotice } from "@/features/analytics/UsageNotice"
 import { useScopedProperties } from "@/features/analytics/views"
+import { ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { useNow } from "@/hooks/use-now"
 import { formatRelative } from "@/lib/format"
 import { usePageActions } from "@/lib/pageActions"
@@ -42,8 +40,15 @@ export function PropertiesPage({ adding = false }: { adding?: boolean }) {
     </Button>
   )
   return (
-    <Page title={t`Reports`} actions={!blank && button} tabs={<PlaceTabs />}>
-      <ScopeChip />
+    <ReportPage
+      title={t`Visitors`}
+      actions={
+        <>
+          <ProductPick />
+          {!blank && button}
+        </>
+      }
+    >
       <UsageNotice usage={list.data?.usage} />
       {list.error && !list.data ? (
         <ListError error={list.error} onRetry={() => void list.refetch()} />
@@ -107,6 +112,6 @@ export function PropertiesPage({ adding = false }: { adding?: boolean }) {
         />
       )}
       {adding && canManage && <AddProperty onClose={() => void navigate("/analytics", { replace: true })} />}
-    </Page>
+    </ReportPage>
   )
 }

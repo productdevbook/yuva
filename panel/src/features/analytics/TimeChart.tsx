@@ -5,6 +5,7 @@ import { lazy, Suspense, useState } from "react"
 import { ChartBlock } from "@/components/ChartBlock"
 import { IconButton } from "@/components/IconButton"
 import { useCurrentProperty } from "@/features/analytics/current"
+import { Card, CardBody } from "@/features/reports/Card"
 import { SUPPORT_FILTERS } from "@/features/analytics/insightText"
 import { noteMarks } from "@/features/analytics/noteMarks"
 import { Notes } from "@/features/analytics/Notes"
@@ -25,6 +26,7 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
   const [adding, setAdding] = useState(false)
   const support = metric === "conversations"
   const grain = grainFor(view.range, metric)
+  const compare = view.compare ?? { with: "previous" as const }
   const q = useAnalytics(property.id, {
     dataset: support ? "support" : undefined,
     metrics: [metric],
@@ -32,7 +34,7 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
     range: view.range,
     ...scopeOf(view),
     ...(support ? { filters: view.filters.filter((f) => SUPPORT_FILTERS.includes(f.dimension)) } : {}),
-    compare: view.compare,
+    compare,
     goal_id: goalId,
   })
   const notes = useAnnotations(property.id, q.data?.meta.from, q.data?.meta.to).data ?? []
@@ -49,7 +51,7 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
   const all = (q.data?.rows ?? []).map((r, i) => ({
     at: r.dimensions[0] ?? "",
     value: num(r.metrics, metric) ?? 0,
-    ...(view.compare ? { previous: num(before[i]?.metrics, metric) ?? 0 } : {}),
+    ...(before.length > 0 ? { previous: num(before[i]?.metrics, metric) } : {}),
   }))
   const { kept, partial } = openBucket(
     all.map((r) => r.at),
@@ -59,43 +61,45 @@ export function TimeChart({ metric, goalId }: { metric: NumMetric; goalId?: stri
   const rows = all.slice(0, kept)
   const per = grain === "time:week" ? t`per week` : hour ? t`per hour` : t`per day`
   return (
-    <div className="flex min-w-0 flex-col gap-2">
-      <ChartBlock
-        title={`${text.metric[metric]} ${per}`}
-        actions={
-          !share && (
-            <IconButton label={t`Add note`} onClick={() => setAdding(true)}>
-              <StickyNoteIcon />
-            </IconButton>
-          )
-        }
-        loading={q.isPending}
-        error={q.error && <QueryProblem error={q.error} />}
-        empty={<Trans>Nothing counted in this range.</Trans>}
-        rows={rows}
-        partial={partial}
-        compared={!!view.compare}
-        series={[
-          { key: "value", label: text.metric[metric], color: "var(--chart-1)" },
-          ...(view.compare
-            ? [{ key: "previous", label: t`Compared days`, color: "var(--chart-3)", dashed: true }]
-            : []),
-        ]}
-        name={name}
-        format={(v) => formatMetric(metric, v, i18n.locale)}
-        decimals={isFractional(metric)}
-        marks={noteMarks(
-          notes,
-          rows.map((r) => r.at),
-          grain
-        )}
-      />
-      {!share && <Notes propertyId={property.id} items={notes} />}
+    <Card>
+      <CardBody className="pt-3.5">
+        <ChartBlock
+          title={`${text.metric[metric]} ${per}`}
+          actions={
+            !share && (
+              <IconButton label={t`Add note`} onClick={() => setAdding(true)}>
+                <StickyNoteIcon />
+              </IconButton>
+            )
+          }
+          loading={q.isPending}
+          error={q.error && <QueryProblem error={q.error} />}
+          empty={<Trans>Nothing counted in this range.</Trans>}
+          rows={rows}
+          partial={partial}
+          compared={before.length > 0}
+          series={[
+            { key: "value", label: text.metric[metric], color: "var(--chart-1)" },
+            ...(before.length > 0
+              ? [{ key: "previous", label: t`Compared days`, color: "var(--chart-3)", dashed: true }]
+              : []),
+          ]}
+          name={name}
+          format={(v) => formatMetric(metric, v, i18n.locale)}
+          decimals={isFractional(metric)}
+          marks={noteMarks(
+            notes,
+            rows.map((r) => r.at),
+            grain
+          )}
+        />
+        {!share && <Notes propertyId={property.id} items={notes} />}
+      </CardBody>
       {adding && (
         <Suspense fallback={null}>
           <NoteDialog propertyId={property.id} onClose={() => setAdding(false)} />
         </Suspense>
       )}
-    </div>
+    </Card>
   )
 }

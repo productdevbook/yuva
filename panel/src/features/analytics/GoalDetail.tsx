@@ -1,25 +1,29 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
 import { BackButton } from "@/components/BackButton"
 import { Bars } from "@/components/Bars"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
-import { Stats } from "@/components/Stats"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useCurrentProperty } from "@/features/analytics/current"
 import { GoalDialog } from "@/features/analytics/GoalDialog"
 import { useGoalText } from "@/features/analytics/goalText"
-import { useAnalytics, useDeleteGoal, useShare } from "@/features/analytics/queries"
+import { alertTime, useAlertText } from "@/features/analytics/alertText"
+import { useAlerts, useAnalytics, useDeleteGoal, useShare } from "@/features/analytics/queries"
 import { QueryProblem } from "@/features/analytics/QueryProblem"
 import { useRevenueStats } from "@/features/analytics/Revenue"
 import { RowLabel } from "@/features/analytics/RowLabel"
 import { scopeOf, useView } from "@/features/analytics/state"
+import { StatTiles } from "@/features/analytics/StatTiles"
 import { TimeChart } from "@/features/analytics/TimeChart"
+import { Card, CardBody } from "@/features/reports/Card"
 import { formatCompact, formatMetric, num, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
 import { change } from "@/features/overview/data"
 import { ApiError, type AnalyticsFilterDimension, type AnalyticsGoal, type AnalyticsShareView } from "@/lib/api"
+import { useNow } from "@/hooks/use-now"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
 import { useOptionalSession } from "@/lib/session"
@@ -57,11 +61,9 @@ function ComesFrom({ goal }: { goal: AnalyticsGoal }) {
   const rows = (q.data?.rows ?? []).filter((r) => num(r.metrics, "conversions"))
   if (dims.length === 0 || rows.length === 0) return null
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-medium">
-          <Trans>Where conversions come from</Trans>
-        </h2>
+    <Card
+      title={<Trans>Where conversions come from</Trans>}
+      actions={
         <div className="w-40">
           <PickSelect
             label={t`Breakdown`}
@@ -70,20 +72,46 @@ function ComesFrom({ goal }: { goal: AnalyticsGoal }) {
             onChange={(d) => setPicked(d as AnalyticsFilterDimension)}
           />
         </div>
-      </div>
-      <Bars
-        label={t`Where conversions come from`}
-        rows={rows.map((r, i) => {
-          const count = num(r.metrics, "conversions") ?? 0
-          const rate = formatMetric("conversion_rate", num(r.metrics, "conversion_rate"), i18n.locale)
-          return {
-            key: `${r.dimensions[0] ?? ""}${i}`,
-            label: <RowLabel dim={by} row={r} />,
-            value: count,
-            shown: `${formatCompact(count, i18n.locale)} · ${rate}`,
-          }
-        })}
-      />
+      }
+    >
+      <CardBody>
+        <Bars
+          label={t`Where conversions come from`}
+          rows={rows.map((r, i) => {
+            const count = num(r.metrics, "conversions") ?? 0
+            const rate = formatMetric("conversion_rate", num(r.metrics, "conversion_rate"), i18n.locale)
+            return {
+              key: `${r.dimensions[0] ?? ""}${i}`,
+              label: <RowLabel dim={by} row={r} />,
+              value: count,
+              shown: `${formatCompact(count, i18n.locale)} · ${rate}`,
+            }
+          })}
+        />
+      </CardBody>
+    </Card>
+  )
+}
+
+function GoalAlert({ goal }: { goal: AnalyticsGoal }) {
+  const { i18n } = useLingui()
+  const property = useCurrentProperty()
+  const text = useAlertText()
+  const now = useNow(3_600_000)
+  const alert = (useAlerts(property.id).data?.pages.flatMap((x) => x.items) ?? []).find(
+    (a) => a.kind === "goal_drop" && a.goal_id === goal.id && Date.parse(`${a.day}T00:00:00Z`) > now - 14 * 86_400_000
+  )
+  if (!alert) return null
+  const when = alertTime(alert, i18n.locale, property.timezone)
+  return (
+    <section className="flex gap-3 rounded-[10px] border border-warn/40 bg-warn/5 p-4 text-sm">
+      <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-medium">
+          {text.kind.goal_drop} · {when}
+        </span>
+        <span dir="auto">{text.sentence(alert)}</span>
+      </span>
     </section>
   )
 }
@@ -91,10 +119,11 @@ function ComesFrom({ goal }: { goal: AnalyticsGoal }) {
 const KPIS: NumMetric[] = ["conversions", "conversion_rate", "completions"]
 
 export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () => void }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useAnalyticsText()
   const describe = useGoalText()
   const canManage = !!useOptionalSession()?.canManage
+  const share = useShare()
   const property = useCurrentProperty()
   const { view } = useView()
   const revenueStats = useRevenueStats()
@@ -105,7 +134,7 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
     metrics: [...KPIS, "revenue"],
     range: view.range,
     ...scopeOf(view),
-    compare: view.compare,
+    compare: view.compare ?? { with: "previous" },
     goal_id: goal.id,
   })
   const totals = q.data?.totals
@@ -114,10 +143,13 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
   const since = formatDate(`${goal.counts_from}T12:00:00Z`, i18n.locale)
   const inUse = remove.error instanceof ApiError && remove.error.code === "goal_in_use"
   return (
-    <div className="flex flex-col gap-5">
-      <BackButton onClick={onBack}>
-        <Trans>All goals</Trans>
-      </BackButton>
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className="lg:hidden">
+        <BackButton onClick={onBack}>
+          <Trans>All goals</Trans>
+        </BackButton>
+      </div>
+      {!share && <GoalAlert goal={goal} />}
       <div className="flex flex-wrap items-start gap-2">
         <div className="me-auto flex min-w-0 flex-col">
           <h2 className="text-lg font-medium">{goal.name}</h2>
@@ -161,7 +193,8 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
         </p>
       )}
       <QueryProblem error={q.error} />
-      <Stats
+      <StatTiles
+        label={goal.name}
         loading={q.isPending}
         stats={[
           ...KPIS.map((m) => ({
@@ -169,7 +202,8 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
             label: text.metric[m],
             help: text.metricHelp[m],
             value: formatMetric(m, num(totals, m), i18n.locale),
-            change: view.compare && change(num(totals, m), num(before, m)),
+            change: change(num(totals, m), num(before, m)),
+            note: num(before, m) === undefined ? undefined : t`before ${formatMetric(m, num(before, m), i18n.locale)}`,
           })),
           ...revenueStats(totals?.revenue),
         ]}

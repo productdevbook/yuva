@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { Bars } from "@/components/Bars"
 import { LinkButton } from "@/components/LinkButton"
-import { Stats, type Stat } from "@/components/Stats"
+import type { Stat } from "@/components/Stats"
 import { Box } from "@/features/analytics/Box"
 import { offersPersistent, useCurrentProperty } from "@/features/analytics/current"
 import { deviceCard, groupDimensions, type Group } from "@/features/analytics/dimensions"
@@ -10,6 +10,7 @@ import { OverviewInsights } from "@/features/analytics/Insights"
 import { SUPPORT_FILTERS } from "@/features/analytics/insightText"
 import { useAnalytics, useRealtime, useShare } from "@/features/analytics/queries"
 import { scopeOf, useView } from "@/features/analytics/state"
+import { StatTiles } from "@/features/analytics/StatTiles"
 import { TimeChart } from "@/features/analytics/TimeChart"
 import {
   formatCompact,
@@ -20,6 +21,7 @@ import {
   type NumMetric,
 } from "@/features/analytics/text"
 import { change } from "@/features/overview/data"
+import { Card, CardBody } from "@/features/reports/Card"
 import { openBucket } from "@/lib/openBucket"
 
 const METRICS: NumMetric[] = ["visitors", "visits", "pageviews", "views_per_visit", "bounce_rate", "visit_duration"]
@@ -63,6 +65,7 @@ function useFigures() {
     change: change(num(now, m), num(before, m)),
     goodDown: lowerIsBetter(m),
     changeNote,
+    note: num(before, m) === undefined ? undefined : t`before ${formatMetric(m, num(before, m), i18n.locale)}`,
     ...pick(m),
   }))
   const asked = support.data?.totals.conversations
@@ -117,33 +120,32 @@ function Returning() {
   const rows = (q.data?.rows ?? []).filter((r) => r.dimensions[0] === "new" || r.dimensions[0] === "returning")
   if (rows.length === 0) return null
   return (
-    <section className="flex min-w-0 flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-medium">
-          <Trans>New and returning</Trans>
-        </h2>
+    <Card
+      title={<Trans>New and returning</Trans>}
+      actions={
         <LinkButton variant="ghost" size="sm" to={`/analytics/${property.id}/retention`}>
           <Trans>Retention</Trans>
         </LinkButton>
-      </div>
-      <Bars
-        label={t`New and returning`}
-        rows={rows.map((r) => {
-          const value = r.dimensions[0] ?? ""
-          const visitors = num(r.metrics, "visitors") ?? 0
-          return {
-            key: value,
-            label: text.visitorType[value],
-            value: visitors,
-            shown: formatCompact(visitors, i18n.locale),
-            onPick: () => addFilter("visitor_type", value),
-          }
-        })}
-      />
-      <p className="text-xs text-muted-foreground">
-        <Trans>Consented visitors only</Trans>
-      </p>
-    </section>
+      }
+      footer={<Trans>Consented visitors only</Trans>}
+    >
+      <CardBody>
+        <Bars
+          label={t`New and returning`}
+          rows={rows.map((r) => {
+            const value = r.dimensions[0] ?? ""
+            const visitors = num(r.metrics, "visitors") ?? 0
+            return {
+              key: value,
+              label: text.visitorType[value],
+              value: visitors,
+              shown: formatCompact(visitors, i18n.locale),
+              onPick: () => addFilter("visitor_type", value),
+            }
+          })}
+        />
+      </CardBody>
+    </Card>
   )
 }
 
@@ -161,12 +163,12 @@ export function Overview() {
     { group: "devices", title: t`Devices`, dims: deviceCard(property) },
   ]
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 lg:gap-6">
       <Now />
-      <Stats stats={stats} loading={loading} />
+      <StatTiles label={t`Figures`} stats={stats} loading={loading} />
       <TimeChart metric={view.metric} />
       {!share && <OverviewInsights property={property} view={view} />}
-      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {boxes
           .filter((b) => !share || share.views.includes(b.group))
           .map((b) => (

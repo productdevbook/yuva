@@ -1,25 +1,26 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { FilterIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 
-import { BackButton } from "@/components/BackButton"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { SelectList } from "@/components/SelectList"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { offersPersistent, useCurrentProperty } from "@/features/analytics/current"
 import { FunnelDialog } from "@/features/analytics/FunnelDialog"
 import { FunnelProblem, FunnelReport } from "@/features/analytics/FunnelReport"
 import { useDeleteFunnel, useFunnelReport, useFunnels, useGoals, type FunnelRange } from "@/features/analytics/queries"
+import { useGoalText } from "@/features/analytics/goalText"
 import { useView } from "@/features/analytics/state"
+import { Card, CardBody } from "@/features/reports/Card"
 import type { AnalyticsFunnel, AnalyticsGoal, AnalyticsRange } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { useSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 
 const PERIODS = ["today", "yesterday", "7d", "28d", "30d", "90d", "month", "last_month"] as const
 
@@ -40,11 +41,6 @@ function Funnel({ funnel, goals, onBack }: { funnel: AnalyticsFunnel; goals: Ana
   const [editing, setEditing] = useState(false)
   return (
     <div className="flex flex-col gap-5">
-      {onBack && (
-        <BackButton onClick={onBack}>
-          <Trans>All funnels</Trans>
-        </BackButton>
-      )}
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="me-auto text-lg font-medium">{funnel.name}</h2>
         {canManage && (
@@ -92,9 +88,9 @@ export function Funnels() {
   const { t } = useLingui()
   const { canManage } = useSession()
   const property = useCurrentProperty()
+  const describe = useGoalText()
   const funnels = useFunnels(property.id)
   const goals = useGoals(property.id)
-  const remove = useDeleteFunnel(property.id)
   const [params, setParams] = useSearchParams()
   const [creating, setCreating] = useState(false)
   const open = (id?: string) =>
@@ -108,9 +104,8 @@ export function Funnels() {
   if (error) return <ListError error={error} onRetry={() => void funnels.refetch()} />
   if (!funnels.data || !goals.data) return <RowSkeletons count={4} />
   const list = funnels.data
-  const names = new Map(goals.data.map((g) => [g.id, g.name]))
-  const asked = list.find((f) => f.id === params.get("funnel"))
-  if (asked) return <Funnel key={asked.id} funnel={asked} goals={goals.data} onBack={() => open()} />
+  const shown = list.find((f) => f.id === params.get("funnel")) ?? list[0]
+  const byId = new Map(goals.data.map((g) => [g.id, g]))
   const few = goals.data.length < 2
   const add = canManage && !few && (
     <Button onClick={() => setCreating(true)} className="self-start">
@@ -146,23 +141,91 @@ export function Funnels() {
           }
         />
       ) : (
-        <>
-          {add}
-          <SelectList
-            label={t`Funnels`}
-            onOpen={open}
-            remove={
-              canManage
-                ? { description: <Trans>Their goals stay.</Trans>, run: (id) => remove.mutateAsync(id) }
-                : undefined
-            }
-            rows={list.map((f) => ({
-              id: f.id,
-              name: f.name,
-              text: f.steps.map((id) => names.get(id) ?? "–").join(" → "),
-            }))}
-          />
-        </>
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-6">
+          {shown && (
+            <Card>
+              <CardBody className="pt-3.5">
+                <Funnel key={shown.id} funnel={shown} goals={goals.data} onBack={() => open()} />
+              </CardBody>
+            </Card>
+          )}
+          <aside className="flex min-w-0 flex-col gap-5 text-sm max-lg:border-t max-lg:pt-5">
+            <section className="flex flex-col gap-1">
+              <div className="flex items-center justify-between gap-2 pb-1">
+                <h2 className="font-medium">
+                  <Trans>All funnels</Trans>
+                </h2>
+                {canManage && !few && (
+                  <Button variant="ghost" size="sm" onClick={() => setCreating(true)}>
+                    <PlusIcon data-icon="inline-start" />
+                    <Trans>New funnel</Trans>
+                  </Button>
+                )}
+              </div>
+              <ul aria-label={t`Funnels`} className="flex flex-col gap-0.5">
+                {list.map((f) => (
+                  <li key={f.id}>
+                    <button
+                      type="button"
+                      aria-current={f.id === shown?.id ? "true" : undefined}
+                      onClick={() => open(f.id)}
+                      className={cn(
+                        "relative flex w-full flex-col rounded-md px-2 py-1.5 text-start outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+                        f.id === shown?.id && "bg-muted font-medium"
+                      )}
+                    >
+                      {f.id === shown?.id && (
+                        <span aria-hidden className="absolute inset-y-1.5 -start-2 w-1 rounded-full bg-primary" />
+                      )}
+                      <span className="truncate">{f.name}</span>
+                      <span className="text-xs font-normal text-muted-foreground">
+                        <Plural value={f.steps.length} one="# step" other="# steps" />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {shown && (
+              <section className="flex flex-col gap-2 border-t pt-5">
+                <h2 className="font-medium">
+                  <Trans>Steps</Trans>
+                </h2>
+                <ol className="flex list-decimal flex-col gap-1.5 ps-5">
+                  {shown.steps.map((id) => {
+                    const g = byId.get(id)
+                    return (
+                      <li key={id}>
+                        <span className="font-medium">{g?.name ?? "–"}</span>
+                        {g && (
+                          <span className="block text-xs text-muted-foreground" dir="auto">
+                            {describe(g)}
+                          </span>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+                <LinkButton
+                  variant="link"
+                  size="sm"
+                  className="self-start px-0 text-primary"
+                  to={`/analytics/${property.id}/goals`}
+                >
+                  <Trans>Go to goals</Trans>
+                </LinkButton>
+              </section>
+            )}
+            <section className="flex flex-col gap-2 border-t pt-5 text-[13px] text-muted-foreground">
+              <h2 className="text-sm font-medium text-foreground">
+                <Trans>When deleted</Trans>
+              </h2>
+              <p>
+                <Trans>The goals of a deleted funnel stay; only this report goes.</Trans>
+              </p>
+            </section>
+          </aside>
+        </div>
       )}
       {creating && <FunnelDialog goals={goals.data} onClose={() => setCreating(false)} onSaved={(f) => open(f.id)} />}
     </section>

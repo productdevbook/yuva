@@ -18,7 +18,9 @@ import { RevenueAmounts } from "@/features/analytics/Revenue"
 import { grainFor, scopeOf, useView } from "@/features/analytics/state"
 import { formatMetric, num, useAnalyticsText } from "@/features/analytics/text"
 import type { AnalyticsGoal } from "@/lib/api"
+import { Card } from "@/features/reports/Card"
 import { useOptionalSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 
 function GoalSpark({ goal }: { goal: AnalyticsGoal }) {
   const property = useCurrentProperty()
@@ -103,7 +105,7 @@ export function Goals() {
   if (goals.error) return <ListError error={goals.error} onRetry={() => void goals.refetch()} />
   const asked = params.get("goal")
   const picked = goals.data.find((g) => g.id === asked)
-  if (picked) return <GoalDetail key={picked.id} goal={picked} onBack={() => pick(null)} />
+  const shown = picked ?? goals.data[0]
   const add = canManage && (
     <Button onClick={() => pick("new")} className="self-start">
       <PlusIcon data-icon="inline-start" />
@@ -129,10 +131,25 @@ export function Goals() {
           action={add}
         />
       ) : (
-        <>
-          {add}
-          <GoalList goals={goals.data} onPick={pick} />
-        </>
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
+          <div className={cn("flex min-w-0 flex-col gap-3", picked && "max-lg:hidden")}>
+            {add}
+            <Card
+              title={<Trans>All goals</Trans>}
+              note={goals.data.length}
+              footer={<Trans>Owners and admins make goals. The rate is conversions per 100 visitors.</Trans>}
+            >
+              <div className="[&_ul]:rounded-none [&_ul]:border-x-0 [&_ul]:border-b-0">
+                <GoalList goals={goals.data} onPick={pick} />
+              </div>
+            </Card>
+          </div>
+          {shown && (
+            <div className={cn("min-w-0", !picked && "max-lg:hidden")}>
+              <GoalDetail key={shown.id} goal={shown} onBack={() => pick(null)} />
+            </div>
+          )}
+        </div>
       )}
       {canManage && asked === "new" && <GoalDialog onClose={() => pick(null)} />}
     </section>
