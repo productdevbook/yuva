@@ -1,15 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import {
-  AtSignIcon,
-  BellIcon,
-  CheckIcon,
-  ClockAlertIcon,
-  ForwardIcon,
-  MailWarningIcon,
-  UserRoundPlusIcon,
-  type LucideIcon,
-} from "lucide-react"
-import { Link, useNavigate, useSearchParams } from "react-router"
+import { BellIcon, CheckCheckIcon, InboxIcon, Settings2Icon } from "lucide-react"
+import { useRef, useState } from "react"
+import { useNavigate, useSearchParams } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -18,147 +10,205 @@ import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { SideNav } from "@/components/SideNav"
 import { Button } from "@/components/ui/button"
-import { useFeed, useMarkFeedRead, type FeedEvent, type FeedItem } from "@/features/notifications/queries"
-import { formatRelative } from "@/lib/format"
+import { useListCursor } from "@/features/inbox/listCursor"
+import {
+  isReason,
+  REASON_EVENTS,
+  REASON_ICONS,
+  REASONS,
+  reasonOf,
+  useDay,
+  useReasonNames,
+} from "@/features/notifications/feedText"
+import { feedHref, GroupRow, ItemRow } from "@/features/notifications/FeedRows"
+import { FeedToolbar, type FeedAddress } from "@/features/notifications/FeedToolbar"
+import { useFeed, useFeedUnreadItems, useMarkFeedRead, type FeedItem } from "@/features/notifications/queries"
+import { useSelection } from "@/hooks/use-selection"
+import { usePageActions } from "@/lib/pageActions"
 import { productOf, useProducts } from "@/lib/products"
-import { useMinute } from "@/lib/sla"
-import { cn } from "@/lib/utils"
+import { SHORTCUTS } from "@/lib/shortcuts"
 
-const FILTERS: Record<string, FeedEvent[]> = {
-  all: [],
-  assigned: ["assigned_to_me"],
-  mentions: ["mentioned"],
-  forwards: ["forward_answer", "mail_forwarded"],
-  problems: ["sla_breached", "scheduled_send_failed"],
-}
+const GROUPED_KEY = "yuva.feed-grouped"
 
-const ICONS: Record<FeedEvent, LucideIcon> = {
-  assigned_to_me: UserRoundPlusIcon,
-  mentioned: AtSignIcon,
-  forward_answer: ForwardIcon,
-  mail_forwarded: ForwardIcon,
-  sla_breached: ClockAlertIcon,
-  scheduled_send_failed: MailWarningIcon,
-}
-
-function useTitle() {
-  const { t } = useLingui()
-  return (item: FeedItem) => {
-    const who = item.actor
-    const contact = item.conversation.contact.name || item.conversation.contact.email || t`a contact`
-    switch (item.event) {
-      case "assigned_to_me":
-        return who
-          ? t`${who} assigned ${contact}’s conversation to you`
-          : t`${contact}’s conversation was assigned to you`
-      case "mentioned":
-        return who ? t`${who} mentioned you` : t`You were mentioned`
-      case "forward_answer":
-        return who ? t`${who} answered your forward` : t`Your forward was answered`
-      case "mail_forwarded":
-        return t`A mail filter forwarded ${contact}’s e-mail to you`
-      case "sla_breached":
-        return t`An SLA target was missed in ${contact}’s conversation`
-      case "scheduled_send_failed":
-        return t`Your scheduled message to ${contact} was not sent`
-    }
+function readGrouped() {
+  try {
+    return localStorage.getItem(GROUPED_KEY) !== "off"
+  } catch {
+    return true
   }
 }
 
-function useDay() {
-  const { t } = useLingui()
-  const now = new Date(useMinute())
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
-  return (iso: string) => {
-    const at = Date.parse(iso)
-    if (at >= start) return t`Today`
-    if (at >= start - 86_400_000) return t`Yesterday`
-    if (at >= start - 6 * 86_400_000) return t`This week`
-    return t`Earlier`
+function useFeedAddress(): FeedAddress {
+  const [params] = useSearchParams()
+  const shown = params.get("show")
+  const here = {
+    show: isReason(shown) ? shown : "all",
+    unread: params.get("unread") === "1",
+    product: params.get("product") ?? "",
+  }
+  return {
+    ...here,
+    at: (patch) => {
+      const next = { ...here, ...patch }
+      const q = new URLSearchParams()
+      if (next.show !== "all") q.set("show", next.show)
+      if (next.product) q.set("product", next.product)
+      if (next.unread) q.set("unread", "1")
+      const s = q.toString()
+      return s ? `/notifications?${s}` : "/notifications"
+    },
   }
 }
 
-function Row({ item }: { item: FeedItem }) {
-  const { i18n } = useLingui()
-  const now = useMinute()
-  const navigate = useNavigate()
-  const products = useProducts()
-  const mark = useMarkFeedRead()
-  const title = useTitle()
-  const Icon = ICONS[item.event]
-  const product = productOf(products, item.conversation.inbox_id)
-  return (
-    <li className={cn("border-t first:border-t-0", !item.read && "bg-unread")}>
-      <Link
-        to={`/inbox/${item.conversation.id}`}
-        onClick={(e) => {
-          e.preventDefault()
-          if (!item.read) mark.mutate({ ids: [item.id] })
-          void navigate(`/inbox/${item.conversation.id}`)
-        }}
-        className="flex items-start gap-3 px-4 py-3 outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-      >
-        <span
-          aria-hidden
-          className={cn("mt-2 size-2 shrink-0 rounded-full", item.read ? "bg-transparent" : "bg-primary")}
-        />
-        <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cn(!item.read && "font-medium")}>{title(item)}</span>
-          <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
-            {product && <ProductMark inbox={product.inbox} size="sm" />}
-            <span className="truncate">
-              {item.text ? `“${item.text}”` : item.conversation.subject || product?.inbox.name}
-            </span>
-          </span>
-        </span>
-        <time dateTime={item.created_at} className="shrink-0 text-xs text-muted-foreground">
-          {formatRelative(item.created_at, i18n.locale, now)}
-        </time>
-      </Link>
-    </li>
-  )
+type Entry = { key: string; items: FeedItem[]; group: boolean }
+
+function arrange(items: FeedItem[], grouped: boolean, day: (iso: string) => string) {
+  const days: { label: string; entries: Entry[] }[] = []
+  for (const it of items) {
+    const label = day(it.created_at)
+    if (days.at(-1)?.label !== label) days.push({ label, entries: [] })
+    const entries = days.at(-1)!.entries
+    const same = grouped ? entries.find((e) => e.items[0].conversation.id === it.conversation.id) : undefined
+    if (same) same.items.push(it)
+    else entries.push({ key: it.id, items: [it], group: false })
+  }
+  for (const d of days) for (const e of d.entries) e.group = e.items.length > 1
+  return days
 }
 
 export function NotificationsPage() {
   const { t } = useLingui()
-  const [params] = useSearchParams()
-  const filter = params.get("show") ?? "all"
-  const unread = params.get("unread") === "1"
-  const events = FILTERS[filter] ?? []
-  const feed = useFeed(events, unread)
-  const mark = useMarkFeedRead()
+  const navigate = useNavigate()
+  const address = useFeedAddress()
+  const reasons = useReasonNames()
+  const products = useProducts() ?? []
   const day = useDay()
-  const items = feed.data?.pages.flatMap((p) => p.items) ?? []
+  const feed = useFeed(
+    address.show === "all" ? [] : REASON_EVENTS[address.show as keyof typeof REASON_EVENTS],
+    address.unread
+  )
+  const unreadItems = useFeedUnreadItems().data?.items ?? []
+  const mark = useMarkFeedRead()
+  const [grouped, setGrouped] = useState(readGrouped)
+  const scroller = useRef<HTMLDivElement>(null)
+  const productOfItem = (i: FeedItem) => productOf(products, i.conversation.inbox_id)?.id ?? ""
+  const items = (feed.data?.pages.flatMap((p) => p.items) ?? []).filter(
+    (i) => !address.product || productOfItem(i) === address.product
+  )
   const left = feed.data?.pages[0]?.unread ?? 0
-  const at = (show: string, u = unread) => {
-    const q = new URLSearchParams()
-    if (show !== "all") q.set("show", show)
-    if (u) q.set("unread", "1")
-    const s = q.toString()
-    return s ? `/notifications?${s}` : "/notifications"
+  const days = arrange(items, grouped, day)
+  const rows = days.flatMap((d) => d.entries.flatMap((e) => e.items))
+  const scope = `${address.show}:${address.product}:${address.unread}`
+  const selection = useSelection(
+    rows.map((r) => r.id),
+    scope
+  )
+  const markItems = (list: FeedItem[]) => {
+    const ids = list.filter((i) => !i.read).map((i) => i.id)
+    for (let n = 0; n < ids.length; n += 100) mark.mutate({ ids: ids.slice(n, n + 100) })
   }
-  const groups: { label: string; items: FeedItem[] }[] = []
-  for (const it of items) {
-    const label = day(it.created_at)
-    if (groups.at(-1)?.label !== label) groups.push({ label, items: [] })
-    groups.at(-1)?.items.push(it)
+  const open = (list: FeedItem[]) => {
+    markItems(list)
+    void navigate(feedHref(list[0]))
   }
+  const { cursorId } = useListCursor(
+    rows,
+    null,
+    (id) => {
+      const row = rows.find((r) => r.id === id)
+      if (row) open([row])
+    },
+    true,
+    scroller,
+    true,
+    true
+  )
+  const markSelected = () => {
+    markItems(rows.filter((r) => selection.has(r.id)))
+    selection.stop()
+  }
+  const markAll = () => mark.mutate({ all: true })
+  usePageActions({
+    title: t`Notifications`,
+    actions: [
+      {
+        id: "select-row",
+        label: t`Select the notification under the cursor`,
+        keys: SHORTCUTS.select,
+        run: () => cursorId && selection.toggle(cursorId),
+      },
+      {
+        id: "mark-read",
+        label: t`Mark the selected or the one under the cursor as read`,
+        keys: SHORTCUTS.unread,
+        run: () => {
+          if (selection.count > 0) return markSelected()
+          const row = rows.find((r) => r.id === cursorId)
+          if (row) markItems([row])
+        },
+      },
+      ...(left > 0 ? [{ id: "mark-all-read", label: t`Mark all as read`, run: markAll }] : []),
+    ],
+  })
+  const count = (list: FeedItem[]) => list.length || undefined
+  const current = address.product ? `p:${address.product}` : address.show
+  const common = { selection, cursorId, onOpen: open, onMark: markItems }
   return (
     <Page
       title={t`Notifications`}
+      heading={t`Notifications`}
+      note={left > 0 ? t`${left} unread` : undefined}
       tabs={
         <SideNav
           label={t`Notifications`}
-          current={filter}
+          current={current}
           groups={[
             {
               items: [
-                { key: "all", to: at("all"), label: t`All` },
-                { key: "assigned", to: at("assigned"), label: t`Assigned to you` },
-                { key: "mentions", to: at("mentions"), label: t`Mentions` },
-                { key: "forwards", to: at("forwards"), label: t`Forwards` },
-                { key: "problems", to: at("problems"), label: t`Missed and failed` },
+                {
+                  key: "all",
+                  to: address.at({ show: "all", product: "" }),
+                  label: t`Inbox`,
+                  icon: <InboxIcon />,
+                  count: left || undefined,
+                },
+              ],
+            },
+            {
+              label: t`Reason`,
+              items: REASONS.map((r) => {
+                const Icon = REASON_ICONS[r]
+                return {
+                  key: r,
+                  to: address.at({ show: r, product: "" }),
+                  label: reasons[r],
+                  icon: <Icon />,
+                  count: count(unreadItems.filter((i) => reasonOf(i.event) === r)),
+                }
+              }),
+            },
+            ...(products.length > 1
+              ? [
+                  {
+                    label: t`Products`,
+                    items: products.map((p) => ({
+                      key: `p:${p.id}`,
+                      to: address.at({ show: "all", product: p.id }),
+                      label: p.inbox.name,
+                      icon: <ProductMark inbox={p.inbox} size="sm" className="size-4 text-[10px]" />,
+                      count: count(unreadItems.filter((i) => productOfItem(i) === p.id)),
+                    })),
+                  },
+                ]
+              : []),
+            {
+              items: [
+                {
+                  key: "settings",
+                  to: "/settings/notifications",
+                  label: t`Notification settings`,
+                  icon: <Settings2Icon />,
+                },
               ],
             },
           ]}
@@ -166,30 +216,38 @@ export function NotificationsPage() {
       }
       actions={
         left > 0 && (
-          <Button variant="outline" onClick={() => mark.mutate({ all: true })} disabled={mark.isPending}>
-            <CheckIcon data-icon="inline-start" />
+          <Button variant="outline" onClick={markAll} disabled={mark.isPending}>
+            <CheckCheckIcon data-icon="inline-start" />
             <Trans>Mark all as read</Trans>
           </Button>
         )
       }
     >
       <ErrorAlert error={!feed.data && feed.error} onRetry={() => void feed.refetch()} />
-      <section className="overflow-hidden rounded-lg border">
-        <header className="flex items-center gap-4 border-b bg-band px-4 py-2 text-sm">
-          <Link to={at(filter, false)} className={cn(!unread ? "font-medium" : "text-muted-foreground")}>
-            <Trans>All</Trans>
-          </Link>
-          <Link to={at(filter, true)} className={cn(unread ? "font-medium" : "text-muted-foreground")}>
-            <Trans>Unread</Trans>
-            {left > 0 && <span className="ms-1.5 rounded-full bg-muted px-1.5 text-xs tabular-nums">{left}</span>}
-          </Link>
-        </header>
+      <section ref={scroller} aria-label={t`Notifications`} className="overflow-hidden rounded-lg border">
+        <FeedToolbar
+          address={address}
+          left={left}
+          selection={selection}
+          grouped={grouped}
+          onGrouped={(on) => {
+            setGrouped(on)
+            try {
+              localStorage.setItem(GROUPED_KEY, on ? "on" : "off")
+            } catch {
+              return
+            }
+          }}
+          products={products}
+          onMarkSelected={markSelected}
+          onGo={(to) => void navigate(to)}
+        />
         {feed.isPending ? (
           <RowSkeletons count={6} />
-        ) : items.length === 0 ? (
+        ) : rows.length === 0 ? (
           <EmptyPage
             icon={<BellIcon />}
-            title={unread ? <Trans>Nothing unread</Trans> : <Trans>No notifications yet</Trans>}
+            title={address.unread ? <Trans>Nothing unread</Trans> : <Trans>No notifications yet</Trans>}
             text={
               <Trans>
                 When a conversation is assigned to you, someone mentions you or something needs you, it shows up here.
@@ -197,30 +255,49 @@ export function NotificationsPage() {
             }
           />
         ) : (
-          groups.map((g) => (
-            <div key={g.label}>
+          days.map((d) => (
+            <div key={d.label}>
               <h2 className="border-b bg-band px-4 py-1.5 text-xs font-medium text-muted-foreground [&:not(:first-child)]:border-t">
-                {g.label}
+                {d.label}
               </h2>
               <ul>
-                {g.items.map((it) => (
-                  <Row key={it.id} item={it} />
-                ))}
+                {d.entries.map((e) =>
+                  e.group ? (
+                    <GroupRow key={e.key} items={e.items} {...common} />
+                  ) : (
+                    <ItemRow key={e.key} item={e.items[0]} {...common} />
+                  )
+                )}
               </ul>
             </div>
           ))
         )}
+        <footer className="flex min-h-12 items-center gap-3 border-t bg-band px-4 py-2 text-xs text-muted-foreground">
+          <span className="flex-1">
+            <Trans>Notifications are kept for 90 days.</Trans>
+          </span>
+          {feed.hasNextPage && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void feed.fetchNextPage()}
+              disabled={feed.isFetchingNextPage}
+            >
+              <Trans>Show more</Trans>
+            </Button>
+          )}
+        </footer>
       </section>
-      {feed.hasNextPage && (
-        <Button
-          variant="outline"
-          className="self-center"
-          onClick={() => void feed.fetchNextPage()}
-          disabled={feed.isFetchingNextPage}
-        >
-          <Trans>Show more</Trans>
-        </Button>
-      )}
+      <p className="text-center text-xs text-muted-foreground">
+        {grouped ? (
+          <Trans>
+            Opening a notification opens its conversation and marks it read. Notifications of one conversation share a
+            row.
+          </Trans>
+        ) : (
+          <Trans>Opening a notification opens its conversation and marks it read.</Trans>
+        )}
+      </p>
     </Page>
   )
 }

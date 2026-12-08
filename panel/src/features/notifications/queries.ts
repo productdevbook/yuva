@@ -43,6 +43,15 @@ export function useFeedUnread() {
   })
 }
 
+export function useFeedUnreadItems() {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: [...keys.feed(ws), "unread-items"],
+    queryFn: () => unwrap(api.GET("/v1/me/feed", { params: { query: { unread: true, limit: 100 } } })),
+    refetchInterval: FRESH,
+  })
+}
+
 export function useMarkFeedRead() {
   const { workspaceId: ws } = useSession()
   const qc = useQueryClient()
