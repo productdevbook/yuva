@@ -6,7 +6,6 @@ import { DatesDialog } from "@/components/DatesDialog"
 import { PickSelect } from "@/components/PickSelect"
 import { PopoverButton } from "@/components/PopoverButton"
 import { RemovableChip } from "@/components/RemovableChip"
-import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import {
@@ -130,7 +129,6 @@ export function ReportChips({ period: { get, set } }: { period: ReportPeriod }) 
   const fields = useFields()
   return (
     <div className="flex flex-wrap gap-2 empty:hidden">
-      <ScopeChip />
       {fields.map((f) => {
         const text = f.options.find(([v]) => v === get(f.key))?.[1]
         return (

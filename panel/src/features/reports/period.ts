@@ -64,12 +64,12 @@ export function usePresetNames(): Record<Preset, string> {
   }
 }
 
-export function useReportPeriod() {
+export function useReportPeriod(fallback: Preset = DEFAULT) {
   const { params, set } = useAddress()
   const { id: product } = useProduct()
   const today = dayKey(new Date(useNow(60_000)))
   const get = (key: string) => params.get(key) ?? ""
-  const preset = PRESETS.find((p) => p === get("range")) ?? DEFAULT
+  const preset = PRESETS.find((p) => p === get("range")) ?? fallback
   const range = rangeOf(preset, today, get("from"), get("to"))
   const days = daysBetween(range.from, range.to)
   const granularity =
@@ -95,7 +95,7 @@ export function useReportPeriod() {
     valid: withinLimit(range.from, range.to),
     query,
     previous: { ...query, from: addDays(end, 1 - days), to: end, granularity: "month" } satisfies ReportQuery,
-    setPreset: (p: Preset) => set({ range: p === DEFAULT ? "" : p, from: "", to: "" }),
+    setPreset: (p: Preset) => set({ range: p === fallback ? "" : p, from: "", to: "" }),
     setDates: (from: string, to: string) => set({ range: "custom", from, to }),
   }
 }

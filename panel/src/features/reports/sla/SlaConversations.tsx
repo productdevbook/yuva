@@ -1,0 +1,165 @@
+import { Trans, useLingui } from "@lingui/react/macro"
+import { ArrowRightIcon, CheckIcon, ClockAlertIcon } from "lucide-react"
+import { useState } from "react"
+import { Link } from "react-router"
+
+import { Choices } from "@/components/Choices"
+import { LinkButton } from "@/components/LinkButton"
+import { PersonAvatar } from "@/components/PersonAvatar"
+import { RowSkeletons } from "@/components/RowSkeletons"
+import { SearchField } from "@/components/SearchField"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/features/reports/Card"
+import { addDays, useRecentConversations } from "@/features/reports/data"
+import type { ReportPeriod } from "@/features/reports/period"
+import { useNow } from "@/hooks/use-now"
+import type { ConversationListItem } from "@/lib/api"
+import { useEnumText } from "@/lib/enums"
+import { formatShort, formatSpan } from "@/lib/format"
+import { memberName, useInboxes, useMemberMap, useSlaPolicies } from "@/lib/workspace"
+
+const SHOWN = 7
+
+type Late = { c: ConversationListItem; target: "first_reply" | "next_reply" | "resolution"; at: string; met?: string }
+
+function useLate(period: ReportPeriod) {
+  const since = new Date(`${period.range.from}T00:00:00`).toISOString()
+  const until = new Date(`${addDays(period.range.to, 1)}T00:00:00`).toISOString()
+  const recent = useRecentConversations(since, period.product)
+  const items: Late[] = (recent.data?.items ?? []).flatMap((c) => {
+    const hit = (c.sla?.targets ?? []).find((x) => x.breached_at && x.breached_at >= since && x.breached_at < until)
+    return hit ? [{ c, target: hit.target, at: hit.breached_at!, met: hit.met_at }] : []
+  })
+  items.sort((a, b) => Number(!!a.met) - Number(!!b.met) || b.at.localeCompare(a.at))
+  return { items, loading: recent.isPending }
+}
+
+function Row({ late, now }: { late: Late; now: number }) {
+  const { t, i18n } = useLingui()
+  const text = useEnumText()
+  const members = useMemberMap()
+  const inboxes = useInboxes().data ?? []
+  const policies = useSlaPolicies().data ?? []
+  const { c, target, at, met } = late
+  const product = inboxes.find((i) => i.id === c.inbox_id)?.name
+  const policy = policies.find((p) => p.id === c.sla?.policy_id)?.name
+  const who = c.assignee_id ? members.get(c.assignee_id) : undefined
+  const targets = { first_reply: t`First reply`, next_reply: t`Next reply`, resolution: t`Resolution` }
+  const by = formatSpan(Math.max(60, ((met ? Date.parse(met) : now) - Date.parse(at)) / 1000), i18n.locale)
+  return (
+    <li className="border-t">
+      <Link
+        to={`/inbox/${c.id}`}
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted sm:px-[18px] md:grid-cols-[1rem_minmax(0,1fr)_10rem_10rem_1.75rem_5rem]"
+      >
+        {met ? (
+          <CheckIcon aria-label={t`Answered late`} className="size-4 text-muted-foreground" />
+        ) : (
+          <ClockAlertIcon aria-label={t`Still late`} className="size-4 text-late" />
+        )}
+        <span className="flex min-w-0 flex-col">
+          <span className="truncate font-medium" dir="auto">
+            {c.subject || t`No subject`}
+          </span>
+          <span className="truncate text-[13px] text-muted-foreground">
+            {[c.contact.name || c.contact.email, product, c.channel_kind && text.channel[c.channel_kind]]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+        </span>
+        <span className="flex flex-col text-[13px] max-md:hidden">
+          <span className="truncate">{policy}</span>
+          <span className="truncate text-muted-foreground">{targets[target]}</span>
+        </span>
+        <span className={met ? "text-[13px]" : "text-[13px] font-medium text-late"}>
+          {met ? <Trans>answered {by} late</Trans> : <Trans>{by} over</Trans>}
+        </span>
+        <span className="max-md:hidden">{who && <PersonAvatar name={memberName(who)} size="sm" />}</span>
+        <span className="text-end text-[13px] text-muted-foreground max-md:hidden">{formatShort(at, i18n.locale)}</span>
+      </Link>
+    </li>
+  )
+}
+
+export function SlaConversations({ period }: { period: ReportPeriod }) {
+  const { t, i18n } = useLingui()
+  const now = useNow(60_000)
+  const { items, loading } = useLate(period)
+  const [show, setShow] = useState<"all" | "late" | "met">("all")
+  const [q, setQ] = useState("")
+  const [all, setAll] = useState(false)
+  const number = new Intl.NumberFormat(i18n.locale)
+  const late = items.filter((x) => !x.met).length
+  const needle = q.trim().toLocaleLowerCase(i18n.locale)
+  const shown = items
+    .filter((x) => show === "all" || (show === "late" ? !x.met : !!x.met))
+    .filter(
+      (x) =>
+        !needle ||
+        [x.c.subject, x.c.contact.name, x.c.contact.email].some((s) =>
+          s?.toLocaleLowerCase(i18n.locale).includes(needle)
+        )
+    )
+  const visible = all ? shown : shown.slice(0, SHOWN)
+  return (
+    <Card
+      title={<Trans>Conversations over target</Trans>}
+      note={!loading && number.format(items.length)}
+      actions={
+        <LinkButton variant="link" size="sm" className="text-primary" to="/inbox?view=all&sla_state=breached">
+          <Trans>Open in the inbox</Trans>
+          <ArrowRightIcon data-icon="inline-end" />
+        </LinkButton>
+      }
+      footer={
+        shown.length > SHOWN && (
+          <>
+            <span className="flex-1">
+              {all ? (
+                <Trans>The newest and those still running late are on top.</Trans>
+              ) : (
+                <Trans>
+                  {number.format(SHOWN)} of {number.format(shown.length)}; the newest and those still running late are
+                  on top.
+                </Trans>
+              )}
+            </span>
+            <Button variant="outline" size="sm" className="bg-background" onClick={() => setAll(!all)}>
+              {all ? <Trans>Show fewer</Trans> : <Trans>Show all</Trans>}
+            </Button>
+          </>
+        )
+      }
+    >
+      <div className="flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-[18px]">
+        <Choices
+          size="sm"
+          label={t`Show`}
+          value={show}
+          onChange={setShow}
+          options={[
+            ["all", t`All ${number.format(items.length)}`],
+            ["late", t`Still late ${number.format(late)}`],
+            ["met", t`Answered late ${number.format(items.length - late)}`],
+          ]}
+        />
+        <SearchField label={t`Search subject or person`} value={q} onChange={setQ} />
+      </div>
+      {loading ? (
+        <div className="px-4 pb-4">
+          <RowSkeletons count={3} />
+        </div>
+      ) : visible.length === 0 ? (
+        <p className="border-t px-4 py-8 text-center text-sm text-muted-foreground">
+          <Trans>No conversation went over a target in this period.</Trans>
+        </p>
+      ) : (
+        <ul aria-label={t`Conversations over target`}>
+          {visible.map((x) => (
+            <Row key={x.c.id} late={x} now={now} />
+          ))}
+        </ul>
+      )}
+    </Card>
+  )
+}

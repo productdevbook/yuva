@@ -1,9 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
+import { Link } from "react-router"
+
 import { DataTable, type Column } from "@/components/DataTable"
 import { PickSelect } from "@/components/PickSelect"
+import { ProductMark } from "@/components/ProductMark"
+import { Card, Flush } from "@/features/reports/Card"
 import { useProductReports, useReport } from "@/features/reports/data"
+import { Download } from "@/features/reports/Download"
 import { hasActivity, ratingShare, slaShare } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
 import type { ChannelKind, ReportGroupBy, ReportValues } from "@/lib/api"
@@ -12,7 +17,7 @@ import { formatSpan } from "@/lib/format"
 import { useProducts } from "@/lib/products"
 import { isSupport, memberName, useLabels, useMembers, useTeams } from "@/lib/workspace"
 
-const GROUPS: ReportGroupBy[] = ["inbox", "channel", "label", "team", "member"]
+export const GROUPS: ReportGroupBy[] = ["inbox", "channel", "label", "team", "member"]
 
 type Row = { key: string; name: string; v: ReportValues }
 
@@ -20,7 +25,7 @@ export function groupOf(period: ReportPeriod) {
   return GROUPS.find((g) => g === period.get("group")) ?? (period.product ? "channel" : "inbox")
 }
 
-function useGroups(period: ReportPeriod, by: ReportGroupBy) {
+export function useGroups(period: ReportPeriod, by: ReportGroupBy) {
   const { t } = useLingui()
   const text = useEnumText()
   const labels = useLabels().data ?? []
@@ -47,10 +52,12 @@ function useGroups(period: ReportPeriod, by: ReportGroupBy) {
   return { rows, loading: perProduct ? each.some((r) => r.isPending) : report.isPending }
 }
 
-export function GroupTable({ period }: { period: ReportPeriod }) {
+export function GroupTable({ period, totals }: { period: ReportPeriod; totals?: ReportValues }) {
   const { t, i18n } = useLingui()
   const by = groupOf(period)
   const { rows, loading } = useGroups(period, by)
+  const products = useProducts()
+  const product = (id: string) => products?.find((p) => p.id === id)
   const [sort, setSort] = useState({ key: "opened", desc: true })
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
@@ -108,42 +115,75 @@ export function GroupTable({ period }: { period: ReportPeriod }) {
     team: t`By team`,
     member: t`By member`,
   }
+  const all: Record<ReportGroupBy, string> = {
+    inbox: t`All products`,
+    channel: t`All channels`,
+    label: t`All labels`,
+    team: t`All teams`,
+    member: t`Everyone`,
+  }
   return (
-    <section className="flex flex-col gap-3">
-      <div className="w-44">
-        <PickSelect
-          label={t`Group by`}
-          value={by}
-          options={GROUPS.map((g) => [g, names[g]])}
-          onChange={(group) => period.set({ group })}
-        />
-      </div>
-      <DataTable
-        label={names[by]}
-        rows={sorted}
-        rowKey={(r) => r.key}
-        loading={loading}
-        empty={<Trans>Nothing was measured in this period.</Trans>}
-        columns={[
-          {
-            key: "name",
-            head: t`Name`,
-            text: true,
-            sort: sorter("name"),
-            cell: (r) => <span className="font-medium">{r.name}</span>,
-          },
-          ...shown.map((f) => ({
-            key: f.key,
-            head: f.head,
-            from: f.from,
-            sort: sorter(f.key),
-            cell: (r: Row) => {
-              const n = f.get(r.v)
-              return n !== undefined && f.format(n)
+    <Card
+      title={names[by]}
+      actions={
+        <div className="w-40">
+          <PickSelect
+            label={t`Group by`}
+            value={by}
+            options={GROUPS.map((g) => [g, names[g]])}
+            onChange={(group) => period.set({ group })}
+          />
+        </div>
+      }
+      footer={
+        <>
+          <span>
+            <Trans>The total also counts conversations that belong to none of the rows.</Trans>
+          </span>
+          <Download query={{ ...period.query, group_by: by }} disabled={!period.valid} />
+        </>
+      }
+    >
+      <Flush>
+        <DataTable
+          label={names[by]}
+          rows={sorted}
+          rowKey={(r) => r.key}
+          loading={loading}
+          total={totals && rows.length > 0 ? { key: "total", name: all[by], v: totals } : undefined}
+          empty={<Trans>Nothing was measured in this period.</Trans>}
+          columns={[
+            {
+              key: "name",
+              head: t`Name`,
+              text: true,
+              sort: sorter("name"),
+              cell: (r) =>
+                by === "inbox" && r.key !== "total" ? (
+                  <Link
+                    to={`/inbox?product=${encodeURIComponent(r.key)}`}
+                    className="flex min-w-0 items-center gap-2 font-medium hover:underline"
+                  >
+                    {product(r.key) && <ProductMark inbox={product(r.key)!.inbox} size="sm" />}
+                    <span className="truncate">{r.name}</span>
+                  </Link>
+                ) : (
+                  <span className="font-medium">{r.name}</span>
+                ),
             },
-          })),
-        ]}
-      />
-    </section>
+            ...shown.map((f) => ({
+              key: f.key,
+              head: f.head,
+              from: f.from,
+              sort: sorter(f.key),
+              cell: (r: Row) => {
+                const n = f.get(r.v)
+                return n === undefined ? "—" : f.format(n)
+              },
+            })),
+          ]}
+        />
+      </Flush>
+    </Card>
   )
 }
