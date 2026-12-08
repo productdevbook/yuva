@@ -25,6 +25,8 @@ func (s *Server) buildMe(ctx context.Context, q *store.Queries, personID uuid.UU
 	me := oas.Me{
 		Person: oas.Person{
 			Id: p.ID, Email: oas.Email(p.Email), Name: p.Name, Locale: oas.Locale(p.Locale), Availability: oas.Availability(p.Availability),
+			AvailabilityUntil: p.AvailabilityUntil, TimeZone: (*oas.TimeZone)(p.TimeZone), NotificationsPausedUntil: p.NotificationsPausedUntil,
+			QuietHours: parseQuietHours(p.QuietHours), AvatarUrl: avatarURL(p.ID, p.AvatarKey, p.AvatarVersion),
 		},
 		Memberships: make([]oas.Membership, 0, len(rows)),
 	}
@@ -59,8 +61,9 @@ func (s *Server) UpdateMe(ctx context.Context, req oas.UpdateMeRequestObject) (o
 		return nil, err
 	}
 	b := req.Body
-	if b.Name == nil && b.Locale == nil && b.Availability == nil {
-		return nil, errValidation("send name, locale or availability")
+	if b.Name == nil && b.Locale == nil && b.Availability == nil && !b.AvailabilityUntil.IsSpecified() && b.TimeZone == nil &&
+		!b.NotificationsPausedUntil.IsSpecified() && !b.QuietHours.IsSpecified() {
+		return nil, errValidation("send name, locale, availability, availability_until, time_zone, notifications_paused_until or quiet_hours")
 	}
 	if b.Availability != nil && !b.Availability.Valid() {
 		return nil, errValidation("availability must be auto or away")
@@ -71,29 +74,94 @@ func (s *Server) UpdateMe(ctx context.Context, req oas.UpdateMeRequestObject) (o
 	if b.Locale != nil && !validLocale(*b.Locale) {
 		return nil, errValidation("locale must be a supported language code")
 	}
+	if b.TimeZone != nil {
+		if _, err := zone(string(*b.TimeZone)); err != nil {
+			return nil, errValidation("time_zone must be an IANA time zone name, such as Europe/Istanbul")
+		}
+	}
+	now := s.now()
+	if until, err := b.AvailabilityUntil.Get(); err == nil && (until.Before(now.Add(minAwayUntil)) || until.After(now.Add(maxAwayUntil))) {
+		return nil, errValidation("availability_until must be 1 minute to 30 days ahead")
+	}
+	if until, err := b.NotificationsPausedUntil.Get(); err == nil && (!until.After(now) || until.After(now.Add(maxNotificationPause))) {
+		return nil, errValidation("notifications_paused_until must be in the next 7 days")
+	}
+	if q, err := b.QuietHours.Get(); err == nil {
+		if err := validQuietHours(q); err != nil {
+			return nil, err
+		}
+	}
 	personID := principalFrom(ctx).personID
-	if _, err := s.st.UpdatePerson(ctx, store.UpdatePersonParams{ID: personID, Name: b.Name, Locale: (*string)(b.Locale)}); err != nil {
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		p, err := q.LockPerson(ctx, personID)
+		if err != nil {
+			return err
+		}
+		set := store.SetPersonPreferencesParams{
+			ID: personID, Availability: p.Availability, AvailabilityUntil: p.AvailabilityUntil, TimeZone: p.TimeZone,
+			NotificationsPausedUntil: p.NotificationsPausedUntil, QuietHours: p.QuietHours,
+		}
+		if b.Availability != nil {
+			set.Availability, set.AvailabilityUntil = string(*b.Availability), nil
+		}
+		if b.AvailabilityUntil.IsSpecified() {
+			if set.Availability != string(oas.Away) {
+				return errValidation("availability_until needs availability away")
+			}
+			set.AvailabilityUntil = nil
+			if until, err := b.AvailabilityUntil.Get(); err == nil {
+				set.AvailabilityUntil = &until
+			}
+		}
+		if b.TimeZone != nil {
+			set.TimeZone = (*string)(b.TimeZone)
+		}
+		if b.NotificationsPausedUntil.IsSpecified() {
+			set.NotificationsPausedUntil = nil
+			if until, err := b.NotificationsPausedUntil.Get(); err == nil {
+				set.NotificationsPausedUntil = &until
+			}
+		}
+		if b.QuietHours.IsSpecified() {
+			set.QuietHours = nil
+			if qh, err := b.QuietHours.Get(); err == nil {
+				set.QuietHours = mustJSON(qh)
+			}
+		}
+		if set.QuietHours != nil && set.TimeZone == nil {
+			return errValidation("quiet_hours need a time_zone")
+		}
+		if _, err := q.UpdatePerson(ctx, store.UpdatePersonParams{ID: personID, Name: b.Name, Locale: (*string)(b.Locale)}); err != nil {
+			return err
+		}
+		return q.SetPersonPreferences(ctx, set)
+	})
+	if err != nil {
 		return nil, err
 	}
 	if b.Availability != nil {
-		if err := s.st.SetPersonAvailability(ctx, store.SetPersonAvailabilityParams{ID: personID, Availability: string(*b.Availability)}); err != nil {
-			return nil, err
-		}
-		members, err := s.st.ListPersonMembers(ctx, personID)
-		if err != nil {
-			return nil, err
-		}
-		for _, m := range members {
-			s.presenceHint(ctx, m.WorkspaceID)
-			s.memberPresence(ctx, m.WorkspaceID, m.ID)
-			if *b.Availability == oas.Auto {
-				s.wakeAssignWaiting(ctx, m.WorkspaceID)
-			}
-		}
+		s.availabilityChanged(ctx, personID, *b.Availability == oas.Auto)
 	}
 	me, err := s.buildMe(ctx, s.st.Queries, personID)
 	if err != nil {
 		return nil, err
 	}
 	return oas.UpdateMe200JSONResponse(me), nil
+}
+
+// availabilityChanged tells every workspace of the person about their new availability and, when
+// they became available, offers the waiting conversations for assignment.
+func (s *Server) availabilityChanged(ctx context.Context, personID uuid.UUID, available bool) {
+	members, err := s.st.ListPersonMembers(ctx, personID)
+	if err != nil {
+		s.log.WarnContext(ctx, "availability changed", "error", err)
+		return
+	}
+	for _, m := range members {
+		s.presenceHint(ctx, m.WorkspaceID)
+		s.memberPresence(ctx, m.WorkspaceID, m.ID)
+		if available {
+			s.wakeAssignWaiting(ctx, m.WorkspaceID)
+		}
+	}
 }

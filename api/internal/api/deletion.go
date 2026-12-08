@@ -535,6 +535,15 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 				return err
 			}
 		}
+		locked, err := q.LockPerson(ctx, person.ID)
+		if err != nil {
+			return err
+		}
+		if locked.AvatarKey != nil {
+			if err := s.deleteStoredTx(ctx, tx, uuid.UUID{}, []string{*locked.AvatarKey}); err != nil {
+				return err
+			}
+		}
 		if _, err := q.DeletePerson(ctx, person.ID); err != nil {
 			return err
 		}

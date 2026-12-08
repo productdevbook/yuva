@@ -11313,6 +11313,11 @@ type AutomationTrigger string
 // hours. `away`: never shown as available.
 type Availability string
 
+// AvatarUpload defines model for AvatarUpload.
+type AvatarUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
 // BotAvatarUrl An `https` image URL.
 type BotAvatarUrl = string
 
@@ -19510,7 +19515,10 @@ type InboxMember struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
@@ -20517,9 +20525,23 @@ type MeUpdate struct {
 	// hours. `away`: never shown as available.
 	Availability *Availability `json:"availability,omitempty"`
 
+	// AvailabilityUntil Only with `away`; 1 minute to 30 days ahead; `null` is away until changed.
+	AvailabilityUntil nullable.Nullable[time.Time] `json:"availability_until,omitempty"`
+
 	// Locale The person's language: the language of the panel and of e-mails sent to them. E-mails are sent in English where the server has no translation for the language (today English, Turkish and German).
 	Locale *Locale `json:"locale,omitempty"`
 	Name   *string `json:"name,omitempty"`
+
+	// NotificationsPausedUntil At most 7 days ahead; `null` resumes notifications.
+	NotificationsPausedUntil nullable.Nullable[time.Time]  `json:"notifications_paused_until,omitempty"`
+	QuietHours               nullable.Nullable[QuietHours] `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Member defines model for Member.
@@ -20527,7 +20549,10 @@ type Member struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
@@ -22872,6 +22897,15 @@ type Person struct {
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
 
+	// AvailabilityUntil When `away` turns back into `auto`; absent while away until changed.
+	AvailabilityUntil *time.Time `json:"availability_until,omitempty"`
+
+	// AvatarUrl `/v1/people/{id}/avatar?v=<version>`, relative to the API; absent without an avatar.
+	//
+	//
+	// Examples: /v1/people/0195e3a4-7c1d-7b2e-9a51-3f0c2d8e4b11/avatar?v=2
+	AvatarUrl *string `json:"avatar_url,omitempty"`
+
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
@@ -22881,6 +22915,21 @@ type Person struct {
 
 	// Name Empty until the person sets it.
 	Name string `json:"name"`
+
+	// NotificationsPausedUntil Push and notification e-mails are paused until then; absent when not paused.
+	NotificationsPausedUntil *time.Time `json:"notifications_paused_until,omitempty"`
+
+	// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+	// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+	// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+	QuietHours *QuietHours `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Priority defines model for Priority.
@@ -23136,6 +23185,19 @@ type PushSubscriptionKeys struct {
 // PushSubscriptionList defines model for PushSubscriptionList.
 type PushSubscriptionList struct {
 	Items []PushSubscription `json:"items"`
+}
+
+// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+type QuietHours struct {
+	Days []int32 `json:"days"`
+
+	// End Examples: 08:00
+	End string `json:"end"`
+
+	// Start Examples: 22:00
+	Start string `json:"start"`
 }
 
 // Rating defines model for Rating.
@@ -30432,6 +30494,12 @@ type RevokeOAuthGrantParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetPersonAvatarParams defines parameters for GetPersonAvatar.
+type GetPersonAvatarParams struct {
+	// V The avatar's version, from `avatar_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
+}
+
 // GetReportParams defines parameters for GetReport.
 type GetReportParams struct {
 	// From First local day of the report, in `timezone`.
@@ -32322,6 +32390,9 @@ type AddMyAddressJSONRequestBody = MemberAddressCreate
 
 // VerifyMyAddressJSONRequestBody defines body for VerifyMyAddress for application/json ContentType.
 type VerifyMyAddressJSONRequestBody = MemberAddressVerify
+
+// SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
+type SetMyAvatarMultipartRequestBody = AvatarUpload
 
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
@@ -37923,6 +37994,12 @@ type ServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(w http.ResponseWriter, r *http.Request, memberAddressId MemberAddressId, params VerifyMyAddressParams)
+	// DeleteMyAvatar Remove the signed-in person's avatar
+	// (DELETE /v1/me/avatar)
+	DeleteMyAvatar(w http.ResponseWriter, r *http.Request)
+	// SetMyAvatar Upload the signed-in person's avatar
+	// (PUT /v1/me/avatar)
+	SetMyAvatar(w http.ResponseWriter, r *http.Request)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
@@ -38133,6 +38210,9 @@ type ServerInterface interface {
 	// DenyOAuthRequest Deny an authorization request
 	// (POST /v1/oauth/requests/{oauthRequestId}/deny)
 	DenyOAuthRequest(w http.ResponseWriter, r *http.Request, oauthRequestId OAuthRequestId)
+	// GetPersonAvatar A person's avatar
+	// (GET /v1/people/{personId}/avatar)
+	GetPersonAvatar(w http.ResponseWriter, r *http.Request, personId uuid.UUID, params GetPersonAvatarParams)
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(w http.ResponseWriter, r *http.Request)
@@ -60379,6 +60459,34 @@ func (siw *ServerInterfaceWrapper) VerifyMyAddress(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// DeleteMyAvatar operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMyAvatar(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetMyAvatar operation middleware
+func (siw *ServerInterfaceWrapper) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetMyAvatar(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListFeed operation middleware
 func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Request) {
 
@@ -63837,6 +63945,48 @@ func (siw *ServerInterfaceWrapper) DenyOAuthRequest(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DenyOAuthRequest(w, r, oauthRequestId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetPersonAvatar operation middleware
+func (siw *ServerInterfaceWrapper) GetPersonAvatar(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "personId" -------------
+	var personId uuid.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "personId", r.PathValue("personId"), &personId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "personId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetPersonAvatarParams
+
+	// ------------- Optional query parameter "v" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "v", r.URL.Query(), &params.V, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "v"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "v", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPersonAvatar(w, r, personId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -70041,6 +70191,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me", wrapper.DeleteMe)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me", wrapper.GetMe)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/me", wrapper.UpdateMe)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/avatar", wrapper.DeleteMyAvatar)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/me/avatar", wrapper.SetMyAvatar)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/people/{personId}/avatar", wrapper.GetPersonAvatar)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/passkeys", wrapper.ListPasskeys)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/passkeys", wrapper.FinishPasskeyRegistration)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/passkeys/options", wrapper.BeginPasskeyRegistration)
@@ -105059,6 +105212,145 @@ func (response VerifyMyAddress409ApplicationProblemPlusJSONResponse) VisitVerify
 	return err
 }
 
+type DeleteMyAvatarRequestObject struct {
+}
+
+type DeleteMyAvatarResponseObject interface {
+	VisitDeleteMyAvatarResponse(w http.ResponseWriter) error
+}
+
+type DeleteMyAvatar204Response struct {
+}
+
+func (response DeleteMyAvatar204Response) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteMyAvatar401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteMyAvatar401ApplicationProblemPlusJSONResponse) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyAvatar403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyAvatar403ApplicationProblemPlusJSONResponse) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatarRequestObject struct {
+	Body *multipart.Reader
+}
+
+type SetMyAvatarResponseObject interface {
+	VisitSetMyAvatarResponse(w http.ResponseWriter) error
+}
+
+type SetMyAvatar200JSONResponse Me
+
+func (response SetMyAvatar200JSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetMyAvatar400ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar401ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar403ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar413ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar413ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar429ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListFeedRequestObject struct {
 	Params ListFeedParams
 }
@@ -110431,6 +110723,91 @@ func (response DenyOAuthRequest403ApplicationProblemPlusJSONResponse) VisitDenyO
 type DenyOAuthRequest404ApplicationProblemPlusJSONResponse Problem
 
 func (response DenyOAuthRequest404ApplicationProblemPlusJSONResponse) VisitDenyOAuthRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPersonAvatarRequestObject struct {
+	PersonId uuid.UUID `json:"personId"`
+	Params   GetPersonAvatarParams
+}
+
+type GetPersonAvatarResponseObject interface {
+	VisitGetPersonAvatarResponse(w http.ResponseWriter) error
+}
+
+type GetPersonAvatar200ResponseHeaders struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetPersonAvatar200ImagepngResponse struct {
+	Body          io.Reader
+	Headers       GetPersonAvatar200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetPersonAvatar200ImagepngResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/png")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetPersonAvatar400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetPersonAvatar400ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPersonAvatar401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetPersonAvatar401ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPersonAvatar404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetPersonAvatar404ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -119020,6 +119397,12 @@ type StrictServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(ctx context.Context, request VerifyMyAddressRequestObject) (VerifyMyAddressResponseObject, error)
+	// DeleteMyAvatar Remove the signed-in person's avatar
+	// (DELETE /v1/me/avatar)
+	DeleteMyAvatar(ctx context.Context, request DeleteMyAvatarRequestObject) (DeleteMyAvatarResponseObject, error)
+	// SetMyAvatar Upload the signed-in person's avatar
+	// (PUT /v1/me/avatar)
+	SetMyAvatar(ctx context.Context, request SetMyAvatarRequestObject) (SetMyAvatarResponseObject, error)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
@@ -119230,6 +119613,9 @@ type StrictServerInterface interface {
 	// DenyOAuthRequest Deny an authorization request
 	// (POST /v1/oauth/requests/{oauthRequestId}/deny)
 	DenyOAuthRequest(ctx context.Context, request DenyOAuthRequestRequestObject) (DenyOAuthRequestResponseObject, error)
+	// GetPersonAvatar A person's avatar
+	// (GET /v1/people/{personId}/avatar)
+	GetPersonAvatar(ctx context.Context, request GetPersonAvatarRequestObject) (GetPersonAvatarResponseObject, error)
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(ctx context.Context, request GetVapidPublicKeyRequestObject) (GetVapidPublicKeyResponseObject, error)
@@ -130812,6 +131198,61 @@ func (sh *strictHandler) VerifyMyAddress(w http.ResponseWriter, r *http.Request,
 	}
 }
 
+// DeleteMyAvatar operation middleware
+func (sh *strictHandler) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
+	var request DeleteMyAvatarRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteMyAvatar(ctx, request.(DeleteMyAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteMyAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteMyAvatarResponseObject); ok {
+		if err := validResponse.VisitDeleteMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetMyAvatar operation middleware
+func (sh *strictHandler) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
+	var request SetMyAvatarRequestObject
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetMyAvatar(ctx, request.(SetMyAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetMyAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetMyAvatarResponseObject); ok {
+		if err := validResponse.VisitSetMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListFeed operation middleware
 func (sh *strictHandler) ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams) {
 	var request ListFeedRequestObject
@@ -132822,6 +133263,33 @@ func (sh *strictHandler) DenyOAuthRequest(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DenyOAuthRequestResponseObject); ok {
 		if err := validResponse.VisitDenyOAuthRequestResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetPersonAvatar operation middleware
+func (sh *strictHandler) GetPersonAvatar(w http.ResponseWriter, r *http.Request, personId uuid.UUID, params GetPersonAvatarParams) {
+	var request GetPersonAvatarRequestObject
+
+	request.PersonId = personId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetPersonAvatar(ctx, request.(GetPersonAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPersonAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPersonAvatarResponseObject); ok {
+		if err := validResponse.VisitGetPersonAvatarResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

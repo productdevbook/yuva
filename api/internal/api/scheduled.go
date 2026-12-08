@@ -511,7 +511,7 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 		SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
 	}
 	if ch.Push && s.push != nil {
-		subs, err := s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: r.PersonID, Now: s.now(), WorkspaceID: &ws})
+		subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, s.now())
 		if err != nil {
 			return err
 		}
@@ -533,6 +533,9 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 				return err
 			}
 		}
+	}
+	if paused, err := s.notificationsPaused(ctx, r.PersonID, s.now()); err != nil || paused {
+		return err
 	}
 	if ch.Email {
 		m, err := mail.Render("scheduled_failed", r.Locale, data)

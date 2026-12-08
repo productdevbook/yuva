@@ -44,6 +44,7 @@ func (s *Server) withPresence(ctx context.Context, q *store.Queries, workspaceID
 	for i := range items {
 		r := byID[items[i].Id]
 		items[i].Availability, items[i].Online = oas.Availability(r.Availability), r.Online
+		items[i].AvatarUrl = avatarURL(items[i].PersonId, r.AvatarKey, r.AvatarVersion)
 		if items[i].Availability == "" {
 			items[i].Availability = oas.Auto
 		}

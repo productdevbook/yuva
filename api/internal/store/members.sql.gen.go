@@ -136,7 +136,7 @@ func (q *Queries) GetMemberByPerson(ctx context.Context, arg GetMemberByPersonPa
 }
 
 const listMemberPresence = `-- name: ListMemberPresence :many
-SELECT m.id, p.availability, EXISTS (
+SELECT m.id, p.availability, p.avatar_key, p.avatar_version, EXISTS (
     SELECT 1 FROM realtime_connections rc
     WHERE rc.workspace_id = m.workspace_id AND rc.member_id = m.id AND rc.seen_at > $1
 )::bool AS online
@@ -151,9 +151,11 @@ type ListMemberPresenceParams struct {
 }
 
 type ListMemberPresenceRow struct {
-	ID           uuid.UUID
-	Availability string
-	Online       bool
+	ID            uuid.UUID
+	Availability  string
+	AvatarKey     *string
+	AvatarVersion int32
+	Online        bool
 }
 
 func (q *Queries) ListMemberPresence(ctx context.Context, arg ListMemberPresenceParams) ([]ListMemberPresenceRow, error) {
@@ -165,7 +167,13 @@ func (q *Queries) ListMemberPresence(ctx context.Context, arg ListMemberPresence
 	var items []ListMemberPresenceRow
 	for rows.Next() {
 		var i ListMemberPresenceRow
-		if err := rows.Scan(&i.ID, &i.Availability, &i.Online); err != nil {
+		if err := rows.Scan(
+			&i.ID,
+			&i.Availability,
+			&i.AvatarKey,
+			&i.AvatarVersion,
+			&i.Online,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

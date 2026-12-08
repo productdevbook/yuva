@@ -189,6 +189,9 @@ func (s *Server) NotifyStatusMonitorMember(ctx context.Context, a StatusMonitorN
 		if a.Channel == monitorNotifyPush {
 			return s.pushStatusMonitor(ctx, r.PersonID, r.Locale, in, pg, m, data)
 		}
+		if paused, err := s.notificationsPaused(ctx, r.PersonID, s.now()); err != nil || paused {
+			return err
+		}
 		msg, err := mail.Render("status_monitor", r.Locale, data)
 		if err != nil {
 			return err
@@ -208,7 +211,7 @@ func (s *Server) pushStatusMonitor(ctx context.Context, person uuid.UUID, locale
 		return nil
 	}
 	ws, now := m.WorkspaceID, s.now()
-	subs, err := s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: person, Now: now, WorkspaceID: &ws})
+	subs, err := s.pushSubscriptionsFor(ctx, person, ws, now)
 	if err != nil || len(subs) == 0 {
 		return err
 	}

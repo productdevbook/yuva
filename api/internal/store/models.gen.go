@@ -2161,6 +2161,12 @@ type Person struct {
 	CreatedAt                time.Time
 	Availability             string
 	ReaderEmailNotifications bool
+	TimeZone                 *string
+	AvailabilityUntil        *time.Time
+	NotificationsPausedUntil *time.Time
+	QuietHours               []byte
+	AvatarKey                *string
+	AvatarVersion            int32
 }
 
 type PushDevice struct {

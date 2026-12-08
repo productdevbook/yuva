@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -497,7 +498,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			continue
 		}
 		if ch.Push && s.push != nil {
-			subs, err := s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: r.PersonID, Now: now, WorkspaceID: &ws})
+			subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
 			if err != nil {
 				return err
 			}
@@ -714,6 +715,13 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	if due.After(now) {
 		return &due, nil
 	}
+	mute, err := s.personMute(ctx, r.PersonID, now)
+	if err != nil || mute.paused {
+		return nil, err
+	}
+	if mute.quietUntil != nil {
+		return mute.quietUntil, nil
+	}
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
 		return nil, err
@@ -788,4 +796,113 @@ func (s *Server) forwardAnswerMembers(ctx context.Context, ws, messageID uuid.UU
 		out = append(out, *c.AssigneeID)
 	}
 	return out, nil
+}
+
+const (
+	minAwayUntil         = time.Minute
+	maxAwayUntil         = 30 * 24 * time.Hour
+	maxNotificationPause = 7 * 24 * time.Hour
+)
+
+var quietClock = regexp.MustCompile(`^([01][0-9]|2[0-3]):[0-5][0-9]$`)
+
+func validQuietHours(q oas.QuietHours) error {
+	if len(q.Days) == 0 || len(q.Days) > 7 {
+		return errValidation("quiet_hours.days must name 1 to 7 days")
+	}
+	seen := map[int32]bool{}
+	for _, d := range q.Days {
+		if d < 0 || d > 6 || seen[d] {
+			return errValidation("quiet_hours.days must be distinct days from 0 (Sunday) to 6 (Saturday)")
+		}
+		seen[d] = true
+	}
+	if !quietClock.MatchString(q.Start) || !quietClock.MatchString(q.End) {
+		return errValidation("quiet_hours.start and end must be HH:MM")
+	}
+	if q.Start == q.End {
+		return errValidation("quiet_hours.start and end must differ")
+	}
+	return nil
+}
+
+func parseQuietHours(raw []byte) *oas.QuietHours {
+	if raw == nil {
+		return nil
+	}
+	var q oas.QuietHours
+	if json.Unmarshal(raw, &q) != nil || validQuietHours(q) != nil {
+		return nil
+	}
+	return &q
+}
+
+// quietHoursEnd gives the end of the quiet period now falls in, if any. A period belongs to the day
+// it starts on, so 22:00–08:00 on Friday runs into Saturday morning.
+func quietHoursEnd(q oas.QuietHours, loc *time.Location, now time.Time) (time.Time, bool) {
+	start, _ := clockMinutes(q.Start)
+	end, _ := clockMinutes(q.End)
+	if end <= start {
+		end += 1440
+	}
+	l := now.In(loc)
+	for i := -1; i <= 0; i++ {
+		day := time.Date(l.Year(), l.Month(), l.Day()+i, 12, 0, 0, 0, loc)
+		if !slices.Contains(q.Days, int32(day.Weekday())) {
+			continue
+		}
+		opens := resolveLocal(loc, day.Year(), day.Month(), day.Day(), start, false)
+		closes := resolveLocal(loc, day.Year(), day.Month(), day.Day(), end, true)
+		if !now.Before(opens) && now.Before(closes) {
+			return closes, true
+		}
+	}
+	return time.Time{}, false
+}
+
+// personMute is what a person's pause and quiet hours allow now, in every workspace.
+type personMute struct {
+	paused     bool
+	quietUntil *time.Time
+}
+
+func (m personMute) noPush() bool { return m.paused || m.quietUntil != nil }
+
+func (s *Server) personMute(ctx context.Context, personID uuid.UUID, now time.Time) (personMute, error) {
+	r, err := s.st.GetPersonNotifyPrefs(ctx, personID)
+	if store.IsNotFound(err) {
+		return personMute{paused: true}, nil
+	}
+	if err != nil {
+		return personMute{}, err
+	}
+	m := personMute{paused: r.NotificationsPausedUntil != nil && r.NotificationsPausedUntil.After(now)}
+	q := parseQuietHours(r.QuietHours)
+	if q == nil || r.TimeZone == nil {
+		return m, nil
+	}
+	loc, err := zone(*r.TimeZone)
+	if err != nil {
+		return m, nil
+	}
+	if end, ok := quietHoursEnd(*q, loc, now); ok {
+		m.quietUntil = &end
+	}
+	return m, nil
+}
+
+// pushSubscriptionsFor lists the subscriptions a notification in the workspace goes to now: none
+// while the person paused notifications or is inside their quiet hours.
+func (s *Server) pushSubscriptionsFor(ctx context.Context, personID, ws uuid.UUID, now time.Time) ([]uuid.UUID, error) {
+	m, err := s.personMute(ctx, personID, now)
+	if err != nil || m.noPush() {
+		return nil, err
+	}
+	return s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: personID, Now: now, WorkspaceID: &ws})
+}
+
+// notificationsPaused tells whether notification e-mails to the person wait out their pause.
+func (s *Server) notificationsPaused(ctx context.Context, personID uuid.UUID, now time.Time) (bool, error) {
+	m, err := s.personMute(ctx, personID, now)
+	return m.paused, err
 }

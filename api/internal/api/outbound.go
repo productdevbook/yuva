@@ -380,6 +380,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &autoAssignWorker{s: s})
 	river.AddWorker(workers, &assignWaitingWorker{s: s})
 	river.AddWorker(workers, &assignSweepWorker{s: s})
+	river.AddWorker(workers, &availabilityWakeWorker{s: s})
 	river.AddWorker(workers, &reportRollupWorker{s: s})
 	river.AddWorker(workers, &reportRollupScanWorker{s: s})
 	river.AddWorker(workers, &ssoDomainCheckWorker{s: s})

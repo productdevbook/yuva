@@ -172,7 +172,7 @@ func (s *Server) NotifyMailForwarded(ctx context.Context, a MailForwardedArgs) e
 		SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
 	}
 	if ch.Push && s.push != nil {
-		subs, err := s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: r.PersonID, Now: s.now(), WorkspaceID: &ws})
+		subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, s.now())
 		if err != nil {
 			return err
 		}
@@ -198,6 +198,9 @@ func (s *Server) NotifyMailForwarded(ctx context.Context, a MailForwardedArgs) e
 				return err
 			}
 		}
+	}
+	if paused, err := s.notificationsPaused(ctx, r.PersonID, s.now()); err != nil || paused {
+		return err
 	}
 	if ch.Email {
 		data.Preview = excerpt(msg.Body, emailPreviewRunes)

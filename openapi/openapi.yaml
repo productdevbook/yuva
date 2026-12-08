@@ -943,8 +943,20 @@ paths:
       operationId: updateMe
       summary: Update the signed-in person
       description: |
-        Name, locale and availability belong to the person in every workspace, so a session made
-        through single sign-on is refused with `403 sso_session_scope`.
+        Name, locale, availability, time zone and notification quiet times belong to the person in
+        every workspace, so a session made through single sign-on is refused with
+        `403 sso_session_scope`.
+
+        `availability_until` goes only with `availability: away` (sent in the same request or
+        already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+        the person is set back to `auto`, as a manual change would: `member.presence` in each
+        workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+
+        `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+        notifications and notification e-mails in every workspace while it is in the future; the
+        notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+        first or in the same request: inside them no push is sent and the e-mail fallback waits
+        until they end. `null` removes them.
       tags: [me]
       security:
         - session: []
@@ -1007,6 +1019,107 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+  /v1/me/avatar:
+    put:
+      operationId: setMyAvatar
+      summary: Upload the signed-in person's avatar
+      description: |
+        One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+        pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+        cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+        data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+        `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+        10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+        A session made through single sign-on is refused with `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/AvatarUpload"
+      responses:
+        "200":
+          description: The person with the new avatar and their memberships.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteMyAvatar
+      summary: Remove the signed-in person's avatar
+      description: |
+        Removes the avatar and deletes its file; `204` also when there is none. A session made
+        through single sign-on is refused with `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/people/{personId}/avatar:
+    get:
+      operationId: getPersonAvatar
+      summary: A person's avatar
+      description: |
+        The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+        made through single sign-on, that workspace); `404` for anyone else and when the person has
+        no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+        every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+      tags: [me]
+      security:
+        - session: []
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: v
+          in: query
+          description: The avatar's version, from `avatar_url`.
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: The avatar.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "404":
           $ref: "#/components/responses/Problem"
   /v1/me/passkeys:
     get:
@@ -22754,6 +22867,57 @@ components:
           $ref: "#/components/schemas/Locale"
         availability:
           $ref: "#/components/schemas/Availability"
+        availability_until:
+          type: string
+          format: date-time
+          description: When `away` turns back into `auto`; absent while away until changed.
+        time_zone:
+          $ref: "#/components/schemas/TimeZone"
+        notifications_paused_until:
+          type: string
+          format: date-time
+          description: Push and notification e-mails are paused until then; absent when not paused.
+        quiet_hours:
+          $ref: "#/components/schemas/QuietHours"
+        avatar_url:
+          type: string
+          description: |
+            `/v1/people/{id}/avatar?v=<version>`, relative to the API; absent without an avatar.
+          examples: ["/v1/people/0195e3a4-7c1d-7b2e-9a51-3f0c2d8e4b11/avatar?v=2"]
+    QuietHours:
+      type: object
+      description: |
+        Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+        on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+        is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+      required: [days, start, end]
+      additionalProperties: false
+      properties:
+        days:
+          type: array
+          minItems: 1
+          maxItems: 7
+          uniqueItems: true
+          items:
+            type: integer
+            format: int32
+            minimum: 0
+            maximum: 6
+        start:
+          type: string
+          pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          examples: ["22:00"]
+        end:
+          type: string
+          pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          examples: ["08:00"]
+    AvatarUpload:
+      type: object
+      required: [file]
+      properties:
+        file:
+          type: string
+          format: binary
     Workspace:
       type: object
       required: [id, name, bots_may_send, broadcasts, created_at]
@@ -23424,6 +23588,20 @@ components:
           $ref: "#/components/schemas/Locale"
         availability:
           $ref: "#/components/schemas/Availability"
+        availability_until:
+          type: [string, "null"]
+          format: date-time
+          description: Only with `away`; 1 minute to 30 days ahead; `null` is away until changed.
+        time_zone:
+          $ref: "#/components/schemas/TimeZone"
+        notifications_paused_until:
+          type: [string, "null"]
+          format: date-time
+          description: At most 7 days ahead; `null` resumes notifications.
+        quiet_hours:
+          anyOf:
+            - $ref: "#/components/schemas/QuietHours"
+            - type: "null"
     Member:
       type: object
       required: [id, person_id, email, name, title, role, availability, online, created_at]
@@ -23452,6 +23630,9 @@ components:
           description: |
             The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
             or device). `member.presence` events on `/v1/realtime` report changes.
+        avatar_url:
+          type: string
+          description: The person's `avatar_url`; absent without an avatar.
         created_at:
           type: string
           format: date-time

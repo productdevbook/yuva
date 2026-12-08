@@ -44,7 +44,7 @@ UPDATE members SET title = @title WHERE workspace_id = @workspace_id AND id = @i
 DELETE FROM members WHERE workspace_id = $1 AND id = $2;
 
 -- name: ListMemberPresence :many
-SELECT m.id, p.availability, EXISTS (
+SELECT m.id, p.availability, p.avatar_key, p.avatar_version, EXISTS (
     SELECT 1 FROM realtime_connections rc
     WHERE rc.workspace_id = m.workspace_id AND rc.member_id = m.id AND rc.seen_at > @fresh_after
 )::bool AS online

@@ -28,3 +28,42 @@ SELECT
         SELECT 1 FROM invites i JOIN workspaces w ON w.id = i.workspace_id
         WHERE i.email = @email AND i.expires_at > @now AND w.deleted_at IS NULL
     ) AS known;
+
+-- name: LockPerson :one
+SELECT * FROM people WHERE id = $1 FOR UPDATE;
+
+-- name: SetPersonPreferences :exec
+UPDATE people SET
+    availability = @availability,
+    availability_until = sqlc.narg(availability_until),
+    time_zone = sqlc.narg(time_zone),
+    notifications_paused_until = sqlc.narg(notifications_paused_until),
+    quiet_hours = sqlc.narg(quiet_hours)
+WHERE id = @id;
+
+-- name: WakeAwayPeople :many
+UPDATE people SET availability = 'auto', availability_until = NULL
+WHERE id IN (
+    SELECT p.id FROM people p WHERE p.availability_until <= @now::timestamptz
+    ORDER BY p.availability_until LIMIT @lim FOR UPDATE SKIP LOCKED
+)
+RETURNING id;
+
+-- name: GetPersonNotifyPrefs :one
+SELECT time_zone, notifications_paused_until, quiet_hours FROM people WHERE id = $1;
+
+-- name: SetPersonAvatar :one
+UPDATE people SET avatar_key = sqlc.narg(avatar_key), avatar_version = avatar_version + 1
+WHERE id = @id
+RETURNING avatar_version;
+
+-- name: GetSharedAvatar :one
+SELECT p.avatar_key::text AS avatar_key, p.avatar_version FROM people p
+WHERE p.id = @person_id AND p.avatar_key IS NOT NULL
+  AND EXISTS (
+      SELECT 1 FROM members viewer
+      JOIN members other ON other.workspace_id = viewer.workspace_id
+      JOIN workspaces w ON w.id = viewer.workspace_id
+      WHERE viewer.person_id = @viewer_id AND other.person_id = p.id AND w.deleted_at IS NULL
+        AND (sqlc.narg(workspace_id)::uuid IS NULL OR viewer.workspace_id = sqlc.narg(workspace_id)::uuid)
+  );

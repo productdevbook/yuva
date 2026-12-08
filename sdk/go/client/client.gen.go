@@ -11359,6 +11359,11 @@ type AutomationTrigger string
 // hours. `away`: never shown as available.
 type Availability string
 
+// AvatarUpload defines model for AvatarUpload.
+type AvatarUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
 // BotAvatarUrl An `https` image URL.
 type BotAvatarUrl = string
 
@@ -19556,7 +19561,10 @@ type InboxMember struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
@@ -20563,9 +20571,23 @@ type MeUpdate struct {
 	// hours. `away`: never shown as available.
 	Availability *Availability `json:"availability,omitempty"`
 
+	// AvailabilityUntil Only with `away`; 1 minute to 30 days ahead; `null` is away until changed.
+	AvailabilityUntil nullable.Nullable[time.Time] `json:"availability_until,omitempty"`
+
 	// Locale The person's language: the language of the panel and of e-mails sent to them. E-mails are sent in English where the server has no translation for the language (today English, Turkish and German).
 	Locale *Locale `json:"locale,omitempty"`
 	Name   *string `json:"name,omitempty"`
+
+	// NotificationsPausedUntil At most 7 days ahead; `null` resumes notifications.
+	NotificationsPausedUntil nullable.Nullable[time.Time]  `json:"notifications_paused_until,omitempty"`
+	QuietHours               nullable.Nullable[QuietHours] `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Member defines model for Member.
@@ -20573,7 +20595,10 @@ type Member struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
@@ -22918,6 +22943,15 @@ type Person struct {
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
 
+	// AvailabilityUntil When `away` turns back into `auto`; absent while away until changed.
+	AvailabilityUntil *time.Time `json:"availability_until,omitempty"`
+
+	// AvatarUrl `/v1/people/{id}/avatar?v=<version>`, relative to the API; absent without an avatar.
+	//
+	//
+	// Examples: /v1/people/0195e3a4-7c1d-7b2e-9a51-3f0c2d8e4b11/avatar?v=2
+	AvatarUrl *string `json:"avatar_url,omitempty"`
+
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
@@ -22927,6 +22961,21 @@ type Person struct {
 
 	// Name Empty until the person sets it.
 	Name string `json:"name"`
+
+	// NotificationsPausedUntil Push and notification e-mails are paused until then; absent when not paused.
+	NotificationsPausedUntil *time.Time `json:"notifications_paused_until,omitempty"`
+
+	// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+	// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+	// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+	QuietHours *QuietHours `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Priority defines model for Priority.
@@ -23182,6 +23231,19 @@ type PushSubscriptionKeys struct {
 // PushSubscriptionList defines model for PushSubscriptionList.
 type PushSubscriptionList struct {
 	Items []PushSubscription `json:"items"`
+}
+
+// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+type QuietHours struct {
+	Days []int32 `json:"days"`
+
+	// End Examples: 08:00
+	End string `json:"end"`
+
+	// Start Examples: 22:00
+	Start string `json:"start"`
 }
 
 // Rating defines model for Rating.
@@ -30532,6 +30594,12 @@ type RevokeOAuthGrantParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetPersonAvatarParams defines parameters for GetPersonAvatar.
+type GetPersonAvatarParams struct {
+	// V The avatar's version, from `avatar_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
+}
+
 // GetReportParams defines parameters for GetReport.
 type GetReportParams struct {
 	// From First local day of the report, in `timezone`.
@@ -32437,6 +32505,9 @@ type AddMyAddressJSONRequestBody = MemberAddressCreate
 
 // VerifyMyAddressJSONRequestBody defines body for VerifyMyAddress for application/json ContentType.
 type VerifyMyAddressJSONRequestBody = MemberAddressVerify
+
+// SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
+type SetMyAvatarMultipartRequestBody = AvatarUpload
 
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
@@ -45612,8 +45683,20 @@ type ClientInterface interface {
 
 	// UpdateMeWithBody Update the signed-in person
 	//
-	// Name, locale and availability belong to the person in every workspace, so a session made
-	// through single sign-on is refused with `403 sso_session_scope`.
+	// Name, locale, availability, time zone and notification quiet times belong to the person in
+	// every workspace, so a session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// `availability_until` goes only with `availability: away` (sent in the same request or
+	// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+	// the person is set back to `auto`, as a manual change would: `member.presence` in each
+	// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+	//
+	// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+	// notifications and notification e-mails in every workspace while it is in the future; the
+	// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+	// first or in the same request: inside them no push is sent and the e-mail fallback waits
+	// until they end. `null` removes them.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45622,8 +45705,20 @@ type ClientInterface interface {
 
 	// UpdateMe Update the signed-in person
 	//
-	// Name, locale and availability belong to the person in every workspace, so a session made
-	// through single sign-on is refused with `403 sso_session_scope`.
+	// Name, locale, availability, time zone and notification quiet times belong to the person in
+	// every workspace, so a session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// `availability_until` goes only with `availability: away` (sent in the same request or
+	// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+	// the person is set back to `auto`, as a manual change would: `member.presence` in each
+	// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+	//
+	// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+	// notifications and notification e-mails in every workspace while it is in the future; the
+	// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+	// first or in the same request: inside them no push is sent and the e-mail fallback waits
+	// until they end. `null` removes them.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45724,6 +45819,29 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddress(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMyAvatar Remove the signed-in person's avatar
+	//
+	// Removes the avatar and deletes its file; `204` also when there is none. A session made
+	// through single sign-on is refused with `403 sso_session_scope`.
+	//
+	// Corresponds with DELETE /v1/me/avatar (the `DeleteMyAvatar` operationId).
+	DeleteMyAvatar(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMyAvatarWithBody Upload the signed-in person's avatar
+	//
+	// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+	// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+	// cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+	// data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+	// `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+	// 10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+	// A session made through single sign-on is refused with `403 sso_session_scope`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
+	SetMyAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListFeed Your notifications
 	//
@@ -47179,6 +47297,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/oauth/requests/{oauthRequestId}/deny (the `DenyOAuthRequest` operationId).
 	DenyOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPersonAvatar A person's avatar
+	//
+	// The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+	// made through single sign-on, that workspace); `404` for anyone else and when the person has
+	// no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+	// every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+	//
+	// Corresponds with GET /v1/people/{personId}/avatar (the `GetPersonAvatar` operationId).
+	GetPersonAvatar(ctx context.Context, personId uuid.UUID, params *GetPersonAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVapidPublicKey The server's Web Push key
 	//
@@ -62922,8 +63050,20 @@ func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*htt
 
 // UpdateMeWithBody Update the signed-in person
 //
-// Name, locale and availability belong to the person in every workspace, so a session made
-// through single sign-on is refused with `403 sso_session_scope`.
+// Name, locale, availability, time zone and notification quiet times belong to the person in
+// every workspace, so a session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// `availability_until` goes only with `availability: away` (sent in the same request or
+// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+// the person is set back to `auto`, as a manual change would: `member.presence` in each
+// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+//
+// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+// notifications and notification e-mails in every workspace while it is in the future; the
+// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+// first or in the same request: inside them no push is sent and the e-mail fallback waits
+// until they end. `null` removes them.
 //
 // Takes any type of body and a specified content type.
 //
@@ -62942,8 +63082,20 @@ func (c *Client) UpdateMeWithBody(ctx context.Context, contentType string, body 
 
 // UpdateMe Update the signed-in person
 //
-// Name, locale and availability belong to the person in every workspace, so a session made
-// through single sign-on is refused with `403 sso_session_scope`.
+// Name, locale, availability, time zone and notification quiet times belong to the person in
+// every workspace, so a session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// `availability_until` goes only with `availability: away` (sent in the same request or
+// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+// the person is set back to `auto`, as a manual change would: `member.presence` in each
+// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+//
+// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+// notifications and notification e-mails in every workspace while it is in the future; the
+// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+// first or in the same request: inside them no push is sent and the e-mail fallback waits
+// until they end. `null` removes them.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -63105,6 +63257,49 @@ func (c *Client) VerifyMyAddressWithBody(ctx context.Context, memberAddressId Me
 // Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 func (c *Client) VerifyMyAddress(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVerifyMyAddressRequest(c.Server, memberAddressId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMyAvatar Remove the signed-in person's avatar
+//
+// Removes the avatar and deletes its file; `204` also when there is none. A session made
+// through single sign-on is refused with `403 sso_session_scope`.
+//
+// Corresponds with DELETE /v1/me/avatar (the `DeleteMyAvatar` operationId).
+func (c *Client) DeleteMyAvatar(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMyAvatarRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMyAvatarWithBody Upload the signed-in person's avatar
+//
+// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+// cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+// data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+// `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+// 10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+// A session made through single sign-on is refused with `403 sso_session_scope`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
+func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMyAvatarRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -65470,6 +65665,26 @@ func (c *Client) ApproveOAuthRequest(ctx context.Context, oauthRequestId OAuthRe
 // Corresponds with POST /v1/oauth/requests/{oauthRequestId}/deny (the `DenyOAuthRequest` operationId).
 func (c *Client) DenyOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDenyOAuthRequestRequest(c.Server, oauthRequestId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPersonAvatar A person's avatar
+//
+// The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+// made through single sign-on, that workspace); `404` for anyone else and when the person has
+// no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+// every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+//
+// Corresponds with GET /v1/people/{personId}/avatar (the `GetPersonAvatar` operationId).
+func (c *Client) GetPersonAvatar(ctx context.Context, personId uuid.UUID, params *GetPersonAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPersonAvatarRequest(c.Server, personId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -93461,6 +93676,62 @@ func NewVerifyMyAddressRequestWithBody(server string, memberAddressId MemberAddr
 	return req, nil
 }
 
+// NewDeleteMyAvatarRequest constructs an http.Request for the DeleteMyAvatar method
+func NewDeleteMyAvatarRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/avatar")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetMyAvatarRequestWithBody constructs an http.Request for the SetMyAvatar method, with any body, and a specified content type
+func NewSetMyAvatarRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/avatar")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListFeedRequest constructs an http.Request for the ListFeed method
 func NewListFeedRequest(server string, params *ListFeedParams) (*http.Request, error) {
 	var err error
@@ -97227,6 +97498,67 @@ func NewDenyOAuthRequestRequest(server string, oauthRequestId OAuthRequestId) (*
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPersonAvatarRequest constructs an http.Request for the GetPersonAvatar method
+func NewGetPersonAvatarRequest(server string, personId uuid.UUID, params *GetPersonAvatarParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "personId", personId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/people/%s/avatar", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.V != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "v", *params.V, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -112801,8 +113133,20 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMeWithBodyWithResponse Update the signed-in person
 	//
-	// Name, locale and availability belong to the person in every workspace, so a session made
-	// through single sign-on is refused with `403 sso_session_scope`.
+	// Name, locale, availability, time zone and notification quiet times belong to the person in
+	// every workspace, so a session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// `availability_until` goes only with `availability: away` (sent in the same request or
+	// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+	// the person is set back to `auto`, as a manual change would: `member.presence` in each
+	// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+	//
+	// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+	// notifications and notification e-mails in every workspace while it is in the future; the
+	// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+	// first or in the same request: inside them no push is sent and the e-mail fallback waits
+	// until they end. `null` removes them.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -112811,8 +113155,20 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateMeWithResponse Update the signed-in person
 	//
-	// Name, locale and availability belong to the person in every workspace, so a session made
-	// through single sign-on is refused with `403 sso_session_scope`.
+	// Name, locale, availability, time zone and notification quiet times belong to the person in
+	// every workspace, so a session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// `availability_until` goes only with `availability: away` (sent in the same request or
+	// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+	// the person is set back to `auto`, as a manual change would: `member.presence` in each
+	// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+	//
+	// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+	// notifications and notification e-mails in every workspace while it is in the future; the
+	// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+	// first or in the same request: inside them no push is sent and the e-mail fallback waits
+	// until they end. `null` removes them.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -112917,6 +113273,31 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddressWithResponse(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyMyAddressResponse, error)
+
+	// DeleteMyAvatarWithResponse Remove the signed-in person's avatar
+	//
+	// Removes the avatar and deletes its file; `204` also when there is none. A session made
+	// through single sign-on is refused with `403 sso_session_scope`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/avatar (the `DeleteMyAvatar` operationId).
+	DeleteMyAvatarWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMyAvatarResponse, error)
+
+	// SetMyAvatarWithBodyWithResponse Upload the signed-in person's avatar
+	//
+	// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+	// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+	// cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+	// data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+	// `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+	// 10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+	// A session made through single sign-on is refused with `403 sso_session_scope`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
+	SetMyAvatarWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMyAvatarResponse, error)
 
 	// ListFeedWithResponse Your notifications
 	//
@@ -114468,6 +114849,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/oauth/requests/{oauthRequestId}/deny (the `DenyOAuthRequest` operationId).
 	DenyOAuthRequestWithResponse(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*DenyOAuthRequestResponse, error)
+
+	// GetPersonAvatarWithResponse A person's avatar
+	//
+	// The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+	// made through single sign-on, that workspace); `404` for anyone else and when the person has
+	// no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+	// every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/people/{personId}/avatar (the `GetPersonAvatar` operationId).
+	GetPersonAvatarWithResponse(ctx context.Context, personId uuid.UUID, params *GetPersonAvatarParams, reqEditors ...RequestEditorFn) (*GetPersonAvatarResponse, error)
 
 	// GetVapidPublicKeyWithResponse The server's Web Push key
 	//
@@ -142569,6 +142962,130 @@ func (r VerifyMyAddressResponse) ContentType() string {
 	return ""
 }
 
+type DeleteMyAvatarResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteMyAvatarResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteMyAvatarResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMyAvatarResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMyAvatarResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMyAvatarResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMyAvatarResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetMyAvatarResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Me
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetMyAvatarResponse) GetJSON200() *Me {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetMyAvatarResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetMyAvatarResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetMyAvatarResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r SetMyAvatarResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SetMyAvatarResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SetMyAvatarResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetMyAvatarResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetMyAvatarResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetMyAvatarResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListFeedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -147205,6 +147722,69 @@ func (r DenyOAuthRequestResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DenyOAuthRequestResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetPersonAvatarResponse200Headers the declared response headers of an HTTP 200 response for GetPersonAvatar
+type GetPersonAvatarResponse200Headers struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetPersonAvatarResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetPersonAvatarResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetPersonAvatarResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetPersonAvatarResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetPersonAvatarResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPersonAvatarResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPersonAvatarResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPersonAvatarResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPersonAvatarResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -165892,8 +166472,20 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 
 // UpdateMeWithBodyWithResponse Update the signed-in person
 //
-// Name, locale and availability belong to the person in every workspace, so a session made
-// through single sign-on is refused with `403 sso_session_scope`.
+// Name, locale, availability, time zone and notification quiet times belong to the person in
+// every workspace, so a session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// `availability_until` goes only with `availability: away` (sent in the same request or
+// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+// the person is set back to `auto`, as a manual change would: `member.presence` in each
+// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+//
+// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+// notifications and notification e-mails in every workspace while it is in the future; the
+// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+// first or in the same request: inside them no push is sent and the e-mail fallback waits
+// until they end. `null` removes them.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -165908,8 +166500,20 @@ func (c *ClientWithResponses) UpdateMeWithBodyWithResponse(ctx context.Context, 
 
 // UpdateMeWithResponse Update the signed-in person
 //
-// Name, locale and availability belong to the person in every workspace, so a session made
-// through single sign-on is refused with `403 sso_session_scope`.
+// Name, locale, availability, time zone and notification quiet times belong to the person in
+// every workspace, so a session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// `availability_until` goes only with `availability: away` (sent in the same request or
+// already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+// the person is set back to `auto`, as a manual change would: `member.presence` in each
+// workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+//
+// `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+// notifications and notification e-mails in every workspace while it is in the future; the
+// notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+// first or in the same request: inside them no push is sent and the e-mail fallback waits
+// until they end. `null` removes them.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -166055,6 +166659,43 @@ func (c *ClientWithResponses) VerifyMyAddressWithResponse(ctx context.Context, m
 		return nil, err
 	}
 	return ParseVerifyMyAddressResponse(rsp)
+}
+
+// DeleteMyAvatarWithResponse Remove the signed-in person's avatar
+//
+// Removes the avatar and deletes its file; `204` also when there is none. A session made
+// through single sign-on is refused with `403 sso_session_scope`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/avatar (the `DeleteMyAvatar` operationId).
+func (c *ClientWithResponses) DeleteMyAvatarWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMyAvatarResponse, error) {
+	rsp, err := c.DeleteMyAvatar(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMyAvatarResponse(rsp)
+}
+
+// SetMyAvatarWithBodyWithResponse Upload the signed-in person's avatar
+//
+// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+// cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+// data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+// `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+// 10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+// A session made through single sign-on is refused with `403 sso_session_scope`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
+func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMyAvatarResponse, error) {
+	rsp, err := c.SetMyAvatarWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMyAvatarResponse(rsp)
 }
 
 // ListFeedWithResponse Your notifications
@@ -168152,6 +168793,24 @@ func (c *ClientWithResponses) DenyOAuthRequestWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseDenyOAuthRequestResponse(rsp)
+}
+
+// GetPersonAvatarWithResponse A person's avatar
+//
+// The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+// made through single sign-on, that workspace); `404` for anyone else and when the person has
+// no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+// every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/people/{personId}/avatar (the `GetPersonAvatar` operationId).
+func (c *ClientWithResponses) GetPersonAvatarWithResponse(ctx context.Context, personId uuid.UUID, params *GetPersonAvatarParams, reqEditors ...RequestEditorFn) (*GetPersonAvatarResponse, error) {
+	rsp, err := c.GetPersonAvatar(ctx, personId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPersonAvatarResponse(rsp)
 }
 
 // GetVapidPublicKeyWithResponse The server's Web Push key
@@ -191624,6 +192283,103 @@ func ParseVerifyMyAddressResponse(rsp *http.Response) (*VerifyMyAddressResponse,
 	return response, nil
 }
 
+// ParseDeleteMyAvatarResponse parses an HTTP response from a DeleteMyAvatarWithResponse call
+func ParseDeleteMyAvatarResponse(rsp *http.Response) (*DeleteMyAvatarResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMyAvatarResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetMyAvatarResponse parses an HTTP response from a SetMyAvatarWithResponse call
+func ParseSetMyAvatarResponse(rsp *http.Response) (*SetMyAvatarResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetMyAvatarResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Me
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListFeedResponse parses an HTTP response from a ListFeedWithResponse call
 func ParseListFeedResponse(rsp *http.Response) (*ListFeedResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -195253,6 +196009,66 @@ func ParseDenyOAuthRequestResponse(rsp *http.Response) (*DenyOAuthRequestRespons
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseGetPersonAvatarResponse parses an HTTP response from a GetPersonAvatarWithResponse call
+func ParseGetPersonAvatarResponse(rsp *http.Response) (*GetPersonAvatarResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPersonAvatarResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetPersonAvatarResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
