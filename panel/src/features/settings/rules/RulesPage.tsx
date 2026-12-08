@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
+import { SortRow, SortRows } from "@/components/SortRows"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/rules/queries"
 import { LIMIT, useAutomationText } from "@/features/settings/rules/text"
@@ -83,6 +84,7 @@ export function RulesPage() {
       <Loaded query={rules}>
         {(data) => {
           const rows = data.toSorted((a, b) => a.position - b.position)
+          const ids = rows.map((x) => x.id)
           const held = rows.find((r) => authority.problem(r, replies))
           const problem = held && authority.problem(held, replies)
           return (
@@ -133,57 +135,74 @@ export function RulesPage() {
                     <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
                   </CardRow>
                 )}
-                <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
-                  {(shown) =>
-                    shown.map((r) => {
-                      const n = rows.indexOf(r)
-                      const { name } = r
-                      const stuck = !!authority.problem(r, replies)
-                      return (
-                        <CardRow key={r.id} className="gap-2 py-0 pe-2">
-                          <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
-                            {n + 1}
-                          </span>
-                          <Link to={`${LIST}/${r.id}`} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2">
-                            <span className="flex min-w-0 flex-1 flex-col">
-                              <span
-                                className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
-                                dir="auto"
-                              >
-                                {name}
-                              </span>
-                              <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
-                            </span>
-                            {stuck && (
-                              <Badge variant="outline" className="border-warn/40 text-warn">
-                                <TriangleAlertIcon />
-                                <Trans>Reply held</Trans>
-                              </Badge>
-                            )}
-                          </Link>
-                          <Switch
-                            aria-label={t`On: ${name}`}
-                            checked={r.enabled}
-                            disabled={toggle.isPending}
-                            onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
-                          />
-                          <RowMenu
+                <SortRows ids={ids} onOrder={order.mutate}>
+                  <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
+                    {(shown) =>
+                      shown.map((r) => {
+                        const n = rows.indexOf(r)
+                        const { name } = r
+                        const stuck = !!authority.problem(r, replies)
+                        return (
+                          <SortRow
+                            key={r.id}
+                            id={r.id}
+                            ids={ids}
                             name={name}
-                            actions={[
-                              { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
-                              ...moves(
-                                rows.map((x) => x.id),
-                                r.id,
-                                order.mutate,
-                                order.isPending
-                              ),
-                            ]}
-                          />
-                        </CardRow>
-                      )
-                    })
-                  }
-                </SearchRows>
+                            onOrder={order.mutate}
+                            disabled={order.isPending}
+                          >
+                            {(handle) => (
+                              <CardRow className="gap-2 py-0 pe-2">
+                                {handle}
+                                <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
+                                  {n + 1}
+                                </span>
+                                <Link
+                                  to={`${LIST}/${r.id}`}
+                                  className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2"
+                                >
+                                  <span className="flex min-w-0 flex-1 flex-col">
+                                    <span
+                                      className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
+                                      dir="auto"
+                                    >
+                                      {name}
+                                    </span>
+                                    <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
+                                  </span>
+                                  {stuck && (
+                                    <Badge variant="outline" className="border-warn/40 text-warn">
+                                      <TriangleAlertIcon />
+                                      <Trans>Reply held</Trans>
+                                    </Badge>
+                                  )}
+                                </Link>
+                                <Switch
+                                  aria-label={t`On: ${name}`}
+                                  checked={r.enabled}
+                                  disabled={toggle.isPending}
+                                  onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
+                                />
+                                <RowMenu
+                                  name={name}
+                                  actions={[
+                                    { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
+                                    ...moves(
+                                      rows.map((x) => x.id),
+                                      r.id,
+                                      order.mutate,
+                                      order.isPending
+                                    ),
+                                  ]}
+                                />
+                              </CardRow>
+                            )}
+                          </SortRow>
+                        )
+                      })
+                    }
+                  </SearchRows>
+                </SortRows>
                 {toggle.error || order.error ? (
                   <CardBody>
                     <ErrorAlert error={toggle.error ?? order.error} />
@@ -192,7 +211,7 @@ export function RulesPage() {
                 <CardFoot
                   note={
                     <Trans>
-                      Change the order from each row's menu; the switch turns a rule on or off at once. At most 100.
+                      Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100.
                     </Trans>
                   }
                 />

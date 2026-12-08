@@ -20,6 +20,7 @@ import { byPosition, useFieldTypeText } from "@/features/fields/value"
 import { FieldEditor } from "@/features/settings/inbox/FieldEditor"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
+import { SortRow, SortRows } from "@/components/SortRows"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { api, unwrap, type CustomField, type CustomFieldObject } from "@/lib/api"
@@ -51,6 +52,7 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
       ),
     keys.customFields(ws)
   )
+  const ids = fields.map((x) => x.id)
   const conversation = object === "conversation"
   const position = Math.min(10000, Math.max(-STEP, ...fields.map((f) => f.position)) + STEP)
   return (
@@ -83,56 +85,62 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
           <span className="w-24 shrink-0" />
         </CardHead>
       )}
-      <SearchRows items={fields} text={(f) => `${f.name} ${f.key}`} label={t`Search fields`}>
-        {(shown) =>
-          shown.map((f) =>
-            open === f.id ? (
-              <FieldEditor key={f.id} object={object} field={f} position={f.position} onClose={() => setOpen(null)} />
-            ) : (
-              <CardRow key={f.id}>
-                <div className={COLUMNS}>
-                  <span className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="truncate font-medium" dir="auto">
-                      {f.name}
-                    </span>
-                    {f.required_on_close && (
-                      <Badge variant="outline">
-                        <Trans>Required to close</Trans>
-                      </Badge>
-                    )}
-                  </span>
-                  <span className="text-[13px] text-muted-foreground">
-                    {types[f.type]}
-                    {f.type === "select" && (
-                      <>
-                        {" · "}
-                        <Trans>{f.options.length} options</Trans>
-                      </>
-                    )}
-                  </span>
-                  <code className="truncate text-xs text-muted-foreground max-sm:hidden" dir="ltr">
-                    {f.key}
-                  </code>
-                </div>
-                <div className="flex w-24 shrink-0 items-center justify-end">
-                  <RowButton onClick={() => setOpen(f.id)}>
-                    <Trans>Edit</Trans>
-                  </RowButton>
-                  <RowMenu
-                    name={f.name}
-                    actions={moves(
-                      fields.map((x) => x.id),
-                      f.id,
-                      move.mutate,
-                      move.isPending
-                    )}
-                  />
-                </div>
-              </CardRow>
+      <SortRows ids={ids} onOrder={move.mutate}>
+        <SearchRows items={fields} text={(f) => `${f.name} ${f.key}`} label={t`Search fields`}>
+          {(shown) =>
+            shown.map((f) =>
+              open === f.id ? (
+                <FieldEditor key={f.id} object={object} field={f} position={f.position} onClose={() => setOpen(null)} />
+              ) : (
+                <SortRow key={f.id} id={f.id} ids={ids} name={f.name} onOrder={move.mutate} disabled={move.isPending}>
+                  {(handle) => (
+                    <CardRow icon={handle}>
+                      <div className={COLUMNS}>
+                        <span className="flex min-w-0 flex-wrap items-center gap-2">
+                          <span className="truncate font-medium" dir="auto">
+                            {f.name}
+                          </span>
+                          {f.required_on_close && (
+                            <Badge variant="outline">
+                              <Trans>Required to close</Trans>
+                            </Badge>
+                          )}
+                        </span>
+                        <span className="text-[13px] text-muted-foreground">
+                          {types[f.type]}
+                          {f.type === "select" && (
+                            <>
+                              {" · "}
+                              <Trans>{f.options.length} options</Trans>
+                            </>
+                          )}
+                        </span>
+                        <code className="truncate text-xs text-muted-foreground max-sm:hidden" dir="ltr">
+                          {f.key}
+                        </code>
+                      </div>
+                      <div className="flex w-24 shrink-0 items-center justify-end">
+                        <RowButton onClick={() => setOpen(f.id)}>
+                          <Trans>Edit</Trans>
+                        </RowButton>
+                        <RowMenu
+                          name={f.name}
+                          actions={moves(
+                            fields.map((x) => x.id),
+                            f.id,
+                            move.mutate,
+                            move.isPending
+                          )}
+                        />
+                      </div>
+                    </CardRow>
+                  )}
+                </SortRow>
+              )
             )
-          )
-        }
-      </SearchRows>
+          }
+        </SearchRows>
+      </SortRows>
       {fields.length === 0 && open !== "new" && (
         <CardRow className="justify-center text-[13px] text-muted-foreground">
           <Trans>No fields yet.</Trans>

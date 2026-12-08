@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
+import { SortRow, SortRows } from "@/components/SortRows"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { FilterEditor } from "@/features/settings/rules/FilterEditor"
 import { isPersonal, useFilterInboxes } from "@/features/settings/rules/mail"
@@ -88,6 +89,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
       <Trans>New filter</Trans>
     </Button>
   )
+  const ids = rows.map((x) => x.id)
   const summary = (r: AutomationRule) => r.actions.map((a) => text.action[a.type]).join(", ")
   const logName = logging?.name ?? ""
   return (
@@ -134,47 +136,64 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
                     <Trans>Filters star, archive, trash, label or hand over mail as it arrives.</Trans>
                   </CardRow>
                 )}
-                {rows.map((r, n) => {
-                  const { name } = r
-                  if (editing === r.id)
-                    return <FilterEditor key={r.id} inbox={inbox} rule={r} onClose={() => setEditing(null)} />
-                  return (
-                    <CardRow key={r.id} className="gap-2 py-0 pe-2">
-                      <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
-                        {n + 1}
-                      </span>
-                      <button
-                        type="button"
-                        className="flex min-h-12 min-w-0 flex-1 flex-col justify-center py-2 text-start"
-                        onClick={() => setEditing(r.id)}
-                      >
-                        <span className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")} dir="auto">
-                          {name}
-                        </span>
-                        <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
-                      </button>
-                      <Switch
-                        aria-label={t`On: ${name}`}
-                        checked={r.enabled}
-                        disabled={toggle.isPending}
-                        onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
-                      />
-                      <RowMenu
+                <SortRows ids={ids} onOrder={order.mutate}>
+                  {rows.map((r, n) => {
+                    const { name } = r
+                    if (editing === r.id)
+                      return <FilterEditor key={r.id} inbox={inbox} rule={r} onClose={() => setEditing(null)} />
+                    return (
+                      <SortRow
+                        key={r.id}
+                        id={r.id}
+                        ids={ids}
                         name={name}
-                        actions={[
-                          { label: t`Edit`, run: () => setEditing(r.id) },
-                          { label: t`Log`, run: () => setLogging(r) },
-                          ...moves(
-                            rows.map((x) => x.id),
-                            r.id,
-                            order.mutate,
-                            order.isPending
-                          ),
-                        ]}
-                      />
-                    </CardRow>
-                  )
-                })}
+                        onOrder={order.mutate}
+                        disabled={order.isPending}
+                      >
+                        {(handle) => (
+                          <CardRow className="gap-2 py-0 pe-2">
+                            {handle}
+                            <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
+                              {n + 1}
+                            </span>
+                            <button
+                              type="button"
+                              className="flex min-h-12 min-w-0 flex-1 flex-col justify-center py-2 text-start"
+                              onClick={() => setEditing(r.id)}
+                            >
+                              <span
+                                className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
+                                dir="auto"
+                              >
+                                {name}
+                              </span>
+                              <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
+                            </button>
+                            <Switch
+                              aria-label={t`On: ${name}`}
+                              checked={r.enabled}
+                              disabled={toggle.isPending}
+                              onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
+                            />
+                            <RowMenu
+                              name={name}
+                              actions={[
+                                { label: t`Edit`, run: () => setEditing(r.id) },
+                                { label: t`Log`, run: () => setLogging(r) },
+                                ...moves(
+                                  rows.map((x) => x.id),
+                                  r.id,
+                                  order.mutate,
+                                  order.isPending
+                                ),
+                              ]}
+                            />
+                          </CardRow>
+                        )}
+                      </SortRow>
+                    )
+                  })}
+                </SortRows>
                 {adding && (
                   <FilterEditor
                     key={messageId || "new"}
@@ -194,7 +213,8 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
           <CardFoot
             note={
               <Trans>
-                Move a filter from its row's menu; the switch turns it on or off at once. At most 100 filters.
+                Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100
+                filters.
               </Trans>
             }
           />
