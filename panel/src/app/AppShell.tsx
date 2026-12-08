@@ -12,6 +12,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { useInboxLink } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useAppBadge } from "@/lib/badge"
 import { useProduct } from "@/lib/products"
 import { useRegisterPushOnStart } from "@/lib/push"
 import { useRealtime } from "@/lib/realtime"
@@ -27,6 +28,7 @@ const RequiredFieldsHost = lazy(() =>
 
 function Title() {
   const n = useCounts(undefined, null).data?.all ?? 0
+  useAppBadge(n)
   useEffect(() => {
     document.title = n ? `(${n}) Yuva` : "Yuva"
   }, [n])
