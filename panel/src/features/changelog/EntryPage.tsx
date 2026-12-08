@@ -1,13 +1,13 @@
 import "@/features/changelog/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CalendarClockIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 import { useParams } from "react-router"
 
 import { PickTimeDialog } from "@/components/SendLater"
-import { Button } from "@/components/ui/button"
 import { EntryDetails } from "@/features/changelog/EntryDetails"
+import { EntryNotices } from "@/features/changelog/EntryNotices"
+import { EntryPublish } from "@/features/changelog/EntryPublish"
 import { MailEntry } from "@/features/changelog/MailEntry"
 import {
   useChangelogs,
@@ -16,9 +16,8 @@ import {
   useRenderedMarkdown,
   useUploadEntryImage,
 } from "@/features/changelog/queries"
-import { EntryState, useFailureText } from "@/features/changelog/text"
+import { EntryState } from "@/features/changelog/text"
 import { ChangelogPreview } from "@/features/changelog/ChangelogPreview"
-import { Notice } from "@/features/public/Notice"
 import { useGo } from "@/features/public/useGo"
 import { languageFor } from "@/features/public/writing/language"
 import { Opening } from "@/features/public/writing/Opening"
@@ -58,7 +57,6 @@ function Editor({
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const language = useLanguageName()
-  const failureText = useFailureText()
   const m = useEntryMutations(changelog.id, entry.id)
   const upload = useUploadEntryImage(changelog.id)
   const [confirm, dialog] = useConfirm()
@@ -93,6 +91,11 @@ function Editor({
     m.schedule.mutate(at.toISOString(), { onSuccess: () => toast(t`Scheduled`) })
   }
   const unschedule = () => m.unschedule.mutate()
+  const switchTo = async (l: string) => {
+    if (l === locale) return
+    await w.save()
+    if (!w.unsaved()) onLocale(l)
+  }
   const unpublish = () =>
     confirm({
       title: <Trans>Unpublish this post?</Trans>,
@@ -174,7 +177,8 @@ function Editor({
     <WritingPage
       name={t`Post`}
       placeholder={t`What is new?`}
-      back={{ label: <Trans>Updates</Trans>, go: onBack }}
+      back={{ label: t`Updates`, to: "/updates", go: onBack }}
+      open={url ? { label: t`View on page`, url } : undefined}
       w={w}
       badge={isPublic && textState !== "published" ? <TextState state={textState} /> : <EntryState entry={entry} />}
       locale={locale}
@@ -185,7 +189,13 @@ function Editor({
         readOnly
           ? undefined
           : {
-              label: !may ? t`Submit draft` : isPublic && textState === "changed" ? t`Publish changes` : t`Publish`,
+              label: !may
+                ? t`Submit draft`
+                : isPublic && textState === "changed"
+                  ? t`Publish changes`
+                  : scheduled
+                    ? t`Publish now`
+                    : t`Publish`,
               run: () => void publish(),
               busy: m.publish.isPending,
               done,
@@ -193,57 +203,42 @@ function Editor({
       }
       groups={[look, danger]}
       notices={
-        <>
-          {readOnly && (
-            <Notice icon={<CalendarClockIcon />}>
-              <Trans>This post is scheduled. A member who may publish does it.</Trans>
-            </Notice>
-          )}
-          {entry.schedule_failed && (
-            <Notice
-              icon={<TriangleAlertIcon className="text-late" />}
-              actions={
-                may && (
-                  <Button variant="outline" size="sm" onClick={() => setOpen("schedule")}>
-                    <Trans>Schedule again</Trans>
-                  </Button>
-                )
-              }
-            >
-              <Trans>Publishing on schedule failed.</Trans> {failureText[entry.schedule_failed.reason]}
-            </Notice>
-          )}
-          {may && scheduled && at && (
-            <Notice
-              icon={<CalendarClockIcon />}
-              actions={
-                <>
-                  <Button variant="outline" size="sm" onClick={() => setOpen("schedule")}>
-                    <Trans>Change the time</Trans>
-                  </Button>
-                  <Button variant="outline" size="sm" disabled={m.unschedule.isPending} onClick={unschedule}>
-                    <Trans>Unschedule</Trans>
-                  </Button>
-                </>
-              }
-            >
-              <Trans>Goes public by itself on {at}.</Trans>
-            </Notice>
-          )}
-        </>
+        <EntryNotices
+          changelog={changelog}
+          entry={entry}
+          may={may}
+          at={at}
+          onSchedule={() => setOpen("schedule")}
+          onPublish={() => void publish()}
+        />
       }
       error={
-        m.publish.error ??
-        m.schedule.error ??
-        m.unpublish.error ??
-        m.unschedule.error ??
-        m.update.error ??
-        m.remove.error ??
-        m.removeTranslation.error
+        [m.publish, m.schedule, m.unpublish, m.unschedule, m.update, m.remove, m.removeTranslation].find((x) => x.error)
+          ?.error
       }
       upload={upload}
       preview={<Preview title={w.fields.title} body={w.fields.body} />}
-      details={<EntryDetails changelog={changelog} entry={entry} w={w} update={m.update} mails={mails} />}
+      details={
+        <EntryDetails
+          changelog={changelog}
+          entry={entry}
+          w={w}
+          update={m.update}
+          mails={mails}
+          locale={locale}
+          onLocale={(l) => void switchTo(l)}
+          onMail={() => setOpen("mail")}
+          publish={
+            <EntryPublish
+              entry={entry}
+              may={may}
+              onSchedule={() => setOpen("schedule")}
+              onUnschedule={unschedule}
+              onUnpublish={unpublish}
+            />
+          }
+        />
+      }
     >
       {open === "schedule" && (
         <PickTimeDialog
