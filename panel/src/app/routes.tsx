@@ -77,6 +77,7 @@ export function AppRoutes() {
         <Route path="share/:token/*" element={<SharePage />} />
         <Route element={<Gate />}>
           <Route path="workspaces/new" element={<NewWorkspacePage />} />
+          <Route path="setup/*" element={<SetupRoutes />} />
           <Route element={<AppShell />}>
             <Route index element={<Start />} />
             <Route path="inbox/:conversationId?" element={<InboxPage />} />
@@ -133,7 +134,6 @@ export function AppRoutes() {
             <Route path="settings/*" element={<SettingsRoutes />} />
             <Route path="team/*" element={<TeamRoutes />} />
             <Route path="migrations/*" element={<MigrationRoutes />} />
-            <Route path="setup/*" element={<SetupRoutes />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

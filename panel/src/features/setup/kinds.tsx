@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { BookOpenIcon, HashIcon, MailIcon, MessageCircleIcon, SmartphoneIcon } from "lucide-react"
 
 export const KINDS = ["chat", "email", "app", "docs", "api"] as const
 
@@ -6,6 +7,13 @@ export type Kind = (typeof KINDS)[number]
 
 export function kindOf(value: string | undefined): Kind | undefined {
   return KINDS.find((k) => k === value)
+}
+
+export function KindIcon({ kind }: { kind: Kind }) {
+  const Icon = { chat: MessageCircleIcon, email: MailIcon, app: SmartphoneIcon, docs: BookOpenIcon, api: HashIcon }[
+    kind
+  ]
+  return <Icon />
 }
 
 export function useKindText(): Record<Kind, [title: string, hint: string]> {
