@@ -1,14 +1,11 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { ChevronDownIcon } from "lucide-react"
+import { lazy, Suspense, useState } from "react"
 
-export function PickSelect({
-  id,
-  label,
-  value,
-  options,
-  onChange,
-  placeholder,
-  disabled,
-}: {
+import { cn } from "@/lib/utils"
+
+const OpenPickSelect = lazy(() => import("@/components/OpenPickSelect").then((m) => ({ default: m.OpenPickSelect })))
+
+export type PickSelectProps = {
   id?: string
   label?: string
   value: string
@@ -16,26 +13,35 @@ export function PickSelect({
   onChange: (value: string) => void
   placeholder?: string
   disabled?: boolean
-}) {
-  return (
-    <Select
-      items={options.map(([v, l]) => ({ value: v, label: l }))}
-      value={value || null}
+}
+
+export function PickSelect(props: PickSelectProps) {
+  const { id, label, value, options, placeholder, disabled } = props
+  const [used, setUsed] = useState(false)
+  const shown = options.find(([v]) => v === value)?.[1]
+  const closed = (
+    <button
+      type="button"
+      id={id}
+      role="combobox"
+      aria-label={label}
+      aria-haspopup="listbox"
+      aria-expanded={false}
       disabled={disabled}
-      onValueChange={(v) => v !== null && onChange(v)}
+      onClick={() => setUsed(true)}
+      onKeyDown={(e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return
+        e.preventDefault()
+        setUsed(true)
+      }}
+      className={cn(
+        "flex h-8 w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50",
+        shown === undefined && "text-muted-foreground"
+      )}
     >
-      <SelectTrigger id={id} aria-label={label} className="w-full min-w-0">
-        <SelectValue placeholder={placeholder} className="truncate" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {options.map(([v, l]) => (
-            <SelectItem key={v} value={v}>
-              {l}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+      <span className="truncate">{shown ?? placeholder}</span>
+      <ChevronDownIcon className="pointer-events-none size-4 shrink-0 text-muted-foreground" />
+    </button>
   )
+  return used ? <Suspense fallback={closed}>{<OpenPickSelect {...props} />}</Suspense> : closed
 }

@@ -1,10 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { SetupProgress, Upcoming } from "@/features/overview/Aside"
 import { isQuiet, productRows, type Home } from "@/features/overview/data"
 import { Headline } from "@/features/overview/Headline"
@@ -61,20 +60,13 @@ function parts(home: Home, products: Product[]): { main: React.ReactNode; aside?
   }
 }
 
-function PeriodPicker({ value, onChange }: { value: Period; onChange: (p: Period) => void }) {
-  const { t } = useLingui()
+const PeriodToggle = lazy(() => import("@/features/overview/PeriodToggle").then((m) => ({ default: m.PeriodToggle })))
+
+function PeriodPicker(props: { value: Period; onChange: (p: Period) => void }) {
   return (
-    <ToggleGroup
-      variant="outline"
-      size="sm"
-      aria-label={t`Period`}
-      value={[String(value)]}
-      onValueChange={([next]: string[]) => next && onChange(Number(next) as Period)}
-    >
-      <ToggleGroupItem value="7">{t`7 days`}</ToggleGroupItem>
-      <ToggleGroupItem value="14">{t`14 days`}</ToggleGroupItem>
-      <ToggleGroupItem value="30">{t`30 days`}</ToggleGroupItem>
-    </ToggleGroup>
+    <Suspense fallback={<span aria-hidden className="inline-block h-8 w-48" />}>
+      <PeriodToggle {...props} />
+    </Suspense>
   )
 }
 

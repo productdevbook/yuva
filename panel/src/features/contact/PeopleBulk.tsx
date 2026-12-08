@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BanIcon, DownloadIcon, GitMergeIcon } from "lucide-react"
+import { BanIcon, DownloadIcon, GitMergeIcon, Trash2Icon } from "lucide-react"
+import { lazy, Suspense } from "react"
 import { useNavigate } from "react-router"
 
 import { SelectionBar } from "@/components/SelectionBar"
 import { Button } from "@/components/ui/button"
-import { DeletePeople } from "@/features/contact/DeletePeople"
 import { peopleCsv, saveCsv } from "@/features/contact/exportPeople"
 import { mergeLink } from "@/features/contact/pairs"
 import { useBlockContacts } from "@/features/contact/queries"
@@ -12,6 +12,8 @@ import type { Selection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { toast } from "@/lib/toast"
+
+const DeletePeople = lazy(() => import("@/features/contact/DeletePeople").then((m) => ({ default: m.DeletePeople })))
 
 export function PeopleBulk({ people, selection }: { people: Contact[]; selection: Selection }) {
   const { t } = useLingui()
@@ -68,7 +70,16 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         <DownloadIcon data-icon="inline-start" />
         <Trans>Export</Trans>
       </Button>
-      <DeletePeople people={people} selection={selection} />
+      <Suspense
+        fallback={
+          <Button variant="outline" size="sm" className="text-destructive" disabled>
+            <Trash2Icon data-icon="inline-start" />
+            <Trans>Delete…</Trans>
+          </Button>
+        }
+      >
+        <DeletePeople people={people} selection={selection} />
+      </Suspense>
     </SelectionBar>
   )
 }
