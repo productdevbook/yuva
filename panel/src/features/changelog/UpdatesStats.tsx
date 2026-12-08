@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { useAllEntries } from "@/features/changelog/queries"
 import { Box } from "@/features/public/Box"
+import { usePageViews } from "@/features/public/usePageViews"
 import { RangeChoice, rangeOf, Tiles } from "@/features/public/Tiles"
 import { useAddress } from "@/hooks/use-address"
 import { useMinute } from "@/lib/sla"
@@ -17,6 +18,10 @@ export function UpdatesStats({ changelogs, mailed }: { changelogs: Changelog[]; 
   const published = useAllEntries(
     changelogs.map((c) => c.id),
     { state: "published" }
+  )
+  const views = usePageViews(
+    changelogs.map((c) => c.analytics_property_id),
+    days
   )
   const since = now - days * DAY
   const recent = published.data.filter((e) => e.published_at && Date.parse(e.published_at) >= since)
@@ -39,6 +44,7 @@ export function UpdatesStats({ changelogs, mailed }: { changelogs: Changelog[]; 
             value: number(reach),
             label: <Trans>subscribers e-mailed, from {mails} posts</Trans>,
           },
+          ...(views === undefined ? [] : [{ key: "views", value: number(views), label: <Trans>page views</Trans> }]),
         ]}
       />
     </Box>

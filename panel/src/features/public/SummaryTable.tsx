@@ -9,6 +9,7 @@ import { host, KIND_ICON, useKindName } from "@/features/public/kinds"
 import { pageName } from "@/features/public/PublicNav"
 import { PublishState } from "@/features/public/PublishState"
 import { isPublished, PUBLIC_ROOT, publicKey, type PublicItem } from "@/features/public/usePublicPages"
+import { usePageViews } from "@/features/public/usePageViews"
 import type { Reports } from "@/features/public/useSummary"
 import { formatRelative } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
@@ -27,6 +28,14 @@ function About({ item }: { item: PublicItem }) {
     case "status":
       return null
   }
+}
+
+function Reads({ item, reports }: { item: PublicItem; reports: Reports }) {
+  const { i18n } = useLingui()
+  const property = item.kind === "updates" || item.kind === "roadmap" ? item.page.analytics_property_id : undefined
+  const seen = usePageViews([property])
+  const views = item.kind === "help" ? reports.get(item.page.id)?.views : seen
+  return views === undefined ? "—" : new Intl.NumberFormat(i18n.locale).format(views)
 }
 
 function Waiting({ item, reports }: { item: PublicItem; reports: Reports }) {
@@ -85,7 +94,6 @@ export function SummaryTable({ items, reports }: { items: PublicItem[]; reports:
   const { t, i18n } = useLingui()
   const products = useProducts()
   const kind = useKindName()
-  const number = new Intl.NumberFormat(i18n.locale)
   const hide = "max-md:hidden"
   return (
     <TableBox>
@@ -114,7 +122,6 @@ export function SummaryTable({ items, reports }: { items: PublicItem[]; reports:
             const Icon = KIND_ICON[item.kind]
             const product = productOf(products, item.page.inbox_id)
             const url = item.kind === "docs" ? item.page.origin : item.page.url
-            const views = item.kind === "help" ? reports.get(item.page.id)?.views : undefined
             const updated = item.kind === "docs" ? undefined : item.page.updated_at
             return (
               <TableRow key={publicKey(item)} className="relative">
@@ -154,7 +161,7 @@ export function SummaryTable({ items, reports }: { items: PublicItem[]; reports:
                   <Waiting item={item} reports={reports} />
                 </TableCell>
                 <TableCell className={cn("text-end tabular-nums", hide)}>
-                  {views === undefined ? "—" : number.format(views)}
+                  <Reads item={item} reports={reports} />
                 </TableCell>
                 <TableCell className={cn("text-end whitespace-nowrap text-muted-foreground", hide)}>
                   {updated ? formatRelative(updated, i18n.locale) : "—"}

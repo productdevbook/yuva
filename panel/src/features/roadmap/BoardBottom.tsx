@@ -10,6 +10,7 @@ import { useInboxLink } from "@/features/inbox/address"
 import { useConversations } from "@/features/inbox/queries"
 import { ConversationItem } from "@/features/linked/ConversationItem"
 import { Box } from "@/features/public/Box"
+import { usePageViews } from "@/features/public/usePageViews"
 import { RangeChoice, rangeOf, Tiles } from "@/features/public/Tiles"
 import { LinkIdea } from "@/features/roadmap/LinkIdea"
 import { ideasIn, useIdeas, type Board } from "@/features/roadmap/queries"
@@ -73,6 +74,10 @@ function Recent({ boards }: { boards: Board[] }) {
   const shipped = ideasIn(useIdeas({ board_id, state: "published", stage: "shipped" }), boards)
   const planned = ideasIn(useIdeas({ board_id, state: "published", stage: "planned" }), boards)
   const working = ideasIn(useIdeas({ board_id, state: "published", stage: "in_progress" }), boards)
+  const views = usePageViews(
+    boards.map((b) => b.analytics_property_id),
+    days
+  )
   const since = now - days * DAY
   const within = (iso?: string) => !!iso && Date.parse(iso) >= since
   const pending = boards.reduce((n, b) => n + b.counts.pending, 0)
@@ -102,6 +107,9 @@ function Recent({ boards }: { boards: Board[] }) {
             value: number.format(shipped.filter((d) => within(d.stage_changed_at)).length),
             label: <Trans>ideas shipped</Trans>,
           },
+          ...(views === undefined
+            ? []
+            : [{ key: "views", value: number.format(views), label: <Trans>page views</Trans> }]),
         ]}
       />
       {asked.length > 0 && (
