@@ -72,7 +72,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="sign-in" element={<SignInPage />} />
         <Route path="oauth/consent" element={<ConsentPage />} />
-        <Route path="account" element={<AccountPage />} />
+        <Route path="account/*" element={<AccountPage />} />
         <Route path="account/connect" element={<ConnectPage />} />
         <Route path="share/:token/*" element={<SharePage />} />
         <Route element={<Gate />}>

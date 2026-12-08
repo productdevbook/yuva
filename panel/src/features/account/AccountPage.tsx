@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { SettingsIcon } from "lucide-react"
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
+import { Route, Routes, useSearchParams } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
 import { MenuButton } from "@/components/MenuButton"
@@ -19,6 +20,10 @@ import { PageTabs } from "@/features/settings/products/PageTabs"
 import { useAddress } from "@/hooks/use-address"
 import type { ReaderAccount } from "@/lib/api"
 import { useSignOut } from "@/lib/session"
+
+const Gate = lazy(() => import("@/app/Gate").then((m) => ({ default: m.Gate })))
+const AppShell = lazy(() => import("@/app/AppShell").then((m) => ({ default: m.AppShell })))
+const MemberAccount = lazy(() => import("@/features/account/MemberAccount").then((m) => ({ default: m.MemberAccount })))
 
 const TABS = ["notifications", "discussions", "following", "settings"] as const
 
@@ -131,7 +136,7 @@ function Account() {
                 ["following", t`Following`],
                 ["settings", t`Settings`],
               ]}
-              onChange={(x) => set({ tab: x === "notifications" ? "" : x })}
+              onChange={(x) => set({ tab: x })}
             />
             {tab === "notifications" && <Notifications />}
             {(tab === "discussions" || tab === "following") && <Discussions key={tab} kind={tab} />}
@@ -144,6 +149,7 @@ function Account() {
 }
 
 export function AccountPage() {
+  const tab = useSearchParams()[0].get("tab")
   return (
     <PersonGate
       signIn={
@@ -160,7 +166,21 @@ export function AccountPage() {
         />
       }
     >
-      {() => <Account />}
+      {(me) => (me.memberships.length > 0 && !tab ? <MemberRoutes /> : <Account />)}
     </PersonGate>
+  )
+}
+
+function MemberRoutes() {
+  return (
+    <Suspense fallback={null}>
+      <Routes>
+        <Route element={<Gate />}>
+          <Route element={<AppShell />}>
+            <Route index element={<MemberAccount />} />
+          </Route>
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }
