@@ -5,9 +5,11 @@ import { Link } from "react-router"
 import { LinkButton } from "@/components/LinkButton"
 import type { InboxAddress } from "@/features/inbox/address"
 import { useAuthorLabel } from "@/features/inbox/authors"
-import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
+import { useConversations, useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import { useHome } from "@/features/overview/queries"
-import { formatDuration, formatRelative } from "@/lib/format"
+import type { ConversationListItem } from "@/lib/api"
+import { useMinute } from "@/lib/sla"
+import { formatDuration, formatRelative, formatWhen } from "@/lib/format"
 
 type Item = {
   key: string
@@ -25,6 +27,7 @@ export function TodoDone({ address }: { address: InboxAddress }) {
   const counts = useCounts(undefined, null, address.product).data
   const drafts = useDrafts({}).data?.pages[0]
   const mentions = useMentions().data?.pages[0]
+  const snoozedList = useConversations({ status: ["snoozed"] }, (counts?.snoozed ?? 0) > 0)
   const today = useHome(address.product).data?.activity.days.at(-1)
   const href = (view: string) => address.href({ view, assignee: undefined })
   const oldest = drafts?.items.reduce<string | undefined>(
@@ -36,6 +39,15 @@ export function TodoDone({ address }: { address: InboxAddress }) {
   const who = mention ? label(mention.note.author) : ""
   const where = mention ? mention.conversation.subject || mention.conversation.contact.name || "" : ""
   const said = mention?.note.text ?? ""
+  const now = useMinute()
+  const next = (snoozedList.data?.pages[0]?.items ?? [])
+    .filter((c) => c.snooze_until && Date.parse(c.snooze_until) > now)
+    .reduce<ConversationListItem | undefined>(
+      (a, c) => (!a || (c.snooze_until ?? "") < (a.snooze_until ?? "") ? c : a),
+      undefined
+    )
+  const returns = next?.snooze_until ? formatWhen(next.snooze_until, i18n.locale) : ""
+  const nextTitle = next ? next.subject.trim() || next.contact.name || next.contact.email || "" : ""
   const items: Item[] = [
     {
       key: "suggested",
@@ -65,7 +77,11 @@ export function TodoDone({ address }: { address: InboxAddress }) {
       key: "snoozed",
       icon: <AlarmClockIcon />,
       title: <Trans>Snoozed</Trans>,
-      text: <Trans>They come back to the queue at the time chosen for each.</Trans>,
+      text: next ? (
+        t`The first returns ${returns}: “${nextTitle}”.`
+      ) : (
+        <Trans>They come back to the queue at the time chosen for each.</Trans>
+      ),
       n: counts?.snoozed ?? 0,
       to: href("snoozed"),
       go: <Trans>Show</Trans>,
@@ -81,6 +97,7 @@ export function TodoDone({ address }: { address: InboxAddress }) {
     },
   ].filter((x) => x.n > 0)
   const closed = today?.closed ?? 0
+  const mine = today?.closed_by_me ?? 0
   const median = today?.median_first_reply_seconds
   const reply = median ? formatDuration(median, i18n.locale) : ""
   return (
@@ -136,6 +153,7 @@ export function TodoDone({ address }: { address: InboxAddress }) {
               one="Today the team closed # conversation."
               other="Today the team closed # conversations."
             />
+            {mine > 0 && ` ${t`${mine} of them by you.`}`}
             {reply && ` ${t`Median first reply ${reply}.`}`}
           </span>
           <Link to="/reports" className="font-medium text-primary hover:underline">

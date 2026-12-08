@@ -13,13 +13,21 @@ import { Dot, RowProduct } from "@/features/inbox/Row"
 import type { DraftItem } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useErrorText } from "@/lib/errors"
-import { formatRelative, formatWhen } from "@/lib/format"
+import { formatDuration, formatRelative, formatWhen } from "@/lib/format"
+import { useMinute } from "@/lib/sla"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
 const PickTimeDialog = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.PickTimeDialog })))
+
+function WaitingFor({ since }: { since: string }) {
+  const { t, i18n } = useLingui()
+  const seconds = Math.max(60, (useMinute() - Date.parse(since)) / 1000)
+  const spoken = formatDuration(seconds, i18n.locale)
+  return <span className="shrink-0">{t`waiting ${spoken}`}</span>
+}
 
 export function DraftCard({
   x,
@@ -137,6 +145,12 @@ export function DraftCard({
             </>
           )}
           <RowProduct inboxId={x.conversation.inbox_id} />
+          {x.conversation.waiting_since && (
+            <>
+              <Dot />
+              <WaitingFor since={x.conversation.waiting_since} />
+            </>
+          )}
           {status !== "open" && (
             <>
               <Dot />
