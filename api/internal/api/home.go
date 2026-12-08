@@ -161,14 +161,14 @@ func (s *Server) homeScope(ctx context.Context, p principal, prm oas.GetHomePara
 func (s *Server) homeInbox(ctx context.Context, sc homeScope, waiting []store.WaitingConversationsRow) (oas.HomeInbox, error) {
 	p := sc.p
 	ids, since := waitingArrays(waiting[:min(len(waiting), homeWaitingShown)])
-	rows, err := s.st.HomeInbox(ctx, store.HomeInboxParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), WaitingIds: ids, WaitingSince: since})
+	rows, err := s.st.HomeInbox(ctx, store.HomeInboxParams{Now: sc.now, WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), WaitingIds: ids, WaitingSince: since})
 	if err != nil {
 		return oas.HomeInbox{}, err
 	}
 	out := oas.HomeInbox{Waiting: int64(len(waiting)), WaitingConversations: []oas.HomeWaitingConversation{}}
 	for i, r := range rows {
 		if i == 0 {
-			out.Open, out.Unassigned = r.Open, r.Unassigned
+			out.Open, out.Unassigned, out.SlaBreached = r.Open, r.Unassigned, r.SlaBreached
 		}
 		if r.OldestID == nil || r.OldestContactID == nil {
 			continue
@@ -193,7 +193,7 @@ func (s *Server) homeInbox(ctx context.Context, sc homeScope, waiting []store.Wa
 
 func (s *Server) homeOpenLoad(ctx context.Context, sc homeScope, out *oas.GetHome200JSONResponse) (map[uuid.UUID]*oas.HomeProduct, error) {
 	p := sc.p
-	rows, err := s.st.HomeOpenLoad(ctx, store.HomeOpenLoadParams{WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
+	rows, err := s.st.HomeOpenLoad(ctx, store.HomeOpenLoadParams{Now: sc.now, WorkspaceID: p.workspaceID, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
 	}
@@ -210,6 +210,7 @@ func (s *Server) homeOpenLoad(ctx context.Context, sc homeScope, out *oas.GetHom
 				out.Products = append(out.Products, oas.HomeProduct{InboxId: r.ProductID})
 			}
 			out.Products[i].Open += r.N
+			out.Products[i].OpenSlaBreached += r.SlaBreached
 		} else {
 			sc.productOfInbox[r.InboxID] = uuid.Nil()
 		}
@@ -271,7 +272,7 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 		}
 	}
 	closed, err := s.st.HomeClosedByDay(ctx, store.HomeClosedByDayParams{
-		Timezone: sc.tz, WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		Timezone: sc.tz, MemberID: p.memberRef(), WorkspaceID: p.workspaceID, Since: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return out, err
@@ -284,7 +285,32 @@ func (s *Server) homeActivity(ctx context.Context, sc homeScope, products map[uu
 		}
 		if at := day(d); at != nil {
 			at.Closed += r.N
+			at.ClosedByMe += r.Mine
 			out.Closed += r.N
+			out.ClosedByMe += r.Mine
+		}
+	}
+	outcomes, err := s.st.HomeSLAOutcomes(ctx, store.HomeSLAOutcomesParams{
+		WorkspaceID: p.workspaceID, Since: sc.since, PreviousSince: sc.prevSince, Until: sc.now, InboxID: sc.inbox, InboxIds: sc.productInboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+	})
+	if err != nil {
+		return out, err
+	}
+	for _, r := range outcomes {
+		count := func(met, breached *int64) {
+			if r.Outcome == "met" {
+				*met += r.N
+			} else {
+				*breached += r.N
+			}
+		}
+		if !r.Current {
+			count(&out.Previous.SlaMet, &out.Previous.SlaBreached)
+			continue
+		}
+		count(&out.SlaMet, &out.SlaBreached)
+		if pr := products[sc.productOf(r.InboxID)]; pr != nil {
+			count(&pr.SlaMet, &pr.SlaBreached)
 		}
 	}
 	ratings, err := s.st.HomeRatingsByDay(ctx, store.HomeRatingsByDayParams{

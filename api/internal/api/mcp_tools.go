@@ -130,20 +130,23 @@ type mcpPage[T any] struct {
 }
 
 type searchConversationsIn struct {
-	Query     string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
-	InboxID   *uuid.UUID        `json:"inbox_id,omitempty"`
-	Status    string            `json:"status,omitempty"`
-	Assignee  string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
-	TeamID    *uuid.UUID        `json:"team_id,omitempty" jsonschema:"only conversations assigned to this team, from list_teams"`
-	LabelID   *uuid.UUID        `json:"label_id,omitempty"`
-	ContactID *uuid.UUID        `json:"contact_id,omitempty"`
-	Spam      bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
-	SLAState  string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
-	Origin    string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
-	Sort      string            `json:"sort,omitempty" jsonschema:"last_activity (the default) or sla_due: the earliest SLA due time first, breached ones leading"`
-	Fields    map[string]string `json:"fields,omitempty" jsonschema:"custom field key from list_custom_fields to the exact value it must hold (a number, true or false, or the text); all must match"`
-	Cursor    string            `json:"cursor,omitempty"`
-	Limit     int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+	Query             string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
+	InboxID           *uuid.UUID        `json:"inbox_id,omitempty"`
+	Status            string            `json:"status,omitempty"`
+	Assignee          string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
+	TeamID            *uuid.UUID        `json:"team_id,omitempty" jsonschema:"only conversations assigned to this team, from list_teams"`
+	LabelID           *uuid.UUID        `json:"label_id,omitempty"`
+	ContactID         *uuid.UUID        `json:"contact_id,omitempty"`
+	Spam              bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
+	SLAState          string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
+	Origin            string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
+	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default) or sla_due: the earliest SLA due time first, breached ones leading"`
+	SLABreachedAfter  *time.Time        `json:"sla_breached_after,omitempty" jsonschema:"only conversations that missed an SLA target at or after this time"`
+	SLABreachedBefore *time.Time        `json:"sla_breached_before,omitempty" jsonschema:"only conversations that missed an SLA target before this time"`
+	SLAPolicyID       *uuid.UUID        `json:"sla_policy_id,omitempty" jsonschema:"only conversations that missed a target of this SLA policy"`
+	Fields            map[string]string `json:"fields,omitempty" jsonschema:"custom field key from list_custom_fields to the exact value it must hold (a number, true or false, or the text); all must match"`
+	Cursor            string            `json:"cursor,omitempty"`
+	Limit             int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
 type listFeedbackIn struct {
@@ -529,6 +532,7 @@ type bulkIn struct {
 	Unassign        bool        `json:"unassign,omitempty" jsonschema:"true removes the assignee"`
 	AddLabels       []uuid.UUID `json:"add_labels,omitempty"`
 	RemoveLabels    []uuid.UUID `json:"remove_labels,omitempty"`
+	InboxID         *uuid.UUID  `json:"inbox_id,omitempty" jsonschema:"move them to this inbox, as move_conversation does; goes alone, without other changes"`
 }
 
 type mcpBulkFailure struct {
@@ -649,7 +653,7 @@ var mcpTools = append([]mcpTool{
 				InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
 				Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
-				Origin: optString[oas.ConversationOrigin](in.Origin),
+				Origin: optString[oas.ConversationOrigin](in.Origin), SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
 			}
 			if in.Spam {
 				params.Spam = &in.Spam
@@ -950,11 +954,11 @@ var mcpTools = append([]mcpTool{
 			return conversationOut(oas.Conversation(res.(oas.MoveConversation200JSONResponse))), nil
 		}),
 	defineTool("bulk_update", "Change several conversations",
-		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove. Each conversation is changed on its own; refused ones are listed in failed. Maps to POST /v1/conversations/bulk.",
+		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. Maps to POST /v1/conversations/bulk.",
 		idempotent, map[string][]any{"status": conversationStatuses}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
 		func(ctx context.Context, c *mcpCall, in bulkIn) (bulkOut, error) {
 			b := oas.ConversationBulkUpdate{
-				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil,
+				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID,
 			}
 			switch {
 			case in.Unassign && in.AssigneeID != nil:

@@ -299,7 +299,7 @@ WHERE v.workspace_id = @workspace_id AND v.member_id = @member_id AND v.mentions
 ON CONFLICT DO NOTHING;
 
 -- name: ListConversationSummaries :many
-SELECT id, inbox_id, subject, status, contact_id FROM conversations
+SELECT id, inbox_id, subject, status, contact_id, channel_kind FROM conversations
 WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
 
 -- name: RedactMessage :one

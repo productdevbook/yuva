@@ -5201,6 +5201,32 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/SlaState"
+        - name: sla_breached_after
+          in: query
+          description: |
+            Only conversations that missed an SLA target at or after this instant: a `breached`
+            outcome of any target (first reply, next reply, resolution) whose breach time is in the
+            range `sla_breached_after` to `sla_breached_before`. With `sla_policy_id`, only breaches
+            under that policy. Any of the three asks for a breach; together they must hold for one
+            breach. `sla_breached_after` at or after `sla_breached_before` answers
+            `400 validation_failed`.
+          schema:
+            type: string
+            format: date-time
+        - name: sla_breached_before
+          in: query
+          description: Only conversations that missed an SLA target before this instant (see `sla_breached_after`).
+          schema:
+            type: string
+            format: date-time
+        - name: sla_policy_id
+          in: query
+          description: |
+            Only conversations that missed a target of this SLA policy (see `sla_breached_after`).
+            A policy that does not exist matches nothing.
+          schema:
+            type: string
+            format: uuid
         - name: timezone
           in: query
           description: IANA time zone whose midnight `after:` and `before:` in `q` use; `UTC` by default.
@@ -5473,15 +5499,18 @@ paths:
           open feedback (`feedback` in the counts) and the five conversations that have waited
           longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
           contact's last message has no reply from a member or bot after it; `since` is the
-          contact's first message after the last reply.
+          contact's first message after the last reply. `sla_breached` counts the open ones past
+          their SLA due time.
         - `activity` (every member): conversations started and closed, first replies with their
           median time, and ratings, for the period, the previous period and each day of the period,
-          with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-          conversations, first replies and ratings.
+          with the conversations of each day per inbox; the closes by the calling member
+          (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+          and the previous one. Counted as `GET /v1/stats`
+          counts closed conversations, first replies, ratings and SLA outcomes.
         - `products` (every member): each support inbox the member can see, by name, with its open
-          and waiting conversations, since when the longest waits, and the conversations, ratings
-          and median first reply of the period, those of the mail inboxes that belong to it
-          included.
+          and waiting conversations, the open ones past their SLA due time, since when the longest
+          waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+          those of the mail inboxes that belong to it included.
         - `team` (every member): open conversations per assignee in those inboxes; members with
           none are left out. Names and presence are `GET /v1/members`.
         - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -5809,6 +5838,15 @@ paths:
         `validation_failed`; one that would close without a required custom field with
         `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
         member, a past `snooze_until`) is refused with `400` and changes nothing.
+
+        `inbox_id` moves the conversations to that inbox, each as
+        `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+        (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+        validation_failed` for the whole request. A conversation is listed in `failed` with the
+        move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+        an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+        `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+        already in that inbox.
 
         `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
         `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -26545,6 +26583,12 @@ components:
         spam:
           type: boolean
           description: Flag (`true`) or unflag (`false`) as spam, as `PATCH` does.
+        inbox_id:
+          type: string
+          format: uuid
+          description: |
+            Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
+            does. Alone, without other changes.
     ConversationBulkFailure:
       type: object
       required: [id, status, code]
@@ -26833,10 +26877,16 @@ components:
       allOf:
         - $ref: "#/components/schemas/Conversation"
         - type: object
-          required: [contact, unread, has_attachments]
+          required: [contact, unread, has_attachments, message_count]
           properties:
             contact:
               $ref: "#/components/schemas/ConversationContact"
+            message_count:
+              type: integer
+              format: int64
+              description: |
+                Messages to or from the contact: sent messages, not drafts, notes, events or
+                forwards. A redacted message still counts; its line stays in the timeline.
             has_attachments:
               type: boolean
               description: |
@@ -26894,8 +26944,16 @@ components:
           type: string
         status:
           $ref: "#/components/schemas/ConversationStatus"
+        channel_kind:
+          $ref: "#/components/schemas/ChannelKind"
         contact:
           $ref: "#/components/schemas/ConversationContact"
+        waiting_since:
+          type: string
+          format: date-time
+          description: |
+            Only in `GET /v1/drafts`: since when the contact waits for a reply, as
+            `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
     MentionNote:
       type: object
       required: [id, text, author, created_at]
@@ -27523,12 +27581,16 @@ components:
           description: Start of the previous period, which ends at `since`.
     HomeInbox:
       type: object
-      required: [open, unassigned, waiting, feedback, waiting_conversations]
+      required: [open, unassigned, waiting, feedback, sla_breached, waiting_conversations]
       properties:
         open:
           type: integer
           format: int64
           description: Open conversations, spam left out (`all` in the conversation counts).
+        sla_breached:
+          type: integer
+          format: int64
+          description: Open conversations past their SLA due time now, spam left out.
         unassigned:
           type: integer
           format: int64
@@ -27587,7 +27649,7 @@ components:
           description: The contact's first address, when it has one.
     HomeActivityTotals:
       type: object
-      required: [conversations, closed, first_replies, good, bad]
+      required: [conversations, closed, first_replies, good, bad, sla_met, sla_breached]
       properties:
         conversations:
           type: integer
@@ -27611,9 +27673,17 @@ components:
         bad:
           type: integer
           format: int64
+        sla_met:
+          type: integer
+          format: int64
+          description: SLA targets met in the span (first reply, next reply and resolution each count).
+        sla_breached:
+          type: integer
+          format: int64
+          description: SLA targets missed in the span.
     HomeActivity:
       type: object
-      required: [conversations, closed, first_replies, good, bad, previous, days]
+      required: [conversations, closed, closed_by_me, first_replies, good, bad, sla_met, sla_breached, previous, days]
       properties:
         conversations:
           type: integer
@@ -27623,6 +27693,10 @@ components:
           type: integer
           format: int64
           description: Times a conversation was closed, by anyone.
+        closed_by_me:
+          type: integer
+          format: int64
+          description: Of those, the times the calling member closed one.
         first_replies:
           type: integer
           format: int64
@@ -27635,6 +27709,14 @@ components:
         bad:
           type: integer
           format: int64
+        sla_met:
+          type: integer
+          format: int64
+          description: SLA targets met in the span (first reply, next reply and resolution each count).
+        sla_breached:
+          type: integer
+          format: int64
+          description: SLA targets missed in the span.
         previous:
           $ref: "#/components/schemas/HomeActivityTotals"
         days:
@@ -27644,7 +27726,7 @@ components:
             $ref: "#/components/schemas/HomeActivityDay"
     HomeActivityDay:
       type: object
-      required: [day, conversations, closed, first_replies, good, bad, inboxes]
+      required: [day, conversations, closed, closed_by_me, first_replies, good, bad, inboxes]
       properties:
         day:
           type: string
@@ -27656,6 +27738,10 @@ components:
           type: integer
           format: int64
           description: Times a conversation was closed, by anyone.
+        closed_by_me:
+          type: integer
+          format: int64
+          description: Of those, the times the calling member closed one.
         first_replies:
           type: integer
           format: int64
@@ -27685,7 +27771,7 @@ components:
           format: int64
     HomeProduct:
       type: object
-      required: [inbox_id, open, waiting, conversations, good, bad]
+      required: [inbox_id, open, open_sla_breached, waiting, conversations, good, bad, sla_met, sla_breached]
       properties:
         inbox_id:
           type: string
@@ -27694,6 +27780,10 @@ components:
           type: integer
           format: int64
           description: Open conversations, spam left out.
+        open_sla_breached:
+          type: integer
+          format: int64
+          description: Open conversations past their SLA due time now, spam left out.
         waiting:
           type: integer
           format: int64
@@ -27717,6 +27807,14 @@ components:
         bad:
           type: integer
           format: int64
+        sla_met:
+          type: integer
+          format: int64
+          description: SLA targets met in the period.
+        sla_breached:
+          type: integer
+          format: int64
+          description: SLA targets missed in the period.
     HomeTeam:
       type: object
       required: [members]

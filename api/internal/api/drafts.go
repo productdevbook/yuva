@@ -661,6 +661,16 @@ func (s *Server) ListDrafts(ctx context.Context, req oas.ListDraftsRequestObject
 	if err != nil {
 		return nil, err
 	}
+	waiting, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{WorkspaceID: p.workspaceID, Ids: convIDs, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
+	if err != nil {
+		return nil, err
+	}
+	for _, w := range waiting {
+		if c, ok := convs[w.ID]; ok {
+			c.WaitingSince = &w.Since
+			convs[w.ID] = c
+		}
+	}
 	items := make([]oas.DraftItem, len(rows))
 	msgs := make([]oas.Message, len(rows))
 	for i, r := range rows {

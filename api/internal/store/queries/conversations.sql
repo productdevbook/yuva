@@ -246,6 +246,12 @@ WHERE c.workspace_id = @workspace_id
                 OR (s.next_reply_target_s IS NOT NULL AND s.next_reply_met_at IS NOT NULL)
                 OR (s.resolution_target_s IS NOT NULL AND s.resolution_met_at IS NOT NULL) THEN 'met'
             ELSE 'on_track' END) = ANY (sqlc.narg(sla_states)::text[])))
+  AND ((sqlc.narg(sla_breached_after)::timestamptz IS NULL AND sqlc.narg(sla_breached_before)::timestamptz IS NULL AND sqlc.narg(sla_policy_id)::uuid IS NULL) OR EXISTS (
+      SELECT 1 FROM sla_outcomes so
+      WHERE so.workspace_id = c.workspace_id AND so.conversation_id = c.id AND so.outcome = 'breached'
+        AND (sqlc.narg(sla_breached_after)::timestamptz IS NULL OR so.at >= sqlc.narg(sla_breached_after)::timestamptz)
+        AND (sqlc.narg(sla_breached_before)::timestamptz IS NULL OR so.at < sqlc.narg(sla_breached_before)::timestamptz)
+        AND (sqlc.narg(sla_policy_id)::uuid IS NULL OR so.policy_id = sqlc.narg(sla_policy_id)::uuid)))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL OR CASE
       WHEN @by_waiting::bool THEN coalesce(wait.since, 'infinity') > coalesce(sqlc.narg(cursor_due)::timestamptz, 'infinity')
           OR (coalesce(wait.since, 'infinity') = coalesce(sqlc.narg(cursor_due)::timestamptz, 'infinity')
@@ -518,6 +524,12 @@ WHERE c.workspace_id = @workspace_id AND c.id = ANY(@conversation_ids::uuid[])
       JOIN messages m ON m.workspace_id = a.workspace_id AND m.id = a.message_id
       WHERE a.workspace_id = c.workspace_id AND a.conversation_id = c.id AND NOT a.inline
         AND NOT m.draft AND m.redacted_at IS NULL AND (@include_notes::bool OR m.kind <> 'note'));
+
+-- name: CountConversationMessages :many
+SELECT m.conversation_id, count(*) AS n FROM messages m
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = ANY(@conversation_ids::uuid[])
+  AND m.kind = 'message' AND NOT m.draft
+GROUP BY m.conversation_id;
 
 -- name: SetConversationDraftOf :exec
 UPDATE conversations SET draft_of = sqlc.narg(draft_of)::uuid WHERE workspace_id = @workspace_id AND id = @id;

@@ -13,23 +13,25 @@ import (
 )
 
 const homeClosedByDay = `-- name: HomeClosedByDay :many
-SELECT (m.created_at AT TIME ZONE $1::text)::date AS day, count(*) AS n
+SELECT (m.created_at AT TIME ZONE $1::text)::date AS day, count(*) AS n,
+    count(*) FILTER (WHERE m.author_member_id = $2::uuid) AS mine
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
-WHERE m.workspace_id = $2 AND m.created_at >= $3::timestamptz AND m.created_at <= $4::timestamptz
+WHERE m.workspace_id = $3 AND m.created_at >= $4::timestamptz AND m.created_at <= $5::timestamptz
   AND m.kind = 'event' AND m.event->>'type' = 'status_changed' AND m.event->>'status' = 'closed' AND m.imported_at IS NULL
   AND c.trashed_at IS NULL
-  AND ($5::uuid IS NULL OR c.inbox_id = $5::uuid)
-  AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
-  AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
-  AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND ($6::uuid IS NULL OR c.inbox_id = $6::uuid)
+  AND ($7::uuid[] IS NULL OR c.inbox_id = ANY($7::uuid[]))
+  AND ($7::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($8::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $8::uuid))
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $9::uuid))
 GROUP BY 1
 `
 
 type HomeClosedByDayParams struct {
 	Timezone    string
+	MemberID    *uuid.UUID
 	WorkspaceID uuid.UUID
 	Since       time.Time
 	Until       time.Time
@@ -40,13 +42,15 @@ type HomeClosedByDayParams struct {
 }
 
 type HomeClosedByDayRow struct {
-	Day time.Time
-	N   int64
+	Day  time.Time
+	N    int64
+	Mine int64
 }
 
 func (q *Queries) HomeClosedByDay(ctx context.Context, arg HomeClosedByDayParams) ([]HomeClosedByDayRow, error) {
 	rows, err := q.db.Query(ctx, homeClosedByDay,
 		arg.Timezone,
+		arg.MemberID,
 		arg.WorkspaceID,
 		arg.Since,
 		arg.Until,
@@ -62,7 +66,7 @@ func (q *Queries) HomeClosedByDay(ctx context.Context, arg HomeClosedByDayParams
 	var items []HomeClosedByDayRow
 	for rows.Next() {
 		var i HomeClosedByDayRow
-		if err := rows.Scan(&i.Day, &i.N); err != nil {
+		if err := rows.Scan(&i.Day, &i.N, &i.Mine); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -198,26 +202,33 @@ func (q *Queries) HomeIdeas(ctx context.Context, arg HomeIdeasParams) ([]HomeIde
 
 const homeInbox = `-- name: HomeInbox :many
 WITH open AS (
-    SELECT c.id, c.inbox_id, c.subject, c.contact_id, c.assignee_id, c.channel_kind
+    SELECT c.id, c.inbox_id, c.subject, c.contact_id, c.assignee_id, c.channel_kind,
+    EXISTS (
+        SELECT 1 FROM conversation_sla s
+        WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
+          AND ((c.sla_due_at IS NOT NULL AND c.sla_due_at <= $2::timestamptz)
+            OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
+              AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL)))) AS sla_breached
     FROM conversations c
     WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
-      AND ($2::uuid IS NULL OR c.inbox_id = $2::uuid)
-      AND ($3::uuid[] IS NULL OR c.inbox_id = ANY($3::uuid[]))
-      AND ($3::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
-      AND (($4::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      AND ($3::uuid IS NULL OR c.inbox_id = $3::uuid)
+      AND ($4::uuid[] IS NULL OR c.inbox_id = ANY($4::uuid[]))
+      AND ($4::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+      AND (($5::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
           SELECT 1 FROM inbox_viewers iv
-          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $5::uuid))
-      AND conversation_visible_to(c.draft_of, $6::uuid)
+          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))
+      AND conversation_visible_to(c.draft_of, $7::uuid)
 ), oldest AS (
-    SELECT o.id, o.inbox_id, o.subject, o.contact_id, o.channel_kind, ($7::timestamptz[])[w.ord]::timestamptz AS since
-    FROM unnest($8::uuid[]) WITH ORDINALITY AS w(id, ord)
+    SELECT o.id, o.inbox_id, o.subject, o.contact_id, o.channel_kind, ($8::timestamptz[])[w.ord]::timestamptz AS since
+    FROM unnest($9::uuid[]) WITH ORDINALITY AS w(id, ord)
     JOIN open o ON o.id = w.id
 )
-SELECT n.open, n.unassigned, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
+SELECT n.open, n.unassigned, n.sla_breached, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
     o.channel_kind AS oldest_channel_kind, o.since AS oldest_since, coalesce(pv.body, '')::text AS oldest_preview,
     ct.id AS oldest_contact_id, ct.name AS oldest_contact_name, ce.email AS oldest_contact_email
 FROM (SELECT (SELECT count(*) FROM open)::bigint AS open,
-             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned) n
+             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned,
+             (SELECT count(*) FROM open WHERE sla_breached)::bigint AS sla_breached) n
 LEFT JOIN oldest o ON true
 LEFT JOIN LATERAL (
     SELECT left(m.body, 2000)::text AS body FROM messages m
@@ -233,6 +244,7 @@ ORDER BY o.since, o.id
 
 type HomeInboxParams struct {
 	WorkspaceID    uuid.UUID
+	Now            time.Time
 	InboxID        *uuid.UUID
 	InboxIds       []uuid.UUID
 	AllInboxes     bool
@@ -245,6 +257,7 @@ type HomeInboxParams struct {
 type HomeInboxRow struct {
 	Open               int64
 	Unassigned         int64
+	SlaBreached        int64
 	OldestID           *uuid.UUID
 	OldestInboxID      *uuid.UUID
 	OldestSubject      *string
@@ -259,6 +272,7 @@ type HomeInboxRow struct {
 func (q *Queries) HomeInbox(ctx context.Context, arg HomeInboxParams) ([]HomeInboxRow, error) {
 	rows, err := q.db.Query(ctx, homeInbox,
 		arg.WorkspaceID,
+		arg.Now,
 		arg.InboxID,
 		arg.InboxIds,
 		arg.AllInboxes,
@@ -277,6 +291,7 @@ func (q *Queries) HomeInbox(ctx context.Context, arg HomeInboxParams) ([]HomeInb
 		if err := rows.Scan(
 			&i.Open,
 			&i.Unassigned,
+			&i.SlaBreached,
 			&i.OldestID,
 			&i.OldestInboxID,
 			&i.OldestSubject,
@@ -386,14 +401,20 @@ SELECT i.id AS inbox_id, coalesce(i.product_inbox_id, i.id)::uuid AS product_id,
           AND (($1::bool AND NOT pv.personal) OR EXISTS (
               SELECT 1 FROM inbox_viewers pvv
               WHERE pvv.workspace_id = pv.workspace_id AND pvv.inbox_id = pv.id AND pvv.viewer_id = $2::uuid))))::bool AS product_visible,
-    c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n
+    c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n,
+    count(c.id) FILTER (WHERE EXISTS (
+                SELECT 1 FROM conversation_sla s
+                WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
+                  AND ((c.sla_due_at IS NOT NULL AND c.sla_due_at <= $3::timestamptz)
+                    OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
+                      AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL))))) AS sla_breached
 FROM inboxes i
 JOIN inboxes pn ON pn.workspace_id = i.workspace_id AND pn.id = coalesce(i.product_inbox_id, i.id)
 LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
-    AND conversation_visible_to(c.draft_of, $3::uuid)
-WHERE i.workspace_id = $4 AND (i.purpose = 'support' OR i.product_inbox_id IS NOT NULL OR $5::uuid[] IS NOT NULL)
-  AND ($6::uuid IS NULL OR i.id = $6::uuid)
-  AND ($5::uuid[] IS NULL OR i.id = ANY($5::uuid[]))
+    AND conversation_visible_to(c.draft_of, $4::uuid)
+WHERE i.workspace_id = $5 AND (i.purpose = 'support' OR i.product_inbox_id IS NOT NULL OR $6::uuid[] IS NOT NULL)
+  AND ($7::uuid IS NULL OR i.id = $7::uuid)
+  AND ($6::uuid[] IS NULL OR i.id = ANY($6::uuid[]))
   AND (($1::bool AND NOT i.personal) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = $2::uuid))
@@ -404,6 +425,7 @@ ORDER BY pn.name, pn.id, i.name, i.id
 type HomeOpenLoadParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Now            time.Time
 	ViewerMemberID *uuid.UUID
 	WorkspaceID    uuid.UUID
 	InboxIds       []uuid.UUID
@@ -417,12 +439,14 @@ type HomeOpenLoadRow struct {
 	AssigneeID     *uuid.UUID
 	Feedback       bool
 	N              int64
+	SlaBreached    int64
 }
 
 func (q *Queries) HomeOpenLoad(ctx context.Context, arg HomeOpenLoadParams) ([]HomeOpenLoadRow, error) {
 	rows, err := q.db.Query(ctx, homeOpenLoad,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Now,
 		arg.ViewerMemberID,
 		arg.WorkspaceID,
 		arg.InboxIds,
@@ -442,6 +466,7 @@ func (q *Queries) HomeOpenLoad(ctx context.Context, arg HomeOpenLoadParams) ([]H
 			&i.AssigneeID,
 			&i.Feedback,
 			&i.N,
+			&i.SlaBreached,
 		); err != nil {
 			return nil, err
 		}
@@ -507,6 +532,72 @@ func (q *Queries) HomeRatingsByDay(ctx context.Context, arg HomeRatingsByDayPara
 			&i.InboxID,
 			&i.Day,
 			&i.Rating,
+			&i.N,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const homeSLAOutcomes = `-- name: HomeSLAOutcomes :many
+SELECT o.inbox_id, (o.at >= $1::timestamptz)::bool AS current, o.outcome, count(*) AS n
+FROM sla_outcomes o
+JOIN conversations c ON c.workspace_id = o.workspace_id AND c.id = o.conversation_id
+WHERE o.workspace_id = $2 AND o.at >= $3::timestamptz AND o.at <= $4::timestamptz AND c.trashed_at IS NULL
+  AND ($5::uuid IS NULL OR o.inbox_id = $5::uuid)
+  AND ($6::uuid[] IS NULL OR o.inbox_id = ANY($6::uuid[]))
+  AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = o.workspace_id AND mi.id = o.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = o.workspace_id AND pmb.id = o.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = o.workspace_id AND iv.inbox_id = o.inbox_id AND iv.viewer_id = $8::uuid))
+GROUP BY 1, 2, 3
+`
+
+type HomeSLAOutcomesParams struct {
+	Since         time.Time
+	WorkspaceID   uuid.UUID
+	PreviousSince time.Time
+	Until         time.Time
+	InboxID       *uuid.UUID
+	InboxIds      []uuid.UUID
+	AllInboxes    bool
+	ViewerID      uuid.UUID
+}
+
+type HomeSLAOutcomesRow struct {
+	InboxID uuid.UUID
+	Current bool
+	Outcome string
+	N       int64
+}
+
+func (q *Queries) HomeSLAOutcomes(ctx context.Context, arg HomeSLAOutcomesParams) ([]HomeSLAOutcomesRow, error) {
+	rows, err := q.db.Query(ctx, homeSLAOutcomes,
+		arg.Since,
+		arg.WorkspaceID,
+		arg.PreviousSince,
+		arg.Until,
+		arg.InboxID,
+		arg.InboxIds,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []HomeSLAOutcomesRow
+	for rows.Next() {
+		var i HomeSLAOutcomesRow
+		if err := rows.Scan(
+			&i.InboxID,
+			&i.Current,
+			&i.Outcome,
 			&i.N,
 		); err != nil {
 			return nil, err

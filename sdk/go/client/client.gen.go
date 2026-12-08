@@ -15007,8 +15007,12 @@ type ConversationBulkUpdate struct {
 	// Fields Sets the named conversation custom fields and keeps the others; `null` clears one. Every
 	// key must be a conversation field and every value fit its type, or `400 field_invalid`
 	// names the key in `field`.
-	Fields       *CustomFieldValuesUpdate `json:"fields,omitempty"`
-	RemoveLabels *[]uuid.UUID             `json:"remove_labels,omitempty"`
+	Fields *CustomFieldValuesUpdate `json:"fields,omitempty"`
+
+	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
+	// does. Alone, without other changes.
+	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
 	SnoozeUntil *time.Time `json:"snooze_until,omitempty"`
@@ -15351,6 +15355,10 @@ type ConversationListItem struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
+	// forwards. A redacted message still counts; its line stays in the timeline.
+	MessageCount int64 `json:"message_count"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -15665,12 +15673,19 @@ type ConversationStatus string
 
 // ConversationSummary Enough of a conversation to show where an item belongs.
 type ConversationSummary struct {
+	// ChannelKind `email`, `chat` (web widget), `app` (mobile SDKs) or `api` (server to server).
+	ChannelKind *ChannelKind `json:"channel_kind,omitempty"`
+
 	// Contact The conversation's contact, enough for a list row.
 	Contact ConversationContact `json:"contact"`
 	Id      uuid.UUID           `json:"id"`
 	InboxId uuid.UUID           `json:"inbox_id"`
 	Status  ConversationStatus  `json:"status"`
 	Subject string              `json:"subject"`
+
+	// WaitingSince Only in `GET /v1/drafts`: since when the contact waits for a reply, as
+	// `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // ConversationTrashedBy The member or API key that moved the conversation to the trash; empty when it is gone.
@@ -18866,6 +18881,9 @@ type HomeActivity struct {
 	// Closed Times a conversation was closed, by anyone.
 	Closed int64 `json:"closed"`
 
+	// ClosedByMe Of those, the times the calling member closed one.
+	ClosedByMe int64 `json:"closed_by_me"`
+
 	// Conversations Conversations started in the period, spam left out.
 	Conversations int64 `json:"conversations"`
 
@@ -18875,6 +18893,12 @@ type HomeActivity struct {
 	Good                    int64              `json:"good"`
 	MedianFirstReplySeconds *int64             `json:"median_first_reply_seconds,omitempty"`
 	Previous                HomeActivityTotals `json:"previous"`
+
+	// SlaBreached SLA targets missed in the span.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the span (first reply, next reply and resolution each count).
+	SlaMet int64 `json:"sla_met"`
 }
 
 // HomeActivityDay defines model for HomeActivityDay.
@@ -18882,7 +18906,10 @@ type HomeActivityDay struct {
 	Bad int64 `json:"bad"`
 
 	// Closed Times a conversation was closed, by anyone.
-	Closed        int64              `json:"closed"`
+	Closed int64 `json:"closed"`
+
+	// ClosedByMe Of those, the times the calling member closed one.
+	ClosedByMe    int64              `json:"closed_by_me"`
 	Conversations int64              `json:"conversations"`
 	Day           openapi_types.Date `json:"day"`
 	FirstReplies  int64              `json:"first_replies"`
@@ -18909,6 +18936,12 @@ type HomeActivityTotals struct {
 
 	// MedianFirstReplySeconds Median time from the contact's first message to that reply; absent without first replies.
 	MedianFirstReplySeconds *int64 `json:"median_first_reply_seconds,omitempty"`
+
+	// SlaBreached SLA targets missed in the span.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the span (first reply, next reply and resolution each count).
+	SlaMet int64 `json:"sla_met"`
 }
 
 // HomeAnalytics defines model for HomeAnalytics.
@@ -18978,8 +19011,11 @@ type HomeInbox struct {
 	OldestWaiting *HomeWaitingConversation `json:"oldest_waiting,omitempty"`
 
 	// Open Open conversations, spam left out (`all` in the conversation counts).
-	Open       int64 `json:"open"`
-	Unassigned int64 `json:"unassigned"`
+	Open int64 `json:"open"`
+
+	// SlaBreached Open conversations past their SLA due time now, spam left out.
+	SlaBreached int64 `json:"sla_breached"`
+	Unassigned  int64 `json:"unassigned"`
 
 	// Waiting Open conversations whose contact waits for a reply.
 	Waiting int64 `json:"waiting"`
@@ -19033,6 +19069,15 @@ type HomeProduct struct {
 
 	// Open Open conversations, spam left out.
 	Open int64 `json:"open"`
+
+	// OpenSlaBreached Open conversations past their SLA due time now, spam left out.
+	OpenSlaBreached int64 `json:"open_sla_breached"`
+
+	// SlaBreached SLA targets missed in the period.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the period.
+	SlaMet int64 `json:"sla_met"`
 
 	// Waiting Open conversations whose contact waits for a reply.
 	Waiting int64 `json:"waiting"`
@@ -24710,6 +24755,10 @@ type StatusIncidentConversation struct {
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 	LinkedAt            time.Time  `json:"linked_at"`
 
+	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
+	// forwards. A redacted message still counts; its line stays in the timeline.
+	MessageCount int64 `json:"message_count"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -28513,6 +28562,21 @@ type ListConversationsParams struct {
 	// SlaState Only conversations whose `sla.state` is one of these. Repeat the parameter or give a
 	// comma-separated list. Conversations without an SLA never match.
 	SlaState *[]SlaState `form:"sla_state,omitempty" json:"sla_state,omitempty"`
+
+	// SlaBreachedAfter Only conversations that missed an SLA target at or after this instant: a `breached`
+	// outcome of any target (first reply, next reply, resolution) whose breach time is in the
+	// range `sla_breached_after` to `sla_breached_before`. With `sla_policy_id`, only breaches
+	// under that policy. Any of the three asks for a breach; together they must hold for one
+	// breach. `sla_breached_after` at or after `sla_breached_before` answers
+	// `400 validation_failed`.
+	SlaBreachedAfter *time.Time `form:"sla_breached_after,omitempty" json:"sla_breached_after,omitempty"`
+
+	// SlaBreachedBefore Only conversations that missed an SLA target before this instant (see `sla_breached_after`).
+	SlaBreachedBefore *time.Time `form:"sla_breached_before,omitempty" json:"sla_breached_before,omitempty"`
+
+	// SlaPolicyId Only conversations that missed a target of this SLA policy (see `sla_breached_after`).
+	// A policy that does not exist matches nothing.
+	SlaPolicyId *uuid.UUID `form:"sla_policy_id,omitempty" json:"sla_policy_id,omitempty"`
 
 	// Timezone IANA time zone whose midnight `after:` and `before:` in `q` use; `UTC` by default.
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
@@ -41383,6 +41447,15 @@ type ClientInterface interface {
 	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 	// member, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
+	// `inbox_id` moves the conversations to that inbox, each as
+	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+	// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+	// validation_failed` for the whole request. A conversation is listed in `failed` with the
+	// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+	// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+	// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+	// already in that inbox.
+	//
 	// `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 	// `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
 	// without other changes. Only owners and admins, and keys and tokens with
@@ -41409,6 +41482,15 @@ type ClientInterface interface {
 	// `validation_failed`; one that would close without a required custom field with
 	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	//
+	// `inbox_id` moves the conversations to that inbox, each as
+	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+	// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+	// validation_failed` for the whole request. A conversation is listed in `failed` with the
+	// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+	// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+	// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+	// already in that inbox.
 	//
 	// `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 	// `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -44368,15 +44450,18 @@ type ClientInterface interface {
 	//   open feedback (`feedback` in the counts) and the five conversations that have waited
 	//   longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 	//   contact's last message has no reply from a member or bot after it; `since` is the
-	//   contact's first message after the last reply.
+	//   contact's first message after the last reply. `sla_breached` counts the open ones past
+	//   their SLA due time.
 	// - `activity` (every member): conversations started and closed, first replies with their
 	//   median time, and ratings, for the period, the previous period and each day of the period,
-	//   with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-	//   conversations, first replies and ratings.
+	//   with the conversations of each day per inbox; the closes by the calling member
+	//   (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+	//   and the previous one. Counted as `GET /v1/stats`
+	//   counts closed conversations, first replies, ratings and SLA outcomes.
 	// - `products` (every member): each support inbox the member can see, by name, with its open
-	//   and waiting conversations, since when the longest waits, and the conversations, ratings
-	//   and median first reply of the period, those of the mail inboxes that belong to it
-	//   included.
+	//   and waiting conversations, the open ones past their SLA due time, since when the longest
+	//   waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+	//   those of the mail inboxes that belong to it included.
 	// - `team` (every member): open conversations per assignee in those inboxes; members with
 	//   none are left out. Names and presence are `GET /v1/members`.
 	// - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -56272,6 +56357,15 @@ func (c *Client) CreateConversation(ctx context.Context, params *CreateConversat
 // `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 // member, a past `snooze_until`) is refused with `400` and changes nothing.
 //
+// `inbox_id` moves the conversations to that inbox, each as
+// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+// validation_failed` for the whole request. A conversation is listed in `failed` with the
+// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+// already in that inbox.
+//
 // `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 // `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
 // without other changes. Only owners and admins, and keys and tokens with
@@ -56308,6 +56402,15 @@ func (c *Client) BulkUpdateConversationsWithBody(ctx context.Context, params *Bu
 // `validation_failed`; one that would close without a required custom field with
 // `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 // member, a past `snooze_until`) is refused with `400` and changes nothing.
+//
+// `inbox_id` moves the conversations to that inbox, each as
+// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+// validation_failed` for the whole request. A conversation is listed in `failed` with the
+// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+// already in that inbox.
 //
 // `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 // `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -60847,15 +60950,18 @@ func (c *Client) SearchHelpArticles(ctx context.Context, centerId HelpCenterId, 
 //     open feedback (`feedback` in the counts) and the five conversations that have waited
 //     longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 //     contact's last message has no reply from a member or bot after it; `since` is the
-//     contact's first message after the last reply.
+//     contact's first message after the last reply. `sla_breached` counts the open ones past
+//     their SLA due time.
 //   - `activity` (every member): conversations started and closed, first replies with their
 //     median time, and ratings, for the period, the previous period and each day of the period,
-//     with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-//     conversations, first replies and ratings.
+//     with the conversations of each day per inbox; the closes by the calling member
+//     (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+//     and the previous one. Counted as `GET /v1/stats`
+//     counts closed conversations, first replies, ratings and SLA outcomes.
 //   - `products` (every member): each support inbox the member can see, by name, with its open
-//     and waiting conversations, since when the longest waits, and the conversations, ratings
-//     and median first reply of the period, those of the mail inboxes that belong to it
-//     included.
+//     and waiting conversations, the open ones past their SLA due time, since when the longest
+//     waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+//     those of the mail inboxes that belong to it included.
 //   - `team` (every member): open conversations per assignee in those inboxes; members with
 //     none are left out. Names and presence are `GET /v1/members`.
 //   - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -81359,6 +81465,42 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 		if params.SlaState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sla_state", *params.SlaState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SlaBreachedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sla_breached_after", *params.SlaBreachedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SlaBreachedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sla_breached_before", *params.SlaBreachedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SlaPolicyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sla_policy_id", *params.SlaPolicyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -108284,6 +108426,15 @@ type ClientWithResponsesInterface interface {
 	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 	// member, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
+	// `inbox_id` moves the conversations to that inbox, each as
+	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+	// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+	// validation_failed` for the whole request. A conversation is listed in `failed` with the
+	// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+	// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+	// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+	// already in that inbox.
+	//
 	// `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 	// `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
 	// without other changes. Only owners and admins, and keys and tokens with
@@ -108310,6 +108461,15 @@ type ClientWithResponsesInterface interface {
 	// `validation_failed`; one that would close without a required custom field with
 	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	//
+	// `inbox_id` moves the conversations to that inbox, each as
+	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+	// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+	// validation_failed` for the whole request. A conversation is listed in `failed` with the
+	// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+	// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+	// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+	// already in that inbox.
 	//
 	// `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 	// `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -111403,15 +111563,18 @@ type ClientWithResponsesInterface interface {
 	//   open feedback (`feedback` in the counts) and the five conversations that have waited
 	//   longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 	//   contact's last message has no reply from a member or bot after it; `since` is the
-	//   contact's first message after the last reply.
+	//   contact's first message after the last reply. `sla_breached` counts the open ones past
+	//   their SLA due time.
 	// - `activity` (every member): conversations started and closed, first replies with their
 	//   median time, and ratings, for the period, the previous period and each day of the period,
-	//   with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-	//   conversations, first replies and ratings.
+	//   with the conversations of each day per inbox; the closes by the calling member
+	//   (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+	//   and the previous one. Counted as `GET /v1/stats`
+	//   counts closed conversations, first replies, ratings and SLA outcomes.
 	// - `products` (every member): each support inbox the member can see, by name, with its open
-	//   and waiting conversations, since when the longest waits, and the conversations, ratings
-	//   and median first reply of the period, those of the mail inboxes that belong to it
-	//   included.
+	//   and waiting conversations, the open ones past their SLA due time, since when the longest
+	//   waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+	//   those of the mail inboxes that belong to it included.
 	// - `team` (every member): open conversations per assignee in those inboxes; members with
 	//   none are left out. Names and presence are `GET /v1/members`.
 	// - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -159914,6 +160077,15 @@ func (c *ClientWithResponses) CreateConversationWithResponse(ctx context.Context
 // `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 // member, a past `snooze_until`) is refused with `400` and changes nothing.
 //
+// `inbox_id` moves the conversations to that inbox, each as
+// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+// validation_failed` for the whole request. A conversation is listed in `failed` with the
+// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+// already in that inbox.
+//
 // `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 // `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
 // without other changes. Only owners and admins, and keys and tokens with
@@ -159946,6 +160118,15 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithBodyWithResponse(ctx co
 // `validation_failed`; one that would close without a required custom field with
 // `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
 // member, a past `snooze_until`) is refused with `400` and changes nothing.
+//
+// `inbox_id` moves the conversations to that inbox, each as
+// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+// (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+// validation_failed` for the whole request. A conversation is listed in `failed` with the
+// move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+// an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+// `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+// already in that inbox.
 //
 // `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
 // `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -163987,15 +164168,18 @@ func (c *ClientWithResponses) SearchHelpArticlesWithResponse(ctx context.Context
 //     open feedback (`feedback` in the counts) and the five conversations that have waited
 //     longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
 //     contact's last message has no reply from a member or bot after it; `since` is the
-//     contact's first message after the last reply.
+//     contact's first message after the last reply. `sla_breached` counts the open ones past
+//     their SLA due time.
 //   - `activity` (every member): conversations started and closed, first replies with their
 //     median time, and ratings, for the period, the previous period and each day of the period,
-//     with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-//     conversations, first replies and ratings.
+//     with the conversations of each day per inbox; the closes by the calling member
+//     (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+//     and the previous one. Counted as `GET /v1/stats`
+//     counts closed conversations, first replies, ratings and SLA outcomes.
 //   - `products` (every member): each support inbox the member can see, by name, with its open
-//     and waiting conversations, since when the longest waits, and the conversations, ratings
-//     and median first reply of the period, those of the mail inboxes that belong to it
-//     included.
+//     and waiting conversations, the open ones past their SLA due time, since when the longest
+//     waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+//     those of the mail inboxes that belong to it included.
 //   - `team` (every member): open conversations per assignee in those inboxes; members with
 //     none are left out. Names and presence are `GET /v1/members`.
 //   - `status_pages` (every member): the status page of each inbox the member can see, with

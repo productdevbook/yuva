@@ -35,7 +35,7 @@ func (s *Server) conversationSummaries(ctx context.Context, workspaceID uuid.UUI
 	out := make(map[uuid.UUID]oas.ConversationSummary, len(rows))
 	for _, r := range rows {
 		out[r.ID] = oas.ConversationSummary{
-			Id: r.ID, InboxId: r.InboxID, Subject: r.Subject, Status: oas.ConversationStatus(r.Status), Contact: contacts[r.ContactID],
+			Id: r.ID, InboxId: r.InboxID, Subject: r.Subject, Status: oas.ConversationStatus(r.Status), ChannelKind: (*oas.ChannelKind)(r.ChannelKind), Contact: contacts[r.ContactID],
 		}
 	}
 	return out, nil

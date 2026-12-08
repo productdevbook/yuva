@@ -1245,7 +1245,7 @@ func (q *Queries) ListComposedMails(ctx context.Context, arg ListComposedMailsPa
 }
 
 const listConversationSummaries = `-- name: ListConversationSummaries :many
-SELECT id, inbox_id, subject, status, contact_id FROM conversations
+SELECT id, inbox_id, subject, status, contact_id, channel_kind FROM conversations
 WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
@@ -1255,11 +1255,12 @@ type ListConversationSummariesParams struct {
 }
 
 type ListConversationSummariesRow struct {
-	ID        uuid.UUID
-	InboxID   uuid.UUID
-	Subject   string
-	Status    string
-	ContactID uuid.UUID
+	ID          uuid.UUID
+	InboxID     uuid.UUID
+	Subject     string
+	Status      string
+	ContactID   uuid.UUID
+	ChannelKind *string
 }
 
 func (q *Queries) ListConversationSummaries(ctx context.Context, arg ListConversationSummariesParams) ([]ListConversationSummariesRow, error) {
@@ -1277,6 +1278,7 @@ func (q *Queries) ListConversationSummaries(ctx context.Context, arg ListConvers
 			&i.Subject,
 			&i.Status,
 			&i.ContactID,
+			&i.ChannelKind,
 		); err != nil {
 			return nil, err
 		}
