@@ -3,7 +3,7 @@ import { useState } from "react"
 import { Link } from "react-router"
 
 import { Choices } from "@/components/Choices"
-import { CardBody, CardFoot, CardHeading, CardRow, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Loaded } from "@/features/settings/Loaded"
@@ -19,7 +19,7 @@ export function RunsCard({ ruleId, title }: { ruleId: string; title?: React.Reac
   const [outcome, setOutcome] = useState<AutomationRunOutcome | "all">("all")
   const runs = useRuleRuns(ruleId, outcome)
   return (
-    <SettingsCard id="runs">
+    <Card bare id="runs">
       <CardBody>
         <CardHeading
           title={title ?? <Trans>Recent runs</Trans>}
@@ -92,6 +92,6 @@ export function RunsCard({ ruleId, title }: { ruleId: string; title?: React.Reac
           </Button>
         )}
       </CardFoot>
-    </SettingsCard>
+    </Card>
   )
 }

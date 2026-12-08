@@ -4,16 +4,8 @@ import { useState } from "react"
 import { Link } from "react-router"
 
 import { LabelPill } from "@/components/LabelPill"
+import { Card, CardFoot, CardPreview, CardRow, CardSearch, CardStack, SaveCard } from "@/components/SettingsCard"
 import { ConfirmButton, EditorRow, RowButton } from "@/components/SettingsBlocks"
-import {
-  CardFoot,
-  CardPreview,
-  CardRow,
-  CardSearch,
-  CardStack,
-  SaveCard,
-  SettingsCard,
-} from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
@@ -205,8 +197,8 @@ export function LabelsPage() {
           return (
             <CardStack>
               {open === "new" && <NewLabel labels={rows} onClose={() => setOpen(null)} />}
-              <SettingsCard>
-                {rows.length > 0 && (
+              <Card bare>
+                {rows.length > 8 && (
                   <CardSearch
                     label={t`Search labels`}
                     value={query}
@@ -249,7 +241,7 @@ export function LabelsPage() {
                     </Trans>
                   }
                 />
-              </SettingsCard>
+              </Card>
             </CardStack>
           )
         }}

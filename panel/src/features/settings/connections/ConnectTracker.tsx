@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { SaveCard } from "@/features/settings/Card"
+import { SaveCard } from "@/components/SettingsCard"
+import { Optional, Segments } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
-import { Optional, Segments } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type IssueIntegrationCreate, type IssueProvider } from "@/lib/api"
 import { keys } from "@/lib/keys"

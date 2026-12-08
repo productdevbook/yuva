@@ -2,8 +2,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeIcon } from "lucide-react"
 
 import { RadioCards } from "@/components/RadioCards"
-import { CheckRow, RadioList } from "@/components/SettingsBlocks"
 import { CardPreview } from "@/components/SettingsCard"
+import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { FieldLegend, FieldSet } from "@/components/ui/field"
 import { AreaField, PickField } from "@/features/settings/inputs"
 import { PROMISES, type ProductDraft } from "@/features/settings/products/draft"
@@ -193,7 +193,7 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
             />
           </div>
         )}
-        <CheckRow
+        <CheckLine
           id="inbox-rating"
           title={<Trans>Ask for a rating after closing</Trans>}
           hint={<Trans>The customer taps thumbs up or down when a conversation is closed.</Trans>}

@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { CheckRow, RadioList } from "@/components/SettingsBlocks"
 import { SaveCard } from "@/components/SettingsCard"
+import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { ColorField } from "@/features/settings/ColorField"
 import { AreaField, PickField } from "@/features/settings/inputs"
 import { appChannelInput, appForm, type AppForm } from "@/features/settings/products/appForm"
@@ -108,7 +108,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         {({ f, set }) => (
           <>
             <AnonymousField f={f} set={set} />
-            <CheckRow
+            <CheckLine
               id="chat-ask-email"
               title={<Trans>Ask for an e-mail address when offline</Trans>}
               hint={<Trans>When nobody is available, the window asks where to send the reply.</Trans>}
@@ -147,7 +147,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
                 onChange={(position) => set({ position })}
               />
             </div>
-            <CheckRow
+            <CheckLine
               id="chat-custom-color"
               title={<Trans>Use a custom launcher color</Trans>}
               hint={<Trans>Off, the button takes the product's colour.</Trans>}
@@ -190,7 +190,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         note={<Trans>The Home of the window always shows the count.</Trans>}
       >
         {({ f, set }) => (
-          <CheckRow
+          <CheckLine
             id="chat-updates"
             title={<Trans>Show the number of new updates on the chat button</Trans>}
             checked={f.announceUpdates}

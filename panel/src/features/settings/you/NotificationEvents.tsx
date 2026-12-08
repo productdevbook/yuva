@@ -5,9 +5,9 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { Card, SaveCard } from "@/features/settings/Card"
+import { Card, SaveCard } from "@/components/SettingsCard"
+import { Segments } from "@/components/SettingsBlocks"
 import { PickField } from "@/features/settings/inputs"
-import { Segments } from "@/features/settings/Options"
 import {
   DELAYS,
   EVENTS,

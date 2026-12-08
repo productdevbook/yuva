@@ -5,8 +5,8 @@ import { useState } from "react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
-import { Card, CardRow } from "@/features/settings/Card"
-import { CheckList } from "@/features/settings/Options"
+import { Card, CardRow } from "@/components/SettingsCard"
+import { CheckList } from "@/components/SettingsBlocks"
 
 export type ListItem = { id: string; name: string; icon?: React.ReactNode; text?: React.ReactNode }
 

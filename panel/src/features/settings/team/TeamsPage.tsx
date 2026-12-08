@@ -6,10 +6,10 @@ import { useNavigate } from "react-router"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ApiError, api, unwrap } from "@/lib/api"
-import { Card, CardRow, Lead, SaveCard } from "@/features/settings/Card"
+import { Card, SearchRows, CardRow, SaveCard } from "@/components/SettingsCard"
+import { Lead, Optional } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
-import { Optional } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useAddress } from "@/hooks/use-address"
@@ -141,21 +141,25 @@ export function TeamsPage() {
             <Card
               rows={
                 <div role="list" aria-label={t`Teams`}>
-                  {rows.map((x) => (
-                    <CardRow
-                      key={x.id}
-                      to={`/team/teams/${x.id}`}
-                      title={x.name}
-                      text={x.description || undefined}
-                      end={
-                        <span className="text-muted-foreground tabular-nums max-sm:hidden">
-                          <Plural value={x.member_ids.length} one="# member" other="# members" />
-                          {" · "}
-                          <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
-                        </span>
-                      }
-                    />
-                  ))}
+                  <SearchRows items={rows} text={(x) => `${x.name} ${x.description}`} label={t`Search teams`}>
+                    {(shown) =>
+                      shown.map((x) => (
+                        <CardRow
+                          key={x.id}
+                          to={`/team/teams/${x.id}`}
+                          title={x.name}
+                          text={x.description || undefined}
+                          end={
+                            <span className="text-muted-foreground tabular-nums max-sm:hidden">
+                              <Plural value={x.member_ids.length} one="# member" other="# members" />
+                              {" · "}
+                              <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
+                            </span>
+                          }
+                        />
+                      ))
+                    }
+                  </SearchRows>
                 </div>
               }
             />

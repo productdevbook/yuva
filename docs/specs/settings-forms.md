@@ -1,7 +1,8 @@
 # Settings forms
 
 One design for every settings page in `panel/`: the shell (side menu and page bar) and the way a
-setting is shown, changed, saved and refused.
+setting is shown, changed, saved and refused. Settings are section cards, each with its own Save;
+the earlier rows edited one at a time were replaced by this pattern.
 
 ## Shell
 
@@ -19,75 +20,71 @@ setting is shown, changed, saved and refused.
   Every settings page defines what its bar shows; a page with nothing to act on shows only the
   left side. The path replaces the back link in the content.
 - **Page header** in the content: optional avatar, the name (22px), one line under it (role and
-  member since; never live state such as online). A rule under the header.
-- **Sections**: a heading (Profile, Access, …), an optional one-sentence description, then rows.
-  A rule between sections. Danger zone last, its heading red.
-- Narrow screens keep today's behaviour: settings index list, page with a back button.
+  member since; never live state such as online).
+- **Focal point** first: an attention card when something needs action (a sender not verified, a
+  rule that failed), otherwise one readable sentence of what the thing does.
+- Phone: the side menu becomes a menu at the top of the page (a bottom sheet when opened); a
+  detail page has a back bar instead of the menu. Cards keep their order and take the full width.
 
-## Setting row (`SettingRow`)
+## Section cards
 
-A setting is read, not edited, on the page.
-
-- Left: the name (medium) and under it one sentence saying what it does or who changes it. A row
-  never loses its description.
-- Right: the current value, then one button of a fixed width (128px) so every value and button
-  ends on the same right edge. Buttons are quiet grey; only the danger button is red-toned.
-- Verbs: `Edit` for text, `Change` for a choice, `Add` for an empty value or a new list item,
-  `Remove`/`Approve`/`Resend` on list items, `Remove…` for danger (the ellipsis means it asks).
-- Empty values are written out: `Not set`, `None`, `No limit`, in muted text, and the button
-  becomes `Add`.
-- A value the API does not let this user change has no button; the description says who changes
-  it ("Ayşe changes this in her own account").
-- A row that leads to a list or several settings is a link with a chevron and opens a sub-page.
-- On/off settings are a switch and save on click. Lists (team members, inboxes, addresses) add and
-  remove item by item, at once, when the API does it item by item; the section text says so.
-- Narrow: the row stacks, name and value above, a full-width button below.
-
-## Editing in place
-
-No dialog for editing a setting. The row's button opens the editor in the row itself:
-
-- The row grows: the name stays, under it the field(s) at the content width, help or error under
-  the field, then `Save` (primary) and `Cancel`. Focus goes to the first field; Enter saves (Ctrl+Enter
-  in a text area), Esc cancels. After a save the row closes, shows the new value and flashes once.
-  No toast.
-- A choice (role, assignment method) opens in place as a radio list with the same two buttons.
-- A list's `Add …` row opens in place as a picker (search + checkboxes) with `Add` and `Cancel`.
-- One row open at a time: opening another closes the open one when it has no changes; with
-  changes, the open one stays and gets focus.
+- A card is one API record or one group of fields the API saves together: a title (15px), one
+  sentence saying what it does, then the fields, visible and editable on the page. No dialog for
+  editing a setting.
+- Footer: grey band with the constraint or who changes it on the left and the card's own `Save`
+  on the right. `Save` is muted until something changed, never disabled; after saving the footer
+  says `Saved` in place. No toast. Ctrl+Enter saves the card the focus is in.
+- One save pattern per page: inside cards that save with a button, choices are radios and
+  checkboxes, not switches. A setting that the API changes on its own (on/off of one field) may
+  be a switch that saves at once, in a card without a footer.
+- Read-only facts sit in a plain card whose footer says who changes them ("Ayşe changes this in
+  her own account"). A value the API does not let this caller change has no field.
+- Lists (members, inboxes, addresses) are the card's own rows, divided edge to edge by thin lines,
+  with `Remove`/`Approve`/`Resend` on the row and an `Add …` row at the end; they change item by
+  item, at once, when the API does. Never a card inside a card. Search on lists over 8 items.
+- A preview of what customers or teammates will see (a signature, a sender footer, the chat
+  greeting) sits on a grey band under its fields, at the same width.
+- Every field, list, box and bar in the column is the column's full width: one right edge.
+- Compact: card padding 14/18px, 12px between cards, 13px text, 32px inputs, 28px footer buttons.
+- Danger card last, red border; its confirmation is the only dialog. The dialog says what will be
+  lost and asks for any choice the API needs (a removed member's personal mailboxes: hand over or
+  delete).
 - Validation from the API's limits on blur and on save, never while typing the first time; the
-  error replaces the help text and says how to fix it; what was typed stays. A server error shows
-  in the row the same way.
-- Only destructive actions (remove a member, delete a team, rotate a secret) use an alert dialog,
-  which says what will be lost and asks for any choice the API needs (a removed member's personal
-  mailboxes: hand over or delete).
-- Mark only optional fields (`Optional`).
+  error sits under the field and says how to fix it; what was typed stays. A server error shows in
+  the card the same way. Only optional fields are marked (`Optional`).
+- Leaving a page with unsaved changes asks first.
 
 ## Data
 
-Every row is a field of the API (`openapi/openapi.yaml`): a value from the GET, a button only where
-the PATCH/PUT/DELETE allows this caller to change it, limits from the schema. A person's own
-preferences (notifications, signatures) are not shown on someone else's page.
+Every field is a field of the API (`openapi/openapi.yaml`): a value from the GET, an editable field
+only where the PATCH/PUT/DELETE allows this caller to change it, limits from the schema. A
+person's own preferences (notifications, signatures) are not shown on someone else's page.
 
 ## Reference pages
 
-- **Member** (`/team/:memberId`): header (avatar, name, role · member since). Profile: Name and
-  E-mail without buttons (the member changes them), Title with `Edit` (≤100). Access: Role with
-  `Change` (agent, admin, owner; owner only grantable by an owner), Teams with `Change` (team
-  membership), Assigned conversations as a link row to the inbox filtered by assignee. Sender
-  addresses: the member's addresses; `Approve` only on an address waiting for approval. Danger:
-  `Remove…` from the workspace (also in the bar's `…` menu), alert dialog with the personal mailbox choice; assigned
-  conversations become unassigned.
-- **Team** (`/teams/:teamId` or where the team page lives): General: Name `Edit` (≤64, unique),
-  Description `Add`/`Edit` (≤500). Automatic assignment: Method `Change` (off, round robin, fewest
-  open), Per-member limit `Edit` (1–500 or empty for no limit). Members and Inboxes as lists with
-  `Remove` and a last `Add …` row opening a picker in place. Bar: name, member and inbox counts; `Add member`, `…` with `Delete team…`.
+- **Member** (`/team/:memberId`): header (avatar, name, role · member since). Profile card: Name and
+  E-mail read-only (the member changes them), Title (≤100). Access card: Role (agent, admin, owner;
+  owner only grantable by an owner), Teams. Assigned conversations as a link to the inbox filtered
+  by assignee. Sender addresses: the member's addresses as rows; `Approve` only on an address
+  waiting for approval. Danger card: remove from the workspace (also in the bar's `…` menu), with
+  the personal mailbox choice; assigned conversations become unassigned.
+- **Team** (`/teams/:teamId`): General card: Name (≤64, unique), Description (≤500). Automatic
+  assignment card: Method (off, round robin, fewest open), Per-member limit (1–500 or empty for no
+  limit). Members and Inboxes as list cards with `Remove` and a last `Add …` row. Bar: name, member
+  and inbox counts; `Add member`, `…` with `Delete team…`.
 
 ## Code
 
-- Shared pieces in `panel/src/components`: `SettingRow` (with its in-place editor), `PageBar`; settings
-  shell in `features/settings/SettingsPage.tsx`. `SettingsPart` becomes the section with rules.
+- One kit in `panel/src/components`, used by every settings page:
+  - `SettingsCard.tsx`: `Card` (title, text, badge, icon, `tone`, `rows`, `preview`, `foot`; `bare`
+    puts the children edge to edge for rows), `SaveCard` (the card with its footer, `Save`, `Saved`,
+    Ctrl+Enter and the unsaved-changes guard through `useUnsaved`), `SaveButton`, `AttentionCard`,
+    `DangerCard`, `CardRow`/`CardRows`/`CardHead`, `CardFoot`, `CardPreview` with `PreviewBox`,
+    `CardSearch` and `SearchRows` (search from 9 rows), `CardStack`, `CardIntro`.
+  - `SettingsBlocks.tsx`: `RadioList`, `CheckLine`, `CheckList`, `Segments`, `KeyValues`,
+    `Optional`, `Dot`, `Lead`, `EditorRow` (an item edited inside a list), `RowButton`,
+    `ConfirmButton`.
+  - `ListCard.tsx`: a list of members or inboxes with `Remove` and an `Add …` picker.
+- The settings shell is `features/settings/SettingsPage.tsx`; the fields are in
+  `features/settings/inputs.tsx`.
 - Stock shadcn parts only; never edit `src/components/ui`.
-- Pages that edit several fields at once with `SaveForm` move to rows edited in place where each
-  field saves on its own in the API; a form whose fields must be saved together (SMTP account, SSO
-  provider) opens in place as one block with one `Save`.

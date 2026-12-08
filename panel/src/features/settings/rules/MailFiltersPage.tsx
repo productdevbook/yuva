@@ -8,7 +8,7 @@ import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { PickSelect } from "@/components/PickSelect"
-import { CardBody, CardFoot, CardHeading, CardRow, CardStack, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardRow, CardStack } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
@@ -119,7 +119,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
           </div>
         )}
         <ErrorAlert error={messageId && suggestion.error} />
-        <SettingsCard>
+        <Card bare>
           <CardBody>
             <CardHeading
               title={<Trans>Run order</Trans>}
@@ -198,7 +198,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
               </Trans>
             }
           />
-        </SettingsCard>
+        </Card>
         {logging && <RunsCard key={logging.id} ruleId={logging.id} title={<Trans>Log of {logName}</Trans>} />}
       </CardStack>
     </Page>

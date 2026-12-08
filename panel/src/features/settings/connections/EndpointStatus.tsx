@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 
-import { Dot } from "@/features/settings/Card"
+import { Dot } from "@/components/SettingsBlocks"
 import type { WebhookEndpoint } from "@/lib/api"
 
 export function EndpointStatus({ e }: { e: WebhookEndpoint }) {

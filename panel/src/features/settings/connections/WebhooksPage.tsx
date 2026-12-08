@@ -12,7 +12,7 @@ import { EndpointStatus } from "@/features/settings/connections/EndpointStatus"
 import { UrlFields, webhookBody, webhookDraft, webhookReady } from "@/features/settings/connections/WebhookFields"
 import { WebhookEvents } from "@/features/settings/connections/WebhookEvents"
 import { urlProblem } from "@/features/settings/connections/webhookQueries"
-import { Card, CardRow, SaveCard } from "@/features/settings/Card"
+import { Card, SearchRows, CardRow, SaveCard } from "@/components/SettingsCard"
 import { idempotencyKey } from "@/features/settings/idempotency"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange, useWebhooks } from "@/features/settings/queries"
@@ -169,17 +169,21 @@ export function WebhooksPage() {
               <Card
                 rows={
                   <div role="list" aria-label={t`Webhooks`}>
-                    {rows.map((e) => (
-                      <CardRow
-                        key={e.id}
-                        to={`/settings/webhooks/${e.id}`}
-                        title={<bdi>{e.url}</bdi>}
-                        text={[inboxes.find((i) => i.id === e.inbox_id)?.name ?? t`All products`, e.description]
-                          .filter(Boolean)
-                          .join(" · ")}
-                        end={<EndpointStatus e={e} />}
-                      />
-                    ))}
+                    <SearchRows items={rows} text={(e) => `${e.url} ${e.description}`} label={t`Search endpoints`}>
+                      {(shown) =>
+                        shown.map((e) => (
+                          <CardRow
+                            key={e.id}
+                            to={`/settings/webhooks/${e.id}`}
+                            title={<bdi>{e.url}</bdi>}
+                            text={[inboxes.find((i) => i.id === e.inbox_id)?.name ?? t`All products`, e.description]
+                              .filter(Boolean)
+                              .join(" · ")}
+                            end={<EndpointStatus e={e} />}
+                          />
+                        ))
+                      }
+                    </SearchRows>
                   </div>
                 }
                 foot={

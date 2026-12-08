@@ -3,8 +3,8 @@ import { WandSparklesIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
-import { ConfirmButton, DangerCard, RadioList } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardStack, SaveCard, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { ConfirmButton, RadioList } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
 import { MacroActionsCard } from "@/features/settings/inbox/MacroActions"
 import { Summary, useMacroSummary } from "@/features/settings/inbox/macroSummary"
@@ -141,7 +141,7 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
       }
     >
       <CardStack>
-        <SettingsCard>
+        <Card bare>
           <CardBody>
             <p className="text-sm leading-relaxed">
               <Trans>
@@ -151,13 +151,13 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
             </p>
             <Summary parts={summary(macro)} />
           </CardBody>
-        </SettingsCard>
+        </Card>
         {editable ? (
           <>
             <NameCard macro={macro} others={all} />
             <BodyCard macro={macro} />
             <MacroActionsCard macro={macro} />
-            <SettingsCard>
+            <Card bare>
               <CardBody>
                 <CardHeading
                   title={<Trans>Who can use it</Trans>}
@@ -180,7 +180,7 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
                 />
               </CardBody>
               <CardFoot note={<Trans>Everyone or only me cannot be changed after the macro is created.</Trans>} />
-            </SettingsCard>
+            </Card>
             <DangerCard
               title={<Trans>Delete the macro</Trans>}
               text={removal.description}

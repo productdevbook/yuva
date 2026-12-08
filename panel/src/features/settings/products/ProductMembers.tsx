@@ -2,8 +2,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PersonAvatar } from "@/components/PersonAvatar"
+import { Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardRow, SettingsCard } from "@/components/SettingsCard"
 import { Switch } from "@/components/ui/switch"
 import { capValid, useAssignmentModes } from "@/features/settings/AssignmentFields"
 import { TextField } from "@/features/settings/inputs"
@@ -87,7 +87,7 @@ export function ProductMembers({ inbox }: { inbox: Inbox }) {
     keys.inboxMembers(ws, inbox.id)
   )
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <CardHeading
           title={<Trans>Who can reply</Trans>}
@@ -150,6 +150,6 @@ export function ProductMembers({ inbox }: { inbox: Inbox }) {
           <Trans>The switch gives direct access and saves at once. Team access is changed on the team's page.</Trans>
         }
       />
-    </SettingsCard>
+    </Card>
   )
 }

@@ -16,10 +16,10 @@ import {
 } from "@/features/settings/connections/apiText"
 import { keepCreated } from "@/features/settings/connections/createdKey"
 import { avatarValid, BotFields, type Bot } from "@/features/settings/connections/KeyFields"
-import { Card, CardPreview } from "@/features/settings/Card"
+import { Card, CardPreview, PreviewBox } from "@/components/SettingsCard"
+import { CheckList, Optional, RadioList } from "@/components/SettingsBlocks"
 import { idempotencyKey } from "@/features/settings/idempotency"
 import { TextField } from "@/features/settings/inputs"
-import { CheckList, Optional, RadioList } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { api, unwrap, type ApiKeyCreate } from "@/lib/api"
@@ -99,24 +99,26 @@ export function ApiKeyNewPage() {
           }
           preview={
             <CardPreview label={<Trans>How its messages look</Trans>}>
-              <div className="flex gap-2.5">
-                {bot.avatar.trim() && avatarValid(bot.avatar) ? (
-                  <img src={bot.avatar.trim()} alt="" className="size-7 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <PersonAvatar name={shownName} size="sm" />
-                )}
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <p className="flex items-center gap-2 text-[13px]">
-                    <span className="font-medium">{shownName}</span>
-                    <span className="rounded border px-1 text-[11px] text-muted-foreground">
-                      <Trans>Bot</Trans>
-                    </span>
-                  </p>
-                  <p className="text-[13px] text-muted-foreground">
-                    <Trans>Hello, we sent your ticket again; it should arrive in a few minutes.</Trans>
-                  </p>
+              <PreviewBox>
+                <div className="flex gap-2.5">
+                  {bot.avatar.trim() && avatarValid(bot.avatar) ? (
+                    <img src={bot.avatar.trim()} alt="" className="size-7 shrink-0 rounded-full object-cover" />
+                  ) : (
+                    <PersonAvatar name={shownName} size="sm" />
+                  )}
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <p className="flex items-center gap-2 text-[13px]">
+                      <span className="font-medium">{shownName}</span>
+                      <span className="rounded border px-1 text-[11px] text-muted-foreground">
+                        <Trans>Bot</Trans>
+                      </span>
+                    </p>
+                    <p className="text-[13px] text-muted-foreground">
+                      <Trans>Hello, we sent your ticket again; it should arrive in a few minutes.</Trans>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </PreviewBox>
             </CardPreview>
           }
         >

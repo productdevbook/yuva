@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { SearchField } from "@/components/SearchField"
 import { useApiText, WEBHOOK_EVENTS } from "@/features/settings/connections/apiText"
-import { CheckLine, CheckList } from "@/features/settings/Options"
+import { CheckLine, CheckList } from "@/components/SettingsBlocks"
 import type { WebhookEventType } from "@/lib/api"
 import { cn } from "@/lib/utils"
 

@@ -4,9 +4,9 @@ import { useState } from "react"
 import { EmptyPage } from "@/components/EmptyPage"
 import { MailHtml } from "@/components/mail/MailHtml"
 import { Button } from "@/components/ui/button"
-import { CardPreview, Lead, SaveCard } from "@/features/settings/Card"
+import { CardPreview, PreviewBox, SaveCard } from "@/components/SettingsCard"
+import { Lead, Segments } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
-import { Segments } from "@/features/settings/Options"
 import { useChange, useMySignatures } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SignatureField } from "@/features/settings/SignatureField"
@@ -63,13 +63,15 @@ function Signature({ inbox, sig, picker }: { inbox: Inbox; sig: MemberSignature;
       }
       preview={
         <CardPreview label={<Trans>What the customer sees</Trans>}>
-          {sig.html ? (
-            <MailHtml html={sig.html} images />
-          ) : (
-            <p className="text-muted-foreground">
-              <Trans>Nothing. Replies from this product go out without a signature.</Trans>
-            </p>
-          )}
+          <PreviewBox>
+            {sig.html ? (
+              <MailHtml html={sig.html} images />
+            ) : (
+              <p className="text-muted-foreground">
+                <Trans>Nothing. Replies from this product go out without a signature.</Trans>
+              </p>
+            )}
+          </PreviewBox>
         </CardPreview>
       }
     >

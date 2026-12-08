@@ -11,7 +11,7 @@ import { API_KEY_PRESET_SCOPES, WORKSPACE_WIDE_SCOPES } from "@/features/setting
 import { BotSending } from "@/features/settings/connections/BotSending"
 import { createdKey, keepCreated, type CreatedKey } from "@/features/settings/connections/createdKey"
 import { EditKey } from "@/features/settings/connections/KeyFields"
-import { Card, CardRow } from "@/features/settings/Card"
+import { Card, SearchRows, CardRow } from "@/components/SettingsCard"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -146,53 +146,57 @@ export function ApiKeysPage() {
               rows={
                 shown.length > 0 && (
                   <div role="list" aria-label={t`API keys`} className="border-t">
-                    {shown.map((k) => {
-                      const where = (k.inbox_ids ?? []).map(
-                        (id) => inboxes.find((i) => i.id === id)?.name ?? t`Deleted inbox`
-                      )
-                      const maker = k.created_by ? members.get(k.created_by) : undefined
-                      const count = k.scopes.length
-                      const name = k.name
-                      return (
-                        <div key={k.id} role="listitem" className="border-t first:border-t-0">
-                          <CardRow
-                            title={
-                              <>
-                                {name} <code className="ms-1 text-xs text-muted-foreground">{k.prefix}…</code>
-                              </>
-                            }
-                            text={
-                              <>
-                                {k.bot_name ? `${k.bot_name} · ` : ""}
-                                {preset(k)} (<Plural value={count} one="# permission" other="# permissions" />) ·{" "}
-                                {where.join(", ") || t`All products`} ·{" "}
-                                {[maker?.name || maker?.email, formatDate(k.created_at, i18n.locale)]
-                                  .filter(Boolean)
-                                  .join(", ")}
-                              </>
-                            }
-                            end={
-                              <>
-                                <KeyState k={k} />
-                                {!k.revoked_at && editing !== k.id && (
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    aria-label={t`Edit ${name}`}
-                                    onClick={() => setEditing(k.id)}
-                                  >
-                                    <Trans>Edit</Trans>
-                                  </Button>
-                                )}
-                              </>
-                            }
-                          />
-                          {editing === k.id && (
-                            <EditKey apiKey={k} onRevoke={() => ask(k)} onClose={() => setEditing(null)} />
-                          )}
-                        </div>
-                      )
-                    })}
+                    <SearchRows items={shown} text={(k) => `${k.name} ${k.prefix}`} label={t`Search keys`}>
+                      {(found) =>
+                        found.map((k) => {
+                          const where = (k.inbox_ids ?? []).map(
+                            (id) => inboxes.find((i) => i.id === id)?.name ?? t`Deleted inbox`
+                          )
+                          const maker = k.created_by ? members.get(k.created_by) : undefined
+                          const count = k.scopes.length
+                          const name = k.name
+                          return (
+                            <div key={k.id} role="listitem" className="border-t first:border-t-0">
+                              <CardRow
+                                title={
+                                  <>
+                                    {name} <code className="ms-1 text-xs text-muted-foreground">{k.prefix}…</code>
+                                  </>
+                                }
+                                text={
+                                  <>
+                                    {k.bot_name ? `${k.bot_name} · ` : ""}
+                                    {preset(k)} (<Plural value={count} one="# permission" other="# permissions" />) ·{" "}
+                                    {where.join(", ") || t`All products`} ·{" "}
+                                    {[maker?.name || maker?.email, formatDate(k.created_at, i18n.locale)]
+                                      .filter(Boolean)
+                                      .join(", ")}
+                                  </>
+                                }
+                                end={
+                                  <>
+                                    <KeyState k={k} />
+                                    {!k.revoked_at && editing !== k.id && (
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        aria-label={t`Edit ${name}`}
+                                        onClick={() => setEditing(k.id)}
+                                      >
+                                        <Trans>Edit</Trans>
+                                      </Button>
+                                    )}
+                                  </>
+                                }
+                              />
+                              {editing === k.id && (
+                                <EditKey apiKey={k} onRevoke={() => ask(k)} onClose={() => setEditing(null)} />
+                              )}
+                            </div>
+                          )
+                        })
+                      }
+                    </SearchRows>
                   </div>
                 )
               }

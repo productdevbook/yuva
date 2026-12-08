@@ -5,10 +5,10 @@ import { useState } from "react"
 import { PickSelect } from "@/components/PickSelect"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardPreview, CardRow, SaveCard } from "@/features/settings/Card"
+import { Card, SearchRows, CardPreview, PreviewBox, CardRow, SaveCard } from "@/components/SettingsCard"
+import { RadioList } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
-import { RadioList } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useInvites } from "@/features/settings/team/queries"
@@ -84,19 +84,21 @@ function SendInvite() {
       }
       preview={
         <CardPreview icon={<MailIcon />} label={<Trans>What the invited person sees</Trans>}>
-          <div className="flex max-w-sm flex-col gap-2">
-            <p className="text-[13px] font-medium">
-              <Trans>You are invited to the {workspace} workspace on Yuva</Trans>
-            </p>
-            <p className="text-[13px] text-muted-foreground">
-              <Trans>
-                {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept.
-              </Trans>
-            </p>
-            <span className="self-start rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
-              <Trans>Sign in and accept the invite</Trans>
-            </span>
-          </div>
+          <PreviewBox>
+            <div className="flex max-w-sm flex-col gap-2">
+              <p className="text-[13px] font-medium">
+                <Trans>You are invited to the {workspace} workspace on Yuva</Trans>
+              </p>
+              <p className="text-[13px] text-muted-foreground">
+                <Trans>
+                  {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept.
+                </Trans>
+              </p>
+              <span className="self-start rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
+                <Trans>Sign in and accept the invite</Trans>
+              </span>
+            </div>
+          </PreviewBox>
         </CardPreview>
       }
     >
@@ -228,9 +230,9 @@ export function InvitesPage() {
               title={<Trans>Pending invites</Trans>}
               rows={
                 <div role="list" aria-label={t`Pending invites`} className="border-t">
-                  {rows.map((i) => (
-                    <InviteRow key={i.id} invite={i} />
-                  ))}
+                  <SearchRows items={rows} text={(i) => i.email} label={t`Search invites`}>
+                    {(shown) => shown.map((i) => <InviteRow key={i.id} invite={i} />)}
+                  </SearchRows>
                 </div>
               }
               foot={

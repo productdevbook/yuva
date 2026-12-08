@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { PickSelect } from "@/components/PickSelect"
-import { Card, Lead } from "@/features/settings/Card"
-import { RadioList, Segments } from "@/features/settings/Options"
+import { Card } from "@/components/SettingsCard"
+import { Lead, RadioList, Segments } from "@/components/SettingsBlocks"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { locales, type Locale } from "@/i18n"
 import { setEmailView, useEmailView, type EmailView } from "@/lib/emailView"

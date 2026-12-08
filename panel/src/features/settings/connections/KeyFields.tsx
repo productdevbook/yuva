@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { TextField } from "@/features/settings/inputs"
-import { Optional } from "@/features/settings/Options"
+import { Optional } from "@/components/SettingsBlocks"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type ApiKey } from "@/lib/api"
 import { keys } from "@/lib/keys"

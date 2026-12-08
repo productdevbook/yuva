@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { CheckRow } from "@/components/SettingsBlocks"
 import { CardIntro } from "@/components/SettingsCard"
+import { CheckLine } from "@/components/SettingsBlocks"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { ZoneInput } from "@/features/broadcasts/ZoneInput"
@@ -87,7 +87,7 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
         text={<Trans>The days and hours {name} appears open to customers.</Trans>}
         note={<Trans>Closing must be after opening.</Trans>}
       >
-        <CheckRow
+        <CheckLine
           id="inbox-hours"
           title={<Trans>Appear online only in office hours</Trans>}
           hint={<Trans>Outside them the product counts as closed.</Trans>}

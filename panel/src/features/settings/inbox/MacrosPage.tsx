@@ -3,8 +3,17 @@ import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
 
+import {
+  Card,
+  CardBody,
+  CardFoot,
+  CardHeading,
+  CardRow,
+  CardStack,
+  SaveCard,
+  SearchRows,
+} from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardRow, CardStack, SaveCard, SettingsCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { Summary, useMacroSummary } from "@/features/settings/inbox/macroSummary"
 import { AreaField, TextField } from "@/features/settings/inputs"
@@ -100,21 +109,28 @@ function NewMacro({ macros, kind, onClose }: { macros: Macro[]; kind: MacroVisib
 }
 
 function MacroRows({ rows }: { rows: Macro[] }) {
+  const { t } = useLingui()
   const summary = useMacroSummary()
-  return rows.map((m) => (
-    <Link key={m.id} to={macroLink(m.id)} className="block hover:bg-muted/40 focus-visible:bg-muted/40">
-      <CardRow>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-medium" dir="auto">
-            {m.name}
-          </span>
-          <Summary parts={summary(m)} />
-        </div>
-        <code className="hidden shrink-0 text-xs text-muted-foreground sm:block">/{m.shortcut}</code>
-        <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
-      </CardRow>
-    </Link>
-  ))
+  return (
+    <SearchRows items={rows} text={(m) => `${m.name} ${m.shortcut}`} label={t`Search macros`}>
+      {(shown) =>
+        shown.map((m) => (
+          <Link key={m.id} to={macroLink(m.id)} className="block hover:bg-muted/40 focus-visible:bg-muted/40">
+            <CardRow>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate font-medium" dir="auto">
+                  {m.name}
+                </span>
+                <Summary parts={summary(m)} />
+              </div>
+              <code className="hidden shrink-0 text-xs text-muted-foreground sm:block">/{m.shortcut}</code>
+              <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
+            </CardRow>
+          </Link>
+        ))
+      }
+    </SearchRows>
+  )
 }
 
 export function MacrosPage() {
@@ -145,7 +161,7 @@ export function MacrosPage() {
           return (
             <CardStack>
               {adding && <NewMacro key={adding} macros={rows} kind={adding} onClose={() => setAdding(null)} />}
-              <SettingsCard>
+              <Card bare>
                 <CardBody>
                   <CardHeading
                     title={<Trans>Shared macros</Trans>}
@@ -172,8 +188,8 @@ export function MacrosPage() {
                     )
                   }
                 />
-              </SettingsCard>
-              <SettingsCard>
+              </Card>
+              <Card bare>
                 <CardBody>
                   <CardHeading
                     title={<Trans>Your personal macros</Trans>}
@@ -196,7 +212,7 @@ export function MacrosPage() {
                     </Button>
                   </div>
                 )}
-              </SettingsCard>
+              </Card>
             </CardStack>
           )
         }}

@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 
-import { Dot } from "@/features/settings/Card"
+import { Dot } from "@/components/SettingsBlocks"
 import type { MemberAddress } from "@/lib/api"
 
 export function AddressState({ address: a }: { address: MemberAddress }) {

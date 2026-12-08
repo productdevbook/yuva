@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { urlProblem, validUrl } from "@/features/settings/connections/webhookQueries"
 import { TextField } from "@/features/settings/inputs"
-import { Optional } from "@/features/settings/Options"
+import { Optional } from "@/components/SettingsBlocks"
 import type { WebhookEndpoint, WebhookEventType } from "@/lib/api"
 
 export type WebhookDraft = { url: string; description: string; events: WebhookEventType[]; notes: boolean }

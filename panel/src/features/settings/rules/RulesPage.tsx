@@ -5,8 +5,16 @@ import { Link, useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
-import { AttentionCard } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardRow, CardStack, SettingsCard } from "@/components/SettingsCard"
+import {
+  AttentionCard,
+  Card,
+  CardBody,
+  CardFoot,
+  CardHeading,
+  CardRow,
+  CardStack,
+  SearchRows,
+} from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
@@ -108,7 +116,7 @@ export function RulesPage() {
                   }
                 />
               )}
-              <SettingsCard>
+              <Card bare>
                 <CardBody>
                   <CardHeading
                     title={<Trans>Run order</Trans>}
@@ -125,52 +133,57 @@ export function RulesPage() {
                     <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
                   </CardRow>
                 )}
-                {rows.map((r, n) => {
-                  const { name } = r
-                  const stuck = !!authority.problem(r, replies)
-                  return (
-                    <CardRow key={r.id} className="gap-2 py-0 pe-2">
-                      <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
-                        {n + 1}
-                      </span>
-                      <Link to={`${LIST}/${r.id}`} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2">
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span
-                            className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
-                            dir="auto"
-                          >
-                            {name}
+                <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
+                  {(shown) =>
+                    shown.map((r) => {
+                      const n = rows.indexOf(r)
+                      const { name } = r
+                      const stuck = !!authority.problem(r, replies)
+                      return (
+                        <CardRow key={r.id} className="gap-2 py-0 pe-2">
+                          <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
+                            {n + 1}
                           </span>
-                          <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
-                        </span>
-                        {stuck && (
-                          <Badge variant="outline" className="border-warn/40 text-warn">
-                            <TriangleAlertIcon />
-                            <Trans>Reply held</Trans>
-                          </Badge>
-                        )}
-                      </Link>
-                      <Switch
-                        aria-label={t`On: ${name}`}
-                        checked={r.enabled}
-                        disabled={toggle.isPending}
-                        onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
-                      />
-                      <RowMenu
-                        name={name}
-                        actions={[
-                          { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
-                          ...moves(
-                            rows.map((x) => x.id),
-                            r.id,
-                            order.mutate,
-                            order.isPending
-                          ),
-                        ]}
-                      />
-                    </CardRow>
-                  )
-                })}
+                          <Link to={`${LIST}/${r.id}`} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2">
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span
+                                className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
+                                dir="auto"
+                              >
+                                {name}
+                              </span>
+                              <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
+                            </span>
+                            {stuck && (
+                              <Badge variant="outline" className="border-warn/40 text-warn">
+                                <TriangleAlertIcon />
+                                <Trans>Reply held</Trans>
+                              </Badge>
+                            )}
+                          </Link>
+                          <Switch
+                            aria-label={t`On: ${name}`}
+                            checked={r.enabled}
+                            disabled={toggle.isPending}
+                            onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
+                          />
+                          <RowMenu
+                            name={name}
+                            actions={[
+                              { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
+                              ...moves(
+                                rows.map((x) => x.id),
+                                r.id,
+                                order.mutate,
+                                order.isPending
+                              ),
+                            ]}
+                          />
+                        </CardRow>
+                      )
+                    })
+                  }
+                </SearchRows>
                 {toggle.error || order.error ? (
                   <CardBody>
                     <ErrorAlert error={toggle.error ?? order.error} />
@@ -183,7 +196,7 @@ export function RulesPage() {
                     </Trans>
                   }
                 />
-              </SettingsCard>
+              </Card>
             </CardStack>
           )
         }}

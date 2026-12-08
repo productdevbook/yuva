@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { RadioList } from "@/components/SettingsBlocks"
 import { SaveCard } from "@/components/SettingsCard"
+import { RadioList } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import {
   checkTargets,

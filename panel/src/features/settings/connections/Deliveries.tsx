@@ -6,11 +6,10 @@ import { useState } from "react"
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
-import { SettingsPart } from "@/components/SettingsPart"
 import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
-import { Card, Dot } from "@/features/settings/Card"
-import { Segments } from "@/features/settings/Options"
+import { Card } from "@/components/SettingsCard"
+import { Dot, Segments } from "@/components/SettingsBlocks"
 import { useRefreshLog } from "@/features/settings/connections/webhookQueries"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
@@ -92,7 +91,7 @@ function DeliverySheet({
               <Trans>Redeliver</Trans>
             </Button>
             <ErrorAlert error={redeliver.error} />
-            <SettingsPart title={<Trans>Attempts</Trans>}>
+            <Card title={<Trans>Attempts</Trans>}>
               <ol className="text-sm">
                 {row.attempt_log.map((a) => (
                   <Attempt key={a.id} a={a} />
@@ -103,10 +102,10 @@ function DeliverySheet({
                   </li>
                 )}
               </ol>
-            </SettingsPart>
-            <SettingsPart title={<Trans>Payload</Trans>}>
+            </Card>
+            <Card title={<Trans>Payload</Trans>}>
               <CopyText value={JSON.stringify(row.payload, null, 2)} />
-            </SettingsPart>
+            </Card>
           </>
         )}
       </Loaded>

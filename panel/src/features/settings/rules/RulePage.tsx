@@ -3,8 +3,8 @@ import { WorkflowIcon } from "lucide-react"
 import { useEffect } from "react"
 import { useLocation, useNavigate, useParams } from "react-router"
 
-import { ConfirmButton, DangerCard } from "@/components/SettingsBlocks"
-import { CardBody, CardStack, SaveCard, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { ConfirmButton } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -48,7 +48,7 @@ function Summary({ rule }: { rule: AutomationRule }) {
     [<Trans key="then">Then</Trans>, list(rule.actions.map((a) => text.action[a.type]))],
   ]
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <dl className="grid grid-cols-[5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
           {rows
@@ -61,7 +61,7 @@ function Summary({ rule }: { rule: AutomationRule }) {
             ))}
         </dl>
       </CardBody>
-    </SettingsCard>
+    </Card>
   )
 }
 

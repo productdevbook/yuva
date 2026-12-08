@@ -3,7 +3,7 @@ import { FileUpIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
-import { SaveCard } from "@/features/settings/Card"
+import { SaveCard } from "@/components/SettingsCard"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"

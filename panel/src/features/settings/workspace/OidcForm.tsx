@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
-import { SaveCard } from "@/features/settings/Card"
+import { SaveCard } from "@/components/SettingsCard"
 import { FieldRow, TextField } from "@/features/settings/inputs"
 import { useSsoMutations } from "@/features/settings/workspace/ssoQueries"
 import type { SsoSettings } from "@/lib/api"

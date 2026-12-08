@@ -4,7 +4,8 @@ import { useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
-import { Card, CardPreview, DangerCard, Dot, SaveCard } from "@/features/settings/Card"
+import { Card, CardPreview, PreviewBox, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { Dot } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useSlack, useSlackMutations } from "@/features/settings/slack/queries"
@@ -50,21 +51,23 @@ function Workspace({ team, since, saved, error }: { team: string; since: string;
       onSave={() => update.mutate(c)}
       preview={
         <CardPreview label={<Trans>Members who linked their Slack account answer in a post’s thread like this</Trans>}>
-          <div className="flex flex-col gap-2 text-[13px]">
-            <p>
-              <code className="rounded bg-destructive/10 px-1 text-destructive">{c || saved}</code>{" "}
-              <Trans>Hello, we sent your ticket again.</Trans>{" "}
-              <span className="rounded-full border border-good/30 bg-good/10 px-2 text-xs text-good">
-                <Trans>Goes to the customer</Trans>
-              </span>
-            </p>
-            <p>
-              <Trans>The ticket mail is late; I opened an issue.</Trans>{" "}
-              <span className="rounded-full border px-2 text-xs text-muted-foreground">
-                <Trans>Added as a note</Trans>
-              </span>
-            </p>
-          </div>
+          <PreviewBox>
+            <div className="flex flex-col gap-2 text-[13px]">
+              <p>
+                <code className="rounded bg-destructive/10 px-1 text-destructive">{c || saved}</code>{" "}
+                <Trans>Hello, we sent your ticket again.</Trans>{" "}
+                <span className="rounded-full border border-good/30 bg-good/10 px-2 text-xs text-good">
+                  <Trans>Goes to the customer</Trans>
+                </span>
+              </p>
+              <p>
+                <Trans>The ticket mail is late; I opened an issue.</Trans>{" "}
+                <span className="rounded-full border px-2 text-xs text-muted-foreground">
+                  <Trans>Added as a note</Trans>
+                </span>
+              </p>
+            </div>
+          </PreviewBox>
         </CardPreview>
       }
     >

@@ -2,16 +2,17 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MessageSquareTextIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
-import { AttentionCard, ConfirmButton, EditorRow, RowButton } from "@/components/SettingsBlocks"
 import {
+  AttentionCard,
+  Card,
   CardFoot,
   CardPreview,
   CardRow,
   CardSearch,
   CardStack,
   SaveCard,
-  SettingsCard,
 } from "@/components/SettingsCard"
+import { ConfirmButton, EditorRow, RowButton } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { AreaField, TextField } from "@/features/settings/inputs"
@@ -225,15 +226,16 @@ export function SavedRepliesPage() {
                 />
               )}
               {open === "new" && <NewReply others={rows} onClose={() => setOpen(null)} />}
-              <SettingsCard>
-                {rows.length > 0 ? (
+              <Card bare>
+                {rows.length > 8 && (
                   <CardSearch
                     label={t`Search title, text or shortcut`}
                     value={query}
                     onChange={setQuery}
                     count={<Plural value={rows.length} one="# reply" other="# replies" />}
                   />
-                ) : (
+                )}
+                {rows.length === 0 && (
                   <div className="px-4 py-6 text-center text-[13px] text-muted-foreground">
                     <Trans>Save the answers you write often, then insert them in the composer with a shortcut.</Trans>
                   </div>
@@ -280,7 +282,7 @@ export function SavedRepliesPage() {
                     </Trans>
                   }
                 />
-              </SettingsCard>
+              </Card>
             </CardStack>
           )
         }}

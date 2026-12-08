@@ -5,7 +5,7 @@ import { Link } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
-import { CardBody, CardFoot, CardHeading, CardRow, CardStack, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardRow, CardStack } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { usePolicyText } from "@/features/settings/inbox/policyForm"
 import { Loaded } from "@/features/settings/Loaded"
@@ -49,7 +49,7 @@ export function SlaPage() {
           const rows = data.toSorted((a, b) => a.position - b.position)
           return (
             <CardStack>
-              <SettingsCard>
+              <Card bare>
                 <CardBody>
                   <CardHeading
                     title={<Trans>Match order</Trans>}
@@ -109,7 +109,7 @@ export function SlaPage() {
                     <Trans>Change the order from each row's menu; a policy that is off is skipped. At most 100.</Trans>
                   }
                 />
-              </SettingsCard>
+              </Card>
             </CardStack>
           )
         }}

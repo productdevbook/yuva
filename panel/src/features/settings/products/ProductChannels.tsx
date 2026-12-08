@@ -8,8 +8,7 @@ import { LinkButton } from "@/components/LinkButton"
 import { PickSelect } from "@/components/PickSelect"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { AttentionCard } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardRow, SettingsCard } from "@/components/SettingsCard"
+import { AttentionCard, Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { channelFix, channelState, channelTabLink, needsAttention } from "@/features/settings/products/channelState"
 import { ChannelStateBadge, ChannelSummary } from "@/features/settings/products/ChannelText"
@@ -116,7 +115,7 @@ function Mailboxes({ inbox, linked }: { inbox: Inbox; linked: { inbox: Inbox; ch
   const name = inbox.name
   if (linked.length === 0 && free.length === 0) return null
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <CardHeading
           title={<Trans>Mailboxes</Trans>}
@@ -179,7 +178,7 @@ function Mailboxes({ inbox, linked }: { inbox: Inbox; linked: { inbox: Inbox; ch
       <CardFoot
         note={<Trans>Linking takes effect at once. To unlink, change the product on the mailbox's General page.</Trans>}
       />
-    </SettingsCard>
+    </Card>
   )
 }
 
@@ -196,7 +195,7 @@ export function ProductChannels({ inbox }: { inbox: Inbox }) {
   return (
     <>
       {bad && manages && <Problem ch={bad} />}
-      <SettingsCard>
+      <Card bare>
         {channels === undefined ? (
           <CardBody>
             <RowSkeletons count={2} />
@@ -223,7 +222,7 @@ export function ProductChannels({ inbox }: { inbox: Inbox }) {
           </div>
         )}
         <CardFoot note={<Trans>Install shows the code to add to your site or app.</Trans>} />
-      </SettingsCard>
+      </Card>
       {isSupport(inbox) && <Mailboxes inbox={inbox} linked={linked} />}
     </>
   )

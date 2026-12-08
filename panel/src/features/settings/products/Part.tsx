@@ -1,4 +1,4 @@
-import { CardBody, CardFoot, CardHeading, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading } from "@/components/SettingsCard"
 
 export function Part({
   id,
@@ -18,13 +18,13 @@ export function Part({
   children?: React.ReactNode
 }) {
   return (
-    <SettingsCard id={id}>
+    <Card bare id={id}>
       <CardBody>
         <CardHeading title={title} text={text} />
         {children}
       </CardBody>
       {after}
       {(note || actions) && <CardFoot note={note}>{actions}</CardFoot>}
-    </SettingsCard>
+    </Card>
   )
 }

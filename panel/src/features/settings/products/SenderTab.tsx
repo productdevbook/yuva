@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MailIcon } from "lucide-react"
 
 import { Facts } from "@/components/Facts"
-import { CardBody, CardFoot, CardHeading, CardPreview, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardPreview } from "@/components/SettingsCard"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Note } from "@/features/settings/Note"
 import { senderComplete, type SenderKey } from "@/features/settings/products/draft"
@@ -123,7 +123,7 @@ export function SesTenant({ inbox }: { inbox: Inbox }) {
   const name = inbox.name
   const ses = inbox.ses_tenant
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <CardHeading
           title={<Trans>Amazon SES tenant</Trans>}
@@ -189,6 +189,6 @@ export function SesTenant({ inbox }: { inbox: Inbox }) {
         )}
       </CardBody>
       <CardFoot note={<Trans>Read only: the server sets up the tenant and the operator manages it.</Trans>} />
-    </SettingsCard>
+    </Card>
   )
 }

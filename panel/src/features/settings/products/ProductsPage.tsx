@@ -8,7 +8,7 @@ import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { CardFoot, CardRow, CardSearch, CardStack, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardFoot, CardRow, CardSearch, CardStack } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { channelDomain, channelFix, channelTabLink, needsAttention } from "@/features/settings/products/channelState"
 import { ChannelStateBadge } from "@/features/settings/products/ChannelText"
@@ -144,8 +144,10 @@ export function ProductsPage() {
         {inboxes.isPending ? (
           <RowSkeletons count={3} />
         ) : all.length > 0 ? (
-          <SettingsCard>
-            <CardSearch label={t`Search products`} value={query} onChange={setQuery} count={shown.length} />
+          <Card bare>
+            {all.length > 8 && (
+              <CardSearch label={t`Search products`} value={query} onChange={setQuery} count={shown.length} />
+            )}
             {shown.map((r) => (
               <Link key={r.id} to={productLink(r.id)} className="block hover:bg-muted/40">
                 <CardRow className="min-h-12">
@@ -169,7 +171,7 @@ export function ProductsPage() {
             {locked.length > 0 && (
               <CardFoot note={<Trans>A personal mailbox opens only for its owner; others see it locked.</Trans>} />
             )}
-          </SettingsCard>
+          </Card>
         ) : only ? (
           <EmptyPage title={<Trans>Nothing needs attention right now.</Trans>} />
         ) : (

@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { API_KEY_SCOPES, useApiText } from "@/features/settings/connections/apiText"
 import { ASSISTANTS, grantsFor, mcpUrl, useAssistantName } from "@/features/settings/connections/assistants"
 import { useGrants, useRevokeGrant } from "@/features/settings/connections/grants"
-import { Card, CardRow, Dot, Lead } from "@/features/settings/Card"
+import { Card, SearchRows, CardRow } from "@/components/SettingsCard"
+import { Dot, Lead } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import type { OAuthGrant } from "@/lib/api"
@@ -128,23 +129,27 @@ export function ConnectedAppsPage() {
               text={<Trans>Owners and admins see and revoke everyone’s connections; members see only their own.</Trans>}
               rows={
                 <div role="list" aria-label={t`Connections`} className="border-t">
-                  {rows.map((g) => {
-                    const name = g.client.name
-                    return (
-                      <GrantRow
-                        key={g.id}
-                        g={g}
-                        onRevoke={() =>
-                          confirm({
-                            title: <Trans>Revoke {name}?</Trans>,
-                            description: <Trans>Its access ends at once. To use it again, connect it again.</Trans>,
-                            confirm: <Trans>Revoke</Trans>,
-                            run: () => revoke.mutate(g.id),
-                          })
-                        }
-                      />
-                    )
-                  })}
+                  <SearchRows items={rows} text={(g) => g.client.name} label={t`Search connections`}>
+                    {(shown) =>
+                      shown.map((g) => {
+                        const name = g.client.name
+                        return (
+                          <GrantRow
+                            key={g.id}
+                            g={g}
+                            onRevoke={() =>
+                              confirm({
+                                title: <Trans>Revoke {name}?</Trans>,
+                                description: <Trans>Its access ends at once. To use it again, connect it again.</Trans>,
+                                confirm: <Trans>Revoke</Trans>,
+                                run: () => revoke.mutate(g.id),
+                              })
+                            }
+                          />
+                        )
+                      })
+                    }
+                  </SearchRows>
                 </div>
               }
               foot={

@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
 import { Link, Navigate, useNavigate } from "react-router"
 
-import { EditingProvider } from "@/components/editing"
 import { MenuButton } from "@/components/MenuButton"
 import { PageBar, type BarMenuItem } from "@/components/PageBar"
 import { SideNav } from "@/components/SideNav"
@@ -176,9 +175,5 @@ function SettingsBody({
 }
 
 export function SettingsPage(props: React.ComponentProps<typeof SettingsBody>) {
-  return (
-    <EditingProvider>
-      <SettingsBody {...props} />
-    </EditingProvider>
-  )
+  return <SettingsBody {...props} />
 }

@@ -6,8 +6,8 @@ import { Link } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
-import { AttentionCard, ConfirmButton } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardRow, SettingsCard } from "@/components/SettingsCard"
+import { AttentionCard, Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
+import { ConfirmButton } from "@/components/SettingsBlocks"
 import { EndpointStatus } from "@/features/settings/connections/EndpointStatus"
 import { useChange, useWebhooks } from "@/features/settings/queries"
 import { SecretDialog } from "@/features/settings/SecretDialog"
@@ -40,7 +40,7 @@ function Webhooks({ inbox }: { inbox: Inbox }) {
           }
         />
       )}
-      <SettingsCard>
+      <Card bare>
         <CardBody>
           <CardHeading
             title={<Trans>Webhooks for this product</Trans>}
@@ -74,7 +74,7 @@ function Webhooks({ inbox }: { inbox: Inbox }) {
             <Trans>Manage</Trans>
           </LinkButton>
         </CardFoot>
-      </SettingsCard>
+      </Card>
     </>
   )
 }
@@ -85,7 +85,7 @@ function IdentitySecret({ inbox }: { inbox: Inbox }) {
     unwrap(api.POST("/v1/inboxes/{inboxId}/identity-secret", { params: { path: { inboxId: inbox.id } } }))
   )
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <CardHeading
           title={<Trans>Identity secret</Trans>}
@@ -122,7 +122,7 @@ function IdentitySecret({ inbox }: { inbox: Inbox }) {
           onClose={() => setSecret(null)}
         />
       )}
-    </SettingsCard>
+    </Card>
   )
 }
 
@@ -138,7 +138,7 @@ function ApiKeys({ inbox }: { inbox: Inbox }) {
   )
   const name = inbox.name
   return (
-    <SettingsCard>
+    <Card bare>
       <CardBody>
         <CardHeading
           title={<Trans>API keys</Trans>}
@@ -178,7 +178,7 @@ function ApiKeys({ inbox }: { inbox: Inbox }) {
           <Trans>API keys</Trans>
         </LinkButton>
       </CardFoot>
-    </SettingsCard>
+    </Card>
   )
 }
 

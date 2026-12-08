@@ -1,90 +1,19 @@
 import { Trans } from "@lingui/react/macro"
-import { CircleAlertIcon, CircleCheckIcon } from "lucide-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { onSaveKeys, SaveButton } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { FieldGroup } from "@/components/ui/field"
-import { Spinner } from "@/components/ui/spinner"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { useConfirm } from "@/lib/confirm"
 import { useErrorText } from "@/lib/errors"
 import { toast } from "@/lib/toast"
 import { useUnsaved } from "@/lib/unsaved"
 import { cn } from "@/lib/utils"
-import { CardBody, CardFoot, CardHeading, SettingsCard } from "@/components/SettingsCard"
 
-type Tone = "warn" | "bad" | "good"
-export function AttentionCard({
-  tone = "warn",
-  title,
-  text,
-  note,
-  action,
-}: {
-  tone?: Tone
-  title: React.ReactNode
-  text?: React.ReactNode
-  note?: React.ReactNode
-  action?: React.ReactNode
-}) {
-  const Icon = tone === "good" ? CircleCheckIcon : CircleAlertIcon
-  return (
-    <section
-      role={tone === "bad" ? "alert" : "status"}
-      className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-[10px] border bg-card",
-        tone === "warn" && "border-warn/40",
-        tone === "bad" && "border-destructive/40",
-        tone === "good" && "border-good/40"
-      )}
-    >
-      <div className="flex items-start gap-3 px-4 py-3.5 sm:px-[18px]">
-        <span
-          aria-hidden
-          className={cn(
-            "grid size-7 shrink-0 place-items-center rounded-full [&_svg]:size-3.5",
-            tone === "warn" && "bg-warn/15 text-warn",
-            tone === "bad" && "bg-destructive/10 text-destructive",
-            tone === "good" && "bg-good/10 text-good"
-          )}
-        >
-          <Icon />
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 className="text-[15px] leading-snug font-medium">{title}</h2>
-          {text && <div className="text-[13px] leading-normal text-muted-foreground">{text}</div>}
-        </div>
-      </div>
-      {(note || action) && <CardFoot note={note}>{action}</CardFoot>}
-    </section>
-  )
-}
-
-export function DangerCard({
-  title,
-  text,
-  note,
-  action,
-  children,
-}: {
-  title: React.ReactNode
-  text?: React.ReactNode
-  note?: React.ReactNode
-  action: React.ReactNode
-  children?: React.ReactNode
-}) {
-  return (
-    <SettingsCard danger>
-      <CardBody>
-        <CardHeading title={title} text={text} />
-        {children}
-      </CardBody>
-      <CardFoot danger note={note ?? <Trans>This cannot be undone.</Trans>}>
-        {action}
-      </CardFoot>
-    </SettingsCard>
-  )
+export function Lead({ children }: { children: React.ReactNode }) {
+  return <p className="mb-1 text-sm [&_b]:font-medium">{children}</p>
 }
 
 export function EditorRow({
@@ -118,15 +47,12 @@ export function EditorRow({
   return (
     <form
       className="flex min-w-0 flex-col border-t bg-primary/[0.03]"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault()
-        if (ready) onSave()
+        if (ready && !saving) onSave()
       }}
-      onKeyDown={(e) => {
-        if (e.key !== "Escape") return
-        e.stopPropagation()
-        onCancel()
-      }}
+      onKeyDown={(e) => onSaveKeys(e, { save: () => ready && !saving && onSave(), cancel: onCancel })}
     >
       <div className="flex min-w-0 flex-col gap-3 px-4 py-3 sm:px-[18px]">
         {label && <div className="flex flex-wrap items-center gap-2 text-sm">{label}</div>}
@@ -139,16 +65,13 @@ export function EditorRow({
         <div className="me-auto">{remove}</div>
         {changed && (
           <span className="text-[13px] font-medium text-primary">
-            <Trans>Unsaved change.</Trans>
+            <Trans>Unsaved changes.</Trans>
           </span>
         )}
         <Button type="button" variant="outline" size="sm" className="max-sm:h-10" onClick={onCancel}>
           <Trans>Cancel</Trans>
         </Button>
-        <Button type="submit" size="sm" className="max-sm:h-10" disabled={!ready || saving}>
-          {saving && <Spinner data-icon="inline-start" />}
-          {submit ?? <Trans>Save</Trans>}
-        </Button>
+        <SaveButton changed={changed} ready={ready} saving={saving} submit={submit} />
       </div>
     </form>
   )
@@ -204,19 +127,47 @@ export function ConfirmButton({
   )
 }
 
+export type Option<T extends string> = { value: T; title: React.ReactNode; hint?: React.ReactNode; disabled?: boolean }
+
+function Line({
+  id,
+  title,
+  hint,
+  disabled,
+  control,
+}: {
+  id: string
+  title: React.ReactNode
+  hint?: React.ReactNode
+  disabled?: boolean
+  control: React.ReactNode
+}) {
+  return (
+    <div className={cn("flex items-start gap-2.5 text-sm max-sm:min-h-10", disabled && "text-muted-foreground")}>
+      <span className="mt-0.5 flex">{control}</span>
+      <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer">
+        <span className="font-medium">{title}</span>
+        {hint && <span className="ms-1.5 text-[13px] text-muted-foreground">{hint}</span>}
+      </label>
+    </div>
+  )
+}
+
 export function RadioList<T extends string>({
   id,
   label,
   value,
   options,
   disabled,
+  row,
   onChange,
 }: {
   id: string
   label: string
   value: T
-  options: { value: T; title: React.ReactNode; hint?: React.ReactNode; disabled?: boolean }[]
+  options: Option<T>[]
   disabled?: boolean
+  row?: boolean
   onChange: (value: T) => void
 }) {
   return (
@@ -224,30 +175,24 @@ export function RadioList<T extends string>({
       aria-label={label}
       value={value}
       disabled={disabled}
-      className="gap-2"
       onValueChange={(v) => onChange(v as T)}
+      className={cn("gap-1.5", row && "flex flex-wrap gap-x-5")}
     >
       {options.map((o) => (
-        <label
+        <Line
           key={o.value}
-          htmlFor={`${id}-${o.value}`}
-          className={cn(
-            "flex items-start gap-2.5 text-sm max-sm:min-h-10",
-            (disabled || o.disabled) && "cursor-not-allowed opacity-60"
-          )}
-        >
-          <RadioGroupItem id={`${id}-${o.value}`} value={o.value} disabled={o.disabled} className="mt-0.5" />
-          <span className="min-w-0">
-            <span className="font-medium">{o.title}</span>
-            {o.hint && <span className="ms-1.5 text-[13px] text-muted-foreground">{o.hint}</span>}
-          </span>
-        </label>
+          id={`${id}-${o.value}`}
+          title={o.title}
+          hint={o.hint}
+          disabled={disabled || o.disabled}
+          control={<RadioGroupItem id={`${id}-${o.value}`} value={o.value} disabled={o.disabled} />}
+        />
       ))}
     </RadioGroup>
   )
 }
 
-export function CheckRow({
+export function CheckLine({
   id,
   title,
   hint,
@@ -263,21 +208,125 @@ export function CheckRow({
   onChange: (on: boolean) => void
 }) {
   return (
-    <label
-      htmlFor={id}
-      className={cn("flex items-start gap-2.5 text-sm max-sm:min-h-10", disabled && "cursor-not-allowed opacity-60")}
-    >
-      <Checkbox
-        id={id}
-        checked={checked}
-        disabled={disabled}
-        className="mt-0.5"
-        onCheckedChange={(on) => onChange(on === true)}
+    <Line
+      id={id}
+      title={title}
+      hint={hint}
+      disabled={disabled}
+      control={
+        <Checkbox id={id} checked={checked} disabled={disabled} onCheckedChange={(on) => onChange(on === true)} />
+      }
+    />
+  )
+}
+
+export function CheckList<T extends string>({
+  id,
+  label,
+  value,
+  options,
+  disabled,
+  columns,
+  onChange,
+}: {
+  id: string
+  label: string
+  value: T[]
+  options: Option<T>[]
+  disabled?: boolean
+  columns?: boolean
+  onChange: (value: T[]) => void
+}) {
+  return (
+    <div role="group" aria-label={label} className={cn("grid gap-1.5", columns && "gap-x-6 sm:grid-cols-2")}>
+      {options.map((o) => (
+        <CheckLine
+          key={o.value}
+          id={`${id}-${o.value}`}
+          title={o.title}
+          hint={o.hint}
+          disabled={disabled || o.disabled}
+          checked={value.includes(o.value)}
+          onChange={(on) => onChange(on ? [...value, o.value] : value.filter((x) => x !== o.value))}
+        />
+      ))}
+    </div>
+  )
+}
+
+export function KeyValues({ rows }: { rows: [React.ReactNode, React.ReactNode][] }) {
+  return (
+    <dl className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[13px] sm:grid-cols-[140px_minmax(0,1fr)]">
+      {rows.map(([k, v], i) => (
+        <div key={i} className="contents">
+          <dt className="text-muted-foreground">{k}</dt>
+          <dd className="min-w-0 break-words">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export function Segments<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string
+  value: T
+  options: (readonly [T, React.ReactNode])[]
+  onChange: (value: T) => void
+}) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex w-max gap-0.5 rounded-lg border bg-muted/60 p-0.5">
+      {options.map(([v, l]) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={v === value}
+          className={cn(
+            "inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[26px]",
+            v === value && "bg-background font-medium text-foreground shadow-xs"
+          )}
+          onClick={() => onChange(v)}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function Optional() {
+  return (
+    <span className="font-normal text-muted-foreground">
+      <Trans>Optional</Trans>
+    </span>
+  )
+}
+
+export function Dot({
+  tone,
+  children,
+}: {
+  tone: "good" | "warn" | "late" | "muted" | "info"
+  children: React.ReactNode
+}) {
+  return (
+    <span className="inline-flex h-5 shrink-0 items-center gap-1.5 rounded-full border bg-background px-2 text-xs leading-5 font-medium whitespace-nowrap">
+      <span
+        aria-hidden
+        className={cn(
+          "size-2 rounded-full",
+          tone === "good" && "bg-good",
+          tone === "warn" && "bg-warn",
+          tone === "late" && "bg-late",
+          tone === "muted" && "bg-muted-foreground/60",
+          tone === "info" && "bg-chart-1"
+        )}
       />
-      <span className="min-w-0">
-        <span className="font-medium">{title}</span>
-        {hint && <span className="ms-1.5 text-[13px] text-muted-foreground">{hint}</span>}
-      </span>
-    </label>
+      {children}
+    </span>
   )
 }

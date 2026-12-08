@@ -3,8 +3,8 @@ import { ClockIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
-import { ConfirmButton, DangerCard } from "@/components/SettingsBlocks"
-import { CardBody, CardStack, SaveCard, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { ConfirmButton } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
 import { TextField } from "@/features/settings/inputs"
 import {
@@ -80,7 +80,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
       menu={[{ label: <Trans>Delete policy…</Trans>, danger: true, onSelect: () => ask(removal) }]}
     >
       <CardStack>
-        <SettingsCard>
+        <Card bare>
           <CardBody>
             <p className="text-sm leading-relaxed">
               <Trans>
@@ -91,7 +91,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
               )}
             </p>
           </CardBody>
-        </SettingsCard>
+        </Card>
         <NameCard policy={policy} />
         <TargetsCard policy={policy} />
         <ScopeCard policy={policy} />

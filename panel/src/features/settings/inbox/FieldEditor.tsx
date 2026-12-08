@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { CheckRow, ConfirmButton, EditorRow } from "@/components/SettingsBlocks"
+import { CheckLine, ConfirmButton, EditorRow } from "@/components/SettingsBlocks"
 import { useFieldTypeText } from "@/features/fields/value"
 import { AreaField, PickField, TextField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
@@ -192,7 +192,7 @@ export function FieldEditor({
         )}
       </div>
       {onClosing && (
-        <CheckRow
+        <CheckLine
           id={`${object}-field-required`}
           title={<Trans>Required to close</Trans>}
           hint={<Trans>A conversation cannot be closed until this field has a value. Spam is exempt.</Trans>}

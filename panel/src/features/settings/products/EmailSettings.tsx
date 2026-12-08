@@ -2,8 +2,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MailIcon } from "lucide-react"
 
 import { CopyText } from "@/components/CopyText"
-import { CheckRow } from "@/components/SettingsBlocks"
-import { CardBody, CardFoot, CardHeading, CardPreview, SettingsCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardFoot, CardHeading, CardPreview } from "@/components/SettingsCard"
+import { CheckLine } from "@/components/SettingsBlocks"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { useChannelAction } from "@/features/settings/products/channelQueries"
 import { EmailSection } from "@/features/settings/products/EmailSection"
@@ -62,7 +62,7 @@ export function Receiving({ channel }: { channel: Channel }) {
 export function Forwarding({ channel }: { channel: Channel }) {
   if (!channel.forwarding_address) return null
   return (
-    <SettingsCard id="forwarding">
+    <Card bare id="forwarding">
       <CardBody>
         <CardHeading
           title={<Trans>Forwarding</Trans>}
@@ -82,7 +82,7 @@ export function Forwarding({ channel }: { channel: Channel }) {
         </div>
       </CardBody>
       <CardFoot note={<Trans>After a new forwarding address, mail to the old one is refused.</Trans>} />
-    </SettingsCard>
+    </Card>
   )
 }
 
@@ -147,7 +147,7 @@ export function AutoReply({ channel }: { channel: Channel }) {
     >
       {({ f, set, error }) => (
         <>
-          <CheckRow
+          <CheckLine
             id="auto-reply-on"
             title={<Trans>Send an auto-reply</Trans>}
             checked={f.autoReply}
@@ -201,7 +201,7 @@ export function BroadcastSending({ channel }: { channel: Channel }) {
     >
       {({ f, set, error }) => (
         <>
-          <CheckRow
+          <CheckLine
             id="broadcast-account"
             title={<Trans>Use a separate account for broadcasts</Trans>}
             hint={
