@@ -129,13 +129,13 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
       part="macros"
       back={{ label: t`Macros`, to: "/settings/macros" }}
       title={macro.name}
-      badges={<Badge variant="outline">{shared ? <Trans>Shared</Trans> : <Trans>Personal</Trans>}</Badge>}
-      avatar={
+      meta={<Badge variant="outline">{shared ? <Trans>Shared</Trans> : <Trans>Personal</Trans>}</Badge>}
+      icon={
         <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border bg-muted/40">
           <WandSparklesIcon className="size-4 text-muted-foreground" />
         </span>
       }
-      meta={shared ? <Trans>Shared macro · changed {when}</Trans> : <Trans>Personal macro · changed {when}</Trans>}
+      intro={shared ? <Trans>Shared macro · changed {when}</Trans> : <Trans>Personal macro · changed {when}</Trans>}
       menu={
         editable ? [{ label: <Trans>Delete macro…</Trans>, danger: true, onSelect: () => ask(removal) }] : undefined
       }

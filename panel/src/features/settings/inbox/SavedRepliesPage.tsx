@@ -185,10 +185,10 @@ export function SavedRepliesPage() {
   return (
     <SettingsPage
       part="canned-replies"
-      badges={
+      meta={
         total !== undefined && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(total)}</Badge>
       }
-      meta={
+      intro={
         <Trans>Save the answers you write often; agents insert them in the composer with / and the shortcut.</Trans>
       }
       actions={add}

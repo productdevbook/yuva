@@ -89,7 +89,7 @@ function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
       part="automation"
       back={{ label: t`Rules`, to: LIST }}
       title={rule.name}
-      badges={
+      meta={
         <Badge variant="outline">
           <span
             aria-hidden
@@ -98,12 +98,12 @@ function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
           {rule.enabled ? <Trans>On</Trans> : <Trans>Off</Trans>}
         </Badge>
       }
-      avatar={
+      icon={
         <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border bg-muted/40">
           <WorkflowIcon className="size-4 text-muted-foreground" />
         </span>
       }
-      meta={
+      intro={
         <Trans>
           Number {place} in the rules list · changed {when}
         </Trans>

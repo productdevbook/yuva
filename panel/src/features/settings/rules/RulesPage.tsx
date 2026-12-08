@@ -68,8 +68,8 @@ export function RulesPage() {
   return (
     <SettingsPage
       part="automation"
-      badges={rules.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
-      meta={<Trans>When a conversation changes, rules label, assign, reply, snooze or call a webhook.</Trans>}
+      meta={rules.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
+      intro={<Trans>When a conversation changes, rules label, assign, reply, snooze or call a webhook.</Trans>}
       actions={add}
     >
       <Loaded query={rules}>

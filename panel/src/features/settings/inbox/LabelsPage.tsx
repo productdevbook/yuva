@@ -192,10 +192,10 @@ export function LabelsPage() {
   return (
     <SettingsPage
       part="labels"
-      badges={
+      meta={
         total !== undefined && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(total)}</Badge>
       }
-      meta={<Trans>Labels sort conversations by topic; rules, reply times and reports filter by them.</Trans>}
+      intro={<Trans>Labels sort conversations by topic; rules, reply times and reports filter by them.</Trans>}
       actions={add}
     >
       <Loaded query={labels}>

@@ -58,7 +58,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
       part="sla"
       back={{ label: t`Reply times`, to: LIST }}
       title={policy.name}
-      badges={
+      meta={
         <Badge variant="outline">
           <span
             aria-hidden
@@ -67,12 +67,12 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
           {policy.enabled ? <Trans>On</Trans> : <Trans>Off</Trans>}
         </Badge>
       }
-      avatar={
+      icon={
         <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border bg-muted/40">
           <ClockIcon className="size-4 text-muted-foreground" />
         </span>
       }
-      meta={
+      intro={
         <Trans>
           Number {place} in the reply times list · changed {when}
         </Trans>

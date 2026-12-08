@@ -40,8 +40,8 @@ export function SlaPage() {
   return (
     <SettingsPage
       part="sla"
-      badges={policies.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
-      meta={<Trans>How fast the team replies to and resolves the conversations each policy matches.</Trans>}
+      meta={policies.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
+      intro={<Trans>How fast the team replies to and resolves the conversations each policy matches.</Trans>}
       actions={add}
     >
       <Loaded query={policies}>

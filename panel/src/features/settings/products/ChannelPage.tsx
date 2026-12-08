@@ -143,9 +143,9 @@ export function ChannelPage() {
       part="products"
       back={{ label: inboxName ?? t`Product`, to: `/settings/inboxes/${inboxId}?tab=channels` }}
       title={ch?.name ?? t`Channel`}
-      badges={ch && <ChannelStateBadge ch={ch} />}
-      avatar={ch && <KindIcon ch={ch} />}
-      meta={ch && <ChannelSummary ch={ch} />}
+      meta={ch && <ChannelStateBadge ch={ch} />}
+      icon={ch && <KindIcon ch={ch} />}
+      intro={ch && <ChannelSummary ch={ch} />}
     >
       <Loaded query={channel}>
         {(data) => (
