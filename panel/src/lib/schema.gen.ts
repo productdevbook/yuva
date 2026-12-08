@@ -3049,15 +3049,18 @@ export interface paths {
          *       open feedback (`feedback` in the counts) and the five conversations that have waited
          *       longest, oldest first (`oldest_waiting` is the first). A conversation waits while the
          *       contact's last message has no reply from a member or bot after it; `since` is the
-         *       contact's first message after the last reply.
+         *       contact's first message after the last reply. `sla_breached` counts the open ones past
+         *       their SLA due time.
          *     - `activity` (every member): conversations started and closed, first replies with their
          *       median time, and ratings, for the period, the previous period and each day of the period,
-         *       with the conversations of each day per inbox. Counted as `GET /v1/stats` counts closed
-         *       conversations, first replies and ratings.
+         *       with the conversations of each day per inbox; the closes by the calling member
+         *       (`closed_by_me`) for the period and each day; SLA targets met and missed for the period
+         *       and the previous one. Counted as `GET /v1/stats`
+         *       counts closed conversations, first replies, ratings and SLA outcomes.
          *     - `products` (every member): each support inbox the member can see, by name, with its open
-         *       and waiting conversations, since when the longest waits, and the conversations, ratings
-         *       and median first reply of the period, those of the mail inboxes that belong to it
-         *       included.
+         *       and waiting conversations, the open ones past their SLA due time, since when the longest
+         *       waits, and the conversations, ratings, SLA outcomes and median first reply of the period,
+         *       those of the mail inboxes that belong to it included.
          *     - `team` (every member): open conversations per assignee in those inboxes; members with
          *       none are left out. Names and presence are `GET /v1/members`.
          *     - `status_pages` (every member): the status page of each inbox the member can see, with
@@ -3279,6 +3282,15 @@ export interface paths {
          *     `validation_failed`; one that would close without a required custom field with
          *     `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
          *     member, a past `snooze_until`) is refused with `400` and changes nothing.
+         *
+         *     `inbox_id` moves the conversations to that inbox, each as
+         *     `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
+         *     (`400 validation_failed` otherwise). An inbox the caller cannot see answers `400
+         *     validation_failed` for the whole request. A conversation is listed in `failed` with the
+         *     move's codes: `not_found`, `no_email_channel` (an e-mail conversation into an inbox without
+         *     an e-mail channel), `purpose_mismatch` (a chat, app or api conversation into a mail inbox),
+         *     `forbidden` (out of another member's personal mailbox), and `validation_failed` when it is
+         *     already in that inbox.
          *
          *     `trashed` moves the conversations to the trash (`true`) or restores them (`false`), as
          *     `DELETE /v1/conversations/{conversationId}` and `POST .../restore` do, and goes alone,
@@ -16109,6 +16121,12 @@ export interface components {
             trashed?: boolean;
             /** @description Flag (`true`) or unflag (`false`) as spam, as `PATCH` does. */
             spam?: boolean;
+            /**
+             * Format: uuid
+             * @description Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
+             *     does. Alone, without other changes.
+             */
+            inbox_id?: string;
         };
         ConversationBulkFailure: {
             /** Format: uuid */
@@ -16286,6 +16304,12 @@ export interface components {
         ConversationListItem: components["schemas"]["Conversation"] & {
             contact: components["schemas"]["ConversationContact"];
             /**
+             * Format: int64
+             * @description Messages to or from the contact: sent messages, not drafts, notes, events or
+             *     forwards. A redacted message still counts; its line stays in the timeline.
+             */
+            message_count: number;
+            /**
              * @description A sent message, forward or note has an attachment that is not an inline part of an
              *     e-mail. Notes count for members only, not for API keys; drafts never count. Turns
              *     `false` when redaction removes the last one.
@@ -16330,7 +16354,14 @@ export interface components {
             inbox_id: string;
             subject: string;
             status: components["schemas"]["ConversationStatus"];
+            channel_kind?: components["schemas"]["ChannelKind"];
             contact: components["schemas"]["ConversationContact"];
+            /**
+             * Format: date-time
+             * @description Only in `GET /v1/drafts`: since when the contact waits for a reply, as
+             *     `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
+             */
+            waiting_since?: string;
         };
         MentionNote: {
             /** Format: uuid */
@@ -16371,7 +16402,7 @@ export interface components {
             message_id?: string;
             /** @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise. */
             actor?: string;
-            /** @description For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `...` when longer. */
+            /** @description For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer. */
             text?: string;
             /** Format: date-time */
             created_at: string;
@@ -16771,6 +16802,11 @@ export interface components {
              * @description Open conversations, spam left out (`all` in the conversation counts).
              */
             open: number;
+            /**
+             * Format: int64
+             * @description Open conversations past their SLA due time now, spam left out.
+             */
+            sla_breached: number;
             /** Format: int64 */
             unassigned: number;
             /**
@@ -16840,6 +16876,16 @@ export interface components {
             good: number;
             /** Format: int64 */
             bad: number;
+            /**
+             * Format: int64
+             * @description SLA targets met in the span (first reply, next reply and resolution each count).
+             */
+            sla_met: number;
+            /**
+             * Format: int64
+             * @description SLA targets missed in the span.
+             */
+            sla_breached: number;
         };
         HomeActivity: {
             /**
@@ -16852,6 +16898,11 @@ export interface components {
              * @description Times a conversation was closed, by anyone.
              */
             closed: number;
+            /**
+             * Format: int64
+             * @description Of those, the times the calling member closed one.
+             */
+            closed_by_me: number;
             /** Format: int64 */
             first_replies: number;
             /** Format: int64 */
@@ -16860,6 +16911,16 @@ export interface components {
             good: number;
             /** Format: int64 */
             bad: number;
+            /**
+             * Format: int64
+             * @description SLA targets met in the span (first reply, next reply and resolution each count).
+             */
+            sla_met: number;
+            /**
+             * Format: int64
+             * @description SLA targets missed in the span.
+             */
+            sla_breached: number;
             previous: components["schemas"]["HomeActivityTotals"];
             /** @description Each day of the period, oldest first; the last one is today. */
             days: components["schemas"]["HomeActivityDay"][];
@@ -16874,6 +16935,11 @@ export interface components {
              * @description Times a conversation was closed, by anyone.
              */
             closed: number;
+            /**
+             * Format: int64
+             * @description Of those, the times the calling member closed one.
+             */
+            closed_by_me: number;
             /** Format: int64 */
             first_replies: number;
             /** Format: int64 */
@@ -16901,6 +16967,11 @@ export interface components {
             open: number;
             /**
              * Format: int64
+             * @description Open conversations past their SLA due time now, spam left out.
+             */
+            open_sla_breached: number;
+            /**
+             * Format: int64
              * @description Open conversations whose contact waits for a reply.
              */
             waiting: number;
@@ -16926,6 +16997,16 @@ export interface components {
             good: number;
             /** Format: int64 */
             bad: number;
+            /**
+             * Format: int64
+             * @description SLA targets met in the period.
+             */
+            sla_met: number;
+            /**
+             * Format: int64
+             * @description SLA targets missed in the period.
+             */
+            sla_breached: number;
         };
         HomeTeam: {
             members: components["schemas"]["HomeMemberLoad"][];
@@ -33320,6 +33401,22 @@ export interface operations {
                  *     comma-separated list. Conversations without an SLA never match.
                  */
                 sla_state?: components["schemas"]["SlaState"][];
+                /**
+                 * @description Only conversations that missed an SLA target at or after this instant: a `breached`
+                 *     outcome of any target (first reply, next reply, resolution) whose breach time is in the
+                 *     range `sla_breached_after` to `sla_breached_before`. With `sla_policy_id`, only breaches
+                 *     under that policy. Any of the three asks for a breach; together they must hold for one
+                 *     breach. `sla_breached_after` at or after `sla_breached_before` answers
+                 *     `400 validation_failed`.
+                 */
+                sla_breached_after?: string;
+                /** @description Only conversations that missed an SLA target before this instant (see `sla_breached_after`). */
+                sla_breached_before?: string;
+                /**
+                 * @description Only conversations that missed a target of this SLA policy (see `sla_breached_after`).
+                 *     A policy that does not exist matches nothing.
+                 */
+                sla_policy_id?: string;
                 /** @description IANA time zone whose midnight `after:` and `before:` in `q` use; `UTC` by default. */
                 timezone?: string;
                 /** @description Full-text search (Postgres `simple` configuration, `websearch` syntax). */
