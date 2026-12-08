@@ -3,14 +3,15 @@ import { CirclePauseIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 import { useParams } from "react-router"
 
-import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
 import { LinkButton } from "@/components/LinkButton"
-import { Page } from "@/components/Page"
+import { Side } from "@/components/Side"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
-import { Notice } from "@/features/public/Notice"
+import { Box } from "@/features/public/Box"
+import { Callout } from "@/features/public/Callout"
+import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
 import { useGo } from "@/features/public/useGo"
 import { Opening } from "@/features/public/writing/Opening"
 import { Checks } from "@/features/status/Checks"
@@ -122,20 +123,24 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
   facts.push([t`State while down`, text.component[m.failure_state]])
   facts.push([t`When it goes down`, text.onFailure[m.on_failure]])
   return (
-    <Page
+    <ItemFrame
+      place={{ to: "/status?tab=monitors", label: t`Monitors` }}
       title={name}
-      back={<BackButton onClick={onBack}>{t`Monitors`}</BackButton>}
-      actions={
-        <>
-          <MonitorState monitor={m} />
-          {canManage && <ActionMenu keys groups={[change, end]} />}
-        </>
+      badges={<MonitorState monitor={m} />}
+      actions={canManage && <ActionMenu keys groups={[change, end]} />}
+      aside={
+        <Side title={<Trans>Check</Trans>}>
+          <Facts rows={facts} />
+        </Side>
       }
     >
+      <ItemTitle title={name} />
       <ErrorAlert error={update.error ?? remove.error ?? rotate.error} />
       {(down || (incident && m.state === "up")) && (
-        <Notice
-          icon={<TriangleAlertIcon className={down ? "text-late" : "text-warn"} />}
+        <Callout
+          tone={down ? "late" : "warn"}
+          icon={<TriangleAlertIcon />}
+          title={down ? <Trans>Down since {since}</Trans> : <Trans>It answers normally again</Trans>}
           actions={
             incident ? (
               <LinkButton variant="outline" size="sm" to={at(`/status/incidents/${page.id}/${incident.id}`)}>
@@ -152,33 +157,30 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
         >
           {down ? (
             <>
-              <Trans>Down since {since}</Trans>
-              {m.last_message && ` · ${m.last_message}`} {!incident && <Trans>Customers cannot see this yet.</Trans>}
+              {m.last_message && `${m.last_message} `}
+              {!incident && <Trans>Customers cannot see this yet.</Trans>}
             </>
           ) : (
-            <Trans>It answers normally again, and an incident is still open.</Trans>
+            <Trans>An incident is still open.</Trans>
           )}
-        </Notice>
+        </Callout>
       )}
       {m.paused && (
-        <Notice icon={<CirclePauseIcon />}>
-          <Trans>Paused. Results are ignored and the component goes back to how you set it.</Trans>
-        </Notice>
+        <Callout tone="plain" icon={<CirclePauseIcon />} title={<Trans>Paused</Trans>}>
+          <Trans>Results are ignored and the component goes back to how you set it.</Trans>
+        </Callout>
       )}
-      <div className="flex flex-col gap-8 lg:flex-row">
-        <div className="flex min-w-0 flex-1 flex-col gap-8">
+      <Box title={<Trans>Response time</Trans>}>
+        <div className="p-4">
           <Responses monitor={m} />
-          <Checks monitor={m} />
         </div>
-        <aside className="shrink-0 lg:w-72">
-          <Facts rows={facts} />
-        </aside>
-      </div>
+      </Box>
+      <Checks monitor={m} />
       {editing && <MonitorForm pageId={page.id} edit={m} onClose={() => setEditing(false)} onToken={setToken} />}
       {token && <MonitorToken monitor={token} onClose={() => setToken(undefined)} />}
       {report.dialog}
       {dialog}
-    </Page>
+    </ItemFrame>
   )
 }
 

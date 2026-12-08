@@ -3,13 +3,13 @@ import { CircleCheckIcon, PencilLineIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { useParams } from "react-router"
 
-import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { LinkedConversations } from "@/features/linked/LinkedConversations"
-import { Notice } from "@/features/public/Notice"
+import { Box } from "@/features/public/Box"
+import { Callout } from "@/features/public/Callout"
+import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
 import { useGo } from "@/features/public/useGo"
 import { Opening } from "@/features/public/writing/Opening"
 import { IncidentAside } from "@/features/status/IncidentAside"
@@ -111,10 +111,11 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
   })
   useHotkeys({ Escape: onBack })
   return (
-    <Page
+    <ItemFrame
+      place={{ to: "/status", label: page.name }}
       title={title}
-      back={<BackButton onClick={onBack}>{page.name}</BackButton>}
-      meta={<IncidentState incident={i} />}
+      badges={<IncidentState incident={i} />}
+      aside={<IncidentAside incident={i} monitor={monitor} notices={notices} />}
       actions={
         <>
           {mayResolve && (
@@ -126,9 +127,12 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
         </>
       }
     >
+      <ItemTitle title={title} />
       {unseen && (
-        <Notice
+        <Callout
+          tone="plain"
           icon={<PencilLineIcon />}
+          title={<Trans>This is a draft</Trans>}
           actions={
             <>
               <NotifyField page={page} components={touched} checked={notify} onChange={setNotify} />
@@ -138,32 +142,37 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
             </>
           }
         >
-          <Trans>This is a draft. Only your team sees it, and it changes no component until you publish it.</Trans>
-        </Notice>
+          <Trans>Only your team sees it, and it changes no component until you publish it.</Trans>
+        </Callout>
       )}
       {recovered && (
-        <Notice
-          icon={<CircleCheckIcon className="text-good" />}
+        <Callout
+          tone="good"
+          icon={<CircleCheckIcon />}
+          title={<Trans>The monitor answers normally again</Trans>}
           actions={
             <Button variant="outline" size="sm" onClick={resolve}>
               {resolveLabel}
             </Button>
           }
         >
-          <Trans>The monitor answers normally again. Post the all-clear when you are sure.</Trans>
-        </Notice>
+          <Trans>Post the all-clear when you are sure.</Trans>
+        </Callout>
       )}
       <ErrorAlert error={m.publish.error ?? m.remove.error} />
-      <div className="flex flex-col gap-8 lg:flex-row">
-        <div className="flex min-w-0 max-w-3xl flex-1 flex-col gap-8">
-          {open && <UpdateForm page={page} incident={i} draft={draft} onDraft={setDraft} input={input} />}
+      {open && (
+        <Box title={<Trans>New update</Trans>}>
+          <div className="p-4">
+            <UpdateForm page={page} incident={i} draft={draft} onDraft={setDraft} input={input} />
+          </div>
+        </Box>
+      )}
+      <Box title={<Trans>What happened</Trans>}>
+        <div className="p-4">
           <Updates incident={i} />
-          <LinkedConversations subject={{ kind: "incident", id: i.id, pageId: page.id }} inboxId={page.inbox_id} />
         </div>
-        <aside className="flex shrink-0 flex-col gap-6 lg:w-72">
-          <IncidentAside incident={i} monitor={monitor} notices={notices} />
-        </aside>
-      </div>
+      </Box>
+      <LinkedConversations subject={{ kind: "incident", id: i.id, pageId: page.id }} inboxId={page.inbox_id} />
       {editing && (
         <IncidentForm
           page={page}
@@ -174,7 +183,7 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
         />
       )}
       {dialog}
-    </Page>
+    </ItemFrame>
   )
 }
 

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ActivityIcon, MegaphoneIcon, PlusIcon } from "lucide-react"
+import { ActivityIcon, MegaphoneIcon, PlusIcon, WrenchIcon } from "lucide-react"
 import { useState } from "react"
 
 import { PublicNav } from "@/features/public/PublicNav"
@@ -110,6 +110,7 @@ function Status({ page }: { page: Entity }) {
   return (
     <Page
       title={t`Public pages`}
+      heading={page.name}
       tabs={<PublicNav />}
       aside={
         <>
@@ -119,6 +120,12 @@ function Status({ page }: { page: Entity }) {
       }
       actions={
         <>
+          {!onMonitors && (
+            <Button variant="outline" title={`${t`Plan maintenance`} (M)`} onClick={() => setTelling("maintenance")}>
+              <WrenchIcon data-icon="inline-start" />
+              <Trans>Plan maintenance</Trans>
+            </Button>
+          )}
           {button}
           {menu.menu}
         </>
