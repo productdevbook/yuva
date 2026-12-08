@@ -13,6 +13,15 @@ const ActivityChart = lazy(() =>
   import("@/features/overview/ActivityChart").then((m) => ({ default: m.ActivityChart }))
 )
 
+function Points({ value }: { value: number }) {
+  if (value === 0) return null
+  return (
+    <span className={value > 0 ? "text-xs font-medium text-good" : "text-xs font-medium text-late"}>
+      <Plural value={Math.abs(value)} one="# point" other="# points" />
+    </span>
+  )
+}
+
 function Measure({
   label,
   hint,
@@ -25,7 +34,7 @@ function Measure({
   hint: React.ReactNode
   value: string
   delta: React.ReactNode
-  trend: number[]
+  trend?: number[]
   foot?: React.ReactNode
 }) {
   return (
@@ -40,7 +49,7 @@ function Measure({
         </span>
         {foot && <span className="text-xs text-muted-foreground">{foot}</span>}
       </div>
-      <Spark data={trend} className="h-8 w-28 text-muted-foreground" />
+      {trend && <Spark data={trend} className="h-8 w-28 text-muted-foreground" />}
     </div>
   )
 }
@@ -57,6 +66,10 @@ export function Trend({ home }: { home: Home }) {
   const happyBefore = rate(activity.previous)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" })
   const points = happy !== undefined && happyBefore !== undefined ? Math.round((happy - happyBefore) * 100) : 0
+  const onTime = rate({ good: activity.sla_met, bad: activity.sla_breached })
+  const onTimeBefore = rate({ good: activity.previous.sla_met, bad: activity.previous.sla_breached })
+  const onTimePoints =
+    onTime !== undefined && onTimeBefore !== undefined ? Math.round((onTime - onTimeBefore) * 100) : 0
   const days = period.days
   return (
     <section className="flex flex-col overflow-hidden rounded-lg border">
@@ -116,17 +129,24 @@ export function Trend({ home }: { home: Home }) {
               label={<Trans>Satisfaction</Trans>}
               hint={<Trans>share of good ratings</Trans>}
               value={percent.format(happy)}
-              delta={
-                points !== 0 && (
-                  <span className={points > 0 ? "text-xs font-medium text-good" : "text-xs font-medium text-late"}>
-                    <Plural value={Math.abs(points)} one="# point" other="# points" />
-                  </span>
-                )
-              }
+              delta={<Points value={points} />}
               trend={present(activity.days.map(rate))}
               foot={
                 <Trans>
                   {number.format(activity.good)} good · {number.format(activity.bad)} bad
+                </Trans>
+              }
+            />
+          )}
+          {onTime !== undefined && (
+            <Measure
+              label={<Trans>Replies on time</Trans>}
+              hint={<Trans>share of targets met</Trans>}
+              value={percent.format(onTime)}
+              delta={<Points value={onTimePoints} />}
+              foot={
+                <Trans>
+                  {number.format(activity.sla_met)} met · {number.format(activity.sla_breached)} missed
                 </Trans>
               }
             />

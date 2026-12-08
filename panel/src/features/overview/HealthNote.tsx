@@ -18,6 +18,12 @@ export function HealthNote({ row, className }: { row: ProductRow; className?: st
       <span className="truncate">
         {health.reason === "status" ? (
           <Trans>The status page reports a problem</Trans>
+        ) : health.reason === "sla" ? (
+          <Plural
+            value={row.home.open_sla_breached}
+            one="# conversation is over the reply target"
+            other="# conversations are over the reply target"
+          />
         ) : health.reason === "waiting" ? (
           <Plural
             value={health.days}

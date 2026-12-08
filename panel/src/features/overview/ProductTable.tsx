@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Wait } from "@/components/Wait"
 import { byAttention, change, rate, type ProductRow } from "@/features/overview/data"
+import { OverTarget } from "@/features/overview/OverTarget"
 import { HealthNote } from "@/features/overview/HealthNote"
 import { formatSpan } from "@/lib/format"
 import { useMinute } from "@/lib/sla"
@@ -41,11 +42,18 @@ function Name({ row }: { row: ProductRow }) {
 
 function Waiting({ row }: { row: ProductRow }) {
   const { i18n } = useLingui()
-  if (row.home.waiting === 0) return <None />
+  const over = row.home.open_sla_breached
   return (
-    <span className="inline-flex items-center gap-2 tabular-nums">
-      {row.home.waiting_since && <Wait since={row.home.waiting_since} />}
-      <span className="font-medium">{new Intl.NumberFormat(i18n.locale).format(row.home.waiting)}</span>
+    <span className="inline-flex flex-col items-end gap-0.5 tabular-nums">
+      {row.home.waiting === 0 ? (
+        <None />
+      ) : (
+        <span className="inline-flex items-center gap-2">
+          {row.home.waiting_since && <Wait since={row.home.waiting_since} />}
+          <span className="font-medium">{new Intl.NumberFormat(i18n.locale).format(row.home.waiting)}</span>
+        </span>
+      )}
+      <OverTarget count={over} product={row.inbox.id} className="text-xs" />
     </span>
   )
 }

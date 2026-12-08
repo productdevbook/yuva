@@ -52,7 +52,11 @@ function since({ home }: ProductRow) {
   return home.waiting_since ? Date.parse(home.waiting_since) : Number.MAX_SAFE_INTEGER
 }
 
-export type Health = { tone: "late" | "warn" | "good"; reason: "status" | "waiting" | "rating" | "fine"; days: number }
+export type Health = {
+  tone: "late" | "warn" | "good"
+  reason: "status" | "sla" | "waiting" | "rating" | "fine"
+  days: number
+}
 
 const DAY = 86_400_000
 const RANK = { late: 0, warn: 1, good: 2 }
@@ -62,6 +66,7 @@ export function healthOf(row: ProductRow, now: number): Health {
   const happy = rate(row.home)
   if (row.status && row.status !== "operational" && row.status !== "maintenance")
     return { tone: "late", reason: "status", days }
+  if (row.home.open_sla_breached > 0) return { tone: "late", reason: "sla", days }
   if (days >= 2) return { tone: "late", reason: "waiting", days }
   if (happy !== undefined && happy < 0.8) return { tone: "warn", reason: "rating", days }
   if (days >= 1) return { tone: "warn", reason: "waiting", days }

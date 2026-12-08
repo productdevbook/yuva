@@ -2,6 +2,7 @@ import { Plural, Trans } from "@lingui/react/macro"
 import { ArrowRightIcon } from "lucide-react"
 
 import { LinkButton } from "@/components/LinkButton"
+import { OverTarget } from "@/features/overview/OverTarget"
 import type { Home } from "@/features/overview/data"
 import { useMinute } from "@/lib/sla"
 
@@ -26,7 +27,7 @@ function Sentence({ children, more }: { children: React.ReactNode; more: React.R
 }
 
 export function Headline({ home, fresh, children }: { home: Home; fresh: boolean; children?: React.ReactNode }) {
-  const { waiting, oldest_waiting: oldest } = home.inbox
+  const { waiting, oldest_waiting: oldest, sla_breached: over } = home.inbox
   if (fresh)
     return (
       <Sentence more={<Trans>Their messages then arrive in your inbox.</Trans>}>
@@ -35,9 +36,12 @@ export function Headline({ home, fresh, children }: { home: Home; fresh: boolean
     )
   if (!oldest)
     return (
-      <Sentence more={<Trans>Everyone has an answer.</Trans>}>
-        <Trans>Nobody is waiting.</Trans>
-      </Sentence>
+      <div className="flex min-w-0 flex-col items-start gap-3">
+        <Sentence more={<Trans>Everyone has an answer.</Trans>}>
+          <Trans>Nobody is waiting.</Trans>
+        </Sentence>
+        <OverTarget count={over} />
+      </div>
     )
   return (
     <div className="flex min-w-0 flex-col items-start gap-4">
@@ -48,6 +52,7 @@ export function Headline({ home, fresh, children }: { home: Home; fresh: boolean
           other="# people are waiting for your reply."
         />
       </Sentence>
+      <OverTarget count={over} />
       {children}
       <LinkButton size="lg" to={`/inbox/${oldest.id}`} className="max-sm:h-11 max-sm:w-full">
         <Trans>Start replying</Trans>
