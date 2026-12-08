@@ -1,8 +1,12 @@
 import { Trans } from "@lingui/react/macro"
 import { Trash2Icon } from "lucide-react"
+import { lazy, Suspense } from "react"
 
 import { Button } from "@/components/ui/button"
 import { SendWhen } from "@/features/compose/SendWhen"
+import type { DesignPick } from "@/features/conversation/design"
+
+const DesignCard = lazy(() => import("@/features/compose/DesignCard").then((m) => ({ default: m.DesignCard })))
 
 function Part({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -19,12 +23,20 @@ export function MailSide({
   saved,
   busy,
   onDiscard,
+  design,
+  onDesign,
+  conversationId,
+  body,
 }: {
   when: Date | null
   onWhen: (at: Date | null) => void
   saved: boolean
   busy: boolean
   onDiscard: () => void
+  design?: DesignPick
+  onDesign: (design: DesignPick | undefined) => void
+  conversationId?: string
+  body: string
 }) {
   return (
     <aside className="flex min-w-0 flex-col gap-5 max-lg:border-t max-lg:pt-6">
@@ -39,6 +51,18 @@ export function MailSide({
       <Part title={<Trans>Sending</Trans>}>
         <SendWhen at={when} onChange={onWhen} />
       </Part>
+      {design && (
+        <Part title={<Trans>Design</Trans>}>
+          <Suspense fallback={null}>
+            <DesignCard
+              pick={design}
+              conversationId={conversationId}
+              body={body}
+              onRemove={() => onDesign(undefined)}
+            />
+          </Suspense>
+        </Part>
+      )}
       <Part title={<Trans>Draft</Trans>}>
         <p className="text-muted-foreground">
           {saved ? (
