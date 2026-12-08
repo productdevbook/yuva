@@ -93,7 +93,7 @@ export function Thread({ discussion: d, posts }: Pick<DiscussionDetail, "discuss
   })
   return (
     <div className="flex flex-col gap-4">
-      <div ref={list} className="-mx-3 flex flex-col gap-1">
+      <div ref={list} className="flex flex-col gap-4">
         {all.map((p, i) => (
           <Post key={p.id} post={p} current={i === cursor} actions={actions} />
         ))}
@@ -103,7 +103,9 @@ export function Thread({ discussion: d, posts }: Pick<DiscussionDetail, "discuss
           <Trans>No replies yet.</Trans>
         </p>
       )}
-      <Composer d={d} to={to} onClear={() => setTo(null)} input={input} />
+      <div className="md:ms-11">
+        <Composer d={d} to={to} onClear={() => setTo(null)} input={input} />
+      </div>
       {moderation.dialog}
     </div>
   )

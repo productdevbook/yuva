@@ -1,6 +1,6 @@
 import { useDraggable } from "@dnd-kit/core"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronUpIcon, EllipsisIcon, HourglassIcon, MessageSquareTextIcon } from "lucide-react"
+import { ChevronUpIcon, CircleDotIcon, EllipsisIcon, HourglassIcon, MessageSquareTextIcon } from "lucide-react"
 import { Link } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
@@ -15,6 +15,7 @@ import {
 import { Item, ItemContent, ItemTitle } from "@/components/ui/item"
 import type { Discussion, IdeaStage } from "@/lib/api"
 import { IDEA_STAGES, useEnumText } from "@/lib/enums"
+import { formatShort } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
@@ -41,13 +42,14 @@ export function IdeaCard({
   inboxId?: string
   onMove: (to: IdeaStage) => void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useEnumText()
   const products = useProducts()
   const { setNodeRef, listeners, isDragging, transform } = useDraggable({ id: idea.id })
   const { title, votes } = idea
   const linked = idea.linked_count ?? 0
   const pending = idea.pending_posts ?? 0
+  const issue = idea.issues?.[0]
   const product = inboxId && (products?.length ?? 0) > 1 ? productOf(products, inboxId) : undefined
   return (
     <Item
@@ -57,9 +59,22 @@ export function IdeaCard({
       role="listitem"
       data-row-id={idea.id}
       style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
-      className={cn("relative flex-nowrap items-start bg-card", cursor && "bg-muted", isDragging && "z-10 shadow-lg")}
+      className={cn(
+        "relative flex-nowrap items-start gap-3 bg-card",
+        idea.stage === "shipped" && "border-good/40",
+        cursor && "bg-muted",
+        isDragging && "z-10 shadow-lg"
+      )}
       {...listeners}
     >
+      <span
+        title={t`${votes} votes`}
+        className="flex w-9 shrink-0 flex-col items-center rounded-md border py-1 text-sm leading-none font-medium tabular-nums"
+      >
+        <ChevronUpIcon aria-hidden className="size-3.5 text-muted-foreground" />
+        <span className="sr-only">{t`${votes} votes`}</span>
+        <span aria-hidden>{votes}</span>
+      </span>
       <ItemContent className="min-w-0">
         <ItemTitle className="line-clamp-3 wrap-anywhere">
           {/* The browser would follow the link when a drag ends on its own card. */}
@@ -75,16 +90,30 @@ export function IdeaCard({
             {title}
           </Link>
         </ItemTitle>
-        <span className="flex items-center gap-3 text-sm text-muted-foreground">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {product && <ProductMark inbox={product.inbox} size="sm" />}
-          <Count icon={<ChevronUpIcon />} label={t`${votes} votes`} n={votes} />
-          {linked > 0 && <Count icon={<MessageSquareTextIcon />} label={t`${linked} linked feedback`} n={linked} />}
+          {linked > 0 ? (
+            <Count icon={<MessageSquareTextIcon />} label={t`${linked} linked feedback`} n={linked} />
+          ) : (
+            <span>
+              <Trans>No linked feedback</Trans>
+            </span>
+          )}
+          {issue && (
+            <span title={issue.title} className="flex items-center gap-1 [&_svg]:size-3.5">
+              <CircleDotIcon aria-hidden />
+              {issue.key}
+            </span>
+          )}
           {pending > 0 && (
             <Count
               icon={<HourglassIcon className="text-warn" />}
               label={t`${pending} posts waiting for approval`}
               n={pending}
             />
+          )}
+          {idea.stage_changed_at && (
+            <time dateTime={idea.stage_changed_at}>{formatShort(idea.stage_changed_at, i18n.locale)}</time>
           )}
         </span>
       </ItemContent>
