@@ -1,5 +1,5 @@
 import { Plural, useLingui } from "@lingui/react/macro"
-import { ClockIcon } from "lucide-react"
+import { ClockIcon, ExternalLinkIcon } from "lucide-react"
 
 import { SlaBadge } from "@/components/SlaBadge"
 import { useContactPresence } from "@/features/contact/queries"
@@ -73,6 +73,20 @@ export function Facts({ waiting, count, compact }: { waiting?: string; count?: n
         </span>
       )}
       {!trashed && c.sla && <SlaBadge sla={c.sla} />}
+      {(c.issues ?? []).map((l) => (
+        <a
+          key={l.id}
+          href={l.url}
+          target="_blank"
+          rel="noreferrer"
+          title={`${l.key} ${l.title}`}
+          className={`${pill} max-w-72 border-border text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring`}
+        >
+          <ExternalLinkIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="truncate">{l.title}</span>
+          <span className="shrink-0 text-muted-foreground">· {l.state}</span>
+        </a>
+      ))}
       {!compact && (
         <span className="min-w-0">
           <span className="font-medium text-foreground">{name}</span>{" "}

@@ -185,7 +185,7 @@ function Loaded({
               onCancel={cancelSchedule}
             />
             {editable && (
-              <footer className="mt-6 flex flex-col gap-2 border-t pt-6">
+              <footer className="mt-6 flex flex-col gap-2 border-t pt-6 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:-mx-4 max-sm:mt-4 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:bg-background max-sm:px-4 max-sm:pt-3 max-sm:pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
                 <Collision colleagues={colleagues} />
                 <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
               </footer>

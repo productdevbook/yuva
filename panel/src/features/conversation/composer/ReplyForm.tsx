@@ -15,6 +15,7 @@ import type { ReplyHandle } from "@/features/conversation/composer/handle"
 import { ModeSwitch } from "@/features/conversation/composer/ModeSwitch"
 import { usePlaceholder } from "@/features/conversation/composer/placeholder"
 import { CC_ID, FROM_ID, RecipientLine } from "@/features/conversation/composer/RecipientLine"
+import { ReplySummary } from "@/features/conversation/composer/ReplySummary"
 import { EditButtons } from "@/features/conversation/composer/EditButtons"
 import { SendButtons } from "@/features/conversation/composer/SendButtons"
 import { SignatureRow } from "@/features/conversation/composer/SignatureRow"
@@ -322,6 +323,7 @@ export function ReplyForm({
             </InputGroup>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {emailTo && addressed && !editing && <ReplySummary reply={reply} emailTo={emailTo} />}
             {editing ? (
               <EditButtons reply={reply} />
             ) : note ? (
