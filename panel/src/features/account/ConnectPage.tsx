@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { CheckIcon, CircleAlertIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router"
 
@@ -10,7 +11,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { connectionOrigin, forget, remember, remembered } from "@/features/account/connections"
 import { PersonGate } from "@/features/account/PersonGate"
 import { accountKeys, useReaderAccount } from "@/features/account/queries"
-import { AuthLayout } from "@/features/auth/AuthLayout"
+import { AuthLayout, Pair, StateIcon } from "@/features/auth/AuthLayout"
 import { SignInPage } from "@/features/auth/SignInPage"
 import { TextField } from "@/features/settings/inputs"
 import { api, ApiError, unwrap, type ReaderAccount, type ReaderToken } from "@/lib/api"
@@ -18,6 +19,14 @@ import { useErrorText } from "@/lib/errors"
 import { useSignOut } from "@/lib/session"
 
 type Target = { channel: string; origin: string; host: string }
+
+function SiteMark({ host }: { host: string }) {
+  return (
+    <span className="grid size-10 place-items-center rounded-lg bg-chart-1/10 text-lg font-medium text-chart-1">
+      {[...host.replace(/^(www|docs)\./, "")][0]?.toLocaleUpperCase()}
+    </span>
+  )
+}
 
 function Consent({ account, channel, origin, host }: Target & { account: ReaderAccount }) {
   const qc = useQueryClient()
@@ -49,6 +58,11 @@ function Consent({ account, channel, origin, host }: Target & { account: ReaderA
   if (err instanceof ApiError && (err.status === 403 || err.status === 404))
     return (
       <AuthLayout
+        icon={
+          <StateIcon tone="late">
+            <CircleAlertIcon />
+          </StateIcon>
+        }
         title={<Trans>This site cannot connect</Trans>}
         description={
           err.code === "discussions_off" ? (
@@ -62,21 +76,41 @@ function Consent({ account, channel, origin, host }: Target & { account: ReaderA
           )
         }
       >
-        {null}
+        <Button variant="outline" onClick={() => window.close()}>
+          <Trans>Close the window</Trans>
+        </Button>
+        {err.code === "discussions_off" && (
+          <p className="text-xs text-muted-foreground">
+            <Trans>When discussions open again, you can connect with the same button.</Trans>
+          </p>
+        )}
       </AuthLayout>
     )
   if (connect.isSuccess)
     return (
       <AuthLayout
+        icon={
+          <StateIcon tone="good">
+            <CheckIcon />
+          </StateIcon>
+        }
         title={<Trans>Connected</Trans>}
         description={<Trans>You can close this window and go back to {host}.</Trans>}
-      >
-        {null}
-      </AuthLayout>
+      />
     )
-  if (auto && window.opener && !err) return null
+  if (auto && window.opener && !err)
+    return (
+      <AuthLayout
+        icon={<Spinner className="size-6 text-primary" />}
+        title={<Trans>Connecting to {host}…</Trans>}
+        description={
+          <Trans>You connected to this site from this browser before; the window closes by itself in a moment.</Trans>
+        }
+      />
+    )
   return (
     <AuthLayout
+      icon={<Pair from={<SiteMark host={host} />} />}
       title={<Trans>Connect to {host}</Trans>}
       description={
         <Trans>
@@ -86,7 +120,7 @@ function Consent({ account, channel, origin, host }: Target & { account: ReaderA
       }
       footer={
         <>
-          <span className="text-sm break-all text-muted-foreground">{email}</span>
+          <span className="break-all text-muted-foreground">{email}</span>
           <Button variant="ghost" onClick={() => void signOut()}>
             <Trans>Use another address</Trans>
           </Button>
@@ -94,7 +128,7 @@ function Consent({ account, channel, origin, host }: Target & { account: ReaderA
       }
     >
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault()
           run()
@@ -147,9 +181,7 @@ export function ConnectPage() {
       <AuthLayout
         title={<Trans>This link is incomplete</Trans>}
         description={<Trans>Open it from the sign-in button of a documentation page.</Trans>}
-      >
-        {null}
-      </AuthLayout>
+      />
     )
   return (
     <PersonGate
