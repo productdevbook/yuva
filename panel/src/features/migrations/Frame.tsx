@@ -3,6 +3,7 @@ import { CheckIcon } from "lucide-react"
 import { Fragment, useEffect, useRef } from "react"
 import { Link } from "react-router"
 
+import { PageBar } from "@/components/PageBar"
 import { FrameSide } from "@/features/migrations/FrameSide"
 import { StateBadge } from "@/features/migrations/parts"
 import { isFile, reachable, STEPS, type StepKey } from "@/features/migrations/steps"
@@ -149,57 +150,51 @@ export function Frame({
     if (!active || active === document.body) heading.current?.focus({ preventScroll: true })
   }, [step])
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b px-4 py-2 text-sm">
-        <nav aria-label={t`Breadcrumb`} className="flex min-w-0 items-center gap-2 text-muted-foreground">
-          <Link to="/settings" className="hover:underline max-sm:hidden">
-            <Trans>Settings</Trans>
-          </Link>
-          <span aria-hidden className="max-sm:hidden">
-            /
-          </span>
-          <Link to="/settings/migrations" className="hover:underline">
-            <Trans>Imports</Trans>
-          </Link>
-          <span aria-hidden>/</span>
-        </nav>
-        <h1 className="min-w-0 truncate font-medium">{m?.source_address ?? t`New import`}</h1>
-        {m && <StateBadge m={m} />}
-      </div>
-      <Stepper step={step} m={m} />
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_296px] lg:p-6">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Around step={step} m={m} />
-          <section className="overflow-hidden rounded-xl border bg-card">
-            <header className="flex items-center gap-2 border-b bg-band px-4 py-2.5 text-sm sm:px-5">
-              <span className="grid size-5 place-items-center rounded-full bg-primary text-[11px] text-primary-foreground tabular-nums">
-                {n}
-              </span>
-              <span className="font-medium">{name[step]}</span>
-            </header>
-            <div className="flex flex-col gap-5 p-4 sm:p-5">
-              <header className="flex flex-col gap-1">
-                <h2 ref={heading} tabIndex={-1} className="text-lg font-medium outline-none">
-                  {title}
-                </h2>
-                {text && <p className="text-sm text-muted-foreground">{text}</p>}
+    <>
+      <PageBar
+        trail={[
+          { label: <Trans>Settings</Trans>, to: "/settings" },
+          { label: <Trans>Imports</Trans>, to: "/settings/migrations" },
+        ]}
+        name={m?.source_address ?? t`New import`}
+        badges={m && <StateBadge m={m} />}
+      />
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <Stepper step={step} m={m} />
+        <div className="mx-auto grid w-full max-w-6xl items-start gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_296px] lg:p-6">
+          <div className="flex min-w-0 flex-col gap-4">
+            <Around step={step} m={m} />
+            <section className="overflow-hidden rounded-xl border bg-card">
+              <header className="flex items-center gap-2 border-b bg-band px-4 py-2.5 text-sm sm:px-5">
+                <span className="grid size-5 place-items-center rounded-full bg-primary text-[11px] text-primary-foreground tabular-nums">
+                  {n}
+                </span>
+                <span className="font-medium">{name[step]}</span>
               </header>
-              {children}
-            </div>
-          </section>
-          <Around step={step} m={m} after />
+              <div className="flex flex-col gap-5 p-4 sm:p-5">
+                <header className="flex flex-col gap-1">
+                  <h2 ref={heading} tabIndex={-1} className="text-lg font-medium outline-none">
+                    {title}
+                  </h2>
+                  {text && <p className="text-sm text-muted-foreground">{text}</p>}
+                </header>
+                {children}
+              </div>
+            </section>
+            <Around step={step} m={m} after />
+            {m && (
+              <p className="text-sm text-muted-foreground">
+                <Trans>You can close this page; the import goes on from where it is in the Imports list.</Trans>
+              </p>
+            )}
+          </div>
           {m && (
-            <p className="text-sm text-muted-foreground">
-              <Trans>You can close this page; the import goes on from where it is in the Imports list.</Trans>
-            </p>
+            <aside className="flex min-w-0 flex-col gap-5 text-sm max-lg:border-t max-lg:pt-6">
+              <FrameSide m={m} />
+            </aside>
           )}
         </div>
-        {m && (
-          <aside className="flex min-w-0 flex-col gap-5 text-sm max-lg:border-t max-lg:pt-6">
-            <FrameSide m={m} />
-          </aside>
-        )}
       </div>
-    </div>
+    </>
   )
 }

@@ -26,7 +26,7 @@ export function NewItems({
       <DropdownMenuGroup>
         {product && (
           <DropdownMenuLabel className="flex items-center gap-2">
-            <ProductMark inbox={product} size="sm" className="size-4 text-[9px]" />
+            <ProductMark inbox={product} size="xs" />
             <span className="truncate">
               <Trans>For {product.name}</Trans>
             </span>

@@ -94,7 +94,14 @@ export function SendersPage() {
     <Page
       title={t`Campaigns`}
       heading={t`Senders`}
-      note={rows && `· ${n}`}
+      count={rows ? n : undefined}
+      sub={
+        <Trans>
+          Each product's broadcasts go from its own address with its own legal details. The law asks every marketing
+          mail to say who sends it and how to reach them; Yuva puts this in the footer of every broadcast and sends none
+          without it.
+        </Trans>
+      }
       tabs={<CampaignNav />}
       actions={
         <LinkButton variant="outline" to={at(DELIVERABILITY)}>
@@ -103,13 +110,6 @@ export function SendersPage() {
         </LinkButton>
       }
     >
-      <p className="-mt-2 text-sm text-muted-foreground lg:-mt-4">
-        <Trans>
-          Each product's broadcasts go from its own address with its own legal details. The law asks every marketing
-          mail to say who sends it and how to reach them; Yuva puts this in the footer of every broadcast and sends none
-          without it.
-        </Trans>
-      </p>
       {broken?.channel && (
         <Box
           tone="late"

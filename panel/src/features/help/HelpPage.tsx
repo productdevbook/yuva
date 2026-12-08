@@ -103,7 +103,7 @@ function Center({ center }: { center: HelpCenter }) {
       title={t`Public pages`}
       heading={center.name}
       tabs={<PublicNav />}
-      meta={
+      sub={
         <PageMeta
           published={center.published}
           url={center.url}

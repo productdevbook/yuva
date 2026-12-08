@@ -75,7 +75,7 @@ function First({ home, products }: Props) {
                     {product && products.length > 1 && (
                       <>
                         ·
-                        <ProductMark inbox={product} size="sm" className="size-4 text-[9px]" />
+                        <ProductMark inbox={product} size="xs" />
                         <span className="truncate">{product.name}</span>
                       </>
                     )}

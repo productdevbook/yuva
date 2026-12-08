@@ -195,7 +195,7 @@ export function NotificationsPage() {
                       key: `p:${p.id}`,
                       to: address.at({ show: "all", product: p.id }),
                       label: p.inbox.name,
-                      icon: <ProductMark inbox={p.inbox} size="sm" className="size-4 text-[10px]" />,
+                      icon: <ProductMark inbox={p.inbox} size="xs" />,
                       count: count(unreadItems.filter((i) => productOfItem(i) === p.id)),
                     })),
                   },

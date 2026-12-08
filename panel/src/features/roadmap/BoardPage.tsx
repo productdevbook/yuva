@@ -47,7 +47,7 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
       title={t`Public pages`}
       heading={one ? one.name : t`Roadmap`}
       tabs={<PublicNav />}
-      meta={
+      sub={
         one && (
           <PageMeta published={one.public} url={one.url} more={<Plural value={ideas} one="# idea" other="# ideas" />} />
         )

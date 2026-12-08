@@ -13,6 +13,7 @@ import {
   ZapIcon,
   GlobeIcon,
   InboxIcon,
+  LayoutGridIcon,
   LayoutDashboardIcon,
   MegaphoneIcon,
   SettingsIcon,
@@ -69,6 +70,7 @@ export function usePlaces(): Place[] {
       label: t`Public pages`,
       icon: GlobeIcon,
       pages: [
+        { to: "/public", label: t`Summary`, icon: LayoutGridIcon },
         { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
         { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
         { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },

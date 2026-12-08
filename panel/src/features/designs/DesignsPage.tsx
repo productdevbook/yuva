@@ -68,7 +68,13 @@ function DesignList() {
   return (
     <Page
       title={t`Campaigns`}
-      note={designs.data && !archived && !query ? `· ${rows.length}` : undefined}
+      count={designs.data && !archived && !query ? rows.length : undefined}
+      sub={
+        <Trans>
+          A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes
+          with the version it was scheduled with; changing the design later does not change it.
+        </Trans>
+      }
       tabs={<CampaignNav />}
       scroller={scroller}
       actions={
@@ -78,12 +84,6 @@ function DesignList() {
         </LinkButton>
       }
     >
-      <p className="-mt-2 text-sm text-muted-foreground lg:-mt-4">
-        <Trans>
-          A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes
-          with the version it was scheduled with; changing the design later does not change it.
-        </Trans>
-      </p>
       <SearchField
         input={input}
         label={t`Search designs`}

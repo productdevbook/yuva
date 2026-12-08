@@ -33,7 +33,7 @@ export function CommandPreview({ c }: { c: ConversationListItem }) {
           {c.subject || last?.text || contact}
         </h3>
         <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          {product && <ProductMark inbox={product} size="sm" className="size-4 text-[9px]" />}
+          {product && <ProductMark inbox={product} size="xs" />}
           <span className="truncate">
             {[product?.name, contact, c.channel_kind && source[c.channel_kind]].filter(Boolean).join(" · ")}
           </span>

@@ -43,7 +43,7 @@ export function RowProduct({ inboxId }: { inboxId: string }) {
     <>
       <Dot />
       <span className="flex min-w-0 shrink-0 items-center gap-1.5">
-        <ProductMark inbox={inbox} size="sm" className="size-4 text-[10px]" />
+        <ProductMark inbox={inbox} size="xs" />
         <span className="truncate">{inbox.name}</span>
       </span>
     </>

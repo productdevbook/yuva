@@ -3,6 +3,7 @@ import { productColor } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 const SIZES = {
+  xs: "size-4 rounded-sm text-[10px]",
   sm: "size-5 rounded-sm text-[11px]",
   md: "size-8 rounded-lg text-sm",
   lg: "size-12 rounded-xl text-xl",

@@ -73,7 +73,7 @@ function Place({ item, about }: { item: FeedItem; about?: string }) {
   if (!parts) return null
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-      {product && <ProductMark inbox={product.inbox} size="sm" className="size-4 text-[10px]" />}
+      {product && <ProductMark inbox={product.inbox} size="xs" />}
       <span className="truncate" dir="auto">
         {parts}
       </span>

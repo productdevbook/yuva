@@ -132,7 +132,7 @@ export function DocsPage() {
       title={t`Public pages`}
       heading={t`Docs`}
       tabs={<PublicNav />}
-      meta={
+      sub={
         !nothing && (
           <span>
             <Trans>Readers’ votes, feedback and discussions on your documentation pages</Trans>

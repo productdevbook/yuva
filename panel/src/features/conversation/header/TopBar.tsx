@@ -88,7 +88,7 @@ export function TopBar({
   )
   const n = new Intl.NumberFormat(i18n.locale)
   return (
-    <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+    <div className="sticky top-(--header-h) z-10 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
       <div className="flex min-h-12 items-center gap-2 px-2 py-1.5 md:px-4 lg:px-6">
         {back && (
           <LinkButton
@@ -106,7 +106,7 @@ export function TopBar({
             {title}
           </span>
           <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-            {inbox && <ProductMark inbox={inbox} size="sm" className="size-4 text-[10px]" />}
+            {inbox && <ProductMark inbox={inbox} size="xs" />}
             <span className="truncate">{[name, source && sourceText[source]].filter(Boolean).join(" · ")}</span>
           </span>
         </div>

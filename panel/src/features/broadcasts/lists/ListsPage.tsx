@@ -141,7 +141,8 @@ export function ListsPage() {
   return (
     <Page
       title={t`Campaigns`}
-      note={total > 0 && <Trans>· {subscribers} subscribers</Trans>}
+      count={lists.data && !archived && !needle ? items.length : undefined}
+      sub={total > 0 && <Trans>{subscribers} subscribers in all lists</Trans>}
       tabs={<CampaignNav />}
       scroller={scroller}
       actions={

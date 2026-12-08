@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { LayoutGridIcon } from "lucide-react"
 import { useLocation } from "react-router"
 
 import { pageAt, scoped, usePlaces } from "@/app/places"
@@ -37,17 +36,14 @@ export function PublicNav() {
   const count = (kind: PublicKind) =>
     items.filter((i) => i.kind === kind).reduce((n, i) => n + Math.max(0, waitingCount(i)), 0)
   const hidden = items.filter((i) => !isPublished(i))
-  const current = pathname === SUMMARY ? SUMMARY : (pageAt(pages, pathname)?.to ?? null)
-  const main: SideNavItem[] = [
-    { key: SUMMARY, to: scoped(SUMMARY, product), label: t`Summary`, icon: <LayoutGridIcon /> },
-    ...pages.map((p) => ({
-      key: p.to,
-      to: scoped(p.to, product),
-      label: p.label,
-      icon: p.icon && <p.icon />,
-      count: kindOf[p.to] ? count(kindOf[p.to]) : undefined,
-    })),
-  ]
+  const current = pageAt(pages, pathname)?.to ?? null
+  const main: SideNavItem[] = pages.map((p) => ({
+    key: p.to,
+    to: scoped(p.to, product),
+    label: p.label,
+    icon: p.icon && <p.icon />,
+    count: kindOf[p.to] ? count(kindOf[p.to]) : undefined,
+  }))
   return (
     <SideNav
       label={t`Public pages`}

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, ChevronLeftIcon, GitMergeIcon } from "lucide-react"
+import { CheckIcon, GitMergeIcon } from "lucide-react"
 import { useNavigate, useParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -64,12 +64,18 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
   })
   return (
     <Page
-      back={
-        <LinkButton variant="ghost" size="sm" to={`/contacts/${keep.id}`} className="-ms-2 self-start">
-          <ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
-          {kept}
-        </LinkButton>
-      }
+      crumbs={{
+        trail: [
+          { label: <Trans>People</Trans>, to: "/contacts" },
+          { label: kept, to: `/contacts/${keep.id}` },
+        ],
+        name: <Trans>Merge</Trans>,
+        badges: (
+          <span className="rounded-full bg-destructive/10 px-2 text-xs leading-5 font-medium text-destructive">
+            <Trans>Cannot be undone</Trans>
+          </span>
+        ),
+      }}
       title={
         <span className="flex items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -79,16 +85,11 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
         </span>
       }
       meta={
-        <>
-          <span className="rounded-full bg-destructive/10 px-2 text-xs leading-5 font-medium text-destructive">
-            <Trans>Cannot be undone</Trans>
+        keep.name && keep.name === gone.name ? (
+          <span>
+            <Trans>Two entries for {kept} · the same name</Trans>
           </span>
-          {keep.name && keep.name === gone.name && (
-            <span>
-              <Trans>Two entries for {kept} · the same name</Trans>
-            </span>
-          )}
-        </>
+        ) : undefined
       }
       actions={
         <>
