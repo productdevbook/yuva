@@ -1,10 +1,19 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { MessageSquareTextIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
-import type { Removal } from "@/components/RemoveButton"
-import { SelectList } from "@/components/SelectList"
+import { AttentionCard, ConfirmButton, EditorRow, RowButton } from "@/components/SettingsBlocks"
+import {
+  CardFoot,
+  CardPreview,
+  CardRow,
+  CardSearch,
+  CardStack,
+  SaveCard,
+  SettingsCard,
+} from "@/components/SettingsCard"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { LinkForm } from "@/features/linking/LinkForm"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
@@ -13,14 +22,13 @@ import { useAuthorityCheck, useAutomationRules } from "@/features/settings/rules
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SHORTCUT, slugify } from "@/features/settings/slugify"
 import { api, unwrap, type CannedReply } from "@/lib/api"
+import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { useCannedReplies } from "@/lib/workspace"
 
-function ReplyDialog({ reply, remove, onClose }: { reply?: CannedReply; remove?: Removal; onClose: () => void }) {
-  const { t } = useLingui()
+function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
   const { workspaceId: ws } = useSession()
-  const others = useCannedReplies().data ?? []
   const [title, setTitle] = useState(reply?.title ?? "")
   const [typed, setTyped] = useState(reply?.shortcut)
   const [body, setBody] = useState(reply?.body ?? "")
@@ -28,7 +36,7 @@ function ReplyDialog({ reply, remove, onClose }: { reply?: CannedReply; remove?:
   const valid = SHORTCUT.test(shortcut)
   const taken = others.some((r) => r.shortcut === shortcut && r.id !== reply?.id)
   const save = useChange((): Promise<unknown> => {
-    const values = { title, shortcut, body }
+    const values = { title: title.trim(), shortcut, body }
     return reply
       ? unwrap(
           api.PATCH("/v1/canned-replies/{cannedReplyId}", {
@@ -38,112 +46,245 @@ function ReplyDialog({ reply, remove, onClose }: { reply?: CannedReply; remove?:
         )
       : unwrap(api.POST("/v1/canned-replies", { body: values }))
   }, keys.cannedReplies(ws))
-  return (
-    <LinkForm
-      title={reply ? <Trans>Edit saved reply</Trans> : <Trans>New saved reply</Trans>}
-      submit={<Trans>Save</Trans>}
-      busy={save.isPending}
-      ready={!!title.trim() && !!body.trim() && valid && !taken}
-      remove={remove && reply && { ...remove, id: reply.id }}
-      error={save.error}
-      onSubmit={() => save.mutate(undefined, { onSuccess: onClose })}
-      onClose={onClose}
+  const changed = !reply || title.trim() !== reply.title || shortcut !== reply.shortcut || body !== reply.body
+  const fields = (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField
+          id={`${reply?.id ?? "new"}-title`}
+          label={<Trans>Title</Trans>}
+          autoFocus
+          maxLength={200}
+          value={title}
+          onChange={setTitle}
+        />
+        <TextField
+          id={`${reply?.id ?? "new"}-shortcut`}
+          label={<Trans>Shortcut</Trans>}
+          prefix="/"
+          maxLength={64}
+          value={shortcut}
+          onChange={setTyped}
+          hint={<Trans>Lowercase letters, digits and dashes.</Trans>}
+          error={
+            taken ? (
+              <Trans>Another saved reply already uses this shortcut.</Trans>
+            ) : (
+              shortcut && !valid && <Trans>Use lowercase letters, digits and single dashes.</Trans>
+            )
+          }
+        />
+      </div>
+      <AreaField
+        id={`${reply?.id ?? "new"}-body`}
+        label={<Trans>Text</Trans>}
+        rows={5}
+        value={body}
+        onChange={setBody}
+      />
+    </>
+  )
+  const preview = body.trim() && (
+    <CardPreview
+      icon={<MessageSquareTextIcon />}
+      label={<Trans>What lands in the composer when an agent types /{shortcut}</Trans>}
     >
-      <TextField
-        id="reply-title"
-        label={<Trans>Title</Trans>}
-        autoFocus
-        maxLength={200}
-        value={title}
-        placeholder={t`Thanks for writing`}
-        onChange={setTitle}
-      />
-      <TextField
-        id="reply-shortcut"
-        label={<Trans>Shortcut</Trans>}
-        prefix="/"
-        maxLength={64}
-        value={shortcut}
-        onChange={setTyped}
-        hint={<Trans>Lowercase letters, digits and dashes.</Trans>}
-        error={
-          taken ? (
-            <Trans>Another canned reply already uses this shortcut.</Trans>
-          ) : (
-            shortcut && !valid && <Trans>Use lowercase letters, digits and single dashes.</Trans>
-          )
-        }
-      />
-      <AreaField id="reply-body" label={<Trans>Text</Trans>} rows={6} value={body} onChange={setBody} />
-    </LinkForm>
+      <div className="rounded-lg border bg-card p-3 text-sm whitespace-pre-wrap" dir="auto">
+        {body}
+      </div>
+    </CardPreview>
+  )
+  return { save, changed, ready: changed && !!title.trim() && !!body.trim() && valid && !taken, fields, preview }
+}
+
+function NewReply({ others, onClose }: { others: CannedReply[]; onClose: () => void }) {
+  const f = useReplyForm(undefined, others)
+  return (
+    <SaveCard
+      title={<Trans>New saved reply</Trans>}
+      changed
+      ready={f.ready}
+      saving={f.save.isPending}
+      error={f.save.error}
+      submit={<Trans>Add reply</Trans>}
+      onCancel={onClose}
+      onSave={() => f.save.mutate(undefined, { onSuccess: onClose })}
+      preview={f.preview}
+    >
+      {f.fields}
+    </SaveCard>
+  )
+}
+
+function EditReply({ reply, others, onClose }: { reply: CannedReply; others: CannedReply[]; onClose: () => void }) {
+  const { t, i18n } = useLingui()
+  const { workspaceId: ws } = useSession()
+  const authorText = useAuthorText()
+  const f = useReplyForm(reply, others)
+  const remove = useChange(
+    () => unwrap(api.DELETE("/v1/canned-replies/{cannedReplyId}", { params: { path: { cannedReplyId: reply.id } } })),
+    keys.cannedReplies(ws)
+  )
+  const who = authorText(reply.saved_by)
+  const when = formatDate(reply.updated_at, i18n.locale)
+  return (
+    <EditorRow
+      label={
+        <>
+          <span className="font-medium">{reply.title}</span>
+          <span className="text-xs text-muted-foreground">
+            <Trans>
+              Text last saved by {who}, {when}
+            </Trans>
+          </span>
+        </>
+      }
+      changed={f.changed}
+      ready={f.ready}
+      saving={f.save.isPending}
+      error={f.save.error}
+      onCancel={onClose}
+      onSave={() => f.save.mutate(undefined, { onSuccess: onClose })}
+      preview={f.preview}
+      remove={
+        <ConfirmButton
+          variant="ghost"
+          title={t`Delete the saved reply ${reply.title}?`}
+          description={<Trans>Nobody can insert it any more.</Trans>}
+          confirm={<Trans>Delete</Trans>}
+          run={() => remove.mutateAsync()}
+        >
+          <Trans>Delete…</Trans>
+        </ConfirmButton>
+      }
+    >
+      {f.fields}
+    </EditorRow>
   )
 }
 
 export function SavedRepliesPage() {
-  const { t } = useLingui()
-  const { workspaceId: ws, canManage } = useSession()
+  const { t, i18n } = useLingui()
+  const { canManage } = useSession()
   const replies = useCannedReplies()
-  const authorText = useAuthorText()
   const authority = useAuthorityCheck()
   const rules = useAutomationRules(undefined, canManage).data ?? []
-  const [editing, setEditing] = useState<CannedReply | "new" | null>(null)
-  const remove = useChange(
-    (cannedReplyId: string) =>
-      unwrap(api.DELETE("/v1/canned-replies/{cannedReplyId}", { params: { path: { cannedReplyId } } })),
-    keys.cannedReplies(ws)
-  )
-  const removal: Removal | undefined = canManage
-    ? { description: <Trans>Nobody can insert them any more.</Trans>, run: remove.mutateAsync }
-    : undefined
-  const held = (r: CannedReply) =>
-    !authority.botsMaySend &&
-    !authority.isManager(r.saved_by) &&
-    rules.some((x) => x.actions.some((a) => a.type === "send_reply" && a.canned_reply_id === r.id))
+  const [open, setOpen] = useState<string | null>(null)
+  const [query, setQuery] = useState("")
+  const senderOf = (r: CannedReply) =>
+    !authority.botsMaySend && !authority.isManager(r.saved_by)
+      ? rules.find((x) => x.actions.some((a) => a.type === "send_reply" && a.canned_reply_id === r.id))
+      : undefined
   const add = canManage && (
-    <Button onClick={() => setEditing("new")}>
+    <Button onClick={() => setOpen("new")}>
+      <PlusIcon data-icon="inline-start" />
       <Trans>New saved reply</Trans>
     </Button>
   )
+  const total = replies.data?.length
   return (
-    <SettingsPage part="canned-replies" list actions={!!replies.data?.length && add}>
-      <Loaded
-        query={replies}
-        empty={<Trans>Save the answers you write often, then insert them in the composer with a shortcut.</Trans>}
-        action={add}
-      >
-        {(rows) => (
-          <SelectList
-            label={t`Saved replies`}
-            onOpen={canManage ? (id) => setEditing(rows.find((r) => r.id === id) ?? null) : undefined}
-            rows={rows.map((r) => {
-              const who = authorText(r.saved_by)
-              return {
-                id: r.id,
-                name: r.title,
-                text: held(r) ? (
-                  <span className="whitespace-normal text-warn">
+    <SettingsPage
+      part="canned-replies"
+      badges={
+        total !== undefined && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(total)}</Badge>
+      }
+      meta={
+        <Trans>Save the answers you write often; agents insert them in the composer with / and the shortcut.</Trans>
+      }
+      actions={add}
+    >
+      <Loaded query={replies}>
+        {(rows) => {
+          const q = query.trim().toLowerCase()
+          const shown = rows.filter((r) => !q || `${r.title} ${r.body} ${r.shortcut}`.toLowerCase().includes(q))
+          const held = rows.find((r) => senderOf(r))
+          const rule = held && senderOf(held)
+          return (
+            <CardStack>
+              {held && rule && (
+                <AttentionCard
+                  title={<Trans>The reply “{held.title}” is not reaching customers</Trans>}
+                  text={
                     <Trans>
-                      An automation rule sends this reply, but it will not go out until an owner or admin saves the
-                      text, or bots may send is turned on.
+                      A rule sends it, but an API key or an agent saved its text last; it is held until an owner or
+                      admin saves it.
                     </Trans>
-                  </span>
+                  }
+                  note={
+                    <Trans>
+                      Sending rule: <span className="font-medium text-primary">{rule.name}</span>
+                    </Trans>
+                  }
+                  action={
+                    canManage && (
+                      <Button variant="outline" size="sm" className="max-sm:h-10" onClick={() => setOpen(held.id)}>
+                        <Trans>Review the text</Trans>
+                      </Button>
+                    )
+                  }
+                />
+              )}
+              {open === "new" && <NewReply others={rows} onClose={() => setOpen(null)} />}
+              <SettingsCard>
+                {rows.length > 0 ? (
+                  <CardSearch
+                    label={t`Search title, text or shortcut`}
+                    value={query}
+                    onChange={setQuery}
+                    count={<Plural value={rows.length} one="# reply" other="# replies" />}
+                  />
                 ) : (
-                  <span title={t`Text last saved by ${who}`}>{r.body}</span>
-                ),
-                end: <code className="shrink-0 text-muted-foreground">/{r.shortcut}</code>,
-              }
-            })}
-            remove={removal}
-          />
-        )}
+                  <div className="px-4 py-6 text-center text-[13px] text-muted-foreground">
+                    <Trans>Save the answers you write often, then insert them in the composer with a shortcut.</Trans>
+                  </div>
+                )}
+                {shown.map((r) =>
+                  open === r.id ? (
+                    <EditReply key={r.id} reply={r} others={rows} onClose={() => setOpen(null)} />
+                  ) : (
+                    <CardRow key={r.id}>
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate font-medium" dir="auto">
+                          {r.title}
+                        </span>
+                        {senderOf(r) ? (
+                          <span className="flex items-center gap-1 text-[13px] text-warn">
+                            <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
+                            <Trans>Held until an owner or admin saves it</Trans>
+                          </span>
+                        ) : (
+                          <span className="truncate text-[13px] text-muted-foreground" dir="auto">
+                            {r.body}
+                          </span>
+                        )}
+                      </div>
+                      <code className="hidden shrink-0 text-xs text-muted-foreground sm:block">/{r.shortcut}</code>
+                      {canManage && (
+                        <RowButton aria-label={t`Edit ${r.title}`} onClick={() => setOpen(r.id)}>
+                          <Trans>Edit</Trans>
+                        </RowButton>
+                      )}
+                    </CardRow>
+                  )
+                )}
+                {rows.length > 0 && shown.length === 0 && (
+                  <CardRow className="justify-center text-muted-foreground">
+                    <Trans>No saved reply matches this search.</Trans>
+                  </CardRow>
+                )}
+                <CardFoot
+                  note={
+                    <Trans>
+                      Everyone uses them; owners and admins add, edit and delete them. A deleted reply cannot be
+                      inserted any more.
+                    </Trans>
+                  }
+                />
+              </SettingsCard>
+            </CardStack>
+          )
+        }}
       </Loaded>
-      {editing && (
-        <ReplyDialog
-          reply={editing === "new" ? undefined : editing}
-          remove={removal}
-          onClose={() => setEditing(null)}
-        />
-      )}
     </SettingsPage>
   )
 }

@@ -1,15 +1,14 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Trans } from "@lingui/react/macro"
+import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import type { Removal } from "@/components/RemoveButton"
-import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SelectList } from "@/components/SelectList"
-import { SettingsPart } from "@/components/SettingsPart"
+import { RowButton } from "@/components/SettingsBlocks"
+import { CardBody, CardFoot, CardHead, CardHeading, CardRow, CardStack, SettingsCard } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { byPosition, useFieldTypeText } from "@/features/fields/value"
-import { FieldDialog } from "@/features/settings/inbox/FieldDialog"
+import { FieldEditor } from "@/features/settings/inbox/FieldEditor"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
@@ -21,18 +20,13 @@ import { useCustomFields } from "@/lib/workspace"
 
 const LIMIT = 50
 const STEP = 10
+const COLUMNS = "grid min-w-0 flex-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_10rem]"
 
 function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomField[] }) {
-  const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const types = useFieldTypeText()
   const moves = useMoveActions()
-  const [editing, setEditing] = useState<CustomField | "new" | null>(null)
-  const remove = useChange(
-    (customFieldId: string) =>
-      unwrap(api.DELETE("/v1/custom-fields/{customFieldId}", { params: { path: { customFieldId } } })),
-    keys.customFields(ws)
-  )
+  const [open, setOpen] = useState<string | null>(null)
   const move = useChange(
     (ids: string[]) =>
       Promise.all(
@@ -48,93 +42,133 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
     keys.customFields(ws)
   )
   const conversation = object === "conversation"
-  const text = conversation ? (
-    <Trans>Agents fill these in beside the thread, such as an order number.</Trans>
-  ) : (
-    <Trans>Values every contact can carry, such as a plan or a company size.</Trans>
-  )
-  const removal: Removal = {
-    description: conversation ? (
-      <Trans>Their values are cleared from every conversation, in the background. This cannot be undone.</Trans>
-    ) : (
-      <Trans>Contacts keep the values they hold; they show as plain attributes instead of a typed field.</Trans>
-    ),
-    run: remove.mutateAsync,
-  }
-  const add = fields.length < LIMIT && (
-    <Button variant="outline" className="self-start" onClick={() => setEditing("new")}>
-      <Trans>New field</Trans>
-    </Button>
-  )
+  const position = Math.min(10000, Math.max(-STEP, ...fields.map((f) => f.position)) + STEP)
   return (
-    <SettingsPart
-      title={conversation ? <Trans>Conversation fields</Trans> : <Trans>Contact fields</Trans>}
-      text={fields.length > 0 && text}
-    >
-      {fields.length === 0 ? (
-        <EmptyPage title={text} action={add} />
-      ) : (
-        <>
-          <SelectList
-            label={conversation ? t`Conversation fields` : t`Contact fields`}
-            keys={conversation}
-            onOpen={(id) => setEditing(fields.find((f) => f.id === id) ?? null)}
-            rows={fields.map((f) => ({
-              id: f.id,
-              name: f.name,
-              text: `${types[f.type]} · ${f.key}${f.type === "select" ? ` · ${f.options.length}` : ""}`,
-              end: (
-                <>
-                  {f.required_on_close && (
-                    <Badge variant="outline">
-                      <Trans>Required to close</Trans>
-                    </Badge>
-                  )}
-                  <RowMenu
-                    name={f.name}
-                    actions={moves(
-                      fields.map((x) => x.id),
-                      f.id,
-                      move.mutate,
-                      move.isPending
-                    )}
-                  />
-                </>
-              ),
-            }))}
-            remove={removal}
-          />
-          {add}
-        </>
-      )}
-      <ErrorAlert error={move.error} />
-      {editing && (
-        <FieldDialog
-          object={object}
-          remove={removal}
-          field={editing === "new" ? undefined : editing}
-          position={Math.min(10000, Math.max(-STEP, ...fields.map((f) => f.position)) + STEP)}
-          onClose={() => setEditing(null)}
+    <SettingsCard>
+      <CardBody>
+        <CardHeading
+          title={conversation ? <Trans>Conversation fields</Trans> : <Trans>Contact fields</Trans>}
+          text={
+            conversation ? (
+              <Trans>Agents fill these in beside the thread, such as an order number.</Trans>
+            ) : (
+              <Trans>Values every contact can carry, such as a plan or a company size.</Trans>
+            )
+          }
         />
+      </CardBody>
+      {fields.length > 0 && (
+        <CardHead>
+          <div className={COLUMNS}>
+            <span>
+              <Trans>Name</Trans>
+            </span>
+            <span className="max-sm:hidden">
+              <Trans>Type</Trans>
+            </span>
+            <span className="max-sm:hidden">
+              <Trans>Key</Trans>
+            </span>
+          </div>
+          <span className="w-24 shrink-0" />
+        </CardHead>
       )}
-    </SettingsPart>
+      {fields.map((f) =>
+        open === f.id ? (
+          <FieldEditor key={f.id} object={object} field={f} position={f.position} onClose={() => setOpen(null)} />
+        ) : (
+          <CardRow key={f.id}>
+            <div className={COLUMNS}>
+              <span className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="truncate font-medium" dir="auto">
+                  {f.name}
+                </span>
+                {f.required_on_close && (
+                  <Badge variant="outline">
+                    <Trans>Required to close</Trans>
+                  </Badge>
+                )}
+              </span>
+              <span className="text-[13px] text-muted-foreground">
+                {types[f.type]}
+                {f.type === "select" && (
+                  <>
+                    {" · "}
+                    <Trans>{f.options.length} options</Trans>
+                  </>
+                )}
+              </span>
+              <code className="truncate text-xs text-muted-foreground max-sm:hidden" dir="ltr">
+                {f.key}
+              </code>
+            </div>
+            <div className="flex w-24 shrink-0 items-center justify-end">
+              <RowButton onClick={() => setOpen(f.id)}>
+                <Trans>Edit</Trans>
+              </RowButton>
+              <RowMenu
+                name={f.name}
+                actions={moves(
+                  fields.map((x) => x.id),
+                  f.id,
+                  move.mutate,
+                  move.isPending
+                )}
+              />
+            </div>
+          </CardRow>
+        )
+      )}
+      {fields.length === 0 && open !== "new" && (
+        <CardRow className="justify-center text-[13px] text-muted-foreground">
+          <Trans>No fields yet.</Trans>
+        </CardRow>
+      )}
+      {open === "new" && <FieldEditor object={object} position={position} onClose={() => setOpen(null)} />}
+      {move.error ? (
+        <CardBody>
+          <ErrorAlert error={move.error} />
+        </CardBody>
+      ) : null}
+      <CardFoot
+        note={
+          conversation ? (
+            <Trans>At most 50 fields. A deleted field's values are cleared from every conversation.</Trans>
+          ) : (
+            <Trans>At most 50 fields. Contacts keep a deleted field's values as plain attributes.</Trans>
+          )
+        }
+      >
+        {fields.length < LIMIT && open !== "new" && (
+          <Button variant="outline" size="sm" className="max-sm:h-10" onClick={() => setOpen("new")}>
+            <PlusIcon data-icon="inline-start" />
+            <Trans>New field</Trans>
+          </Button>
+        )}
+      </CardFoot>
+    </SettingsCard>
   )
 }
 
 export function FieldsPage() {
   const fields = useCustomFields()
   return (
-    <SettingsPage part="fields" list>
+    <SettingsPage
+      part="fields"
+      meta={<Trans>Add your own details to conversations and contacts; rules and search filter by them.</Trans>}
+    >
       <Loaded query={fields}>
-        {(data) =>
-          (["conversation", "contact"] as const).map((object) => (
-            <Fields
-              key={object}
-              object={object}
-              fields={data.filter((f) => f.object === object).toSorted(byPosition)}
-            />
-          ))
-        }
+        {(data) => (
+          <CardStack>
+            {(["conversation", "contact"] as const).map((object) => (
+              <Fields
+                key={object}
+                object={object}
+                fields={data.filter((f) => f.object === object).toSorted(byPosition)}
+              />
+            ))}
+          </CardStack>
+        )}
       </Loaded>
     </SettingsPage>
   )
