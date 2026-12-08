@@ -1,24 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { EyeIcon } from "lucide-react"
 
-import { LanguagePicker } from "@/components/LanguagePicker"
 import { RadioCards } from "@/components/RadioCards"
+import { CheckRow, RadioList } from "@/components/SettingsBlocks"
+import { CardPreview } from "@/components/SettingsCard"
 import { FieldLegend, FieldSet } from "@/components/ui/field"
-import { ColorField } from "@/features/settings/ColorField"
-import { AreaField, FieldRow, PickField, SwitchField, TextField } from "@/features/settings/inputs"
-import { PROMISES, problems, type ProductDraft } from "@/features/settings/products/draft"
+import { AreaField, PickField } from "@/features/settings/inputs"
+import { PROMISES, type ProductDraft } from "@/features/settings/products/draft"
 import { FeedbackCategories } from "@/features/settings/products/FeedbackCategories"
-import { ProductChoice } from "@/features/settings/products/ProductChoice"
+import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
 import type { Inbox, InboxPurpose } from "@/lib/api"
-import { useSession } from "@/lib/session"
 
-export type TabProps = {
-  d: ProductDraft
-  set: (p: Partial<ProductDraft>) => void
-  inbox: Inbox
-  locked: boolean
-}
-
-function usePromiseText() {
+export function usePromiseText() {
   const { t } = useLingui()
   return (m: number) =>
     m === 15
@@ -108,7 +101,7 @@ export function ModeField({
   )
 }
 
-function ChatPreview({ d }: { d: ProductDraft }) {
+export function ChatPreview({ d }: { d: ProductDraft }) {
   const { t } = useLingui()
   const promise = usePromiseText()
   return (
@@ -124,100 +117,106 @@ function ChatPreview({ d }: { d: ProductDraft }) {
   )
 }
 
-export function GeneralTab({ d, set, inbox, locked }: TabProps) {
-  const { t } = useLingui()
-  const { canManage } = useSession()
-  return (
-    <>
-      {!inbox.mailbox && <PurposeField value={d.purpose} disabled={locked} onChange={(purpose) => set({ purpose })} />}
-      <TextField
-        id="inbox-name"
-        label={<Trans>Name</Trans>}
-        maxLength={200}
-        disabled={locked}
-        aria-invalid={problems(d).name || undefined}
-        value={d.name}
-        onChange={(name) => set({ name })}
-      />
-      {d.purpose === "mail" && (
-        <ProductChoice name={d.name} value={d.product} disabled={!canManage} onChange={(product) => set({ product })} />
-      )}
-      <TextField
-        id="inbox-slug"
-        label={<Trans>Slug</Trans>}
-        hint={<Trans>Used in addresses and the widget</Trans>}
-        error={problems(d).slug && <Trans>Use lowercase letters, digits and single dashes.</Trans>}
-        maxLength={64}
-        disabled={locked}
-        value={d.slug}
-        onChange={(slug) => set({ slug })}
-      />
-      <FieldRow id="inbox-language" label={<Trans>Language</Trans>} hint={<Trans>For automatic messages</Trans>}>
-        <LanguagePicker
-          id="inbox-language"
-          label={t`Language`}
-          value={d.locale}
-          onChange={(locale) => !locked && set({ locale })}
-        />
-      </FieldRow>
-      <ColorField
-        id="inbox-color"
-        label={<Trans>Colour</Trans>}
-        disabled={locked}
-        value={d.color}
-        onChange={(color) => set({ color })}
-      />
-    </>
-  )
-}
-
-export function ChatTab({ d, set, inbox, locked }: TabProps) {
+export function ChatCards({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
   const promise = usePromiseText()
+  const { d, setD, inbox, locked } = draft
+  const set = (p: Partial<ProductDraft>) => setD((x) => ({ ...x, ...p }))
   const promises =
     d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
+  const name = inbox.name
   return (
     <>
-      <AreaField
-        id="inbox-greeting"
-        label={<Trans>Greeting</Trans>}
-        rows={3}
-        maxLength={500}
-        disabled={locked}
-        placeholder={t`Hi! Ask us anything.`}
-        value={d.greeting}
-        onChange={(greeting) => set({ greeting })}
-      />
-      <ModeField value={d.mode} disabled={locked} onChange={(mode) => set({ mode })} />
-      <PickField
-        id="inbox-promise"
-        label={<Trans>Reply time</Trans>}
-        disabled={locked}
-        value={d.promise ? String(d.promise) : "none"}
-        options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
-        onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
-      />
-      <ChatPreview d={d} />
-      <SwitchField
-        id="inbox-rating"
-        label={<Trans>Ask for a rating after closing</Trans>}
-        hint={
-          <Trans>
-            The customer taps thumbs up or down when a conversation is closed. E-mail contacts get a short e-mail with
-            two links; chat and app contacts are asked in the widget or app.
-          </Trans>
+      <ProductCard
+        draft={draft}
+        keys={["greeting", "mode", "promise", "rating"]}
+        title={<Trans>Chat window</Trans>}
+        text={<Trans>What customers see when they open a conversation in the chat window or the app.</Trans>}
+        note={<Trans>E-mail contacts get a short e-mail with two links for the rating.</Trans>}
+        preview={
+          <CardPreview icon={<EyeIcon />} label={<Trans>How the customer sees it</Trans>}>
+            <div className="max-w-72">
+              <ChatPreview d={d} />
+            </div>
+          </CardPreview>
         }
-        disabled={locked}
-        checked={d.rating}
-        onChange={(rating) => set({ rating })}
-      />
-      <FeedbackCategories
-        list={d.categories}
-        saved={inbox.feedback_categories}
-        locale={d.locale}
-        locked={locked}
-        onChange={(categories) => set({ categories })}
-      />
+      >
+        <AreaField
+          id="inbox-greeting"
+          label={<Trans>Greeting</Trans>}
+          hint={
+            <Trans>
+              Shown at the start of a conversation; at most 500 characters. A chat channel can have its own.
+            </Trans>
+          }
+          rows={3}
+          maxLength={500}
+          disabled={locked}
+          placeholder={t`Hi! Ask us anything.`}
+          value={d.greeting}
+          onChange={(greeting) => set({ greeting })}
+        />
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-medium">
+            <Trans>How do you answer?</Trans>
+          </span>
+          <RadioList<Inbox["mode"]>
+            id="mode"
+            label={t`How do you answer?`}
+            value={d.mode}
+            disabled={locked}
+            onChange={(mode) => set({ mode })}
+            options={[
+              {
+                value: "live",
+                title: <Trans>Live chat</Trans>,
+                hint: <Trans>The chat shows who is available and typing.</Trans>,
+              },
+              {
+                value: "async",
+                title: <Trans>Async</Trans>,
+                hint: <Trans>The chat shows when you usually reply.</Trans>,
+              },
+            ]}
+          />
+        </div>
+        {d.mode === "async" && (
+          <div className="max-w-xs">
+            <PickField
+              id="inbox-promise"
+              label={<Trans>Reply time</Trans>}
+              hint={<Trans>Shown in the header of the chat window while you answer async.</Trans>}
+              disabled={locked}
+              value={d.promise ? String(d.promise) : "none"}
+              options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
+              onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
+            />
+          </div>
+        )}
+        <CheckRow
+          id="inbox-rating"
+          title={<Trans>Ask for a rating after closing</Trans>}
+          hint={<Trans>The customer taps thumbs up or down when a conversation is closed.</Trans>}
+          disabled={locked}
+          checked={d.rating}
+          onChange={(rating) => set({ rating })}
+        />
+      </ProductCard>
+      <ProductCard
+        draft={draft}
+        keys={["categories"]}
+        title={<Trans>Feedback categories</Trans>}
+        text={<Trans>People pick one of these when they send feedback from the apps and pages of {name}.</Trans>}
+        note={<Trans>At most 20 categories; feedback in a removed one moves to Other when you save.</Trans>}
+      >
+        <FeedbackCategories
+          list={d.categories}
+          saved={inbox.feedback_categories}
+          locale={d.locale}
+          locked={locked}
+          onChange={(categories) => set({ categories })}
+        />
+      </ProductCard>
     </>
   )
 }

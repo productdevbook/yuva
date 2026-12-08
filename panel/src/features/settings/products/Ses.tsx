@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 
-import { SettingsPart } from "@/components/SettingsPart"
+import { Part } from "@/features/settings/products/Part"
 import { Note } from "@/features/settings/Note"
 import { emailForm, isSesHost } from "@/features/settings/products/emailForm"
 import { EmailSection } from "@/features/settings/products/EmailSection"
@@ -93,7 +93,7 @@ export function Ses({ channel }: { channel: Channel }) {
   if (!email || (!ses && !isSesHost(form.host) && !(form.bc && isSesHost(form.bcHost)))) return null
   const status = ses && <SesStatus ses={ses} address={email.from_address || email.address} />
   const title = <Trans>Amazon SES</Trans>
-  if (ses?.source === "server") return <SettingsPart title={<span id="ses">{title}</span>}>{status}</SettingsPart>
+  if (ses?.source === "server") return <Part title={<span id="ses">{title}</span>}>{status}</Part>
   return (
     <EmailSection
       channel={channel}

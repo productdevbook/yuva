@@ -4,16 +4,14 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { Facts } from "@/components/Facts"
 import { LinkButton } from "@/components/LinkButton"
-import { SaveForm } from "@/components/SaveForm"
-import { SettingsPart } from "@/components/SettingsPart"
-import { Button } from "@/components/ui/button"
+import { ConfirmButton, DangerCard } from "@/components/SettingsBlocks"
+import { CardRow, SaveCard } from "@/components/SettingsCard"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { parseSettings, usePatchChannel } from "@/features/settings/products/channelQueries"
+import { Part } from "@/features/settings/products/Part"
 import { api, unwrap, type Channel } from "@/lib/api"
-import { useConfirm } from "@/lib/confirm"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
@@ -21,24 +19,28 @@ export function General({ channel }: { channel: Channel }) {
   const patch = usePatchChannel(channel)
   const [name, setName] = useState(channel.name)
   return (
-    <SettingsPart title={<Trans>General</Trans>}>
-      <SaveForm
-        changed={name.trim() !== channel.name}
-        ready={!!name.trim()}
-        saving={patch.isPending}
-        error={patch.error}
-        onSave={() => patch.mutate({ name: name.trim() }, { onSuccess: (saved) => setName(saved.name) })}
-      >
-        <TextField
-          id="channel-name"
-          label={<Trans>Name</Trans>}
-          required
-          maxLength={200}
-          value={name}
-          onChange={setName}
-        />
-      </SaveForm>
-    </SettingsPart>
+    <SaveCard
+      id="name"
+      title={<Trans>Name</Trans>}
+      text={<Trans>Names the channel in the panel.</Trans>}
+      note={<Trans>At most 200 characters.</Trans>}
+      changed={name.trim() !== channel.name}
+      ready={!!name.trim()}
+      saving={patch.isPending}
+      error={patch.error}
+      onCancel={() => setName(channel.name)}
+      onSave={() => patch.mutate({ name: name.trim() }, { onSuccess: (saved) => setName(saved.name) })}
+    >
+      <TextField
+        id="channel-name"
+        label={<span className="sr-only">{<Trans>Name</Trans>}</span>}
+        required
+        maxLength={200}
+        className="max-w-sm"
+        value={name}
+        onChange={setName}
+      />
+    </SaveCard>
   )
 }
 
@@ -63,20 +65,21 @@ export function ApiSettings({ channel }: { channel: Channel }) {
   const [raw, setRaw] = useState(stored)
   const settings = parseSettings(raw)
   return (
-    <SettingsPart title={<Trans>Settings</Trans>}>
-      <SaveForm
-        changed={raw !== stored}
-        ready={!!settings}
-        saving={patch.isPending}
-        error={patch.error}
-        onSave={() =>
-          settings &&
-          patch.mutate({ settings }, { onSuccess: (saved) => setRaw(JSON.stringify(saved.settings, null, 2)) })
-        }
-      >
-        <SettingsJson value={raw} onChange={setRaw} />
-      </SaveForm>
-    </SettingsPart>
+    <SaveCard
+      title={<Trans>Settings</Trans>}
+      text={<Trans>Free-form settings your integration reads, as a JSON object.</Trans>}
+      changed={raw !== stored}
+      ready={!!settings}
+      saving={patch.isPending}
+      error={patch.error}
+      onCancel={() => setRaw(stored)}
+      onSave={() =>
+        settings &&
+        patch.mutate({ settings }, { onSuccess: (saved) => setRaw(JSON.stringify(saved.settings, null, 2)) })
+      }
+    >
+      <SettingsJson value={raw} onChange={setRaw} />
+    </SaveCard>
   )
 }
 
@@ -87,28 +90,37 @@ export function ChannelKeys({ channel }: { channel: Channel }) {
     queryFn: () => unwrap(api.GET("/v1/api-keys")).then((r) => r.items),
   })
   return (
-    <SettingsPart
+    <Part
+      id="keys"
       title={<Trans>Keys</Trans>}
-      text={<Trans>Keys that can reach this product. Create and revoke them under API & MCP.</Trans>}
-    >
-      <Loaded query={list}>
-        {(all) => {
-          const mine = all.filter(
-            (k) => !k.revoked_at && (!k.inbox_ids?.length || k.inbox_ids.includes(channel.inbox_id))
-          )
-          return mine.length > 0 ? (
-            <Facts end rows={mine.map((k) => [k.name, <code key={k.id}>{k.prefix}…</code>])} />
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              <Trans>No API keys can reach this product yet.</Trans>
-            </p>
-          )
-        }}
-      </Loaded>
-      <LinkButton variant="outline" className="self-start" to="/settings/api-keys">
-        <Trans>API keys</Trans>
-      </LinkButton>
-    </SettingsPart>
+      text={<Trans>API keys that can reach this product. Create and revoke them on the API keys page.</Trans>}
+      actions={
+        <LinkButton variant="outline" size="sm" className="max-sm:h-10" to="/settings/api-keys">
+          <Trans>API keys</Trans>
+        </LinkButton>
+      }
+      after={
+        <Loaded query={list}>
+          {(all) => {
+            const mine = all.filter(
+              (k) => !k.revoked_at && (!k.inbox_ids?.length || k.inbox_ids.includes(channel.inbox_id))
+            )
+            return mine.length > 0 ? (
+              mine.map((k) => (
+                <CardRow key={k.id}>
+                  <span className="min-w-0 flex-1 truncate font-medium">{k.name}</span>
+                  <code className="shrink-0 text-xs text-muted-foreground">{k.prefix}…</code>
+                </CardRow>
+              ))
+            ) : (
+              <CardRow className="justify-center text-[13px] text-muted-foreground">
+                <Trans>No API keys can reach this product yet.</Trans>
+              </CardRow>
+            )
+          }}
+        </Loaded>
+      }
+    />
   )
 }
 
@@ -116,7 +128,6 @@ export function RemoveChannel({ channel }: { channel: Channel }) {
   const qc = useQueryClient()
   const navigate = useNavigate()
   const { workspaceId: ws } = useSession()
-  const [confirm, dialog] = useConfirm()
   const remove = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/channels/{channelId}", { params: { path: { channelId: channel.id } } })),
     onSuccess: () => {
@@ -126,27 +137,21 @@ export function RemoveChannel({ channel }: { channel: Channel }) {
     },
   })
   return (
-    <SettingsPart
-      title={<Trans>Remove</Trans>}
-      text={<Trans>Conversations that started on this channel keep their messages.</Trans>}
+    <DangerCard
+      title={<Trans>Remove the channel</Trans>}
+      text={<Trans>Yuva stops receiving on this channel; conversations that started on it keep their messages.</Trans>}
+      action={
+        <ConfirmButton
+          title={<Trans>Remove this channel?</Trans>}
+          description={<Trans>Conversations that started on it keep their messages.</Trans>}
+          confirm={<Trans>Remove</Trans>}
+          run={() => remove.mutateAsync()}
+        >
+          <Trans>Remove channel…</Trans>
+        </ConfirmButton>
+      }
     >
-      <Button
-        variant="destructive"
-        className="self-start"
-        disabled={remove.isPending}
-        onClick={() =>
-          confirm({
-            title: <Trans>Remove this channel?</Trans>,
-            description: <Trans>Conversations that started on it keep their messages.</Trans>,
-            confirm: <Trans>Remove</Trans>,
-            run: () => remove.mutate(),
-          })
-        }
-      >
-        <Trans>Remove channel</Trans>
-      </Button>
       <ErrorAlert error={remove.error} />
-      {dialog}
-    </SettingsPart>
+    </DangerCard>
   )
 }

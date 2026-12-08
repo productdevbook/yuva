@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Part } from "@/features/settings/products/Part"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -140,7 +140,7 @@ function Key({ channel, dkim }: { channel: Channel; dkim: NonNullable<NonNullabl
 export function Dkim({ channel }: { channel: Channel }) {
   const dkim = channel.email?.dkim
   return (
-    <SettingsPart
+    <Part
       title={
         <span id="dkim">
           <Trans>Yuva DKIM</Trans>
@@ -154,6 +154,6 @@ export function Dkim({ channel }: { channel: Channel }) {
       }
     >
       {dkim ? <Key key={dkim.selector} channel={channel} dkim={dkim} /> : <NewKey channel={channel} />}
-    </SettingsPart>
+    </Part>
   )
 }

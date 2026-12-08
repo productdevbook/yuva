@@ -15,17 +15,9 @@ export function channelState(ch: Channel): ChannelStateName {
 
 export type ChannelTab = "settings" | "deliverability" | "install" | "keys"
 
-export function channelTabs(ch: Channel): ChannelTab[] {
-  return ch.kind === "email"
-    ? ["settings", "deliverability"]
-    : ch.kind === "api"
-      ? ["settings", "keys"]
-      : ["settings", "install"]
-}
-
 export function channelTabLink(ch: Channel, tab: ChannelTab) {
   const base = `/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`
-  return tab === "settings" ? base : `${base}?tab=${tab}`
+  return tab === "settings" ? base : `${base}#${tab}`
 }
 
 export function needsAttention(ch: Channel) {
