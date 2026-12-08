@@ -10,7 +10,7 @@ import { Frame } from "@/features/migrations/Frame"
 import { FolderWord, MigrationBar, StateAnnouncement, StateBadge } from "@/features/migrations/parts"
 import { Note } from "@/features/settings/Note"
 import { Problems } from "@/features/migrations/Problems"
-import { useMigrationFolders, useMigrationStep } from "@/features/migrations/queries"
+import { percentOf, useMigrationFolders, useMigrationStep } from "@/features/migrations/queries"
 import { isWaiting, needsReconnect } from "@/features/migrations/steps"
 import { isHelpdesk } from "@/features/migrations/text"
 import { useMigrationConfirms } from "@/features/migrations/useMigrationConfirms"
@@ -95,10 +95,15 @@ export default function CopyStep({ m, preset }: { m: Migration; preset: Migratio
     >
       <StateAnnouncement items={[m]} />
       <section className="flex flex-col gap-3 text-sm">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {m.counts.total > 0 && (
+            <span aria-hidden className="text-4xl font-light tabular-nums">
+              {percentOf(m)}%
+            </span>
+          )}
           <StateBadge m={m} />
           {m.state === "copying" && !waiting && (m.rate_per_minute ?? 0) > 0 && (
-            <span className="text-muted-foreground tabular-nums">
+            <span className="ms-auto text-muted-foreground tabular-nums">
               {left ? (
                 <Trans>
                   {rate} a minute · about {left} left
@@ -110,9 +115,11 @@ export default function CopyStep({ m, preset }: { m: Migration; preset: Migratio
           )}
         </div>
         <MigrationBar m={m} />
-        <p className="text-muted-foreground">
+        <p className="text-muted-foreground tabular-nums">
           <Trans>
-            {imported} imported · {already} already in Yuva · {skipped} skipped · {failed} failed
+            <b className="font-medium text-foreground">{imported}</b> imported · {already} already in Yuva ·{" "}
+            <span className={m.counts.skipped > 0 ? "text-warn" : undefined}>{skipped} skipped</span> ·{" "}
+            <span className={m.counts.failed > 0 ? "text-late" : undefined}>{failed} failed</span>
           </Trans>
         </p>
       </section>
@@ -134,7 +141,12 @@ export default function CopyStep({ m, preset }: { m: Migration; preset: Migratio
         </Note>
       )}
       <ErrorAlert error={pause.error ?? resume.error ?? ask.error} />
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg bg-band px-3 py-2.5 empty:hidden">
+        {can("pause") && (
+          <span className="me-auto text-sm text-muted-foreground">
+            <Trans>Pause finishes the batch being copied (at most 50 messages), then stops.</Trans>
+          </span>
+        )}
         {can("pause") && (
           <Button variant="outline" disabled={pause.isPending} onClick={() => pause.mutate()}>
             <Trans>Pause</Trans>
