@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { BookOpenIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { BackButton } from "@/components/BackButton"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
@@ -88,7 +88,7 @@ function Center({ center }: { center: HelpCenter }) {
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      tabs={<PublicNav />}
       aside={<HelpAside center={center} collections={collections} box={menu.box} onShow={show} onWrite={setWriting} />}
       actions={
         <>

@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MegaphoneIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ChangelogPreview } from "@/features/changelog/ChangelogPreview"
@@ -50,7 +50,7 @@ function Updates({
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      tabs={<PublicNav />}
       aside={aside}
       actions={
         <>

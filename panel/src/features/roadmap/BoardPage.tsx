@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MapIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
@@ -40,7 +40,7 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      tabs={<PublicNav />}
       actions={
         <>
           {some && button}

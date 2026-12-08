@@ -57,6 +57,7 @@ const SharePage = page(() => import("@/features/analytics/SharePage"), "SharePag
 const SignInPage = page(() => import("@/features/auth/SignInPage"), "SignInPage")
 const StatusPage = page(() => import("@/features/status/StatusPage"), "StatusPage")
 const SummaryPage = page(() => import("@/features/reports/SummaryPage"), "SummaryPage")
+const PublicSummaryPage = page(() => import("@/features/public/SummaryPage"), "SummaryPage")
 const SupportPage = page(() => import("@/features/reports/SupportPage"), "SupportPage")
 const TeamRoutes = page(() => import("@/app/settingsRoutes"), "TeamRoutes")
 const SendersPage = page(() => import("@/features/broadcasts/sending/SendersPage"), "SendersPage")
@@ -108,6 +109,7 @@ export function AppRoutes() {
             <Route path="insights" element={<SummaryPage />} />
             <Route path="analytics/*" element={<AnalyticsPage />} />
             <Route path="reports/*" element={<SupportPage />} />
+            <Route path="public" element={<PublicSummaryPage />} />
             <Route path="knowledge" element={<HelpPage />} />
             <Route path="knowledge/:centerId" element={<OldCenter />} />
             <Route path="knowledge/:centerId/articles/:articleId" element={<ArticlePage />} />

@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ActivityIcon, MegaphoneIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { SectionNav } from "@/components/SectionNav"
 import { StatusBadge } from "@/components/StatusBadge"
@@ -110,7 +110,7 @@ function Status({ page }: { page: Entity }) {
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      tabs={<PublicNav />}
       aside={
         <>
           {menu.box}

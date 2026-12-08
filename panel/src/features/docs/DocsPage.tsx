@@ -2,7 +2,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { HourglassIcon, MessagesSquareIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { Page } from "@/components/Page"
@@ -110,7 +110,7 @@ export function DocsPage() {
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      tabs={<PublicNav />}
       actions={<ActionMenu keys groups={[actions]} />}
       aside={
         !nothing && (
