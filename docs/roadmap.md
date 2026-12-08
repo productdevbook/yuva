@@ -820,9 +820,48 @@ Status: in progress. Spec `docs/specs/new-panel.md`; the server ships `panel/` (
 - **Notification feed:** `GET /v1/me/feed` and `POST /v1/me/feed/read` (`member_feed`, migration
   00150); the header bell shows the unread count and leads to `/notifications`.
 
+- **M45.7 Inbox list and home figures (core A):** `message_count`, `channel_kind`, `waiting_since`, bulk move, SLA breach filters, `closed_by_me` and SLA figures in Home. Accept: counts agree with the database, a bulk move refuses a single id with the move's code, another workspace's id is `not_found`.
+- **M45.8 Conversation merge (core B):** `POST /v1/conversations/{id}/merge` with redirects. Accept: a reply to a merged conversation's mail and a widget post to its id land in the target; mismatches answer `409`.
+- **M45.9 Feed state (core C):** snooze, done, wake, `total`, counts, SLA policy, broadcast and discussion items. Accept: a snoozed item returns unread at the top when due or on a contact reply; counts equal the lists.
+- **M45.10 Report targets and groups (core D):** `report-targets`, two-key `group_by`, `sla_policy`, `week_start`. Accept: two-key groups sum to the one-key groups; a target of an inbox the agent cannot see is not listed.
+- **M45.11 Report summary mail (core E):** `me/report-subscription`. Accept: one mail per period, no customer text in the rendered body.
+- **M45.12 Preferences and avatar (core F):** time zone, away until, pause, quiet hours, avatar. Accept: away ends on time and assigns waiting; a paused member gets no push but a feed item; an avatar loses its EXIF and is `404` to another workspace.
+- **M45.13 Workspace, members, teams, audit, join by domain (core G):** rename, zone, logo, `last_active_at`, team handles, audit export, join by domain. Accept: only owners and admins see `last_active_at`; the export escapes formulas; an unverified domain joins nobody.
+- **M45.14 Account (core H):** my invites, leave a workspace, end one session, membership figures, drafts-only grants. Accept: the only owner cannot leave; a drafts-only grant is refused a direct send.
+- **M45.15 Grants limited to products (core I):** `inbox_ids` on a grant. Accept: a limited grant sees nothing outside its inboxes, also through realtime and MCP; security review passed.
+- **M45.16 Contacts (core J):** contact views, `list_ids`, counts, attribute filters, duplicates, timeline, `verified`, merge `prefer`, import without a list. Accept: an agent counts only visible contacts; the timeline hides visits without `analytics:read`.
+- **M45.17 Settings objects (core K):** label and inbox descriptions, `inbox_ids` scopes, reply variables, macro preview. Accept: a field required on close applies only in its inboxes; a preview writes nothing.
+- **M45.18 Automation summary and dry run (core L):** `runs` and `automation-rules/preview`. Accept: a preview matches what the saved rule then applies, with no customer text.
+- **M45.19 Widget origins seen (core M):** `Channel.origins_seen` and `channel.origin_seen`. Accept: a first load emits one event; refused origins stop at 20 per channel.
+- **M45.20 Discussions for the team (core N):** assignee, merge, voters, linked contacts, article draft. Accept: a merge moves each vote once; the article is a draft with no reader name.
+- **M45.21 Status monitor range and notice preview (core O):** `30d` and the update preview. Accept: 30 daily buckets; a preview stores and sends nothing.
+- **M45.22 Live analytics (analytics A):** realtime `open_chats` and goal completions. Accept: `open_chats` equals open chat conversations of the linked inbox and is absent on share links.
+- **M45.23 Funnel report (analytics B):** `compare=previous` and `breakdown=device`. Accept: device steps add up to the totals; `compare` is left out outside the raw window.
+- **M45.24 Migration periods (MIG-1):** `MigrationCounts.months` and MCP `ready_since`. Accept: months sum to the planned threads and survive the end of the migration.
+- **M45.25 Migration notify (MIG-2):** `PUT /v1/migrations/{id}/notify`, `migration_copied` and `migration_attention` mails. Accept: one mail per member and event, none for keys, no imported content in the body.
+- **M45.26 Copy step (MIG-3):** the panel's months bar and checkbox. Accept: the bar shows since when everything is in Yuva; the checkbox sets the member's choice.
+- **M45.27 Migration guides (MIG-4):** the guides in en, tr and de. Accept: they describe the months bar and the notify option and match the contract.
+
 Accept: §6 of the spec; the feed lists assignments, mentions, forward answers, SLA misses, failed
 scheduled sends and filter forwards, without the caller's own actions, and reading the conversation
 reads its items.
+
+## M46 — Campaigns API for the new panel
+
+Status: planned. Plan `docs/specs/panel-api-broadcasts.md`. The new panel's Campaigns boards need data the API
+did not have; nothing here changes consent, the no-open-rates rule, member-only test sends or the pause
+limits.
+
+- **M46.1 Activity and comments:** `broadcast_activity`, `GET .../activity`, comments. Accept: every step and comment is listed newest first and comments change no `updated_at`.
+- **M46.2 Sign-off:** request, approve (schedules), request changes, withdraw; the workspace policy, also for keys; feed events `broadcast_approval_requested`, `broadcast_changes_requested`, `broadcast_approved`. Accept: a second owner or admin approves and that schedules it; the requester, keys, tokens and MCP cannot answer; with the policy on nobody schedules alone.
+- **M46.3 Suppressions and rates:** `GET /v1/suppressions`, `GET /v1/workspace/broadcast-rates`. Accept: the list and the 30-day rates match the database and the limits the checks use.
+- **M46.4 Reports:** report by list, a goal on a broadcast, `GET /v1/broadcasts/triggered-report`. Accept: counts per list add up; goal figures are visits, never people.
+- **M46.5 Lists and imports:** how people left, import constants, limits and file size. Accept: leavers match the unsubscribe records; a constant fills only keys the contact lacks.
+- **M46.6 Link overlay:** block ids in the report's links, `annotate_blocks` on render. Accept: sent mail never carries block ids.
+- **M46.7 Hosted sign-up page:** `/l/{token}`. Accept: the page stores the consent text it showed; the token is opaque.
+- **M46.8 Gallery branding:** accent colour and logo upload when creating a design from a starter. Accept: no logo is fetched from a URL.
+
+Accept: every board element the panel report lists as not built reads real data.
 
 ## Later
 
