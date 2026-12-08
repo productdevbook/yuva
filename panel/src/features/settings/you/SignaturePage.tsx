@@ -3,10 +3,10 @@ import { useState } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { MailHtml } from "@/components/mail/MailHtml"
-import { PickSelect } from "@/components/PickSelect"
-import { SaveForm } from "@/components/SaveForm"
 import { Button } from "@/components/ui/button"
+import { CardPreview, Lead, SaveCard } from "@/features/settings/Card"
 import { Loaded } from "@/features/settings/Loaded"
+import { Segments } from "@/features/settings/Options"
 import { useChange, useMySignatures } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SignatureField } from "@/features/settings/SignatureField"
@@ -14,10 +14,9 @@ import { useAddress } from "@/hooks/use-address"
 import { api, unwrap, type Inbox, type MemberSignature } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { toast } from "@/lib/toast"
 import { useInboxes } from "@/lib/workspace"
 
-function Signature({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) {
+function Signature({ inbox, sig, picker }: { inbox: Inbox; sig: MemberSignature; picker: React.ReactNode }) {
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const path = { inboxId: inbox.id }
@@ -32,47 +31,58 @@ function Signature({ inbox, sig }: { inbox: Inbox; sig: MemberSignature }) {
     keys.signatures(ws)
   )
   const busy = save.isPending || reset.isPending
-  const done = { onSuccess: () => toast(t`Saved`) }
+  const name = inbox.name
   return (
-    <>
-      <section className="flex flex-col gap-2 text-sm">
-        <p className="text-muted-foreground">
-          {sig.html ? (
-            <Trans>Your replies by e-mail end with</Trans>
-          ) : (
-            <Trans>Nothing. Replies from this inbox go out without a signature.</Trans>
+    <SaveCard
+      title={<Trans>Your signature</Trans>}
+      text={
+        sig.body === undefined ? (
+          <Trans>Replies from {name} end with its default signature until you write your own.</Trans>
+        ) : (
+          <Trans>Your e-mailed replies from {name} end with this, instead of its default signature.</Trans>
+        )
+      }
+      changed={draft !== now}
+      saving={busy}
+      error={save.error ?? reset.error}
+      onSave={() => save.mutate(draft)}
+      onCancel={draft !== now ? () => setDraft(now) : undefined}
+      extra={
+        <>
+          {sig.body !== "" && (
+            <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => save.mutate("")}>
+              <Trans>No signature</Trans>
+            </Button>
           )}
-        </p>
-        {sig.html && <MailHtml html={sig.html} images />}
-      </section>
-      <SaveForm
-        changed={draft !== now}
-        saving={busy}
-        error={save.error ?? reset.error}
-        onSave={() => save.mutate(draft, done)}
-      >
-        <SignatureField
-          id="signature"
-          label={<Trans>Your signature</Trans>}
-          value={draft}
-          disabled={busy}
-          placeholder={t`Best regards,`}
-          onChange={setDraft}
-        />
-      </SaveForm>
-      <div className="flex flex-wrap gap-2">
-        {sig.body !== "" && (
-          <Button variant="outline" disabled={busy} onClick={() => save.mutate("", done)}>
-            <Trans>No signature</Trans>
-          </Button>
-        )}
-        {sig.body !== undefined && (
-          <Button variant="outline" disabled={busy} onClick={() => reset.mutate(undefined, done)}>
-            <Trans>Use the inbox default</Trans>
-          </Button>
-        )}
-      </div>
-    </>
+          {sig.body !== undefined && (
+            <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => reset.mutate()}>
+              <Trans>Use the product's default</Trans>
+            </Button>
+          )}
+        </>
+      }
+      preview={
+        <CardPreview label={<Trans>What the customer sees</Trans>}>
+          {sig.html ? (
+            <MailHtml html={sig.html} images />
+          ) : (
+            <p className="text-muted-foreground">
+              <Trans>Nothing. Replies from this product go out without a signature.</Trans>
+            </p>
+          )}
+        </CardPreview>
+      }
+    >
+      {picker}
+      <SignatureField
+        id="signature"
+        label={<Trans>Signature</Trans>}
+        value={draft}
+        disabled={busy}
+        placeholder={t`Best regards,`}
+        onChange={setDraft}
+      />
+    </SaveCard>
   )
 }
 
@@ -82,10 +92,10 @@ export function SignaturePage() {
   const inboxes = useInboxes().data ?? []
   const sigs = useMySignatures()
   return (
-    <SettingsPage part="signature">
-      <p className="text-sm text-muted-foreground">
-        <Trans>What your e-mailed replies end with, per inbox. Chat replies and notes carry none.</Trans>
-      </p>
+    <SettingsPage
+      part="signature"
+      intro={<Trans>Added to the end of your e-mailed replies, per product. Chat replies and notes carry none.</Trans>}
+    >
       <Loaded query={sigs}>
         {(data) => {
           const rows = data.flatMap((sig) => {
@@ -94,17 +104,37 @@ export function SignaturePage() {
           })
           const row = rows.find((r) => r.inbox.id === params.get("inbox")) ?? rows[0]
           if (!row) return <EmptyPage title={<Trans>No products yet</Trans>} />
+          const own = rows.filter((r) => r.sig.body !== undefined).length
+          const total = rows.length
           return (
             <>
-              {rows.length > 1 && (
-                <PickSelect
-                  label={t`Inbox`}
-                  value={row.inbox.id}
-                  options={rows.map((r) => [r.inbox.id, r.inbox.name])}
-                  onChange={(inbox) => set({ inbox })}
-                />
+              {total > 1 && (
+                <Lead>
+                  <Trans>
+                    You have your own signature in {own} of {total} products; the others use the product's default.
+                  </Trans>
+                </Lead>
               )}
-              <Signature key={`${row.inbox.id}:${row.sig.body ?? ""}`} inbox={row.inbox} sig={row.sig} />
+              <Signature
+                key={`${row.inbox.id}:${row.sig.body ?? ""}`}
+                inbox={row.inbox}
+                sig={row.sig}
+                picker={
+                  total > 1 && (
+                    <div className="flex flex-col gap-1 overflow-x-auto">
+                      <span className="text-[13px] font-medium">
+                        <Trans>Product</Trans>
+                      </span>
+                      <Segments<string>
+                        label={t`Product`}
+                        value={row.inbox.id}
+                        options={rows.map((r): [string, React.ReactNode] => [r.inbox.id, r.inbox.name])}
+                        onChange={(inbox) => set({ inbox })}
+                      />
+                    </div>
+                  )
+                }
+              />
             </>
           )
         }}

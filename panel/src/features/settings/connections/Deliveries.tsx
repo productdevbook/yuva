@@ -1,15 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
+import { RefreshCwIcon } from "lucide-react"
 import { useState } from "react"
 
-import { Choices } from "@/components/Choices"
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
-import { SelectList } from "@/components/SelectList"
 import { SettingsPart } from "@/components/SettingsPart"
 import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
+import { Card, Dot } from "@/features/settings/Card"
+import { Segments } from "@/features/settings/Options"
 import { useRefreshLog } from "@/features/settings/connections/webhookQueries"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
@@ -135,65 +136,84 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
     getNextPageParam: (last) => last.next_cursor,
   })
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
+  const tone = (d: WebhookDeliveryState) => (d === "succeeded" ? "good" : d === "failed" ? "late" : "warn")
   return (
-    <SettingsPart
-      title={<Trans>Deliveries</Trans>}
-      text={<Trans>Newest first. Finished deliveries are kept for 7 days.</Trans>}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Choices<State>
-          size="sm"
-          label={t`Deliveries`}
-          value={state}
-          options={[
-            ["all", t`All`],
-            ["pending", text.delivery.pending],
-            ["succeeded", text.delivery.succeeded],
-            ["failed", text.delivery.failed],
-          ]}
-          onChange={setState}
-        />
-        <Button variant="ghost" size="sm" disabled={list.isFetching} onClick={refresh}>
-          <Trans>Refresh</Trans>
-        </Button>
-      </div>
-      <Loaded query={list}>
-        {() =>
-          items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              <Trans>Deliveries show up here once a subscribed event happens.</Trans>
-            </p>
-          ) : (
-            <SelectList
-              label={t`Deliveries`}
-              keys={false}
-              onOpen={setOpen}
-              rows={items.map((d) => ({
-                id: d.id,
-                name: d.event_type,
-                text: formatDateTime(d.created_at, i18n.locale),
-                end: (
-                  <span className={d.state === "failed" ? "text-late" : "text-muted-foreground"}>
-                    {text.delivery[d.state]}
-                    {d.last_attempt?.status_code && ` · ${d.last_attempt.status_code}`}
-                  </span>
-                ),
-              }))}
-            />
-          )
+    <div id="deliveries" className="scroll-mt-16">
+      <Card
+        title={<Trans>Deliveries</Trans>}
+        text={<Trans>Newest first. Finished deliveries are kept for 7 days.</Trans>}
+        rows={
+          <div className="border-t">
+            <Loaded query={list}>
+              {() =>
+                items.length === 0 ? (
+                  <p className="px-4 py-4 text-sm text-muted-foreground sm:px-[18px]">
+                    <Trans>Deliveries show up here once a chosen event happens.</Trans>
+                  </p>
+                ) : (
+                  <div role="list" aria-label={t`Deliveries`}>
+                    {items.map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        className="flex min-h-12 w-full items-center gap-3 border-t px-4 py-2 text-start outline-none first:border-t-0 hover:bg-muted/60 focus-visible:bg-muted sm:px-[18px]"
+                        onClick={() => setOpen(d.id)}
+                      >
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate font-mono text-[13px]">{d.event_type}</span>
+                          <span className="text-[13px] text-muted-foreground">
+                            {formatDateTime(d.created_at, i18n.locale)}
+                          </span>
+                        </span>
+                        <Dot tone={tone(d.state)}>
+                          {text.delivery[d.state]}
+                          {d.last_attempt?.status_code && ` · ${d.last_attempt.status_code}`}
+                        </Dot>
+                      </button>
+                    ))}
+                  </div>
+                )
+              }
+            </Loaded>
+          </div>
         }
-      </Loaded>
-      {list.hasNextPage && (
-        <Button
-          variant="outline"
-          className="self-start"
-          disabled={list.isFetchingNextPage}
-          onClick={() => void list.fetchNextPage()}
-        >
-          <Trans>Load more</Trans>
-        </Button>
-      )}
+        foot={
+          <>
+            <p>
+              <Trans>25 deliveries are loaded at a time.</Trans>
+            </p>
+            {list.hasNextPage && (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={list.isFetchingNextPage}
+                onClick={() => void list.fetchNextPage()}
+              >
+                <Trans>Load more</Trans>
+              </Button>
+            )}
+          </>
+        }
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Segments<State>
+            label={t`Deliveries`}
+            value={state}
+            options={[
+              ["all", t`All`],
+              ["pending", text.delivery.pending],
+              ["succeeded", text.delivery.succeeded],
+              ["failed", text.delivery.failed],
+            ]}
+            onChange={setState}
+          />
+          <Button variant="ghost" size="sm" disabled={list.isFetching} onClick={refresh}>
+            <RefreshCwIcon data-icon="inline-start" />
+            <Trans>Refresh</Trans>
+          </Button>
+        </div>
+      </Card>
       {open && <DeliverySheet endpoint={endpoint.id} deliveryId={open} onClose={() => setOpen("")} />}
-    </SettingsPart>
+    </div>
   )
 }

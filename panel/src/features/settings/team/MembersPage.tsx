@@ -1,82 +1,177 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { useState } from "react"
+import { Link } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
 import { PersonAvatar } from "@/components/PersonAvatar"
-import { SelectList } from "@/components/SelectList"
-import { useCounts, useStats } from "@/features/inbox/queries"
+import { SearchField } from "@/components/SearchField"
+import { Badge } from "@/components/ui/badge"
+import { Card, Lead } from "@/features/settings/Card"
 import { Loaded } from "@/features/settings/Loaded"
+import { Segments } from "@/features/settings/Options"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useInvites } from "@/features/settings/team/queries"
 import { useMemberStatus } from "@/features/settings/team/useMemberStatus"
+import { useNow } from "@/hooks/use-now"
+import type { Member, Role } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useSession } from "@/lib/session"
-import { useMembers } from "@/lib/workspace"
+import { useMembers, useTeams } from "@/lib/workspace"
+import { ChevronRightIcon } from "lucide-react"
+
+const order: Record<Role, number> = { owner: 0, admin: 1, agent: 2 }
+
+function Summary({ total }: { total: number }) {
+  const { membership, canManage } = useSession()
+  const invites = useInvites().data ?? []
+  const now = useNow(60_000)
+  const expired = invites.filter((i) => new Date(i.expires_at).getTime() < now).length
+  const waiting = invites.length - expired
+  const name = membership.workspace.name
+  return (
+    <Lead>
+      <Trans>
+        {name} has <Plural value={total} one="# member" other="# members" />
+      </Trans>
+      {canManage && waiting > 0 && (
+        <>
+          {"; "}
+          <Link to="/team/invites" className="font-medium text-primary">
+            <Plural value={waiting} one="# invite is waiting" other="# invites are waiting" />
+          </Link>
+        </>
+      )}
+      {canManage && expired > 0 && (
+        <>
+          {"; "}
+          <Link to="/team/invites" className="font-medium text-primary">
+            <Plural value={expired} one="# invite expired" other="# invites expired" />
+          </Link>
+        </>
+      )}
+      .
+    </Lead>
+  )
+}
+
+function Row({ m, teams }: { m: Member; teams: string[] }) {
+  const { t } = useLingui()
+  const text = useEnumText()
+  const status = useMemberStatus()(m)
+  const { membership } = useSession()
+  const name = m.name || m.email
+  return (
+    <Link
+      to={`/team/${m.id}`}
+      role="listitem"
+      className="grid min-h-14 grid-cols-[2rem_minmax(0,1fr)_1rem] items-center gap-x-3 border-t px-4 py-2 outline-none first:border-t-0 [&:nth-child(2)]:border-t-0 hover:bg-muted/60 focus-visible:bg-muted sm:grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_1rem] sm:px-[18px]"
+    >
+      <PersonAvatar name={name} online={m.online && m.availability === "auto"} size="sm" />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-sm" dir="auto">
+          {name}
+          {m.id === membership.member_id && <span className="text-muted-foreground"> {t`(you)`}</span>}
+        </span>
+        <span className="truncate text-[13px] text-muted-foreground">
+          <bdi>{m.email}</bdi>
+          <span className="sm:hidden">
+            {" · "}
+            {text.role[m.role]}
+          </span>
+        </span>
+        <span className="sr-only">{status.text}</span>
+      </span>
+      <span className="text-[13px] font-medium max-sm:hidden">{text.role[m.role]}</span>
+      <span className="truncate text-[13px] max-sm:hidden">
+        {teams.length ? teams.join(", ") : <span className="text-muted-foreground">{t`No team`}</span>}
+      </span>
+      <ChevronRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+    </Link>
+  )
+}
 
 export function MembersPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
   const text = useEnumText()
-  const status = useMemberStatus()
-  const { canManage, membership } = useSession()
+  const { canManage } = useSession()
   const members = useMembers()
-  const counts = useCounts().data
-  const stats = useStats("").data
-  const here = (m: { online: boolean; availability: string }) => m.online && m.availability === "auto"
+  const teams = useTeams().data ?? []
+  const [query, setQuery] = useState("")
+  const [role, setRole] = useState<Role | "all">("all")
   const total = members.data?.length ?? 0
-  const available = members.data?.filter(here).length ?? 0
-  const unassigned = counts?.unassigned ?? 0
   return (
     <SettingsPage
       part="members"
-      list
+      intro={
+        <Trans>Everyone in the workspace; their role sets what they manage, their teams which inboxes they see.</Trans>
+      }
+      meta={total > 0 && <Badge variant="outline">{total}</Badge>}
       actions={
         canManage && (
-          <LinkButton to="/team/invites?new=1" variant="default">
-            <Trans>Invite a teammate</Trans>
+          <LinkButton to="/team/invites" variant="default">
+            <Trans>Invite</Trans>
           </LinkButton>
         )
       }
     >
       <Loaded query={members}>
-        {(rows) => (
-          <>
-            <p className="text-sm text-muted-foreground">
-              <Trans>
-                {available} of {total} available now
-              </Trans>
-              {unassigned > 0 && (
-                <>
-                  {" · "}
-                  <Trans>{unassigned} open, unassigned</Trans>
-                </>
-              )}
-            </p>
-            <SelectList
-              label={t`Members`}
-              onOpen={(id) => void navigate(`/team/${id}`)}
-              rows={rows
-                .toSorted((a, b) => Number(here(b)) - Number(here(a)))
-                .map((m) => {
-                  const name = m.name || m.email
-                  const open = counts?.assignees.find((a) => a.id === m.id)?.count ?? 0
-                  const replies = stats?.members.find((x) => x.member_id === m.id)?.replies ?? 0
-                  return {
-                    id: m.id,
-                    name: m.id === membership.member_id ? t`${name} (you)` : name,
-                    text: [text.role[m.role], status(m).text].join(" · "),
-                    icon: <PersonAvatar name={name} online={here(m)} />,
-                    end: (
-                      <span className="shrink-0 text-end text-muted-foreground tabular-nums">
-                        <Trans>{open} open</Trans>
-                        {" · "}
-                        <Trans>{replies} replies today</Trans>
-                      </span>
-                    ),
-                  }
-                })}
-            />
-          </>
-        )}
+        {(rows) => {
+          const q = query.trim().toLocaleLowerCase()
+          const shown = rows
+            .filter((m) => role === "all" || m.role === role)
+            .filter((m) => !q || `${m.name} ${m.email}`.toLocaleLowerCase().includes(q))
+            .toSorted((a, b) => order[a.role] - order[b.role] || (a.name || a.email).localeCompare(b.name || b.email))
+          return (
+            <>
+              <Summary total={rows.length} />
+              <Card
+                rows={
+                  <div role="list" aria-label={t`Members`} className="border-t">
+                    <div className="grid grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_1rem] gap-x-3 border-b bg-band px-[18px] py-1.5 text-xs font-medium text-muted-foreground max-sm:hidden">
+                      <span />
+                      <span>{t`Member`}</span>
+                      <span>{t`Role`}</span>
+                      <span>{t`Teams`}</span>
+                      <span />
+                    </div>
+                    {shown.map((m) => (
+                      <Row
+                        key={m.id}
+                        m={m}
+                        teams={teams.filter((x) => x.member_ids.includes(m.id)).map((x) => x.name)}
+                      />
+                    ))}
+                    {shown.length === 0 && (
+                      <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+                        <Trans>No member matches.</Trans>
+                      </p>
+                    )}
+                  </div>
+                }
+                foot={
+                  <p>
+                    <Trans>A member’s page shows their role, teams and sender addresses.</Trans>
+                  </p>
+                }
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <SearchField label={t`Search by name or e-mail`} value={query} onChange={setQuery} />
+                  <Segments<Role | "all">
+                    label={t`Role`}
+                    value={role}
+                    onChange={setRole}
+                    options={[
+                      ["all", t`All`],
+                      ["owner", text.role.owner],
+                      ["admin", text.role.admin],
+                      ["agent", text.role.agent],
+                    ]}
+                  />
+                </div>
+              </Card>
+            </>
+          )
+        }}
       </Loaded>
     </SettingsPage>
   )

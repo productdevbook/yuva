@@ -242,10 +242,16 @@ export function AssistantSteps({ id, clientName }: { id: AssistantId; clientName
     </p>,
   ]
   return (
-    <ol className="flex list-decimal flex-col gap-5 ps-5 text-sm marker:text-muted-foreground">
+    <ol className="flex flex-col gap-4 text-sm">
       {steps.map((step, i) => (
-        <li key={i}>
-          <div className="flex min-w-0 flex-col gap-3">{step}</div>
+        <li key={i} className="flex gap-3">
+          <span
+            aria-hidden
+            className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium tabular-nums"
+          >
+            {i + 1}
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">{step}</div>
         </li>
       ))}
     </ol>

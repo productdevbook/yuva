@@ -3,7 +3,7 @@ import { FileUpIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
-import { SaveForm } from "@/components/SaveForm"
+import { SaveCard } from "@/features/settings/Card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
@@ -12,7 +12,6 @@ import { useSsoMutations } from "@/features/settings/workspace/ssoQueries"
 import { useNow } from "@/hooks/use-now"
 import type { SsoSettings } from "@/lib/api"
 import { formatDateTime } from "@/lib/format"
-import { toast } from "@/lib/toast"
 
 const SOON = 30 * 86_400_000
 
@@ -66,7 +65,7 @@ function Identity({ saml }: { saml: NonNullable<SsoSettings["saml"]> }) {
   )
 }
 
-export function SamlForm({ sso }: { sso: SsoSettings }) {
+export function SamlForm({ sso, lead }: { sso: SsoSettings; lead: React.ReactNode }) {
   const { t } = useLingui()
   const { saveSaml } = useSsoMutations()
   const file = useRef<HTMLInputElement>(null)
@@ -87,7 +86,30 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
         words(groups).join(" ") !== s.allowed_groups.join(" ")))
   const warnings = saveSaml.data?.warnings ?? []
   return (
-    <>
+    <SaveCard
+      title={<Trans>Provider</Trans>}
+      text={<Trans>Sign-ins in your domains are checked with this identity provider.</Trans>}
+      note={<Trans>Yuva reads the metadata when you save.</Trans>}
+      changed={changed}
+      ready={!!xml.trim() || !!url.trim() || !!s}
+      saving={saveSaml.isPending}
+      error={saveSaml.error}
+      onSave={() =>
+        saveSaml.mutate(
+          {
+            metadata_xml: xml.trim() || undefined,
+            metadata_url: !xml.trim() && url.trim() && newUrl ? url.trim() : undefined,
+            email_attribute: emailAttr.trim(),
+            groups_attribute: groupsAttr.trim() || undefined,
+            allowed_groups: words(groups),
+          },
+          {
+            onSuccess: () => setXml(""),
+          }
+        )
+      }
+    >
+      {lead}
       <FieldRow
         id="saml-sp"
         label={<Trans>Your service provider details</Trans>}
@@ -107,93 +129,69 @@ export function SamlForm({ sso }: { sso: SsoSettings }) {
           </div>
         ))}
       </FieldRow>
-      <SaveForm
-        changed={changed}
-        ready={!!xml.trim() || !!url.trim() || !!s}
-        saving={saveSaml.isPending}
-        error={saveSaml.error}
-        onSave={() =>
-          saveSaml.mutate(
-            {
-              metadata_xml: xml.trim() || undefined,
-              metadata_url: !xml.trim() && url.trim() && newUrl ? url.trim() : undefined,
-              email_attribute: emailAttr.trim(),
-              groups_attribute: groupsAttr.trim() || undefined,
-              allowed_groups: words(groups),
-            },
-            {
-              onSuccess: () => {
-                setXml("")
-                toast(t`Provider saved. Its metadata was read.`)
-              },
-            }
-          )
+      <TextField
+        id="saml-url"
+        label={<Trans>Metadata URL</Trans>}
+        hint={<Trans>Preferred: Yuva reads it again when the provider rotates its certificate.</Trans>}
+        type="url"
+        placeholder="https://idp.example.com/metadata"
+        value={url}
+        onChange={setUrl}
+      />
+      <AreaField
+        id="saml-xml"
+        label={<Trans>Or paste the metadata</Trans>}
+        hint={
+          <Trans>For providers without a metadata address, such as Google Workspace. It replaces the address.</Trans>
         }
-      >
-        <TextField
-          id="saml-url"
-          label={<Trans>Metadata URL</Trans>}
-          hint={<Trans>Preferred: Yuva reads it again when the provider rotates its certificate.</Trans>}
-          type="url"
-          placeholder="https://idp.example.com/metadata"
-          value={url}
-          onChange={setUrl}
-        />
-        <AreaField
-          id="saml-xml"
-          label={<Trans>Or paste the metadata</Trans>}
-          hint={
-            <Trans>For providers without a metadata address, such as Google Workspace. It replaces the address.</Trans>
-          }
-          rows={4}
-          spellCheck={false}
-          value={xml}
-          onChange={setXml}
-        />
-        <input
-          ref={file}
-          type="file"
-          hidden
-          accept=".xml,text/xml,application/xml"
-          onChange={async (e) => {
-            const f = e.target.files?.[0]
-            e.target.value = ""
-            if (f) setXml(await f.text())
-          }}
-        />
-        <Button type="button" variant="outline" className="self-start" onClick={() => file.current?.click()}>
-          <FileUpIcon data-icon="inline-start" />
-          <Trans>Upload a metadata file</Trans>
-        </Button>
-        <TextField
-          id="saml-email"
-          label={<Trans>E-mail attribute</Trans>}
-          hint={<Trans>Leave empty when the NameID is the e-mail address.</Trans>}
-          value={emailAttr}
-          onChange={setEmailAttr}
-        />
-        <TextField
-          id="saml-groups-attr"
-          label={<Trans>Groups attribute</Trans>}
-          hint={<Trans>The attribute that lists a person's groups.</Trans>}
-          placeholder="groups"
-          value={groupsAttr}
-          onChange={setGroupsAttr}
-        />
-        <TextField
-          id="saml-groups"
-          label={<Trans>Allowed groups</Trans>}
-          hint={<Trans>Separate with commas. Leave empty to let everyone in your domains sign in.</Trans>}
-          value={groups}
-          onChange={setGroups}
-        />
-      </SaveForm>
+        rows={4}
+        spellCheck={false}
+        value={xml}
+        onChange={setXml}
+      />
+      <input
+        ref={file}
+        type="file"
+        hidden
+        accept=".xml,text/xml,application/xml"
+        onChange={async (e) => {
+          const f = e.target.files?.[0]
+          e.target.value = ""
+          if (f) setXml(await f.text())
+        }}
+      />
+      <Button type="button" variant="outline" className="self-start" onClick={() => file.current?.click()}>
+        <FileUpIcon data-icon="inline-start" />
+        <Trans>Upload a metadata file</Trans>
+      </Button>
+      <TextField
+        id="saml-email"
+        label={<Trans>E-mail attribute</Trans>}
+        hint={<Trans>Leave empty when the NameID is the e-mail address.</Trans>}
+        value={emailAttr}
+        onChange={setEmailAttr}
+      />
+      <TextField
+        id="saml-groups-attr"
+        label={<Trans>Groups attribute</Trans>}
+        hint={<Trans>The attribute that lists a person's groups.</Trans>}
+        placeholder="groups"
+        value={groupsAttr}
+        onChange={setGroupsAttr}
+      />
+      <TextField
+        id="saml-groups"
+        label={<Trans>Allowed groups</Trans>}
+        hint={<Trans>Separate with commas. Leave empty to let everyone in your domains sign in.</Trans>}
+        value={groups}
+        onChange={setGroups}
+      />
       {warnings.map((w) => (
         <Alert key={w}>
           <AlertDescription>{w}</AlertDescription>
         </Alert>
       ))}
       {s && <Identity saml={s} />}
-    </>
+    </SaveCard>
   )
 }

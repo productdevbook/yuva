@@ -1,19 +1,17 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
-import { SaveForm } from "@/components/SaveForm"
+import { SaveCard } from "@/features/settings/Card"
 import { FieldRow, TextField } from "@/features/settings/inputs"
 import { useSsoMutations } from "@/features/settings/workspace/ssoQueries"
 import type { SsoSettings } from "@/lib/api"
-import { toast } from "@/lib/toast"
 
 export const words = (v: string) => v.split(/[\s,]+/).filter(Boolean)
 
 const plain = { autoCapitalize: "off", spellCheck: false, autoComplete: "off" } as const
 
-export function OidcForm({ sso }: { sso: SsoSettings }) {
-  const { t } = useLingui()
+export function OidcForm({ sso, lead }: { sso: SsoSettings; lead: React.ReactNode }) {
   const { saveProvider } = useSsoMutations()
   const o = sso.oidc
   const [issuer, setIssuer] = useState(o?.issuer ?? "")
@@ -37,7 +35,10 @@ export function OidcForm({ sso }: { sso: SsoSettings }) {
     allowed_groups: o.allowed_groups,
   }
   return (
-    <SaveForm
+    <SaveCard
+      title={<Trans>Provider</Trans>}
+      text={<Trans>Sign-ins in your domains are checked with this identity provider.</Trans>}
+      note={<Trans>Yuva reads the provider’s discovery document when you save.</Trans>}
       changed={!!secret.trim() || (saved ? JSON.stringify(body) !== JSON.stringify(saved) : !!issuer.trim())}
       ready={!!body.issuer && !!body.client_id && (!!o || !!secret.trim())}
       saving={saveProvider.isPending}
@@ -46,14 +47,12 @@ export function OidcForm({ sso }: { sso: SsoSettings }) {
         saveProvider.mutate(
           { ...body, client_secret: secret.trim() || undefined },
           {
-            onSuccess: () => {
-              setSecret("")
-              toast(t`Provider saved. Its discovery document was read.`)
-            },
+            onSuccess: () => setSecret(""),
           }
         )
       }
     >
+      {lead}
       <FieldRow
         id="sso-redirect"
         label={<Trans>Redirect URI</Trans>}
@@ -119,6 +118,6 @@ export function OidcForm({ sso }: { sso: SsoSettings }) {
         value={groups}
         onChange={setGroups}
       />
-    </SaveForm>
+    </SaveCard>
   )
 }

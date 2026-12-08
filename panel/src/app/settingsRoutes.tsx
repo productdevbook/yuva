@@ -10,6 +10,7 @@ function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 }
 
 const AddressesPage = page(() => import("@/features/settings/you/AddressesPage"), "AddressesPage")
+const ApiKeyNewPage = page(() => import("@/features/settings/connections/ApiKeyNewPage"), "ApiKeyNewPage")
 const ApiKeysPage = page(() => import("@/features/settings/connections/ApiKeysPage"), "ApiKeysPage")
 const AppearancePage = page(() => import("@/features/settings/you/AppearancePage"), "AppearancePage")
 const AssistantPage = page(() => import("@/features/settings/connections/AssistantPage"), "AssistantPage")
@@ -79,6 +80,7 @@ export function SettingsRoutes() {
       <Route path="members" element={<Navigate to="/team" replace />} />
       <Route path="teams" element={<Navigate to="/team/teams" replace />} />
       <Route path="api-keys" element={<ApiKeysPage />} />
+      <Route path="api-keys/new" element={<ApiKeyNewPage />} />
       <Route path="webhooks" element={<WebhooksPage />} />
       <Route path="webhooks/:webhookId" element={<WebhookPage />} />
       <Route path="connected-apps" element={<ConnectedAppsPage />} />

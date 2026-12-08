@@ -1,33 +1,31 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { PlusIcon, UsersIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
-import { ConfirmDialog } from "@/components/ConfirmDialog"
-import { useEditing } from "@/components/editing"
-import { EditArea, EditChoice, EditPick, EditText, InlineEdit } from "@/components/InlineEdit"
+import { EmptyPage } from "@/components/EmptyPage"
+import { PersonAvatar } from "@/components/PersonAvatar"
+import { ProductMark } from "@/components/ProductMark"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { EmptyPage } from "@/components/EmptyPage"
-import { ErrorAlert } from "@/components/ErrorAlert"
-import { SettingRow } from "@/components/SettingRow"
-import { SettingsPart } from "@/components/SettingsPart"
-import { capValid, useAssignmentModes } from "@/features/settings/AssignmentFields"
+import { Input } from "@/components/ui/input"
+import { LinkForm } from "@/features/linking/LinkForm"
+import { capValid } from "@/features/settings/AssignmentFields"
+import { DangerCard, Lead, SaveCard } from "@/features/settings/Card"
+import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
+import { Optional, RadioList } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
+import { ListCard } from "@/features/settings/team/ListCard"
+import { ApiError, api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
-import { useErrorText } from "@/lib/errors"
+import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { toast } from "@/lib/toast"
 import { memberName, useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
-const NAME_MAX = 64
-const DESCRIPTION_MAX = 500
-const CAP_MAX = 500
-
-function useTeamPatch(team: Team) {
+function useSaveTeam(team: Team) {
   const { workspaceId: ws } = useSession()
   return useChange(
     (body: { name?: string; description?: string; assignment_mode?: AssignmentMode; assignment_cap?: number | null }) =>
@@ -36,386 +34,362 @@ function useTeamPatch(team: Team) {
   )
 }
 
-function NameEdit({ team }: { team: Team }) {
-  const { t } = useLingui()
+function General({ team, editable }: { team: Team; editable: boolean }) {
+  const teams = useTeams().data ?? []
+  const save = useSaveTeam(team)
   const [name, setName] = useState(team.name)
-  const patch = useTeamPatch(team)
-  const value = name.trim()
-  const problem = !value
-    ? t`Enter a name for the team.`
-    : value.length > NAME_MAX
-      ? t`Shorten the name to 64 characters or fewer.`
-      : undefined
+  const [description, setDescription] = useState(team.description)
+  const [touched, setTouched] = useState(false)
+  const n = name.trim()
+  const taken = teams.some((x) => x.id !== team.id && x.name.toLocaleLowerCase() === n.toLocaleLowerCase())
+  const conflict = save.error instanceof ApiError && save.error.status === 409
   return (
-    <InlineEdit
-      invalid={!!problem}
-      dirty={name !== team.name}
-      errorField="name"
-      onSave={() => patch.mutateAsync({ name: value })}
+    <SaveCard
+      title={<Trans>Name and description</Trans>}
+      text={<Trans>Used in assignment and filters; the description shows under the name in the team list.</Trans>}
+      changed={n !== team.name || description.trim() !== team.description}
+      ready={!!n && !taken}
+      saving={save.isPending}
+      error={conflict ? undefined : save.error}
+      onSave={() => save.mutate({ name: n, description: description.trim() })}
     >
-      <EditText
-        id="name"
+      <TextField
+        id="team-name"
         label={<Trans>Name</Trans>}
-        hint={<Trans>The name is unique in the workspace.</Trans>}
-        problem={problem}
+        hint={<Trans>Unique in the workspace; up to 64 characters.</Trans>}
+        error={((touched && taken) || conflict) && <Trans>There is already a team with this name.</Trans>}
+        maxLength={64}
+        disabled={!editable}
+        className="max-w-[400px]"
         value={name}
+        onBlur={() => setTouched(true)}
         onChange={setName}
       />
-    </InlineEdit>
-  )
-}
-
-function DescriptionEdit({ team }: { team: Team }) {
-  const { t } = useLingui()
-  const [description, setDescription] = useState(team.description)
-  const patch = useTeamPatch(team)
-  const tooLong = description.length > DESCRIPTION_MAX
-  return (
-    <InlineEdit
-      invalid={tooLong}
-      dirty={description !== team.description}
-      errorField="description"
-      onSave={() => patch.mutateAsync({ description: description.trim() })}
-    >
-      <EditArea
-        id="description"
-        label={<Trans>Description</Trans>}
-        hint={<Trans>At most 500 characters.</Trans>}
-        problem={tooLong ? t`Shorten the description to 500 characters or fewer.` : undefined}
-        optional
+      <TextField
+        id="team-description"
+        label={
+          <>
+            <Trans>Description</Trans> <Optional />
+          </>
+        }
+        hint={<Trans>Up to 500 characters.</Trans>}
+        maxLength={500}
+        disabled={!editable}
         value={description}
         onChange={setDescription}
       />
-    </InlineEdit>
+    </SaveCard>
   )
 }
 
-function ModeEdit({ team }: { team: Team }) {
+function Assignment({ team, editable }: { team: Team; editable: boolean }) {
   const { t } = useLingui()
-  const modes = useAssignmentModes()
-  const [mode, setMode] = useState<AssignmentMode>(team.assignment_mode)
-  const patch = useTeamPatch(team)
+  const save = useSaveTeam(team)
+  const [mode, setMode] = useState(team.assignment_mode)
+  const saved = team.assignment_cap ? String(team.assignment_cap) : ""
+  const [cap, setCap] = useState(saved)
+  const [touched, setTouched] = useState(false)
+  const bad = !capValid(cap)
   return (
-    <InlineEdit dirty={mode !== team.assignment_mode} onSave={() => patch.mutateAsync({ assignment_mode: mode })}>
-      <EditChoice
-        id="mode"
-        label={t`Method`}
-        value={mode}
-        options={modes.map(([value, title]) => ({ value, title }))}
-        onChange={setMode}
-      />
-    </InlineEdit>
-  )
-}
-
-function CapEdit({ team }: { team: Team }) {
-  const { t } = useLingui()
-  const before = team.assignment_cap ? String(team.assignment_cap) : ""
-  const [cap, setCap] = useState(before)
-  const patch = useTeamPatch(team)
-  return (
-    <InlineEdit
-      invalid={!capValid(cap)}
-      dirty={cap !== before}
-      errorField="cap"
-      onSave={() => patch.mutateAsync({ assignment_cap: cap === "" ? null : Number(cap) })}
+    <SaveCard
+      title={<Trans>Automatic assignment</Trans>}
+      text={<Trans>Who gets a conversation given to the team without a member.</Trans>}
+      note={<Trans>From 1 to 500, or empty for no limit. Assigning by hand ignores these settings.</Trans>}
+      changed={mode !== team.assignment_mode || cap !== saved}
+      ready={!bad}
+      saving={save.isPending}
+      error={save.error}
+      onSave={() => save.mutate({ assignment_mode: mode, assignment_cap: cap === "" ? null : Number(cap) })}
     >
-      <EditText
-        id="cap"
-        label={<Trans>Most open conversations per member</Trans>}
-        hint={<Trans>Leave empty for no limit. Assigning by hand ignores the limit.</Trans>}
-        problem={capValid(cap) ? undefined : t`Enter a whole number from 1 to ${CAP_MAX}, or leave it empty.`}
-        type="number"
-        inputMode="numeric"
-        placeholder={t`No limit`}
-        value={cap}
-        onChange={setCap}
+      <RadioList<AssignmentMode>
+        id="team-assignment"
+        label={t`Automatic assignment`}
+        value={mode}
+        disabled={!editable}
+        onChange={setMode}
+        options={[
+          { value: "off", title: t`Off`, hint: t`Conversations wait unassigned; a team member takes one.` },
+          {
+            value: "round_robin",
+            title: t`Round robin`,
+            hint: t`The member who waited longest since their last conversation gets it.`,
+          },
+          {
+            value: "least_open",
+            title: t`Fewest open conversations`,
+            hint: t`On a tie, the member who waited longest gets it.`,
+          },
+        ]}
       />
-    </InlineEdit>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="team-cap" className="text-[13px] font-medium">
+          <Trans>Most open conversations per member</Trans> <Optional />
+        </label>
+        <Input
+          id="team-cap"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={500}
+          placeholder={t`No limit`}
+          className="max-w-32"
+          disabled={!editable}
+          aria-invalid={(touched && bad) || undefined}
+          value={cap}
+          onBlur={() => setTouched(true)}
+          onChange={(e) => setCap(e.target.value)}
+        />
+        <p className={touched && bad ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
+          {touched && bad ? (
+            <Trans>Enter a whole number from 1 to 500, or leave it empty.</Trans>
+          ) : (
+            <Trans>A member at this number gets no new ones; open conversations count across the workspace.</Trans>
+          )}
+        </p>
+      </div>
+    </SaveCard>
   )
 }
 
-function AddEdit({ team, kind }: { team: Team; kind: "members" | "inboxes" }) {
+type Adding = "members" | "inboxes" | null
+
+function Access({
+  team,
+  editable,
+  adding,
+  setAdding,
+}: {
+  team: Team
+  editable: boolean
+  adding: Adding
+  setAdding: (a: Adding) => void
+}) {
+  const { t } = useLingui()
+  const text = useEnumText()
   const { workspaceId: ws } = useSession()
   const members = useMembers().data ?? []
   const inboxes = useInboxes().data ?? []
-  const [chosen, setChosen] = useState<string[]>([])
-  const save = useChange(async () => {
-    for (const id of chosen) {
-      if (kind === "members")
+  const change = useChange(async ({ kind, ids, on }: { kind: "members" | "inboxes"; ids: string[]; on: boolean }) => {
+    for (const id of ids) {
+      if (kind === "members") {
+        const member = { params: { path: { teamId: team.id, memberId: id } } }
         await unwrap(
-          api.PUT("/v1/teams/{teamId}/members/{memberId}", { params: { path: { teamId: team.id, memberId: id } } })
+          on
+            ? api.PUT("/v1/teams/{teamId}/members/{memberId}", member)
+            : api.DELETE("/v1/teams/{teamId}/members/{memberId}", member)
         )
-      else
+      } else {
+        const inbox = { params: { path: { teamId: team.id, inboxId: id } } }
         await unwrap(
-          api.PUT("/v1/teams/{teamId}/inboxes/{inboxId}", { params: { path: { teamId: team.id, inboxId: id } } })
+          on
+            ? api.PUT("/v1/teams/{teamId}/inboxes/{inboxId}", inbox)
+            : api.DELETE("/v1/teams/{teamId}/inboxes/{inboxId}", inbox)
         )
+      }
     }
   }, keys.teams(ws))
-  const options =
-    kind === "members"
-      ? members.filter((m) => !team.member_ids.includes(m.id)).map((m) => [m.id, memberName(m)] as const)
-      : inboxes.filter((i) => !team.inbox_ids.includes(i.id)).map((i) => [i.id, i.name] as const)
-  return (
-    <InlineEdit
-      invalid={chosen.length === 0}
-      dirty={chosen.length > 0}
-      submit={<Trans>Add</Trans>}
-      onSave={save.mutateAsync}
-    >
-      <EditPick
-        id={`add-${kind}`}
-        label={kind === "members" ? <Trans>Members</Trans> : <Trans>Inboxes</Trans>}
-        value={chosen}
-        options={options}
-        empty={<Trans>Nothing left to add.</Trans>}
-        onChange={setChosen}
-      />
-    </InlineEdit>
-  )
-}
-
-const ADD_MEMBERS = "add-members"
-
-function AddMemberAction() {
-  const editing = useEditing()
-  return (
-    <Button
-      onClick={() => {
-        editing.request(ADD_MEMBERS)
-        setTimeout(() => document.getElementById(ADD_MEMBERS)?.scrollIntoView({ block: "center", behavior: "smooth" }))
-      }}
-    >
-      <Trans>Add member</Trans>
-    </Button>
-  )
-}
-
-function TeamDetail({ team, onDelete }: { team: Team; onDelete: () => void }) {
-  const { t } = useLingui()
-  const { workspaceId: ws, canManage } = useSession()
-  const modes = new Map(useAssignmentModes())
-  const text = useEnumText()
-  const members = useMembers().data ?? []
-  const inboxes = useInboxes().data ?? []
-  const refresh = keys.teams(ws)
-  const takeMember = useChange(
-    (memberId: string) =>
-      unwrap(api.DELETE("/v1/teams/{teamId}/members/{memberId}", { params: { path: { teamId: team.id, memberId } } })),
-    refresh
-  )
-  const takeInbox = useChange(
-    (inboxId: string) =>
-      unwrap(api.DELETE("/v1/teams/{teamId}/inboxes/{inboxId}", { params: { path: { teamId: team.id, inboxId } } })),
-    refresh
-  )
-  const who = team.member_ids.flatMap((id) => members.find((m) => m.id === id) ?? [])
-  const where = team.inbox_ids.flatMap((id) => inboxes.find((i) => i.id === id) ?? [])
-  const managers = t`Owners and admins change this.`
+  const inTeam = members.filter((m) => team.member_ids.includes(m.id))
+  const outside = members.filter((m) => !team.member_ids.includes(m.id))
+  const granted = inboxes.filter((i) => team.inbox_ids.includes(i.id))
+  const closed = inboxes.filter((i) => !team.inbox_ids.includes(i.id))
+  const names = (xs: { name: string }[]) =>
+    xs.length > 2
+      ? t`${xs.length} others`
+      : new Intl.ListFormat(undefined, { type: "conjunction" }).format(xs.map((x) => x.name))
+  const run = (kind: "members" | "inboxes", ids: string[], on: boolean) =>
+    change.mutate({ kind, ids, on }, { onSuccess: () => setAdding(null) })
   return (
     <>
-      <SettingsPart rows title={<Trans>General</Trans>}>
-        <SettingRow
-          name={<Trans>Name</Trans>}
-          description={<Trans>How the team is named in assignment and filters.</Trans>}
-          value={team.name}
-          flash={team.name}
-          edit={canManage ? { label: <Trans>Edit</Trans>, render: () => <NameEdit team={team} /> } : undefined}
-        />
-        <SettingRow
-          name={<Trans>Description</Trans>}
-          description={canManage ? t`What this team handles.` : managers}
-          value={team.description}
-          empty={t`Not set`}
-          flash={team.description}
-          edit={
-            canManage
-              ? {
-                  label: team.description ? <Trans>Edit</Trans> : <Trans>Add</Trans>,
-                  render: () => <DescriptionEdit team={team} />,
-                }
-              : undefined
-          }
-        />
-      </SettingsPart>
-      <SettingsPart rows title={<Trans>Automatic assignment</Trans>}>
-        <SettingRow
-          name={<Trans>Method</Trans>}
-          description={<Trans>How conversations given to the team without a member are handed out.</Trans>}
-          value={modes.get(team.assignment_mode)}
-          flash={team.assignment_mode}
-          edit={canManage ? { label: <Trans>Change</Trans>, render: () => <ModeEdit team={team} /> } : undefined}
-        />
-        {team.assignment_mode !== "off" && (
-          <SettingRow
-            name={<Trans>Limit per member</Trans>}
-            description={<Trans>The most open conversations a member gets from this pool, from 1 to 500.</Trans>}
-            value={team.assignment_cap}
-            empty={t`No limit`}
-            flash={team.assignment_cap}
-            edit={
-              canManage
-                ? {
-                    label: team.assignment_cap ? <Trans>Edit</Trans> : <Trans>Add</Trans>,
-                    render: () => <CapEdit team={team} />,
-                  }
-                : undefined
-            }
-          />
-        )}
-      </SettingsPart>
-      <SettingsPart
-        rows
+      <ListCard
         title={<Trans>Members</Trans>}
         text={
-          who.length === 0 ? (
-            <Trans>Nobody is in this team yet.</Trans>
-          ) : (
-            <Trans>Adding and removing take effect at once.</Trans>
-          )
+          <Trans>They see the conversations in the team’s inboxes; conversations given to the team go to them.</Trans>
         }
-      >
-        {who.map((m) => (
-          <SettingRow
-            key={m.id}
-            name={memberName(m)}
-            description={text.role[m.role]}
-            action={
-              canManage
-                ? {
-                    label: <Trans>Remove</Trans>,
-                    disabled: takeMember.isPending,
-                    onClick: () => takeMember.mutate(m.id),
-                  }
-                : undefined
-            }
-          />
-        ))}
-        {canManage && (
-          <SettingRow
-            name={<Trans>Add members</Trans>}
-            description={<Trans>Choose who joins this team.</Trans>}
-            rowId={ADD_MEMBERS}
-            edit={{ label: <Trans>Add</Trans>, render: () => <AddEdit team={team} kind="members" /> }}
-          />
-        )}
-        <ErrorAlert error={takeMember.error} />
-      </SettingsPart>
-      <SettingsPart
-        rows
+        note={<Trans>Adding and removing take effect at once; a team has at most 500 members.</Trans>}
+        addLabel={t`Add member`}
+        editable={editable}
+        busy={change.isPending}
+        error={change.error}
+        adding={adding === "members"}
+        onAdding={(on) => setAdding(on ? "members" : null)}
+        outside={
+          outside.length > 0 && <Trans>{names(outside.map((m) => ({ name: memberName(m) })))} not in the team</Trans>
+        }
+        items={inTeam.map((m) => ({
+          id: m.id,
+          name: memberName(m),
+          icon: <PersonAvatar name={memberName(m)} size="sm" />,
+          end: <span className="text-muted-foreground max-sm:hidden">{text.role[m.role]}</span>,
+        }))}
+        choices={outside.map((m) => ({ id: m.id, name: memberName(m), text: text.role[m.role] }))}
+        onAdd={(ids) => run("members", ids, true)}
+        onRemove={(id) => run("members", [id], false)}
+      />
+      <ListCard
         title={<Trans>Inboxes</Trans>}
+        text={<Trans>The team’s members see the conversations of these inboxes.</Trans>}
+        note={<Trans>Adding and removing take effect at once; a team sees at most 100 inboxes.</Trans>}
+        addLabel={t`Add inbox`}
+        editable={editable}
+        busy={change.isPending}
+        error={null}
+        adding={adding === "inboxes"}
+        onAdding={(on) => setAdding(on ? "inboxes" : null)}
+        outside={closed.length > 0 && <Trans>{names(closed)} not open to this team</Trans>}
+        items={granted.map((i) => ({ id: i.id, name: i.name, icon: <ProductMark inbox={i} /> }))}
+        choices={closed.map((i) => ({ id: i.id, name: i.name }))}
+        onAdd={(ids) => run("inboxes", ids, true)}
+        onRemove={(id) => run("inboxes", [id], false)}
+      />
+    </>
+  )
+}
+
+function DeleteTeam({ team, open, onOpen }: { team: Team; open: boolean; onOpen: (on: boolean) => void }) {
+  const navigate = useNavigate()
+  const { workspaceId: ws } = useSession()
+  const remove = useChange(
+    () => unwrap(api.DELETE("/v1/teams/{teamId}", { params: { path: { teamId: team.id } } })),
+    keys.teams(ws)
+  )
+  const name = team.name
+  return (
+    <>
+      <DangerCard
+        title={<Trans>Delete team</Trans>}
         text={
-          where.length === 0 ? (
-            <Trans>The team has no inbox yet.</Trans>
-          ) : (
-            <Trans>
-              The team's members see the conversations of these inboxes. Adding and removing take effect at once.
-            </Trans>
-          )
+          <Trans>
+            Members lose the inbox access the team gave them; conversations given to the team lose it but keep their
+            assignee.
+          </Trans>
         }
-      >
-        {where.map((i) => (
-          <SettingRow
-            key={i.id}
-            name={i.name}
-            description={<Trans>Members of this team can see it.</Trans>}
-            action={
-              canManage
-                ? { label: <Trans>Remove</Trans>, disabled: takeInbox.isPending, onClick: () => takeInbox.mutate(i.id) }
-                : undefined
-            }
-          />
-        ))}
-        {canManage && (
-          <SettingRow
-            name={<Trans>Add inboxes</Trans>}
-            description={<Trans>Choose which inboxes the team can see.</Trans>}
-            edit={{ label: <Trans>Add</Trans>, render: () => <AddEdit team={team} kind="inboxes" /> }}
-          />
-        )}
-        <ErrorAlert error={takeInbox.error} />
-      </SettingsPart>
-      {canManage && (
-        <SettingsPart rows danger title={<Trans>Danger zone</Trans>}>
-          <SettingRow
-            name={<Trans>Delete the team</Trans>}
-            description={<Trans>Its members lose the inbox access the team gave them.</Trans>}
-            danger
-            action={{ label: <Trans>Delete…</Trans>, onClick: onDelete }}
-          />
-        </SettingsPart>
+        note={<Trans>This cannot be undone; the members and inboxes stay in the workspace.</Trans>}
+        action={
+          <Button variant="destructive" size="sm" onClick={() => onOpen(true)}>
+            <Trans>Delete team…</Trans>
+          </Button>
+        }
+      />
+      {open && (
+        <LinkForm
+          title={<Trans>Delete {name}?</Trans>}
+          description={
+            <Trans>
+              Its members lose the inbox access the team gave them, and its conversations lose the team but keep their
+              assignee.
+            </Trans>
+          }
+          submit={<Trans>Delete team</Trans>}
+          destructive
+          ready
+          busy={remove.isPending}
+          error={remove.error}
+          onSubmit={() =>
+            remove.mutate(undefined, { onSuccess: () => void navigate("/team/teams", { replace: true }) })
+          }
+          onClose={() => onOpen(false)}
+        >
+          {null}
+        </LinkForm>
       )}
     </>
   )
 }
 
+function Summary({ team }: { team: Team }) {
+  const modes = {
+    off: null,
+    round_robin: <Trans>in turn</Trans>,
+    least_open: <Trans>by fewest open conversations</Trans>,
+  }
+  const how = modes[team.assignment_mode]
+  const cap = team.assignment_cap
+  if (!how)
+    return (
+      <Lead>
+        <Trans>Conversations given to the team and nobody else wait until a team member takes them.</Trans>
+      </Lead>
+    )
+  return (
+    <Lead>
+      <Trans>
+        Conversations given to the team and nobody else are assigned <b>{how}</b>
+      </Trans>
+      {cap ? (
+        <>
+          {" "}
+          <Trans>
+            to a member with <b>fewer than {cap}</b> open conversations.
+          </Trans>
+        </>
+      ) : (
+        "."
+      )}
+    </Lead>
+  )
+}
+
 export function TeamPage() {
   const { teamId } = useParams()
-  const navigate = useNavigate()
-  const errorText = useErrorText()
-  const { workspaceId: ws, canManage } = useSession()
+  const { i18n } = useLingui()
+  const { canManage } = useSession()
   const teams = useTeams()
   const team = teams.data?.find((x) => x.id === teamId)
   const [deleting, setDeleting] = useState(false)
-  const drop = useChange(
-    (id: string) => unwrap(api.DELETE("/v1/teams/{teamId}", { params: { path: { teamId: id } } })),
-    keys.teams(ws)
-  )
-  const members = team?.member_ids.length ?? 0
-  const inboxes = team?.inbox_ids.length ?? 0
+  const [adding, setAdding] = useState<Adding>(null)
   return (
     <SettingsPage
       part="teams"
       back={{ label: <Trans>Teams</Trans>, to: "/team/teams" }}
       title={team?.name ?? <Trans>Team</Trans>}
-      badges={
+      icon={
+        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-muted text-muted-foreground">
+          <UsersIcon className="size-4" />
+        </span>
+      }
+      intro={team && <Trans>Team · created {formatDate(team.created_at, i18n.locale)}</Trans>}
+      meta={
         team && (
           <>
-            <Badge variant="secondary">
-              <Plural value={members} one="# member" other="# members" />
+            <Badge variant="outline">
+              <Plural value={team.member_ids.length} one="# member" other="# members" />
             </Badge>
-            <Badge variant="secondary">
-              <Plural value={inboxes} one="# inbox" other="# inboxes" />
+            <Badge variant="outline">
+              <Plural value={team.inbox_ids.length} one="# inbox" other="# inboxes" />
             </Badge>
           </>
         )
       }
-      actions={team && canManage ? <AddMemberAction /> : undefined}
+      actions={
+        team &&
+        canManage && (
+          <Button onClick={() => setAdding("members")}>
+            <PlusIcon data-icon="inline-start" />
+            <Trans>Add member</Trans>
+          </Button>
+        )
+      }
       menu={
         team && canManage
-          ? [{ label: <Trans>Delete the team…</Trans>, danger: true, onSelect: () => setDeleting(true) }]
+          ? [{ label: <Trans>Delete team…</Trans>, danger: true, onSelect: () => setDeleting(true) }]
           : undefined
       }
     >
       <Loaded query={teams}>
         {() =>
           team ? (
-            <TeamDetail key={team.id} team={team} onDelete={() => setDeleting(true)} />
+            <>
+              <Summary team={team} />
+              <General key={`${team.name}|${team.description}`} team={team} editable={canManage} />
+              <Assignment key={`${team.assignment_mode}|${team.assignment_cap}`} team={team} editable={canManage} />
+              <Access team={team} editable={canManage} adding={adding} setAdding={setAdding} />
+              {canManage && <DeleteTeam team={team} open={deleting} onOpen={setDeleting} />}
+            </>
           ) : (
             <EmptyPage title={<Trans>This team does not exist any more.</Trans>} />
           )
         }
       </Loaded>
-      {deleting && team && (
-        <ConfirmDialog
-          request={{
-            title: <Trans>Delete {team.name}?</Trans>,
-            description: (
-              <Trans>
-                Its members lose the inbox access the team gave them, and its conversations lose the team but keep their
-                assignee.
-              </Trans>
-            ),
-            confirm: <Trans>Delete</Trans>,
-            run: () =>
-              drop.mutateAsync(team.id).then(
-                () => navigate("/team/teams", { replace: true }),
-                (err: unknown) => toast(errorText(err))
-              ),
-          }}
-          onClose={() => setDeleting(false)}
-        />
-      )}
     </SettingsPage>
   )
 }

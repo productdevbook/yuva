@@ -1,14 +1,15 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { LinkForm } from "@/features/linking/LinkForm"
-import { PickField, TextField } from "@/features/settings/inputs"
+import { SaveCard } from "@/features/settings/Card"
+import { TextField } from "@/features/settings/inputs"
+import { Optional, Segments } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type IssueIntegrationCreate, type IssueProvider } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
-export type Reveal = { name: string; secret: string }
+export type Reveal = { id: string; secret: string }
 
 export const NAMES: Record<IssueProvider, string> = { github: "GitHub", linear: "Linear" }
 
@@ -28,7 +29,11 @@ export function TargetField({
   return (
     <TextField
       id={id}
-      label={<Trans>Default target</Trans>}
+      label={
+        <>
+          <Trans>Default target</Trans> <Optional />
+        </>
+      }
       hint={
         github ? (
           <Trans>Where new issues go when nobody picks a repository, as owner/repo.</Trans>
@@ -45,7 +50,8 @@ export function TargetField({
   )
 }
 
-export function ConnectDialog({ onClose, onSecret }: { onClose: () => void; onSecret: (r: Reveal) => void }) {
+export function ConnectCard({ onClose, onSecret }: { onClose: () => void; onSecret: (r: Reveal) => void }) {
+  const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const [provider, setProvider] = useState<IssueProvider>("github")
   const [name, setName] = useState("")
@@ -58,19 +64,21 @@ export function ConnectDialog({ onClose, onSecret }: { onClose: () => void; onSe
     keys.issueIntegrations(ws)
   )
   return (
-    <LinkForm
+    <SaveCard
       title={<Trans>Connect a tracker</Trans>}
-      description={
+      text={
         <Trans>
           Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and
           write issues.
         </Trans>
       }
+      note={<Trans>Once connected, the webhook secret is shown once.</Trans>}
       submit={<Trans>Connect</Trans>}
-      busy={connect.isPending}
-      ready={!!token.trim()}
+      changed={!!token.trim()}
+      saving={connect.isPending}
       error={connect.error}
-      onSubmit={() =>
+      onCancel={onClose}
+      onSave={() =>
         connect.mutate(
           {
             provider,
@@ -82,16 +90,14 @@ export function ConnectDialog({ onClose, onSecret }: { onClose: () => void; onSe
           {
             onSuccess: (r) => {
               onClose()
-              if (r.webhook_secret) onSecret({ name: r.integration.name, secret: r.webhook_secret })
+              if (r.webhook_secret) onSecret({ id: r.integration.id, secret: r.webhook_secret })
             },
           }
         )
       }
-      onClose={onClose}
     >
-      <PickField<IssueProvider>
-        id="tracker-provider"
-        label={<Trans>Tracker</Trans>}
+      <Segments<IssueProvider>
+        label={t`Tracker`}
         value={provider}
         options={Object.entries(NAMES) as [IssueProvider, string][]}
         onChange={setProvider}
@@ -99,7 +105,7 @@ export function ConnectDialog({ onClose, onSecret }: { onClose: () => void; onSe
       <TextField
         {...secretBox}
         id="tracker-token"
-        label={github ? <Trans>Fine-grained token</Trans> : <Trans>API key</Trans>}
+        label={github ? <Trans>Fine-grained access token</Trans> : <Trans>API key</Trans>}
         hint={
           github ? (
             <Trans>Limit it to the repositories issues go to, with read and write access to Issues.</Trans>
@@ -108,29 +114,41 @@ export function ConnectDialog({ onClose, onSecret }: { onClose: () => void; onSe
           )
         }
         autoFocus
+        className="max-w-[400px]"
         value={token}
         onChange={setToken}
       />
       {github && (
         <TextField
           id="tracker-api-url"
-          label={<Trans>GitHub Enterprise Server API</Trans>}
-          hint={<Trans>Leave empty for github.com. Otherwise the server's API, https://host/api/v3.</Trans>}
+          label={
+            <>
+              <Trans>GitHub Enterprise Server API</Trans> <Optional />
+            </>
+          }
+          hint={<Trans>Leave empty for github.com. Otherwise the server’s API, https://host/api/v3.</Trans>}
           type="url"
           placeholder="https://github.example.com/api/v3"
+          className="max-w-[400px]"
           value={apiUrl}
           onChange={setApiUrl}
         />
       )}
-      <TargetField id="tracker-target" github={github} value={target} onChange={setTarget} />
-      <TextField
-        id="tracker-name"
-        label={<Trans>Name</Trans>}
-        hint={<Trans>Shown to your team. Optional.</Trans>}
-        maxLength={100}
-        value={name}
-        onChange={setName}
-      />
-    </LinkForm>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <TargetField id="tracker-target" github={github} value={target} onChange={setTarget} />
+        <TextField
+          id="tracker-name"
+          label={
+            <>
+              <Trans>Name</Trans> <Optional />
+            </>
+          }
+          hint={<Trans>Shown to your team.</Trans>}
+          maxLength={100}
+          value={name}
+          onChange={setName}
+        />
+      </div>
+    </SaveCard>
   )
 }

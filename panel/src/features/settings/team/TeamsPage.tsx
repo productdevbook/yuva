@@ -1,124 +1,167 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
-import type { Removal } from "@/components/RemoveButton"
-import { SelectList } from "@/components/SelectList"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { LinkForm } from "@/features/linking/LinkForm"
+import { ApiError, api, unwrap } from "@/lib/api"
+import { Card, CardRow, Lead, SaveCard } from "@/features/settings/Card"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
+import { Optional } from "@/features/settings/Options"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { api, unwrap } from "@/lib/api"
+import { useAddress } from "@/hooks/use-address"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { useTeams } from "@/lib/workspace"
+import { useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
-const NAME_MAX = 64
-const DESCRIPTION_MAX = 500
-
-function NewTeamDialog({ onClose }: { onClose: () => void }) {
+function NewTeam({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { workspaceId: ws } = useSession()
+  const teams = useTeams().data ?? []
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
-  const save = useChange(
-    (body: { name: string; description: string }) => unwrap(api.POST("/v1/teams", { body })),
+  const [touched, setTouched] = useState(false)
+  const create = useChange(
+    () => unwrap(api.POST("/v1/teams", { body: { name: name.trim(), description: description.trim() } })),
     keys.teams(ws)
   )
-  const value = name.trim()
+  const taken = teams.some((x) => x.name.toLocaleLowerCase() === name.trim().toLocaleLowerCase())
+  const conflict = create.error instanceof ApiError && create.error.status === 409
   return (
-    <LinkForm
+    <SaveCard
       title={<Trans>New team</Trans>}
-      description={<Trans>Members, inboxes and assignment are set on the team's page.</Trans>}
+      text={<Trans>You set its members, inboxes and automatic assignment on the team’s page.</Trans>}
+      note={<Trans>Name up to 64 characters, description up to 500.</Trans>}
       submit={<Trans>Create team</Trans>}
-      busy={save.isPending}
-      ready={!!value && value.length <= NAME_MAX && description.length <= DESCRIPTION_MAX}
-      error={save.error}
-      onSubmit={() =>
-        save.mutate(
-          { name: value, description: description.trim() },
-          { onSuccess: (made) => void navigate(`/team/teams/${made.id}`) }
-        )
-      }
-      onClose={onClose}
+      changed={!!name.trim()}
+      ready={!taken}
+      saving={create.isPending}
+      error={conflict ? undefined : create.error}
+      onCancel={onClose}
+      onSave={() => create.mutate(undefined, { onSuccess: (team) => void navigate(`/team/teams/${team.id}`) })}
     >
       <TextField
         id="team-name"
         label={<Trans>Name</Trans>}
         autoFocus
-        maxLength={NAME_MAX}
+        maxLength={64}
         placeholder={t`Billing`}
+        className="max-w-[400px]"
+        error={((touched && taken) || conflict) && <Trans>There is already a team with this name.</Trans>}
         value={name}
+        onBlur={() => setTouched(true)}
         onChange={setName}
       />
       <TextField
         id="team-description"
-        label={<Trans>Description</Trans>}
-        maxLength={DESCRIPTION_MAX}
+        label={
+          <>
+            <Trans>Description</Trans> <Optional />
+          </>
+        }
+        maxLength={500}
         value={description}
         onChange={setDescription}
       />
-    </LinkForm>
+    </SaveCard>
+  )
+}
+
+function Coverage() {
+  const teams = useTeams().data ?? []
+  const inboxes = useInboxes().data ?? []
+  const agents = (useMembers().data ?? []).filter((m) => m.role === "agent")
+  const bareInboxes = inboxes.filter((i) => !teams.some((x) => x.inbox_ids.includes(i.id))).length
+  const bareAgents = agents.filter((m) => !teams.some((x) => x.member_ids.includes(m.id))).length
+  if (teams.length === 0) return null
+  return (
+    <Lead>
+      {bareInboxes === 0 ? (
+        <Trans>Every inbox is open to at least one team</Trans>
+      ) : (
+        <span className="text-warn">
+          <Plural value={bareInboxes} one="# inbox is in no team" other="# inboxes are in no team" />
+        </span>
+      )}
+      {", "}
+      {bareAgents === 0 ? (
+        <Trans>every agent is in at least one team.</Trans>
+      ) : (
+        <span className="text-warn">
+          <Plural
+            value={bareAgents}
+            one="# agent is in no team and sees no inbox."
+            other="# agents are in no team and see no inbox."
+          />
+        </span>
+      )}
+    </Lead>
   )
 }
 
 export function TeamsPage() {
   const { t } = useLingui()
-  const { workspaceId: ws, canManage } = useSession()
+  const { canManage } = useSession()
   const teams = useTeams()
-  const navigate = useNavigate()
-  const [creating, setCreating] = useState(false)
-  const remove = useChange(
-    (teamId: string) => unwrap(api.DELETE("/v1/teams/{teamId}", { params: { path: { teamId } } })),
-    keys.teams(ws)
-  )
-  const removal: Removal | undefined = canManage
-    ? {
-        description: (
-          <Trans>
-            Its members lose the inbox access the team gave them, and its conversations lose the team but keep their
-            assignee.
-          </Trans>
-        ),
-        run: remove.mutateAsync,
-      }
-    : undefined
-  const add = canManage && (
-    <Button onClick={() => setCreating(true)}>
-      <Trans>New team</Trans>
-    </Button>
-  )
+  const { params, set } = useAddress()
+  const adding = canManage && params.has("new")
+  const count = teams.data?.length ?? 0
   return (
-    <SettingsPage part="teams" list actions={!!teams.data?.length && add}>
+    <SettingsPage
+      part="teams"
+      intro={
+        <Trans>Group members such as billing or support; every member of a team sees the inboxes given to it.</Trans>
+      }
+      meta={count > 0 && <Badge variant="outline">{count}</Badge>}
+      actions={
+        canManage && (
+          <Button onClick={() => set({ new: "1" })}>
+            <PlusIcon data-icon="inline-start" />
+            <Trans>New team</Trans>
+          </Button>
+        )
+      }
+    >
+      <Coverage />
+      {adding && <NewTeam onClose={() => set({ new: "" })} />}
       <Loaded
         query={teams}
-        empty={<Trans>Group members, such as billing or support, and give the group its inboxes in one place.</Trans>}
-        action={add}
+        empty={
+          !adding && (
+            <Trans>Group members, such as billing or support, and give the group its inboxes in one place.</Trans>
+          )
+        }
       >
-        {(rows) => (
-          <SelectList
-            label={t`Teams`}
-            onOpen={(id) => void navigate(`/team/teams/${id}`)}
-            rows={rows.map((x) => ({
-              id: x.id,
-              name: x.name,
-              text: x.description,
-              end: (
-                <span className="shrink-0 text-muted-foreground tabular-nums">
-                  <Plural value={x.member_ids.length} one="# member" other="# members" />
-                  {" · "}
-                  <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
-                </span>
-              ),
-            }))}
-            remove={removal}
-          />
-        )}
+        {(rows) =>
+          rows.length > 0 && (
+            <Card
+              rows={
+                <div role="list" aria-label={t`Teams`}>
+                  {rows.map((x) => (
+                    <CardRow
+                      key={x.id}
+                      to={`/team/teams/${x.id}`}
+                      title={x.name}
+                      text={x.description || undefined}
+                      end={
+                        <span className="text-muted-foreground tabular-nums max-sm:hidden">
+                          <Plural value={x.member_ids.length} one="# member" other="# members" />
+                          {" · "}
+                          <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
+                        </span>
+                      }
+                    />
+                  ))}
+                </div>
+              }
+            />
+          )
+        }
       </Loaded>
-      {creating && <NewTeamDialog onClose={() => setCreating(false)} />}
     </SettingsPage>
   )
 }
