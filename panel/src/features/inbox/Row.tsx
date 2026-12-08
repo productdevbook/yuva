@@ -3,6 +3,7 @@ import { Link } from "react-router"
 
 import { ProductMark } from "@/components/ProductMark"
 import { Checkbox } from "@/components/ui/checkbox"
+import { useDensity } from "@/lib/density"
 import { formatDateTime, formatShort } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
@@ -20,6 +21,20 @@ export function RowTime({ at }: { at: string }) {
     >
       {formatShort(at, i18n.locale)}
     </time>
+  )
+}
+
+export function MessageCount({ n }: { n: number }) {
+  const { t } = useLingui()
+  if (!(n >= 2)) return null
+  return (
+    <span
+      title={t`${n} messages`}
+      aria-label={t`${n} messages`}
+      className="inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-muted px-1 text-[11px] font-medium text-muted-foreground tabular-nums"
+    >
+      {n}
+    </span>
   )
 }
 
@@ -83,6 +98,7 @@ export function Row({
 }) {
   const { t } = useLingui()
   const phone = top !== undefined
+  const compact = useDensity() === "compact"
   return (
     <div
       role="listitem"
@@ -99,7 +115,8 @@ export function Row({
           } else onOpen?.()
         }}
         className={cn(
-          "flex items-start gap-2.5 py-3 pe-4 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "flex items-start gap-2.5 pe-4 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          compact ? "py-1.5" : "py-3",
           pick ? (phone ? "ps-4 md:ps-11" : "ps-11") : "ps-4",
           (cursor || current) && "bg-muted/70"
         )}
@@ -140,7 +157,7 @@ export function Row({
         )}
       </Link>
       {pick && (
-        <div className={cn("absolute start-4 top-4 flex", phone && "max-md:hidden")}>
+        <div className={cn("absolute start-4 flex", compact ? "top-2.5" : "top-4", phone && "max-md:hidden")}>
           <Checkbox
             checked={pick.checked}
             aria-label={t`Select ${label}`}

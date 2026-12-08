@@ -5,6 +5,7 @@ import { Card } from "@/components/SettingsCard"
 import { CheckLine, Lead, RadioList, Segments } from "@/components/SettingsBlocks"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { locales, type Locale } from "@/i18n"
+import { setDensity, useDensity, type Density } from "@/lib/density"
 import { setEmailView, useEmailView, type EmailView } from "@/lib/emailView"
 import { setSingleKeys, useSingleKeys } from "@/lib/singleKeys"
 import { setTheme, useTheme, type Theme } from "@/lib/theme"
@@ -15,12 +16,17 @@ export function AppearancePage() {
   const changeLocale = useChangeLocale()
   const theme = useTheme()
   const view = useEmailView()
+  const density = useDensity()
   const single = useSingleKeys()
   return (
-    <SettingsPage part="appearance" intro={<Trans>The panel's theme, how e-mails open, and its language.</Trans>}>
+    <SettingsPage
+      part="appearance"
+      intro={<Trans>The panel's theme, density, how e-mails open, and its language.</Trans>}
+    >
       <Lead>
         <Trans>
-          Changes apply as you choose them; the theme, the e-mail view and shortcuts stay in <b>this browser</b> only.
+          Changes apply as you choose them; the theme, density, the e-mail view and shortcuts stay in{" "}
+          <b>this browser</b> only.
         </Trans>
       </Lead>
       <Card title={<Trans>Theme</Trans>} text={<Trans>System follows your device's light or dark setting.</Trans>}>
@@ -33,6 +39,18 @@ export function AppearancePage() {
             ["dark", t`Dark`],
           ]}
           onChange={setTheme}
+        />
+      </Card>
+      <Card title={<Trans>Density</Trans>} text={<Trans>The space between rows in the inbox and in lists.</Trans>}>
+        <RadioList<Density>
+          id="density"
+          label={t`Density`}
+          value={density}
+          options={[
+            { value: "comfortable", title: t`Comfortable`, hint: t`Each row shows a preview of the message` },
+            { value: "compact", title: t`Compact`, hint: t`More conversations on one screen` },
+          ]}
+          onChange={setDensity}
         />
       </Card>
       <Card

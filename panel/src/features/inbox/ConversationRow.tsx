@@ -1,6 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BotIcon, FlagIcon, MegaphoneIcon, PaperclipIcon, PinIcon, StarIcon, UserRoundIcon } from "lucide-react"
+import { lazy, Suspense } from "react"
 
+import { useIsPhone } from "@/app/frame"
 import { LabelPill } from "@/components/LabelPill"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { SlaBadge } from "@/components/SlaBadge"
@@ -10,9 +12,10 @@ import { useDraftText } from "@/features/conversation/drafts"
 import { firstName } from "@/features/conversation/firstName"
 import { useWatchers } from "@/features/conversation/header/useWatchers"
 import { useTrashFacts } from "@/features/conversation/trashFacts"
-import { Dot, Row, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
+import { Dot, MessageCount, Row, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
 import type { ConversationListItem } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
+import { useDensity } from "@/lib/density"
 import { useEnumText, usePreviewText } from "@/lib/enums"
 import { formatWait } from "@/lib/format"
 import { useMinute } from "@/lib/sla"
@@ -20,6 +23,8 @@ import { useContactName } from "@/lib/source"
 import { useTyping } from "@/lib/typing"
 import { cn } from "@/lib/utils"
 import { memberName, useChannelMap, useLabels, useMemberMap } from "@/lib/workspace"
+
+const SwipeRow = lazy(() => import("@/features/inbox/SwipeRow").then((m) => ({ default: m.SwipeRow })))
 
 function Snippet({ c, current, title }: { c: ConversationListItem; current: boolean; title: boolean }) {
   const { t } = useLingui()
@@ -128,6 +133,8 @@ export function ConversationRow({
   pick: RowPick
 }) {
   const { t } = useLingui()
+  const compact = useDensity() === "compact"
+  const phone = useIsPhone()
   const text = useEnumText()
   const previewText = usePreviewText()
   const channel = useChannelMap().get(c.channel_id ?? "")
@@ -139,7 +146,7 @@ export function ConversationRow({
   const time = waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : <RowTime at={c.last_activity_at} />
   const mark = "size-3 shrink-0 text-muted-foreground"
   const snippet = <Snippet c={c} current={current} title={!subject} />
-  return (
+  const row = (
     <Row
       id={c.id}
       to={to}
@@ -179,7 +186,7 @@ export function ConversationRow({
               <span className="shrink-0 truncate">{channel.name}</span>
             </>
           )}
-          {(subject || c.trashed_at) && (
+          {(compact ? c.trashed_at : subject || c.trashed_at) && (
             <>
               <Dot />
               {snippet}
@@ -195,6 +202,7 @@ export function ConversationRow({
           )}
           {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
           <Assignee c={c} />
+          <MessageCount n={c.message_count} />
           <span className="flex min-w-14 justify-end">{time}</span>
         </>
       }
@@ -204,7 +212,10 @@ export function ConversationRow({
           <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
             <RowProduct inboxId={c.inbox_id} />
           </span>
-          <span className="ms-auto flex shrink-0 ps-2">{time}</span>
+          <span className="ms-auto flex shrink-0 items-center gap-1.5 ps-2">
+            <MessageCount n={c.message_count} />
+            {time}
+          </span>
         </>
       }
       phoneSub={
@@ -218,5 +229,11 @@ export function ConversationRow({
       cursor={cursor}
       pick={pick}
     />
+  )
+  if (!phone || pick.selecting || c.trashed_at) return row
+  return (
+    <Suspense fallback={row}>
+      <SwipeRow c={c}>{row}</SwipeRow>
+    </Suspense>
   )
 }
