@@ -8,7 +8,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ConnectCard, NAMES, secretBox, TargetField, type Reveal } from "@/features/settings/connections/ConnectTracker"
-import { Card, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { Card, CardPreview, DangerCard, PreviewBox, SaveCard } from "@/components/SettingsCard"
 import { Lead } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -19,6 +19,41 @@ import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+
+function IssuePreview({ i, target }: { i: IssueIntegration; target: string }) {
+  const { t } = useLingui()
+  const title = t`Ticket e-mail does not arrive after payment`
+  const body = t`In some purchases the payment completes but no ticket e-mail is sent. Three customers reported it today.`
+  const link = `${window.location.origin}/inbox/conversations/9c2e5d1a`
+  const github = i.provider === "github"
+  return (
+    <CardPreview
+      label={
+        <Trans>
+          An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation
+        </Trans>
+      }
+    >
+      <PreviewBox>
+        <div className="flex flex-col gap-2">
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="rounded-full bg-good px-2 py-0.5 font-medium text-white">
+              <Trans>Open</Trans>
+            </span>
+            {target || (github ? t`owner/repo` : t`Team`)}
+          </p>
+          <p className="border-b pb-2 text-base font-medium">
+            {title} <span className="text-muted-foreground">#482</span>
+          </p>
+          <p className="border-b pb-2 text-[13px]">{body}</p>
+          <p className="text-[13px] break-all">
+            <Trans>From Yuva:</Trans> <span className="text-primary">{link}</span>
+          </p>
+        </div>
+      </PreviewBox>
+    </CardPreview>
+  )
+}
 
 function Settings({ i }: { i: IssueIntegration }) {
   const { i18n } = useLingui()
@@ -43,6 +78,7 @@ function Settings({ i }: { i: IssueIntegration }) {
           {[NAMES[i.provider], i.account, host].filter(Boolean).join(" · ")} · <Trans>connected {since}</Trans>
         </>
       }
+      preview={<IssuePreview i={i} target={target.trim()} />}
       note={<Trans>An empty token field keeps the current token.</Trans>}
       changed={newTarget || !!token.trim() || !!secret.trim()}
       saving={save.isPending}

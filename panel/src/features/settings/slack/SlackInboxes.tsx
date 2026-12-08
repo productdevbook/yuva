@@ -5,6 +5,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { SaveCard } from "@/components/SettingsCard"
 import { CheckLine } from "@/components/SettingsBlocks"
+import { SlackPreview } from "@/features/settings/slack/SlackPreview"
 import { useInboxSlack, useSetInboxSlack, useSlackChannels } from "@/features/settings/slack/queries"
 import type { InboxSlackUpdate } from "@/lib/api"
 import type { components } from "@/lib/schema.gen"
@@ -50,11 +51,13 @@ const fromSaved = (s: InboxSlack): InboxSlackUpdate => ({
 
 function Form({
   id,
+  product,
   saved,
   picker,
   options,
 }: {
   id: string
+  product: string
   saved: InboxSlack
   picker: React.ReactNode
   options: [string, string][]
@@ -64,6 +67,18 @@ function Form({
   const before = fromSaved(saved)
   const changed = (Object.keys(draft) as (keyof InboxSlackUpdate)[]).some((k) => draft[k] !== before[k])
   const pick = (v: string) => (v === NONE ? null : v)
+  const posts: { channel: string; kinds: ("new" | "mention" | "sla")[] }[] = []
+  for (const [channel, kind] of [
+    [draft.new_conversations_channel_id, "new"],
+    [draft.mentions_channel_id, "mention"],
+    [draft.sla_channel_id, "sla"],
+  ] as const) {
+    if (!channel) continue
+    const name = options.find(([v]) => v === channel)?.[1] ?? channel
+    const found = posts.find((p) => p.channel === name)
+    if (found) found.kinds.push(kind)
+    else posts.push({ channel: name, kinds: [kind] })
+  }
   return (
     <SaveCard
       title={<Trans>Channels by product</Trans>}
@@ -72,6 +87,7 @@ function Form({
           Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name.
         </Trans>
       }
+      preview={<SlackPreview product={product} content={!!draft.include_content} posts={posts} />}
       changed={changed}
       saving={set.isPending}
       error={set.error}
@@ -157,6 +173,7 @@ export function SlackInboxes() {
         <Form
           key={`${id}|${settings.data.updated_at ?? ""}`}
           id={id}
+          product={inboxes.find((i) => i.id === id)?.name ?? ""}
           saved={settings.data}
           picker={picker}
           options={options}
