@@ -4,6 +4,7 @@ import { CheckIcon, InboxIcon, SearchXIcon } from "lucide-react"
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
 import type { InboxAddress, InboxView } from "@/features/inbox/address"
+import { TodoDone } from "@/features/inbox/TodoDone"
 
 export function EmptyList({ address }: { address: InboxAddress }) {
   const { t } = useLingui()
@@ -33,6 +34,7 @@ export function EmptyList({ address }: { address: InboxAddress }) {
         }
       />
     )
+  if (view === "todo" && !saved && !address.assignee) return <TodoDone address={address} />
   if (view === "todo")
     return <EmptyPage icon={<CheckIcon />} title={t`All done`} text={t`Nobody is waiting for your reply.`} />
   return <EmptyPage icon={<InboxIcon />} title={texts[view] ?? t`No conversations yet.`} />

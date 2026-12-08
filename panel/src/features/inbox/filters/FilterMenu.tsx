@@ -13,7 +13,7 @@ const FilterDialog = lazy(() =>
   import("@/features/inbox/filters/FilterDialog").then((m) => ({ default: m.FilterDialog }))
 )
 
-export function FilterMenu({ address }: { address: InboxAddress }) {
+export function FilterMenu({ address, button }: { address: InboxAddress; button?: React.ReactElement }) {
   const { t } = useLingui()
   const [typed, setTyped] = useState<Choice | null>(null)
   return (
@@ -22,9 +22,11 @@ export function FilterMenu({ address }: { address: InboxAddress }) {
         align="end"
         className="w-52"
         button={
-          <InputGroupButton variant={address.narrowed ? "secondary" : "ghost"} size="icon-xs" aria-label={t`Filter`}>
-            <ListFilterIcon />
-          </InputGroupButton>
+          button ?? (
+            <InputGroupButton variant={address.narrowed ? "secondary" : "ghost"} size="icon-xs" aria-label={t`Filter`}>
+              <ListFilterIcon />
+            </InputGroupButton>
+          )
         }
       >
         <FilterItems address={address} onType={setTyped} />

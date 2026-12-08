@@ -1,52 +1,115 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BotIcon, MegaphoneIcon, PinIcon, StarIcon } from "lucide-react"
+import { BotIcon, FlagIcon, MegaphoneIcon, PaperclipIcon, PinIcon, StarIcon, UserRoundIcon } from "lucide-react"
 
 import { LabelPill } from "@/components/LabelPill"
+import { PersonAvatar } from "@/components/PersonAvatar"
 import { SlaBadge } from "@/components/SlaBadge"
 import { Wait } from "@/components/Wait"
 import { Badge } from "@/components/ui/badge"
 import { useDraftText } from "@/features/conversation/drafts"
+import { firstName } from "@/features/conversation/actions"
+import { useWatchers } from "@/features/conversation/header/useWatchers"
 import { useTrashFacts } from "@/features/conversation/trashFacts"
-import { Row, type RowPick } from "@/features/inbox/Row"
+import { Dot, Row, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
 import type { ConversationListItem } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
-import { usePreviewText } from "@/lib/enums"
+import { useEnumText, usePreviewText } from "@/lib/enums"
+import { formatWait } from "@/lib/format"
+import { useMinute } from "@/lib/sla"
 import { useContactName } from "@/lib/source"
 import { useTyping } from "@/lib/typing"
-import { useChannelMap, useLabels } from "@/lib/workspace"
+import { cn } from "@/lib/utils"
+import { memberName, useChannelMap, useLabels, useMemberMap } from "@/lib/workspace"
 
-function Snippet({ c, current }: { c: ConversationListItem; current: boolean }) {
+function Snippet({ c, current, title }: { c: ConversationListItem; current: boolean; title: boolean }) {
   const { t } = useLingui()
   const previewText = usePreviewText()
   const trashFacts = useTrashFacts()
   const draft = useDraftText(c.id)
   const typing = useTyping(c.id).some((a) => a.type === "contact")
   const m = c.last_message
-  if (c.trashed_at) return trashFacts(c)
-  if (typing) return <Trans>typing…</Trans>
+  if (c.trashed_at) return <span className="truncate">{trashFacts(c)}</span>
+  if (typing)
+    return (
+      <span className="truncate font-medium text-good">
+        <Trans>typing…</Trans>
+      </span>
+    )
   if (draft && !current)
     return (
-      <>
-        <span className="font-medium text-foreground">
-          <Trans>Draft:</Trans>
+      <span className="truncate">
+        <span className="font-medium text-primary">
+          <Trans>Your draft:</Trans>
         </span>{" "}
         {draft}
-      </>
+      </span>
     )
-  const subject = c.kind === "feedback" ? "" : c.subject.trim()
-  if (subject) return subject
-  if (!m) return t`No messages yet`
+  if (title || !m) return null
   return (
-    <>
-      {m.author_type === "bot" && <BotIcon className="me-1 inline size-3.5" aria-label={t`Bot`} />}
-      {previewText(m)}
-    </>
+    <span className="flex min-w-0 items-center gap-1">
+      {c.has_attachments && <PaperclipIcon aria-label={t`Has attachments`} className="size-3 shrink-0" />}
+      {m.author_type === "bot" && <BotIcon className="size-3.5 shrink-0" aria-label={t`Bot`} />}
+      <span className="truncate">{previewText(m)}</span>
+    </span>
   )
 }
 
 function Category({ c }: { c: ConversationListItem }) {
   const { find } = useFeedbackCategories(c.inbox_id)
   return c.feedback ? <Badge variant="outline">{find(c.feedback.category, c.inbox_id).name}</Badge> : null
+}
+
+export function Watching({ id }: { id: string }) {
+  const { t } = useLingui()
+  const w = useWatchers(id)[0]
+  if (!w) return null
+  const who = firstName(w.name)
+  return (
+    <span
+      className={cn(
+        "inline-flex h-[22px] max-w-44 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap",
+        w.typing ? "bg-team text-primary" : "bg-muted text-muted-foreground"
+      )}
+    >
+      <PersonAvatar name={w.name} size="sm" />
+      <span className="truncate">{w.typing ? t`${who} is replying` : t`${who} is looking`}</span>
+    </span>
+  )
+}
+
+function AssignWait({ since }: { since: string }) {
+  const { t, i18n } = useLingui()
+  const now = useMinute()
+  const wait = formatWait(Math.max(60, (now - Date.parse(since)) / 1000), i18n.locale)
+  return (
+    <span className="inline-flex h-[22px] items-center rounded-full border px-2 text-xs font-medium whitespace-nowrap text-muted-foreground">
+      {t`Waiting for assignment · ${wait}`}
+    </span>
+  )
+}
+
+function Assignee({ c }: { c: ConversationListItem }) {
+  const { t } = useLingui()
+  const member = useMemberMap().get(c.assignee_id ?? "")
+  if (member) {
+    const name = memberName(member)
+    return (
+      <span title={t`Assigned to ${name}`} className="flex">
+        <PersonAvatar name={name} size="sm" />
+      </span>
+    )
+  }
+  if (c.status !== "open" || c.inbox_purpose === "mail") return null
+  return (
+    <span
+      role="img"
+      aria-label={t`Unassigned`}
+      title={t`Unassigned`}
+      className="grid size-6 shrink-0 place-items-center rounded-full border border-dashed border-muted-foreground/40 text-muted-foreground"
+    >
+      <UserRoundIcon className="size-3" />
+    </span>
+  )
 }
 
 export function ConversationRow({
@@ -65,43 +128,90 @@ export function ConversationRow({
   pick: RowPick
 }) {
   const { t } = useLingui()
+  const text = useEnumText()
+  const previewText = usePreviewText()
   const channel = useChannelMap().get(c.channel_id ?? "")
   const contactName = useContactName()
-  const feedback = c.kind === "feedback"
   const labels = useLabels().data ?? []
-  const mark = "size-3 shrink-0 self-center text-muted-foreground"
+  const name = contactName(c, channel, c.contact.name, c.contact.email)
+  const subject = c.kind === "feedback" ? "" : c.subject.trim()
+  const title = subject || previewText(c.last_message) || t`No messages yet`
+  const time = waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : <RowTime at={c.last_activity_at} />
+  const mark = "size-3 shrink-0 text-muted-foreground"
+  const snippet = <Snippet c={c} current={current} title={!subject} />
   return (
     <Row
       id={c.id}
       to={to}
-      name={contactName(c, channel, c.contact.name, c.contact.email)}
-      inboxId={c.inbox_id}
-      at={waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : c.last_activity_at}
-      meta={
-        channel && (
-          <>
-            <span aria-hidden>·</span>
-            <span className="truncate">{channel.name}</span>
-          </>
-        )
-      }
-      text={<Snippet c={c} current={current} />}
+      label={title}
+      title={title}
       unread={c.unread}
-      marks={
+      tags={
         <>
           {c.pinned_at && <PinIcon className={mark} aria-label={t`Pinned`} />}
           {c.starred && <StarIcon className={mark} aria-label={t`Starred`} />}
           {c.broadcast_id && <MegaphoneIcon className={mark} aria-label={t`Reply to a broadcast`} />}
-        </>
-      }
-      trail={
-        <>
           {c.labels.map((id) => {
             const l = labels.find((x) => x.id === id)
             return l ? <LabelPill key={id} name={l.name} color={l.color} /> : null
           })}
-          {feedback && <Category c={c} />}
-          {c.sla && <SlaBadge sla={c.sla} />}
+          {c.kind === "feedback" && <Category c={c} />}
+          {(c.priority === "urgent" || c.priority === "high") && (
+            <span
+              className={cn(
+                "inline-flex shrink-0 items-center gap-1 text-xs font-medium",
+                c.priority === "urgent" ? "text-late" : "text-warn"
+              )}
+            >
+              <FlagIcon aria-hidden className="size-3" />
+              {text.priority[c.priority]}
+            </span>
+          )}
+        </>
+      }
+      sub={
+        <>
+          <span className="shrink-0 truncate">{name}</span>
+          <RowProduct inboxId={c.inbox_id} />
+          {channel && (
+            <>
+              <Dot />
+              <span className="shrink-0 truncate">{channel.name}</span>
+            </>
+          )}
+          {(subject || c.trashed_at) && (
+            <>
+              <Dot />
+              {snippet}
+            </>
+          )}
+        </>
+      }
+      end={
+        <>
+          <Watching id={c.id} />
+          {!c.assignee_id && c.assign_waiting_since && c.status === "open" && (
+            <AssignWait since={c.assign_waiting_since} />
+          )}
+          {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
+          <Assignee c={c} />
+          <span className="flex min-w-14 justify-end">{time}</span>
+        </>
+      }
+      top={
+        <>
+          <span className={cn("min-w-0 truncate", c.unread ? "font-medium" : "text-muted-foreground")}>{name}</span>
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+            <RowProduct inboxId={c.inbox_id} />
+          </span>
+          <span className="ms-auto flex shrink-0 ps-2">{time}</span>
+        </>
+      }
+      phoneSub={
+        <>
+          {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
+          <span className="min-w-0 flex-1 truncate">{snippet}</span>
+          <Assignee c={c} />
         </>
       }
       current={current}

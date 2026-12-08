@@ -1,5 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, EllipsisIcon, RotateCcwIcon, ShieldCheckIcon, Trash2Icon, XIcon } from "lucide-react"
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  CircleDotIcon,
+  ClockIcon,
+  EllipsisIcon,
+  RotateCcwIcon,
+  ShieldCheckIcon,
+  TagIcon,
+  Trash2Icon,
+  UserRoundIcon,
+  XIcon,
+} from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 
 import { IconButton } from "@/components/IconButton"
@@ -7,7 +19,14 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { BulkFailures } from "@/features/inbox/bulk/BulkFailures"
-import { BulkItems } from "@/features/inbox/bulk/BulkItems"
+import {
+  AssignItems,
+  LabelItems,
+  MoreItems,
+  SnoozeItems,
+  SpamItems,
+  StatusItems,
+} from "@/features/inbox/bulk/BulkItems"
 import { useBulk } from "@/features/inbox/bulk/useBulk"
 import type { Selection } from "@/hooks/use-selection"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -54,40 +73,80 @@ export function BulkBar({
         },
     !off
   )
+  const menu = (label: React.ReactNode, items: React.ReactNode, icon?: React.ReactNode) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        disabled={off}
+        render={<Button variant="outline" size="sm" className="bg-background max-md:h-10" />}
+      >
+        {icon}
+        {label}
+        <ChevronDownIcon data-icon="inline-end" className="text-muted-foreground" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="max-h-96 w-64 overflow-y-auto">
+        {items}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+  const total = rows.length
   return (
-    <div role="toolbar" aria-label={t`Selected conversations`} className="flex h-8 items-center gap-1">
+    <div
+      role="toolbar"
+      aria-label={t`Selected conversations`}
+      className="flex min-h-11 flex-wrap items-center gap-1.5 border-b border-primary/20 bg-team py-1.5 ps-4 pe-2 text-sm"
+    >
       <Checkbox
-        className="mx-2"
+        className="me-1"
         checked={sel.all}
         indeterminate={!sel.all && count > 0}
         onCheckedChange={sel.toggleAll}
         aria-label={t`Select all`}
       />
-      <span className="min-w-0 flex-1 truncate" aria-live="polite">
+      <span className="font-medium whitespace-nowrap" aria-live="polite">
         <Trans>{count} selected</Trans>
       </span>
+      {count > 0 && (bulk.allUnassigned || bulk.allMine) && (
+        <span className="me-1 text-[13px] whitespace-nowrap text-muted-foreground max-sm:hidden">
+          {bulk.allUnassigned ? <Trans>all unassigned</Trans> : <Trans>all yours</Trans>}
+        </span>
+      )}
       {place === "trash" ? (
         canManage && (
           <>
-            <IconButton label={t`Restore`} disabled={off} onClick={() => void bulk.restore()}>
-              <RotateCcwIcon />
-            </IconButton>
-            <IconButton label={t`Delete for good`} disabled={off} onClick={bulk.deleteForever}>
-              <Trash2Icon />
-            </IconButton>
+            <Button
+              variant="outline"
+              size="sm"
+              className="bg-background"
+              disabled={off}
+              onClick={() => void bulk.restore()}
+            >
+              <RotateCcwIcon data-icon="inline-start" />
+              <Trans>Restore</Trans>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="bg-background text-destructive"
+              disabled={off}
+              onClick={bulk.deleteForever}
+            >
+              <Trash2Icon data-icon="inline-start" />
+              <Trans>Delete for good</Trans>
+            </Button>
           </>
         )
-      ) : (
+      ) : place === "spam" ? (
         <>
-          {place === "spam" ? (
-            <IconButton label={t`Not spam`} disabled={off} onClick={() => void bulk.spam(false)}>
-              <ShieldCheckIcon />
-            </IconButton>
-          ) : (
-            <IconButton label={bulk.allDone ? t`Reopen` : t`Done`} disabled={off} onClick={() => void finish()}>
-              {bulk.allDone ? <RotateCcwIcon /> : <CheckIcon />}
-            </IconButton>
-          )}
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-background"
+            disabled={off}
+            onClick={() => void bulk.spam(false)}
+          >
+            <ShieldCheckIcon data-icon="inline-start" />
+            <Trans>Not spam</Trans>
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger
               disabled={off}
@@ -96,12 +155,46 @@ export function BulkBar({
               <EllipsisIcon />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <BulkItems bulk={bulk} spam={place === "spam"} onIncident={() => setLinking(true)} />
+              <SpamItems bulk={bulk} />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </>
+      ) : (
+        <>
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-background max-md:h-10"
+            disabled={off}
+            onClick={() => void finish()}
+          >
+            {bulk.allDone ? <RotateCcwIcon data-icon="inline-start" /> : <CheckIcon data-icon="inline-start" />}
+            {bulk.allDone ? <Trans>Reopen</Trans> : <Trans>Done</Trans>}
+          </Button>
+          {menu(<Trans>Assign</Trans>, <AssignItems bulk={bulk} />, <UserRoundIcon data-icon="inline-start" />)}
+          {menu(<Trans>Label</Trans>, <LabelItems bulk={bulk} />, <TagIcon data-icon="inline-start" />)}
+          {menu(<Trans>Status</Trans>, <StatusItems bulk={bulk} />, <CircleDotIcon data-icon="inline-start" />)}
+          {menu(<Trans>Snooze</Trans>, <SnoozeItems bulk={bulk} />, <ClockIcon data-icon="inline-start" />)}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              disabled={off}
+              render={<Button variant="ghost" size="icon-sm" className="max-md:size-10" aria-label={t`More actions`} />}
+            >
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <MoreItems bulk={bulk} onIncident={() => setLinking(true)} />
             </DropdownMenuContent>
           </DropdownMenu>
         </>
       )}
-      <IconButton label={t`Clear the selection`} onClick={sel.stop}>
+      <span className="flex-1" />
+      {!sel.all && total > 0 && (
+        <Button variant="link" size="sm" className="px-1" onClick={sel.toggleAll}>
+          <Trans>Select all {total}</Trans>
+        </Button>
+      )}
+      <IconButton label={t`Clear the selection`} className="max-md:size-10" onClick={sel.stop}>
         <XIcon />
       </IconButton>
       {bulk.dialog}

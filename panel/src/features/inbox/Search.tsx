@@ -10,7 +10,15 @@ import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-export function Search({ address, filter }: { address: InboxAddress; filter: React.ReactNode }) {
+export function Search({
+  address,
+  filter,
+  autoFocus,
+}: {
+  address: InboxAddress
+  filter: React.ReactNode
+  autoFocus?: boolean
+}) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { q, href, id } = address
@@ -35,6 +43,7 @@ export function Search({ address, filter }: { address: InboxAddress; filter: Rea
       </InputGroupAddon>
       <InputGroupInput
         ref={input}
+        autoFocus={autoFocus}
         name="inbox-search"
         value={text}
         onChange={(e) => setText(e.target.value)}

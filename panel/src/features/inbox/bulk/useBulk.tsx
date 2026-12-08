@@ -119,6 +119,24 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
     allStarred,
     allDone,
     canDistribute: pool.length > 0 && chosen.some((c) => !c.assignee_id),
+    online: pool.length,
+    assignable,
+    load,
+    allUnassigned: chosen.length > 0 && chosen.every((c) => !c.assignee_id),
+    assign: (id: string | null) =>
+      change(
+        chosen.filter((c) => (c.assignee_id ?? null) !== id),
+        { assignee_id: id },
+        (n) => (id ? t`${n} assigned` : t`${n} unassigned`),
+        assigneeOf
+      ),
+    status: (status: "open" | "pending") =>
+      change(
+        chosen.filter((c) => c.status !== status),
+        { status },
+        (n) => (status === "open" ? t`${n} reopened` : t`${n} waiting for the customer`),
+        statusOf
+      ),
     done: () =>
       change(
         chosen.filter((c) => c.status !== "closed"),

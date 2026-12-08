@@ -1,35 +1,27 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { FileTextIcon, SparklesIcon } from "lucide-react"
+import { FileTextIcon } from "lucide-react"
 import { useEffect, useMemo, useRef } from "react"
 import { useNavigate } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { PickSelect } from "@/components/PickSelect"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
-import { useAuthorLabel } from "@/features/inbox/authors"
 import type { ListProps } from "@/features/inbox/ConversationList"
 import { ListHead } from "@/features/inbox/ListHead"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useDrafts } from "@/features/inbox/queries"
-import { Row } from "@/features/inbox/Row"
-import type { DraftAuthorKind, DraftItem } from "@/lib/api"
+import { Dot, Row, RowProduct, RowTime } from "@/features/inbox/Row"
+import type { DraftItem } from "@/lib/api"
 
-const AUTHORS: readonly string[] = ["bot", "assistant", "member"]
-
-export function DraftList({ address, views, onRows }: ListProps) {
+export function DraftList({ address, views, onRows, start }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
-  const label = useAuthorLabel()
   const scroller = useRef<HTMLDivElement>(null)
-  const { id, view, scope, href, params } = address
-  const mine = view === "drafts"
-  const raw = params.get("author") ?? ""
-  const author = AUTHORS.includes(raw) ? (raw as DraftAuthorKind) : undefined
+  const { id, scope, href, params } = address
   const inbox_id = scope?.inboxes.length === 1 ? scope.id : undefined
-  const list = useDrafts(mine ? { inbox_id, mine: true, scheduled: false } : { inbox_id, author })
+  const list = useDrafts({ inbox_id, mine: true, scheduled: false })
   const items = useMemo(
     () =>
       (list.data?.pages.flatMap((p) => p.items) ?? []).filter(
@@ -39,9 +31,9 @@ export function DraftList({ address, views, onRows }: ListProps) {
   )
   const rows = useMemo(() => items.map((x) => ({ id: x.draft.id })), [items])
   const linkOf = (x: DraftItem) =>
-    mine && x.composed
+    x.composed
       ? href({ new: "mail", draft: x.draft.id })
-      : href(mine ? { draft: x.draft.send_error && x.draft.id } : { m: x.draft.id }, x.conversation.id)
+      : href({ draft: x.draft.send_error && x.draft.id }, x.conversation.id)
   const currentDraft =
     params.get("draft") ?? params.get("m") ?? items.find((x) => x.conversation.id === id)?.draft.id ?? null
   const { cursorId } = useListCursor(
@@ -60,70 +52,51 @@ export function DraftList({ address, views, onRows }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} views={views} />
+      <ListHead address={address} views={views} start={start} />
       <div ref={scroller} className="flex flex-col gap-3">
-        {!mine && (
-          <div className="px-1 pb-2">
-            <PickSelect
-              label={t`Written by`}
-              value={author ?? "all"}
-              options={[
-                ["all", t`Everyone`],
-                ["bot", t`Bots`],
-                ["assistant", t`Assistants`],
-                ["member", t`Members`],
-              ]}
-              onChange={(v) => void navigate(href({ author: v === "all" ? undefined : v }))}
-            />
-          </div>
-        )}
         <ListError error={list.error} onRetry={() => void list.refetch()} />
         {list.isPending && <RowSkeletons />}
         {list.data && items.length === 0 && !list.hasNextPage && (
           <EmptyPage
-            icon={mine ? <FileTextIcon /> : <SparklesIcon />}
-            title={
-              mine ? (
-                <Trans>You have no drafts. Mail you start writing is kept here.</Trans>
-              ) : (
-                <Trans>No drafts are waiting</Trans>
-              )
-            }
-            text={
-              !mine && (
-                <Trans>
-                  Replies an assistant, a bot or a teammate drafts show up here until someone sends or discards them.
-                </Trans>
-              )
-            }
+            icon={<FileTextIcon />}
+            title={<Trans>You have no drafts. Mail you start writing is kept here.</Trans>}
           />
         )}
-        <div role="list" aria-label={t`Drafts`} className="overflow-hidden rounded-lg border empty:hidden">
+        <div
+          role="list"
+          aria-label={t`Drafts`}
+          className="overflow-hidden rounded-lg border bg-background empty:hidden max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
+        >
           {items.map((x) => {
             const d = x.draft
             const who = x.conversation.contact.name || x.conversation.contact.email || t`Unknown sender`
+            const subject = x.conversation.subject.trim() || t`(no subject)`
             return (
               <Row
                 key={d.id}
                 id={d.id}
                 to={linkOf(x)}
-                name={mine ? t`To: ${who}` : who}
-                inboxId={x.conversation.inbox_id}
-                text={[
-                  mine ? x.conversation.subject.trim() : label(d.author),
-                  d.send_error?.detail ??
-                    [d.kind === "forward" && d.forward?.to.join(", "), d.body].filter(Boolean).join(" · "),
-                ]
-                  .filter(Boolean)
-                  .join(": ")}
-                trail={
+                label={subject}
+                title={subject}
+                tags={
                   d.send_error && (
                     <Badge variant="destructive">
                       <Trans>Not sent</Trans>
                     </Badge>
                   )
                 }
-                at={d.created_at}
+                sub={
+                  <>
+                    <span className="shrink-0 truncate">{t`To: ${who}`}</span>
+                    <RowProduct inboxId={x.conversation.inbox_id} />
+                    <Dot />
+                    <span className="truncate">
+                      {d.send_error?.detail ??
+                        [d.kind === "forward" && d.forward?.to.join(", "), d.body].filter(Boolean).join(" · ")}
+                    </span>
+                  </>
+                }
+                end={<RowTime at={d.created_at} />}
                 current={d.id === currentDraft}
                 cursor={d.id === cursorId}
               />

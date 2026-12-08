@@ -1,17 +1,22 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { EllipsisIcon, PlusIcon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { EllipsisIcon, ListFilterIcon, PencilIcon, PlusIcon, SearchIcon } from "lucide-react"
+import { lazy, Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
+import { IconButton } from "@/components/IconButton"
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
+import { InputGroupButton } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
 import { FilterMenu } from "@/features/inbox/filters/FilterMenu"
+import { InboxChips } from "@/features/inbox/InboxChips"
+import { useCounts } from "@/features/inbox/queries"
 import { Search } from "@/features/inbox/Search"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { SHORTCUTS } from "@/lib/shortcuts"
+import { cn } from "@/lib/utils"
 
 const ActiveFilters = lazy(() =>
   import("@/features/inbox/filters/ActiveFilters").then((m) => ({ default: m.ActiveFilters }))
@@ -22,16 +27,26 @@ export function ListHead({
   address,
   views,
   onSelect,
-  bulk,
+  stats,
+  start,
+  text,
+  action,
+  search = true,
 }: {
   address: InboxAddress
   views: ViewActions
   onSelect?: () => void
-  bulk?: React.ReactNode
+  stats?: React.ReactNode
+  start?: React.ReactNode
+  text?: React.ReactNode
+  action?: React.ReactNode
+  search?: boolean
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const names = useViewNames()
+  const [searching, setSearching] = useState(false)
+  const todo = useCounts(undefined, null, address.product).data?.all
   const write = () => void navigate(address.href({ new: "1" }))
   useHotkeys({ [SHORTCUTS.newMail]: write })
   const title = address.saved
@@ -39,15 +54,60 @@ export function ListHead({
     : address.assignee === "me"
       ? t`Assigned to you`
       : names[address.view]
+  const count = address.view === "todo" && !address.saved && !address.assignee && todo ? todo : undefined
+  const open = searching || !!address.q
   return (
     <header className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h1 className="min-w-0 flex-1 truncate text-xl font-medium">{title}</h1>
+      <div className="flex min-h-9 items-center gap-2">
+        {start}
+        <h1 className="min-w-0 flex-1 truncate text-[22px] leading-tight font-medium">
+          {title}
+          {count !== undefined && (
+            <span className="ms-2 font-normal text-muted-foreground tabular-nums lg:hidden">
+              {new Intl.NumberFormat(i18n.locale).format(count)}
+            </span>
+          )}
+        </h1>
+        {search && (
+          <IconButton
+            label={t`Search conversations`}
+            size="icon"
+            className="size-10 md:hidden"
+            aria-pressed={open}
+            onClick={() => setSearching((s) => !s)}
+          >
+            <SearchIcon />
+          </IconButton>
+        )}
+        {search && (
+          <span className="md:hidden">
+            <FilterMenu
+              address={address}
+              button={
+                <Button
+                  variant={address.narrowed ? "secondary" : "ghost"}
+                  size="icon"
+                  className="size-10"
+                  aria-label={t`Filter`}
+                  title={t`Filter`}
+                >
+                  <ListFilterIcon />
+                </Button>
+              }
+            />
+          </span>
+        )}
         <MenuButton
           align="end"
           className="w-64"
           button={
-            <Button variant="ghost" size="icon" aria-label={t`View options`} title={t`View options`}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="max-md:size-10"
+              aria-label={t`View options`}
+              title={t`View options`}
+            >
               <EllipsisIcon />
             </Button>
           }
@@ -56,16 +116,47 @@ export function ListHead({
             <ViewMenuItems address={address} views={views} onSelect={onSelect} />
           </Suspense>
         </MenuButton>
-        <Button onClick={write}>
-          <PlusIcon data-icon="inline-start" />
-          <Trans>New conversation</Trans>
-        </Button>
+        {action ?? (
+          <Button onClick={write} className="max-md:hidden">
+            <PlusIcon data-icon="inline-start" />
+            <Trans>New conversation</Trans>
+          </Button>
+        )}
       </div>
-      {bulk || <Search address={address} filter={<FilterMenu address={address} />} />}
+      {text && <div className="-mt-2 flex flex-col gap-2 text-[13px] text-muted-foreground">{text}</div>}
+      <InboxChips address={address} views={views} />
+      {stats}
+      {search && (
+        <div className={cn(!open && "max-md:hidden")}>
+          <Search
+            address={address}
+            autoFocus={searching}
+            filter={
+              <>
+                <InputGroupButton size="xs" className="max-sm:hidden" onClick={views.add}>
+                  <ListFilterIcon data-icon="inline-start" />
+                  <Trans>Save as view</Trans>
+                </InputGroupButton>
+                <FilterMenu address={address} />
+              </>
+            }
+          />
+        </div>
+      )}
       {(address.narrowed || address.scope) && (
         <Suspense fallback={null}>
           <ActiveFilters address={address} />
         </Suspense>
+      )}
+      {!action && (
+        <Button
+          size="icon-lg"
+          className="fixed end-4 bottom-20 z-20 size-14 rounded-2xl shadow-lg md:hidden"
+          aria-label={t`New conversation`}
+          onClick={write}
+        >
+          <PencilIcon />
+        </Button>
       )}
     </header>
   )
