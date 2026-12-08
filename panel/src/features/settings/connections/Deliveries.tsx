@@ -1,12 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
-import { RefreshCwIcon } from "lucide-react"
+import { ChevronRightIcon, RefreshCwIcon } from "lucide-react"
 import { useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
-import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/SettingsCard"
 import { Dot, Segments } from "@/components/SettingsBlocks"
@@ -14,6 +13,7 @@ import { useRefreshLog } from "@/features/settings/connections/webhookQueries"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type WebhookAttempt, type WebhookDeliveryState, type WebhookEndpoint } from "@/lib/api"
+import { cn } from "@/lib/utils"
 import { useEnumText } from "@/lib/enums"
 import { formatDateTime, formatMs } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -38,17 +38,8 @@ function Attempt({ a }: { a: WebhookAttempt }) {
   )
 }
 
-function DeliverySheet({
-  endpoint,
-  deliveryId,
-  onClose,
-}: {
-  endpoint: string
-  deliveryId: string
-  onClose: () => void
-}) {
+function DeliveryDetail({ endpoint, deliveryId }: { endpoint: string; deliveryId: string }) {
   const { t, i18n } = useLingui()
-  const text = useEnumText()
   const { workspaceId: ws } = useSession()
   const refresh = useRefreshLog(endpoint)
   const path = { params: { path: { webhookId: endpoint, deliveryId } } }
@@ -59,57 +50,73 @@ function DeliverySheet({
   const redeliver = useChange(() =>
     unwrap(api.POST("/v1/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver", path))
   )
-  const d = delivery.data
-  const next = d?.state === "pending" && d.next_attempt_at
   return (
-    <SheetPage title={d?.event_type ?? t`Delivery details`} onClose={onClose}>
+    <div className="flex flex-col gap-3 px-4 pb-3.5 sm:px-[18px]">
       <Loaded query={delivery}>
-        {(row) => (
-          <>
-            <Facts
-              rows={[
-                [t`Status`, text.delivery[row.state]],
-                [t`Created`, formatDateTime(row.created_at, i18n.locale)],
-                ...(next ? [[t`Next attempt`, formatDateTime(next, i18n.locale)] as [string, string]] : []),
-                ["webhook-id", row.message_id],
-              ]}
-            />
-            <Button
-              variant="outline"
-              className="self-start"
-              disabled={redeliver.isPending}
-              onClick={() =>
-                redeliver.mutate(undefined, {
-                  onSuccess: () => {
-                    toast(t`Queued. The new attempt shows up below in a moment.`)
-                    refresh()
-                    setTimeout(refresh, 2000)
-                  },
-                })
-              }
-            >
-              <Trans>Redeliver</Trans>
-            </Button>
-            <ErrorAlert error={redeliver.error} />
-            <Card title={<Trans>Attempts</Trans>}>
-              <ol className="text-sm">
-                {row.attempt_log.map((a) => (
-                  <Attempt key={a.id} a={a} />
-                ))}
-                {row.attempt_log.length === 0 && (
-                  <li className="text-muted-foreground">
-                    <Trans>No attempt yet.</Trans>
-                  </li>
-                )}
-              </ol>
-            </Card>
-            <Card title={<Trans>Payload</Trans>}>
-              <CopyText value={JSON.stringify(row.payload, null, 2)} />
-            </Card>
-          </>
-        )}
+        {(row) => {
+          const next = row.state === "pending" && row.next_attempt_at
+          const last = row.attempt_log[row.attempt_log.length - 1]
+          return (
+            <>
+              <Facts
+                rows={[
+                  ["webhook-id", row.message_id],
+                  [t`Created`, formatDateTime(row.created_at, i18n.locale)],
+                  ...(next ? [[t`Next attempt`, formatDateTime(next, i18n.locale)] as [string, string]] : []),
+                ]}
+              />
+              <div className="grid gap-3 md:grid-cols-2">
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="text-xs text-muted-foreground">
+                    <Trans>Request body</Trans>
+                  </p>
+                  <pre className="max-h-64 overflow-auto rounded-md border bg-band p-2.5 font-mono text-xs">
+                    {JSON.stringify(row.payload, null, 2)}
+                  </pre>
+                </div>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="text-xs text-muted-foreground">
+                    <Trans>Last response</Trans>
+                    {last?.status_code ? ` · ${last.status_code}` : ""}
+                    {last ? ` · ${formatMs(last.latency_ms, i18n.locale)}` : ""}
+                  </p>
+                  <pre className="max-h-64 overflow-auto rounded-md border bg-band p-2.5 font-mono text-xs wrap-anywhere whitespace-pre-wrap">
+                    {last ? (last.error ?? last.response_body ?? "") : t`No attempt yet.`}
+                  </pre>
+                </div>
+              </div>
+              {row.attempt_log.length > 1 && (
+                <ol className="text-sm">
+                  {row.attempt_log.map((a) => (
+                    <Attempt key={a.id} a={a} />
+                  ))}
+                </ol>
+              )}
+              <ErrorAlert error={redeliver.error} />
+              <div className="flex items-center justify-between gap-2">
+                <CopyText value={JSON.stringify(row.payload, null, 2)} />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={redeliver.isPending}
+                  onClick={() =>
+                    redeliver.mutate(undefined, {
+                      onSuccess: () => {
+                        toast(t`Queued. The new attempt shows up below in a moment.`)
+                        refresh()
+                        setTimeout(refresh, 2000)
+                      },
+                    })
+                  }
+                >
+                  <Trans>Redeliver</Trans>
+                </Button>
+              </div>
+            </>
+          )
+        }}
       </Loaded>
-    </SheetPage>
+    </div>
   )
 }
 
@@ -152,23 +159,29 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
                 ) : (
                   <div role="list" aria-label={t`Deliveries`}>
                     {items.map((d) => (
-                      <button
-                        key={d.id}
-                        type="button"
-                        className="flex min-h-12 w-full items-center gap-3 border-t px-4 py-2 text-start outline-none first:border-t-0 hover:bg-muted/60 focus-visible:bg-muted sm:px-[18px]"
-                        onClick={() => setOpen(d.id)}
-                      >
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="truncate font-mono text-[13px]">{d.event_type}</span>
-                          <span className="text-[13px] text-muted-foreground">
-                            {formatDateTime(d.created_at, i18n.locale)}
+                      <div key={d.id} role="listitem" className="border-t first:border-t-0">
+                        <button
+                          type="button"
+                          aria-expanded={open === d.id}
+                          className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-start outline-none hover:bg-muted/60 focus-visible:bg-muted sm:px-[18px]"
+                          onClick={() => setOpen(open === d.id ? "" : d.id)}
+                        >
+                          <ChevronRightIcon
+                            className={cn("size-4 shrink-0 text-muted-foreground", open === d.id && "rotate-90")}
+                          />
+                          <span className="flex min-w-0 flex-1 flex-col">
+                            <span className="truncate font-mono text-[13px]">{d.event_type}</span>
+                            <span className="text-[13px] text-muted-foreground">
+                              {formatDateTime(d.created_at, i18n.locale)}
+                            </span>
                           </span>
-                        </span>
-                        <Dot tone={tone(d.state)}>
-                          {text.delivery[d.state]}
-                          {d.last_attempt?.status_code && ` · ${d.last_attempt.status_code}`}
-                        </Dot>
-                      </button>
+                          <Dot tone={tone(d.state)}>
+                            {text.delivery[d.state]}
+                            {d.last_attempt?.status_code && ` · ${d.last_attempt.status_code}`}
+                          </Dot>
+                        </button>
+                        {open === d.id && <DeliveryDetail endpoint={endpoint.id} deliveryId={d.id} />}
+                      </div>
                     ))}
                   </div>
                 )
@@ -212,7 +225,6 @@ export function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
           </Button>
         </div>
       </Card>
-      {open && <DeliverySheet endpoint={endpoint.id} deliveryId={open} onClose={() => setOpen("")} />}
     </div>
   )
 }

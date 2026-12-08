@@ -135,7 +135,7 @@ export function ApiKeysPage() {
           }}
         />
       )}
-      <BotSending />
+      <BotSending botName={list.data?.find((k) => !k.revoked_at && k.bot_name)?.bot_name ?? undefined} />
       <Loaded query={list}>
         {(rows) => {
           const shown = rows.filter((k) => showRevoked || !k.revoked_at)
