@@ -185,8 +185,9 @@ so identity tokens and mail for its keys find the target.
   count, never content. Reports no longer count the source as opened after the next rebuild. No MCP tool,
   as for deletes.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
-  sees, `sla_met` and `sla_breached` over the period plus the number of open conversations past their
-  SLA, as columns of the existing grouped reads.
+  sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
+  number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
+  uses the same rule as the list's `sla_state=breached`, so the figure and the list it opens agree.
 
 ### Team workflow (M28)
 
