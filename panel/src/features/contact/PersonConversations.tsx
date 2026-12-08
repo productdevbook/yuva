@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Link } from "react-router"
 
 import { Choices } from "@/components/Choices"
+import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
@@ -66,7 +67,7 @@ function ConversationItem({ c }: { c: ConversationListItem }) {
   )
 }
 
-export function PersonConversations({ contact }: { contact: Contact }) {
+export function PersonConversations({ contact, limit, more }: { contact: Contact; limit?: number; more?: string }) {
   const { t, i18n } = useLingui()
   const [show, setShow] = useState<Show>("all")
   const query = useConversations({
@@ -74,7 +75,9 @@ export function PersonConversations({ contact }: { contact: Contact }) {
     status: show === "all" ? undefined : [show === "open" ? "open" : "closed"],
   })
   const summary = useContactSummary(contact.id).data
-  const items = query.data?.pages.flatMap((p) => p.items) ?? []
+  const all = query.data?.pages.flatMap((p) => p.items) ?? []
+  const items = limit ? all.slice(0, limit) : all
+  const hidden = (show === "all" ? (contact.activity?.conversations ?? all.length) : all.length) - items.length
   const good = summary?.ratings.good ?? 0
   const rated = good + (summary?.ratings.bad ?? 0)
   const reply =
@@ -125,7 +128,15 @@ export function PersonConversations({ contact }: { contact: Contact }) {
           ))}
         </ul>
       )}
-      <MoreButton query={query} />
+      {limit && more ? (
+        hidden > 0 && (
+          <LinkButton variant="ghost" className="mx-auto" to={more}>
+            <Plural value={hidden} one="# more conversation" other="# more conversations" />
+          </LinkButton>
+        )
+      ) : (
+        <MoreButton query={query} />
+      )}
     </section>
   )
 }

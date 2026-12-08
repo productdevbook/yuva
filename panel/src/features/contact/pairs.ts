@@ -15,6 +15,11 @@ function readDismissed(): string[] {
   }
 }
 
+export function mergeLink(a: Contact, b: Contact) {
+  const [keep, gone] = (b.activity?.conversations ?? 0) > (a.activity?.conversations ?? 0) ? [b, a] : [a, b]
+  return `/contacts/${keep.id}/merge/${gone.id}`
+}
+
 export type Pair = { key: string; a: Contact; b: Contact }
 
 function findPairs(people: Contact[], dismissed: string[]) {

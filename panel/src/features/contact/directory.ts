@@ -8,7 +8,7 @@ import type { Contact } from "@/lib/api"
 import { useProduct } from "@/lib/products"
 
 export const TABS = ["all", "customers", "visitors"] as const
-export type PeopleTab = (typeof TABS)[number] | "recent" | "duplicates"
+export type PeopleTab = (typeof TABS)[number] | "recent" | "duplicates" | "companies"
 
 export const FILTERS = ["plan", "country", "open", "blocked", "undeliverable"] as const
 
@@ -41,7 +41,8 @@ export function useDirectory() {
   const { params, set } = useAddress()
   const product = useProduct().id
   const raw = params.get("tab")
-  const tab: PeopleTab = raw === "recent" || raw === "duplicates" ? raw : (TABS.find((x) => x === raw) ?? "all")
+  const tab: PeopleTab =
+    raw === "recent" || raw === "duplicates" || raw === "companies" ? raw : (TABS.find((x) => x === raw) ?? "all")
   const value = (key: string) => params.get(key) ?? ""
   const q = useDebounced(value("q").trim(), 250)
   const recent = tab === "recent" || value("sort") === "last_seen"

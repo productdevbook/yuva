@@ -232,6 +232,23 @@ export function useDeleteContact(id: string) {
   })
 }
 
+export function useBlockContacts() {
+  const qc = useQueryClient()
+  const live = useLiveContext()
+  return useMutation({
+    mutationFn: async ({ ids, blocked }: { ids: string[]; blocked: boolean }) => {
+      const results = await Promise.allSettled(
+        ids.map((contactId) =>
+          unwrap(api.PATCH("/v1/contacts/{contactId}", { params: { path: { contactId } }, body: { blocked } }))
+        )
+      )
+      const done = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []))
+      for (const data of done) applyEvent(qc, live, { type: "contact.updated", data })
+      return { done: done.length, failed: results.length - done.length }
+    },
+  })
+}
+
 export function useDeleteContacts() {
   const refresh = useRefreshAfterContactDelete()
   return useMutation({

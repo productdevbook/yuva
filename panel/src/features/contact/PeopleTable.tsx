@@ -31,7 +31,7 @@ function Products({ contact }: { contact: Contact }) {
   )
 }
 
-function Person({ contact, to }: { contact: Contact; to: string }) {
+function Person({ contact, to, below }: { contact: Contact; to: string; below?: string }) {
   const name = usePersonName()(contact)
   const other = contact.emails[0] ?? contact.external_ids[0]?.external_id
   return (
@@ -61,6 +61,7 @@ function Person({ contact, to }: { contact: Contact; to: string }) {
         {other && other !== name && (
           <span className="max-w-44 truncate text-muted-foreground sm:max-w-72">{other}</span>
         )}
+        {below && <span className="max-w-56 truncate text-xs text-muted-foreground sm:hidden">{below}</span>}
       </span>
     </span>
   )
@@ -139,7 +140,7 @@ export function PeopleTable({
             <TableHead>{t`Person`}</TableHead>
             {many && <TableHead className="hidden sm:table-cell">{t`Product`}</TableHead>}
             {plans && <TableHead className="hidden lg:table-cell">{t`Plan`}</TableHead>}
-            <TableHead className="hidden text-end md:table-cell">{t`Conversations`}</TableHead>
+            <TableHead className="hidden md:table-cell">{t`Conversations`}</TableHead>
             <SortHead
               className="hidden text-end sm:table-cell"
               active={!!onSort && sort === "last_seen"}
@@ -148,7 +149,7 @@ export function PeopleTable({
               {t`Last seen`}
             </SortHead>
             <SortHead
-              className="hidden text-end lg:table-cell"
+              className="hidden text-end xl:table-cell"
               active={!!onSort && sort === "created"}
               onSort={onSort && (() => onSort("created"))}
             >
@@ -180,7 +181,13 @@ export function PeopleTable({
                   </TableCell>
                 )}
                 <TableCell>
-                  <Person contact={c} to={`/contacts/${c.id}${search}`} />
+                  <Person
+                    contact={c}
+                    to={`/contacts/${c.id}${search}`}
+                    below={[open > 0 ? t`${waiting} open` : "", seen ? formatRelative(seen, i18n.locale, now) : ""]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  />
                 </TableCell>
                 {many && (
                   <TableCell className="hidden sm:table-cell">
@@ -188,10 +195,11 @@ export function PeopleTable({
                   </TableCell>
                 )}
                 {plans && <TableCell className="hidden lg:table-cell">{planOf(c)}</TableCell>}
-                <TableCell className="hidden text-end tabular-nums md:table-cell">
+                <TableCell className="hidden tabular-nums md:table-cell">
                   {open > 0 && (
-                    <span className="me-2 text-warn">
+                    <span className="text-warn">
                       <Trans>{waiting} open</Trans>
+                      <span className="text-muted-foreground"> · </span>
                     </span>
                   )}
                   {number.format(conversations)}
@@ -199,7 +207,7 @@ export function PeopleTable({
                 <TableCell className="hidden text-end text-muted-foreground sm:table-cell">
                   {seen && formatRelative(seen, i18n.locale, now)}
                 </TableCell>
-                <TableCell className="hidden text-end text-muted-foreground lg:table-cell">
+                <TableCell className="hidden text-end text-muted-foreground xl:table-cell">
                   {formatRelative(c.created_at, i18n.locale, now)}
                 </TableCell>
               </TableRow>

@@ -1,18 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense, useState } from "react"
 import { Link } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { RowSkeletons } from "@/components/RowSkeletons"
+import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
-import { useDuplicates, type Pair } from "@/features/contact/pairs"
+import { mergeLink, useDuplicates, type Pair } from "@/features/contact/pairs"
 import { usePersonName } from "@/features/contact/name"
 import type { Contact } from "@/lib/api"
 import { useSession } from "@/lib/session"
-
-const MergeDialog = lazy(() => import("@/features/contact/MergeDialog").then((m) => ({ default: m.MergeDialog })))
 
 function Side({ contact }: { contact: Contact }) {
   const name = usePersonName()(contact)
@@ -33,7 +31,6 @@ function Side({ contact }: { contact: Contact }) {
 
 function PairRow({ pair, onDismiss }: { pair: Pair; onDismiss: () => void }) {
   const { canManage } = useSession()
-  const [merging, setMerging] = useState(false)
   return (
     <li className="flex flex-col gap-3 border-b py-3.5 text-sm last:border-b-0 md:flex-row md:items-center md:gap-6">
       <Side contact={pair.a} />
@@ -43,16 +40,11 @@ function PairRow({ pair, onDismiss }: { pair: Pair; onDismiss: () => void }) {
           <Trans>Not the same</Trans>
         </Button>
         {canManage && (
-          <Button variant="outline" size="sm" onClick={() => setMerging(true)}>
-            <Trans>Merge</Trans>
-          </Button>
+          <LinkButton variant="outline" size="sm" to={mergeLink(pair.a, pair.b)}>
+            <Trans>Merge…</Trans>
+          </LinkButton>
         )}
       </span>
-      {merging && (
-        <Suspense fallback={null}>
-          <MergeDialog target={pair.a} from={pair.b} onClose={() => setMerging(false)} />
-        </Suspense>
-      )}
     </li>
   )
 }

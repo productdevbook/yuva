@@ -17,6 +17,8 @@ const BroadcastRoute = page(() => import("@/features/broadcasts/BroadcastRoute")
 const BroadcastsPage = page(() => import("@/features/broadcasts/BroadcastsPage"), "BroadcastsPage")
 const ConnectPage = page(() => import("@/features/account/ConnectPage"), "ConnectPage")
 const ConsentPage = page(() => import("@/features/oauth/ConsentPage"), "ConsentPage")
+const ContactImportPage = page(() => import("@/features/contact/ContactImportPage"), "ContactImportPage")
+const ContactMergePage = page(() => import("@/features/contact/merge/ContactMergePage"), "ContactMergePage")
 const ContactPage = page(() => import("@/features/contact/ContactPage"), "ContactPage")
 const ContactsPage = page(() => import("@/features/contact/ContactsPage"), "ContactsPage")
 const DesignerPage = page(() => import("@/features/designs/designer/DesignerPage"), "DesignerPage")
@@ -86,7 +88,9 @@ export function AppRoutes() {
             <Route path="feedback/:conversationId?" element={<InboxRedirect from="feedback" />} />
             <Route path="notifications" element={<NotificationsPage />} />
             <Route path="contacts" element={<ContactsPage />} />
+            <Route path="contacts/import" element={<ContactImportPage />} />
             <Route path="contacts/:contactId" element={<ContactPage />} />
+            <Route path="contacts/:contactId/merge/:otherId" element={<ContactMergePage />} />
             <Route path="products/:productId" element={<ProductPage />} />
             <Route path="broadcasts" element={<BroadcastsPage />} />
             <Route path="broadcasts/triggered" element={<TriggeredListPage />} />
