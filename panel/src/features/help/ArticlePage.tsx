@@ -4,7 +4,10 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useParams } from "react-router"
 
+import { Side } from "@/components/Side"
+import { Button } from "@/components/ui/button"
 import { ArticleDetails } from "@/features/help/ArticleDetails"
+import { ArticleNotice } from "@/features/help/ArticleNotice"
 import { useHelpCenters } from "@/features/help/centerQueries"
 import {
   useArticleMutations,
@@ -24,7 +27,7 @@ import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { HelpArticle, HelpCenter } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
-import { useLanguageName } from "@/lib/format"
+import { formatRelative, useLanguageName } from "@/lib/format"
 import type { PageAction } from "@/lib/pageActions"
 import { alt } from "@/lib/shortcuts"
 import { useAltKey } from "@/hooks/use-alt-key"
@@ -54,7 +57,7 @@ function Editor({
   onLocale: (l: string) => void
   onBack: () => void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const language = useLanguageName()
   const m = useArticleMutations(center.id, article.id)
   const upload = useUploadHelpImage(center.id)
@@ -70,6 +73,11 @@ function Editor({
   const published = !!text && text.state !== "draft"
   const state = !text ? "draft" : text.state === "published" && w.dirty ? "changed" : text.state
   useAltKey("KeyH", () => text && setHistory(true))
+  const switchTo = async (l: string) => {
+    if (l === locale) return
+    await w.save()
+    if (!w.unsaved()) onLocale(l)
+  }
   const publish = async () => {
     const res = await w.save()
     if (!res) return
@@ -145,7 +153,9 @@ function Editor({
     <WritingPage
       name={t`Article`}
       placeholder={t`Article title`}
-      back={{ label: <Trans>Help center</Trans>, go: onBack }}
+      back={{ label: t`Help center`, to: "/knowledge", go: onBack }}
+      open={url ? { label: t`View on page`, url } : undefined}
+      notices={<ArticleNotice center={center} article={article} />}
       w={w}
       badge={<TextState state={state} />}
       locale={locale}
@@ -162,7 +172,35 @@ function Editor({
       error={m.publish.error ?? m.unpublish.error ?? m.update.error ?? m.remove.error ?? m.removeTranslation.error}
       upload={upload}
       preview={<Preview centerId={center.id} title={w.fields.title} body={w.fields.body} />}
-      details={<ArticleDetails center={center} article={article} w={w} update={m.update} />}
+      details={
+        <ArticleDetails
+          center={center}
+          article={article}
+          w={w}
+          update={m.update}
+          locale={locale}
+          onLocale={(l) => void switchTo(l)}
+          onHistory={() => setHistory(true)}
+          publish={
+            <Side title={<Trans>Publish</Trans>}>
+              <span>
+                <TextState state={state} />
+              </span>
+              {text?.published && (
+                <p className="text-muted-foreground">
+                  <Trans>Published {formatRelative(text.published.published_at, i18n.locale)}.</Trans>{" "}
+                  {state === "changed" && <Trans>Readers see the published copy until you publish the changes.</Trans>}
+                </p>
+              )}
+              {may && published && (
+                <Button variant="ghost" size="sm" className="-ms-2 self-start text-late" onClick={unpublish}>
+                  <Trans>Unpublish</Trans>
+                </Button>
+              )}
+            </Side>
+          }
+        />
+      }
     >
       {history && text && (
         <Revisions

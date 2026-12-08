@@ -9,16 +9,25 @@ import { BackButton } from "@/components/BackButton"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { Articles } from "@/features/help/Articles"
-import { useHelpCenters, useHelpCollections, useHelpPreview, useUpdateHelpCenter } from "@/features/help/centerQueries"
+import {
+  useHelpCenters,
+  useHelpCollections,
+  useHelpPreview,
+  useHelpReport,
+  useUpdateHelpCenter,
+} from "@/features/help/centerQueries"
 import { Collections } from "@/features/help/Collections"
 import { CreateCenter } from "@/features/help/CreateCenter"
-import { HelpAside } from "@/features/help/HelpAside"
 import { HelpImport } from "@/features/help/HelpImport"
+import { HelpTop } from "@/features/help/HelpTop"
 import { HelpSettings } from "@/features/help/HelpSettings"
 import { NewArticle } from "@/features/help/NewArticle"
 import { SearchGaps } from "@/features/help/SearchGaps"
 import { PageList } from "@/features/public/PageList"
 import { PagePreview } from "@/features/public/PagePreview"
+import { OpenButton } from "@/features/public/OpenButton"
+import { PageMeta } from "@/features/public/PageMeta"
+import { rangeOf } from "@/features/public/Tiles"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
 import { useAddress } from "@/hooks/use-address"
@@ -40,7 +49,7 @@ function Preview({ center, onClose }: { center: HelpCenter; onClose: () => void 
 }
 
 function Center({ center }: { center: HelpCenter }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { params, set } = useAddress()
   const { canManage } = useSession()
   const save = useUpdateHelpCenter(center.id)
@@ -63,6 +72,7 @@ function Center({ center }: { center: HelpCenter }) {
     save,
     preview: (onClose) => <Preview center={center} onClose={onClose} />,
     extra: [
+      { id: "help-collections", label: t`Manage collections`, run: () => show("collections") },
       { id: "help-import", label: t`Import articles`, run: () => show("import") },
       ...(canManage ? [{ id: "help-settings", label: t`Settings`, run: () => show("settings") }] : []),
     ],
@@ -84,16 +94,37 @@ function Center({ center }: { center: HelpCenter }) {
       {create.label}
     </Button>
   )
+  const days = rangeOf(params.get("days"))
+  const report = useHelpReport(center.id, days)
+  const number = new Intl.NumberFormat(i18n.locale)
   const empty = onCollections ? collections.length === 0 : center.counts.articles === 0
   return (
     <Page
       title={t`Public pages`}
+      heading={center.name}
       tabs={<PublicNav />}
-      aside={<HelpAside center={center} collections={collections} box={menu.box} onShow={show} onWrite={setWriting} />}
+      meta={
+        <PageMeta
+          published={center.published}
+          url={center.url}
+          locales={center.locales}
+          main={center.default_locale}
+          more={
+            <Trans>
+              {number.format(center.counts.articles)} articles, {number.format(center.counts.collections)} collections
+            </Trans>
+          }
+        />
+      }
       actions={
         <>
-          {!empty && button}
+          {center.published && (
+            <OpenButton href={center.url}>
+              <Trans>Open site</Trans>
+            </OpenButton>
+          )}
           {menu.menu}
+          {!empty && button}
         </>
       }
     >
@@ -102,6 +133,17 @@ function Center({ center }: { center: HelpCenter }) {
         <BackButton onClick={() => show("articles")}>
           <Trans>All articles</Trans>
         </BackButton>
+      )}
+      {part === "articles" && (
+        <HelpTop
+          center={center}
+          report={report.data}
+          loading={report.isPending}
+          days={days}
+          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
+          onWrite={setWriting}
+          onReport={() => show("report")}
+        />
       )}
       {part === "report" ? (
         <SearchGaps center={center} onWrite={setWriting} />
@@ -113,7 +155,7 @@ function Center({ center }: { center: HelpCenter }) {
           onClose={() => setGrouping(false)}
         />
       ) : (
-        <Articles center={center} collections={collections} create={button} />
+        <Articles center={center} collections={collections} create={button} report={report.data} />
       )}
       {writing !== null && (
         <NewArticle

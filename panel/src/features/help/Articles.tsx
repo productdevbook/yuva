@@ -1,66 +1,51 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { BookOpenIcon } from "lucide-react"
 import { useRef } from "react"
 
-import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { PickSelect } from "@/components/PickSelect"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { RowTable } from "@/components/RowTable"
-import { ScopeChip } from "@/components/ScopeChip"
 import { SearchField } from "@/components/SearchField"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ArticleBulk, nameArticle } from "@/features/help/ArticleBulk"
-import { useHelpReport } from "@/features/help/centerQueries"
+import { ArticleTable } from "@/features/help/ArticleTable"
 import { useHelpArticles } from "@/features/help/articleQueries"
-import { articleTitle, collectionName } from "@/features/help/text"
+import { collectionName } from "@/features/help/text"
 import { MoreButton } from "@/features/inbox/MoreButton"
+import { Box } from "@/features/public/Box"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
-import { TextState, useTextState } from "@/features/public/writing/states"
+import { ViewTabs } from "@/features/public/ViewTabs"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useRows } from "@/hooks/use-rows"
-import type { HelpArticleSummary, HelpCenter, HelpCollection } from "@/lib/api"
-import { formatRelative, useLanguageName } from "@/lib/format"
+import type { HelpArticleSummary, HelpCenter, HelpCollection, HelpReport } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
 
 const ANY = "any"
+type State = "draft" | "published" | "changed"
 
-function Languages({ a, locales }: { a: HelpArticleSummary; locales: string[] }) {
-  const language = useLanguageName()
-  const state = useTextState()
-  return (
-    <span className="flex gap-1">
-      {locales.map((l) => {
-        const text = a.translations.find((x) => x.locale === l)
-        const label = `${language(l)}: ${state(text)}`
-        return (
-          <Badge
-            key={l}
-            variant={!text || text.outdated ? "outline" : "secondary"}
-            title={label}
-            aria-label={label}
-            className={text ? (text.outdated ? "text-warn" : undefined) : "border-dashed text-muted-foreground"}
-          >
-            {l}
-          </Badge>
-        )
-      })}
-    </span>
-  )
+function orderOf(collections: HelpCollection[]) {
+  const sorted = collections.toSorted((a, b) => a.position - b.position)
+  const tops = sorted.filter((c) => !c.parent_id || !collections.some((p) => p.id === c.parent_id))
+  const ids = tops.flatMap((top) => [top.id, ...sorted.filter((c) => c.parent_id === top.id).map((c) => c.id)])
+  return (a: HelpArticleSummary) => {
+    const i = a.collection_id ? ids.indexOf(a.collection_id) : -1
+    return i < 0 ? ids.length : i
+  }
 }
 
 export function Articles({
   center,
   collections,
   create,
+  report,
 }: {
   center: HelpCenter
   collections: HelpCollection[]
   create: React.ReactNode
+  report?: HelpReport
 }) {
   const { t, i18n } = useLingui()
   const { params, set } = useAddress()
@@ -71,7 +56,7 @@ export function Articles({
   const q = params.get("q") ?? ""
   const needle = useDebounced(q.trim(), 300)
   const asked = params.get("state")
-  const state = asked === "draft" || asked === "published" ? asked : undefined
+  const state: State | undefined = asked === "draft" || asked === "published" || asked === "changed" ? asked : undefined
   const collection = params.get("collection") ?? ""
   const articles = useHelpArticles(center.id, {
     q: needle || undefined,
@@ -79,11 +64,11 @@ export function Articles({
     locale: state && main,
     state,
   })
-  const report = useHelpReport(center.id, 7).data
-  const items = articles.data?.pages.flatMap((p) => p.items) ?? []
-  const views = new Map(
-    [...(report?.most_down ?? []), ...(report?.top_articles ?? [])].map((r) => [r.article_id, r.views])
-  )
+  const rank = orderOf(collections)
+  const grouped = !needle && !collection && collections.length > 0
+  const loaded = articles.data?.pages.flatMap((p) => p.items) ?? []
+  const items = grouped ? loaded.toSorted((a, b) => rank(a) - rank(b) || a.position - b.position) : loaded
+  const stats = new Map([...(report?.most_down ?? []), ...(report?.top_articles ?? [])].map((r) => [r.article_id, r]))
   const complete = !!report && report.top_articles.length < 20
   const list = useRows({
     title: t`Articles`,
@@ -99,112 +84,88 @@ export function Articles({
     actions: [{ id: "help-search", label: search, run: () => input.current?.focus() }],
   })
   const narrowed = !!q || !!state || !!collection
-  const number = new Intl.NumberFormat(i18n.locale)
   const blank = !!articles.data && items.length === 0 && !narrowed
+  const { articles: all, published_articles: published } = center.counts
+  if (articles.error && !articles.data)
+    return <ListError error={articles.error} onRetry={() => void articles.refetch()} />
+  if (articles.isPending) return <RowSkeletons />
+  if (blank)
+    return (
+      <EmptyPage
+        icon={<BookOpenIcon />}
+        title={<Trans>No articles yet</Trans>}
+        text={<Trans>Write the first answer your customers keep asking for.</Trans>}
+        action={create}
+      />
+    )
   return (
     <>
       {list.selection.count > 0 ? (
         <ArticleBulk center={center} items={items} collections={collections} selection={list.selection} run={run} />
       ) : (
-        !blank && (
-          <div className="flex flex-wrap items-center gap-2">
-            <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-            <Choices
-              label={t`Status`}
-              value={state ?? ANY}
-              options={[
-                [ANY, t`All`],
-                ["draft", t`Drafts`],
-                ["published", t`Published`],
-              ]}
-              onChange={(v) => set({ state: v === ANY ? "" : v })}
-            />
-            {collections.length > 0 && (
-              <div className="w-48">
-                <PickSelect
-                  label={t`Collection`}
-                  value={collection || ANY}
-                  options={[
-                    [ANY, t`Every collection`],
-                    ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
-                  ]}
-                  onChange={(v) => set({ collection: v === ANY ? "" : v })}
-                />
-              </div>
-            )}
-            <ScopeChip />
-          </div>
-        )
+        <div className="relative">
+          <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+          <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground max-sm:hidden">
+            {!q && <Plural value={all} one="# article" other="# articles" />}
+          </span>
+        </div>
       )}
       {run.dialog}
-      {articles.error && !articles.data ? (
-        <ListError error={articles.error} onRetry={() => void articles.refetch()} />
-      ) : articles.isPending ? (
-        <RowSkeletons />
-      ) : blank ? (
-        <EmptyPage
-          icon={<BookOpenIcon />}
-          title={<Trans>No articles yet</Trans>}
-          text={<Trans>Write the first answer your customers keep asking for.</Trans>}
-          action={create}
-        />
-      ) : items.length === 0 ? (
-        <EmptyPage
-          title={<Trans>No article matches.</Trans>}
-          action={
-            <Button variant="outline" onClick={() => set({ q: "", state: "", collection: "" })}>
-              <Trans>Clear the filters</Trans>
-            </Button>
-          }
-        />
-      ) : (
-        <RowTable
-          list={list}
-          head={t`Article`}
-          name={(a) => articleTitle(a, ...prefer)}
-          about={(a) => {
-            const c = collections.find((x) => x.id === a.collection_id)
-            return c && collectionName(c, ...prefer)
-          }}
-          columns={[
-            {
-              key: "state",
-              head: t`Status`,
-              text: true,
-              cell: (a) => {
-                const own = a.translations.find((x) => x.locale === main)
-                return own && <TextState state={own.state} />
-              },
-            },
-            ...(center.locales.length > 1
-              ? [
-                  {
-                    key: "languages",
-                    head: t`Languages`,
-                    text: true,
-                    from: "md" as const,
-                    cell: (a: HelpArticleSummary) => <Languages a={a} locales={center.locales} />,
-                  },
-                ]
-              : []),
-            {
-              key: "views",
-              head: t`Views, 7 days`,
-              from: "md",
-              cell: (a) => {
-                const n = views.get(a.id) ?? (complete ? 0 : undefined)
-                return n !== undefined && number.format(n)
-              },
-            },
-            {
-              key: "date",
-              head: t`Changed`,
-              from: "sm",
-              cell: (a) => <span className="text-muted-foreground">{formatRelative(a.updated_at, i18n.locale)}</span>,
-            },
-          ]}
-        />
-      )}
+      <Box
+        bar={
+          <ViewTabs
+            label={t`Status`}
+            value={state ?? ANY}
+            onChange={(v) => set({ state: v === ANY ? "" : v })}
+            views={[
+              [ANY, t`All`, all],
+              ["published", t`Published`, published],
+              ["draft", t`Drafts`, all - published],
+              ["changed", t`Changed`],
+            ]}
+          />
+        }
+        side={
+          collections.length > 0 && (
+            <div className="w-44">
+              <PickSelect
+                label={t`Collection`}
+                value={collection || ANY}
+                options={[
+                  [ANY, t`Every collection`],
+                  ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
+                ]}
+                onChange={(v) => set({ collection: v === ANY ? "" : v })}
+              />
+            </div>
+          )
+        }
+        foot={
+          <Trans>
+            Reads, helpful and conversations count the last {report?.days ?? 30} days. Conversations are the ones a
+            reader started right after reading the article.
+          </Trans>
+        }
+      >
+        {items.length === 0 ? (
+          <EmptyPage
+            title={<Trans>No article matches.</Trans>}
+            action={
+              <Button variant="outline" onClick={() => set({ q: "", state: "", collection: "" })}>
+                <Trans>Clear the filters</Trans>
+              </Button>
+            }
+          />
+        ) : (
+          <ArticleTable
+            center={center}
+            collections={collections}
+            list={list}
+            grouped={grouped}
+            stats={{ get: (id) => stats.get(id), complete }}
+          />
+        )}
+      </Box>
       <MoreButton query={articles} />
     </>
   )
