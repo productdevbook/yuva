@@ -16,6 +16,7 @@ jobs:
       openapi: ${{ steps.parts.outputs.openapi }}
       api: ${{ steps.parts.outputs.api }}
       web: ${{ steps.parts.outputs.web }}
+      panel: ${{ steps.parts.outputs.panel }}
       edge: ${{ steps.parts.outputs.edge }}
       sdk_js: ${{ steps.parts.outputs.sdk_js }}
       sdk_shadcn: ${{ steps.parts.outputs.sdk_shadcn }}
@@ -52,6 +53,7 @@ jobs:
           part openapi '^openapi/'
           part api '^(api|sdk/go|openapi|templates/email|deploy/dovecot)/'
           part web "^web/|^openapi/openapi\.yaml\$$ts"
+          part panel "^panel/|^openapi/openapi\.yaml\$$ts"
           part edge "^edge/$ts"
           part sdk_js "^sdk/js/|^openapi/openapi\.yaml\$$ts"
           part sdk_shadcn "^sdk/shadcn/$ts"
@@ -182,6 +184,25 @@ jobs:
         name: generated schema is committed
         working-directory: web
         run: npm run -s generate && git diff --exit-code -- src/lib/schema.gen.ts
+
+  panel:
+    needs: changes
+    if: needs.changes.outputs.panel == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: panel/package-lock.json
+      - working-directory: panel
+        run: npm ci && npm run -s format:check && npm run -s lint
+      - name: catalogs are extracted
+        working-directory: panel
+        run: npm run -s extract && git diff --exit-code -- src/locales
+      - working-directory: panel
+        run: npx lingui compile --strict && npm run -s build && npm run -s test
 
   edge:
     needs: changes

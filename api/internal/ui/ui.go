@@ -52,6 +52,9 @@ func Handler(analyticsKey string) http.Handler {
 				} else {
 					w.Header().Set("Cache-Control", "no-cache")
 				}
+				if strings.HasSuffix(name, ".webmanifest") {
+					w.Header().Set("Content-Type", "application/manifest+json")
+				}
 				http.ServeFileFS(w, r, dist, name)
 				return
 			}
