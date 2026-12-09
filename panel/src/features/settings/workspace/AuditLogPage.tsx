@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useInfiniteQuery } from "@tanstack/react-query"
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query"
 import { DownloadIcon, KeyRoundIcon, SettingsIcon, TerminalIcon } from "lucide-react"
 import { useState } from "react"
 
@@ -19,6 +19,8 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useMembers } from "@/lib/workspace"
+import { ErrorAlert } from "@/components/ErrorAlert"
+import { saveDownload } from "@/lib/download"
 
 const ALL = "all"
 
@@ -73,45 +75,29 @@ export function AuditLogPage() {
   const group = params.get("what") ?? ALL
   const from = params.get("from") ?? ""
   const to = params.get("to") ?? ""
+  const [kind, id] = actor.split(":")
+  const filters = {
+    ...(kind === "member" ? { actor_id: id } : {}),
+    ...(kind === "kind" ? { actor_kind: id as AuditEntry["actor"]["kind"] } : {}),
+    ...(group in AUDIT_GROUPS ? { action: AUDIT_GROUPS[group as AuditGroup] } : {}),
+    ...(from ? { since: dayStart(from) } : {}),
+    ...(to ? { until: dayStart(to, 1) } : {}),
+  }
   const list = useInfiniteQuery({
     queryKey: keys.auditLog(ws, [actor, group, from, to].join("|")),
-    queryFn: ({ pageParam }) => {
-      const [kind, id] = actor.split(":")
-      return unwrap(
-        api.GET("/v1/audit-log", {
-          params: {
-            query: {
-              cursor: pageParam,
-              limit: 50,
-              ...(kind === "member" ? { actor_id: id } : {}),
-              ...(kind === "kind" ? { actor_kind: id as AuditEntry["actor"]["kind"] } : {}),
-              ...(group in AUDIT_GROUPS ? { action: AUDIT_GROUPS[group as AuditGroup] } : {}),
-              ...(from ? { since: dayStart(from) } : {}),
-              ...(to ? { until: dayStart(to, 1) } : {}),
-            },
-          },
-        })
-      )
-    },
+    queryFn: ({ pageParam }) =>
+      unwrap(api.GET("/v1/audit-log", { params: { query: { cursor: pageParam, limit: 50, ...filters } } })),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor,
     enabled: isOwner,
   })
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   const time = new Intl.DateTimeFormat(i18n.locale, { timeStyle: "short" })
-  const download = () => {
-    const cell = (v: string) => `"${v.replaceAll('"', '""')}"`
-    const lines = [
-      [t`Time`, t`Who`, t`What`].map(cell).join(","),
-      ...items.map((e) => [e.created_at, actorName(e.actor), sentence(e)].map(cell).join(",")),
-    ]
-    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }))
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "audit-log.csv"
-    link.click()
-    URL.revokeObjectURL(url)
-  }
+  const retention = list.data?.pages[0]?.retention_days
+  const exporting = useMutation({
+    mutationFn: () =>
+      saveDownload(api.GET("/v1/audit-log/export", { params: { query: filters }, parseAs: "blob" }), "audit-log.csv"),
+  })
   return (
     <SettingsPage
       part="audit-log"
@@ -175,9 +161,15 @@ export function AuditLogPage() {
                     <p className="flex-1">
                       <Plural value={items.length} one="# entry shown" other="# entries shown" />
                     </p>
-                    <Button variant="outline" size="sm" onClick={download}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="max-sm:h-10"
+                      disabled={exporting.isPending}
+                      onClick={() => exporting.mutate()}
+                    >
                       <DownloadIcon data-icon="inline-start" />
-                      <Trans>Export (CSV)</Trans>
+                      <Trans>Export all matches (CSV)</Trans>
                     </Button>
                   </div>
                   {items.map((e, i) => {
@@ -219,8 +211,17 @@ export function AuditLogPage() {
               foot={
                 <>
                   <p>
-                    <Trans>Only owners see it; entries cannot be changed. Click a long line to open it.</Trans>
+                    <Trans>Only owners see it; entries cannot be changed. Click a long line to open it.</Trans>{" "}
+                    {retention !== undefined && (
+                      <Plural
+                        value={retention}
+                        one="Entries are kept for # day."
+                        other="Entries are kept for # days."
+                      />
+                    )}{" "}
+                    <Trans>The export holds every entry that matches the filters and is itself logged.</Trans>
                   </p>
+                  <ErrorAlert error={exporting.error} />
                   {list.hasNextPage && (
                     <Button
                       variant="outline"
