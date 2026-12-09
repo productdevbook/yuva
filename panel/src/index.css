@@ -169,4 +169,12 @@
     min-height: 2.5rem;
     align-content: center;
   }
+  :is(a, button)[class*="hover:underline"]:not([class~="flex"], [class~="inline-flex"], [class~="block"], [class~="grid"], [class~="truncate"], :is([class~="flex"], [class~="grid"]) > *, [class*="after:absolute"]) {
+    padding-block: max(0.625rem, calc((2.75rem - 1lh) / 2));
+    margin-block: min(-0.625rem, calc((1lh - 2.75rem) / 2));
+  }
+  :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])::after {
+    inset-block: -0.75rem;
+    inset-inline: -0.75rem;
+  }
 }
