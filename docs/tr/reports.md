@@ -150,9 +150,9 @@ bir hesap tablosu onları çalıştırmaz.
 
 ## 7. Özet e-postası
 
-Her üye rakamları e-postayla alabilir: Ayarlar › Bildirimler haftalık veya aylık bir özet sunar. Haftalık özet Pazartesi
-(son 7 tamamlanmış gün), aylık özet ayın 1'inde (geçen ay) kendi [saat diliminizde](account.md#saat-dilimi-ve-durum) 08:00'de,
-saat diliminiz yoksa UTC'de gelir; dönem başına bir kez. İçinde toplamlar (açılan, kapanan, yanıtlar, medyan ilk yanıt
+Her üye rakamları e-postayla alabilir: Ayarlar › Bildirimler haftalık veya aylık bir özet sunar. Haftalık özet haftanın ilk günü
+(son 7 tamamlanmış gün; çalışma alanının `week_start` değeri, varsayılan Pazartesi), aylık özet ayın 1'inde (geçen ay) kendi [saat diliminizde](account.md#saat-dilimi-ve-durum)
+08:00'de, yoksa çalışma alanının [saat diliminde](operations.md#çalışma-alanı-ayarları), ikisi de yoksa UTC'de gelir; dönem başına bir kez. İçinde toplamlar (açılan, kapanan, yanıtlar, medyan ilk yanıt
 ve çözüm, karşılanan SLA), her rakam hedefine karşı, gelen kutusu başına bir satır ve panele bağlantılar vardır;
 konuşmalardan hiçbir şey yoktur. Gönderildiği anda görebildiğiniz gelen kutularını kapsar; daraltmak için bazılarını
 (en çok 100) seçin.

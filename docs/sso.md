@@ -218,6 +218,18 @@ being required if it was your last verified domain, `sso_domain.lapsed` is recor
 workspace may claim the domain. While the record is missing the domain shows what the check found;
 publish the record again and press Verify to clear it.
 
+### Join by domain
+
+For a verified domain you can also let people join without an invitation: `PATCH /v1/sso/domains/{id}` with
+`join: true` (owners, with a member session; `409 domain_not_verified` for a pending domain). A person whose address is exactly
+on that domain and who signs in with an e-mailed code becomes a member with the workspace's `join_role` (`agent` by
+default, or `admin`; never `owner`), in the same step as any pending invites, and it is recorded as
+`member.joined` with `via: domain`. Under invite-only sign-up such an address is sent a code too. Readers of the
+help center and discussion pages never join this way, a person an owner or admin removed joins again only by
+accepting an invite, and passkey sign-ins do not join. When the workspace requires single sign-on, nobody joins by
+domain: the provider's just-in-time setting decides. If the claim lapses, `join` turns off. Changes are recorded
+as `sso_domain.join_changed`.
+
 ## 4. Choose the sign-in rules
 
 `PATCH /v1/sso`:

@@ -257,7 +257,7 @@ ay'a kadar, ya da en fazla 400 günlük özel bir aralık) ve sekmeleri şunlard
 | Görünüm | Gösterdiği |
 |---|---|
 | **Genel bakış** | Ziyaretçiler, ziyaretler, sayfa görüntüleme, ziyaret başına görüntüleme, hemen çıkma oranı ve ziyaret süresi zaman içinde (saatlik, günlük ya da haftalık), ve en çok ziyaret edilen sayfalar, kaynaklar, konumlar ve cihazlar. |
-| **Canlı** | Son 30 dakikanın ziyaretçileri ve sayfa görüntülemeleri, dakika dakika; en çok ziyaret edilen sayfalar, kaynaklar ve ülkelerle. 15 saniyede bir yenilenir. |
+| **Canlı** | Son 30 dakikanın ziyaretçileri ve sayfa görüntülemeleri, dakika dakika; en çok ziyaret edilen sayfalar, kaynaklar ve ülkelerle. 15 saniyede bir yenilenir. Bir gelen kutusuna bağlı sitede ayrıca şu anda açık canlı sohbetleri (yaşı ne olursa olsun bir sayı, hiçbir ziyaretçiye bağlı değil) ve hedefler varsa son 30 dakikada hedeflerin kaç kez tamamlandığını, toplamda ve en çok tamamlanan on hedef için gösterir (yanıtta `open_chats`, `goal_conversions` ve `goals`). |
 | **Sayfalar** | Sayfalar, giriş sayfaları, çıkış sayfaları ve alan adları; sayfada geçen süre ve kaydırma derinliğiyle. |
 | **Kaynaklar** | Kanallar, kaynaklar, yönlendirenler ve beş `utm_*` parametresi. |
 | **Konumlar** | Ülkeler, bölgeler ve şehirler (Çocuklar kitlesinde yalnızca ülkeler). |
@@ -335,7 +335,7 @@ başlatılan bir sunucu bunların hepsine `404` döner.
 | `POST /v1/analytics/properties/{propertyId}/rotate-key` | Ona yeni bir anahtar verir; eskisi 24 saat daha çalışır. |
 | `POST /v1/analytics/properties/{propertyId}/delete-data` | `from`–`to` günlerini ya da `all: true` ile her şeyi siler. `202` döner. |
 | `POST /v1/analytics/properties/{propertyId}/query` | Rakamlar. `?format=csv` CSV döner. |
-| `GET /v1/analytics/properties/{propertyId}/realtime` | Son 30 dakika. |
+| `GET /v1/analytics/properties/{propertyId}/realtime` | Son 30 dakika; açık sohbetler ve hedef tamamlamalarıyla. |
 | `GET /v1/analytics/properties/{propertyId}/health` | Son `days` günün (1–90) toplama durumu. |
 | `POST /client/v1/analytics/{key}` | Betiğin çağırdığı uç nokta: bir olay, ya da `{"e": [...]}` olarak en fazla 100 olay, en çok 64 KiB; `202` döner. Anahtar ya da çerez gerekmez. |
 

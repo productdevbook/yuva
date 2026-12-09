@@ -51,6 +51,11 @@ alt çizgi; en fazla 64 karakter) olabilir ya da atlanır. Özellikler yalnızca
 doldurur; yani içe aktarma, bildiğiniz bir şeyin üzerine yazmaz. Bir kişi [özel alanıyla](custom-fields.md) aynı adı taşıyan özellik alanın türüne göre okunur, değer uymuyorsa dışarıda bırakılır. Bir sütunu değiştirin ve "Bu sütunlarla yeniden
 denetle"ye basın.
 
+**Sabit öznitelikler.** Dosyadaki herkese aynı özniteliği, örneğin `source` = `webinar-2026`, vermek için sabit değerli en fazla 10 öznitelik
+ekleyin (yukarıdaki gibi adlandırılmış öznitelik, 1–200 karakterlik değer). Yalnızca hiçbir sütunun ayarlamadığı ve kişide henüz olmayan anahtarları
+doldururlar. API'de bunlar yükleme ya da `PATCH` `mapping` alanında `attribute` ve `value` listesi olan `constants` değeridir; `[]` temizler,
+vermemek korur. Yalnızca sabitleri değiştirmek `ready` bir içe aktarmayı dosyayı yeniden denetlemeden `ready` bırakır.
+
 ## 4. Gözden geçirme
 
 Başlamadan önce sayfa ne olacağını söyler: kaç yeni abone, kaç yeni kişi oluşturulacak, kaçı zaten listede
@@ -138,6 +143,10 @@ curl -X POST https://support.example.com/v1/lists/LIST-ID/imports/IMPORT-ID/star
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/imports/{importId}` | Okur; sütunları değiştirir (yalnızca `ready` iken); iptal eder. |
 | `POST /v1/lists/{listId}/imports/{importId}/start` | `ready` bir içe aktarmayı başlatır. |
 | `GET /v1/lists/{listId}/imports/{importId}/errors` | Dışarıda kalan satırlar, CSV olarak. |
+
+Bir içe aktarma listesi (`GET /v1/lists/{listId}/imports` ve [kişiler](contacts.md#5-kişi-içe-aktarma) için `GET /v1/contact-imports`) ayrıca `limits`
+verir: `max_bytes` (20 MiB), `max_rows` (sunucunun ayarı), `running_per_workspace` (1) ve reddedilen satırların ile hiç başlatmadığınız bir
+içe aktarmanın ne kadar saklandığı (her biri 7 gün). Her içe aktarmanın `size_bytes` değeri vardır.
 
 Durumlar: `validating`, `ready`, `importing`, `done`, `failed` (`error`'a bakın), `cancelled`. Ele almaya değer
 hatalar: `422 attestation_required`, `409 import_running`, `409 email_channel_required` (gönderebilen kanal

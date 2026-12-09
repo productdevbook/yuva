@@ -75,6 +75,13 @@ map it to or, without one, by its original name and address.
 6. **Copy.** Newest conversations first, with live progress. You can close the page, pause, resume or
    cancel; a copy that stops (a revoked app password, the provider's limit) continues where it stopped
    once fixed, and "Retry failed items" tries messages that failed again.
+   The page also shows a bar of months, the newest first, with how many conversations of each month (by their
+   newest message) are in. Because the copy goes newest first, the months fill from the present back, and a
+   month is ready when all its conversations are in and none failed. "Everything since March 2025 is in Yuva"
+   tells you when you can start working from Yuva while older mail still arrives. `counts.months` carries the same
+   (`month` as `YYYY-MM` in UTC, with `conversations`, `done` and `failed`), recounted at most every 30 seconds while
+   copying; it is absent until a dry run planned the copy. An assistant's `get_migration` gives `counts.ready_since`:
+   the month from which everything is in.
 7. **Switch.** The history is in, and Yuva keeps reading the old mailbox every two minutes so nothing is
    lost while you send its mail to Yuva (below).
 8. **Done.** The migration completes, its credentials are deleted and the page says where to remove the
@@ -97,6 +104,18 @@ Send the mailbox's mail to Yuva in one of three ways:
 A server without a forwarding domain ([`YUVA_FORWARDING_DOMAIN`](configuration.md#moving-to-yuva)) has no
 forwarding address and offers only the MX way. Each provider guide shows the forwarding settings. If
 Google mails a confirmation to the forwarding address, the code and link appear on this step.
+
+## E-mail me when it is done
+
+A large copy can take hours. Press "E-mail me when done" on the migration page (or `PUT /v1/migrations/{migrationId}/notify` with
+`{"notify": true}`) and Yuva writes to your sign-in address, in your language, when the copy ends (the migration goes on
+to switching, or completes for an export file) and each time it stops with a new problem that needs you. The same
+problem again, with nothing changed in between, is not mailed twice. The mail holds the mailbox address, the counts
+and a link to the migration, never a subject or an address from the imported mail. It is on by default for the member who created the
+migration and the one who started it, until they turn it off, and every owner or admin can switch it for themselves.
+Turning it on is refused once the migration is completed, cancelled or removed (`409 migration_state`), and when your
+address is the mailbox being copied (`422 notify_address_is_source`: the mail would land in it). It needs a signed-in
+member: keys and assistants get `403 member_session_required`. `notify_member_ids` on a migration lists who gets it.
 
 ## The test message, the quiet period and finishing
 
@@ -177,6 +196,7 @@ they get `403`). Full shapes are in the [API contract](../openapi/openapi.yaml).
 | `GET /v1/migrations/{migrationId}/preview` | The newest conversations as they will look. |
 | `POST /v1/migrations/{migrationId}/start` | Start copying. |
 | `POST /v1/migrations/{migrationId}/pause`, `resume`, `cancel` | Pause, resume or cancel. |
+| `PUT /v1/migrations/{migrationId}/notify` | `{"notify": true}` or `false`: e-mail the calling member when the copy ends or needs attention. |
 | `POST /v1/migrations/{migrationId}/retry` | Retry failed messages. |
 | `GET /v1/migrations/{migrationId}/errors` | What went wrong. |
 | `POST /v1/migrations/{migrationId}/probe` | Send the test message. |

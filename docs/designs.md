@@ -30,6 +30,11 @@ A design belongs to an inbox or to the whole workspace. The inbox's [sender iden
 fills the footer.
 
 Over the API: `POST /v1/email-designs` with `name` and `template: { "slug": "newsletter", "locale": "tr" }`.
+
+To start with your product's look, add `branding` to the template: an `accent` colour, which becomes the theme's accent and
+link colours (the usual contrast warnings apply), and a `logo_image_id` of one of the workspace's [images](#4-images), which
+replaces the template's logo block with the inbox's name (or the workspace's) as its description, in every language.
+Upload the logo first; Yuva never fetches one from a web address. Every gallery template has that logo block.
 `GET /v1/email-templates` lists the templates.
 
 ## 2. Edit the design
@@ -134,6 +139,10 @@ the list is empty. This is what it flags:
 | Sender details missing | The inbox has no legal name or postal address. |
 
 A design over 500 KB of HTML is refused.
+
+For a broadcast's report you can draw the clicks on the design: the render call (`POST /v1/email-designs/render`) takes
+`annotate_blocks: true` and marks each block's row with its id, to match a link row's `block_id`. The size and warnings are
+those of the mail without the marks, and mail that is sent never has them.
 
 ## 6. Saving, versions and conflicts
 

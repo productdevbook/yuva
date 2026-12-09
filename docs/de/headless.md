@@ -215,6 +215,14 @@ bedeutet weiterhin „kein Mitglied“, egal welches Team. Die Sammelaktualisier
 `GET /v1/conversations/counts` hat `teams` (offene Unterhaltungen ohne Spam, pro Team-ID) und
 `mine_teams` (offene Unterhaltungen, die einem Team des Aufrufers zugewiesen sind; `0` für Schlüssel).
 
+### Team-Kürzel
+
+Ein Team kann ein `handle` haben: 2 bis 32 Zeichen aus Kleinbuchstaben, Ziffern, `_` und `-` (beginnend mit Buchstabe oder Ziffer),
+etwa `billing`. Der Editor macht aus `@billing` Erwähnungen der Teammitglieder, die den Posteingang der Unterhaltung sehen können;
+der Server liest das `@` selbst nicht. Setzen Sie es mit `handle` bei `POST /v1/teams` oder `PATCH /v1/teams/{teamId}` (`null`
+entfernt es). Großbuchstaben werden klein, ein Kürzel, das ein anderes Team hat (ohne Beachtung der Schreibweise), liefert
+`409 handle_taken`, alles andere außerhalb des Musters `400`. Teams tragen `handle`, und das MCP-Werkzeug `list_teams` zeigt es.
+
 ### Ereignisse
 
 - `team.created`, `team.updated` und `team.deleted` gehen an den [Event-Feed und Realtime](#event-feed-und-realtime)

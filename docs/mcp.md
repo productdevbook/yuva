@@ -288,7 +288,9 @@ answers `insufficient_scope` with the scope to grant.
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (owners, admins, keys) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (owners, admins, keys) | `broadcasts:read` |
 | `list_designs` (other members, and connections with only this scope: the designs offered in conversations) | `conversations:read` |
-| `get_broadcast_activity` | `broadcasts:read` |
+| `get_broadcast_activity`, `get_broadcast_signoff`, `get_triggered_report`, `get_broadcast_rates` | `broadcasts:read` |
+| `request_broadcast_signoff` | `broadcasts:write` |
+| `list_suppressions` | `lists:read` and `contacts:read` |
 | `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (owners, admins, keys) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (only while the workspace allows keys and assistants to send broadcasts) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (owners, admins, keys) | `status:manage` |

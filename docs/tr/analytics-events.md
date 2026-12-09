@@ -198,6 +198,12 @@ Huni nasıl sayılır:
   uzun aralık `422 range_too_large` yanıtı alır.
 - Yanıtlar on dakika önbellekte tutulur.
 
+Bir değişikliğin işe yarayıp yaramadığını görmek için rapora `compare=previous` ekleyin: ayrıca hemen öncesindeki aynı uzunluktaki
+aralık için aynı adımları içeren `previous` döner (aralık ayrıntılı kayıtlardan önce başlıyorsa çıkarılır). `breakdown=device`
+`devices` ekler: masaüstü, mobil, tablet ve diğer için adımlar. Bir ziyaretçinin bir günkü ilerlemesi en uzağa gittiği ziyaretin
+cihazında sayılır, böylece her adımda cihazlar toplamı verir. İkisi birlikte çalışır, başka bir değer `400 validation_failed`
+döner. Asistan bunları `funnel_report` üzerinde `compare` ve `by_device` olarak alır.
+
 ## Segmentler
 
 Filtreler her görünümü bazı ziyaretçilere daraltır: tek bir ülke, tek bir kanal, belirli bir olayı olan
@@ -280,7 +286,7 @@ anahtar gerektirir. Segmentleri ve notları web sitesini gören herkes `analytic
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/goals/{goalId}` | Hedefi değiştirir ve siler. Bir huni adımı olduğu sürece `409 goal_in_use`. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/funnels` | Dönüşüm hunilerini listeler ve yapar. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/funnels/{funnelId}` | Huniyi değiştirir ve siler. |
-| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | Bir `period` ya da `from` ve `to` için adımlar. |
+| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | Bir `period` ya da `from` ve `to` için adımlar; `compare=previous` ve `breakdown=device` önceki aralığı ve cihazları ekler. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/segments` | Segmentleri listeler ve kaydeder. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/segments/{segmentId}` | Segmenti yeniden adlandırır, değiştirir ve siler. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/annotations` | Notları listeler (`from`, `to`) ve ekler. |

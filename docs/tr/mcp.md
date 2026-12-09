@@ -256,7 +256,9 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (sahipler, yöneticiler, anahtarlar) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (sahipler, yöneticiler, anahtarlar) | `broadcasts:read` |
 | `list_designs` (diğer üyeler ve yalnızca bu kapsamı olan bağlantılar: konuşmalarda sunulan tasarımlar) | `conversations:read` |
-| `get_broadcast_activity` | `broadcasts:read` |
+| `get_broadcast_activity`, `get_broadcast_signoff`, `get_triggered_report`, `get_broadcast_rates` | `broadcasts:read` |
+| `request_broadcast_signoff` | `broadcasts:write` |
+| `list_suppressions` | `lists:read` ve `contacts:read` |
 | `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (sahipler, yöneticiler, anahtarlar) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (yalnızca çalışma alanı anahtarların ve asistanların bülten göndermesine izin veriyorsa) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (sahipler, yöneticiler, anahtarlar) | `status:manage` |

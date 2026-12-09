@@ -79,6 +79,12 @@ Namen und ihrer Adresse.
    fortsetzen oder abbrechen; ein Kopiervorgang, der stoppt (widerrufenes App-Passwort, Limit des Anbieters),
    läuft nach der Behebung dort weiter, wo er stand; „Retry failed items“ versucht fehlgeschlagene
    Nachrichten erneut.
+   Die Seite zeigt außerdem eine Leiste mit Monaten, neueste zuerst: wie viele Unterhaltungen jedes Monats (nach ihrer neuesten Nachricht)
+   schon drin sind. Da das Kopieren mit den neuesten beginnt, füllen sich die Monate von heute rückwärts; ein Monat ist bereit, wenn alle seine
+   Unterhaltungen drin sind und keine fehlgeschlagen ist. „Alles seit März 2025 ist in Yuva“ sagt Ihnen, wann Sie in Yuva arbeiten können,
+   während ältere Post noch eintrifft. `counts.months` trägt dasselbe (`month` als `YYYY-MM` in UTC, mit `conversations`, `done` und
+   `failed`), beim Kopieren höchstens alle 30 Sekunden neu gezählt; es fehlt, bis ein Probelauf das Kopieren geplant hat. Das
+   `get_migration` eines Assistenten liefert `counts.ready_since`: den Monat, ab dem alles drin ist.
 7. **Switch.** Der Verlauf ist drin, und Yuva liest das alte Postfach weiter alle zwei Minuten, damit nichts
    verloren geht, während Sie seine E-Mails an Yuva schicken (unten).
 8. **Done.** Der Umzug wird abgeschlossen, seine Zugangsdaten werden gelöscht, und die Seite sagt, wo Sie das
@@ -102,6 +108,19 @@ Ein Server ohne Weiterleitungsdomain ([`YUVA_FORWARDING_DOMAIN`](configuration.m
 keine Weiterleitungsadresse und bietet nur den MX-Weg an. Jede Anbieteranleitung zeigt die
 Weiterleitungseinstellungen. Schickt Google eine Bestätigung an die Weiterleitungsadresse, erscheinen Code
 und Link in diesem Schritt.
+
+## Mich per E-Mail benachrichtigen, wenn es fertig ist
+
+Ein großes Kopieren kann Stunden dauern. Drücken Sie auf der Migrationsseite „Mich benachrichtigen, wenn es fertig ist“ (oder
+`PUT /v1/migrations/{migrationId}/notify` mit `{"notify": true}`), und Yuva schreibt an Ihre Anmeldeadresse, in Ihrer Sprache, wenn das
+Kopieren endet (die Migration geht zum Umstellen über oder ist bei einer Exportdatei abgeschlossen) und jedes Mal, wenn sie mit einem neuen
+Problem stehen bleibt, das Sie braucht. Dasselbe Problem, ohne dass sich dazwischen etwas geändert hat, wird nicht zweimal gemailt. Die Mail
+enthält die Adresse des Postfachs, die Zahlen und einen Link zur Migration, nie einen Betreff oder eine Adresse aus der importierten Post. Für
+das Mitglied, das die Migration angelegt hat, und das, das sie gestartet hat, ist es standardmäßig an, bis es sie ausschaltet; jeder Owner oder
+Admin kann es für sich selbst schalten. Einschalten wird abgelehnt, sobald die Migration abgeschlossen, abgebrochen oder entfernt ist
+(`409 migration_state`), und wenn Ihre Adresse das Postfach ist, das kopiert wird (`422 notify_address_is_source`: die Mail landete darin). Es
+braucht ein angemeldetes Mitglied: Schlüssel und Assistenten erhalten `403 member_session_required`. `notify_member_ids` einer Migration
+listet, wer sie bekommt.
 
 ## Testnachricht, ruhige Phase und Abschluss
 
@@ -188,6 +207,7 @@ erhalten `403`). Die vollständigen Formen stehen im [API-Vertrag](../../openapi
 | `GET /v1/migrations/{migrationId}/preview` | Die neuesten Unterhaltungen, wie sie aussehen werden. |
 | `POST /v1/migrations/{migrationId}/start` | Das Kopieren starten. |
 | `POST /v1/migrations/{migrationId}/pause`, `resume`, `cancel` | Pausieren, fortsetzen oder abbrechen. |
+| `PUT /v1/migrations/{migrationId}/notify` | `{"notify": true}` oder `false`: das aufrufende Mitglied per E-Mail benachrichtigen, wenn das Kopieren endet oder Aufmerksamkeit braucht. |
 | `POST /v1/migrations/{migrationId}/retry` | Fehlgeschlagene Nachrichten erneut versuchen. |
 | `GET /v1/migrations/{migrationId}/errors` | Was schiefging. |
 | `POST /v1/migrations/{migrationId}/probe` | Die Testnachricht senden. |

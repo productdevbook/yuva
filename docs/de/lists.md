@@ -70,6 +70,24 @@ meldet sofort an, wenn die Adresse des Nutzers verifiziert ist.
 
 Für Abo-Schalter in der App siehe [Mobile SDKs](mobile.md#5-newsletter-abonnements).
 
+### Eine von Yuva gehostete Anmeldeseite
+
+Keine Website für ein Formular? Schalten Sie für eine öffentliche Liste die **gehostete Seite** ein (`hosted_page: true` bei `POST /v1/lists` oder
+`PATCH /v1/lists/{listId}`), und die Liste erhält auf Ihrer Mail-Link-Domain eine eigene Adresse, `hosted_page.url`, etwa
+`https://links.example.com/l/Xk3…`, die Sie in eine E-Mail-Signatur oder einen QR-Code setzen können. Sie zeigt Namen und Beschreibung der Liste,
+eine Adresse, einen optionalen Namen und ein nicht angekreuztes Einwilligungsfeld mit dem Text des Formulars in der Sprache des Posteingangs
+(Englisch, Türkisch oder Deutsch). Sie braucht eine Liste der Art `list`, die öffentlich und nicht archiviert ist, mit einem Posteingang, dessen
+Absender bereit ist (`409 list_kind` oder `409 hosted_page_unavailable`, mit dem Grund in `detail`); wird eine dieser Bedingungen später
+verletzt, antwortet die Seite mit `404`.
+
+Wer sich dort anmeldet, bestätigt zuerst per E-Mail, auch bei einer Liste ohne Double-Opt-in: Niemand ist angemeldet, bevor er dem Link folgt.
+Jede Antwort sieht gleich aus, sodass die Seite nie verrät, wer auf der Liste steht: Eine neue Adresse, eine schon angemeldete und eine gesperrte
+Adresse landen alle auf derselben Seite „Prüfen Sie Ihre E-Mails“. Eine gesperrte Adresse erhält keine Mail. Eine Adresse, die sich zuvor abgemeldet
+hatte, erhält eine Bestätigungsmail wie beim Anmeldeformular: Nur die Person selbst kann sich durch Bestätigen wieder anmelden. Es gelten die
+Ratenlimits des Formulars, die Seite sendet kein JavaScript und keine Inhalte Dritter und wird von Suchmaschinen nicht indexiert. Die Seiten-URL
+der Liste wird als Einwilligungsquelle `form` gespeichert. Ein Assistent setzt sie mit `hosted_page` bei `create_mailing_list` und
+`update_mailing_list`.
+
 ## 4. Was Abonnenten sehen
 
 1. Sie füllen das Formular aus. Die Antwort ist immer dieselbe, ob die Adresse neu, schon angemeldet,
@@ -194,7 +212,7 @@ React und shadcn: `onSubscribe`, `onError`. Nuxt: `@subscribe`, `@error`.
 |---|---|
 | `GET`, `POST /v1/lists` | Listen anzeigen und anlegen (`archived=true` zeigt archivierte). |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}` | Eine Liste lesen, ändern, archivieren (`archived: true`) oder löschen. |
-| `GET /v1/lists/{listId}/growth` | Neu, bestätigt und abgemeldet je Tag, `days=30` oder `90`. |
+| `GET /v1/lists/{listId}/growth` | Neu, bestätigt und abgemeldet je Tag, `days=30` oder `90`, und `leavers`: die Gesamtzahl, wie viele aus welchem Grund gingen (Abmeldeseite, One-Click, Präferenzen, Widget, ein Mitglied, die API, Beschwerde, Löschung; wer ohne erfassten Grund ging, zählt nur in der Gesamtzahl), und im Zeitraum, wie viele gingen und über welchen Broadcast am häufigsten. |
 | `GET`, `POST /v1/lists/{listId}/subscriptions` | Abonnenten anzeigen (`state`, `q`) und hinzufügen. |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/subscriptions/{subscriptionId}` | Mit Einwilligungsereignissen lesen, abmelden (`state: unsubscribed`), löschen. |
 | `POST /v1/lists/{listId}/subscriptions/{subscriptionId}/confirmation` | Die Bestätigungsmail erneut senden. |

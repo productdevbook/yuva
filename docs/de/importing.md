@@ -54,6 +54,11 @@ die anderen können Name (oder Vor- und Nachname), Sprache, eine externe ID, ein
 Attribute füllen nur Schlüssel, die ein Kontakt noch nicht hat; ein Import überschreibt also nie, was Sie
 schon wissen. Ein Attribut, das wie ein [benutzerdefiniertes Kontaktfeld](custom-fields.md) heißt, wird als Typ des Felds gelesen und weggelassen, wenn der Wert nicht passt. Ändern Sie eine Spalte und klicken Sie „Check again with these columns“.
 
+**Konstante Attribute.** Um allen in der Datei dasselbe Attribut zu geben, etwa `source` = `webinar-2026`, fügen Sie bis zu 10 Attribute mit festem Wert
+hinzu (das Attribut wie oben benannt, ein Wert von 1 bis 200 Zeichen). Sie füllen nur Schlüssel, die keine Spalte gesetzt hat und die der Kontakt noch
+nicht hat. In der API sind es `constants`, eine Liste aus `attribute` und `value`, im `mapping` des Uploads oder von `PATCH`; `[]` löscht sie, weglassen
+behält sie. Nur die Konstanten zu ändern lässt einen `ready`-Import `ready`, ohne die Datei erneut zu prüfen.
+
 ## 4. Review
 
 Vor dem Start sagt die Seite, was passiert: wie viele neue Abonnenten, wie viele neue Kontakte entstehen,
@@ -141,6 +146,10 @@ Fragen Sie weiter ab, bis `done`; `rows_done` wächst, und `/v1/realtime` sendet
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/imports/{importId}` | Lesen; Spalten ändern (nur solange `ready`); abbrechen. |
 | `POST /v1/lists/{listId}/imports/{importId}/start` | Einen `ready`-Import starten. |
 | `GET /v1/lists/{listId}/imports/{importId}/errors` | Die ausgelassenen Zeilen als CSV. |
+
+Eine Liste von Importen (`GET /v1/lists/{listId}/imports` und `GET /v1/contact-imports` für [Kontakte](contacts.md#5-kontakte-importieren)) gibt außerdem `limits`:
+`max_bytes` (20 MiB), `max_rows` (die Einstellung des Servers), `running_per_workspace` (1) und wie lange die abgelehnten Zeilen und ein nie
+gestarteter Import aufbewahrt werden (je 7 Tage). Jeder Import hat `size_bytes`.
 
 Zustände: `validating`, `ready`, `importing`, `done`, `failed` (siehe `error`), `cancelled`. Fehler, die
 Sie behandeln sollten: `422 attestation_required`, `409 import_running`, `409 email_channel_required`

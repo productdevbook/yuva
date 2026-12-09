@@ -76,6 +76,13 @@ yoksa özgün adın ve adresin gönderdiği olarak görünür.
 6. **Kopyala.** Önce en yeni konuşmalar, canlı ilerlemeyle. Sayfayı kapatabilir, duraklatabilir, sürdürebilir
    ya da iptal edebilirsiniz; duran bir kopyalama (iptal edilen uygulama şifresi, sağlayıcının sınırı)
    düzeltilince kaldığı yerden devam eder; "Başarısız olanları yeniden dene" başarısız mesajları yeniden dener.
+   Sayfa ayrıca aylardan oluşan bir çubuk gösterir, en yeni önce: her ayın (en yeni mesajına göre) kaç konuşmasının
+   aktarıldığı. Kopyalama en yeniden başladığı için aylar günümüzden geriye doğru dolar; bir ayın tüm konuşmaları
+   içeride ve hiçbiri başarısız değilse ay hazırdır. "Mart 2025'ten beri her şey Yuva'da" gibi bir ifade, eski posta
+   hâlâ gelirken Yuva'dan çalışmaya ne zaman başlayabileceğinizi söyler. `counts.months` aynısını taşır (UTC'ye göre
+   `YYYY-MM` olarak `month`, `conversations`, `done` ve `failed`); kopyalama sürerken en çok 30 saniyede bir yeniden
+   sayılır ve deneme taraması kopyayı planlayana kadar yoktur. Asistanın `get_migration` aracı `counts.ready_since`
+   verir: her şeyin içeride olduğu ilk ay.
 7. **Geçiş.** Geçmiş aktarıldı; siz e-postalarını Yuva'ya yönlendirirken hiçbir şey kaybolmasın diye Yuva eski
    posta kutusunu iki dakikada bir okumaya devam eder (aşağıda).
 8. **Bitti.** Taşıma tamamlanır, erişim bilgileri silinir ve sayfa uygulama şifresini nereden kaldıracağınızı
@@ -98,6 +105,18 @@ Posta kutusunun e-postalarını Yuva'ya üç yoldan biriyle gönderin:
 Yönlendirme alan adı ([`YUVA_FORWARDING_DOMAIN`](configuration.md#yuvaya-taşıma)) olmayan bir sunucuda
 yönlendirme adresi yoktur ve yalnızca MX yolu sunulur. Her sağlayıcı rehberi yönlendirme ayarlarını gösterir.
 Google yönlendirme adresine bir onay gönderirse kod ve bağlantı bu adımda görünür.
+
+## Bitince bana e-posta gönder
+
+Büyük bir kopya saatler sürebilir. Aktarma sayfasında "Bitince bana e-posta gönder"e basın (ya da `{"notify": true}` ile
+`PUT /v1/migrations/{migrationId}/notify`); kopya bittiğinde (aktarma geçişe geçer, dışa aktarma dosyası için tamamlanır)
+ve sizi gerektiren yeni bir sorunla her durduğunda Yuva oturum açtığınız adrese, dilinizde yazar. Arada hiçbir şey
+değişmeden aynı sorun iki kez yollanmaz. E-postada posta kutusunun adresi, sayılar ve aktarmaya bir bağlantı bulunur;
+içe aktarılan postadan bir konu ya da adres asla yoktur. Aktarmayı oluşturan ve başlatan üye için, kapatana kadar
+varsayılan olarak açıktır; her sahip ya da yönetici kendisi için açıp kapatabilir. Aktarma tamamlandıktan, iptal edildikten ya da
+kaldırıldıktan sonra açmak reddedilir (`409 migration_state`); adresiniz kopyalanan posta kutusuysa da (`422 notify_address_is_source`:
+e-posta onun içine düşerdi). Oturum açmış bir üye ister: anahtarlar ve asistanlar `403 member_session_required` alır.
+Bir aktarmadaki `notify_member_ids` kimlerin aldığını listeler.
 
 ## Deneme e-postası, sessiz dönem ve bitirme
 
@@ -183,6 +202,7 @@ asistan hesaplarına verilmez; onlar `403` alır). Tam şekiller [API sözleşme
 | `GET /v1/migrations/{migrationId}/preview` | En yeni konuşmalar nasıl görünecek. |
 | `POST /v1/migrations/{migrationId}/start` | Kopyalamayı başlatır. |
 | `POST /v1/migrations/{migrationId}/pause`, `resume`, `cancel` | Duraklatır, sürdürür ya da iptal eder. |
+| `PUT /v1/migrations/{migrationId}/notify` | `{"notify": true}` ya da `false`: kopya bitince veya ilgi gerektirince çağıran üyeye e-posta gönderir. |
 | `POST /v1/migrations/{migrationId}/retry` | Başarısız mesajları yeniden dener. |
 | `GET /v1/migrations/{migrationId}/errors` | Neler ters gitti. |
 | `POST /v1/migrations/{migrationId}/probe` | Deneme e-postasını gönderir. |

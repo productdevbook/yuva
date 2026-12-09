@@ -231,6 +231,17 @@ verzeichnet und ein anderer Workspace kann die Domain beanspruchen. Solange der 
 die Domain, was die Prüfung gefunden hat; veröffentlichen Sie den Eintrag wieder und klicken Sie auf
 Prüfen, um das zu beheben.
 
+### Per Domain beitreten
+
+Für eine verifizierte Domain können Sie Personen auch ohne Einladung beitreten lassen: `PATCH /v1/sso/domains/{id}` mit `join: true`
+(Owner, mit Mitgliedssitzung; `409 domain_not_verified` bei einer ausstehenden Domain). Wer eine Adresse genau dieser Domain hat und sich mit
+einem per E-Mail gesendeten Code anmeldet, wird im selben Schritt wie ausstehende Einladungen Mitglied mit der `join_role` des Workspace
+(standardmäßig `agent`, oder `admin`; nie `owner`), und das wird als `member.joined` mit `via: domain` erfasst. Bei reiner Einladungsregistrierung
+bekommt eine solche Adresse ebenfalls einen Code. Leser des Hilfecenters und der Diskussionsseiten treten so nie bei, wer von einem Owner oder
+Admin entfernt wurde, tritt nur durch Annehmen einer Einladung wieder bei, und Anmeldungen per Passkey lassen niemanden beitreten. Verlangt der
+Workspace Single Sign-on, tritt niemand per Domain bei: die Just-in-time-Einstellung des Providers entscheidet. Läuft die Beanspruchung ab,
+wird `join` ausgeschaltet. Änderungen werden als `sso_domain.join_changed` erfasst.
+
 ## 4. Die Anmelderegeln wählen
 
 `PATCH /v1/sso`:

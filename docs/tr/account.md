@@ -40,9 +40,9 @@ bekler. Kendi cihazlarınızdaki deneme bildirimi tutulmaz. `null` sessiz saatle
 ## Bildirim akışı
 
 Akış, zil simgesinin arkasındaki listedir: sizi ilgilendiren şeyler, en yeni önce; görebildiğiniz konuşmalar,
-gönderimler ve tartışmalardan. İçinde başkasının size atadığı bir konuşma, sizi anan bir not, bir iletmeye gelen
+bültenler ve tartışmalardan. İçinde başkasının size atadığı bir konuşma, sizi anan bir not, bir iletmeye gelen
 yanıt, aşılmış bir SLA hedefi, başarısız olan zamanlanmış bir mesaj, bir süzgecin size ilettiği posta,
-[onayınızı bekleyen bir gönderim](broadcasts.md#barındırılan-sunucularda-onay) ve [size atanmış bir fikirdeki](roadmap-board.md#bir-fikri-atama) bir
+[onayınızı bekleyen bir bülten](broadcasts.md#barındırılan-sunucularda-onay) ve [size atanmış bir fikirdeki](roadmap-board.md#bir-fikri-atama) bir
 ileti vardır. Öğeler bildirim ayarlarınız ne olursa olsun 90 gün kalır.
 
 | Çağrı | Ne yapar |
@@ -83,7 +83,7 @@ bildirim abonelikleriyle birlikte kapatır; canlı güncellemeleri bir dakika i�
 
 Bir [asistanı veya uygulamayı](mcp.md#oauth) onaylarken onu taslaklarla sınırlayabilirsiniz. Yalnızca taslak
 bağlantısı her mesajı bir üyenin göndermesi için taslak olarak yazar; çalışma alanı [botlara](headless.md#botlar-gönderebilir)
-ne izin verirse versin taslak gönderemez, posta iletemez, tartışmalara yazamaz, gönderim zamanlayamaz veya
+ne izin verirse versin taslak gönderemez, posta iletemez, tartışmalara yazamaz, bülten zamanlayamaz veya
 devam ettiremez, yanıt gönderen bir otomasyon kuralı kaydedemez. Reddedilen çağrılar `403 bot_sending_disabled`
 döner ve MCP üzerinden gönderme araçları sunulmaz. `GET /v1/oauth/grants` her bağlantı için `drafts_only` gösterir;
 aynı uygulamayı yeniden onaylamak ayarı değiştirir.

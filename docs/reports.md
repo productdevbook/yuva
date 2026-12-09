@@ -151,9 +151,9 @@ spreadsheet does not run them.
 ## 7. Summary e-mail
 
 Every member can get the figures by e-mail: Settings › Notifications offers a weekly or a monthly
-summary. It arrives on Monday (weekly: the last 7 finished days) or on the 1st (monthly: the last
-month) at 08:00 in your own [time zone](account.md#time-zone-and-availability), or UTC when you have none, once
-per period. It holds the totals (opened, closed, replies, median first reply and resolution, SLA met),
+summary. It arrives on the first day of the week (weekly: the last 7 finished days; the workspace's `week_start`, Monday by
+default) or on the 1st (monthly: the last month) at 08:00 in your own [time zone](account.md#time-zone-and-availability),
+or else the workspace's [time zone](operations.md#workspace-settings), or UTC when neither is set, once per period. It holds the totals (opened, closed, replies, median first reply and resolution, SLA met),
 each figure against its target, one row per inbox and links to the panel, and nothing from conversations.
 It covers the inboxes you can see when it is sent; choose some of them (up to 100) to narrow it.
 

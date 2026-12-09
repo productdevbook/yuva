@@ -123,6 +123,8 @@ maddeler göndermeyi durdurur; uyarılar durdurmaz.
 | Tıklama sayımı | Açıksa uyarı: bağlantılar sunucunun bağlantı alan adına işaret eder. |
 | Amazon SES tenant | Gelen kutusunun SES tenant'ı duraklatılmış ya da yok, kurulamamış ya da kanalın kimliği eksikse engeller. Yüksek önemde bir itibar bulgusunda ya da sunucu tenant'ı hâlâ kurarken (gönderim saniyelerce bekler) uyarı verir. |
 
+Bir tek seferlik bülten, çıkmadan önce bir [onay](#gözden-geçirme-onayı) da gerektirebilir.
+
 Sonra Şimdi gönder'i seçin ya da Zamanla'yı seçip saat diliminizde en fazla 90 gün sonrası için bir
 zaman belirleyin. Panel alıcı sayısını onaylamanızı ister. Siz bakarken alıcılar değiştiyse yeniden
 gözden geçirmenizi ister.
@@ -134,6 +136,37 @@ Zamanladığınızda olanlar:
   gitmeden abonelikten çıkan, geri dönen ya da şikâyet eden herkes atlanır; her adres, e-postasından
   hemen önce yeniden denetlenir.
 - Başlayana kadar, "Taslağa dön" zamanlanmış bir bülteni değişiklik için geri alır.
+
+### Gözden geçirme onayı
+
+Taslak bir tek seferlik bülten bir gözden geçirene sunulabilir: gelen kutusunu görebilen ve isteyen olmayan bir sahip ya da
+yönetici. **Onay iste** bir not, bir gözden geçiren (verilmezse böyle her sahip ve yönetici sorulur) ve çıkmasını istediğiniz zamanı
+(geçmişte olmayan, en fazla 90 gün sonrası; verilmezse onaylandığı an) alır. Kontrol listesinde onayın kendisi dışında engelleyen bir
+şey olmamalıdır. Gözden geçirenler [bildirim akışında](account.md#bildirim-akışı) bir öğe görür ve taslak sayfası istekten beri neyin
+değiştiğini gösterir. Gözden geçiren, alıcı sayısını onayladıktan sonra bülteni gözden geçiren olarak zamanlayarak **onaylar**
+ya da yazara dönen bir yorumla **değişiklik ister**. Yanıt her zaman gözden geçirenin gördüğünün tamamını kapsar: taslak arada
+değiştiyse yanıt reddedilir (`409 changed_since_review`, güncel `revision` ile) ve yeniden bakar. İsteyen kendi isteğini
+onaylayamaz; bir anahtarla yapılan isteği anahtarı oluşturan üye onaylayamaz (`409 signoff_own_request`). Yeniden istemek açık
+isteği değiştirir; isteyen ya da herhangi bir sahip veya yönetici geri çekebilir.
+
+Tetiklenen e-postaların onayı yoktur (`400 signoff_not_for_triggered`) ve kişisel bir posta kutusunda sorulacak başka kimse yoktur
+(`409 personal_mailbox`). İstek, bülten başına saatte 20 ile sınırlıdır.
+
+**Çalışma alanı ilkesi.** Çalışma alanının bülten ayarlarındaki onay ilkesi (`PATCH /v1/workspace` üzerinde
+`broadcasts_require_signoff`, üye oturumu) her tek seferlik bültenin bundan geçmesini sağlar: doğrudan zamanlamak ve zamanlanmış
+bir tek seferliği değiştirmek üyeler ve anahtarlar için `409 signoff_required` döner; yalnızca bir onay zamanlar. Sahipler ve
+yöneticiler açabilir, bunun için en az iki sahip veya yönetici gerekir (`409 signoff_needs_two_managers`); **yalnızca sahip
+kapatabilir**, yönetici `403 forbidden` alır. İki değişiklik de [denetim günlüğündedir](operations.md#denetim-günlüğü).
+
+| Çağrı | Ne yapar |
+|---|---|
+| `GET /v1/broadcasts/{broadcastId}/signoff` | Durum (`none`, `requested` veya `changes_requested`), isteyen, gözden geçiren, not, `revision`, `stale`, o zamandan beri değişenler (`changes_since`), kimin yanıtlayabileceği (`eligible`) ve sizin yanıtlayıp yanıtlayamayacağınız (`can_answer`). `broadcasts:read`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff` | İster: `note`, `reviewer_id`, `send_at` ya da `send_at_local`. `broadcasts:write`. |
+| `DELETE /v1/broadcasts/{broadcastId}/signoff` | Geri çeker. `204`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff/answer` | `decision` `approve` ya da `request_changes`, gördüğünüz `revision`, bir `comment` (değişiklik istemek için zorunlu), onaylamak için `confirm_recipients`. `broadcasts:send`; üye oturumuyla sahipler ve yöneticiler; anahtarlar ve asistanlar asla yanıtlamaz. |
+
+Bülten listesi bekleyenleri bulmak için `signoff=` alır; taslağı onaylanınca ya da geri gönderilince yazarlara bir akış öğesi gelir.
+[Asistanlar](mcp.md#listeleri-tasarımları-ve-kurulumu-bir-asistanla-yapın) bir onayı okuyabilir (`get_broadcast_signoff`) ve isteyebilir (`request_broadcast_signoff`), yanıtlayamaz.
 
 ## 4. Gönderilirken
 
@@ -210,6 +243,24 @@ en az 2.000 e-postanın en az %8'i geri döndüğünde gönderimden **askıya al
 duraklar; zamanlama ve sürdürme reddedilir. Askıyı yalnızca sunucunun operatörü kaldırır: sahip nedeni
 Ayarlar → Çalışma alanı → Bültenler altında görür.
 
+### Gönderim oranlarınız
+
+Ayarlar → Çalışma alanı → Bültenler ve `GET /v1/workspace/broadcast-rates` (her üye; `broadcasts:read` yetkili anahtarlar) son
+30 günün postasını gösterir: `sent`, `bounced`, `complained`, iki oran, çalışma alanının `status` değeri ve önemli sınırlar.
+`limits`, çalışan bir bültenin duraklatıldığı ve çalışma alanının askıya alındığı oranları, her birinin gerektirdiği en az e-posta
+sayısını kesir olarak (0,003 yüzde 0,3 demektir) ve altında kalınması gereken oran olan `complaint_target` değerini taşır. Bunlar
+[Yuva'nın yaptığı duraklatmalar](#yuvanın-yaptığı-duraklatmalar) ve aşağıdaki sayılardır; kontrollerle aynı yerden alınır.
+
+### Engellenen adresler
+
+`GET /v1/suppressions`, kalıcı olarak geri döndüğü ya da şikâyet edildiği için Yuva'nın e-posta göndermediği adresleri en yeni
+önce listeler: `email`, `reason` (`bounce` veya `complaint`), `scope` (her e-posta için `all` ya da yalnızca bültenler için
+`broadcasts`), `kind` (alıcı sunucunun yanıtından okunur), `detail`, e-postası buna yol açan `broadcast`, `contact` ve `created_at`.
+`reason`, `broadcast_id`, `list_id` (o listede aboneliği olan ve gönderimin atladığı adresler), `q` (3–320 karakterlik bir adres) ve
+`cursor` daraltır; `counts` hepsini, geri dönenleri ve şikâyetleri verir (`reason`'ı yok sayar). Yalnızca bir listeden ayrılan
+adresler asla listelenmez. Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar (`list_id` ile listeyi okuyabilen herkes)
+`lists:read` ve `contacts:read` ile okuyabilir. Asistanın `list_suppressions` ve `get_broadcast_rates` araçları vardır.
+
 ### Geri dönenler ve şikâyetler
 
 Yuva geri dönen e-postaları Amazon SES'ten (SNS ile, bkz. [Geri dönen e-postalar](email.md#geri-dönen-e-postalar)),
@@ -260,10 +311,25 @@ Bülten sayfası, gönderim başlar başlamaz raporunu gösterir.
 | Tıkladı | Bir bağlantı açan alıcılar; yalnızca tıklama takibiyle. |
 | Atlandı | Engelli, itiraz etmiş, e-postasından önce abonelikten çıkmış olanlar ya da bülten iptal edildi. |
 
+Rapor ayrıca sayıları listeye göre böler: `lists` her liste için sayıları ve oranlarıyla bir satır, listesi silinmiş alıcılar için de
+listesiz bir satır taşır; böylece satırlar toplamı verir. Birkaç listede olan alıcı yalnızca ilkinin altında sayılır. İnsanların bir
+listeden nasıl ayrıldığı (ayrılma sayfası, e-posta istemcisinden tek tıklama, tercih sayfası, widget, bir üye, API ya da şikâyet)
+listenin [büyüme](lists.md#başvuru) verisindedir. Bir bağlantının satırı `block_id` ve `label` (düğmenin metni, görselin açıklaması, en
+çok 80 karakter) taşır; böylece sayılar tasarımın üzerine çizilebilir: tasarımı `annotate_blocks` ile işleyin
+([Tasarımlar](designs.md#5-önizlemeler-ve-denetimler)).
+
 Oranlar, gönderilen e-postaların payıdır. Zaman çizelgesi, gönderim başladıktan sonraki ilk 72 saat için
 saatlik, sonra günlüktür. Alıcı listesi her kişinin durumunu ve başarısızlıklar için SMTP yanıtını
 gösterir; duruma göre süzebilir, adres ya da adla arayabilir ya da yalnızca yanıtlayanları
 gösterebilirsiniz. Alıcı listesi, bülten bittikten 400 gün sonra silinir; sayılar kalır.
+
+### Hedef
+
+Tek seferlik bültene Analytics'ten bir hedef verin (oluştururken ya da güncellerken `goal_id`; her durumda değiştirilebilir, o sitenin
+analizini okuyamıyorsanız `404 goal_not_found`) ve raporu `goal` kazanır: gönderimin başladığı günden itibaren `utm_campaign` değeri
+bültenin kampanyası olan ziyaretler ve günlük ziyaretçiler, kaçının hedefe ulaştığı ve dönüşüm oranı. Bunlar ziyarettir, asla kişi
+değildir: Analytics hiçbir ziyareti bir kişiye bağlamaz. UTM takibi, `analytics:read` yetkisi ister ve yalnızca ayrıntılı kayıtların
+tutulduğu günleri sayar. Tetiklenen e-postanın kendi raporu aşağıdadır.
 
 ### Tıklama takibi
 
@@ -289,6 +355,15 @@ günden itibaren (`analytics:read` ile; API'de `campaign_visits`). Ayrıntılar
 
 Açılma takibi ve izleme pikseli yoktur. E-posta uygulamaları görselleri önceden yüklediği için açılma
 oranları güvenilir değildir ve bir piksel, e-postada üçüncü bir tarafa haber veren tek şey olurdu.
+
+### Tetiklenen e-postalar, 30 veya 90 gün
+
+`GET /v1/broadcasts/triggered-report`, görebildiğiniz her tetiklenen e-postayı (ya da tek bir `broadcast_id`, ya da bir `inbox_id`'nin
+olanları) son `days` (30 veya 90) UTC gününde, öncesindeki günlerle yan yana toplar: `current` ve `previous` gönderilen, geri dönen,
+şikâyet edilen, abonelikten çıkan, yanıtlanan ve tıklananı oranlarıyla taşır; `series` günlük bir nokta içerir ve `markers` başlatma,
+duraklatma, sürdürme ve iptalleri listeler (en yeni 500). Her e-posta gönderildiği günün altında, o günden beri olan her şeyle sayılır;
+son günler tıklama ve yanıt geldikçe dolar. Tıklamalar, tıklama takibi olan e-postaların postaları üzerinden sayılır. `broadcasts:read`
+ister; tek seferlik bir bültenin `broadcast_id` değeri `400` döner. Asistanın `get_triggered_report` aracı vardır.
 
 ## 7. Anahtarlar ve asistanlar
 
@@ -520,6 +595,10 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Başlamadan önce taslağa döndürür. |
 | `GET /v1/broadcasts/{broadcastId}/activity` | Ne olduğu ve ekibin ne söylediği, en yeni önce. |
 | `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Ekip yorumu ekler veya kaldırır. |
+| `GET`, `POST`, `DELETE /v1/broadcasts/{broadcastId}/signoff`, `POST …/signoff/answer` | Gözden geçirene sorar, okur, geri çeker ve yanıtlar; bkz. [onay](#gözden-geçirme-onayı). |
+| `GET /v1/broadcasts/triggered-report` | [Tetiklenen e-postalar](#tetiklenen-e-postalar-30-veya-90-gün), 30 veya 90 gün. |
+| `GET /v1/suppressions` | [Engellenen adresler](#engellenen-adresler). |
+| `GET /v1/workspace/broadcast-rates` | Son 30 günün [gönderim oranları](#gönderim-oranlarınız) ve sınırları. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Çalışan bülteni yönetir. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Alıcılar (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Tetiklenen e-postanın kişileri (`state`): kim ne zaman bekliyor, kime gönderildi, kim atlandı. |

@@ -150,7 +150,7 @@ Calls take `Authorization: Bearer $YUVA_API_KEY`. Set `PROPERTY` to the website'
 | `GET /client/v1/analytics-shares/{token}` | What the share page reads first. No account. |
 | `POST /client/v1/analytics-shares/{token}/access` | Unlocks a link with its password and answers a `yuva_sa_…` token for 12 hours. |
 | `POST /client/v1/analytics-shares/{token}/query` | The numbers, limited to the link's views. |
-| `GET /client/v1/analytics-shares/{token}/realtime` | The last 30 minutes, with the `realtime` view. |
+| `GET /client/v1/analytics-shares/{token}/realtime` | The last 30 minutes, with the `realtime` view. It never shows open chats; goal completions only when the link also has the `goals` view. |
 | `GET /v1/analytics/properties/{propertyId}/exports` | Lists the exports until they expire (`analytics:read`). |
 | `POST /v1/analytics/properties/{propertyId}/exports` | Starts an export. Answers `202`. |
 | `GET`, `DELETE /v1/analytics/properties/{propertyId}/exports/{exportId}` | Reads an export and its progress, or deletes it and its file. |

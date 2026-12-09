@@ -207,6 +207,14 @@ hâlâ "üye yok" demektir. Toplu güncelleme ve `POST /v1/conversations` ekip a
 `GET /v1/conversations/counts` içinde `teams` (spam olmayan açık konuşmalar, ekip kimliği başına) ve
 `mine_teams` (isteği yapanın herhangi bir ekibine atanmış açık konuşmalar; anahtarlar için `0`) bulunur.
 
+### Ekip tanıtıcıları
+
+Bir ekibin `handle` değeri olabilir: 2–32 karakter, küçük harf, rakam, `_` ve `-` (harf ya da rakamla başlar), örneğin
+`billing`. Yazma alanı `@billing` ifadesini, ekibin konuşmanın gelen kutusunu görebilen üyelerinin anmalarına çevirir;
+sunucu `@`'in kendisini okumaz. `POST /v1/teams` veya `PATCH /v1/teams/{teamId}` ile `handle` olarak ayarlayın (`null`
+kaldırır). Büyük harf küçüğe çevrilir, başka bir ekibin tanıtıcısı (büyük/küçük harf farkı olmadan) `409 handle_taken`
+döner, desen dışındaki her şey `400`. Ekipler `handle` taşır ve MCP aracı `list_teams` onu gösterir.
+
 ### Olaylar
 
 - `team.created`, `team.updated` ve `team.deleted`, [olay akışına ve gerçek zamanlı bağlantıya](#olay-akışı-ve-gerçek-zamanlı-bağlantı)

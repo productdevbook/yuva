@@ -260,7 +260,9 @@ aufgelistet; ein Aufruf dennoch antwortet mit `insufficient_scope` und dem zu er
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (Inhaber, Admins, Schlüssel) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (Inhaber, Admins, Schlüssel) | `broadcasts:read` |
 | `list_designs` (andere Mitglieder und Verbindungen nur mit diesem Scope: die in Unterhaltungen angebotenen Designs) | `conversations:read` |
-| `get_broadcast_activity` | `broadcasts:read` |
+| `get_broadcast_activity`, `get_broadcast_signoff`, `get_triggered_report`, `get_broadcast_rates` | `broadcasts:read` |
+| `request_broadcast_signoff` | `broadcasts:write` |
+| `list_suppressions` | `lists:read` und `contacts:read` |
 | `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (Inhaber, Admins, Schlüssel) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (nur wenn der Workspace Keys und Assistenten das Senden von Broadcasts erlaubt) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (Inhaber, Admins, Schlüssel) | `status:manage` |

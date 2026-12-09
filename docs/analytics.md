@@ -256,7 +256,7 @@ months, or a custom range of at most 400 days), and its tabs are:
 | View | Shows |
 |---|---|
 | **Overview** | Visitors, visits, pageviews, views per visit, bounce rate and visit duration over time (per hour, day or week), and the top pages, sources, locations and devices. |
-| **Realtime** | Visitors and pageviews of the last 30 minutes, per minute, with the top pages, sources and countries. Refreshes every 15 seconds. |
+| **Realtime** | Visitors and pageviews of the last 30 minutes, per minute, with the top pages, sources and countries. Refreshes every 15 seconds. On a website linked to an inbox it also shows the live chats open right now (a count, however old, linked to no visitor), and with goals it shows how many times goals were completed in the last 30 minutes, in total and for the ten goals completed most (`open_chats`, `goal_conversions` and `goals` in the answer). |
 | **Pages** | Pages, entry pages, exit pages and hosts, with time on page and scroll depth. |
 | **Sources** | Channels, sources, referrers and the five `utm_*` parameters. |
 | **Locations** | Countries, regions and cities (countries only for a Children audience). |
@@ -333,7 +333,7 @@ for all of these.
 | `POST /v1/analytics/properties/{propertyId}/rotate-key` | Gives it a new key; the old one works for 24 more hours. |
 | `POST /v1/analytics/properties/{propertyId}/delete-data` | Deletes the days `from` to `to`, or everything with `all: true`. Answers `202`. |
 | `POST /v1/analytics/properties/{propertyId}/query` | The numbers. `?format=csv` answers CSV. |
-| `GET /v1/analytics/properties/{propertyId}/realtime` | The last 30 minutes. |
+| `GET /v1/analytics/properties/{propertyId}/realtime` | The last 30 minutes, with open chats and goal completions. |
 | `GET /v1/analytics/properties/{propertyId}/health` | Collection health of the last `days` (1 to 90). |
 | `POST /client/v1/analytics/{key}` | What the script calls: one event, or up to 100 as `{"e": [...]}`, at most 64 KiB, answered `202`. No key or cookie. |
 

@@ -202,6 +202,15 @@ field, and `assignee=unassigned` still means "no member" whatever the team. Bulk
 `GET /v1/conversations/counts` has `teams` (open conversations that are not spam, per team id) and
 `mine_teams` (open conversations assigned to any team of the caller; `0` for keys).
 
+### Team handles
+
+A team can have a `handle`, 2 to 32 characters of lower-case letters, digits, `_` and `-` (starting with a letter or
+digit): `billing`. The composer turns `@billing` into mentions of the team's members who can see the conversation's
+inbox; the server reads no `@` itself. Set it with `handle` on `POST /v1/teams` or `PATCH /v1/teams/{teamId}` (`null`
+removes it). Upper case is turned to lower case, a handle another team has (compared without case) answers
+`409 handle_taken`, and anything else outside the pattern is `400`. Teams carry `handle`, and the MCP tool
+`list_teams` shows it.
+
 ### Events
 
 - `team.created`, `team.updated` and `team.deleted` go to the [event feed and realtime](#event-feed-and-realtime)

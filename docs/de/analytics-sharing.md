@@ -160,7 +160,7 @@ Aufrufe senden `Authorization: Bearer $YUVA_API_KEY`. Setzen Sie `PROPERTY` auf 
 | `GET /client/v1/analytics-shares/{token}` | Was die Freigabeseite zuerst liest. Kein Konto nötig. |
 | `POST /client/v1/analytics-shares/{token}/access` | Entsperrt einen Link mit seinem Passwort und antwortet mit einem `yuva_sa_…`-Token für 12 Stunden. |
 | `POST /client/v1/analytics-shares/{token}/query` | Die Zahlen, begrenzt auf die Ansichten des Links. |
-| `GET /client/v1/analytics-shares/{token}/realtime` | Die letzten 30 Minuten, mit der Ansicht `realtime`. |
+| `GET /client/v1/analytics-shares/{token}/realtime` | Die letzten 30 Minuten, mit der Ansicht `realtime`. Zeigt nie offene Chats; Zielabschlüsse nur, wenn der Link auch die Ansicht `goals` hat. |
 | `GET /v1/analytics/properties/{propertyId}/exports` | Listet die Exporte bis zu ihrem Ablauf (`analytics:read`). |
 | `POST /v1/analytics/properties/{propertyId}/exports` | Startet einen Export. Antwortet `202`. |
 | `GET`, `DELETE /v1/analytics/properties/{propertyId}/exports/{exportId}` | Liest einen Export und seinen Fortschritt oder löscht ihn samt Datei. |

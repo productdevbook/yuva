@@ -157,9 +157,9 @@ leere Zelle. Zellen, die mit `=`, `+`, `-`, `@`, Tab oder Wagenrücklauf beginne
 ## 7. Zusammenfassungs-E-Mail
 
 Jedes Mitglied kann die Zahlen per E-Mail erhalten: Einstellungen › Benachrichtigungen bietet eine wöchentliche oder
-monatliche Zusammenfassung. Sie kommt montags (wöchentlich: die letzten 7 abgeschlossenen Tage) oder am 1. des Monats
-(monatlich: der letzte Monat) um 08:00 in Ihrer eigenen [Zeitzone](account.md#zeitzone-und-verfügbarkeit), ohne
-Zeitzone in UTC, einmal pro Zeitraum. Sie enthält die Summen (geöffnet, geschlossen, Antworten, mediane erste Antwort
+monatliche Zusammenfassung. Sie kommt am ersten Tag der Woche (wöchentlich: die letzten 7 abgeschlossenen Tage; der `week_start` des Workspace, standardmäßig Montag) oder am 1. des Monats
+(monatlich: der letzte Monat) um 08:00 in Ihrer eigenen [Zeitzone](account.md#zeitzone-und-verfügbarkeit), sonst in der [Zeitzone](operations.md#workspace-einstellungen) des Workspace,
+ohne beide in UTC, einmal pro Zeitraum. Sie enthält die Summen (geöffnet, geschlossen, Antworten, mediane erste Antwort
 und Lösung, erfüllte SLA), jede Zahl gegen ihr Ziel, eine Zeile je Posteingang und Links ins Panel, und nichts aus
 Unterhaltungen. Sie deckt die Posteingänge ab, die Sie beim Versand sehen können; wählen Sie einige (bis 100), um sie
 einzugrenzen.

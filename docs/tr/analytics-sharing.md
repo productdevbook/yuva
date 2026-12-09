@@ -155,7 +155,7 @@ gibi ihtiyacınız varsa NDJSON kullanın.
 | `GET /client/v1/analytics-shares/{token}` | Paylaşım sayfasının ilk okuduğu şey. Hesap gerekmez. |
 | `POST /client/v1/analytics-shares/{token}/access` | Bağlantının kilidini parolasıyla açar ve 12 saatlik bir `yuva_sa_…` token döner. |
 | `POST /client/v1/analytics-shares/{token}/query` | Bağlantının görünümleriyle sınırlı rakamlar. |
-| `GET /client/v1/analytics-shares/{token}/realtime` | `realtime` görünümüyle son 30 dakika. |
+| `GET /client/v1/analytics-shares/{token}/realtime` | `realtime` görünümüyle son 30 dakika. Açık sohbetleri asla göstermez; hedef tamamlamalarını yalnızca bağlantıda `goals` görünümü de varsa gösterir. |
 | `GET /v1/analytics/properties/{propertyId}/exports` | Dışa aktarmaları süreleri dolana kadar listeler (`analytics:read`). |
 | `POST /v1/analytics/properties/{propertyId}/exports` | Dışa aktarma başlatır. `202` döner. |
 | `GET`, `DELETE /v1/analytics/properties/{propertyId}/exports/{exportId}` | Bir dışa aktarmayı ve ilerlemesini okur, ya da onu ve dosyasını siler. |

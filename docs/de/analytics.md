@@ -257,7 +257,7 @@ der Domains der Website sein.
 | Ansicht | Zeigt |
 |---|---|
 | **Overview** | Visitors, Visits, Pageviews, Views per visit, Bounce rate und Visit duration im Zeitverlauf (pro Stunde, Tag oder Woche) sowie die Top-Seiten, Quellen, Standorte und Geräte. |
-| **Realtime** | Besucher und Seitenaufrufe der letzten 30 Minuten, pro Minute, mit den Top-Seiten, Quellen und Ländern. Aktualisiert sich alle 15 Sekunden. |
+| **Realtime** | Besucher und Seitenaufrufe der letzten 30 Minuten, pro Minute, mit den Top-Seiten, Quellen und Ländern. Aktualisiert sich alle 15 Sekunden. Bei einer mit einem Posteingang verbundenen Website zeigt sie außerdem die jetzt offenen Live-Chats (eine Zahl, egal wie alt, mit keinem Besucher verknüpft) und, mit Zielen, wie oft Ziele in den letzten 30 Minuten abgeschlossen wurden, insgesamt und für die zehn am häufigsten abgeschlossenen (`open_chats`, `goal_conversions` und `goals` in der Antwort). |
 | **Pages** | Seiten, Einstiegsseiten, Ausstiegsseiten und Hosts, mit Verweildauer und Scrolltiefe. |
 | **Sources** | Channels, Quellen, Referrer und die fünf `utm_*`-Parameter. |
 | **Locations** | Länder, Regionen und Städte (bei Audience Children nur Länder). |
@@ -337,7 +337,7 @@ gestartet wurde, antwortet auf all das mit `404`.
 | `POST /v1/analytics/properties/{propertyId}/rotate-key` | Gibt ihr einen neuen Schlüssel; der alte funktioniert 24 Stunden weiter. |
 | `POST /v1/analytics/properties/{propertyId}/delete-data` | Löscht die Tage `from` bis `to`, oder mit `all: true` alles. Antwortet `202`. |
 | `POST /v1/analytics/properties/{propertyId}/query` | Die Zahlen. `?format=csv` antwortet mit CSV. |
-| `GET /v1/analytics/properties/{propertyId}/realtime` | Die letzten 30 Minuten. |
+| `GET /v1/analytics/properties/{propertyId}/realtime` | Die letzten 30 Minuten, mit offenen Chats und Zielabschlüssen. |
 | `GET /v1/analytics/properties/{propertyId}/health` | Zustand der Erfassung der letzten `days` Tage (1 bis 90). |
 | `POST /client/v1/analytics/{key}` | Was das Skript aufruft: ein Event oder bis zu 100 als `{"e": [...]}`, höchstens 64 KiB, beantwortet mit `202`. Kein Key und kein Cookie. |
 
