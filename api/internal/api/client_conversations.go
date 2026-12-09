@@ -92,7 +92,7 @@ func clientConversationBody(c store.Conversation) oas.ClientConversation {
 // clientConversation is one of the contact's conversations in the session's inbox that is not in
 // the trash.
 func clientConversation(ctx context.Context, q *store.Queries, cp contactPrincipal, id uuid.UUID, lock bool) (store.Conversation, error) {
-	c, err := clientConversationOrTrashed(ctx, q, cp, id, lock)
+	c, err := clientConversationFollowing(ctx, q, cp, id, lock)
 	if err == nil && c.TrashedAt != nil {
 		return c, errConversationGone
 	}
@@ -549,7 +549,7 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
 		return nil, err
 	}
-	if _, err := clientConversationOrTrashed(ctx, s.st.Queries, cp, req.ConversationId, false); err != nil {
+	if _, err := clientConversationFollowing(ctx, s.st.Queries, cp, req.ConversationId, false); err != nil {
 		return nil, err
 	}
 	var in *messageInput
@@ -596,7 +596,7 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		created = true
 	)
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		c, err := clientConversationOrTrashed(ctx, q, cp, req.ConversationId, true)
+		c, err := clientConversationFollowing(ctx, q, cp, req.ConversationId, true)
 		if err != nil {
 			return err
 		}

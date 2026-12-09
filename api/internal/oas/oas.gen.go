@@ -1187,6 +1187,7 @@ const (
 	AuditContactDeleted                      AuditAction = "contact.deleted"
 	AuditContactMerged                       AuditAction = "contact.merged"
 	AuditConversationDeleted                 AuditAction = "conversation.deleted"
+	AuditConversationMerged                  AuditAction = "conversation.merged"
 	AuditConversationRestored                AuditAction = "conversation.restored"
 	AuditConversationTrashed                 AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                AuditAction = "conversations.deleted"
@@ -1295,6 +1296,8 @@ func (e AuditAction) Valid() bool {
 	case AuditContactMerged:
 		return true
 	case AuditConversationDeleted:
+		return true
+	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
 		return true
@@ -4047,6 +4050,7 @@ const (
 	EventTypeFeedbackProgress EventType = "feedback_progress"
 	LabelsChanged             EventType = "labels_changed"
 	MacroApplied              EventType = "macro_applied"
+	Merged                    EventType = "merged"
 	Moved                     EventType = "moved"
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
@@ -4066,6 +4070,8 @@ func (e EventType) Valid() bool {
 	case LabelsChanged:
 		return true
 	case MacroApplied:
+		return true
+	case Merged:
 		return true
 	case Moved:
 		return true
@@ -10085,7 +10091,11 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
-	Limit         *HostedLimit        `json:"limit,omitempty"`
+	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -10910,7 +10920,8 @@ type Attributes map[string]interface{}
 //     `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 //     `inbox_name`.
 //   - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-//     `inbox_id`, by `system` (never the subject or content).
+//     `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+//     target is the conversation the others went into; `inbox_id`, `source_count`.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -11055,7 +11066,8 @@ type AuditEntry struct {
 	//   `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 	//   `inbox_name`.
 	// - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-	//   `inbox_id`, by `system` (never the subject or content).
+	//   `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12047,6 +12059,10 @@ type BroadcastProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
 
@@ -12762,6 +12778,10 @@ type ChangelogConflictProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -13589,6 +13609,10 @@ type ClientConversationPage struct {
 // ClientConversationRemoved defines model for ClientConversationRemoved.
 type ClientConversationRemoved struct {
 	Id uuid.UUID `json:"id"`
+
+	// MergedIntoId Set when the conversation was merged into another of the contact's conversations,
+	// which now holds its messages; a `resync_required` frame follows.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
 // ClientConversationRemovedEvent A member removed the conversation: drop it from the list and close it if it is open. A
@@ -15434,9 +15458,12 @@ type ConversationDeleted struct {
 	ContactId uuid.UUID `json:"contact_id"`
 	Id        uuid.UUID `json:"id"`
 	InboxId   uuid.UUID `json:"inbox_id"`
+
+	// MergedIntoId The conversation it was merged into, which holds its messages now; absent when it was deleted.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
-// ConversationDeletedEvent A conversation was deleted for good, 30 days after it went to the trash.
+// ConversationDeletedEvent A conversation was deleted for good, from the trash or merged into another (`merged_into_id`).
 type ConversationDeletedEvent struct {
 	ConversationId uuid.UUID `json:"conversation_id"`
 	CreatedAt      time.Time `json:"created_at"`
@@ -15726,6 +15753,12 @@ type ConversationListItem struct {
 	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
 	// `sort=waiting` orders by it.
 	WaitingSince *time.Time `json:"waiting_since,omitempty"`
+}
+
+// ConversationMergeRequest defines model for ConversationMergeRequest.
+type ConversationMergeRequest struct {
+	// SourceIds The conversations merged into the target and then deleted.
+	SourceIds []uuid.UUID `json:"source_ids"`
 }
 
 // ConversationMove defines model for ConversationMove.
@@ -17189,6 +17222,10 @@ type EmailDesignProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
 	// Examples: messages:write
@@ -17601,6 +17638,10 @@ type EmailImageProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -18969,6 +19010,10 @@ type HelpConflictProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21781,9 +21826,12 @@ type MessageEvent struct {
 	// Skipped `macro_applied` only: actions of the macro left out. `assignee`: the member can no
 	// longer take the conversation (removed, or without access to its inbox); the reply was
 	// sent and the rest applied.
-	Skipped *[]MacroSkipped     `json:"skipped,omitempty"`
-	Status  *ConversationStatus `json:"status,omitempty"`
-	Type    EventType           `json:"type"`
+	Skipped *[]MacroSkipped `json:"skipped,omitempty"`
+
+	// SourceCount `merged` only: how many conversations were merged into this one.
+	SourceCount *int32              `json:"source_count,omitempty"`
+	Status      *ConversationStatus `json:"status,omitempty"`
+	Type        EventType           `json:"type"`
 }
 
 // MessageForward defines model for MessageForward.
@@ -22456,6 +22504,10 @@ type MigrationFileProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
@@ -23591,6 +23643,10 @@ type Problem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -29533,6 +29589,15 @@ type UnlinkConversationIssueParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeConversationsParams defines parameters for MergeConversations.
+type MergeConversationsParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMessagesParams defines parameters for ListMessages.
 type ListMessagesParams struct {
 	Order *ListMessagesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
@@ -33109,6 +33174,9 @@ type ForwardConversationJSONRequestBody = ConversationForward
 
 // LinkConversationIssueJSONRequestBody defines body for LinkConversationIssue for application/json ContentType.
 type LinkConversationIssueJSONRequestBody = IssueLinkCreate
+
+// MergeConversationsJSONRequestBody defines body for MergeConversations for application/json ContentType.
+type MergeConversationsJSONRequestBody = ConversationMergeRequest
 
 // CreateMessageJSONRequestBody defines body for CreateMessage for application/json ContentType.
 type CreateMessageJSONRequestBody = MessageCreate
@@ -38467,6 +38535,9 @@ type ServerInterface interface {
 	// UnlinkConversationIssue Unlink an issue from a feedback
 	// (DELETE /v1/conversations/{conversationId}/issues/{issueLinkId})
 	UnlinkConversationIssue(w http.ResponseWriter, r *http.Request, conversationId ConversationId, issueLinkId IssueLinkId, params UnlinkConversationIssueParams)
+	// MergeConversations Merge conversations into this one
+	// (POST /v1/conversations/{conversationId}/merge)
+	MergeConversations(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MergeConversationsParams)
 	// ListMessages List a conversation's messages
 	// (GET /v1/conversations/{conversationId}/messages)
 	ListMessages(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params ListMessagesParams)
@@ -52021,6 +52092,75 @@ func (siw *ServerInterfaceWrapper) UnlinkConversationIssue(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UnlinkConversationIssue(w, r, conversationId, issueLinkId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MergeConversations operation middleware
+func (siw *ServerInterfaceWrapper) MergeConversations(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MergeConversationsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MergeConversations(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -72632,6 +72772,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/conversations/{conversationId}", wrapper.UpdateConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/restore", wrapper.RestoreConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/move", wrapper.MoveConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/merge", wrapper.MergeConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/discussion", wrapper.CreateDiscussionFromConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.ListMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.CreateMessage)
@@ -95144,6 +95285,102 @@ func (response UnlinkConversationIssue404ApplicationProblemPlusJSONResponse) Vis
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversationsRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         MergeConversationsParams
+	Body           *MergeConversationsJSONRequestBody
+}
+
+type MergeConversationsResponseObject interface {
+	VisitMergeConversationsResponse(w http.ResponseWriter) error
+}
+
+type MergeConversations200JSONResponse Conversation
+
+func (response MergeConversations200JSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MergeConversations400ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations401ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations401ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations403ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations403ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations404ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations404ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations409ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations409ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -122995,6 +123232,9 @@ type StrictServerInterface interface {
 	// UnlinkConversationIssue Unlink an issue from a feedback
 	// (DELETE /v1/conversations/{conversationId}/issues/{issueLinkId})
 	UnlinkConversationIssue(ctx context.Context, request UnlinkConversationIssueRequestObject) (UnlinkConversationIssueResponseObject, error)
+	// MergeConversations Merge conversations into this one
+	// (POST /v1/conversations/{conversationId}/merge)
+	MergeConversations(ctx context.Context, request MergeConversationsRequestObject) (MergeConversationsResponseObject, error)
 	// ListMessages List a conversation's messages
 	// (GET /v1/conversations/{conversationId}/messages)
 	ListMessages(ctx context.Context, request ListMessagesRequestObject) (ListMessagesResponseObject, error)
@@ -130794,6 +131034,40 @@ func (sh *strictHandler) UnlinkConversationIssue(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UnlinkConversationIssueResponseObject); ok {
 		if err := validResponse.VisitUnlinkConversationIssueResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// MergeConversations operation middleware
+func (sh *strictHandler) MergeConversations(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MergeConversationsParams) {
+	var request MergeConversationsRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body MergeConversationsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MergeConversations(ctx, request.(MergeConversationsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MergeConversations")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MergeConversationsResponseObject); ok {
+		if err := validResponse.VisitMergeConversationsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

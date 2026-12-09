@@ -154,6 +154,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"CreateConversation":      {oas.ConversationsWrite},
 	"UpdateConversation":      {oas.ConversationsWrite},
 	"MoveConversation":        {oas.ConversationsWrite},
+	"MergeConversations":      {oas.ConversationsWrite},
 	"BulkUpdateConversations": nil,
 	"TrashConversation":       {oas.ConversationsDelete},
 	"DeleteConversations":     {oas.ConversationsDelete},

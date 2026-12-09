@@ -491,7 +491,19 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 			return nil, nil
 		}
 		delete(f.convs, *e.ConversationID)
-		return frameAs(clientConversationRemoved, oas.ClientConversationRemoved{Id: *e.ConversationID}), nil
+		removed := oas.ClientConversationRemoved{Id: *e.ConversationID}
+		if e.Type == realtime.ConversationDeleted {
+			var d oas.ConversationDeleted
+			if err := json.Unmarshal(e.Data, &d); err != nil {
+				return nil, err
+			}
+			removed.MergedIntoId = d.MergedIntoId
+		}
+		frames := frameAs(clientConversationRemoved, removed)
+		if removed.MergedIntoId != nil {
+			frames = append(frames, realtimeResync{Type: "resync_required"})
+		}
+		return frames, nil
 	case realtime.ConversationCreated, realtime.ConversationUpdated, realtime.ConversationRestored:
 		var c oas.Conversation
 		if err := json.Unmarshal(e.Data, &c); err != nil {

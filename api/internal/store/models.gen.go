@@ -964,6 +964,14 @@ type ConversationRead struct {
 	UpdatedAt         time.Time
 }
 
+type ConversationRedirect struct {
+	FromID      uuid.UUID
+	WorkspaceID uuid.UUID
+	ToID        uuid.UUID
+	EmailToken  *string
+	CreatedAt   time.Time
+}
+
 type ConversationSla struct {
 	WorkspaceID          uuid.UUID
 	ConversationID       uuid.UUID

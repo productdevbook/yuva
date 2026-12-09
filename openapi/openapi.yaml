@@ -6844,7 +6844,8 @@ paths:
       description: |
         A conversation in the trash answers `404` except to those who see that trash (owners,
         admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-        mailbox's owner in it), who get it with `trashed_at`.
+        mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+        answers `404` with `merged_into_id` naming that one when the caller sees it.
 
         Scope: `conversations:read`.
       tags: [conversations]
@@ -7007,6 +7008,81 @@ paths:
       responses:
         "200":
           description: The moved conversation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/merge:
+    post:
+      operationId: mergeConversations
+      summary: Merge conversations into this one
+      description: |
+        Moves everything of the conversations in `source_ids` into this one (the target) and
+        deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+        participants (a union) and labels (the target's first, then the sources' in the order
+        given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+        target and start, the target's is kept), the links of incidents, broadcast and status
+        notice replies, discussions, imports and Slack threads, and the incident and idea replies
+        still to be sent, which then go to the target. A source's roadmap idea link and issue
+        links move only when the target has none of its own; otherwise the target keeps its own
+        and the source's go. When any source is open the target is opened (its snooze ends); a
+        closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+        A target without an assignee takes the assignee of the most recently active source that
+        has one. The target's SLA is then worked out again from all its messages. Dropped with
+        the sources: members' read positions, stars and pins, the contact's read position,
+        automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+        Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+        answers `404` with `merged_into_id` when the caller sees the target, every
+        `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+        of its messages thread into the target. A target merged later carries its redirects
+        along.
+
+        Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+        another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+        of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+        (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+        their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+        feedback); none may be in the trash, spam or a member's unsent new-mail draft
+        (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+        repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+        Agents merge in inboxes they may write to. Sending the same merge again after it went
+        through, when every id in `source_ids` already redirects to this target, answers `200`
+        with the target and changes nothing.
+
+        The target's timeline gets a `merged` event with `source_count`, never the sources'
+        subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+        `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+        stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+        `conversation.updated` for the target. The sources' earlier events and their webhook
+        deliveries, sent or pending, stay and are filed under the target, with their payloads
+        unchanged. The audit log records `conversation.merged` on the target. Reports built
+        again later no longer count a source as opened.
+
+        Scope: `conversations:write`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationMergeRequest"
+      responses:
+        "200":
+          description: The target conversation with what was merged into it.
           content:
             application/json:
               schema:
@@ -20250,7 +20326,9 @@ paths:
         Into a conversation a member moved to the trash, the message starts a new conversation
         with the same kind, subject and page: the answer's `conversation_id` names it, and
         `conversation.created` announces it. A `client_id` already used in the trashed
-        conversation answers that message with `200` and starts nothing.
+        conversation answers that message with `200` and starts nothing. A message to a
+        conversation merged into another lands in that one; the answer's `conversation_id` names
+        it.
         Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
         per IP address and per channel.
       tags: [client]
@@ -21979,8 +22057,10 @@ webhooks:
       operationId: webhookConversationDeleted
       summary: A conversation was deleted for good
       description: |
-        30 days after it went to the trash, with its messages and files. Only its id, inbox and
-        contact are sent.
+        30 days after it went to the trash, with its messages and files, or deleted from the
+        trash; only its id, inbox and contact are sent. A conversation merged into another
+        (`POST /v1/conversations/{id}/merge`) is deleted too, with `merged_into_id` naming the
+        conversation that holds its messages now.
       tags: [webhooks]
       security: []
       parameters:
@@ -23938,7 +24018,8 @@ components:
           `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
           `inbox_name`.
         - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-          `inbox_id`, by `system` (never the subject or content).
+          `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+          target is the conversation the others went into; `inbox_id`, `source_count`.
         - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
           deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -24047,6 +24128,7 @@ components:
         - conversation.restored
         - conversation.deleted
         - conversations.deleted
+        - conversation.merged
         - trash.emptied
         - message.redacted
         - contact.deleted
@@ -24095,7 +24177,7 @@ components:
         - member_address.removed
         - email_design.updated
         - broadcast.scheduled
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
     AuditTargetType:
       type: string
       description: "`conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's."
@@ -27763,6 +27845,10 @@ components:
         contact_id:
           type: string
           format: uuid
+        merged_into_id:
+          type: string
+          format: uuid
+          description: The conversation it was merged into, which holds its messages now; absent when it was deleted.
     ConversationRating:
       type: object
       description: |
@@ -28159,6 +28245,18 @@ components:
         inbox_id:
           type: string
           format: uuid
+    ConversationMergeRequest:
+      type: object
+      required: [source_ids]
+      properties:
+        source_ids:
+          type: array
+          description: The conversations merged into the target and then deleted.
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+            format: uuid
     ConversationContact:
       type: object
       description: The conversation's contact, enough for a list row.
@@ -29720,8 +29818,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged]
     MessageEvent:
       type: object
       required: [type]
@@ -29763,6 +29861,10 @@ components:
           type: string
           format: uuid
           description: The inbox it moved from (`moved`).
+        source_count:
+          type: integer
+          format: int32
+          description: "`merged` only: how many conversations were merged into this one."
         rating:
           $ref: "#/components/schemas/Rating"
           description: "`rated` only: the contact's rating; the message body is their comment."
@@ -32862,7 +32964,7 @@ components:
           $ref: "#/components/schemas/Conversation"
     ConversationDeletedEvent:
       type: object
-      description: A conversation was deleted for good, 30 days after it went to the trash.
+      description: A conversation was deleted for good, from the trash or merged into another (`merged_into_id`).
       required: [id, type, workspace_id, inbox_id, conversation_id, created_at, data]
       properties:
         id:
@@ -39189,6 +39291,12 @@ components:
         id:
           type: string
           format: uuid
+        merged_into_id:
+          type: string
+          format: uuid
+          description: |
+            Set when the conversation was merged into another of the contact's conversations,
+            which now holds its messages; a `resync_required` frame follows.
     ClientMessageEvent:
       type: object
       description: |
@@ -47593,6 +47701,12 @@ components:
           type: integer
           format: int64
           description: "`count_changed` only: the number as it is now (for contacts, the different ids sent)."
+        merged_into_id:
+          type: string
+          format: uuid
+          description: |
+            `not_found` for a conversation merged into another one the caller sees: that
+            conversation's id.
         detail:
           type: string
     SlackConnection:

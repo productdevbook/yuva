@@ -1185,6 +1185,7 @@ const (
 	AuditContactDeleted                      AuditAction = "contact.deleted"
 	AuditContactMerged                       AuditAction = "contact.merged"
 	AuditConversationDeleted                 AuditAction = "conversation.deleted"
+	AuditConversationMerged                  AuditAction = "conversation.merged"
 	AuditConversationRestored                AuditAction = "conversation.restored"
 	AuditConversationTrashed                 AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                AuditAction = "conversations.deleted"
@@ -1293,6 +1294,8 @@ func (e AuditAction) Valid() bool {
 	case AuditContactMerged:
 		return true
 	case AuditConversationDeleted:
+		return true
+	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
 		return true
@@ -4045,6 +4048,7 @@ const (
 	EventTypeFeedbackProgress EventType = "feedback_progress"
 	LabelsChanged             EventType = "labels_changed"
 	MacroApplied              EventType = "macro_applied"
+	Merged                    EventType = "merged"
 	Moved                     EventType = "moved"
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
@@ -4064,6 +4068,8 @@ func (e EventType) Valid() bool {
 	case LabelsChanged:
 		return true
 	case MacroApplied:
+		return true
+	case Merged:
 		return true
 	case Moved:
 		return true
@@ -10131,7 +10137,11 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
-	Limit         *HostedLimit        `json:"limit,omitempty"`
+	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -10956,7 +10966,8 @@ type Attributes map[string]interface{}
 //     `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 //     `inbox_name`.
 //   - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-//     `inbox_id`, by `system` (never the subject or content).
+//     `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+//     target is the conversation the others went into; `inbox_id`, `source_count`.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -11101,7 +11112,8 @@ type AuditEntry struct {
 	//   `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 	//   `inbox_name`.
 	// - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-	//   `inbox_id`, by `system` (never the subject or content).
+	//   `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12093,6 +12105,10 @@ type BroadcastProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
 
@@ -12808,6 +12824,10 @@ type ChangelogConflictProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -13635,6 +13655,10 @@ type ClientConversationPage struct {
 // ClientConversationRemoved defines model for ClientConversationRemoved.
 type ClientConversationRemoved struct {
 	Id uuid.UUID `json:"id"`
+
+	// MergedIntoId Set when the conversation was merged into another of the contact's conversations,
+	// which now holds its messages; a `resync_required` frame follows.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
 // ClientConversationRemovedEvent A member removed the conversation: drop it from the list and close it if it is open. A
@@ -15480,9 +15504,12 @@ type ConversationDeleted struct {
 	ContactId uuid.UUID `json:"contact_id"`
 	Id        uuid.UUID `json:"id"`
 	InboxId   uuid.UUID `json:"inbox_id"`
+
+	// MergedIntoId The conversation it was merged into, which holds its messages now; absent when it was deleted.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
-// ConversationDeletedEvent A conversation was deleted for good, 30 days after it went to the trash.
+// ConversationDeletedEvent A conversation was deleted for good, from the trash or merged into another (`merged_into_id`).
 type ConversationDeletedEvent struct {
 	ConversationId uuid.UUID `json:"conversation_id"`
 	CreatedAt      time.Time `json:"created_at"`
@@ -15772,6 +15799,12 @@ type ConversationListItem struct {
 	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
 	// `sort=waiting` orders by it.
 	WaitingSince *time.Time `json:"waiting_since,omitempty"`
+}
+
+// ConversationMergeRequest defines model for ConversationMergeRequest.
+type ConversationMergeRequest struct {
+	// SourceIds The conversations merged into the target and then deleted.
+	SourceIds []uuid.UUID `json:"source_ids"`
 }
 
 // ConversationMove defines model for ConversationMove.
@@ -17235,6 +17268,10 @@ type EmailDesignProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
 	// Examples: messages:write
@@ -17647,6 +17684,10 @@ type EmailImageProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -19015,6 +19056,10 @@ type HelpConflictProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21827,9 +21872,12 @@ type MessageEvent struct {
 	// Skipped `macro_applied` only: actions of the macro left out. `assignee`: the member can no
 	// longer take the conversation (removed, or without access to its inbox); the reply was
 	// sent and the rest applied.
-	Skipped *[]MacroSkipped     `json:"skipped,omitempty"`
-	Status  *ConversationStatus `json:"status,omitempty"`
-	Type    EventType           `json:"type"`
+	Skipped *[]MacroSkipped `json:"skipped,omitempty"`
+
+	// SourceCount `merged` only: how many conversations were merged into this one.
+	SourceCount *int32              `json:"source_count,omitempty"`
+	Status      *ConversationStatus `json:"status,omitempty"`
+	Type        EventType           `json:"type"`
 }
 
 // MessageForward defines model for MessageForward.
@@ -22502,6 +22550,10 @@ type MigrationFileProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
@@ -23637,6 +23689,10 @@ type Problem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -29633,6 +29689,15 @@ type UnlinkConversationIssueParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeConversationsParams defines parameters for MergeConversations.
+type MergeConversationsParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMessagesParams defines parameters for ListMessages.
 type ListMessagesParams struct {
 	Order *ListMessagesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
@@ -33224,6 +33289,9 @@ type ForwardConversationJSONRequestBody = ConversationForward
 
 // LinkConversationIssueJSONRequestBody defines body for LinkConversationIssue for application/json ContentType.
 type LinkConversationIssueJSONRequestBody = IssueLinkCreate
+
+// MergeConversationsJSONRequestBody defines body for MergeConversations for application/json ContentType.
+type MergeConversationsJSONRequestBody = ConversationMergeRequest
 
 // CreateMessageJSONRequestBody defines body for CreateMessage for application/json ContentType.
 type CreateMessageJSONRequestBody = MessageCreate
@@ -38768,7 +38836,9 @@ type ClientInterface interface {
 	// Into a conversation a member moved to the trash, the message starts a new conversation
 	// with the same kind, subject and page: the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
-	// conversation answers that message with `200` and starts nothing.
+	// conversation answers that message with `200` and starts nothing. A message to a
+	// conversation merged into another lands in that one; the answer's `conversation_id` names
+	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
 	//
@@ -38784,7 +38854,9 @@ type ClientInterface interface {
 	// Into a conversation a member moved to the trash, the message starts a new conversation
 	// with the same kind, subject and page: the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
-	// conversation answers that message with `200` and starts nothing.
+	// conversation answers that message with `200` and starts nothing. A message to a
+	// conversation merged into another lands in that one; the answer's `conversation_id` names
+	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
 	//
@@ -43050,7 +43122,8 @@ type ClientInterface interface {
 	//
 	// A conversation in the trash answers `404` except to those who see that trash (owners,
 	// admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-	// mailbox's owner in it), who get it with `trashed_at`.
+	// mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+	// answers `404` with `merged_into_id` naming that one when the caller sees it.
 	//
 	// Scope: `conversations:read`.
 	//
@@ -43368,6 +43441,106 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/issues/{issueLinkId} (the `UnlinkConversationIssue` operationId).
 	UnlinkConversationIssue(ctx context.Context, conversationId ConversationId, issueLinkId IssueLinkId, params *UnlinkConversationIssueParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MergeConversationsWithBody Merge conversations into this one
+	//
+	// Moves everything of the conversations in `source_ids` into this one (the target) and
+	// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+	// participants (a union) and labels (the target's first, then the sources' in the order
+	// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+	// target and start, the target's is kept), the links of incidents, broadcast and status
+	// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+	// still to be sent, which then go to the target. A source's roadmap idea link and issue
+	// links move only when the target has none of its own; otherwise the target keeps its own
+	// and the source's go. When any source is open the target is opened (its snooze ends); a
+	// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+	// A target without an assignee takes the assignee of the most recently active source that
+	// has one. The target's SLA is then worked out again from all its messages. Dropped with
+	// the sources: members' read positions, stars and pins, the contact's read position,
+	// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+	// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+	// answers `404` with `merged_into_id` when the caller sees the target, every
+	// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+	// of its messages thread into the target. A target merged later carries its redirects
+	// along.
+	//
+	// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+	// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+	// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+	// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+	// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+	// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+	// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+	// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+	// Agents merge in inboxes they may write to. Sending the same merge again after it went
+	// through, when every id in `source_ids` already redirects to this target, answers `200`
+	// with the target and changes nothing.
+	//
+	// The target's timeline gets a `merged` event with `source_count`, never the sources'
+	// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+	// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+	// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+	// `conversation.updated` for the target. The sources' earlier events and their webhook
+	// deliveries, sent or pending, stay and are filed under the target, with their payloads
+	// unchanged. The audit log records `conversation.merged` on the target. Reports built
+	// again later no longer count a source as opened.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+	MergeConversationsWithBody(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MergeConversations Merge conversations into this one
+	//
+	// Moves everything of the conversations in `source_ids` into this one (the target) and
+	// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+	// participants (a union) and labels (the target's first, then the sources' in the order
+	// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+	// target and start, the target's is kept), the links of incidents, broadcast and status
+	// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+	// still to be sent, which then go to the target. A source's roadmap idea link and issue
+	// links move only when the target has none of its own; otherwise the target keeps its own
+	// and the source's go. When any source is open the target is opened (its snooze ends); a
+	// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+	// A target without an assignee takes the assignee of the most recently active source that
+	// has one. The target's SLA is then worked out again from all its messages. Dropped with
+	// the sources: members' read positions, stars and pins, the contact's read position,
+	// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+	// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+	// answers `404` with `merged_into_id` when the caller sees the target, every
+	// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+	// of its messages thread into the target. A target merged later carries its redirects
+	// along.
+	//
+	// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+	// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+	// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+	// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+	// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+	// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+	// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+	// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+	// Agents merge in inboxes they may write to. Sending the same merge again after it went
+	// through, when every id in `source_ids` already redirects to this target, answers `200`
+	// with the target and changes nothing.
+	//
+	// The target's timeline gets a `merged` event with `source_count`, never the sources'
+	// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+	// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+	// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+	// `conversation.updated` for the target. The sources' earlier events and their webhook
+	// deliveries, sent or pending, stay and are filed under the target, with their payloads
+	// unchanged. The audit log records `conversation.merged` on the target. Reports built
+	// again later no longer count a source as opened.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+	MergeConversations(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, body MergeConversationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMessages List a conversation's messages
 	//
@@ -51681,7 +51854,9 @@ func (c *Client) ListClientMessages(ctx context.Context, conversationId Conversa
 // Into a conversation a member moved to the trash, the message starts a new conversation
 // with the same kind, subject and page: the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
-// conversation answers that message with `200` and starts nothing.
+// conversation answers that message with `200` and starts nothing. A message to a
+// conversation merged into another lands in that one; the answer's `conversation_id` names
+// it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
 //
@@ -51707,7 +51882,9 @@ func (c *Client) CreateClientMessageWithBody(ctx context.Context, conversationId
 // Into a conversation a member moved to the trash, the message starts a new conversation
 // with the same kind, subject and page: the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
-// conversation answers that message with `200` and starts nothing.
+// conversation answers that message with `200` and starts nothing. A message to a
+// conversation merged into another lands in that one; the answer's `conversation_id` names
+// it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
 //
@@ -58733,7 +58910,8 @@ func (c *Client) TrashConversation(ctx context.Context, conversationId Conversat
 //
 // A conversation in the trash answers `404` except to those who see that trash (owners,
 // admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-// mailbox's owner in it), who get it with `trashed_at`.
+// mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+// answers `404` with `merged_into_id` naming that one when the caller sees it.
 //
 // Scope: `conversations:read`.
 //
@@ -59182,6 +59360,126 @@ func (c *Client) LinkConversationIssue(ctx context.Context, conversationId Conve
 // Corresponds with DELETE /v1/conversations/{conversationId}/issues/{issueLinkId} (the `UnlinkConversationIssue` operationId).
 func (c *Client) UnlinkConversationIssue(ctx context.Context, conversationId ConversationId, issueLinkId IssueLinkId, params *UnlinkConversationIssueParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkConversationIssueRequest(c.Server, conversationId, issueLinkId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MergeConversationsWithBody Merge conversations into this one
+//
+// Moves everything of the conversations in `source_ids` into this one (the target) and
+// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+// participants (a union) and labels (the target's first, then the sources' in the order
+// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+// target and start, the target's is kept), the links of incidents, broadcast and status
+// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+// still to be sent, which then go to the target. A source's roadmap idea link and issue
+// links move only when the target has none of its own; otherwise the target keeps its own
+// and the source's go. When any source is open the target is opened (its snooze ends); a
+// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+// A target without an assignee takes the assignee of the most recently active source that
+// has one. The target's SLA is then worked out again from all its messages. Dropped with
+// the sources: members' read positions, stars and pins, the contact's read position,
+// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+// answers `404` with `merged_into_id` when the caller sees the target, every
+// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+// of its messages thread into the target. A target merged later carries its redirects
+// along.
+//
+// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+// Agents merge in inboxes they may write to. Sending the same merge again after it went
+// through, when every id in `source_ids` already redirects to this target, answers `200`
+// with the target and changes nothing.
+//
+// The target's timeline gets a `merged` event with `source_count`, never the sources'
+// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+// `conversation.updated` for the target. The sources' earlier events and their webhook
+// deliveries, sent or pending, stay and are filed under the target, with their payloads
+// unchanged. The audit log records `conversation.merged` on the target. Reports built
+// again later no longer count a source as opened.
+//
+// Scope: `conversations:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+func (c *Client) MergeConversationsWithBody(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeConversationsRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MergeConversations Merge conversations into this one
+//
+// Moves everything of the conversations in `source_ids` into this one (the target) and
+// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+// participants (a union) and labels (the target's first, then the sources' in the order
+// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+// target and start, the target's is kept), the links of incidents, broadcast and status
+// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+// still to be sent, which then go to the target. A source's roadmap idea link and issue
+// links move only when the target has none of its own; otherwise the target keeps its own
+// and the source's go. When any source is open the target is opened (its snooze ends); a
+// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+// A target without an assignee takes the assignee of the most recently active source that
+// has one. The target's SLA is then worked out again from all its messages. Dropped with
+// the sources: members' read positions, stars and pins, the contact's read position,
+// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+// answers `404` with `merged_into_id` when the caller sees the target, every
+// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+// of its messages thread into the target. A target merged later carries its redirects
+// along.
+//
+// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+// Agents merge in inboxes they may write to. Sending the same merge again after it went
+// through, when every id in `source_ids` already redirects to this target, answers `200`
+// with the target and changes nothing.
+//
+// The target's timeline gets a `merged` event with `source_count`, never the sources'
+// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+// `conversation.updated` for the target. The sources' earlier events and their webhook
+// deliveries, sent or pending, stay and are filed under the target, with their payloads
+// unchanged. The audit log records `conversation.merged` on the target. Reports built
+// again later no longer count a source as opened.
+//
+// Scope: `conversations:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+func (c *Client) MergeConversations(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, body MergeConversationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeConversationsRequest(c.Server, conversationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -85842,6 +86140,79 @@ func NewUnlinkConversationIssueRequest(server string, conversationId Conversatio
 	return req, nil
 }
 
+// NewMergeConversationsRequest calls the generic MergeConversations builder with application/json body
+func NewMergeConversationsRequest(server string, conversationId ConversationId, params *MergeConversationsParams, body MergeConversationsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMergeConversationsRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewMergeConversationsRequestWithBody constructs an http.Request for the MergeConversations method, with any body, and a specified content type
+func NewMergeConversationsRequestWithBody(server string, conversationId ConversationId, params *MergeConversationsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/merge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListMessagesRequest constructs an http.Request for the ListMessages method
 func NewListMessagesRequest(server string, conversationId ConversationId, params *ListMessagesParams) (*http.Request, error) {
 	var err error
@@ -108502,7 +108873,9 @@ type ClientWithResponsesInterface interface {
 	// Into a conversation a member moved to the trash, the message starts a new conversation
 	// with the same kind, subject and page: the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
-	// conversation answers that message with `200` and starts nothing.
+	// conversation answers that message with `200` and starts nothing. A message to a
+	// conversation merged into another lands in that one; the answer's `conversation_id` names
+	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
 	//
@@ -108518,7 +108891,9 @@ type ClientWithResponsesInterface interface {
 	// Into a conversation a member moved to the trash, the message starts a new conversation
 	// with the same kind, subject and page: the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
-	// conversation answers that message with `200` and starts nothing.
+	// conversation answers that message with `200` and starts nothing. A message to a
+	// conversation merged into another lands in that one; the answer's `conversation_id` names
+	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
 	//
@@ -113030,7 +113405,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// A conversation in the trash answers `404` except to those who see that trash (owners,
 	// admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-	// mailbox's owner in it), who get it with `trashed_at`.
+	// mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+	// answers `404` with `merged_into_id` naming that one when the caller sees it.
 	//
 	// Scope: `conversations:read`.
 	//
@@ -113356,6 +113732,106 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/issues/{issueLinkId} (the `UnlinkConversationIssue` operationId).
 	UnlinkConversationIssueWithResponse(ctx context.Context, conversationId ConversationId, issueLinkId IssueLinkId, params *UnlinkConversationIssueParams, reqEditors ...RequestEditorFn) (*UnlinkConversationIssueResponse, error)
+
+	// MergeConversationsWithBodyWithResponse Merge conversations into this one
+	//
+	// Moves everything of the conversations in `source_ids` into this one (the target) and
+	// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+	// participants (a union) and labels (the target's first, then the sources' in the order
+	// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+	// target and start, the target's is kept), the links of incidents, broadcast and status
+	// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+	// still to be sent, which then go to the target. A source's roadmap idea link and issue
+	// links move only when the target has none of its own; otherwise the target keeps its own
+	// and the source's go. When any source is open the target is opened (its snooze ends); a
+	// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+	// A target without an assignee takes the assignee of the most recently active source that
+	// has one. The target's SLA is then worked out again from all its messages. Dropped with
+	// the sources: members' read positions, stars and pins, the contact's read position,
+	// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+	// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+	// answers `404` with `merged_into_id` when the caller sees the target, every
+	// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+	// of its messages thread into the target. A target merged later carries its redirects
+	// along.
+	//
+	// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+	// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+	// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+	// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+	// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+	// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+	// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+	// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+	// Agents merge in inboxes they may write to. Sending the same merge again after it went
+	// through, when every id in `source_ids` already redirects to this target, answers `200`
+	// with the target and changes nothing.
+	//
+	// The target's timeline gets a `merged` event with `source_count`, never the sources'
+	// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+	// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+	// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+	// `conversation.updated` for the target. The sources' earlier events and their webhook
+	// deliveries, sent or pending, stay and are filed under the target, with their payloads
+	// unchanged. The audit log records `conversation.merged` on the target. Reports built
+	// again later no longer count a source as opened.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+	MergeConversationsWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeConversationsResponse, error)
+
+	// MergeConversationsWithResponse Merge conversations into this one
+	//
+	// Moves everything of the conversations in `source_ids` into this one (the target) and
+	// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+	// participants (a union) and labels (the target's first, then the sources' in the order
+	// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+	// target and start, the target's is kept), the links of incidents, broadcast and status
+	// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+	// still to be sent, which then go to the target. A source's roadmap idea link and issue
+	// links move only when the target has none of its own; otherwise the target keeps its own
+	// and the source's go. When any source is open the target is opened (its snooze ends); a
+	// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+	// A target without an assignee takes the assignee of the most recently active source that
+	// has one. The target's SLA is then worked out again from all its messages. Dropped with
+	// the sources: members' read positions, stars and pins, the contact's read position,
+	// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+	// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+	// answers `404` with `merged_into_id` when the caller sees the target, every
+	// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+	// of its messages thread into the target. A target merged later carries its redirects
+	// along.
+	//
+	// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+	// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+	// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+	// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+	// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+	// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+	// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+	// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+	// Agents merge in inboxes they may write to. Sending the same merge again after it went
+	// through, when every id in `source_ids` already redirects to this target, answers `200`
+	// with the target and changes nothing.
+	//
+	// The target's timeline gets a `merged` event with `source_count`, never the sources'
+	// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+	// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+	// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+	// `conversation.updated` for the target. The sources' earlier events and their webhook
+	// deliveries, sent or pending, stay and are filed under the target, with their payloads
+	// unchanged. The audit log records `conversation.merged` on the target. Reports built
+	// again later no longer count a source as opened.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+	MergeConversationsWithResponse(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, body MergeConversationsJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeConversationsResponse, error)
 
 	// ListMessagesWithResponse List a conversation's messages
 	//
@@ -136782,6 +137258,82 @@ func (r UnlinkConversationIssueResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UnlinkConversationIssueResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MergeConversationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Conversation
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MergeConversationsResponse) GetJSON200() *Conversation {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r MergeConversationsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r MergeConversationsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r MergeConversationsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r MergeConversationsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r MergeConversationsResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r MergeConversationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MergeConversationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MergeConversationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MergeConversationsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -160924,7 +161476,9 @@ func (c *ClientWithResponses) ListClientMessagesWithResponse(ctx context.Context
 // Into a conversation a member moved to the trash, the message starts a new conversation
 // with the same kind, subject and page: the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
-// conversation answers that message with `200` and starts nothing.
+// conversation answers that message with `200` and starts nothing. A message to a
+// conversation merged into another lands in that one; the answer's `conversation_id` names
+// it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
 //
@@ -160946,7 +161500,9 @@ func (c *ClientWithResponses) CreateClientMessageWithBodyWithResponse(ctx contex
 // Into a conversation a member moved to the trash, the message starts a new conversation
 // with the same kind, subject and page: the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
-// conversation answers that message with `200` and starts nothing.
+// conversation answers that message with `200` and starts nothing. A message to a
+// conversation merged into another lands in that one; the answer's `conversation_id` names
+// it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
 //
@@ -167114,7 +167670,8 @@ func (c *ClientWithResponses) TrashConversationWithResponse(ctx context.Context,
 //
 // A conversation in the trash answers `404` except to those who see that trash (owners,
 // admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-// mailbox's owner in it), who get it with `trashed_at`.
+// mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+// answers `404` with `merged_into_id` naming that one when the caller sees it.
 //
 // Scope: `conversations:read`.
 //
@@ -167523,6 +168080,118 @@ func (c *ClientWithResponses) UnlinkConversationIssueWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseUnlinkConversationIssueResponse(rsp)
+}
+
+// MergeConversationsWithBodyWithResponse Merge conversations into this one
+//
+// Moves everything of the conversations in `source_ids` into this one (the target) and
+// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+// participants (a union) and labels (the target's first, then the sources' in the order
+// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+// target and start, the target's is kept), the links of incidents, broadcast and status
+// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+// still to be sent, which then go to the target. A source's roadmap idea link and issue
+// links move only when the target has none of its own; otherwise the target keeps its own
+// and the source's go. When any source is open the target is opened (its snooze ends); a
+// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+// A target without an assignee takes the assignee of the most recently active source that
+// has one. The target's SLA is then worked out again from all its messages. Dropped with
+// the sources: members' read positions, stars and pins, the contact's read position,
+// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+// answers `404` with `merged_into_id` when the caller sees the target, every
+// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+// of its messages thread into the target. A target merged later carries its redirects
+// along.
+//
+// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+// Agents merge in inboxes they may write to. Sending the same merge again after it went
+// through, when every id in `source_ids` already redirects to this target, answers `200`
+// with the target and changes nothing.
+//
+// The target's timeline gets a `merged` event with `source_count`, never the sources'
+// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+// `conversation.updated` for the target. The sources' earlier events and their webhook
+// deliveries, sent or pending, stay and are filed under the target, with their payloads
+// unchanged. The audit log records `conversation.merged` on the target. Reports built
+// again later no longer count a source as opened.
+//
+// Scope: `conversations:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+func (c *ClientWithResponses) MergeConversationsWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeConversationsResponse, error) {
+	rsp, err := c.MergeConversationsWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeConversationsResponse(rsp)
+}
+
+// MergeConversationsWithResponse Merge conversations into this one
+//
+// Moves everything of the conversations in `source_ids` into this one (the target) and
+// deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+// participants (a union) and labels (the target's first, then the sources' in the order
+// given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+// target and start, the target's is kept), the links of incidents, broadcast and status
+// notice replies, discussions, imports and Slack threads, and the incident and idea replies
+// still to be sent, which then go to the target. A source's roadmap idea link and issue
+// links move only when the target has none of its own; otherwise the target keeps its own
+// and the source's go. When any source is open the target is opened (its snooze ends); a
+// closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+// A target without an assignee takes the assignee of the most recently active source that
+// has one. The target's SLA is then worked out again from all its messages. Dropped with
+// the sources: members' read positions, stars and pins, the contact's read position,
+// automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+// Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+// answers `404` with `merged_into_id` when the caller sees the target, every
+// `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+// of its messages thread into the target. A target merged later carries its redirects
+// along.
+//
+// Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+// another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+// of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+// (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+// their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+// feedback); none may be in the trash, spam or a member's unsent new-mail draft
+// (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+// repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+// Agents merge in inboxes they may write to. Sending the same merge again after it went
+// through, when every id in `source_ids` already redirects to this target, answers `200`
+// with the target and changes nothing.
+//
+// The target's timeline gets a `merged` event with `source_count`, never the sources'
+// subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+// `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+// stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+// `conversation.updated` for the target. The sources' earlier events and their webhook
+// deliveries, sent or pending, stay and are filed under the target, with their payloads
+// unchanged. The audit log records `conversation.merged` on the target. Reports built
+// again later no longer count a source as opened.
+//
+// Scope: `conversations:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/merge (the `MergeConversations` operationId).
+func (c *ClientWithResponses) MergeConversationsWithResponse(ctx context.Context, conversationId ConversationId, params *MergeConversationsParams, body MergeConversationsJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeConversationsResponse, error) {
+	rsp, err := c.MergeConversations(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeConversationsResponse(rsp)
 }
 
 // ListMessagesWithResponse List a conversation's messages
@@ -190490,6 +191159,67 @@ func ParseUnlinkConversationIssueResponse(rsp *http.Response) (*UnlinkConversati
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMergeConversationsResponse parses an HTTP response from a MergeConversationsWithResponse call
+func ParseMergeConversationsResponse(rsp *http.Response) (*MergeConversationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MergeConversationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Conversation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

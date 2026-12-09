@@ -992,6 +992,9 @@ func newConversationAddress(ctx context.Context, q *store.Queries, p principal, 
 func (s *Server) GetConversation(ctx context.Context, req oas.GetConversationRequestObject) (oas.GetConversationResponseObject, error) {
 	p := principalFrom(ctx)
 	c, err := readableConversation(ctx, s.st.Queries, p, req.ConversationId)
+	if err == errConversationGone {
+		return nil, s.mergedProblem(ctx, p, req.ConversationId)
+	}
 	if err != nil {
 		return nil, err
 	}
