@@ -108,6 +108,36 @@ A `contact.updated` frame on the live connection carries each change. The limits
 one network, 10 a day per address on the server, 6 a day per contact, 30 a day per network and workspace and
 2,000 a day per workspace.
 
+### App and device details
+
+The widget and the SDKs send what support needs for a bug report without the customer typing it, as
+`client_info` on `POST /client/v1/session`. A `client_info` on `POST /client/v1/conversations` or
+`POST /client/v1/conversations/{id}/messages` (in multipart, a `client_info` part holding the JSON object)
+replaces the session's from that request on. Every field is optional:
+
+| Field | Limit | Example |
+|---|---|---|
+| `app_version`, `build` | 50 characters | `2.3.1`, `231` |
+| `sdk_name`, `sdk_version` | 50 characters | `yuva-js`, `yuva-swift`, `yuva-kotlin`; `0.5.0` |
+| `platform` | `ios`, `android` or `web` | `android` |
+| `os`, `os_version` | 50 characters | `Android`, `15` |
+| `device_manufacturer`, `device_model` | 100 characters | `samsung`, `SM-S911B` |
+| `app_locale`, `device_locale` | 35 characters | `tr`, `tr-TR` |
+| `timezone` | 64 characters, an IANA time zone | `Europe/Istanbul` |
+| `screen` | 50 characters, width x height in pixels | `1080x2340` |
+| `free_storage_mb` | an integer, 0 or more | `5120` |
+
+Values are trimmed, blank values count as absent and unknown keys are dropped. A longer value, another
+`platform` or a NUL character answers `400` and nothing is stored. The names are the feedback form's
+`app_version`, `build`, `os`, `os_version` and `device_model`.
+
+Members read the latest value as read-only `client_info` and `client_info_at` on the conversation
+(`GET /v1/conversations/{id}`) and on the contact (`GET /v1/contacts/{id}`, the latest across all their
+conversations), and in the events and webhooks that carry them; MCP's `get_conversation` and `get_contact`
+return it inside `customer_content`. `/client/v1` never returns it. The server keeps what it gets: to send
+nothing, pass `clientInfo: false` to `createYuvaClient()`, set `client-info="off"` on the widget, or
+`sendsClientInfo: false` in the Swift and Kotlin configuration.
+
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
 

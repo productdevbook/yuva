@@ -114,6 +114,36 @@ Ein `contact.updated`-Frame auf der Live-Verbindung trägt jede Änderung. Die L
 einem Netz, 10 pro Tag und Adresse serverweit, 6 pro Tag und Kontakt, 30 pro Tag und Netz und Workspace und
 2.000 pro Tag und Workspace.
 
+### App- und Geräteangaben
+
+Widget und SDKs senden, was der Support für einen Fehlerbericht braucht, ohne dass der Kunde es eintippt,
+als `client_info` an `POST /client/v1/session`. Ein `client_info` an `POST /client/v1/conversations` oder
+`POST /client/v1/conversations/{id}/messages` (in Multipart ein `client_info`-Teil mit dem JSON-Objekt)
+ersetzt ab dieser Anfrage das der Sitzung. Jedes Feld ist optional:
+
+| Feld | Grenze | Beispiel |
+|---|---|---|
+| `app_version`, `build` | 50 Zeichen | `2.3.1`, `231` |
+| `sdk_name`, `sdk_version` | 50 Zeichen | `yuva-js`, `yuva-swift`, `yuva-kotlin`; `0.5.0` |
+| `platform` | `ios`, `android` oder `web` | `android` |
+| `os`, `os_version` | 50 Zeichen | `Android`, `15` |
+| `device_manufacturer`, `device_model` | 100 Zeichen | `samsung`, `SM-S911B` |
+| `app_locale`, `device_locale` | 35 Zeichen | `tr`, `tr-TR` |
+| `timezone` | 64 Zeichen, eine IANA-Zeitzone | `Europe/Istanbul` |
+| `screen` | 50 Zeichen, Breite x Höhe in Pixeln | `1080x2340` |
+| `free_storage_mb` | eine ganze Zahl, 0 oder mehr | `5120` |
+
+Werte werden getrimmt, leere Werte gelten als nicht gesendet und unbekannte Schlüssel werden verworfen. Ein
+längerer Wert, eine andere `platform` oder ein NUL-Zeichen ergibt `400`, und nichts wird gespeichert. Die
+Namen sind die des Feedback-Formulars: `app_version`, `build`, `os`, `os_version` und `device_model`.
+
+Mitglieder lesen den neuesten Wert als schreibgeschütztes `client_info` und `client_info_at` an der
+Konversation (`GET /v1/conversations/{id}`) und am Kontakt (`GET /v1/contacts/{id}`, der neueste über alle
+seine Konversationen) sowie in den Ereignissen und Webhooks, die sie tragen; `get_conversation` und
+`get_contact` über MCP liefern ihn in `customer_content`. `/client/v1` liefert ihn nie. Der Server speichert,
+was er bekommt: Um nichts zu senden, übergeben Sie `clientInfo: false` an `createYuvaClient()`, setzen
+`client-info="off"` am Widget oder `sendsClientInfo: false` in der Swift- und Kotlin-Konfiguration.
+
 Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat`-Kanäle akzeptieren
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der
 [SDK-README](../../sdk/js/README.md).

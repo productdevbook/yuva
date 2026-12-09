@@ -168,6 +168,7 @@ Yuva.disableShakeToFeedback()
 | `serverURL` (Android `serverUrl`), `channelKey` | Ihr Server und der Schlüssel des App-Kanals. |
 | `identityToken` | Gibt ein Token zurück, oder `nil` / `null` für anonym. |
 | `maxAttachmentSize` | Größter Upload, Standard 25 MiB. Ein App-Kanal kann niedrigere [Datei-Grenzen](configuration.md#dateien-und-speicher) setzen; die SDKs lesen sie (`YuvaInbox.attachments`) und lehnen eine zu große Datei vor dem Upload mit demselben `413`- oder `415`-Fehler ab wie der Server. |
+| `sendsClientInfo` | Standard `true`: App-Version und Build, Betriebssystem, Gerät, Sprachen und Zeitzone gehen mit der Sitzung und jeder Nachricht als [App- und Geräteangaben](headless.md) mit; Ihr Team sieht sie an Konversation und Kontakt. `false` sendet nichts. |
 | `start()`, `identify()`, `signOut()` | Sitzung. |
 | `conversations()`, `messages(...)` | Lesen, seitenweise. |
 | `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. |
