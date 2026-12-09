@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
+import { HostedPage } from "@/features/broadcasts/lists/HostedPage"
 import { STACKS, subscribeLines, type Stack } from "@/features/broadcasts/lists/snippets"
 import { useAddress } from "@/hooks/use-address"
 import type { MailingList } from "@/lib/api"
@@ -30,6 +31,7 @@ export function SubscribeForm({ list }: { list: MailingList }) {
   const channel = chats.find((c) => c.id === picked) ?? chats[0]
   return (
     <div className="flex max-w-2xl flex-col gap-5">
+      <HostedPage list={list} />
       <p className="text-sm text-muted-foreground">
         <Trans>
           The form shows an unticked consent box and stores the exact words the person agreed to. It works only on the

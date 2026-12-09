@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { BackButton } from "@/components/BackButton"
@@ -25,7 +25,7 @@ import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import type { ListImport, MailingList } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
-import { formatDate } from "@/lib/format"
+import { formatBytes, formatDate } from "@/lib/format"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
@@ -138,6 +138,50 @@ function ImportView({ list, id, onDone }: { list: MailingList; id: string; onDon
   )
 }
 
+function Limits({ list }: { list: MailingList }) {
+  const { t, i18n } = useLingui()
+  const num = useNumber()
+  const limits = useListImports(list.id).data?.pages[0]?.limits
+  if (!limits) return null
+  const size = formatBytes(limits.max_bytes, i18n.locale)
+  const rows = num(limits.max_rows)
+  const running = limits.running_per_workspace
+  const kept = limits.error_rows_kept_days
+  const cancel = limits.unstarted_cancel_days
+  return (
+    <Part title={<Trans>Limits</Trans>}>
+      <ul className="flex max-w-160 flex-col gap-1.5 text-sm" aria-label={t`Import limits`}>
+        <li>
+          <Trans>
+            A file is at most {size} and {rows} rows.
+          </Trans>
+        </li>
+        <li>
+          <Plural
+            value={running}
+            one="# import runs at a time in a workspace."
+            other="# imports run at a time in a workspace."
+          />
+        </li>
+        <li>
+          <Plural
+            value={kept}
+            one="Refused rows are kept # day after an import ends."
+            other="Refused rows are kept # days after an import ends."
+          />
+        </li>
+        <li>
+          <Plural
+            value={cancel}
+            one="An import you do not start is cancelled after # day."
+            other="An import you do not start is cancelled after # days."
+          />
+        </li>
+      </ul>
+    </Part>
+  )
+}
+
 function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => void }) {
   const { t, i18n } = useLingui()
   const num = useNumber()
@@ -172,6 +216,12 @@ function History({ list, onOpen }: { list: MailingList; onOpen: (id: string) => 
           { key: "state", head: t`Status`, text: true, cell: (i) => <ImportState state={i.state} /> },
           { key: "added", head: t`Added`, from: "sm", cell: (i) => started(i) && num(i.counts.added) },
           { key: "out", head: t`Left out`, from: "sm", cell: (i) => started(i) && num(refused(i.counts)) },
+          {
+            key: "size",
+            head: t`Size`,
+            from: "md",
+            cell: (i) => (i.size_bytes === undefined ? null : formatBytes(i.size_bytes, i18n.locale)),
+          },
           { key: "at", head: t`Date`, from: "sm", cell: (i) => formatDate(i.created_at, i18n.locale) },
         ]}
       />
@@ -209,6 +259,7 @@ export function Imports({ list }: { list: MailingList }) {
         )}
       </Part>
       <History list={list} onOpen={open} />
+      <Limits list={list} />
     </div>
   )
 }

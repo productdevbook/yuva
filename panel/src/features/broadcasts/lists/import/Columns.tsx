@@ -21,7 +21,9 @@ import {
   sameMapping,
   type Mapping,
 } from "@/features/broadcasts/lists/import/mapping"
-import type { ListImport, ListImportField } from "@/lib/api"
+import { problemText } from "@/features/broadcasts/lists/import/constants"
+import { ConstantFields } from "@/features/broadcasts/lists/import/ConstantFields"
+import { ApiError, type ListImport, type ListImportConstant, type ListImportField } from "@/lib/api"
 
 function ColumnField({
   id,
@@ -89,7 +91,10 @@ export function Columns({
   const preview = imp.preview ?? []
   const oneEmail = map.filter((m) => m.field === "email").length === 1
   const badKeys = map.some((m) => m.field === "attribute" && !ATTRIBUTE_KEY.test(m.attribute))
-  const changed = !sameMapping(map, guessed)
+  const [constants, setConstants] = useState<ListImportConstant[]>(imp.constants)
+  const constantsOk = constants.every((c) => ATTRIBUTE_KEY.test(c.attribute) && c.value.trim() !== "")
+  const changed = !sameMapping(map, guessed) || JSON.stringify(constants) !== JSON.stringify(imp.constants)
+  const refused = remap.error instanceof ApiError && remap.error.code === "validation_failed" ? remap.error : null
   const header = (c: ListImport["columns"][number], i: number) => {
     const n = i + 1
     return c.header || t`Column ${n}`
@@ -132,6 +137,22 @@ export function Columns({
           )}
         </FieldGroup>
       </SettingsPart>
+      <SettingsPart
+        title={<Trans>The same value on every row</Trans>}
+        text={
+          <Trans>
+            Add an attribute that is the same for everyone in the file, such as the event they signed up at. It only
+            fills keys a contact does not have yet, and it is not consent.
+          </Trans>
+        }
+      >
+        <ConstantFields
+          value={constants}
+          columns={map}
+          onChange={setConstants}
+          problem={refused && problemText(refused)}
+        />
+      </SettingsPart>
       {preview.length > 0 && (
         <SettingsPart title={<Trans>First rows of the file</Trans>}>
           <DataTable
@@ -147,11 +168,13 @@ export function Columns({
           />
         </SettingsPart>
       )}
-      <ErrorAlert error={remap.error} />
+      <ErrorAlert error={refused ? null : remap.error} />
       <div className="flex flex-wrap gap-2">
         <Button
-          disabled={remap.isPending || !oneEmail || badKeys}
-          onClick={() => (changed ? remap.mutate(columnsOf(imp, map), { onSuccess: onNext }) : onNext())}
+          disabled={remap.isPending || !oneEmail || badKeys || !constantsOk}
+          onClick={() =>
+            changed ? remap.mutate({ columns: columnsOf(imp, map), constants }, { onSuccess: onNext }) : onNext()
+          }
         >
           {remap.isPending && <Spinner data-icon="inline-start" />}
           {changed ? <Trans>Check again with these columns</Trans> : <Trans>Continue</Trans>}
