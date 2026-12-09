@@ -120,6 +120,10 @@ export function useRealtime(ws: string, memberId: string) {
           qc.setQueryData(keys.contactPresence(ws, msg.data.contact_id), msg.data)
           return
         }
+        if (msg.type === "feed.changed") {
+          void qc.invalidateQueries({ queryKey: keys.feed(ws) })
+          return
+        }
         if (msg.type === "viewing") {
           if (msg.data.member_id !== memberId) applyViewing(msg.data)
           return

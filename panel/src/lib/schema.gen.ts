@@ -2860,7 +2860,7 @@ export interface paths {
          *     With `sort=last_seen`, a contact who becomes active while you page moves above the pages
          *     already read and does not appear on the later ones; no contact appears twice.
          *     Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
-         *     with `lists:read`, `list_ids`.
+         *     with `lists:read`, `list_ids`, and `online`.
          *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
          *     belong to it; `inbox_id` stays one inbox.
          *
@@ -10151,7 +10151,8 @@ export interface paths {
          *     does the `conversation.updated` a star change sends (it carries `starred`). `typing` (a contact or another member typing) has no
          *     `id`, is not stored and is not replayed. `member.presence` (a member of the workspace opened
          *     or closed the panel or changed `availability`) reaches member sessions only, also has no
-         *     `id` and is not replayed; so does `viewing` (another member opened or left a conversation),
+         *     `id` and is not replayed; `feed.changed` (the member's own feed changed) is sent to that
+         *     member's connections only, with no `id`, and is not replayed; so does `viewing` (another member opened or left a conversation),
          *     which follows inbox access like conversation events. `contact.presence` (a contact
          *     connected to or disconnected from `/client/v1/realtime`) follows contact events, also has no
          *     `id` and is not replayed. `contact.read` (the contact read the conversation up to a
@@ -15562,6 +15563,24 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ContactPresence"];
         };
+        /**
+         * @description The member's feed changed: an item arrived, came back from a snooze, or was read, done,
+         *     snoozed or restored from another tab or device. Sent to the connections of that member only;
+         *     reload `/v1/feed` and `/v1/feed/counts`. Not stored: it has no `id`, is not replayed, reaches
+         *     no webhook, and is sent after the change committed.
+         */
+        FeedChangedEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "feed.changed";
+            /** Format: uuid */
+            workspace_id: string;
+            /** Format: date-time */
+            created_at: string;
+            data: Record<string, never>;
+        };
         MemberList: {
             items: components["schemas"]["Member"][];
         };
@@ -17520,8 +17539,12 @@ export interface components {
             /** @description A `ListImportMappingUpdate` as JSON. */
             mapping?: string;
         };
+        ContactListItem: components["schemas"]["Contact"] & {
+            /** @description A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`. */
+            online: boolean;
+        };
         ContactPage: {
-            items: components["schemas"]["Contact"][];
+            items: components["schemas"]["ContactListItem"][];
             /** @description Absent on the last page. */
             next_cursor?: string;
         };
@@ -18119,6 +18142,18 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            /**
+             * Format: uuid
+             * @description The broadcast's inbox (product).
+             */
+            inbox_id: string;
+            /**
+             * Format: date-time
+             * @description The time an open sign-off request asks for, or else the broadcast's scheduled time while
+             *     it is scheduled. Absent when neither applies, for example for a request "for when it is
+             *     approved".
+             */
+            send_at?: string;
         };
         FeedDiscussion: {
             /** Format: uuid */
@@ -22365,7 +22400,7 @@ export interface components {
             id: number;
         };
         /** @description One server message on `/v1/realtime`, told apart by `type`. */
-        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
+        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["FeedChangedEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
         /**
          * @description `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
          *     hours. `away`: never shown as available.
