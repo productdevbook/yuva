@@ -650,6 +650,7 @@ type CannedReply struct {
 	SavedByKind     *string
 	SavedByMemberID *uuid.UUID
 	SavedByApiKeyID *uuid.UUID
+	InboxIds        []uuid.UUID
 }
 
 type Changelog struct {
@@ -1008,6 +1009,7 @@ type CustomField struct {
 	Position        int32
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
+	InboxIds        []uuid.UUID
 }
 
 type DeliverabilityCheck struct {
@@ -1487,6 +1489,8 @@ type Inbox struct {
 	OwnerMemberID        *uuid.UUID
 	Personal             bool
 	ProductInboxID       *uuid.UUID
+	Description          string
+	Languages            []string
 }
 
 type InboxMailOptout struct {
@@ -1567,6 +1571,7 @@ type Label struct {
 	Name        string
 	Color       string
 	CreatedAt   time.Time
+	Description string
 }
 
 type LinkedReply struct {
@@ -1693,6 +1698,7 @@ type Macro struct {
 	Position      int32
 	CreatedAt     time.Time
 	UpdatedAt     time.Time
+	InboxIds      []uuid.UUID
 }
 
 type MailboxDelegate struct {

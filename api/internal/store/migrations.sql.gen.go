@@ -1090,7 +1090,7 @@ func (q *Queries) GetChannelMigration(ctx context.Context, arg GetChannelMigrati
 }
 
 const getLabelByName = `-- name: GetLabelByName :one
-SELECT id, workspace_id, name, color, created_at FROM labels WHERE workspace_id = $1 AND name = $2
+SELECT id, workspace_id, name, color, created_at, description FROM labels WHERE workspace_id = $1 AND name = $2
 `
 
 type GetLabelByNameParams struct {
@@ -1107,6 +1107,7 @@ func (q *Queries) GetLabelByName(ctx context.Context, arg GetLabelByNameParams) 
 		&i.Name,
 		&i.Color,
 		&i.CreatedAt,
+		&i.Description,
 	)
 	return i, err
 }

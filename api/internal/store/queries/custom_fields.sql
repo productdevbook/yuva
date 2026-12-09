@@ -19,12 +19,13 @@ SELECT EXISTS (SELECT 1 FROM custom_fields WHERE workspace_id = @workspace_id AN
 SELECT count(*) FROM custom_fields WHERE workspace_id = $1 AND object = $2;
 
 -- name: CreateCustomField :one
-INSERT INTO custom_fields (id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at)
-VALUES (@id, @workspace_id, @object, @key, @name, @type, @options, @required_on_close, @position, @now, @now)
+INSERT INTO custom_fields (id, workspace_id, object, key, name, type, options, required_on_close, inbox_ids, position, created_at, updated_at)
+VALUES (@id, @workspace_id, @object, @key, @name, @type, @options, @required_on_close, @inbox_ids::uuid[], @position, @now, @now)
 RETURNING *;
 
 -- name: UpdateCustomField :one
-UPDATE custom_fields SET name = @name, options = @options, required_on_close = @required_on_close, position = @position, updated_at = @now
+UPDATE custom_fields SET name = @name, options = @options, required_on_close = @required_on_close,
+    inbox_ids = coalesce(sqlc.narg(inbox_ids)::uuid[], inbox_ids), position = @position, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -62,3 +63,11 @@ WHERE c.workspace_id = @workspace_id AND c.id = batch.id
           WHERE cf.workspace_id = c.workspace_id AND cf.object = 'conversation' AND cf.key = @key::text
             AND cf.type = 'select' AND NOT cf.options ? sqlc.narg(option)::text) END
 RETURNING c.*;
+
+-- name: DeleteCustomFieldsOnlyIn :many
+DELETE FROM custom_fields WHERE workspace_id = @workspace_id AND inbox_ids = ARRAY[@inbox_id::uuid]
+RETURNING *;
+
+-- name: StripInboxFromCustomFields :exec
+UPDATE custom_fields SET inbox_ids = array_remove(inbox_ids, @inbox_id::uuid), updated_at = @now
+WHERE workspace_id = @workspace_id AND @inbox_id::uuid = ANY (inbox_ids);

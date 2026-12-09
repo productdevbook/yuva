@@ -178,25 +178,28 @@ type mcpDraftPage struct {
 }
 
 type createLabelIn struct {
-	Name  string `json:"name"`
-	Color string `json:"color,omitempty" jsonschema:"a hex color such as #6b7280; that grey when empty"`
+	Name        string `json:"name"`
+	Color       string `json:"color,omitempty" jsonschema:"a hex color such as #6b7280; that grey when empty"`
+	Description string `json:"description,omitempty" jsonschema:"what the label is for, at most 500 characters"`
 }
 
 type createCannedReplyIn struct {
-	Title    string `json:"title"`
-	Shortcut string `json:"shortcut" jsonschema:"lower-case letters, digits and hyphens that members type to find it"`
-	Body     string `json:"body" jsonschema:"the reply text members insert"`
+	Title    string      `json:"title"`
+	Shortcut string      `json:"shortcut" jsonschema:"lower-case letters, digits and hyphens that members type to find it"`
+	Body     string      `json:"body" jsonschema:"the reply text members insert; it may use {{contact.name}}, {{contact.first_name}}, {{member.name}}, {{member.first_name}} and {{inbox.name}}, and no other {{...}}"`
+	InboxIDs []uuid.UUID `json:"inbox_ids,omitempty" jsonschema:"offer it only in these inboxes; empty means every inbox"`
 }
 
 type updateCannedReplyIn struct {
-	CannedReplyID uuid.UUID `json:"canned_reply_id" jsonschema:"from list_canned_replies"`
-	Title         *string   `json:"title,omitempty"`
-	Shortcut      *string   `json:"shortcut,omitempty"`
-	Body          *string   `json:"body,omitempty"`
+	CannedReplyID uuid.UUID    `json:"canned_reply_id" jsonschema:"from list_canned_replies"`
+	Title         *string      `json:"title,omitempty"`
+	Shortcut      *string      `json:"shortcut,omitempty"`
+	Body          *string      `json:"body,omitempty" jsonschema:"variables as in create_canned_reply"`
+	InboxIDs      *[]uuid.UUID `json:"inbox_ids,omitempty" jsonschema:"offer it only in these inboxes; [] means every inbox"`
 }
 
 func cannedReplyOut(r oas.CannedReply) mcpCannedReply {
-	return mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body}
+	return mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body, InboxIDs: r.InboxIds}
 }
 
 type listDiscussionsIn struct {
@@ -562,18 +565,22 @@ var mcpContactTools = []mcpTool{
 		"Creates a label conversations can be tagged with. Owners, admins and keys only. Maps to POST /v1/labels.",
 		additive, nil, managerTool("CreateLabel"),
 		func(ctx context.Context, c *mcpCall, in createLabelIn) (mcpLabel, error) {
-			res, err := c.s.CreateLabel(ctx, oas.CreateLabelRequestObject{Body: &oas.LabelCreate{Name: in.Name, Color: optString[string](in.Color)}})
+			res, err := c.s.CreateLabel(ctx, oas.CreateLabelRequestObject{Body: &oas.LabelCreate{Name: in.Name, Color: optString[string](in.Color), Description: optString[string](in.Description)}})
 			if err != nil {
 				return mcpLabel{}, err
 			}
 			l := oas.Label(res.(oas.CreateLabel201JSONResponse))
-			return mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color}, nil
+			return mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color, Description: l.Description}, nil
 		}),
 	defineTool("create_canned_reply", "Create a canned reply",
 		"Saves a reply members insert while writing, found by its shortcut. Owners, admins and keys only. Maps to POST /v1/canned-replies.",
 		additive, nil, managerTool("CreateCannedReply"),
 		func(ctx context.Context, c *mcpCall, in createCannedReplyIn) (mcpCannedReply, error) {
-			res, err := c.s.CreateCannedReply(ctx, oas.CreateCannedReplyRequestObject{Body: &oas.CannedReplyCreate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}})
+			body := oas.CannedReplyCreate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}
+			if len(in.InboxIDs) > 0 {
+				body.InboxIds = &in.InboxIDs
+			}
+			res, err := c.s.CreateCannedReply(ctx, oas.CreateCannedReplyRequestObject{Body: &body})
 			if err != nil {
 				return mcpCannedReply{}, err
 			}
@@ -583,7 +590,7 @@ var mcpContactTools = []mcpTool{
 		"Changes a canned reply's title, shortcut or text. Owners, admins and keys only. Maps to PATCH /v1/canned-replies/{id}.",
 		idempotent, nil, managerTool("UpdateCannedReply"),
 		func(ctx context.Context, c *mcpCall, in updateCannedReplyIn) (mcpCannedReply, error) {
-			body := oas.CannedReplyUpdate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}
+			body := oas.CannedReplyUpdate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body, InboxIds: in.InboxIDs}
 			if reflect.DeepEqual(body, oas.CannedReplyUpdate{}) {
 				return mcpCannedReply{}, errNothingToUpdate
 			}

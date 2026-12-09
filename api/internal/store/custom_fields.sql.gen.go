@@ -156,9 +156,9 @@ func (q *Queries) CountCustomFields(ctx context.Context, arg CountCustomFieldsPa
 }
 
 const createCustomField = `-- name: CreateCustomField :one
-INSERT INTO custom_fields (id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)
-RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at
+INSERT INTO custom_fields (id, workspace_id, object, key, name, type, options, required_on_close, inbox_ids, position, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::uuid[], $10, $11, $11)
+RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids
 `
 
 type CreateCustomFieldParams struct {
@@ -170,6 +170,7 @@ type CreateCustomFieldParams struct {
 	Type            string
 	Options         []byte
 	RequiredOnClose bool
+	InboxIds        []uuid.UUID
 	Position        int32
 	Now             time.Time
 }
@@ -184,6 +185,7 @@ func (q *Queries) CreateCustomField(ctx context.Context, arg CreateCustomFieldPa
 		arg.Type,
 		arg.Options,
 		arg.RequiredOnClose,
+		arg.InboxIds,
 		arg.Position,
 		arg.Now,
 	)
@@ -200,6 +202,7 @@ func (q *Queries) CreateCustomField(ctx context.Context, arg CreateCustomFieldPa
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }
@@ -223,7 +226,7 @@ func (q *Queries) CustomFieldKeyTaken(ctx context.Context, arg CustomFieldKeyTak
 
 const deleteCustomField = `-- name: DeleteCustomField :one
 DELETE FROM custom_fields WHERE workspace_id = $1 AND id = $2
-RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at
+RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids
 `
 
 type DeleteCustomFieldParams struct {
@@ -246,12 +249,56 @@ func (q *Queries) DeleteCustomField(ctx context.Context, arg DeleteCustomFieldPa
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }
 
+const deleteCustomFieldsOnlyIn = `-- name: DeleteCustomFieldsOnlyIn :many
+DELETE FROM custom_fields WHERE workspace_id = $1 AND inbox_ids = ARRAY[$2::uuid]
+RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids
+`
+
+type DeleteCustomFieldsOnlyInParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteCustomFieldsOnlyIn(ctx context.Context, arg DeleteCustomFieldsOnlyInParams) ([]CustomField, error) {
+	rows, err := q.db.Query(ctx, deleteCustomFieldsOnlyIn, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []CustomField
+	for rows.Next() {
+		var i CustomField
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.Object,
+			&i.Key,
+			&i.Name,
+			&i.Type,
+			&i.Options,
+			&i.RequiredOnClose,
+			&i.Position,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.InboxIds,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getCustomField = `-- name: GetCustomField :one
-SELECT id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at FROM custom_fields WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids FROM custom_fields WHERE workspace_id = $1 AND id = $2
 `
 
 type GetCustomFieldParams struct {
@@ -274,12 +321,13 @@ func (q *Queries) GetCustomField(ctx context.Context, arg GetCustomFieldParams) 
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }
 
 const listCustomFields = `-- name: ListCustomFields :many
-SELECT id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at FROM custom_fields
+SELECT id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids FROM custom_fields
 WHERE workspace_id = $1 AND ($2::text IS NULL OR object = $2::text)
 ORDER BY object, position, created_at, id
 `
@@ -310,6 +358,7 @@ func (q *Queries) ListCustomFields(ctx context.Context, arg ListCustomFieldsPara
 			&i.Position,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.InboxIds,
 		); err != nil {
 			return nil, err
 		}
@@ -415,16 +464,34 @@ func (q *Queries) ShareLockCustomFields(ctx context.Context, workspaceID uuid.UU
 	return err
 }
 
+const stripInboxFromCustomFields = `-- name: StripInboxFromCustomFields :exec
+UPDATE custom_fields SET inbox_ids = array_remove(inbox_ids, $1::uuid), updated_at = $2
+WHERE workspace_id = $3 AND $1::uuid = ANY (inbox_ids)
+`
+
+type StripInboxFromCustomFieldsParams struct {
+	InboxID     uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) StripInboxFromCustomFields(ctx context.Context, arg StripInboxFromCustomFieldsParams) error {
+	_, err := q.db.Exec(ctx, stripInboxFromCustomFields, arg.InboxID, arg.Now, arg.WorkspaceID)
+	return err
+}
+
 const updateCustomField = `-- name: UpdateCustomField :one
-UPDATE custom_fields SET name = $1, options = $2, required_on_close = $3, position = $4, updated_at = $5
-WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at
+UPDATE custom_fields SET name = $1, options = $2, required_on_close = $3,
+    inbox_ids = coalesce($4::uuid[], inbox_ids), position = $5, updated_at = $6
+WHERE workspace_id = $7 AND id = $8
+RETURNING id, workspace_id, object, key, name, type, options, required_on_close, position, created_at, updated_at, inbox_ids
 `
 
 type UpdateCustomFieldParams struct {
 	Name            string
 	Options         []byte
 	RequiredOnClose bool
+	InboxIds        []uuid.UUID
 	Position        int32
 	Now             time.Time
 	WorkspaceID     uuid.UUID
@@ -436,6 +503,7 @@ func (q *Queries) UpdateCustomField(ctx context.Context, arg UpdateCustomFieldPa
 		arg.Name,
 		arg.Options,
 		arg.RequiredOnClose,
+		arg.InboxIds,
 		arg.Position,
 		arg.Now,
 		arg.WorkspaceID,
@@ -454,6 +522,7 @@ func (q *Queries) UpdateCustomField(ctx context.Context, arg UpdateCustomFieldPa
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }

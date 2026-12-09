@@ -7737,10 +7737,20 @@ paths:
     get:
       operationId: listCannedReplies
       summary: List canned replies
-      description: "Scope: `conversations:read`."
+      description: |
+        The workspace's canned replies; a caller limited to some inboxes gets those of its inboxes
+        and the unrestricted ones.
+
+        Scope: `conversations:read`.
       tags: [canned-replies]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: inbox_id
+          in: query
+          description: Only the replies offered in this inbox, the unrestricted ones included.
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: The workspace's canned replies, by shortcut.
@@ -7783,6 +7793,28 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+  /v1/canned-replies/variables:
+    get:
+      operationId: listCannedReplyVariables
+      summary: List canned reply variables
+      description: |
+        The variables a canned reply body may hold as `{{key}}`.
+
+        Scope: `conversations:read`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The variables.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CannedReplyVariableList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
           $ref: "#/components/responses/Problem"
   /v1/canned-replies/{cannedReplyId}:
     patch:
@@ -7845,12 +7877,19 @@ paths:
       summary: List macros
       description: |
         The workspace's shared macros and the caller's own personal ones: personal first, then
-        shared, each by `position` and name. API keys see the shared ones only.
+        shared, each by `position` and name. API keys see the shared ones only. A caller limited to
+        some inboxes gets those of its inboxes and the unrestricted ones.
 
         Scope: `conversations:read`.
       tags: [macros]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: inbox_id
+          in: query
+          description: Only the macros offered in this inbox, the unrestricted ones included.
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: The macros.
@@ -7974,6 +8013,45 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "404":
+          $ref: "#/components/responses/Problem"
+  /v1/macros/{macroId}/preview:
+    post:
+      operationId: previewMacro
+      summary: Preview a macro on a conversation
+      description: |
+        What applying the macro to the conversation would do, with nothing written: its body with
+        the variables filled in for the conversation's contact and the caller (an API key or a
+        connected app gets the inbox's name for the member), the change it would make, and what it
+        would skip. A macro or conversation the caller cannot see is `404`; a macro not offered in
+        the conversation's inbox is `409 macro_inbox`.
+
+        Scope: `conversations:read`.
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MacroPreviewRequest"
+      responses:
+        "200":
+          description: The preview.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MacroPreview"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
           $ref: "#/components/responses/Problem"
   /v1/views:
     get:
@@ -8163,7 +8241,8 @@ paths:
       operationId: listCustomFields
       summary: List custom fields
       description: |
-        The workspace's custom field definitions, by object, position and creation.
+        The workspace's custom field definitions, by object, position and creation. A caller
+        limited to some inboxes gets those of its inboxes and the unrestricted ones.
 
         Scope: `conversations:read` or `contacts:read`.
       tags: [custom-fields]
@@ -8174,6 +8253,12 @@ paths:
           description: Only the fields of this object.
           schema:
             $ref: "#/components/schemas/CustomFieldObject"
+        - name: inbox_id
+          in: query
+          description: Only the fields offered in this inbox, the unrestricted ones included.
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: The custom fields.
@@ -24579,7 +24664,7 @@ components:
           maxLength: 500
     Inbox:
       type: object
-      required: [id, name, slug, purpose, product_inbox_id, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
+      required: [id, name, slug, description, languages, purpose, product_inbox_id, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
       properties:
         id:
           type: string
@@ -24588,6 +24673,13 @@ components:
           type: string
         slug:
           $ref: "#/components/schemas/Slug"
+        description:
+          type: string
+          description: What the inbox or product is, for the team; "" when none.
+        languages:
+          $ref: "#/components/schemas/InboxLanguages"
+        channel_counts:
+          $ref: "#/components/schemas/InboxChannelCounts"
         purpose:
           $ref: "#/components/schemas/InboxPurpose"
         product_inbox_id:
@@ -24790,6 +24882,30 @@ components:
           minimum: 0
           maximum: 100
           description: Messages done of those planned, rounded down; 0 while scanning, 100 while syncing.
+    InboxLanguages:
+      type: array
+      maxItems: 20
+      uniqueItems: true
+      description: The languages the team answers in, as BCP 47 tags; `[]` when not set.
+      items:
+        $ref: "#/components/schemas/LanguageTag"
+    InboxChannelCounts:
+      type: object
+      required: [email, chat, app, api]
+      description: How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
+      properties:
+        email:
+          type: integer
+          format: int32
+        chat:
+          type: integer
+          format: int32
+        app:
+          type: integer
+          format: int32
+        api:
+          type: integer
+          format: int32
     InboxCreate:
       type: object
       required: [name, slug]
@@ -24800,6 +24916,11 @@ components:
           maxLength: 200
         slug:
           $ref: "#/components/schemas/Slug"
+        description:
+          type: string
+          maxLength: 1000
+        languages:
+          $ref: "#/components/schemas/InboxLanguages"
         purpose:
           $ref: "#/components/schemas/InboxPurpose"
           description: Defaults to `support`, or `mail` with `owner_member_id`. A `mail` inbox with an `assignment_mode` other than `off` answers `409 purpose_mismatch`.
@@ -24849,6 +24970,11 @@ components:
           maxLength: 200
         slug:
           $ref: "#/components/schemas/Slug"
+        description:
+          type: string
+          maxLength: 1000
+        languages:
+          $ref: "#/components/schemas/InboxLanguages"
         purpose:
           $ref: "#/components/schemas/InboxPurpose"
           description: |
@@ -28976,7 +29102,9 @@ components:
         macro_id:
           type: string
           format: uuid
-          description: A macro whose actions are applied with the message; see the operation.
+          description: |
+            A macro whose actions are applied with the message; see the operation. A macro not
+            offered in the conversation's inbox (`inbox_ids`) answers `409 macro_inbox`.
         then:
           $ref: "#/components/schemas/ConversationUpdate"
           description: Changes to the conversation applied with the message; see the operation.
@@ -29102,7 +29230,9 @@ components:
         macro_id:
           type: string
           format: uuid
-          description: A macro whose actions are applied with the send; see `sendMessage`.
+          description: |
+            A macro whose actions are applied with the send; see `sendMessage`. A macro not offered
+            in the conversation's inbox answers `409 macro_inbox`.
         then:
           $ref: "#/components/schemas/ConversationUpdate"
           description: Changes to the conversation applied with the send; see `sendMessage`.
@@ -29402,7 +29532,7 @@ components:
           description: Absent on the last page.
     Label:
       type: object
-      required: [id, name, color, created_at]
+      required: [id, name, color, description, created_at]
       properties:
         id:
           type: string
@@ -29412,6 +29542,9 @@ components:
         color:
           type: string
           pattern: "^#[0-9a-fA-F]{6}$"
+        description:
+          type: string
+          description: What the label is for, "" when none.
         created_at:
           type: string
           format: date-time
@@ -29427,6 +29560,10 @@ components:
           type: string
           pattern: "^#[0-9a-fA-F]{6}$"
           description: Defaults to `#6b7280`.
+        description:
+          type: string
+          maxLength: 500
+          description: Defaults to "".
     LabelUpdate:
       type: object
       minProperties: 1
@@ -29438,6 +29575,9 @@ components:
         color:
           type: string
           pattern: "^#[0-9a-fA-F]{6}$"
+        description:
+          type: string
+          maxLength: 500
     LabelList:
       type: object
       required: [items]
@@ -29446,9 +29586,48 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Label"
+    ScopedInboxIds:
+      type: array
+      maxItems: 100
+      uniqueItems: true
+      description: |
+        The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+        (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+        sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+        not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+      items:
+        type: string
+        format: uuid
+    CannedReplyVariable:
+      type: object
+      required: [key, description]
+      properties:
+        key:
+          type: string
+          description: Written in a body as `{{key}}`.
+          examples: [contact.first_name]
+        description:
+          type: string
+    CannedReplyVariableList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CannedReplyVariable"
+    CannedReplyBody:
+      type: string
+      minLength: 1
+      maxLength: 65536
+      description: |
+        The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+        `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+        insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+        member and empty text for a value the contact or member does not have.
     CannedReply:
       type: object
-      required: [id, shortcut, title, body, created_at, updated_at]
+      required: [id, shortcut, title, body, inbox_ids, variables, created_at, updated_at]
       properties:
         id:
           type: string
@@ -29459,6 +29638,13 @@ components:
           type: string
         body:
           type: string
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
+        variables:
+          type: array
+          description: The variable keys `body` uses, each once, in order of first use.
+          items:
+            type: string
         saved_by:
           $ref: "#/components/schemas/AutomationRuleAuthor"
           description: |
@@ -29481,9 +29667,9 @@ components:
           minLength: 1
           maxLength: 200
         body:
-          type: string
-          minLength: 1
-          maxLength: 65536
+          $ref: "#/components/schemas/CannedReplyBody"
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
     CannedReplyUpdate:
       type: object
       minProperties: 1
@@ -29495,9 +29681,9 @@ components:
           minLength: 1
           maxLength: 200
         body:
-          type: string
-          minLength: 1
-          maxLength: 65536
+          $ref: "#/components/schemas/CannedReplyBody"
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
     CannedReplyList:
       type: object
       required: [items]
@@ -29533,7 +29719,7 @@ components:
         maxLength: 100
     CustomField:
       type: object
-      required: [id, object, key, name, type, options, required_on_close, position, created_at, updated_at]
+      required: [id, object, key, name, type, options, required_on_close, inbox_ids, position, created_at, updated_at]
       properties:
         id:
           type: string
@@ -29552,8 +29738,15 @@ components:
         required_on_close:
           type: boolean
           description: |
-            Conversation fields only: closing a conversation without a value answers
-            `409 field_required` naming the field. Spam is closed without it.
+            Conversation fields only: closing a conversation of one of its `inbox_ids` (any inbox
+            when empty) without a value answers `409 field_required` naming the field. Spam is
+            closed without it.
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
+          description: |
+            The inboxes the field is offered and required in; `[]` means every inbox. See
+            `ScopedInboxIds`. Setting a value of a conversation of another inbox answers
+            `400 field_invalid`.
         position:
           type: integer
           format: int32
@@ -29582,6 +29775,8 @@ components:
         required_on_close:
           type: boolean
           default: false
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
         position:
           type: integer
           format: int32
@@ -29599,6 +29794,8 @@ components:
           $ref: "#/components/schemas/CustomFieldOptions"
         required_on_close:
           type: boolean
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
         position:
           type: integer
           format: int32
@@ -29668,7 +29865,7 @@ components:
           $ref: "#/components/schemas/Priority"
     Macro:
       type: object
-      required: [id, visibility, name, shortcut, actions, position, created_at, updated_at]
+      required: [id, visibility, name, shortcut, inbox_ids, actions, position, created_at, updated_at]
       properties:
         id:
           type: string
@@ -29686,6 +29883,8 @@ components:
         body:
           type: string
           description: The reply text that fills the composer; absent for a macro of actions only.
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
         actions:
           $ref: "#/components/schemas/MacroActions"
         position:
@@ -29714,6 +29913,9 @@ components:
           type: string
           minLength: 1
           maxLength: 65536
+          description: May hold the variables of `GET /v1/canned-replies/variables`; any other `{{...}}` answers `400 validation_failed`.
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
         actions:
           $ref: "#/components/schemas/MacroActions"
         position:
@@ -29735,7 +29937,9 @@ components:
           type: [string, "null"]
           minLength: 1
           maxLength: 65536
-          description: "`null` removes the reply text."
+          description: "`null` removes the reply text. Variables as on creation."
+        inbox_ids:
+          $ref: "#/components/schemas/ScopedInboxIds"
         actions:
           $ref: "#/components/schemas/MacroActions"
         position:
@@ -29755,6 +29959,31 @@ components:
       type: string
       enum: [assignee]
       x-enum-varnames: [MacroSkippedAssignee]
+    MacroPreviewRequest:
+      type: object
+      required: [conversation_id]
+      properties:
+        conversation_id:
+          type: string
+          format: uuid
+    MacroPreview:
+      type: object
+      required: [skipped]
+      properties:
+        body:
+          type: string
+          description: The macro's body with its variables filled in; absent for a macro of actions only.
+        changes:
+          $ref: "#/components/schemas/ConversationUpdate"
+          description: |
+            The change applying it would send, with `labels` as the whole resulting set; absent
+            for a macro without actions, or when only a skipped action was left. Snoozing counts
+            from now.
+        skipped:
+          type: array
+          description: Actions it would leave out, such as an assignee without access to the conversation's inbox.
+          items:
+            $ref: "#/components/schemas/MacroSkipped"
     MacroRef:
       type: object
       required: [id, name]
@@ -32599,7 +32828,8 @@ components:
             contact, spam, a rule reply in the last hour or three in the last day),
             `bot_sending_disabled` (see
             `AutomationRuleAuthor`), `label_gone`,
-            `canned_reply_gone`, `webhook_unavailable`, `no_access` (a member a filter stars for,
+            `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+            conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
             assigns or notifies no longer reads the inbox).
         detail:
           type: string

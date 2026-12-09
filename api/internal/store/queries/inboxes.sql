@@ -1,8 +1,8 @@
 -- name: CreateInbox :one
-INSERT INTO inboxes (id, workspace_id, name, slug, purpose, branding, default_locale, timezone, mode,
+INSERT INTO inboxes (id, workspace_id, name, slug, description, languages, purpose, branding, default_locale, timezone, mode,
                      expected_reply_minutes, business_hours, identity_secret, ask_for_rating, rating_since,
                      assignment_mode, assignment_cap, owner_member_id, personal, product_inbox_id, created_at, updated_at)
-VALUES (@id, @workspace_id, @name, @slug, @purpose, @branding, @default_locale, @timezone, @mode,
+VALUES (@id, @workspace_id, @name, @slug, @description, @languages::text[], @purpose, @branding, @default_locale, @timezone, @mode,
         @expected_reply_minutes, @business_hours, @identity_secret, coalesce(sqlc.narg(ask_for_rating)::bool, false),
         CASE WHEN sqlc.narg(ask_for_rating)::bool THEN @now::timestamptz END, @assignment_mode, @assignment_cap,
         sqlc.narg(owner_member_id), sqlc.narg(owner_member_id)::uuid IS NOT NULL, sqlc.narg(product_inbox_id), @now, @now)
@@ -39,7 +39,7 @@ WHERE workspace_id = @workspace_id AND product_inbox_id = @product_inbox_id::uui
 RETURNING *;
 
 -- name: UpdateInbox :one
-UPDATE inboxes SET name = @name, slug = @slug, purpose = @purpose, branding = @branding, default_locale = @default_locale,
+UPDATE inboxes SET name = @name, slug = @slug, description = @description, languages = @languages::text[], purpose = @purpose, branding = @branding, default_locale = @default_locale,
     timezone = @timezone, mode = @mode, expected_reply_minutes = @expected_reply_minutes,
     business_hours = @business_hours, ask_for_rating = @ask_for_rating,
     assignment_mode = @assignment_mode, assignment_cap = @assignment_cap, product_inbox_id = sqlc.narg(product_inbox_id),
@@ -229,3 +229,8 @@ ORDER BY s.conversation_id;
 
 -- name: ListInboxesByID :many
 SELECT * FROM inboxes WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
+
+-- name: CountInboxChannels :many
+SELECT inbox_id, kind, count(*)::int AS n FROM channels
+WHERE workspace_id = @workspace_id AND inbox_id = ANY (@inbox_ids::uuid[])
+GROUP BY inbox_id, kind;

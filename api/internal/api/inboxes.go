@@ -7,7 +7,9 @@ import (
 	"net/url"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
+	"unicode/utf8"
 	"uuid"
 
 	"github.com/oapi-codegen/nullable"
@@ -29,7 +31,8 @@ const identitySecretPrefix = "yuva_is_"
 
 func inboxBody(in store.Inbox) oas.Inbox {
 	out := oas.Inbox{
-		Id: in.ID, Name: in.Name, Slug: in.Slug, Purpose: oas.InboxPurpose(in.Purpose), DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
+		Id: in.ID, Name: in.Name, Slug: in.Slug, Description: in.Description, Languages: in.Languages, Purpose: oas.InboxPurpose(in.Purpose),
+		DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
 		Mode: oas.InboxMode(in.Mode), ExpectedReplyMinutes: in.ExpectedReplyMinutes, AskForRating: in.AskForRating,
 		AssignmentMode: oas.AssignmentMode(in.AssignmentMode), AssignmentCap: in.AssignmentCap,
 		Sender: inboxSenderBody(in), Signature: in.Signature, CreatedAt: in.CreatedAt, UpdatedAt: in.UpdatedAt,
@@ -42,6 +45,9 @@ func inboxBody(in store.Inbox) oas.Inbox {
 	if in.ProductInboxID != nil {
 		out.ProductInboxId = nullable.NewNullableWithValue(*in.ProductInboxID)
 	}
+	if out.Languages == nil {
+		out.Languages = []string{}
+	}
 	out.FeedbackCategories = inboxCategories(in)
 	_ = json.Unmarshal(in.Branding, &out.Branding)
 	_ = json.Unmarshal(in.BusinessHours, &out.BusinessHours)
@@ -49,6 +55,39 @@ func inboxBody(in store.Inbox) oas.Inbox {
 		out.BusinessHours.Intervals = []oas.BusinessHoursInterval{}
 	}
 	return out
+}
+
+// withChannelCounts counts the channels of each kind of the inboxes in one grouped read.
+func withChannelCounts(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, items []oas.Inbox) error {
+	if len(items) == 0 {
+		return nil
+	}
+	ids := make([]uuid.UUID, len(items))
+	for i := range items {
+		ids[i] = items[i].Id
+		items[i].ChannelCounts = &oas.InboxChannelCounts{}
+	}
+	rows, err := q.CountInboxChannels(ctx, store.CountInboxChannelsParams{WorkspaceID: workspaceID, InboxIds: ids})
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		i := slices.IndexFunc(items, func(in oas.Inbox) bool { return in.Id == r.InboxID })
+		if i < 0 {
+			continue
+		}
+		switch oas.ChannelKind(r.Kind) {
+		case oas.ChannelKindEmail:
+			items[i].ChannelCounts.Email = r.N
+		case oas.ChannelKindChat:
+			items[i].ChannelCounts.Chat = r.N
+		case oas.ChannelKindApp:
+			items[i].ChannelCounts.App = r.N
+		case oas.ChannelKindApi:
+			items[i].ChannelCounts.Api = r.N
+		}
+	}
+	return nil
 }
 
 func inboxImportPercent(state string, c oas.MigrationCounts) int32 {
@@ -194,6 +233,8 @@ func validTimezone(tz string) error {
 
 type inboxFields struct {
 	name, slug, purpose, locale, timezone, mode string
+	description                                 string
+	languages                                   []string
 	branding                                    oas.InboxBranding
 	hours                                       oas.BusinessHours
 	replyMinutes                                *int32
@@ -211,6 +252,23 @@ func (f *inboxFields) validate() error {
 	if len(f.locale) > 35 || !languagePattern.MatchString(f.locale) {
 		return errValidation("default_locale must be a language tag such as en or tr")
 	}
+	f.description = strings.TrimSpace(f.description)
+	if utf8.RuneCountInString(f.description) > 1000 {
+		return errValidation("description must be at most 1000 characters")
+	}
+	langs := []string{}
+	for _, l := range f.languages {
+		if len(l) > 35 || !languagePattern.MatchString(l) {
+			return errValidation("languages must hold language tags such as en or tr")
+		}
+		if !slices.Contains(langs, l) {
+			langs = append(langs, l)
+		}
+	}
+	if len(langs) > 20 {
+		return errValidation("languages holds at most 20 languages")
+	}
+	f.languages = langs
 	if err := validTimezone(f.timezone); err != nil {
 		return err
 	}
@@ -260,6 +318,9 @@ func (s *Server) ListInboxes(ctx context.Context, _ oas.ListInboxesRequestObject
 		return nil, err
 	}
 	if err := withMailboxes(ctx, s.st.Queries, p, out.Items); err != nil {
+		return nil, err
+	}
+	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, out.Items); err != nil {
 		return nil, err
 	}
 	return out, nil
@@ -312,6 +373,12 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 	if b.BusinessHours != nil {
 		f.hours = *b.BusinessHours
 	}
+	if b.Description != nil {
+		f.description = *b.Description
+	}
+	if b.Languages != nil {
+		f.languages = *b.Languages
+	}
 	if err := f.validate(); err != nil {
 		return nil, err
 	}
@@ -334,7 +401,8 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 		}
 		var err error
 		in, err = q.CreateInbox(ctx, store.CreateInboxParams{
-			ID: id, WorkspaceID: p.workspaceID, Name: f.name, Slug: f.slug, Purpose: f.purpose, Branding: mustJSON(f.branding),
+			ID: id, WorkspaceID: p.workspaceID, Name: f.name, Slug: f.slug, Description: f.description, Languages: f.languages,
+			Purpose: f.purpose, Branding: mustJSON(f.branding),
 			DefaultLocale: f.locale, Timezone: f.timezone, Mode: f.mode, ExpectedReplyMinutes: f.replyMinutes,
 			BusinessHours: mustJSON(f.hours), IdentitySecret: sealed, AskForRating: b.AskForRating,
 			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, OwnerMemberID: b.OwnerMemberId,
@@ -427,6 +495,9 @@ func (s *Server) GetInbox(ctx context.Context, req oas.GetInboxRequestObject) (o
 	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
 		return nil, err
 	}
+	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, items); err != nil {
+		return nil, err
+	}
 	return oas.GetInbox200JSONResponse(items[0]), nil
 }
 
@@ -442,7 +513,7 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 	} else if !ok && !meta {
 		return nil, errInboxGone
 	}
-	if meta && (b.Slug != nil || b.Purpose != nil || b.DefaultLocale != nil || b.Timezone != nil || b.Mode != nil ||
+	if meta && (b.Slug != nil || b.Description != nil || b.Languages != nil || b.Purpose != nil || b.DefaultLocale != nil || b.Timezone != nil || b.Mode != nil ||
 		b.Branding != nil || b.BusinessHours != nil || b.AskForRating != nil || b.ExpectedReplyMinutes.IsSpecified() ||
 		b.AssignmentMode != nil || b.AssignmentCap != nil || b.FeedbackCategories != nil || b.Sender != nil || b.Signature != nil) {
 		return nil, errPersonalMailbox("owners and admins change only the name and product of another member's personal mailbox")
@@ -488,8 +559,8 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		}
 		f := inboxFields{
 			name: cur.Name, slug: cur.Slug, purpose: cur.Purpose, locale: cur.DefaultLocale, timezone: cur.Timezone, mode: cur.Mode,
-			replyMinutes: cur.ExpectedReplyMinutes,
-			assignment:   assignmentSettings{mode: oas.AssignmentMode(cur.AssignmentMode), cap: cur.AssignmentCap},
+			description: cur.Description, languages: cur.Languages, replyMinutes: cur.ExpectedReplyMinutes,
+			assignment: assignmentSettings{mode: oas.AssignmentMode(cur.AssignmentMode), cap: cur.AssignmentCap},
 		}
 		f.assignment.apply(b.AssignmentMode, b.AssignmentCap)
 		_ = json.Unmarshal(cur.Branding, &f.branding)
@@ -499,6 +570,12 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		}
 		if b.Slug != nil {
 			f.slug = *b.Slug
+		}
+		if b.Description != nil {
+			f.description = *b.Description
+		}
+		if b.Languages != nil {
+			f.languages = *b.Languages
 		}
 		if b.Purpose != nil {
 			f.purpose = string(*b.Purpose)
@@ -556,7 +633,8 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			}
 		}
 		in, err := q.UpdateInbox(ctx, store.UpdateInboxParams{
-			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Slug: f.slug, Purpose: f.purpose, Branding: mustJSON(f.branding),
+			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Slug: f.slug, Description: f.description, Languages: f.languages,
+			Purpose: f.purpose, Branding: mustJSON(f.branding),
 			DefaultLocale: f.locale, Timezone: f.timezone, Mode: f.mode, ExpectedReplyMinutes: f.replyMinutes,
 			BusinessHours: mustJSON(f.hours), AskForRating: ask,
 			AssignmentMode: string(f.assignment.mode), AssignmentCap: f.assignment.cap, ProductInboxID: belongsTo, Now: s.now(),
@@ -607,6 +685,9 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		return nil, err
 	}
 	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
+		return nil, err
+	}
+	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, items); err != nil {
 		return nil, err
 	}
 	return oas.UpdateInbox200JSONResponse(items[0]), nil
@@ -713,6 +794,9 @@ func (s *Server) deleteInboxTx(ctx context.Context, q *store.Queries, events *ev
 		return nil, err
 	}
 	if err := q.StripInboxFromSLAPolicies(ctx, store.StripInboxFromSLAPoliciesParams{WorkspaceID: p.workspaceID, InboxID: in.ID, Now: s.now()}); err != nil {
+		return nil, err
+	}
+	if err := stripInboxScopes(ctx, q, events, p.workspaceID, in.ID, s.now()); err != nil {
 		return nil, err
 	}
 	if err := s.syncSLAConversations(ctx, q, events, p.workspaceID, driven); err != nil {

@@ -494,7 +494,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		inbox = c.InboxID
-		macro, err := macroToApply(ctx, q, p, macroID)
+		macro, err := macroToApply(ctx, q, p, macroID, c)
 		if err != nil {
 			return err
 		}

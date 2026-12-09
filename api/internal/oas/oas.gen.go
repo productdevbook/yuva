@@ -11288,7 +11288,8 @@ type AutomationRun struct {
 	// contact, spam, a rule reply in the last hour or three in the last day),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`,
-	// `canned_reply_gone`, `webhook_unavailable`, `no_access` (a member a filter stars for,
+	// `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+	// conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
 	// assigns or notifies no longer reads the inbox).
 	Error   *string              `json:"error,omitempty"`
 	Id      uuid.UUID            `json:"id"`
@@ -12455,6 +12456,12 @@ type CannedReply struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
 
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+
 	// SavedBy Who last set its text; absent for replies last saved before this was recorded, which
 	// automation rules send only while `bots_may_send` is on.
 	SavedBy *AutomationRuleAuthor `json:"saved_by,omitempty"`
@@ -12463,11 +12470,30 @@ type CannedReply struct {
 	Shortcut  Slug      `json:"shortcut"`
 	Title     string    `json:"title"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// Variables The variable keys `body` uses, each once, in order of first use.
+	Variables []string `json:"variables"`
 }
+
+// CannedReplyBody The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+// member and empty text for a value the contact or member does not have.
+type CannedReplyBody = string
 
 // CannedReplyCreate defines model for CannedReplyCreate.
 type CannedReplyCreate struct {
-	Body string `json:"body"`
+	// Body The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+	// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+	// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+	// member and empty text for a value the contact or member does not have.
+	Body CannedReplyBody `json:"body"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut Slug   `json:"shortcut"`
@@ -12481,11 +12507,36 @@ type CannedReplyList struct {
 
 // CannedReplyUpdate defines model for CannedReplyUpdate.
 type CannedReplyUpdate struct {
-	Body *string `json:"body,omitempty"`
+	// Body The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+	// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+	// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+	// member and empty text for a value the contact or member does not have.
+	Body *CannedReplyBody `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut *Slug   `json:"shortcut,omitempty"`
 	Title    *string `json:"title,omitempty"`
+}
+
+// CannedReplyVariable defines model for CannedReplyVariable.
+type CannedReplyVariable struct {
+	Description string `json:"description"`
+
+	// Key Written in a body as `{{key}}`.
+	//
+	// Examples: contact.first_name
+	Key string `json:"key"`
+}
+
+// CannedReplyVariableList defines model for CannedReplyVariableList.
+type CannedReplyVariableList struct {
+	Items []CannedReplyVariable `json:"items"`
 }
 
 // Changelog defines model for Changelog.
@@ -15749,6 +15800,11 @@ type CustomField struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
 
+	// InboxIds The inboxes the field is offered and required in; `[]` means every inbox. See
+	// `ScopedInboxIds`. Setting a value of a conversation of another inbox answers
+	// `400 field_invalid`.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+
 	// Key The key the value is stored under, in `fields` of a conversation or `attributes` of a contact.
 	//
 	// Examples: order_id
@@ -15762,8 +15818,9 @@ type CustomField struct {
 	Options  CustomFieldOptions `json:"options"`
 	Position int32              `json:"position"`
 
-	// RequiredOnClose Conversation fields only: closing a conversation without a value answers
-	// `409 field_required` naming the field. Spam is closed without it.
+	// RequiredOnClose Conversation fields only: closing a conversation of one of its `inbox_ids` (any inbox
+	// when empty) without a value answers `409 field_required` naming the field. Spam is
+	// closed without it.
 	RequiredOnClose bool `json:"required_on_close"`
 
 	// Type The JSON value each type takes: `text` a string of 1 to 1000 characters, `number` a finite
@@ -15775,6 +15832,12 @@ type CustomField struct {
 
 // CustomFieldCreate defines model for CustomFieldCreate.
 type CustomFieldCreate struct {
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+
 	// Key The key the value is stored under, in `fields` of a conversation or `attributes` of a contact.
 	//
 	// Examples: order_id
@@ -15816,7 +15879,12 @@ type CustomFieldType string
 
 // CustomFieldUpdate defines model for CustomFieldUpdate.
 type CustomFieldUpdate struct {
-	Name *string `json:"name,omitempty"`
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     *string         `json:"name,omitempty"`
 
 	// Options `select` only: the values to choose from, 1 to 100 distinct strings of 1 to 100 characters.
 	Options         *CustomFieldOptions `json:"options,omitempty"`
@@ -19293,12 +19361,18 @@ type Inbox struct {
 
 	// BusinessHours When `enabled` is false the inbox counts as always open.
 	BusinessHours BusinessHours `json:"business_hours"`
-	CreatedAt     time.Time     `json:"created_at"`
+
+	// ChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
+	ChannelCounts *InboxChannelCounts `json:"channel_counts,omitempty"`
+	CreatedAt     time.Time           `json:"created_at"`
 
 	// DefaultLocale A BCP 47 language tag.
 	//
 	// Examples: en, tr
 	DefaultLocale LanguageTag `json:"default_locale"`
+
+	// Description What the inbox or product is, for the team; "" when none.
+	Description string `json:"description"`
 
 	// ExpectedReplyMinutes Shown to contacts in `async` mode; absent when not set.
 	ExpectedReplyMinutes *int32 `json:"expected_reply_minutes,omitempty"`
@@ -19315,6 +19389,9 @@ type Inbox struct {
 	// migration targets the inbox, the most recently created one. Its appearance, state changes
 	// and disappearance come as `inbox.updated`; `percent` moves between them without an event.
 	Import *InboxImport `json:"import,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages InboxLanguages `json:"languages"`
 
 	// Mailbox A personal mailbox's size and addresses, the part of it owners and admins see. Present on
 	// personal mailboxes only.
@@ -19414,6 +19491,14 @@ type InboxBranding struct {
 	LogoUrl  *string `json:"logo_url,omitempty"`
 }
 
+// InboxChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
+type InboxChannelCounts struct {
+	Api   int32 `json:"api"`
+	App   int32 `json:"app"`
+	Chat  int32 `json:"chat"`
+	Email int32 `json:"email"`
+}
+
 // InboxCreate defines model for InboxCreate.
 type InboxCreate struct {
 	AskForRating *bool `json:"ask_for_rating,omitempty"`
@@ -19434,7 +19519,11 @@ type InboxCreate struct {
 	//
 	// Examples: en, tr
 	DefaultLocale        *LanguageTag `json:"default_locale,omitempty"`
+	Description          *string      `json:"description,omitempty"`
 	ExpectedReplyMinutes *int32       `json:"expected_reply_minutes,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages *InboxLanguages `json:"languages,omitempty"`
 
 	// Mode `live` shows who is available, typing and read receipts; `async` shows the expected reply
 	// time instead.
@@ -19541,6 +19630,9 @@ type InboxImport struct {
 // `needs_attention` (stopped until an owner or admin acts), `syncing` (the history is
 // copied; new mail in the old mailbox is still read until the switch is done).
 type InboxImportState string
+
+// InboxLanguages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+type InboxLanguages = []LanguageTag
 
 // InboxList defines model for InboxList.
 type InboxList struct {
@@ -19744,6 +19836,7 @@ type InboxUpdate struct {
 	//
 	// Examples: en, tr
 	DefaultLocale *LanguageTag `json:"default_locale,omitempty"`
+	Description   *string      `json:"description,omitempty"`
 
 	// ExpectedReplyMinutes `null` clears it.
 	ExpectedReplyMinutes nullable.Nullable[int32] `json:"expected_reply_minutes,omitempty"`
@@ -19753,6 +19846,9 @@ type InboxUpdate struct {
 	// sent, the `inbox.updated` event tells clients to reload). Owners, admins and keys with
 	// `inboxes:manage`.
 	FeedbackCategories *InboxFeedbackCategoryList `json:"feedback_categories,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages *InboxLanguages `json:"languages,omitempty"`
 
 	// Mode `live` shows who is available, typing and read receipts; `async` shows the expected reply
 	// time instead.
@@ -20020,15 +20116,21 @@ type IssueProvider string
 type Label struct {
 	Color     string    `json:"color"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
-	Name      string    `json:"name"`
+
+	// Description What the label is for, "" when none.
+	Description string    `json:"description"`
+	Id          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
 }
 
 // LabelCreate defines model for LabelCreate.
 type LabelCreate struct {
 	// Color Defaults to `#6b7280`.
 	Color *string `json:"color,omitempty"`
-	Name  string  `json:"name"`
+
+	// Description Defaults to "".
+	Description *string `json:"description,omitempty"`
+	Name        string  `json:"name"`
 }
 
 // LabelList defines model for LabelList.
@@ -20038,8 +20140,9 @@ type LabelList struct {
 
 // LabelUpdate defines model for LabelUpdate.
 type LabelUpdate struct {
-	Color *string `json:"color,omitempty"`
-	Name  *string `json:"name,omitempty"`
+	Color       *string `json:"color,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Name        *string `json:"name,omitempty"`
 }
 
 // LanguageTag A BCP 47 language tag.
@@ -20313,7 +20416,13 @@ type Macro struct {
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
-	Name      string    `json:"name"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+	Name     string         `json:"name"`
 
 	// OwnerMemberId The member a `personal` macro belongs to.
 	OwnerMemberId *uuid.UUID `json:"owner_member_id,omitempty"`
@@ -20350,10 +20459,18 @@ type MacroCreate struct {
 	// Actions What sending a message with the macro does to the conversation. Absent fields change
 	// nothing. A deleted label drops out of `add_labels` and `remove_labels`, and a removed
 	// member out of `assignee_id`.
-	Actions  *MacroActions `json:"actions,omitempty"`
-	Body     *string       `json:"body,omitempty"`
-	Name     string        `json:"name"`
-	Position *int32        `json:"position,omitempty"`
+	Actions *MacroActions `json:"actions,omitempty"`
+
+	// Body May hold the variables of `GET /v1/canned-replies/variables`; any other `{{...}}` answers `400 validation_failed`.
+	Body *string `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     string          `json:"name"`
+	Position *int32          `json:"position,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut Slug `json:"shortcut"`
@@ -20365,6 +20482,25 @@ type MacroCreate struct {
 // MacroList defines model for MacroList.
 type MacroList struct {
 	Items []Macro `json:"items"`
+}
+
+// MacroPreview defines model for MacroPreview.
+type MacroPreview struct {
+	// Body The macro's body with its variables filled in; absent for a macro of actions only.
+	Body *string `json:"body,omitempty"`
+
+	// Changes The change applying it would send, with `labels` as the whole resulting set; absent
+	// for a macro without actions, or when only a skipped action was left. Snoozing counts
+	// from now.
+	Changes *ConversationUpdate `json:"changes,omitempty"`
+
+	// Skipped Actions it would leave out, such as an assignee without access to the conversation's inbox.
+	Skipped []MacroSkipped `json:"skipped"`
+}
+
+// MacroPreviewRequest defines model for MacroPreviewRequest.
+type MacroPreviewRequest struct {
+	ConversationId uuid.UUID `json:"conversation_id"`
 }
 
 // MacroRef defines model for MacroRef.
@@ -20385,10 +20521,16 @@ type MacroUpdate struct {
 	// member out of `assignee_id`.
 	Actions *MacroActions `json:"actions,omitempty"`
 
-	// Body `null` removes the reply text.
-	Body     nullable.Nullable[string] `json:"body,omitempty"`
-	Name     *string                   `json:"name,omitempty"`
-	Position *int32                    `json:"position,omitempty"`
+	// Body `null` removes the reply text. Variables as on creation.
+	Body nullable.Nullable[string] `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     *string         `json:"name,omitempty"`
+	Position *int32          `json:"position,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut *Slug `json:"shortcut,omitempty"`
@@ -21006,7 +21148,8 @@ type MessageCreate struct {
 	Html *string           `json:"html,omitempty"`
 	Kind MessageCreateKind `json:"kind"`
 
-	// MacroId A macro whose actions are applied with the message; see the operation.
+	// MacroId A macro whose actions are applied with the message; see the operation. A macro not
+	// offered in the conversation's inbox (`inbox_ids`) answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// Mentions Notes only: members to notify about the note. Each must be a member of the workspace
@@ -21324,7 +21467,8 @@ type MessageSend struct {
 	// message only. See `createMessage`.
 	FromAddress *Email `json:"from_address,omitempty"`
 
-	// MacroId A macro whose actions are applied with the send; see `sendMessage`.
+	// MacroId A macro whose actions are applied with the send; see `sendMessage`. A macro not offered
+	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
@@ -23901,6 +24045,12 @@ type SavedViewUpdate struct {
 // SavedViewVisibility `personal`: only its owner sees it. `workspace`: every member. `team`: the team's members,
 // owners and admins.
 type SavedViewVisibility string
+
+// ScopedInboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+type ScopedInboxIds = []uuid.UUID
 
 // SesTenantStatus The inbox's Amazon SES tenant, when the server manages one. `sending_status: disabled` means SES
 // paused it: the inbox's mail through the server's SES account is refused and its broadcasts pause
@@ -28071,6 +28221,9 @@ type UnscheduleBroadcastParams struct {
 
 // ListCannedRepliesParams defines parameters for ListCannedReplies.
 type ListCannedRepliesParams struct {
+	// InboxId Only the replies offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28080,6 +28233,12 @@ type CreateCannedReplyParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListCannedReplyVariablesParams defines parameters for ListCannedReplyVariables.
+type ListCannedReplyVariablesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28940,6 +29099,9 @@ type MarkConversationUnreadParams struct {
 type ListCustomFieldsParams struct {
 	// Object Only the fields of this object.
 	Object *CustomFieldObject `form:"object,omitempty" json:"object,omitempty"`
+
+	// InboxId Only the fields offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -30121,6 +30283,9 @@ type ResendSubscriptionConfirmationParams struct {
 
 // ListMacrosParams defines parameters for ListMacros.
 type ListMacrosParams struct {
+	// InboxId Only the macros offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -30148,6 +30313,12 @@ type GetMacroParams struct {
 
 // UpdateMacroParams defines parameters for UpdateMacro.
 type UpdateMacroParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// PreviewMacroParams defines parameters for PreviewMacro.
+type PreviewMacroParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32516,6 +32687,9 @@ type CreateMacroJSONRequestBody = MacroCreate
 
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
+
+// PreviewMacroJSONRequestBody defines body for PreviewMacro for application/json ContentType.
+type PreviewMacroJSONRequestBody = MacroPreviewRequest
 
 // RenderMarkdownJSONRequestBody defines body for RenderMarkdown for application/json ContentType.
 type RenderMarkdownJSONRequestBody = HelpMarkdown
@@ -37439,6 +37613,9 @@ type ServerInterface interface {
 	// CreateCannedReply Create a canned reply
 	// (POST /v1/canned-replies)
 	CreateCannedReply(w http.ResponseWriter, r *http.Request, params CreateCannedReplyParams)
+	// ListCannedReplyVariables List canned reply variables
+	// (GET /v1/canned-replies/variables)
+	ListCannedReplyVariables(w http.ResponseWriter, r *http.Request, params ListCannedReplyVariablesParams)
 	// DeleteCannedReply Delete a canned reply
 	// (DELETE /v1/canned-replies/{cannedReplyId})
 	DeleteCannedReply(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, params DeleteCannedReplyParams)
@@ -38114,6 +38291,9 @@ type ServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params UpdateMacroParams)
+	// PreviewMacro Preview a macro on a conversation
+	// (POST /v1/macros/{macroId}/preview)
+	PreviewMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params PreviewMacroParams)
 	// RenderMarkdown Render Markdown for an editor
 	// (POST /v1/markdown/render)
 	RenderMarkdown(w http.ResponseWriter, r *http.Request, params RenderMarkdownParams)
@@ -45583,6 +45763,19 @@ func (siw *ServerInterfaceWrapper) ListCannedReplies(w http.ResponseWriter, r *h
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListCannedRepliesParams
 
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -45666,6 +45859,47 @@ func (siw *ServerInterfaceWrapper) CreateCannedReply(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreateCannedReply(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListCannedReplyVariables operation middleware
+func (siw *ServerInterfaceWrapper) ListCannedReplyVariables(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListCannedReplyVariablesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListCannedReplyVariables(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -51306,6 +51540,19 @@ func (siw *ServerInterfaceWrapper) ListCustomFields(w http.ResponseWriter, r *ht
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "object"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "object", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
 		}
 		return
 	}
@@ -60102,6 +60349,19 @@ func (siw *ServerInterfaceWrapper) ListMacros(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListMacrosParams
 
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -60335,6 +60595,56 @@ func (siw *ServerInterfaceWrapper) UpdateMacro(w http.ResponseWriter, r *http.Re
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateMacro(w, r, macroId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewMacro operation middleware
+func (siw *ServerInterfaceWrapper) PreviewMacro(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "macroId" -------------
+	var macroId MacroId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "macroId", r.PathValue("macroId"), &macroId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "macroId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewMacroParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewMacro(w, r, macroId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -70636,6 +70946,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/labels/{labelId}", wrapper.UpdateLabel)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies", wrapper.ListCannedReplies)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/canned-replies", wrapper.CreateCannedReply)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies/variables", wrapper.ListCannedReplyVariables)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.DeleteCannedReply)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.UpdateCannedReply)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros", wrapper.ListMacros)
@@ -70643,6 +70954,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.DeleteMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.GetMacro)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.UpdateMacro)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/macros/{macroId}/preview", wrapper.PreviewMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/views", wrapper.ListViews)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/views", wrapper.CreateView)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/views/order", wrapper.ReorderViews)
@@ -86251,6 +86563,58 @@ func (response CreateCannedReply409ApplicationProblemPlusJSONResponse) VisitCrea
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariablesRequestObject struct {
+	Params ListCannedReplyVariablesParams
+}
+
+type ListCannedReplyVariablesResponseObject interface {
+	VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error
+}
+
+type ListCannedReplyVariables200JSONResponse CannedReplyVariableList
+
+func (response ListCannedReplyVariables200JSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariables401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListCannedReplyVariables401ApplicationProblemPlusJSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariables403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListCannedReplyVariables403ApplicationProblemPlusJSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -104902,6 +105266,102 @@ func (response UpdateMacro409ApplicationProblemPlusJSONResponse) VisitUpdateMacr
 	return err
 }
 
+type PreviewMacroRequestObject struct {
+	MacroId MacroId `json:"macroId"`
+	Params  PreviewMacroParams
+	Body    *PreviewMacroJSONRequestBody
+}
+
+type PreviewMacroResponseObject interface {
+	VisitPreviewMacroResponse(w http.ResponseWriter) error
+}
+
+type PreviewMacro200JSONResponse MacroPreview
+
+func (response PreviewMacro200JSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewMacro400ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro401ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro403ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro404ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro409ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro409ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type RenderMarkdownRequestObject struct {
 	Params RenderMarkdownParams
 	Body   *RenderMarkdownJSONRequestBody
@@ -119091,6 +119551,9 @@ type StrictServerInterface interface {
 	// CreateCannedReply Create a canned reply
 	// (POST /v1/canned-replies)
 	CreateCannedReply(ctx context.Context, request CreateCannedReplyRequestObject) (CreateCannedReplyResponseObject, error)
+	// ListCannedReplyVariables List canned reply variables
+	// (GET /v1/canned-replies/variables)
+	ListCannedReplyVariables(ctx context.Context, request ListCannedReplyVariablesRequestObject) (ListCannedReplyVariablesResponseObject, error)
 	// DeleteCannedReply Delete a canned reply
 	// (DELETE /v1/canned-replies/{cannedReplyId})
 	DeleteCannedReply(ctx context.Context, request DeleteCannedReplyRequestObject) (DeleteCannedReplyResponseObject, error)
@@ -119766,6 +120229,9 @@ type StrictServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(ctx context.Context, request UpdateMacroRequestObject) (UpdateMacroResponseObject, error)
+	// PreviewMacro Preview a macro on a conversation
+	// (POST /v1/macros/{macroId}/preview)
+	PreviewMacro(ctx context.Context, request PreviewMacroRequestObject) (PreviewMacroResponseObject, error)
 	// RenderMarkdown Render Markdown for an editor
 	// (POST /v1/markdown/render)
 	RenderMarkdown(ctx context.Context, request RenderMarkdownRequestObject) (RenderMarkdownResponseObject, error)
@@ -124622,6 +125088,32 @@ func (sh *strictHandler) CreateCannedReply(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateCannedReplyResponseObject); ok {
 		if err := validResponse.VisitCreateCannedReplyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListCannedReplyVariables operation middleware
+func (sh *strictHandler) ListCannedReplyVariables(w http.ResponseWriter, r *http.Request, params ListCannedReplyVariablesParams) {
+	var request ListCannedReplyVariablesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListCannedReplyVariables(ctx, request.(ListCannedReplyVariablesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListCannedReplyVariables")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListCannedReplyVariablesResponseObject); ok {
+		if err := validResponse.VisitListCannedReplyVariablesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -131351,6 +131843,40 @@ func (sh *strictHandler) UpdateMacro(w http.ResponseWriter, r *http.Request, mac
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateMacroResponseObject); ok {
 		if err := validResponse.VisitUpdateMacroResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PreviewMacro operation middleware
+func (sh *strictHandler) PreviewMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params PreviewMacroParams) {
+	var request PreviewMacroRequestObject
+
+	request.MacroId = macroId
+	request.Params = params
+
+	var body PreviewMacroJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewMacro(ctx, request.(PreviewMacroRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewMacro")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewMacroResponseObject); ok {
+		if err := validResponse.VisitPreviewMacroResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

@@ -698,7 +698,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
-		macro, err := macroToApply(ctx, q, p, in.macroID)
+		macro, err := macroToApply(ctx, q, p, in.macroID, c)
 		if err != nil {
 			return err
 		}

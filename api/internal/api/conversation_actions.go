@@ -56,7 +56,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		if err != nil {
 			return nil, err
 		}
-		if _, err := mergeConversationFields(nil, defs, *b.Fields); err != nil {
+		if _, err := mergeConversationFields(nil, defs, nil, *b.Fields); err != nil {
 			return nil, err
 		}
 	}

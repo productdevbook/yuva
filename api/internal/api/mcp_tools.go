@@ -282,16 +282,22 @@ type mailingListsIn struct {
 }
 
 type mcpLabel struct {
-	ID    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
-	Color string    `json:"color"`
+	ID          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
+	Color       string    `json:"color"`
+	Description string    `json:"description,omitempty" jsonschema:"what the label is for"`
+}
+
+type scopedListIn struct {
+	InboxID *uuid.UUID `json:"inbox_id,omitempty" jsonschema:"only those offered in this inbox, the ones for every inbox included"`
 }
 
 type mcpCannedReply struct {
-	ID       uuid.UUID `json:"id"`
-	Title    string    `json:"title"`
-	Shortcut string    `json:"shortcut"`
-	Body     string    `json:"body" jsonschema:"text written by the workspace's members"`
+	ID       uuid.UUID   `json:"id"`
+	Title    string      `json:"title"`
+	Shortcut string      `json:"shortcut"`
+	Body     string      `json:"body" jsonschema:"text written by the workspace's members; {{contact.first_name}} and the other variables are filled in when a member inserts it"`
+	InboxIDs []uuid.UUID `json:"inbox_ids" jsonschema:"the inboxes it is offered in; empty means every inbox"`
 }
 
 type mcpMacro struct {
@@ -300,6 +306,7 @@ type mcpMacro struct {
 	Shortcut   string          `json:"shortcut"`
 	Visibility string          `json:"visibility" jsonschema:"personal (yours only) or shared"`
 	Body       string          `json:"body,omitempty" jsonschema:"the reply text, written by the workspace's members; pass it to draft_reply"`
+	InboxIDs   []uuid.UUID     `json:"inbox_ids" jsonschema:"the inboxes it is offered in; empty means every inbox"`
 	Actions    mcpMacroActions `json:"actions" jsonschema:"what the macro changes when a member sends a reply with it in Yuva; tools cannot apply it"`
 }
 
@@ -314,7 +321,7 @@ type mcpMacroActions struct {
 }
 
 func macroOut(m oas.Macro) mcpMacro {
-	out := mcpMacro{ID: m.Id, Name: m.Name, Shortcut: m.Shortcut, Visibility: string(m.Visibility)}
+	out := mcpMacro{ID: m.Id, Name: m.Name, Shortcut: m.Shortcut, Visibility: string(m.Visibility), InboxIDs: m.InboxIds}
 	if m.Body != nil {
 		out.Body = *m.Body
 	}
@@ -713,7 +720,7 @@ var mcpTools = append([]mcpTool{
 			}
 			out := mcpPage[mcpLabel]{Items: []mcpLabel{}}
 			for _, l := range res.(oas.ListLabels200JSONResponse).Items {
-				out.Items = append(out.Items, mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color})
+				out.Items = append(out.Items, mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color, Description: l.Description})
 			}
 			return out, nil
 		}),
@@ -732,24 +739,24 @@ var mcpTools = append([]mcpTool{
 			return out, nil
 		}),
 	defineTool("list_canned_replies", "List canned replies",
-		"Lists the workspace's saved replies, written by its members. Maps to GET /v1/canned-replies.",
+		"Lists the workspace's saved replies, written by its members, of the inboxes you can see. Maps to GET /v1/canned-replies.",
 		readOnly, nil, mcpTool{ops: []string{"ListCannedReplies"}},
-		func(ctx context.Context, c *mcpCall, _ noInput) (mcpPage[mcpCannedReply], error) {
-			res, err := c.s.ListCannedReplies(ctx, oas.ListCannedRepliesRequestObject{})
+		func(ctx context.Context, c *mcpCall, in scopedListIn) (mcpPage[mcpCannedReply], error) {
+			res, err := c.s.ListCannedReplies(ctx, oas.ListCannedRepliesRequestObject{Params: oas.ListCannedRepliesParams{InboxId: in.InboxID}})
 			if err != nil {
 				return mcpPage[mcpCannedReply]{}, err
 			}
 			out := mcpPage[mcpCannedReply]{Items: []mcpCannedReply{}}
 			for _, r := range res.(oas.ListCannedReplies200JSONResponse).Items {
-				out.Items = append(out.Items, mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body})
+				out.Items = append(out.Items, cannedReplyOut(r))
 			}
 			return out, nil
 		}),
 	defineTool("list_macros", "List macros",
 		"Lists the workspace's shared macros and your own: a reply plus actions (labels, assignee, status, priority, snooze) a member applies when sending from Yuva. Use the body with draft_reply; the actions are listed for reference and are not applied by tools. Maps to GET /v1/macros.",
 		readOnly, nil, mcpTool{ops: []string{"ListMacros"}},
-		func(ctx context.Context, c *mcpCall, _ noInput) (mcpPage[mcpMacro], error) {
-			res, err := c.s.ListMacros(ctx, oas.ListMacrosRequestObject{})
+		func(ctx context.Context, c *mcpCall, in scopedListIn) (mcpPage[mcpMacro], error) {
+			res, err := c.s.ListMacros(ctx, oas.ListMacrosRequestObject{Params: oas.ListMacrosParams{InboxId: in.InboxID}})
 			if err != nil {
 				return mcpPage[mcpMacro]{}, err
 			}
