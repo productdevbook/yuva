@@ -10,6 +10,7 @@ import (
 	"uuid"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -36,7 +37,11 @@ func Listen(ctx context.Context, dsn string, q *store.Queries, hub *Hub, log *sl
 }
 
 func listenOnce(ctx context.Context, dsn string, q *store.Queries, hub *Hub) (bool, error) {
-	conn, err := pgx.Connect(ctx, dsn)
+	cfg, err := pgxpool.ParseConfig(dsn)
+	if err != nil {
+		return false, err
+	}
+	conn, err := pgx.ConnectConfig(ctx, cfg.ConnConfig)
 	if err != nil {
 		return false, err
 	}
