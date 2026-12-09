@@ -544,6 +544,7 @@ type bulkIn struct {
 	AddLabels       []uuid.UUID `json:"add_labels,omitempty"`
 	RemoveLabels    []uuid.UUID `json:"remove_labels,omitempty"`
 	InboxID         *uuid.UUID  `json:"inbox_id,omitempty" jsonschema:"move them to this inbox, as move_conversation does; goes alone, without other changes"`
+	Spam            *bool       `json:"spam,omitempty" jsonschema:"true marks their senders as spam: every other conversation of each contact goes to Spam too and new mail from them starts there; false undoes it"`
 }
 
 type mcpBulkFailure struct {
@@ -973,11 +974,11 @@ var mcpTools = append([]mcpTool{
 			return conversationOut(oas.Conversation(res.(oas.MoveConversation200JSONResponse))), nil
 		}),
 	defineTool("bulk_update", "Change several conversations",
-		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. Maps to POST /v1/conversations/bulk.",
+		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, spam, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. spam applies to the sender, and each updated conversation's spam_spread says how many other conversations changed with it; sending the opposite spam undoes it. Maps to POST /v1/conversations/bulk.",
 		idempotent, map[string][]any{"status": conversationStatuses}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
 		func(ctx context.Context, c *mcpCall, in bulkIn) (bulkOut, error) {
 			b := oas.ConversationBulkUpdate{
-				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID,
+				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID, Spam: in.Spam,
 			}
 			switch {
 			case in.Unassign && in.AssigneeID != nil:

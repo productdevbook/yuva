@@ -1018,7 +1018,7 @@ func (s *Server) UpdateConversation(ctx context.Context, req oas.UpdateConversat
 	var out oas.Conversation
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		var err error
-		out, err = s.changeConversation(ctx, q, events, p, req.ConversationId, *req.Body, nil, nil)
+		out, err = s.changeConversationBySender(ctx, q, events, p, req.ConversationId, *req.Body, nil, nil)
 		return err
 	})
 	if err != nil {

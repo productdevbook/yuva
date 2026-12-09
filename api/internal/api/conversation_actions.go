@@ -93,7 +93,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		return nil, errValidation("a label cannot be both added and removed")
 	}
 	return s.bulkEach(ctx, p, b.ConversationIds, func(q *store.Queries, events *eventBatch, id uuid.UUID) (oas.Conversation, error) {
-		return s.changeConversation(ctx, q, events, p, id, upd, add, remove)
+		return s.changeConversationBySender(ctx, q, events, p, id, upd, add, remove)
 	})
 }
 

@@ -548,9 +548,22 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			convAddress = &recipient
 		}
 		verified := dmarc == email.DMARCPass
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: ws, ContactID: contact.ID}); err != nil {
+			return err
+		}
+		senderSpam, err := q.IsSpamSender(ctx, store.IsSpamSenderParams{WorkspaceID: ws, ContactID: contact.ID})
+		if err != nil {
+			return err
+		}
+		spam := spam || senderSpam
 		conv, isNew, err := s.threadFor(ctx, q, events, ch, m, contact.ID, sender, subject, spam, verified, convAddress, now)
 		if err != nil {
 			return err
+		}
+		if isNew && senderSpam && dmarc != email.DMARCFail {
+			if err := q.SetConversationSpamSender(ctx, store.SetConversationSpamSenderParams{WorkspaceID: ws, ID: conv.ID, SpamSender: true}); err != nil {
+				return err
+			}
 		}
 		forwardThread, err := s.forwardThread(ctx, q, events, conv, m, contact.ID, sender, now)
 		if err != nil {
@@ -620,7 +633,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			events.items[n].bounce = m.Bounce != nil && nullFrom
 		}
 		res = IngestResult{Status: IngestStored, ConversationID: &conv.ID, MessageID: &msg.ID}
-		if isNew && !auto && verified && ch.AutoReplyEnabled && !opts.noGreeting {
+		if isNew && !auto && !spam && verified && ch.AutoReplyEnabled && !opts.noGreeting {
 			return s.autoReply(ctx, q, events, ch, conv, contact.ID, now)
 		}
 		return nil

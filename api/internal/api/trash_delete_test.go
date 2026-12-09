@@ -246,9 +246,12 @@ func TestBulkSpam(t *testing.T) {
 	if ids := listedIDs(tm.owner, "&spam=true"); len(ids) != 2 {
 		t.Fatalf("spam view: %v", ids)
 	}
-	tm.owner.expect(http.StatusOK, "POST", "/v1/conversations/bulk", map[string]any{"conversation_ids": []string{a}, "spam": false})
-	if ids := listedIDs(tm.owner, "&spam=true"); len(ids) != 1 || ids[0] != b {
-		t.Fatalf("spam view after not spam: %v", ids)
+	r = tm.owner.expect(http.StatusOK, "POST", "/v1/conversations/bulk", map[string]any{"conversation_ids": []string{a}, "spam": false})
+	if r.body["updated"].([]any)[0].(map[string]any)["spam_spread"] != 1.0 {
+		t.Fatalf("not spam: %s", r.raw)
+	}
+	if ids := listedIDs(tm.owner, "&spam=true"); len(ids) != 0 {
+		t.Fatalf("spam view after not spam for the sender: %v", ids)
 	}
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/conversations/bulk", map[string]any{"conversation_ids": []string{a}, "spam": true, "trashed": true})
 }

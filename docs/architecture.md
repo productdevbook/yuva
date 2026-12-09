@@ -5260,6 +5260,25 @@ they belong to no channel. (#136, migration 00095)
   `conversations:write`. The bulk change also takes `spam: true|false` (#198) as
   `PATCH` does, combinable with the other changes but not with `trashed`.
   Trashing or restoring twice answers the conversation unchanged, without an event or entry.
+- Spam applies to the sender (#214, migration 00171). A `spam` change through
+  `PATCH /v1/conversations/{id}` or `/v1/conversations/bulk` (and MCP `bulk_update`) always applies
+  to the conversation's contact; there is no "only this conversation" choice, the undo is the
+  opposite change. `true` records the contact in `spam_senders`, sets `conversations.spam_sender`
+  on the conversation and flags every other conversation of the contact as spam with
+  `spam_sender`, and mail from the contact's addresses then starts new conversations in Spam
+  (`spam_sender`, no automatic reply). `false` removes the contact from `spam_senders` and
+  lifts every other conversation with `spam_sender`; any change that clears `spam` clears
+  `spam_sender`. The others are those the caller could change through `PATCH` (visible, writable,
+  not in the trash, not a member's unsent new mail); one refused (another inbox, `field_required`
+  on a closed one coming back) is left as it is. Each goes through the same change as `PATCH`, so
+  it records the same entries and sends its own `conversation.updated` and webhook. The answer
+  carries `spam_spread`, the number of others that changed, so a client can offer the undo.
+  Automatic flags never spread and never come back with an undo: mail failing DMARC, automation
+  rules, macros and personal-mailbox filters write `spam` without `spam_sender`, and mail failing
+  DMARC from a spam sender starts in Spam without `spam_sender`. Concurrency: the change takes an
+  exclusive transaction advisory lock per workspace and contact before it locks any
+  conversation, and ingress takes the same lock shared before it finds or starts a conversation,
+  so a mail racing a mark is either flagged with the others or reads the sender as spam.
 - Deleting for good (#198): `POST /v1/conversations/delete` takes up to 100 ids of trashed
   conversations and deletes them in one transaction through the trash purge's batch delete
   (workspace row locked, rows `FOR UPDATE`, stored files through `storage_delete`), with one

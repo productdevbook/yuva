@@ -972,6 +972,7 @@ type Conversation struct {
 	DraftOf               *uuid.UUID
 	ClientInfo            []byte
 	ClientInfoAt          *time.Time
+	SpamSender            bool
 }
 
 type ConversationLabel struct {
@@ -2631,6 +2632,12 @@ type SlackThread struct {
 	ThreadTs       string
 	ConversationID uuid.UUID
 	CreatedAt      time.Time
+}
+
+type SpamSender struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	CreatedAt   time.Time
 }
 
 type SsoDomain struct {
