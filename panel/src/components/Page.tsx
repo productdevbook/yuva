@@ -60,7 +60,7 @@ export function Page({
     <div className="flex flex-col">
       {back && <div className="mb-1">{back}</div>}
       <header className={cn("flex flex-wrap items-start gap-x-4 gap-y-2", !titleOnPhone && "max-sm:[&>h1]:hidden")}>
-        <h1 className="min-w-0 flex-1 text-2xl leading-tight font-normal break-words md:text-[2rem]" dir="auto">
+        <h1 className="min-w-0 flex-auto text-2xl leading-tight font-normal break-words md:text-[2rem]" dir="auto">
           {heading}
           {counted !== undefined && (
             <span className="ms-2 font-light text-muted-foreground tabular-nums">{counted}</span>

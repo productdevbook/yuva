@@ -98,7 +98,7 @@ export function DesignerHeader({
     <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
       <Input
         aria-label={t`Design name`}
-        className="w-40 flex-1 md:max-w-72"
+        className="w-40 flex-1 max-sm:basis-full md:max-w-72"
         value={name}
         maxLength={200}
         readOnly={readOnly}
