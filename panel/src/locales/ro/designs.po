@@ -47,6 +47,10 @@ msgstr "Un design poate avea cel mult 200 de blocuri."
 msgid "A design can hold one message block."
 msgstr "Un design poate avea un singur bloc de mesaj."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Un design este felul în care arată mesajele în masă, e-mailurile declanșate și răspunsurile din conversații. Un mesaj în masă programat pleacă cu versiunea cu care a fost programat; schimbarea designului mai târziu nu îl modifică."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Un câmp fără valoare de rezervă poate lăsa un gol, ca în „Salut ,”."
@@ -94,6 +98,10 @@ msgstr "A rămas o traducere pentru un bloc care nu mai are text."
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "O versiune se păstrează cel mult la zece minute cât editezi, când salvezi manual, când restaurezi una și când salvarea altcuiva câștigă un conflict. Cele mai noi 50 rămân."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Anulat. {name} rămâne unde era."
 msgid "Centre"
 msgstr "Centru"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Schimbat în altă parte"
@@ -296,6 +308,10 @@ msgstr "Cod"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Culoare"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Imagini"
 msgid "Images can be at most 10 MB."
 msgstr "Imaginile pot avea cel mult 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "În conversații"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "În uz"
@@ -708,6 +728,7 @@ msgstr "Setări de limbă"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Limbi"
@@ -945,9 +966,17 @@ msgstr "Un design cu câte o versiune pentru fiecare limbă. Prima aleasă este 
 msgid "One under the other on narrow screens."
 msgstr "Una sub alta pe ecrane înguste."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Original ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Proprietarii și administratorii creează designuri. Designurile arhivate ies din listă și își păstrează versiunile; ciornele care le folosesc se trimit în continuare."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Telefoane"
 msgid "Pick a colour"
 msgstr "Alege o culoare"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Alege un șablon ca să-l vezi aici și să creezi un design din el."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Alege un șablon; se copiază ca design și poți schimba totul în el."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Alege o imagine din biblioteca ta."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Elimini {language} și textele sale?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Elimină linkul"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Selectează toate designurile afișate"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Selectează designul de sub cursor"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Șablon selectat"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Începe"
 msgid "Start from an empty mail with simple colours."
 msgstr "Pornește de la un e-mail gol cu culori simple."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Începe de la o pagină goală"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Tăiat"
@@ -1259,6 +1312,10 @@ msgstr "Sistem"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Scoate-l mai întâi din aceste designuri sau arhivează-le:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Galeria de șabloane"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Se încarcă…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Folosește „{title}”"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Folosește șablonul „{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

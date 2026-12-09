@@ -47,6 +47,10 @@ msgstr "1 つのデザインに含められるブロックは最大 200 個で�
 msgid "A design can hold one message block."
 msgstr "1つのデザインに置けるメッセージブロックは1つです。"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "デザインは、一斉配信、トリガーメール、会話内の返信の見た目を決めるものです。予約済みの一斉配信は予約時のバージョンで送信され、後でデザインを変更しても影響しません。"
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "代替値のない項目は、「こんにちは 様」のように空白になることがあります。"
@@ -94,6 +98,10 @@ msgstr "テキストがなくなったブロックの翻訳が残っています
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "編集中は最大 10 分ごと、手動で保存したとき、復元したとき、他の人の保存が競合に勝ったときにバージョンが保持されます。最新の 50 件が残ります。"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "キャンセルしました。{name} は元の位置にあります。"
 msgid "Centre"
 msgstr "中央"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "別の場所で変更されました"
@@ -296,6 +308,10 @@ msgstr "コード"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "色"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "画像"
 msgid "Images can be at most 10 MB."
 msgstr "画像は最大 10 MB です。"
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "会話内"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "使用中"
@@ -708,6 +728,7 @@ msgstr "言語の設定"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "言語"
@@ -945,9 +966,17 @@ msgstr "言語ごとにバージョンを持つ 1 つのデザイン。最初に
 msgid "One under the other on narrow screens."
 msgstr "狭い画面では縦に並びます。"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "原文（{language}）"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "デザインを作成できるのはオーナーと管理者です。アーカイブしたデザインは一覧から消えますがバージョンは残り、それを使う下書きも引き続き送信されます。"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "スマートフォン"
 msgid "Pick a colour"
 msgstr "色を選択"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "テンプレートを選ぶとここに表示され、そこからデザインを作成できます。"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "テンプレートを選んでください。デザインとしてコピーされ、すべて変更できます。"
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "ライブラリから画像を選択します。"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language}とそのテキストを削除しますか？"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "リンクを削除"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "表示中のデザインをすべて選択"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "カーソル位置のデザインを選択"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "選択したテンプレート"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "開始"
 msgid "Start from an empty mail with simple colours."
 msgstr "シンプルな色の空のメールから始めます。"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "空のページから始める"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "取り消し線"
@@ -1259,6 +1312,10 @@ msgstr "システム"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "先にこれらのデザインから外すか、アーカイブしてください:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "テンプレートギャラリー"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "アップロード中…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "「{title}」を使う"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "テンプレート「{title}」を使う"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

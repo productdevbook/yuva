@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ur\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# تلاش} other {# تلاشیں}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {قارئین نے اس مضمون کے بعد # گفتگو کھولی} other {قارئین نے اس مضمون کے بعد # گفتگوئیں کھولیں}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} مضامین، {1} مجموعے"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} ہاں، {1} نہیں"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# مضمون} other {# مضامین}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {مفید پایا، # ووٹ} other {مفید پایا، # ووٹ}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# مضمون} other {# مضامین}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "ٹیم کا ایک سابق رکن"
@@ -76,19 +118,30 @@ msgstr "ذیلی مجموعہ شامل کریں"
 msgid "Add the languages in the settings, then import again."
 msgstr "ترتیبات میں زبانیں شامل کریں، پھر دوبارہ امپورٹ کریں۔"
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "قارئین کے استعمال کیے گئے الفاظ کو مضمون کے تلاش کے الفاظ میں شامل کرنا بھی مدد کرتا ہے۔"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "ایڈریس"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "تمام"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "تمام مضامین"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ایک پتا، لنک یا نمبر"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "ایک API کلید"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "ایک https تصویر۔"
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "مضمون"
@@ -106,6 +159,10 @@ msgstr "مضمون"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "مضمون حذف ہو گیا"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "مضمون کے پڑھنے"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "فلٹر صاف کریں"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "بند کریں"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "کوڈ"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "مجموعہ"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "مجموعے"
@@ -211,6 +271,23 @@ msgstr "مجموعے"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "مجموعے مضامین کو گروپ کرتے ہیں تاکہ وزیٹرز براؤز کر سکیں۔ مضامین بغیر مجموعے کے بھی رہ سکتے ہیں۔"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "شائع شدہ سے موازنہ کریں"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "گفتگوئیں"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "شروع ہونے والی گفتگوئیں"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "پچھلے 30 دنوں میں شمار کیا گیا۔"
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "اس کے مجموعے، مضامین، نظرثانیاں اور کاؤ
 msgid "Description"
 msgstr "تفصیل"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "فرق"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "CSV کے طور پر ڈاؤن لوڈ کریں"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "مسودہ"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "{author} کا مسودہ، {0} محفوظ ہوا۔"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "ترمیم"
 msgid "Edit collection"
 msgstr "مجموعہ میں ترمیم کریں"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "مضمون میں ترمیم کریں"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "خالی"
@@ -326,7 +416,6 @@ msgstr "خالی"
 msgid "Every collection"
 msgstr "ہر مجموعہ"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "ہر تلاش میں کچھ ملا۔"
@@ -340,9 +429,17 @@ msgstr "تمام تراجم، ان کی ترامیم اور کاؤنٹر حذف 
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "مفید پایا"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide یا Help Scout Docs سائٹ سے، تراجم اور تصاویر کے ساتھ، مسودوں کے طور پر۔"
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "مکمل رپورٹ"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "مدد مرکز حذف ہو گیا"
 msgid "Help center settings"
 msgstr "مدد مرکز کی ترتیبات"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "مفید"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "چھپایا گیا کیونکہ یہ ذاتی ڈیٹا جیسا لگا۔"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "Help Scout میں اپنی پروفائل کھولیں، پھر API کیز۔ امپورٹ ختم ہونے پر یہ حذف ہو جاتی ہے۔"
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "پچھلے 30 دنوں میں ووٹ دینے والے قارئین میں سے {share} نے اسے مفید پایا۔"
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "کے اندر"
@@ -432,17 +538,35 @@ msgstr "زبان"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "زبانیں"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "پچھلے {0} دن"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "پچھلے {d} دن"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "پچھلے 30 دن"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "آخری بار {0} {author} نے محفوظ کیا۔"
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "شائع شدہ کاپی سے ہٹائی گئی سطریں سرخ ہیں، مسودے کی شامل کردہ سطریں سبز۔"
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "لوگو URL"
 msgid "Mail"
 msgstr "میل"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "مجموعے منظم کریں"
 
@@ -515,6 +639,10 @@ msgstr "اس مدت میں کسی مضمون کو “نہیں” نہیں ملا
 msgid "No article matches."
 msgstr "کوئی مضمون مماثل نہیں۔"
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "کوئی مضمون یا مسودہ میل نہیں کھاتا۔"
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "اس مدت میں کوئی مضمون نہیں پڑھا گیا۔"
@@ -525,6 +653,7 @@ msgstr "ابھی کوئی مضمون نہیں"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "کوئی مجموعہ نہیں"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "ہر لائن میں ایک پاتھ۔ چیٹ ویجیٹ وہاں یہ مضمون تجویز کرتا ہے۔"
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "صرف {0} قارئین نے اسے مفید پایا۔ قارئین نے اسے پڑھنے کے فوراً بعد آپ کو لکھا۔"
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "سائٹ کھولیں"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "تبدیلیاں شائع کریں"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "تبدیلیاں شائع کریں"
 msgid "Published"
 msgstr "شائع شدہ"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "{0} شائع ہوا۔"
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "سوالیہ نشان"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "پڑھا، کوئی گفتگو نہیں"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "جب تک آپ تبدیلیاں شائع نہ کریں قارئین شائع شدہ کاپی دیکھتے ہیں۔"
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "قارئین نے اسے پڑھنے کے فوراً بعد آپ کو لکھا۔"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "پڑھنے"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "پڑھنے منفی گفتگوئیں۔ پڑھنے کی تعداد اندازاً ہے: ایک فی ایڈریس، مضمون اور گھنٹہ۔"
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "پڑھنے جو گفتگو بنے"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "پڑھنے، مفید اور گفتگوئیں پچھلے {0} دنوں کی ہیں۔ گفتگوئیں وہ ہیں جو قاری نے مضمون پڑھنے کے فوراً بعد شروع کیں۔"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "رپورٹ کی مدت"
 msgid "Restore this version"
 msgstr "یہ ورژن بحال کریں"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "بحال کیا گیا"
@@ -638,6 +813,7 @@ msgstr "ورژن بحال کرنے سے مسودہ بدل جاتا ہے۔ شائ
 msgid "Results opened"
 msgstr "کھولے گئے نتائج"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "محفوظ کریں"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "محفوظ ہو گیا"
@@ -683,18 +860,30 @@ msgstr "تلاش کے الفاظ"
 msgid "Searches"
 msgstr "تلاشیں"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "بغیر نتیجے کی تلاشیں"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "مکمل رپورٹ دیکھیں"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "تلاشیں، {0} بغیر نتیجے کے"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "{title} منتخب کریں"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "تمام دکھائے گئے منتخب کریں"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "بھیجے گئے"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "چیٹ میں بھیجا گیا"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "شروع ہوا"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "صفحات پر تجویز کریں"
 msgid "Team"
 msgstr "ٹیم"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "مسودہ شائع شدہ کاپی جیسا ہی ہے۔"
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "صفحہ زائرین کے لیے کام کرنا بند کر دیتا ہے۔ مسودہ رہتا ہے، اور آپ اسے دوبارہ شائع کر سکتے ہیں۔"
@@ -763,9 +957,21 @@ msgstr "صفحات وزیٹرز کے لیے کام کرنا بند کر دیتے
 msgid "The read-only sign-in of this migration is reused."
 msgstr "اس مائیگریشن کا صرف پڑھنے والا سائن اِن دوبارہ استعمال ہوتا ہے۔"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "یہ مضمون"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "یہ مضمون یہاں موازنہ کرنے کے لیے بہت لمبا ہے۔"
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "یہ مدد مرکز اب موجود نہیں۔"
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "بار چیٹ میں بھیجا گیا"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "اس ترجمے کی اشاعت منسوخ کریں؟"
 msgid "Unpublished"
 msgstr "غیر شائع"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "بلا عنوان"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "اپ ڈیٹ ہوا"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "ورژن مسودے میں بحال کر دیا گیا"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "صفحے پر دیکھیں"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "عوامی صفحہ دیکھیں"
 msgid "Views"
 msgstr "ملاحظات"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "ویوز، 7 دن"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "جو قارئین کو نہیں ملا"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "قارئین نے کیا کیا"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "وہ الفاظ جو زائرین نے ٹائپ کیے اور کچھ ن�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "لکھیں"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "مضمون لکھیں"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

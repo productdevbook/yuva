@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: xuất bản theo lịch thất bại"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Một thành viên được phép xuất bản sẽ thay đổi nó."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Một thành viên có quyền xuất bản thay đổi nhãn của bài đăng đã xuất bản."
@@ -14,6 +23,10 @@ msgstr "Một thành viên có quyền xuất bản thay đổi nhãn của bài
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Một trang công khai, một nguồn cấp và tiện ích cho khách hàng biết có gì mới. Chưa có gì được công khai."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Địa chỉ"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Tất cả ngôn ngữ"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Đối tượng"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Đổi"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Đổi giờ"
 
@@ -64,7 +82,7 @@ msgstr "Tạo bản nháp thư hàng loạt"
 msgid "Create post"
 msgstr "Tạo bài đăng"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Ngày"
 
@@ -108,6 +126,7 @@ msgstr "Đã xóa"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Xóa các bài đăng và bản dịch của nhật ký. Địa chỉ công khai, nguồn cấp và phần tiện ích sẽ ngừng hoạt động."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Bản nháp"
@@ -120,16 +139,29 @@ msgstr "Đã gửi bản nháp. Chủ sở hữu hoặc quản trị viên có t
 msgid "Drafts"
 msgstr "Bản nháp"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: người nhận các thư hàng loạt tạo từ bài đăng."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Mọi bản dịch bị xóa. Các thư hàng loạt tạo từ nó vẫn còn."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "mọi người"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Đã sửa"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Sẽ tự công khai vào {at}."
 
@@ -145,6 +177,11 @@ msgstr "Nó biến mất khỏi trang công khai, nguồn cấp và tiện ích.
 msgid "It had no text in the main language."
 msgstr "Nó không có nội dung bằng ngôn ngữ chính."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Nó vẫn là bản nháp và chưa ai thấy."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Bản nháp của nó bị xóa. Các ngôn ngữ khác vẫn còn."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Nhãn"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Nhãn"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Ngôn ngữ"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "{days} ngày qua"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Danh sách"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Giao diện"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Gửi qua email cho người đăng ký"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Đã gửi cho người đăng ký"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Tạo một thư hàng loạt nháp và mở nó. Không có gì được gửi cho đến khi bạn xem lại."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Tạo thư hàng loạt nháp từ bài đăng; không có gì được gửi trước khi bạn xem lại."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Chưa thông báo gì"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Từ một đến ba nhãn."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Mở trang"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "lượt xem trang"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Ảnh"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Bài đăng"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Đã xóa bài đăng"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "bài đăng đã xuất bản"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Xem trước bài đăng"
 msgid "Product"
 msgstr "Sản phẩm"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Trang công khai"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Trang công khai"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Xuất bản"
 
@@ -236,34 +300,41 @@ msgstr "Xuất bản"
 msgid "Publish changes"
 msgstr "Xuất bản thay đổi"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Xuất bản ngay"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Đã xuất bản"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Việc xuất bản theo lịch không thành công."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Xuất bản theo lịch thất bại"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Người đọc thấy nó ở {where}, và là mục mới trong chat web và ứng dụng."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Gỡ"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Xem lại"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Lên lịch"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Lên lịch lại"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Lên lịch thất bại"
@@ -278,6 +349,15 @@ msgstr "Lên lịch bài đăng này"
 msgid "Scheduled"
 msgstr "Đã lên lịch"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Được lên lịch bởi {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Đã lên lịch: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Tìm bài đăng"
@@ -285,6 +365,14 @@ msgstr "Tìm bài đăng"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Xem trên trang"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Chọn {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Chọn tất cả mục đang hiện"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Gửi qua"
 msgid "Settings"
 msgstr "Cài đặt"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "hiện là mới"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Hiện trong chat web và ứng dụng"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Bắt đầu bằng tiêu đề. Bạn viết nội dung ở bước tiếp theo."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Trạng thái"
 
@@ -313,6 +410,10 @@ msgstr "Người đăng ký: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Người đăng ký"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "người đăng ký đã nhận e-mail, từ {mails} bài đăng"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Thành viên đã lên lịch có thể không còn quyền xuất bản
 msgid "This changelog no longer exists."
 msgstr "Nhật ký thay đổi này không còn tồn tại."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Bài đăng này đã được lên lịch. Một thành viên có quyền xuất bản sẽ thực hiện."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Bài đăng này đã được lên lịch."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Đã xóa bản dịch"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Gỡ xuất bản"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Chưa xuất bản"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Hủy lịch"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Chưa đặt tên"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Cài đặt cập nhật"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Xem trên trang"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Xem trang công khai"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Chat web và ứng dụng"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

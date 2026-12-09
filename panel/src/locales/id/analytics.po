@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(belum diatur)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, other {# penyelesaian}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, other {# percakapan}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# poin}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, other {# baris}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# langkah}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, other {Sasaran “{goal}” memiliki # konversi, dibandi
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} pada rentang ini, tidak ada pada hari yang dibandingkan."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} pengunjung"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "Semua funnel"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Semua sasaran"
 
@@ -342,6 +367,16 @@ msgstr "Audiens"
 msgid "Available until {expires}"
 msgstr "Tersedia sampai {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Rata-rata"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "sebelumnya {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Bot"
@@ -375,9 +410,17 @@ msgstr "Browser"
 msgid "Browser version"
 msgstr "Versi browser"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Menurut perangkat"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Panggil sekali di browser. Saat server-side rendering, tidak melakukan apa-apa."
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Kembali, empat pertama"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "Bandingkan dengan hari"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Hari yang dibandingkan"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Dibandingkan periode sebelumnya"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "Peristiwa kustom dan bawaan."
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "Rentang kustom…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Harian"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "Dibuang"
 msgid "E-mail"
 msgstr "Email"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Setiap baris adalah pengunjung yang pertama kali datang saat itu; setiap sel, porsi mereka yang kembali kemudian."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Peristiwa {event} dengan {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "Masukan"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "Kurang dari 100 tayangan"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Angka"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "Penurunan sasaran"
 msgid "Goals"
 msgstr "Sasaran"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Sasaran dalam 30 menit terakhir"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Kelompokkan menurut"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "Alamatnya dihapus"
@@ -1040,6 +1108,10 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host atau aplikasi"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Per jam"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Cara memasang"
@@ -1051,6 +1123,14 @@ msgstr "Cara mengirim peristiwa"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "Sudah saya simpan"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "Pada bulan keempat angkanya <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "Pada minggu keempat angkanya <0>{b}</0>."
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "28 hari terakhir"
 msgid "Last 30 days"
 msgstr "30 hari terakhir"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "30 menit terakhir, diperbarui setiap 15 detik"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "6 bulan terakhir"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "90 hari terakhir"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Peristiwa terakhir"
@@ -1187,6 +1272,10 @@ msgstr "Tautkan kotak masuk"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Tautkan pengguna yang masuk ke kontak mereka"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Langsung"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "Perujuk baru"
 msgid "New share link"
 msgstr "Tautan bagikan baru"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Separuh kohort yang lebih baru"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Tanpa perbandingan"
@@ -1391,6 +1484,10 @@ msgstr "Tidak tersedia untuk rentang ini."
 msgid "Not helpful"
 msgstr "Tidak membantu"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Tidak ditampilkan sendiri: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Catatan"
@@ -1414,6 +1511,18 @@ msgstr "Tidak ada yang dihitung pada rentang ini."
 msgid "Notify me"
 msgstr "Beri tahu saya"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Dari pengunjung pertama kali, <0>{a}</0> kembali sehari kemudian."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Dari pengunjung pertama kali, <0>{a}</0> kembali sebulan kemudian."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Dari pengunjung pertama kali, <0>{a}</0> kembali seminggu kemudian."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "dari pengunjung yang mencapai langkah pertama juga mencapai langkah terakhir, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "Nonaktif"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Hanya ditawarkan kepada pengunjung yang setuju di alat persetujuan Anda. Semua orang lain dihitung persis seperti sebelumnya, satu hari sekali dan tanpa apa pun yang disimpan di perangkat."
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Separuh kohort yang lebih lama"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "Lebih lama dari 72 jam. Aplikasi menyimpan peristiwa tanpa koneksi paling lama sekian."
@@ -1437,6 +1550,10 @@ msgstr "Dalam perjalanan ke {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Pada tanggal 1 setiap bulan pukul 08:00 di {zone}, tentang bulan sebelumnya."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Pada hari keempat angkanya <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "Buka halaman situs Anda dengan snippet terpasang. Browser dengan Do Not 
 msgid "Open consent features"
 msgstr "Buka fitur persetujuan"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Live chat terbuka"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "Buka laporan"
@@ -1514,6 +1635,7 @@ msgstr "Pencarian organik"
 msgid "OS version"
 msgstr "Versi OS"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Lainnya"
@@ -1550,6 +1672,10 @@ msgstr "Domain sendiri"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Pemilik dan admin membuat corong dari sasaran. Corong muncul di sini dengan penurunan setiap langkah."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Pemilik dan admin membuat sasaran. Tingkatnya adalah konversi per 100 pengunjung."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platform"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "periode sebelumnya {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "Produk"
@@ -1752,6 +1882,7 @@ msgstr "Taruh skrip di head setiap halaman. Ia menghitung tayangan halaman, juga
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Taruh tautan ini di halaman privasi Anda. Opt-out adalah satu-satunya yang disimpan skrip di perangkat pengunjung, dan hanya saat mereka memintanya. Pengunjung dengan Do Not Track atau Global Privacy Control tidak pernah dihitung."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1842,11 +1973,6 @@ msgstr "Render komponen sekali, di layout root. Ia tidak merender apa pun; useYu
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
-msgstr "Laporan"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
 msgstr "Laporan"
 
 #: src/features/analytics/Overview.tsx
@@ -2067,12 +2193,17 @@ msgstr "Mulai dari awal"
 msgid "Started a conversation"
 msgstr "Memulai percakapan"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Langkah"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Langkah {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Langkah"
 
@@ -2128,6 +2259,10 @@ msgstr "File hilang untuk semua orang."
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Peristiwa pertama tiba pukul {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Sasaran dari corong yang dihapus tetap ada; hanya laporan ini yang hilang."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Laporan tidak dapat dimuat"
 msgid "The server’s own database"
 msgstr "Basis data milik server sendiri"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Sasarannya tetap ada."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Porsi pengunjung tiap perangkat pada langkah pertama yang mencapai setiap langkah."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "Sumber UTM"
 msgid "UTM term"
 msgstr "Istilah UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Pengunjung dalam 30 menit terakhir"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Pengunjung hari ini"
 
@@ -2462,7 +2597,6 @@ msgstr "Pengunjung yang mencapai sasaran, per hari, dijumlahkan sepanjang hari d
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Pengunjung dengan Do Not Track atau Global Privacy Control tidak mengirim apa pun, jadi tidak dihitung di sini juga. Tidak ada yang disimpan tentang peristiwa yang dibuang selain jumlahnya."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Kunjungan"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "Minggu {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Mingguan"
 
@@ -2538,6 +2673,10 @@ msgstr "Yang dibawa peristiwa sasaran, per mata uang. Mata uang tidak pernah dik
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Apa yang diekspor"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Saat dihapus"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

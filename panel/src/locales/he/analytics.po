@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(לא מוגדר)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {השלמה #} other {# השלמות}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {שיחה #} other {# שיחות}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {נקודה #} other {# נקודות}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {שורה #} two {# שורות} other {# שורות}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {שלב #} other {# שלבים}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {ליעד „{goal}” הייתה המרה #, לעו
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} בטווח הזה, אפס בימים שהושוו."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} מבקרים"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "כל המשפכים"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "כל היעדים"
 
@@ -342,6 +367,16 @@ msgstr "קהל"
 msgid "Available until {expires}"
 msgstr "זמין עד {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "ממוצע"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "לפני {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "בוטים"
@@ -375,9 +410,17 @@ msgstr "דפדפן"
 msgid "Browser version"
 msgstr "גרסת דפדפן"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "לפי מכשיר"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "קרא לזה פעם אחת בדפדפן. ברינדור בצד השרת זה לא עושה דבר."
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "חזרו, ארבעת הראשונים"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "השוואה עם הימים"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "ימים שהושוו"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "בהשוואה לתקופה הקודמת"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "אירועים מותאמים ומובנים."
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "טווח מותאם…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "יומי"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "נזרק"
 msgid "E-mail"
 msgstr "אימייל"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "כל שורה היא המבקרים שהגיעו לראשונה אז; כל תא, חלקם שחזרו אחר כך."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "אירוע {event} עם {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "משוב"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "פחות מ-100 צפיות"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "נתונים"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "נשירה מהיעד"
 msgid "Goals"
 msgstr "יעדים"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "יעדים ב-30 הדקות האחרונות"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "קיבוץ לפי"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "כתובת שלו הוסרה"
@@ -1040,6 +1108,10 @@ msgstr "מארח"
 msgid "Host or app"
 msgstr "מארח או אפליקציה"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "שעתי"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "איך להתקין"
@@ -1051,6 +1123,14 @@ msgstr "איך לשלוח אירועים"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "שמרתי אותו"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "בחודש הרביעי זה <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "בשבוע הרביעי זה <0>{b}</0>."
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "28 הימים האחרונים"
 msgid "Last 30 days"
 msgstr "30 הימים האחרונים"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "30 הדקות האחרונות, מתרענן כל 15 שניות"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "6 החודשים האחרונים"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "90 הימים האחרונים"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "אירוע אחרון"
@@ -1187,6 +1272,10 @@ msgstr "קישור תיבת דואר"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "קישור משתמשים מחוברים לאיש הקשר שלהם"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "חי"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "מפנה חדש"
 msgid "New share link"
 msgstr "קישור שיתוף חדש"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "המחצית החדשה יותר של הקבוצות"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "ללא השוואה"
@@ -1391,6 +1484,10 @@ msgstr "לא זמין לטווח הזה."
 msgid "Not helpful"
 msgstr "לא מועיל"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "לא מוצגים בנפרד: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "הערה"
@@ -1414,6 +1511,18 @@ msgstr "שום דבר לא נספר בטווח הזה."
 msgid "Notify me"
 msgstr "הודע לי"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "מבין מבקרים בפעם הראשונה, <0>{a}</0> חוזרים יום אחרי."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "מבין מבקרים בפעם הראשונה, <0>{a}</0> חוזרים חודש אחרי."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "מבין מבקרים בפעם הראשונה, <0>{a}</0> חוזרים שבוע אחרי."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "מהמבקרים שהגיעו לשלב הראשון הגיעו גם לאחרון, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "כבוי"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "מוצע רק למבקרים שמסכימים בכלי ההסכמה שלך. כל השאר נספרים בדיוק כמו קודם, יום אחד בכל פעם ובלי שום דבר שנשמר במכשיר."
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "המחצית הישנה יותר של הקבוצות"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "ישן מ-72 שעות. אפליקציות שומרות אירועים בלי חיבור לכל היותר כל כך הרבה זמן."
@@ -1437,6 +1550,10 @@ msgstr "בדרך אל {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "ב-1 בכל חודש ב-08:00 ב-{zone}, על החודש הקודם."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "ביום הרביעי זה <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "פתחו דף באתר שלכם כשהקטע במקומו. דפדפני�
 msgid "Open consent features"
 msgstr "פתיחת תכונות הסכמה"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "צ׳אטים חיים פתוחים"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "פתיחת הדוח"
@@ -1514,6 +1635,7 @@ msgstr "חיפוש אורגני"
 msgid "OS version"
 msgstr "גרסת מערכת"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "אחר"
@@ -1550,6 +1672,10 @@ msgstr "דומיין משלו"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "בעלים ומנהלים יוצרים משפכים מיעדים. הם מופיעים כאן עם הנשירה בכל שלב."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "בעלים ומנהלים יוצרים יעדים. השיעור הוא המרות לכל 100 מבקרים."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "פלטפורמה"
 msgid "Platforms"
 msgstr "פלטפורמות"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "התקופה הקודמת {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "מוצר"
@@ -1752,6 +1882,7 @@ msgstr "הצב את הסקריפט ב-head של כל דף. הוא סופר צפ�
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "הצב את הקישורים האלה בדף הפרטיות שלך. ביטול הסכמה הוא הדבר היחיד שהסקריפט שומר במכשיר המבקר, ורק כשהוא מבקש זאת. מבקרים עם Do Not Track או Global Privacy Control לעולם לא נספרים."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1843,11 +1974,6 @@ msgstr "רנדר את הרכיב פעם אחת, בפריסת השורש. הוא 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "דיווח"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr "דוחות"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2067,12 +2193,17 @@ msgstr "התחלה מחדש"
 msgid "Started a conversation"
 msgstr "התחילו שיחה"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "שלב"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "שלב {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "שלבים"
 
@@ -2128,6 +2259,10 @@ msgstr "הקבצים נעלמו עבור כולם."
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "האירוע הראשון הגיע ב-{at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "היעדים של משפך שנמחק נשארים; רק הדוח הזה נעלם."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "לא ניתן היה לטעון את הדוח"
 msgid "The server’s own database"
 msgstr "מסד הנתונים של השרת עצמו"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "היעדים שלהם נשארים."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "חלקם של מבקרי כל מכשיר בשלב הראשון שהגיעו לכל שלב."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "מקור UTM"
 msgid "UTM term"
 msgstr "מונח UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "מבקרים ב-30 הדקות האחרונות"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "מבקרים היום"
 
@@ -2462,7 +2597,6 @@ msgstr "מבקרים שהשיגו את היעד, ליום, מסוכמים על �
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "מבקרים עם Do Not Track או Global Privacy Control לא שולחים דבר, ולכן הם לא נספרים גם כאן. שום דבר על אירוע שנזרק לא נשמר מלבד המספר שלו."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "ביקורים"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "שבוע {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "שבועי"
 
@@ -2538,6 +2673,10 @@ msgstr "מה שאירועי היעד נשאו, לכל מטבע. מטבעות ל�
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "מה לייצא"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "בעת המחיקה"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

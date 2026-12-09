@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: การเผยแพร่ตามกำหนดล้มเหลว"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "สมาชิกที่เผยแพร่ได้เป็นผู้เปลี่ยน"
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "สมาชิกที่เผยแพร่ได้เปลี่ยนป้ายกำกับของโพสต์ที่เผยแพร่แล้ว"
@@ -14,6 +23,10 @@ msgstr "สมาชิกที่เผยแพร่ได้เปลี่
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "หน้าสาธารณะ ฟีด และวิดเจ็ตบอกลูกค้าว่ามีอะไรใหม่ ยังไม่มีอะไรเป็นสาธารณะ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "ที่อยู่"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "ทุกภาษา"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "ผู้รับสาร"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "เปลี่ยน"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "เปลี่ยนเวลา"
 
@@ -64,7 +82,7 @@ msgstr "สร้างฉบับร่างบรอดคาสต์"
 msgid "Create post"
 msgstr "สร้างโพสต์"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "วันที่"
 
@@ -108,6 +126,7 @@ msgstr "ลบแล้ว"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "ลบโพสต์และคำแปล ที่อยู่สาธารณะ ฟีด และส่วนวิดเจ็ตจะใช้งานไม่ได้"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "ฉบับร่าง"
@@ -120,16 +139,29 @@ msgstr "ส่งฉบับร่างแล้ว เจ้าของห�
 msgid "Drafts"
 msgstr "ฉบับร่าง"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "อีเมล"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "อีเมล: ผู้รับบรอดคาสต์ที่สร้างจากโพสต์"
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "คำแปลทั้งหมดจะถูกลบ บรอดคาสต์ที่สร้างจากรายการนี้ยังอยู่"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "ทุกคน"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "แก้ไขแล้ว"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "จะเผยแพร่เองเมื่อ {at}"
 
@@ -145,6 +177,11 @@ msgstr "จะหายไปจากหน้าสาธารณะ ฟี�
 msgid "It had no text in the main language."
 msgstr "ไม่มีข้อความในภาษาหลัก"
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "ยังเป็นฉบับร่างและยังไม่มีใครเห็น"
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "ฉบับร่างจะถูกลบ ภาษาอื่นยังอยู่"
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "ป้ายกำกับ"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "ป้ายกำกับ"
 msgid "Language"
 msgstr "ภาษา"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "ภาษา"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "{days} วันที่ผ่านมา"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "รายชื่อ"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "รูปลักษณ์"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "ส่งให้ผู้สมัครรับทางอีเมล"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "ส่งให้ผู้สมัครรับแล้ว"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "สร้างบรอดคาสต์ฉบับร่างและเปิดขึ้นมา จะไม่ส่งอะไรจนกว่าคุณจะตรวจทาน"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "สร้างบรอดคาสต์ฉบับร่างจากโพสต์ ไม่มีการส่งก่อนที่คุณจะตรวจสอบ"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "ยังไม่ได้แจ้งใคร"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "หนึ่งถึงสามป้ายกำกับ"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "เปิดหน้า"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "การดูหน้า"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "รูปภาพ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "โพสต์"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "ลบโพสต์แล้ว"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "โพสต์ที่เผยแพร่"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "ตัวอย่างโพสต์"
 msgid "Product"
 msgstr "ผลิตภัณฑ์"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "หน้าสาธารณะ"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "หน้าสาธารณะ"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "เผยแพร่"
 
@@ -236,34 +300,41 @@ msgstr "เผยแพร่"
 msgid "Publish changes"
 msgstr "เผยแพร่การเปลี่ยนแปลง"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "เผยแพร่ทันที"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "การเผยแพร่ตามเวลาที่ตั้งไว้ไม่สำเร็จ"
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "การเผยแพร่ตามกำหนดล้มเหลว"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "ผู้อ่านเห็นที่ {where} และในรูปแบบใหม่ในแชทบนเว็บและแอป"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "นำออก"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "ตรวจสอบ"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "ตั้งเวลา"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "ตั้งเวลาใหม่"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "ตั้งเวลาไม่สำเร็จ"
@@ -278,6 +349,15 @@ msgstr "ตั้งเวลาโพสต์นี้"
 msgid "Scheduled"
 msgstr "ตั้งเวลาแล้ว"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "ตั้งเวลาโดย {0}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "ตั้งเวลาไว้: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "ค้นหาโพสต์"
@@ -285,6 +365,14 @@ msgstr "ค้นหาโพสต์"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "ดูบนหน้า"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "เลือก {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "เลือกทั้งหมดที่แสดง"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "ส่งผ่าน"
 msgid "Settings"
 msgstr "การตั้งค่า"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "แสดงเป็นของใหม่"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "แสดงในแชทบนเว็บและแอป"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "เริ่มด้วยชื่อเรื่อง แล้วเขียนข้อความต่อ"
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "สถานะ"
 
@@ -313,6 +410,10 @@ msgstr "ผู้สมัครรับ: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "ผู้สมัครรับ"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "ผู้สมัครรับที่ได้รับอีเมลจาก {mails} โพสต์"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "สมาชิกที่ตั้งเวลารายการน
 msgid "This changelog no longer exists."
 msgstr "ไม่มีบันทึกการเปลี่ยนแปลงนี้อีกต่อไป"
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "โพสต์นี้ตั้งเวลาไว้ สมาชิกที่เผยแพร่ได้จะดำเนินการ"
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "โพสต์นี้ถูกตั้งเวลาไว้"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "ลบคำแปลแล้ว"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "ยกเลิกการเผยแพร่"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "ยังไม่เผยแพร่"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "ยกเลิกการตั้งเวลา"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "ไม่มีชื่อ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "การตั้งค่าอัปเดต"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "ดูบนหน้า"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "ดูหน้าสาธารณะ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "แชทบนเว็บและแอป"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

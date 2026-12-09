@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: it\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: la pubblicazione pianificata non è riuscita"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "La modifica un membro autorizzato a pubblicare."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Un membro che può pubblicare cambia le etichette di un post pubblicato."
@@ -14,6 +23,10 @@ msgstr "Un membro che può pubblicare cambia le etichette di un post pubblicato.
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Una pagina pubblica, un feed e il widget dicono ai clienti cosa c'è di nuovo. Per ora nulla è pubblico."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Indirizzo"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Tutte le lingue"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Pubblico"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Cambia"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Cambia l’orario"
 
@@ -64,7 +82,7 @@ msgstr "Crea bozza di invio"
 msgid "Create post"
 msgstr "Crea post"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Data"
 
@@ -108,6 +126,7 @@ msgstr "Eliminato"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Elimina i suoi post e le traduzioni. L'indirizzo pubblico, il feed e la parte del widget si fermano."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Bozza"
@@ -120,16 +139,29 @@ msgstr "Bozza inviata. Un proprietario o un amministratore può pubblicarla."
 msgid "Drafts"
 msgstr "Bozze"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: destinatari degli invii creati a partire dal post."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Tutte le traduzioni vengono eliminate. Gli invii creati da essa restano."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "tutti"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Risolto"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Diventa pubblico da solo il {at}."
 
@@ -145,6 +177,11 @@ msgstr "Sparisce dalla pagina pubblica, dal feed e dal widget. Le bozze restano.
 msgid "It had no text in the main language."
 msgstr "Non aveva testo nella lingua principale."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "È ancora una bozza e nessuno l’ha vista."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "La sua bozza viene eliminata. Le altre lingue restano."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Etichetta"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Etichette"
 msgid "Language"
 msgstr "Lingua"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Lingue"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Ultimi {days} giorni"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Liste"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Aspetto"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Invia agli iscritti via e-mail"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Inviato agli iscritti"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Crea una bozza di invio e la apre. Nulla viene inviato finché non la rivedi."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Crea una bozza di invio a partire dal post; non viene inviato nulla prima che tu l’abbia rivista."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Ancora nulla comunicato"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Da una a tre etichette."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Apri la pagina"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "visualizzazioni di pagina"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Immagine"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Post"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Post eliminato"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "post pubblicati"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Anteprima del post"
 msgid "Product"
 msgstr "Prodotto"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Pagina pubblica"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Pagine pubbliche"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Pubblica"
 
@@ -236,34 +300,41 @@ msgstr "Pubblica"
 msgid "Publish changes"
 msgstr "Pubblica le modifiche"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Pubblica ora"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Pubblicata"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "La pubblicazione pianificata non è riuscita."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "La pubblicazione pianificata non è riuscita"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "I lettori lo vedono su {where} e come novità nella chat web e nelle app."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Rimuovi"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Controlla"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Pianifica"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Programma di nuovo"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Programmazione non riuscita"
@@ -278,6 +349,15 @@ msgstr "Programma questo post"
 msgid "Scheduled"
 msgstr "Pianificato"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Pianificato da {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Pianificato: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Cerca post"
@@ -285,6 +365,14 @@ msgstr "Cerca post"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Vedilo sulla pagina"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Seleziona {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Seleziona tutti quelli mostrati"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Invia tramite"
 msgid "Settings"
 msgstr "Impostazioni"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "mostrato come nuovo"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Mostrato nella chat web e nelle app"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Inizia con un titolo. Il testo lo scrivi dopo."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Stato"
 
@@ -313,6 +410,10 @@ msgstr "Iscritti: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Iscritti"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "iscritti raggiunti via e-mail, da {mails} post"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Il membro che l’ha pianificata potrebbe non poter più pubblicare."
 msgid "This changelog no longer exists."
 msgstr "Questo changelog non esiste più."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Questo post è programmato. Lo pubblica un membro che può pubblicare."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Questo post è pianificato."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Traduzione eliminata"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Ritira"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Non pubblicata"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Annulla pianificazione"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Senza titolo"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Impostazioni degli aggiornamenti"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Vedi sulla pagina"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Vedi la pagina pubblica"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Chat web e app"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

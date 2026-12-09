@@ -47,6 +47,10 @@ msgstr "एका डिझाइनमध्ये जास्तीत जा
 msgid "A design can hold one message block."
 msgstr "एका डिझाइनमध्ये एकच संदेश ब्लॉक असू शकतो."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "डिझाइन म्हणजे ब्रॉडकास्ट, ट्रिगर केलेले ईमेल आणि संभाषणांमधील उत्तरे कशी दिसतात ते. शेड्यूल केलेला ब्रॉडकास्ट शेड्यूल करतानाच्या आवृत्तीसह जातो; नंतर डिझाइन बदलल्याने तो बदलत नाही."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "फॉलबॅकशिवाय फील्ड “नमस्कार ,” सारखी रिकामी जागा सोडू शकते."
@@ -94,6 +98,10 @@ msgstr "ज्या ब्लॉकमध्ये आता मजकूर �
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "संपादनादरम्यान जास्तीत जास्त दर दहा मिनिटांनी, हाताने सेव्ह केल्यावर, एखादे पुनर्संचयित केल्यावर आणि दुसऱ्या कोणाचे सेव्ह संघर्षात जिंकल्यावर एक आवृत्ती ठेवली जाते. सर्वात नवीन 50 राहतात."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "रद्द केले. {name} जिथे होते तिथे
 msgid "Centre"
 msgstr "मध्यभागी"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "इतरत्र बदलले"
@@ -296,6 +308,10 @@ msgstr "कोड"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "रंग"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "इमेज"
 msgid "Images can be at most 10 MB."
 msgstr "इमेज जास्तीत जास्त 10 MB च्या असू शकतात."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "संभाषणांमध्ये"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "वापरात"
@@ -708,6 +728,7 @@ msgstr "भाषा सेटिंग्ज"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "भाषा"
@@ -945,9 +966,17 @@ msgstr "प्रत्येक भाषेसाठी एक आवृत्
 msgid "One under the other on narrow screens."
 msgstr "अरुंद स्क्रीनवर एकाखाली एक."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "मूळ ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "डिझाइन मालक आणि प्रशासक बनवतात. संग्रहित डिझाइन यादीतून जातात आणि त्यांच्या आवृत्त्या राहतात; ती वापरणारे मसुदे तरीही पाठवले जातात."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "फोन"
 msgid "Pick a colour"
 msgstr "रंग निवडा"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "येथे पाहण्यासाठी आणि त्यातून डिझाइन बनवण्यासाठी टेम्पलेट निवडा."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "टेम्पलेट निवडा; ते डिझाइन म्हणून कॉपी होते आणि त्यातील सर्व काही तुम्ही बदलू शकता."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "तुमच्या लायब्ररीतून इमेज निवडा."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language} आणि त्याचा मजकूर काढाय�
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "लिंक काढा"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "दाखवलेले सर्व डिझाइन निवडा
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "कर्सरखालील डिझाइन निवडा"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "निवडलेले टेम्पलेट"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "सुरू करा"
 msgid "Start from an empty mail with simple colours."
 msgstr "साध्या रंगांच्या रिकाम्या मेलपासून सुरू करा."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "रिकाम्या पृष्ठापासून सुरू करा"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "आडवी रेघ"
@@ -1259,6 +1312,10 @@ msgstr "सिस्टम"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "आधी या डिझाइनमधून ते काढा, किंवा त्यांना आर्काइव्ह करा:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "टेम्पलेट गॅलरी"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "अपलोड होत आहे…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}” वापरा"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” टेम्पलेट वापरा"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

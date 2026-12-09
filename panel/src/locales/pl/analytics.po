@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(nie ustawiono)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# ukończenie} few {# ukończenia} many {# ukończeń} other {# ukończenia}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {Cel „{goal}” miał # konwersję, wobec średnio
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} w tym przedziale, żadnej w porównywanych dniach."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, odwiedzających: {visitors}"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "Wszystkie lejki"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Wszystkie cele"
 
@@ -342,6 +367,16 @@ msgstr "Odbiorcy"
 msgid "Available until {expires}"
 msgstr "Dostępne do {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Średnia"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "przed {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Boty"
@@ -375,9 +410,17 @@ msgstr "Przeglądarka"
 msgid "Browser version"
 msgstr "Wersja przeglądarki"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Według urządzenia"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Wywołaj to raz w przeglądarce. Podczas renderowania po stronie serwera nic nie robi."
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Wrócili, pierwsze cztery"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "Porównaj z dniami"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Porównywane dni"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "W porównaniu z poprzednim okresem"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "Zdarzenia własne i wbudowane."
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "Własny przedział…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Dziennie"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "Odrzucone"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Każdy wiersz to odwiedzający, którzy przyszli wtedy po raz pierwszy; każda komórka to ich odsetek, który wrócił później."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Zdarzenie {event} z {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "Opinie"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "Mniej niż 100 wyświetleń"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Liczby"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "Spadek celu"
 msgid "Goals"
 msgstr "Cele"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Cele w ostatnich 30 minutach"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Grupuj według"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "Usunięto adres"
@@ -1040,6 +1108,10 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host lub aplikacja"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Co godzinę"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Jak zainstalować"
@@ -1051,6 +1123,14 @@ msgstr "Jak wysyłać zdarzenia"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "Zapisałem(-am) to"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "W czwartym miesiącu to <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "W czwartym tygodniu to <0>{b}</0>."
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "Ostatnie 28 dni"
 msgid "Last 30 days"
 msgstr "Ostatnie 30 dni"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "ostatnie 30 minut, odświeżane co 15 sekund"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Ostatnie 6 miesięcy"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Ostatnie 90 dni"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Ostatnie zdarzenie"
@@ -1187,6 +1272,10 @@ msgstr "Połącz skrzynkę"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Łącz zalogowanych użytkowników z ich kontaktem"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Na żywo"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "Nowe odwołanie"
 msgid "New share link"
 msgstr "Nowy link do udostępniania"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Nowsza połowa kohort"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Bez porównania"
@@ -1391,6 +1484,10 @@ msgstr "Niedostępne dla tego przedziału."
 msgid "Not helpful"
 msgstr "Niepomocne"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Nie pokazano osobno: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Notatka"
@@ -1414,6 +1511,18 @@ msgstr "Nic nie policzono w tym przedziale."
 msgid "Notify me"
 msgstr "Powiadom mnie"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Z odwiedzających po raz pierwszy <0>{a}</0> wraca po dniu."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Z odwiedzających po raz pierwszy <0>{a}</0> wraca po miesiącu."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Z odwiedzających po raz pierwszy <0>{a}</0> wraca po tygodniu."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "odwiedzających, którzy dotarli do pierwszego kroku, dotarło też do ostatniego, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "Wył."
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Oferowane tylko odwiedzającym, którzy wyrażą zgodę w Twoim narzędziu zgód. Wszyscy pozostali są liczeni dokładnie tak jak wcześniej, po jednym dniu i bez niczego zapisanego na urządzeniu."
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Starsza połowa kohort"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "Starsze niż 72 godziny. Aplikacje przechowują zdarzenia bez połączenia najwyżej tak długo."
@@ -1437,6 +1550,10 @@ msgstr "W drodze do {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "1. dnia każdego miesiąca o 08:00 w {zone}, o poprzednim miesiącu."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Czwartego dnia to <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "Otwórz stronę swojej witryny z wstawionym fragmentem kodu. Przeglądar
 msgid "Open consent features"
 msgstr "Otwórz funkcje zgody"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Otwarte czaty na żywo"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "Otwórz raport"
@@ -1514,6 +1635,7 @@ msgstr "Wyszukiwanie organiczne"
 msgid "OS version"
 msgstr "Wersja systemu"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Inne"
@@ -1550,6 +1672,10 @@ msgstr "Własna domena"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Właściciele i administratorzy tworzą lejki z celów. Pojawiają się tutaj z odpadaniem na każdym kroku."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Cele tworzą właściciele i administratorzy. Wskaźnik to konwersje na 100 odwiedzających."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "Platforma"
 msgid "Platforms"
 msgstr "Platformy"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "poprzedni okres {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "Produkt"
@@ -1752,6 +1882,7 @@ msgstr "Umieść skrypt w head każdej strony. Liczy wyświetlenia stron, także
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Umieść te linki na swojej stronie prywatności. Rezygnacja to jedyne, co skrypt zapisuje na urządzeniu odwiedzającego, i tylko na jego prośbę. Odwiedzający z Do Not Track lub Global Privacy Control nigdy nie są liczeni."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1843,11 +1974,6 @@ msgstr "Wyrenderuj komponent raz, w głównym układzie. Niczego nie renderuje; 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Raport"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr "Raporty"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2067,12 +2193,17 @@ msgstr "Zacznij od nowa"
 msgid "Started a conversation"
 msgstr "Rozpoczęło rozmowę"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Krok"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Krok {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Kroki"
 
@@ -2128,6 +2259,10 @@ msgstr "Pliki znikną dla wszystkich."
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Pierwsze zdarzenie dotarło {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Cele usuniętego lejka zostają; znika tylko ten raport."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Nie udało się wczytać raportu"
 msgid "The server’s own database"
 msgstr "Własna baza danych serwera"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Ich cele zostają."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Odsetek odwiedzających z każdego urządzenia na pierwszym kroku, którzy dotarli do każdego kroku."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "Źródło UTM"
 msgid "UTM term"
 msgstr "Termin UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Odwiedzający w ostatnich 30 minutach"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Odwiedzający dzisiaj"
 
@@ -2462,7 +2597,6 @@ msgstr "Odwiedzający, którzy osiągnęli cel, dziennie, zsumowani po dniach pr
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Odwiedzający z Do Not Track lub Global Privacy Control nie wysyłają niczego, więc tutaj też nie są liczeni. O odrzuconym zdarzeniu nie przechowuje się niczego poza ich liczbą."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Wizyty"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "Tydzień {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Tygodniowo"
 
@@ -2538,6 +2673,10 @@ msgstr "To, co niosły zdarzenia celu, według waluty. Waluty nigdy nie są prze
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Co wyeksportować"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Po usunięciu"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {תגובה #} other {# תגובות}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {משוב מקושר #} other {# משובים מקושרים}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {הצבעה #} other {# הצבעות}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} מקושרים"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {רעיון #} other {# רעיונות}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} משובים מקושרים"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {ועוד הצבעה #} other {ועוד # הצבעות}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "{pending} פוסטים ממתינים לאישור"
 msgid "{votes} votes"
 msgstr "{votes} הצבעות"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> הציע אותו ב-{date}"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "הוספת ערוץ צ׳אט אינטרנט"
@@ -27,6 +59,10 @@ msgstr "הוספת ערוץ צ׳אט אינטרנט"
 msgid "Add idea"
 msgstr "הוספת רעיון"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "כל המשוב"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "כל השלבים"
@@ -34,6 +70,10 @@ msgstr "כל השלבים"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "אישור"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "לוח"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "הלוח נמחק"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "ערוץ צ׳אט"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "סגירה"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "מוחק את הלוח עם הרעיונות, ההצבעות, התגוב
 msgid "Description"
 msgstr "תיאור"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "גררו כרטיס לשלב אחר; ההתקדמות של משוב מקושר זזה איתו."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "משוב על המוצר הזה שעדיין לא שייך לאף רעיון."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "משוב שלא מקושר לרעיון"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "חדשות טובות: “{title}” שוחרר. תודה שביקשתם אותו."
@@ -85,6 +141,10 @@ msgstr "הסתרה"
 msgid "Idea added"
 msgstr "הרעיון נוסף"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "רעיונות שיצאו"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "רעיונות, הצבעות ושלבים, עם המשוב שמאחורי כל רעיון. עדיין שום דבר לא פומבי."
@@ -93,9 +153,22 @@ msgstr "רעיונות, הצבעות ושלבים, עם המשוב שמאחור�
 msgid "Issues"
 msgstr "משימות"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "הוא מוסתר ואינו מקבל שינויים. המשיכו ב-<0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "{days} הימים האחרונים"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "קישור משימה"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "קישור לרעיון"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "המשוב המקושר הוגדר ל{progress}: {set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "משוב מקושר שמקבל את ההתקדמות {progress}: {gets} מתוך {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "מקושר אל {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown נתמך."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "מיזוג"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "למזג את “{from}” אל “{0}”?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "מיזוג לרעיון אחר"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "מוזג"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "הכי מבוקשים"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "הרעיון הועבר אל {stage}"
 msgid "New idea"
 msgstr "רעיון חדש"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "רעיונות חדשים"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "רעיונות חדשים, {0} ממתינים לאישור"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "אין רעיון תואם."
 
@@ -160,18 +270,54 @@ msgstr "אין רעיון תואם."
 msgid "No ideas yet"
 msgstr "עדיין אין רעיונות"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "אין משוב מקושר"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "עדיין אף אחד לא הצביע."
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "כבוי"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "ברגע שתאשרו קורא, ההצעות הבאות שלו יופיעו מיד"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "פתיחה"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "פתיחת הלוח"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "אופציונלי. מפורסם כתשובה הציבורית שלכם על הרעיון. Markdown עובד."
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "צפיות בעמוד"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "בחרו רעיון מהלוח הזה"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "בחרו את הרעיון שנשאר. הצבעות, משוב מקושר ותגובות עוברים אליו."
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "מוצר"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "כתובת ציבורית"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "הגדרות מפת הדרכים"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "חיפוש רעיונות"
 
@@ -204,11 +352,20 @@ msgstr "חיפוש רעיונות"
 msgid "Settings"
 msgstr "הגדרות"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "רעיונות שיצאו לא מקבלים הצבעות חדשות."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "הצגת עוד"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "הציגו מה אתם מתכננים, תנו ללקוחות להצביע, ועדכנו אותם כשזה יוצא."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "שלב"
@@ -217,17 +374,25 @@ msgstr "שלב"
 msgid "Stage history"
 msgstr "היסטוריית שלבים"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "הוצע על ידי קוראים"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "הצעות מקוראים"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "הצעות שממתינות לאישור"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "עדכנו את מי שעוקב אחריו"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "הרעיון מוסתר ונעול, והקוראים שלו רואים הערה שמפנה לאחר. לא ניתן לבטל פעולה זו."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "הרעיון שאליו מוזג"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "הלוח הציבורי משבץ את צ׳אט האתר של המוצר,
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "הלוח הציבורי מטמיע את הצ׳אט הזה, ורעיונות שהצוות שלכם מתחיל נשמרים בו."
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "הרעיון הזה מוזג"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "כותרת"
@@ -249,9 +418,25 @@ msgstr "כותרת"
 msgid "Unlink {key}"
 msgstr "ביטול הקישור של {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "איש קשר ללא שם"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "הצגה בלוח"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "הצגה בלוח הציבורי"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "מצביעים"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "הצבעות"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "הצבעות"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "הצבעות ותשובות עובדות בשני המקרים. כותבים שסומנו כספאם תמיד ממתינים."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "מי הצביע"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

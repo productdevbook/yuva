@@ -47,6 +47,10 @@ msgstr "ఒక డిజైన్‌లో గరిష్టంగా 200 బ�
 msgid "A design can hold one message block."
 msgstr "ఒక డిజైన్‌లో ఒక సందేశ బ్లాక్ ఉండవచ్చు."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "డిజైన్ అంటే బ్రాడ్‌కాస్ట్‌లు, ట్రిగ్గర్డ్ ఇ-మెయిల్‌లు మరియు సంభాషణలలోని జవాబులు ఎలా కనిపిస్తాయో. షెడ్యూల్ చేసిన బ్రాడ్‌కాస్ట్ షెడ్యూల్ చేసిన వెర్షన్‌తోనే వెళ్తుంది; డిజైన్‌ను తర్వాత మార్చినా అది మారదు."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ఫాల్‌బ్యాక్ లేని ఫీల్డ్ “నమస్కారం ,” లాంటి ఖాళీని వదలవచ్చు."
@@ -94,6 +98,10 @@ msgstr "ఇక పాఠం లేని ఒక బ్లాక్‌కు అ�
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "మీరు సవరించేటప్పుడు గరిష్టంగా ప్రతి పది నిమిషాలకు, చేతితో సేవ్ చేసినప్పుడు, ఒకదాన్ని పునరుద్ధరించినప్పుడు మరియు మరొకరి సేవ్ ఘర్షణలో గెలిచినప్పుడు వెర్షన్ ఉంచబడుతుంది. తాజా 50 ఉంటాయి."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "రద్దు చేయబడింది. {name} ఉన్న చో�
 msgid "Centre"
 msgstr "మధ్య"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "వేరే చోట మారింది"
@@ -296,6 +308,10 @@ msgstr "కోడ్"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "రంగు"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "చిత్రాలు"
 msgid "Images can be at most 10 MB."
 msgstr "చిత్రాలు గరిష్టంగా 10 MB ఉండవచ్చు."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "సంభాషణలలో"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "వాడుకలో ఉంది"
@@ -708,6 +728,7 @@ msgstr "భాషా సెట్టింగ్‌లు"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "భాషలు"
@@ -945,9 +966,17 @@ msgstr "ప్రతి భాషకు ఒక వెర్షన్‌తో �
 msgid "One under the other on narrow screens."
 msgstr "ఇరుకైన స్క్రీన్‌లపై ఒకదాని కింద ఒకటి."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "మూలం ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "యజమానులు మరియు అడ్మిన్‌లు డిజైన్‌లను తయారు చేస్తారు. ఆర్కైవ్ చేసిన డిజైన్‌లు జాబితా నుండి వెళ్లి తమ వెర్షన్‌లను ఉంచుకుంటాయి; వాటిని ఉపయోగించే డ్రాఫ్ట్‌లు ఇంకా పంపబడతాయి."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "ఫోన్‌లు"
 msgid "Pick a colour"
 msgstr "రంగును ఎంచుకోండి"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "ఇక్కడ చూడటానికి మరియు దాని నుండి డిజైన్ చేయడానికి టెంప్లేట్‌ను ఎంచుకోండి."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "టెంప్లేట్‌ను ఎంచుకోండి; అది డిజైన్‌గా కాపీ అవుతుంది మరియు మీరు దానిలో ప్రతిదీ మార్చవచ్చు."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "మీ లైబ్రరీ నుండి చిత్రాన్ని ఎంచుకోండి."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language}ను, దాని పాఠాలను తీసివే�
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "లింక్‌ను తొలగించండి"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "చూపిన అన్ని డిజైన్‌లను ఎంచ
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "కర్సర్ కింద ఉన్న డిజైన్‌ను ఎంచుకోండి"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "ఎంచుకున్న టెంప్లేట్"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "ప్రారంభించండి"
 msgid "Start from an empty mail with simple colours."
 msgstr "సాధారణ రంగులతో ఖాళీ మెయిల్‌తో ప్రారంభించండి."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "ఖాళీ పేజీ నుండి ప్రారంభించండి"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "కొట్టివేత"
@@ -1259,6 +1312,10 @@ msgstr "సిస్టమ్"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "ముందుగా దీన్ని ఈ డిజైన్‌ల నుండి తీసివేయండి, లేదా వాటిని ఆర్కైవ్ చేయండి:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "టెంప్లేట్ గ్యాలరీ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "అప్‌లోడ్ అవుతోంది…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}” ను ఉపయోగించండి"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” టెంప్లేట్‌ను ఉపయోగించండి"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

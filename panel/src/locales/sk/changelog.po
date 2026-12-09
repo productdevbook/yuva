@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: plánované zverejnenie zlyhalo"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Zmení ho člen, ktorý smie zverejňovať."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Člen s oprávnením publikovať mení štítky publikovaného príspevku."
@@ -14,6 +23,10 @@ msgstr "Člen s oprávnením publikovať mení štítky publikovaného príspevk
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Verejná stránka, kanál a widget informujú zákazníkov o novinkách. Zatiaľ nie je nič verejné."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Adresa"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Všetky jazyky"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Publikum"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Zmeniť"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Zmeniť čas"
 
@@ -64,7 +82,7 @@ msgstr "Vytvoriť koncept hromadnej správy"
 msgid "Create post"
 msgstr "Vytvoriť príspevok"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dátum"
 
@@ -108,6 +126,7 @@ msgstr "Vymazané"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Vymaže príspevky a preklady. Verejná adresa, kanál a časť widgetu prestanú fungovať."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Koncept"
@@ -120,16 +139,29 @@ msgstr "Koncept bol odoslaný. Zverejniť ho môže vlastník alebo správca."
 msgid "Drafts"
 msgstr "Koncepty"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: príjemcovia hromadných správ vytvorených z príspevku."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Všetky preklady sa zmažú. Hromadné správy vytvorené z neho zostanú."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "všetci"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Opravené"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Sám sa zverejní {at}."
 
@@ -145,6 +177,11 @@ msgstr "Zmizne z verejnej stránky, kanála aj widgetu. Koncepty zostanú."
 msgid "It had no text in the main language."
 msgstr "Nemal text v hlavnom jazyku."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Je to stále koncept a nikto ho nevidel."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Jeho koncept sa zmaže. Ostatné jazyky zostanú."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Štítok"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Štítky"
 msgid "Language"
 msgstr "Jazyk"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Jazyky"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Posledných {days} dní"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Zoznamy"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Vzhľad"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Poslať odberateľom e-mailom"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Odoslané odberateľom"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Vytvorí koncept hromadnej správy a otvorí ho. Nič sa neodošle, kým ho nekontrolujete."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Vytvorí koncept hromadnej správy z príspevku; nič sa neodošle, kým ho neskontrolujete."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Zatiaľ nič oznámené"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Jeden až tri štítky."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Otvoriť stránku"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "zobrazenia stránok"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Obrázok"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Príspevok"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Príspevok bol vymazaný"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "zverejnených príspevkov"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Náhľad príspevku"
 msgid "Product"
 msgstr "Produkt"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Verejná stránka"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Verejné stránky"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Zverejniť"
 
@@ -236,34 +300,41 @@ msgstr "Zverejniť"
 msgid "Publish changes"
 msgstr "Publikovať zmeny"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Zverejniť teraz"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Zverejnená"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Naplánované zverejnenie zlyhalo."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Plánované zverejnenie zlyhalo"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Čitatelia to uvidia na {where} a ako novinku v chate na webe a v aplikáciách."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Odstrániť"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Skontrolovať"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Naplánovať"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Naplánovať znova"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Naplánovanie zlyhalo"
@@ -278,6 +349,15 @@ msgstr "Naplánovať tento príspevok"
 msgid "Scheduled"
 msgstr "Naplánované"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Naplánoval(a) {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Naplánované: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Hľadať príspevky"
@@ -285,6 +365,14 @@ msgstr "Hľadať príspevky"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Zobraziť na stránke"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Vybrať {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Vybrať všetky zobrazené"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Odoslať cez"
 msgid "Settings"
 msgstr "Nastavenia"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "zobrazené ako novinka"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Zobrazuje sa v chate na webe a v aplikáciách"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Začnite názvom. Text napíšete potom."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Stav"
 
@@ -313,6 +410,10 @@ msgstr "Odberatelia: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Odberatelia"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "odberatelia oslovení e-mailom z {mails} príspevkov"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Člen, ktorý ho naplánoval, už možno nesmie zverejňovať."
 msgid "This changelog no longer exists."
 msgstr "Tento zoznam zmien už neexistuje."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Tento príspevok je naplánovaný. Publikuje ho člen s oprávnením publikovať."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Tento príspevok je naplánovaný."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Preklad bol odstránený"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Stiahnuť"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Nezverejnená"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Zrušiť naplánovanie"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Bez názvu"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Nastavenia aktualizácií"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Zobraziť na stránke"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Zobraziť verejnú stránku"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Chat na webe a aplikácie"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

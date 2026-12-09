@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# σχόλιο} other {# σχόλια}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# συνδεδεμένο σχόλιο} other {# συνδεδεμένα σχόλια}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# ψήφος} other {# ψήφοι}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} συνδεδεμένα"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# ιδέα} other {# ιδέες}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} συνδεδεμένα σχόλια"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {και # ακόμη ψήφος} other {και # ακόμη ψήφοι}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "{pending} αναρτήσεις αναμένουν έγκριση"
 msgid "{votes} votes"
 msgstr "Ψήφοι: {votes}"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "Ο/Η <0>{name}</0> το πρότεινε στις {date}"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "Προσθήκη καναλιού web chat"
@@ -27,6 +59,10 @@ msgstr "Προσθήκη καναλιού web chat"
 msgid "Add idea"
 msgstr "Προσθήκη ιδέας"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Όλα τα σχόλια"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "Όλα τα στάδια"
@@ -34,6 +70,10 @@ msgstr "Όλα τα στάδια"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Έγκριση"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Πίνακας"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "Ο πίνακας διαγράφηκε"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "Κανάλι συνομιλίας"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Κλείσιμο"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "Διαγράφει τον πίνακα μαζί με τις ιδέες, 
 msgid "Description"
 msgstr "Περιγραφή"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Σύρετε μια κάρτα σε άλλο στάδιο· η πρόοδος των συνδεδεμένων σχολίων μετακινείται μαζί της."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Σχόλια για αυτό το προϊόν που δεν ανήκουν ακόμη σε καμία ιδέα."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Σχόλια που δεν συνδέονται με ιδέα"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Καλά νέα: το «{title}» παραδόθηκε. Ευχαριστούμε που το ζητήσατε."
@@ -85,6 +141,10 @@ msgstr "Απόκρυψη"
 msgid "Idea added"
 msgstr "Η ιδέα προστέθηκε"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "ιδέες που παραδόθηκαν"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "Ιδέες, ψήφοι και στάδια, με τα σχόλια πίσω από κάθε ιδέα. Τίποτα δεν είναι δημόσιο ακόμη."
@@ -93,9 +153,22 @@ msgstr "Ιδέες, ψήφοι και στάδια, με τα σχόλια πί�
 msgid "Issues"
 msgstr "Issues"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "Είναι κρυμμένο και δεν δέχεται αλλαγές. Συνεχίστε στο <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "Τελευταίες {days} ημέρες"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "Σύνδεση issue"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Σύνδεση με ιδέα"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Τα συνδεδεμένα σχόλια ορίστηκαν σε {progre
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Συνδεδεμένα σχόλια που παίρνουν την πρόοδο {progress}: {gets} από {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Συνδέθηκε με το {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Υποστηρίζεται Markdown."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Συγχώνευση"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Συγχώνευση του «{from}» στο «{0}»;"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Συγχώνευση σε άλλη ιδέα"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Συγχωνεύθηκε"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "Τα πιο ζητούμενα"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "Η ιδέα μετακινήθηκε σε {stage}"
 msgid "New idea"
 msgstr "Νέα ιδέα"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "νέες ιδέες"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "νέες ιδέες, {0} περιμένουν έγκριση"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Καμία ιδέα δεν ταιριάζει."
 
@@ -160,18 +270,54 @@ msgstr "Καμία ιδέα δεν ταιριάζει."
 msgid "No ideas yet"
 msgstr "Καμία ιδέα ακόμη"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Κανένα συνδεδεμένο σχόλιο"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Κανείς δεν έχει ψηφίσει ακόμη."
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Ανενεργό"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Αφού εγκρίνετε έναν αναγνώστη, οι επόμενες προτάσεις του εμφανίζονται αμέσως"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Ανοιχτό"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Άνοιγμα πίνακα"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "Προαιρετικό. Αναρτάται ως δημόσια απάντησή σας στην ιδέα. Υποστηρίζεται Markdown."
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "προβολές σελίδων"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Επιλέξτε μια ιδέα από αυτόν τον πίνακα"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Επιλέξτε την ιδέα που μένει. Οι ψήφοι, τα συνδεδεμένα σχόλια και τα σχόλια μεταφέρονται σε αυτήν."
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "Προϊόν"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Δημόσια διεύθυνση"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "Ρυθμίσεις οδικού χάρτη"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Αναζήτηση ιδεών"
 
@@ -204,11 +352,20 @@ msgstr "Αναζήτηση ιδεών"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Οι ιδέες που παραδόθηκαν δεν δέχονται νέες ψήφους."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Εμφάνιση περισσότερων"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "Δείξτε τι σχεδιάζετε, αφήστε τους πελάτες να ψηφίσουν και ενημερώστε τους όταν κυκλοφορήσει."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Στάδιο"
@@ -217,17 +374,25 @@ msgstr "Στάδιο"
 msgid "Stage history"
 msgstr "Ιστορικό σταδίων"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "Προτάθηκε από αναγνώστες"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Προτάσεις αναγνωστών"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Προτάσεις που περιμένουν έγκριση"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "Ενημερώστε όσους το ακολουθούν"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "Η ιδέα κρύβεται και κλειδώνεται και οι αναγνώστες της βλέπουν μια σημείωση που δείχνει την άλλη. Αυτό δεν μπορεί να αναιρεθεί."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "η ιδέα στην οποία συγχωνεύθηκε"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "Ο δημόσιος πίνακας ενσωματώνει τη διαδ�
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "Ο δημόσιος πίνακας ενσωματώνει αυτή τη συνομιλία και οι ιδέες που ξεκινά η ομάδα σας αρχειοθετούνται σε αυτήν."
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Αυτή η ιδέα συγχωνεύθηκε"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "Τίτλος"
@@ -249,9 +418,25 @@ msgstr "Τίτλος"
 msgid "Unlink {key}"
 msgstr "Αποσύνδεση του {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Επαφή χωρίς όνομα"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Προβολή στον πίνακα"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "Προβολή στον δημόσιο πίνακα"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Ψηφοφόροι"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "ψήφοι"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "Ψήφοι"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "Οι ψήφοι και οι απαντήσεις λειτουργούν και στις δύο περιπτώσεις. Οι συντάκτες που έχουν σημανθεί ως spam περιμένουν πάντα."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Ποιοι ψήφισαν"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

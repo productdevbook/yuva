@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {חיפוש #} other {# חיפושים}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {קוראים פתחו שיחה # אחרי המאמר הזה} other {קוראים פתחו # שיחות אחרי המאמר הזה}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} מאמרים, {1} אוספים"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} כן, {1} לא"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {מאמר #} other {# מאמרים}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {מצאו אותו מועיל, הצבעה #} other {מצאו אותו מועיל, # הצבעות}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {מאמר #} other {# מאמרים}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "חבר צוות לשעבר"
@@ -76,19 +118,30 @@ msgstr "הוספת אוסף משנה"
 msgid "Add the languages in the settings, then import again."
 msgstr "הוסיפו את השפות בהגדרות ואז ייבאו שוב."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "גם הוספת המילים שקוראים משתמשים בהן למילות החיפוש של מאמר עוזרת."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "כתובת"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "הכול"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "כל המאמרים"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "כתובת, קישור או מספר"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "מפתח API"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "תמונת https."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "מאמר"
@@ -106,6 +159,10 @@ msgstr "מאמר"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "המאמר נמחק"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "קריאות מאמר"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "ניקוי המסננים"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "סגירה"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "קוד"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "אוסף"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "אוספים"
@@ -211,6 +271,23 @@ msgstr "אוספים"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "אוספים מקבצים מאמרים כדי שמבקרים יוכלו לדפדף. מאמרים יכולים להישאר בלי אוסף."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "השוואה למפורסם"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "שיחות"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "שיחות שהתחילו"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "נספר על פני 30 הימים האחרונים."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "מוחק את האוספים, המאמרים, הגרסאות והמונ�
 msgid "Description"
 msgstr "תיאור"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "הבדלים"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "הורדה כ-CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "טיוטה"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "טיוטה מאת {author}, נשמרה {0}."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "עריכה"
 msgid "Edit collection"
 msgstr "עריכת אוסף"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "עריכת המאמר"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "ריק"
@@ -326,7 +416,6 @@ msgstr "ריק"
 msgid "Every collection"
 msgstr "כל אוסף"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "כל חיפוש מצא משהו."
@@ -340,9 +429,17 @@ msgstr "כל התרגומים, הגרסאות והמונים שלהם נמחקי
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "מצאו אותו מועיל"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "מאתר Zendesk Guide או Help Scout Docs, עם תרגומים ותמונות, כטיוטות."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "דוח מלא"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "מרכז העזרה נמחק"
 msgid "Help center settings"
 msgstr "הגדרות מרכז העזרה"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "מועיל"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "מוסתר כי נראה כמו נתונים אישיים."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "ב-Help Scout פתחו את הפרופיל שלכם ואז מפתחות API. הוא נמחק בסיום הייבוא."
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "ב-30 הימים האחרונים {share} מהקוראים שהצביעו מצאו אותו מועיל."
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "בתוך"
@@ -432,17 +538,35 @@ msgstr "שפה"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "שפות"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "{0} הימים האחרונים"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "{d} הימים האחרונים"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "30 הימים האחרונים"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "נשמר לאחרונה {0} על ידי {author}."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "שורות שהוסרו מהעותק המפורסם אדומות, שורות שהטיוטה מוסיפה ירוקות."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "כתובת URL של הלוגו"
 msgid "Mail"
 msgstr "דואר"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "ניהול אוספים"
 
@@ -515,6 +639,10 @@ msgstr "אף מאמר לא קיבל ״לא״ בתקופה הזו."
 msgid "No article matches."
 msgstr "אין מאמר תואם."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "אין מאמר או טיוטה תואמים."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "לא נקרא אף מאמר בתקופה הזו."
@@ -525,6 +653,7 @@ msgstr "אין עדיין מאמרים"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "בלי אוסף"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "נתיב אחד בכל שורה. ווידג׳ט הצ׳אט מציע שם את המאמר הזה."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "רק {0} מהקוראים מצאו אותו מועיל. קוראים כתבו לכם מיד אחרי שקראו אותו."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "פתיחת האתר"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "פרסום שינויים"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "פרסום שינויים"
 msgid "Published"
 msgstr "פורסם"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "פורסם {0}."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "סימן שאלה"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "נקרא, ללא שיחה"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "הקוראים רואים את העותק המפורסם עד שתפרסמו את השינויים."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "קוראים כתבו לכם מיד אחרי שקראו אותו."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "קריאות"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "קריאות פחות שיחות. הקריאות משוערות: אחת לכל כתובת, מאמר ושעה."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "קריאות שהפכו לשיחה"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "קריאות, מועיל ושיחות נספרים ב-{0} הימים האחרונים. שיחות הן אלה שקורא התחיל מיד אחרי קריאת המאמר."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "תקופת הדוח"
 msgid "Restore this version"
 msgstr "שחזור הגרסה הזו"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "שוחזר"
@@ -638,6 +813,7 @@ msgstr "שחזור גרסה מחליף את הטיוטה. הטקסט שפורס�
 msgid "Results opened"
 msgstr "תוצאות שנפתחו"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "שמירה"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "נשמר"
@@ -683,18 +860,30 @@ msgstr "מילות חיפוש"
 msgid "Searches"
 msgstr "חיפושים"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "חיפושים ללא תוצאה"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "צפייה בדוח המלא"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "חיפושים, {0} ללא תוצאה"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "בחירת {title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "בחירת כל המוצגים"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "נשלחו"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "נשלח בצ׳אט"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "התחיל"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "הצעה בדפים"
 msgid "Team"
 msgstr "צוות"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "הטיוטה זהה לעותק המפורסם."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "הדף מפסיק לעבוד עבור מבקרים. הטיוטה נשארת ואפשר לפרסם אותה שוב."
@@ -763,9 +957,21 @@ msgstr "הדפים יפסיקו לפעול עבור מבקרים. הטיוטות
 msgid "The read-only sign-in of this migration is reused."
 msgstr "הכניסה לקריאה בלבד של ההעברה הזו משמשת שוב."
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "המאמר הזה"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "המאמר הזה ארוך מכדי להשוות כאן."
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "מרכז העזרה הזה כבר לא קיים."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "פעמים שנשלח בצ׳אט"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "לבטל את הפרסום של התרגום הזה?"
 msgid "Unpublished"
 msgstr "לא פורסם"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "ללא כותרת"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "עודכן"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "הגרסה שוחזרה לטיוטה"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "הצגה בעמוד"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "הצגת הדף הציבורי"
 msgid "Views"
 msgstr "צפיות"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "צפיות, 7 ימים"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "מה שקוראים לא מצאו"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "מה שקוראים עשו"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "מילים שמבקרים הקלידו ולא מצאו כלום. מאמ�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "כתיבה"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "כתיבת מאמר"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

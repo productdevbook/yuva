@@ -47,6 +47,10 @@ msgstr "Bir tasarımda en fazla 200 blok olabilir."
 msgid "A design can hold one message block."
 msgstr "Bir tasarımda tek mesaj bloğu olabilir."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Tasarım; bültenlerin, tetiklemeli e-postaların ve konuşmalardaki yanıtların görünümüdür. Zamanlanmış bir bülten, zamanlandığı sürümle gider; tasarımı sonradan değiştirmek onu etkilemez."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Yedek metni olmayan bir alan “Merhaba ,” gibi bir boşluk bırakabilir."
@@ -94,6 +98,10 @@ msgstr "Artık metni olmayan bir blok için çeviri kalmış."
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Düzenlerken en fazla on dakikada bir, elle kaydettiğinizde, bir sürümü geri yüklediğinizde ve bir çakışmada başkasının kaydı öne geçtiğinde bir sürüm saklanır. En yeni 50 sürüm kalır."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "İptal edildi. {name} olduğu yerde kaldı."
 msgid "Centre"
 msgstr "Ortaya"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Başka yerde değişti"
@@ -296,6 +308,10 @@ msgstr "Kod"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Renk"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Görseller"
 msgid "Images can be at most 10 MB."
 msgstr "Görseller en fazla 10 MB olabilir."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "Konuşmalarda"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "Kullanımda"
@@ -708,6 +728,7 @@ msgstr "Dil ayarları"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Diller"
@@ -945,9 +966,17 @@ msgstr "Her dil için bir sürümü olan tek tasarım. İlk seçtiğiniz dil tem
 msgid "One under the other on narrow screens."
 msgstr "Dar ekranlarda alt alta."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Özgün ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Tasarımları sahipler ve yöneticiler oluşturur. Arşivlenen tasarımlar listeden çıkar ve sürümlerini korur; onları kullanan taslaklar yine de gönderilir."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Telefonlar"
 msgid "Pick a colour"
 msgstr "Renk seçin"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Burada görmek ve ondan bir tasarım oluşturmak için bir şablon seçin."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Bir şablon seçin; tasarım olarak kopyalanır ve içindeki her şeyi değiştirebilirsiniz."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Kitaplığınızdan bir görsel seçin."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language} ve metinleri kaldırılsın mı?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Bağlantıyı kaldır"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Gösterilen tüm tasarımları seç"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "İmlecin altındaki tasarımı seç"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Seçilen şablon"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Başa"
 msgid "Start from an empty mail with simple colours."
 msgstr "Sade renkli boş bir e-postayla başlayın."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Boş bir sayfayla başla"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Üstü çizili"
@@ -1259,6 +1312,10 @@ msgstr "Sistem"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Önce bu tasarımlardan çıkarın ya da onları arşivleyin:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Şablon galerisi"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1510,6 +1567,10 @@ msgstr "Yükleniyor…"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
+msgstr "“{title}” şablonunu kullan"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
 msgstr "“{title}” şablonunu kullan"
 
 #: src/features/designs/designer/ColorField.tsx

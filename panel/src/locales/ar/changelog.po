@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: فشل النشر المجدول"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "يغيّره عضو يملك صلاحية النشر."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "يغيّر عضو مخوّل بالنشر وسوم منشور منشور."
@@ -14,6 +23,10 @@ msgstr "يغيّر عضو مخوّل بالنشر وسوم منشور منشور
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "صفحة عامة وخلاصة وأداة تخبر العملاء بالجديد. لا شيء عام بعد."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "العنوان"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "كل اللغات"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "الجمهور"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "تغيير"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "تغيير الوقت"
 
@@ -64,7 +82,7 @@ msgstr "إنشاء مسودة رسالة جماعية"
 msgid "Create post"
 msgstr "إنشاء منشور"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "التاريخ"
 
@@ -108,6 +126,7 @@ msgstr "محذوف"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "يحذف منشوراته وترجماته. يتوقف العنوان العام والخلاصة وجزء الأداة."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "مسودة"
@@ -120,16 +139,29 @@ msgstr "تم إرسال المسودة. يمكن للمالك أو المسؤو�
 msgid "Drafts"
 msgstr "المسودات"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "البريد الإلكتروني: مستلمو الرسائل الجماعية المنشأة من المنشور."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "تُحذف كل الترجمات. تبقى الرسائل الجماعية المنشأة منه."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "الجميع"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "تم الإصلاح"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "يصبح عامًا تلقائيًا في {at}."
 
@@ -145,6 +177,11 @@ msgstr "يختفي من الصفحة العامة والخلاصة والأدا�
 msgid "It had no text in the main language."
 msgstr "لم يكن له نص باللغة الرئيسية."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "لا يزال مسودة ولم يره أحد."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "تُحذف مسودته. تبقى اللغات الأخرى."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "الوسم"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "الوسوم"
 msgid "Language"
 msgstr "اللغة"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "اللغات"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "آخر {days} يومًا"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "القوائم"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "المظهر"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "إرسال إلى المشتركين بالبريد"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "أُرسل إلى المشتركين"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "ينشئ رسالة جماعية مسودة ويفتحها. لا يُرسل شيء حتى تراجعها."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "ينشئ مسودة رسالة جماعية من المنشور؛ ولا يُرسل شيء قبل أن تراجعها."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "لم يُخبَر أحد بعد"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "من وسم إلى ثلاثة."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "فتح الصفحة"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "مشاهدات الصفحة"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "صورة"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "منشور"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "حُذف المنشور"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "منشورات نُشرت"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "معاينة المنشور"
 msgid "Product"
 msgstr "المنتج"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "صفحة عامة"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "الصفحات العامة"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "نشر"
 
@@ -236,34 +300,41 @@ msgstr "نشر"
 msgid "Publish changes"
 msgstr "نشر التغييرات"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "نشر الآن"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "منشورة"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "فشل النشر المجدول."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "فشل النشر المجدول"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "يراه القرّاء في {where}، وكجديد في دردشة الويب والتطبيقات."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "إزالة"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "مراجعة"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "جدولة"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "جدولة مرة أخرى"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "فشلت الجدولة"
@@ -278,6 +349,15 @@ msgstr "جدولة هذا المنشور"
 msgid "Scheduled"
 msgstr "مجدولة"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "جدولها {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "مجدول: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "البحث في المنشورات"
@@ -285,6 +365,14 @@ msgstr "البحث في المنشورات"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "عرضه في الصفحة"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "تحديد {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "تحديد كل المعروض"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "الإرسال عبر"
 msgid "Settings"
 msgstr "الإعدادات"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "يُعرض كجديد"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "يظهر في دردشة الويب والتطبيقات"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "ابدأ بعنوان. ثم تكتب النص."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "الحالة"
 
@@ -313,6 +410,10 @@ msgstr "المشتركون: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "المشتركون"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "مشتركون راسلناهم، من {mails} منشورات"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "قد لا يستطيع العضو الذي جدوله النشر بعد 
 msgid "This changelog no longer exists."
 msgstr "سجل التغييرات هذا لم يعد موجودًا."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "هذا المنشور مجدول. ينشره عضو مخوّل بالنشر."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "هذا المنشور مجدول."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "تم حذف الترجمة"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "إلغاء النشر"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "غير منشورة"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "إلغاء الجدولة"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "بلا عنوان"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "إعدادات التحديثات"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "عرض في الصفحة"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "عرض الصفحة العامة"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "دردشة الويب والتطبيقات"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

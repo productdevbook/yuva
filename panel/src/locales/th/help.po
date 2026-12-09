@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, other {การค้นหา # ครั้ง}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, other {ผู้อ่านเปิดการสนทนา # รายการหลังอ่านบทความนี้}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} บทความ {1} คอลเลกชัน"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} ใช่ {1} ไม่"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, other {# บทความ}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, other {พบว่ามีประโยชน์ # โหวต}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, other {# บทความ}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "อดีตสมาชิกทีม"
@@ -76,19 +118,30 @@ msgstr "เพิ่มคอลเลกชันย่อย"
 msgid "Add the languages in the settings, then import again."
 msgstr "เพิ่มภาษาในการตั้งค่า แล้วนำเข้าอีกครั้ง"
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "การเพิ่มคำที่ผู้อ่านใช้ลงในคำค้นหาของบทความก็ช่วยได้เช่นกัน"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "ที่อยู่"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "บทความทั้งหมด"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ที่อยู่ ลิงก์ หรือตัวเลข"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "คีย์ API"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "รูปภาพ https"
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "บทความ"
@@ -106,6 +159,10 @@ msgstr "บทความ"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "ลบบทความแล้ว"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "การอ่านบทความ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "ล้างตัวกรอง"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "ปิด"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "โค้ด"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "คอลเลกชัน"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "คอลเลกชัน"
@@ -211,6 +271,23 @@ msgstr "คอลเลกชัน"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "คอลเลกชันจัดกลุ่มบทความเพื่อให้ผู้เยี่ยมชมเรียกดูได้ บทความจะไม่อยู่ในคอลเลกชันก็ได้"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "เปรียบเทียบกับที่เผยแพร่"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "การสนทนา"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "การสนทนาที่เริ่ม"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "นับในช่วง 30 วันที่ผ่านมา"
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "ลบคอลเลกชัน บทความ การแก้�
 msgid "Description"
 msgstr "คำอธิบาย"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "ความแตกต่าง"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "ดาวน์โหลดเป็น CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "ฉบับร่าง"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "ฉบับร่างโดย {author} บันทึกเมื่อ {0}"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "แก้ไข"
 msgid "Edit collection"
 msgstr "แก้ไขคอลเลกชัน"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "แก้ไขบทความ"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "ว่างเปล่า"
@@ -326,7 +416,6 @@ msgstr "ว่างเปล่า"
 msgid "Every collection"
 msgstr "ทุกคอลเลกชัน"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "ทุกการค้นหาพบผลลัพธ์"
@@ -340,9 +429,17 @@ msgstr "คำแปลทั้งหมด การแก้ไข และ�
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "พบว่ามีประโยชน์"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "จากไซต์ Zendesk Guide หรือ Help Scout Docs พร้อมคำแปลและรูปภาพ เป็นฉบับร่าง"
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "รายงานฉบับเต็ม"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "ลบศูนย์ช่วยเหลือแล้ว"
 msgid "Help center settings"
 msgstr "การตั้งค่าศูนย์ช่วยเหลือ"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "เป็นประโยชน์"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "ซ่อนไว้เพราะดูเหมือนข้อมูลส่วนบุคคล"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "ใน Help Scout เปิดโปรไฟล์ของคุณ แล้วไปที่ API Keys คีย์จะถูกลบเมื่อการนำเข้าสิ้นสุด"
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "ใน 30 วันที่ผ่านมา {share} ของผู้อ่านที่โหวตพบว่ามีประโยชน์"
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "ภายใน"
@@ -432,17 +538,35 @@ msgstr "ภาษา"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ภาษา"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "{0} วันที่ผ่านมา"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "{d} วันที่ผ่านมา"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "30 วันที่ผ่านมา"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "บันทึกล่าสุด {0} โดย {author}"
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "บรรทัดที่ถูกนำออกจากฉบับที่เผยแพร่เป็นสีแดง บรรทัดที่ฉบับร่างเพิ่มเป็นสีเขียว"
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "URL โลโก้"
 msgid "Mail"
 msgstr "จดหมาย"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "จัดการคอลเลกชัน"
 
@@ -515,6 +639,10 @@ msgstr "ไม่มีบทความใดได้รับ “ไม่�
 msgid "No article matches."
 msgstr "ไม่มีบทความที่ตรงกัน"
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "ไม่มีบทความหรือฉบับร่างที่ตรงกัน"
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "ไม่มีบทความที่ถูกอ่านในช่วงนี้"
@@ -525,6 +653,7 @@ msgstr "ยังไม่มีบทความ"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "ไม่มีคอลเลกชัน"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "หนึ่งเส้นทางต่อบรรทัด วิดเจ็ตแชตจะแนะนำบทความนี้ที่นั่น"
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "ผู้อ่านเพียง {0} ที่พบว่ามีประโยชน์ ผู้อ่านเขียนถึงคุณทันทีหลังอ่าน"
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "เปิดไซต์"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "เผยแพร่การเปลี่ยนแปลง"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "เผยแพร่การเปลี่ยนแปลง"
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "เผยแพร่ {0}"
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "เครื่องหมายคำถาม"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "อ่านแล้ว ไม่มีการสนทนา"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "ผู้อ่านเห็นฉบับที่เผยแพร่จนกว่าคุณจะเผยแพร่การเปลี่ยนแปลง"
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "ผู้อ่านเขียนถึงคุณทันทีหลังอ่าน"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "การอ่าน"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "การอ่านลบด้วยการสนทนา การอ่านเป็นค่าประมาณ: หนึ่งครั้งต่อที่อยู่ บทความ และชั่วโมง"
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "การอ่านที่กลายเป็นการสนทนา"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "การอ่าน ที่มีประโยชน์ และการสนทนานับ {0} วันที่ผ่านมา การสนทนาคือที่ผู้อ่านเริ่มทันทีหลังอ่านบทความ"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "ช่วงเวลาของรายงาน"
 msgid "Restore this version"
 msgstr "กู้คืนเวอร์ชันนี้"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "กู้คืนแล้ว"
@@ -638,6 +813,7 @@ msgstr "การกู้คืนเวอร์ชันจะแทนที
 msgid "Results opened"
 msgstr "ผลลัพธ์ที่เปิด"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "บันทึก"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "บันทึกแล้ว"
@@ -683,18 +860,30 @@ msgstr "คำค้นหา"
 msgid "Searches"
 msgstr "การค้นหา"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "การค้นหาที่ไม่มีผลลัพธ์"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "ดูรายงานฉบับเต็ม"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "การค้นหา {0} รายการไม่มีผลลัพธ์"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "เลือก {title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "เลือกทั้งหมดที่แสดง"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "ส่งแล้ว"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "ส่งในแชท"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "เริ่มแล้ว"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "แนะนำในหน้า"
 msgid "Team"
 msgstr "ทีม"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "ฉบับร่างเหมือนกับฉบับที่เผยแพร่"
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "หน้าจะหยุดทำงานสำหรับผู้เข้าชม ฉบับร่างยังอยู่และคุณเผยแพร่ใหม่ได้"
@@ -763,9 +957,21 @@ msgstr "หน้าเหล่านี้จะใช้งานไม่ไ
 msgid "The read-only sign-in of this migration is reused."
 msgstr "ใช้การลงชื่อเข้าใช้แบบอ่านอย่างเดียวของการย้ายนี้ซ้ำ"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "บทความนี้"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "บทความนี้ยาวเกินกว่าจะเปรียบเทียบที่นี่"
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "ไม่มีศูนย์ช่วยเหลือนี้อีกต่อไป"
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "ครั้งที่ส่งในแชท"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "ยกเลิกการเผยแพร่คำแปลนี้
 msgid "Unpublished"
 msgstr "ยังไม่เผยแพร่"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "ไม่มีชื่อ"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "อัปเดตแล้ว"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "กู้คืนเวอร์ชันไปยังฉบับร่างแล้ว"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "ดูบนหน้า"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "ดูหน้าสาธารณะ"
 msgid "Views"
 msgstr "การดู"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "การเข้าชม 7 วัน"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "สิ่งที่ผู้อ่านหาไม่เจอ"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "สิ่งที่ผู้อ่านทำ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "คำที่ผู้เข้าชมพิมพ์แล้วไ
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "เขียน"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "เขียนบทความ"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ca\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: ha fallat la publicació programada"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Un membre amb permís per publicar ho canvia."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Un membre que pot publicar canvia les etiquetes d’una publicació ja publicada."
@@ -14,6 +23,10 @@ msgstr "Un membre que pot publicar canvia les etiquetes d’una publicació ja p
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Una pàgina pública, un canal i el widget expliquen als clients què hi ha de nou. Encara no hi ha res de públic."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Adreça"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Tots els idiomes"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Audiència"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Canvia"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Canvia l’hora"
 
@@ -64,7 +82,7 @@ msgstr "Crea un esborrany d’enviament"
 msgid "Create post"
 msgstr "Crea una publicació"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Data"
 
@@ -108,6 +126,7 @@ msgstr "Eliminat"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Elimina les publicacions i les traduccions. L’adreça pública, el canal i la part del widget deixen de funcionar."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Esborrany"
@@ -120,16 +139,29 @@ msgstr "Esborrany enviat. Un propietari o administrador el pot publicar."
 msgid "Drafts"
 msgstr "Esborranys"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "Correu"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "Correu: destinataris dels enviaments massius fets des de la publicació."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "S’eliminen totes les traduccions. Els enviaments creats a partir d’ella es conserven."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "tothom"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Corregit"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Es publica sol el {at}."
 
@@ -145,6 +177,11 @@ msgstr "Desapareix de la pàgina pública, del canal i del widget. Els esborrany
 msgid "It had no text in the main language."
 msgstr "No tenia text en l’idioma principal."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Continua sent un esborrany i ningú no l’ha vist."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "S’elimina el seu esborrany. Els altres idiomes es conserven."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Etiqueta"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Etiquetes"
 msgid "Language"
 msgstr "Idioma"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Idiomes"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Últims {days} dies"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Llistes"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Aspecte"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Envia per correu als subscriptors"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Enviat als subscriptors"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Crea un esborrany d’enviament massiu i l’obre. No s’envia res fins que el revisis."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Crea un esborrany d’enviament massiu a partir de la publicació; no s’envia res abans que el revisis."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Encara no has explicat res"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "D’una a tres etiquetes."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Obre la pàgina"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "visites a pàgines"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Imatge"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Publicació"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Publicació eliminada"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "publicacions publicades"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Previsualització de la publicació"
 msgid "Product"
 msgstr "Producte"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Pàgina pública"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Pàgines públiques"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Publica"
 
@@ -236,34 +300,41 @@ msgstr "Publica"
 msgid "Publish changes"
 msgstr "Publica els canvis"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Publica ara"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Publicada"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "La publicació programada ha fallat."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Ha fallat la publicació programada"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Els lectors ho veuen a {where}, i com a novetat al xat web i a les apps."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Elimina"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Revisa"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Programa"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Programa de nou"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "La programació ha fallat"
@@ -278,6 +349,15 @@ msgstr "Programa aquesta publicació"
 msgid "Scheduled"
 msgstr "Programat"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Programat per {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Programat: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Cerca publicacions"
@@ -285,6 +365,14 @@ msgstr "Cerca publicacions"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Mira-ho a la pàgina"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Selecciona {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Selecciona tot el que es mostra"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Envia mitjançant"
 msgid "Settings"
 msgstr "Configuració"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "mostrades com a noves"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Es mostra al xat web i a les apps"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Comença amb un títol. Després escriuràs el text."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Estat"
 
@@ -313,6 +410,10 @@ msgstr "Subscrits: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Subscriptors"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "subscriptors avisats per correu, de {mails} publicacions"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Pot ser que el membre que la va programar ja no pugui publicar."
 msgid "This changelog no longer exists."
 msgstr "Aquest registre de canvis ja no existeix."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Aquesta publicació està programada. La publica un membre que en tingui permís."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Aquesta publicació està programada."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Traducció eliminada"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Retira"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Sense publicar"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Desprograma"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Sense títol"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Configuració d’actualitzacions"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Mira a la pàgina"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Mostra la pàgina pública"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Xat web i apps"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

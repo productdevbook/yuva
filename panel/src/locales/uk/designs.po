@@ -47,6 +47,10 @@ msgstr "У дизайні може бути не більше 200 блоків."
 msgid "A design can hold one message block."
 msgstr "У дизайні може бути один блок повідомлення."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Оформлення визначає, як виглядають розсилки, автоматичні листи та відповіді в розмовах. Запланована розсилка йде з тією версією, з якою була запланована; подальша зміна оформлення її не змінює."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Поле без запасного значення може залишити прогалину, наприклад «Вітаю, ,»."
@@ -94,6 +98,10 @@ msgstr "Залишився переклад для блоку, у якому б�
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Версія зберігається не частіше за раз на десять хвилин під час редагування, під час ручного збереження, під час відновлення версії та коли чуже збереження перемагає в конфлікті. Залишається найновіших 50."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Скасовано. {name} лишається на місці."
 msgid "Centre"
 msgstr "По центру"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Змінено деінде"
@@ -296,6 +308,10 @@ msgstr "Код"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Колір"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Зображення"
 msgid "Images can be at most 10 MB."
 msgstr "Зображення можуть бути не більшими за 10 МБ."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "У розмовах"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "Використовується"
@@ -708,6 +728,7 @@ msgstr "Налаштування мов"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Мови"
@@ -945,9 +966,17 @@ msgstr "Один дизайн із версією для кожної мови. 
 msgid "One under the other on narrow screens."
 msgstr "Один під одним на вузьких екранах."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Оригінал ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Оформлення створюють власники й адміністратори. Архівні оформлення зникають зі списку й зберігають свої версії; чернетки, що їх використовують, усе одно надсилаються."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Телефони"
 msgid "Pick a colour"
 msgstr "Виберіть колір"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Виберіть шаблон, щоб побачити його тут і створити з нього оформлення."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Виберіть шаблон; він копіюється як оформлення, і в ньому можна змінювати все."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Виберіть зображення з вашої бібліотеки."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Вилучити {language} та її тексти?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Прибрати посилання"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Вибрати всі показані дизайни"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Вибрати дизайн під курсором"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Вибраний шаблон"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Почати"
 msgid "Start from an empty mail with simple colours."
 msgstr "Почніть із порожнього листа з простими кольорами."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Почати з порожньої сторінки"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Закреслений"
@@ -1259,6 +1312,10 @@ msgstr "Система"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Спершу приберіть його з цих дизайнів або архівуйте їх:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Галерея шаблонів"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Завантаження…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Використати «{title}»"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Використати шаблон «{title}»"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

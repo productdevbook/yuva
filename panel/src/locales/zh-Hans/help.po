@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, other {# 次搜索}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, other {读者在阅读此文章后开启了 # 个对话}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} 篇文章，{1} 个合集"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} 个有帮助，{1} 个没有帮助"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, other {# 篇文章}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, other {认为有帮助，# 票}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, other {# 篇文章}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "前团队成员"
@@ -76,19 +118,30 @@ msgstr "添加子集合"
 msgid "Add the languages in the settings, then import again."
 msgstr "请先在设置中添加语言,然后重新导入。"
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "把读者使用的词添加到文章的搜索词中也有帮助。"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "地址"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "全部"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "所有文章"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "地址、链接或数字"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "API 密钥"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "一张 https 图片。"
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "文章"
@@ -106,6 +159,10 @@ msgstr "文章"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "文章已删除"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "文章阅读量"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "清除筛选"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "关闭"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "代码"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "集合"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "集合"
@@ -211,6 +271,23 @@ msgstr "集合"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "合集将文章分组,方便访客浏览。文章也可以不属于任何合集。"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "与已发布版本比较"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "对话"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "已发起的对话"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "统计最近 30 天。"
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "将删除其合集、文章、修订版本和计数器。公开地址将
 msgid "Description"
 msgstr "说明"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "差异"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "下载为 CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "草稿"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "由{author}撰写的草稿，保存于{0}。"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "编辑"
 msgid "Edit collection"
 msgstr "编辑集合"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "编辑文章"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "空"
@@ -326,7 +416,6 @@ msgstr "空"
 msgid "Every collection"
 msgstr "所有合集"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "每次搜索都有结果。"
@@ -340,9 +429,17 @@ msgstr "所有翻译及其修订和计数器都会删除。"
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "认为有帮助"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "从 Zendesk Guide 或 Help Scout Docs 站点导入,包含翻译和图片,作为草稿。"
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "完整报告"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "帮助中心已删除"
 msgid "Help center settings"
 msgstr "帮助中心设置"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "有帮助"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "因看起来像个人数据而被隐藏。"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "在 Help Scout 中打开 Your Profile,然后进入 API Keys。导入结束时该密钥会被删除。"
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "在最近 30 天投票的读者中，{share} 认为有帮助。"
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "位于"
@@ -432,17 +538,35 @@ msgstr "语言"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "语言"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "最近 {0} 天"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "最近 {d} 天"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "最近 30 天"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "{author}最后保存于{0}。"
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "已发布版本中移除的行为红色，草稿新增的行为绿色。"
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "徽标 URL"
 msgid "Mail"
 msgstr "邮件"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "管理合集"
 
@@ -515,6 +639,10 @@ msgstr "此期间没有文章收到“否”。"
 msgid "No article matches."
 msgstr "没有匹配的文章。"
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "没有匹配的文章或草稿。"
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "此期间没有文章被阅读。"
@@ -525,6 +653,7 @@ msgstr "还没有文章"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "无集合"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "每行一个路径。聊天小组件会在这些路径上推荐这篇文章。"
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "只有 {0} 的读者认为有帮助。读者在阅读后立即给你写了信。"
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "打开站点"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "发布更改"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "发布更改"
 msgid "Published"
 msgstr "已发布"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "发布于{0}。"
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "问号"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "已阅读，无对话"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "在你发布更改之前，读者看到的是已发布的版本。"
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "读者在阅读后立即给你写了信。"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "阅读量"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "阅读量减去对话数。阅读量为近似值：每个地址、每篇文章每小时计一次。"
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "转化为对话的阅读"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "阅读量、有帮助和对话统计最近 {0} 天。对话指读者在阅读文章后立即发起的对话。"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "报告周期"
 msgid "Restore this version"
 msgstr "恢复此版本"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "已恢复"
@@ -638,6 +813,7 @@ msgstr "恢复某个版本会替换草稿。已发布的文本在你发布之前
 msgid "Results opened"
 msgstr "已打开的结果"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "保存"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "已保存"
@@ -683,18 +860,30 @@ msgstr "搜索词"
 msgid "Searches"
 msgstr "搜索"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "无结果的搜索"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "查看完整报告"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "次搜索，{0} 次没有结果"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "选择{title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "全选已显示的"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "已发送"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "在聊天中发送"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "开始时间"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "在页面上推荐"
 msgid "Team"
 msgstr "团队"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "草稿与已发布版本相同。"
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "该页面将对访客停止工作。草稿会保留，你可以再次发布。"
@@ -763,9 +957,21 @@ msgstr "这些页面将对访客停止工作。草稿会保留,你可以再次�
 msgid "The read-only sign-in of this migration is reused."
 msgstr "将复用此迁移的只读登录。"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "此文章"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "此文章太长，无法在此比较。"
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "此帮助中心已不存在。"
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "次在聊天中发送"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "取消发布此翻译？"
 msgid "Unpublished"
 msgstr "未发布"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "无标题"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "已更新"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "版本已恢复到草稿"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "在页面上查看"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "查看公开页面"
 msgid "Views"
 msgstr "浏览量"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "浏览量,7 天"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "读者没有找到的内容"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "读者的行为"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "访客输入但没有找到结果的词。为每个词写一篇新文章
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "撰写"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "撰写文章"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

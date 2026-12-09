@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ca\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# cerca} other {# cerques}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {Els lectors han obert # conversa després d’aquest article} other {Els lectors han obert # converses després d’aquest article}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} articles, {1} col·leccions"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} sí, {1} no"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# article} other {# articles}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {els ha resultat útil, # vot} other {els ha resultat útil, # vots}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# article} other {# articles}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Un excompany d’equip"
@@ -76,19 +118,30 @@ msgstr "Afegeix una subcol·lecció"
 msgid "Add the languages in the settings, then import again."
 msgstr "Afegeix els idiomes a la configuració i torna a importar."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "Afegir les paraules que fan servir els lectors a les paraules de cerca d’un article també ajuda."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "Adreça"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "Tot"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "Tots els articles"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Una adreça, un enllaç o un número"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "Una clau d’API"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "Una imatge https."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Article"
@@ -106,6 +159,10 @@ msgstr "Article"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Article eliminat"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "lectures de l’article"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "Neteja els filtres"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "Tanca"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "Codi"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "Col·lecció"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "Col·leccions"
@@ -211,6 +271,23 @@ msgstr "Col·leccions"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Les col·leccions agrupen els articles perquè els visitants els puguin explorar. Els articles poden quedar-se sense col·lecció."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "Compara amb el publicat"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "Converses"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "Converses iniciades"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "Comptat en els últims 30 dies."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "Elimina les col·leccions, els articles, les revisions i els comptadors.
 msgid "Description"
 msgstr "Descripció"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "Diferències"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "Baixa com a CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "Esborrany"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "Esborrany de {author}, desat {0}."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "Edita"
 msgid "Edit collection"
 msgstr "Edita la col·lecció"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "Edita l’article"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Buit"
@@ -326,7 +416,6 @@ msgstr "Buit"
 msgid "Every collection"
 msgstr "Totes les col·leccions"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "Cada cerca ha trobat alguna cosa."
@@ -340,9 +429,17 @@ msgstr "S’eliminen totes les traduccions, les seves revisions i els seus compt
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "Els ha resultat útil"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Des d’un web de Zendesk Guide o Help Scout Docs, amb traduccions i imatges, com a esborranys."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "Informe complet"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "Centre d’ajuda eliminat"
 msgid "Help center settings"
 msgstr "Configuració del centre d’ajuda"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Útil"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "Ocult perquè semblava una dada personal."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "A Help Scout, obre Your Profile i després API Keys. S’elimina quan acaba la importació."
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "En els últims 30 dies, {share} dels lectors que van votar ho van trobar útil."
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Dins de"
@@ -432,17 +538,35 @@ msgstr "Idioma"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Idiomes"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "Últims {0} dies"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "Darrers {d} dies"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "Últims 30 dies"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "Desat per última vegada {0} per {author}."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "Les línies tretes de la còpia publicada van en vermell; les que afegeix l’esborrany, en verd."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "URL del logotip"
 msgid "Mail"
 msgstr "Correu"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "Gestiona les col·leccions"
 
@@ -515,6 +639,10 @@ msgstr "Cap article ha rebut un «no» en aquest període."
 msgid "No article matches."
 msgstr "Cap article coincideix."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "Cap article ni esborrany coincideix."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "No s’ha llegit cap article en aquest període."
@@ -525,6 +653,7 @@ msgstr "Encara no hi ha articles"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Sense col·lecció"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "Un camí per línia. El widget de xat suggereix aquest article en aquests camins."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "Només {0} dels lectors ho van trobar útil. Els lectors et van escriure just després de llegir-lo."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "Obre el lloc"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "Publica els canvis"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "Publica els canvis"
 msgid "Published"
 msgstr "Publicat"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "Publicat {0}."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Signe d’interrogació"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "Llegit, sense conversa"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "Els lectors veuen la còpia publicada fins que publiquis els canvis."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "Els lectors et van escriure just després de llegir-lo."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "Lectures"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "Lectures menys converses. Les lectures són aproximades: una per adreça, article i hora."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "lectures que han esdevingut conversa"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "Les lectures, les útils i les converses compten els últims {0} dies. Les converses són les que un lector ha iniciat just després de llegir l’article."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "Període de l’informe"
 msgid "Restore this version"
 msgstr "Restaura aquesta versió"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Restaurada"
@@ -638,6 +813,7 @@ msgstr "Restaurar una versió substitueix l’esborrany. El text publicat es man
 msgid "Results opened"
 msgstr "Resultats oberts"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "Desa"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Desat"
@@ -683,18 +860,30 @@ msgstr "Paraules de cerca"
 msgid "Searches"
 msgstr "Cerques"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Cerques sense resultat"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "Mostra l’informe complet"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "cerques, {0} sense resultat"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "Selecciona {title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "Selecciona tot el que es mostra"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Enviat"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "Enviat en un xat"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "Començat"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "Suggereix a pàgines"
 msgid "Team"
 msgstr "Equip"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "L’esborrany és igual a la còpia publicada."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "La pàgina deixa de funcionar per als visitants. L’esborrany es manté i el pots tornar a publicar."
@@ -763,9 +957,21 @@ msgstr "Les pàgines deixen de funcionar per als visitants. Els esborranys es co
 msgid "The read-only sign-in of this migration is reused."
 msgstr "Es reutilitza l’inici de sessió de només lectura d’aquesta migració."
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "Aquest article"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "Aquest article és massa llarg per comparar-lo aquí."
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "Aquest centre d’ajuda ja no existeix."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "vegades enviat en un xat"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "Vols despublicar aquesta traducció?"
 msgid "Unpublished"
 msgstr "Sense publicar"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "Sense títol"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "Actualitzat"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "Versió restaurada a l’esborrany"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "Mira a la pàgina"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "Mostra la pàgina pública"
 msgid "Views"
 msgstr "Visualitzacions"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "Visualitzacions, 7 dies"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "El que els lectors no han trobat"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "El que han fet els lectors"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "Paraules que els visitants han escrit i no han trobat res. Un article no
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Escriu"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "Escriu un article"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

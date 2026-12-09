@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# öğe yazılamadı} other {# öğe yazılamadı}}"
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# bağlantı yeniden yazıldı} other {# bağlantı yeniden yazıldı}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# arama} other {# arama}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# çeviri değişmedi} other {# çeviri değişmedi}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {Okurlar bu makaleden sonra # konuşma açtı} other {Okurlar bu makaleden sonra # konuşma açtı}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} makale, {1} koleksiyon"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} evet, {1} hayır"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# makale} other {# makale}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {yararlı buldu, # oy} other {yararlı buldu, # oy}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# makale} other {# makale}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# taslak kaydedildi} other {# taslak kaydedildi}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Eski bir ekip arkadaşı"
@@ -76,19 +118,30 @@ msgstr "Alt koleksiyon ekle"
 msgid "Add the languages in the settings, then import again."
 msgstr "Dilleri ayarlardan ekleyin, sonra yeniden içe aktarın."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "Okurların kullandığı kelimeleri makalenin arama kelimelerine eklemek de yardımcı olur."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "Adres"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "Tümü"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "Tüm makaleler"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Bir adres, bağlantı ya da numara"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "Bir API anahtarı"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "Bir https görseli."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Makale"
@@ -106,6 +159,10 @@ msgstr "Makale"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Makale silindi"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "makale okunması"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Oturum denetleniyor"
 msgid "Clear the filters"
 msgstr "Filtreleri temizle"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "Kapat"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "Kod"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "Koleksiyon"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "Koleksiyonlar"
@@ -211,6 +271,23 @@ msgstr "Koleksiyonlar"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Koleksiyonlar, ziyaretçiler gezinebilsin diye makaleleri gruplar. Makaleler koleksiyonsuz da kalabilir."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "Yayındakiyle karşılaştır"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "Konuşmalar"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "Başlatılan konuşmalar"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "Son 30 gün üzerinden sayılır."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "Koleksiyonları, makaleleri, sürümleri ve sayaçları silinir. Herkese
 msgid "Description"
 msgstr "Açıklama"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "Farklar"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API anahtarı"
@@ -297,6 +378,11 @@ msgstr "CSV olarak indir"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "Taslak"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "Taslak: {author}, {0} kaydedildi."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "Düzenle"
 msgid "Edit collection"
 msgstr "Koleksiyonu düzenle"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "Makaleyi düzenle"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Boş"
@@ -326,7 +416,6 @@ msgstr "Boş"
 msgid "Every collection"
 msgstr "Tüm koleksiyonlar"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "Her arama bir sonuç buldu."
@@ -340,9 +429,17 @@ msgstr "Tüm çeviriler, revizyonları ve sayaçları silinir."
 msgid "Failed"
 msgstr "Başarısız"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "Yararlı buldu"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Bir Zendesk Guide ya da Help Scout Docs sitesinden, çevirileri ve görselleriyle, taslak olarak."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "Tam rapor"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "Yardım merkezi silindi"
 msgid "Help center settings"
 msgstr "Yardım merkezi ayarları"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Yararlı"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "Kişisel veriye benzediği için gizlendi."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "İçe aktarma ilerlemesi"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "Help Scout’ta Your Profile’ı, ardından API Keys’i açın. Anahtar, içe aktarma bitince silinir."
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "Son 30 günde oy veren okurların {share} kadarı yararlı buldu."
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "İçinde"
@@ -432,17 +538,35 @@ msgstr "Dil"
 msgid "Language of the articles"
 msgstr "Makalelerin dili"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Diller"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "Son {0} gün"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "Son {d} gün"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "Son 30 gün"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "{author} en son {0} kaydetti."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Boş bırakırsanız tüm siteler okunur."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "Yayındaki kopyadan çıkarılan satırlar kırmızı, taslağın eklediği satırlar yeşildir."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "Logo adresi"
 msgid "Mail"
 msgstr "Posta"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "Koleksiyonları yönet"
 
@@ -515,6 +639,10 @@ msgstr "Bu dönemde hiçbir makale “hayır” almadı."
 msgid "No article matches."
 msgstr "Eşleşen makale yok."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "Eşleşen makale ya da taslak yok."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Bu dönemde hiçbir makale okunmadı."
@@ -525,6 +653,7 @@ msgstr "Henüz makale yok"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Koleksiyon yok"
@@ -560,6 +689,15 @@ msgstr "Eski adres"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "Her satıra bir yol. Sohbet widget’ı bu makaleyi orada önerir."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "Okurların yalnızca {0} kadarı yararlı buldu. Okurlar makaleyi okuduktan hemen sonra size yazdı."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "Siteyi aç"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "Değişiklikleri yayınla"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "Değişiklikleri yayınla"
 msgid "Published"
 msgstr "Yayında"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "{0} yayınlandı."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Soru işareti"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "Okundu, konuşma yok"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "Değişiklikleri yayınlayana kadar okurlar yayındaki kopyayı görür."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "Okurlar makaleyi okuduktan hemen sonra size yazdı."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "Okunma"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "Okunmalardan konuşmalar çıkarılmış hâli. Okunmalar yaklaşıktır: adres, makale ve saat başına bir."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "konuşmaya dönüşen okunma"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "Okunma, yararlı bulma ve konuşma sayıları son {0} günü kapsar. Konuşmalar, bir okurun makaleyi okuduktan hemen sonra başlattıklarıdır."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "Rapor dönemi"
 msgid "Restore this version"
 msgstr "Bu sürümü geri yükle"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Geri yüklendi"
@@ -638,6 +813,7 @@ msgstr "Bir sürümü geri yüklemek taslağın yerini alır. Yayındaki metin, 
 msgid "Results opened"
 msgstr "Açılan sonuçlar"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Çalışıyor"
 msgid "Save"
 msgstr "Kaydet"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Kaydedildi"
@@ -683,18 +860,30 @@ msgstr "Arama sözcükleri"
 msgid "Searches"
 msgstr "Aramalar"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Sonuçsuz aramalar"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "Raporun tamamını gör"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "arama, {0} tanesi sonuçsuz"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "Seç: {title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "Gösterilenlerin tümünü seç"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Gönderilen"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "Sohbette gönderildi"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "Başladı"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "Sayfalarda öner"
 msgid "Team"
 msgstr "Ekip"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "Taslak yayındaki kopyayla aynı."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "Sayfa ziyaretçiler için çalışmayı bırakır. Taslak kalır ve yeniden yayınlayabilirsiniz."
@@ -763,9 +957,21 @@ msgstr "Sayfalar ziyaretçiler için çalışmaz olur. Taslaklar kalır, onları
 msgid "The read-only sign-in of this migration is reused."
 msgstr "Bu taşımanın salt okunur oturumu yeniden kullanılır."
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "Bu makale"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "Bu makale burada karşılaştırmak için çok uzun."
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "Bu yardım merkezi artık yok."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "kez sohbette gönderildi"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "Bu çeviri yayından kaldırılsın mı?"
 msgid "Unpublished"
 msgstr "Yayında değil"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "Başlıksız"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "Son güncelleme"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "Sürüm taslağa geri yüklendi"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "Sayfada görüntüle"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "Herkese açık sayfayı görüntüle"
 msgid "Views"
 msgstr "Görüntüleme"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "Görüntülenme, 7 gün"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Başlaması bekleniyor"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "Okurların bulamadıkları"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Okurların yaptıkları"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "Ziyaretçilerin yazdığı ama hiçbir şey bulamayan sözcükler. Her b
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Yaz"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "Makale yaz"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

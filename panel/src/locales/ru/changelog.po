@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: публикация по расписанию не удалась"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Меняет участник, которому разрешено публиковать."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Участник с правом публикации меняет метки опубликованной записи."
@@ -14,6 +23,10 @@ msgstr "Участник с правом публикации меняет ме�
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Публичная страница, лента и виджет сообщают клиентам, что нового. Пока ничего не опубликовано."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Адрес"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Все языки"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Аудитория"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Изменить"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Изменить время"
 
@@ -64,7 +82,7 @@ msgstr "Создать черновик рассылки"
 msgid "Create post"
 msgstr "Создать запись"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Дата"
 
@@ -108,6 +126,7 @@ msgstr "Удалено"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Удаляет записи и переводы. Публичный адрес, лента и часть виджета перестают работать."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Черновик"
@@ -120,16 +139,29 @@ msgstr "Черновик отправлен. Опубликовать его м�
 msgid "Drafts"
 msgstr "Черновики"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: получатели рассылок, созданных из записи."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Все переводы удаляются. Рассылки, созданные из неё, остаются."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "все"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Исправлено"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Будет опубликовано автоматически {at}."
 
@@ -145,6 +177,11 @@ msgstr "Она исчезнет с публичной страницы, из л�
 msgid "It had no text in the main language."
 msgstr "У неё не было текста на основном языке."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Это всё ещё черновик, и его никто не видел."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Её черновик удаляется. Остальные языки остаются."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Метка"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Метки"
 msgid "Language"
 msgstr "Язык"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Языки"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Последние {days} дн."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Списки"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Вид"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Отправить подписчикам по почте"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Отправлено подписчикам"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Создаёт черновик рассылки и открывает его. Ничего не отправляется, пока вы не проверите."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Создаёт черновик рассылки из записи; ничего не отправляется, пока вы не проверите."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Пока никому не сообщено"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "От одной до трёх меток."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Открыть страницу"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "просмотры страниц"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Изображение"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Запись"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Запись удалена"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "опубликовано записей"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Предпросмотр записи"
 msgid "Product"
 msgstr "Продукт"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Публичная страница"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Публичные страницы"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Опубликовать"
 
@@ -236,34 +300,41 @@ msgstr "Опубликовать"
 msgid "Publish changes"
 msgstr "Опубликовать изменения"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Опубликовать сейчас"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Опубликована"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Запланированная публикация не удалась."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Публикация по расписанию не удалась"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Читатели видят это на {where}, а в веб-чате и приложениях — как новое."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Удалить"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Проверить"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Запланировать"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Запланировать заново"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Не удалось запланировать"
@@ -278,6 +349,15 @@ msgstr "Запланировать эту запись"
 msgid "Scheduled"
 msgstr "Запланировано"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Запланировал(а): {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Запланировано: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Искать записи"
@@ -285,6 +365,14 @@ msgstr "Искать записи"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Посмотреть на странице"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Выбрать {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Выбрать все показанные"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Отправить через"
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "показано как новое"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Показывается в веб-чате и приложениях"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Начните с заголовка. Текст вы напишете дальше."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Статус"
 
@@ -313,6 +410,10 @@ msgstr "Подписчиков: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Подписчики"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "подписчикам отправлено писем, из записей: {mails}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Участник, который её запланировал, возм
 msgid "This changelog no longer exists."
 msgstr "Этого журнала изменений больше нет."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Эта запись запланирована. Её опубликует участник с правом публикации."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Эта запись запланирована."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Перевод удалён"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Снять с публикации"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Не опубликована"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Отменить планирование"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Без названия"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Настройки обновлений"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Смотреть на странице"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Посмотреть публичную страницу"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Веб-чат и приложения"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

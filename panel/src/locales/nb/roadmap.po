@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nb\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# kommentar} other {# kommentarer}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# koblet tilbakemelding} other {# koblede tilbakemeldinger}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# stemme} other {# stemmer}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} koblet"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# idé} other {# idéer}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} koblet tilbakemelding"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {og # stemme til} other {og # stemmer til}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "{pending} innlegg venter på godkjenning"
 msgid "{votes} votes"
 msgstr "{votes} stemmer"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> foreslo den {date}"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "Legg til en nettchatkanal"
@@ -27,6 +59,10 @@ msgstr "Legg til en nettchatkanal"
 msgid "Add idea"
 msgstr "Legg til idé"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Alle tilbakemeldinger"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "Alle stadier"
@@ -34,6 +70,10 @@ msgstr "Alle stadier"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Godkjenn"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Tavle"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "Tavlen er slettet"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "Chatkanal"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Lukk"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "Sletter tavlen med idéer, stemmer, svar og fasehistorikk. Koblede tilba
 msgid "Description"
 msgstr "Beskrivelse"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Dra et kort til et annet trinn; fremdriften til koblede tilbakemeldinger flyttes med."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Tilbakemeldinger om dette produktet som ikke hører til noen idé ennå."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Tilbakemeldinger som ikke er koblet til en idé"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Gode nyheter: «{title}» er levert. Takk for at du ba om det."
@@ -85,6 +141,10 @@ msgstr "Skjul"
 msgid "Idea added"
 msgstr "Idé lagt til"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "idéer levert"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "Ideer, stemmer og stadier, med tilbakemeldingene bak hver idé. Ingenting er offentlig ennå."
@@ -93,9 +153,22 @@ msgstr "Ideer, stemmer og stadier, med tilbakemeldingene bak hver idé. Ingentin
 msgid "Issues"
 msgstr "Saker"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "Den er skjult og tar ikke imot endringer. Fortsett i <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "Siste {days} dager"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "Koble til en sak"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Koble til en idé"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Koblede tilbakemeldinger satt til {progress}: {set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Koblede tilbakemeldinger som får framdriften {progress}: {gets} av {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Koblet til {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown fungerer."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Slå sammen"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Slå sammen «{from}» med «{0}»?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Slå sammen med en annen idé"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Slått sammen"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "Mest etterspurt"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "Idéen er flyttet til {stage}"
 msgid "New idea"
 msgstr "Ny idé"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "nye idéer"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "nye idéer, {0} venter på godkjenning"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Ingen idé passer."
 
@@ -160,18 +270,54 @@ msgstr "Ingen idé passer."
 msgid "No ideas yet"
 msgstr "Ingen ideer ennå"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Ingen koblede tilbakemeldinger"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Ingen har stemt ennå."
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Av"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Når du godkjenner en leser, vises de neste forslagene deres med en gang"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Åpen"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Åpne tavlen"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "Valgfritt. Publiseres som ditt offentlige svar på ideen. Markdown fungerer."
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "sidevisninger"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Velg en idé på denne tavlen"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Velg ideen som blir. Stemmer, koblede tilbakemeldinger og kommentarer flyttes til den."
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "Produkt"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Offentlig adresse"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "Innstillinger for veikart"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Søk i idéer"
 
@@ -204,11 +352,20 @@ msgstr "Søk i idéer"
 msgid "Settings"
 msgstr "Innstillinger"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Leverte idéer tar ikke imot nye stemmer."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Vis mer"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "Vis hva du planlegger, la kundene stemme, og si fra når det er levert."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fase"
@@ -217,17 +374,25 @@ msgstr "Fase"
 msgid "Stage history"
 msgstr "Fasehistorikk"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "Foreslått av lesere"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Forslag fra lesere"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Forslag som venter på godkjenning"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "Si fra til de som følger den"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "Ideen skjules og låses, og leserne ser et notat som peker til den andre. Dette kan ikke angres."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "ideen den ble slått sammen med"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "Den offentlige tavlen bygger inn produktets webchat, og det har ingen en
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "Den offentlige tavlen bygger inn denne chatten, og idéer teamet ditt starter, arkiveres på den."
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Denne idéen ble slått sammen"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "Tittel"
@@ -249,9 +418,25 @@ msgstr "Tittel"
 msgid "Unlink {key}"
 msgstr "Fjern koblingen til {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Navnløs kontakt"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Vis på tavlen"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "Se på den offentlige tavlen"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Velgere"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "stemmer"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "Stemmer"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "Stemmer og svar fungerer uansett. Forfattere markert som spam må alltid vente."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Hvem som stemte"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(സജ്ജമാക്കിയിട്ടില്ല)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# പൂർത്തീകരണം} other {# പൂർത്തീകരണങ്ങൾ}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# സംഭാഷണം} other {# സംഭാഷണങ്ങൾ}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# പോയിന്റ്} other {# പോയിന്റുകൾ}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# വരി} other {# വരികൾ}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# ഘട്ടം} other {# ഘട്ടങ്ങൾ}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {ലക്ഷ്യം “{goal}”-ന് # കൺ�
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "ഈ ശ്രേണിയിൽ {count}, താരതമ്യം ചെയ്ത ദിവസങ്ങളിൽ ഒന്നുമില്ല."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} സന്ദർശകർ"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "എല്ലാ ഫണലുകളും"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "എല്ലാ ലക്ഷ്യങ്ങളും"
 
@@ -342,6 +367,16 @@ msgstr "പ്രേക്ഷകർ"
 msgid "Available until {expires}"
 msgstr "{expires} വരെ ലഭ്യമാണ്"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "ശരാശരി"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "{0}-ന് മുമ്പ്"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "ബോട്ടുകൾ"
@@ -375,9 +410,17 @@ msgstr "ബ്രൗസർ"
 msgid "Browser version"
 msgstr "ബ്രൗസർ പതിപ്പ്"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "ഉപകരണം അനുസരിച്ച്"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "ബ്രൗസറിൽ ഒരിക്കൽ വിളിക്കുക. സെർവർ റെൻഡറിംഗ് സമയത്ത് ഇത് ഒന്നും ചെയ്യില്ല."
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "തിരിച്ചുവന്നത്, ആദ്യ നാല്"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "ദിവസങ്ങളുമായി താരതമ്യം ചെ�
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "താരതമ്യം ചെയ്ത ദിവസങ്ങൾ"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "മുൻ കാലയളവുമായി താരതമ്യം ചെയ്യുമ്പോൾ"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "കസ്റ്റം, ബിൽറ്റ്-ഇൻ ഇവന്റു�
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "കസ്റ്റം ശ്രേണി…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "ദിവസേന"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "ഉപേക്ഷിച്ചു"
 msgid "E-mail"
 msgstr "ഇമെയിൽ"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "ഓരോ വരിയും അപ്പോൾ ആദ്യമായി വന്ന സന്ദർശകരാണ്; ഓരോ സെല്ലും അവരിൽ പിന്നീട് തിരിച്ചുവന്നവരുടെ പങ്ക്."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "ഇവന്റ് {event}, {key} = {value} സഹിതം"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "ഫീഡ്ബാക്ക്"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "100-ൽ താഴെ കാഴ്ചകൾ"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "കണക്കുകൾ"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "ലക്ഷ്യ ഡ്രോപ്പ്"
 msgid "Goals"
 msgstr "ലക്ഷ്യങ്ങൾ"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "കഴിഞ്ഞ 30 മിനിറ്റിലെ ലക്ഷ്യങ്ങൾ"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "ഇതനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്യുക"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "വിലാസം നീക്കം ചെയ്തു"
@@ -1040,6 +1108,10 @@ msgstr "ഹോസ്റ്റ്"
 msgid "Host or app"
 msgstr "ഹോസ്റ്റ് അല്ലെങ്കിൽ ആപ്പ്"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "മണിക്കൂറിൽ"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "എങ്ങനെ ഇൻസ്റ്റാൾ ചെയ്യാം"
@@ -1051,6 +1123,14 @@ msgstr "ഇവന്റുകൾ എങ്ങനെ അയയ്ക്കാം"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "ഞാൻ സേവ് ചെയ്തു"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "നാലാം മാസത്തിൽ ഇത് <0>{b}</0> ആണ്."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "നാലാം ആഴ്ചയിൽ ഇത് <0>{b}</0> ആണ്."
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "കഴിഞ്ഞ 28 ദിവസം"
 msgid "Last 30 days"
 msgstr "കഴിഞ്ഞ 30 ദിവസം"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "കഴിഞ്ഞ 30 മിനിറ്റ്, ഓരോ 15 സെക്കൻഡിലും പുതുക്കുന്നു"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "കഴിഞ്ഞ 6 മാസം"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "കഴിഞ്ഞ 90 ദിവസം"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "അവസാന ഇവന്റ്"
@@ -1187,6 +1272,10 @@ msgstr "ഇൻബോക്സ് ലിങ്ക് ചെയ്യുക"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "സൈൻ ഇൻ ചെയ്ത ഉപയോക്താക്കളെ അവരുടെ കോൺടാക്റ്റുമായി ബന്ധിപ്പിക്കുക"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "ലൈവ്"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "പുതിയ റഫറർ"
 msgid "New share link"
 msgstr "പുതിയ ഷെയർ ലിങ്ക്"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "കോഹോർട്ടുകളുടെ പുതിയ പകുതി"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "താരതമ്യമില്ല"
@@ -1391,6 +1484,10 @@ msgstr "ഈ ശ്രേണിക്ക് ലഭ്യമല്ല."
 msgid "Not helpful"
 msgstr "സഹായകമല്ല"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "സ്വന്തമായി കാണിക്കുന്നില്ല: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "കുറിപ്പ്"
@@ -1414,6 +1511,18 @@ msgstr "ഈ ശ്രേണിയിൽ ഒന്നും എണ്ണിയി
 msgid "Notify me"
 msgstr "എന്നെ അറിയിക്കുക"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "ആദ്യമായി വന്ന സന്ദർശകരിൽ <0>{a}</0> ഒരു ദിവസത്തിന് ശേഷം തിരിച്ചുവരുന്നു."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "ആദ്യമായി വന്ന സന്ദർശകരിൽ <0>{a}</0> ഒരു മാസത്തിന് ശേഷം തിരിച്ചുവരുന്നു."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "ആദ്യമായി വന്ന സന്ദർശകരിൽ <0>{a}</0> ഒരു ആഴ്ചയ്ക്ക് ശേഷം തിരിച്ചുവരുന്നു."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "ആദ്യ ഘട്ടത്തിലെത്തിയ സന്ദർശകരിൽ അവസാനത്തിലും എത്തിയവർ, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "ഓഫ്"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "നിങ്ങളുടെ സമ്മത ടൂളിൽ സമ്മതിക്കുന്ന സന്ദർശകർക്ക് മാത്രം നൽകുന്നു. മറ്റുള്ളവരെ മുമ്പത്തെപ്പോലെ തന്നെ, ഒരു സമയം ഒരു ദിവസം, ഉപകരണത്തിൽ ഒന്നും സൂക്ഷിക്കാതെ എണ്ണുന്നു."
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "കോഹോർട്ടുകളുടെ പഴയ പകുതി"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "72 മണിക്കൂറിൽ പഴയത്. ആപ്പുകൾ കണക്ഷൻ ഇല്ലാതെ ഇവന്റുകൾ പരമാവധി അത്രയും നേരം സൂക്ഷിക്കുന്നു."
@@ -1437,6 +1550,10 @@ msgstr "{email}-ലേക്ക് പോകുന്നു."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "ഓരോ മാസവും 1-ന് {zone}-ൽ 08:00-ന്, മുമ്പത്തെ മാസത്തെക്കുറിച്ച്."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "നാലാം ദിവസം ഇത് <0>{b}</0> ആണ്."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "സ്നിപ്പെറ്റ് ചേർത്ത നിങ്ങ�
 msgid "Open consent features"
 msgstr "സമ്മത ഫീച്ചറുകൾ തുറക്കുക"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "തുറന്ന ലൈവ് ചാറ്റുകൾ"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "റിപ്പോർട്ട് തുറക്കുക"
@@ -1514,6 +1635,7 @@ msgstr "ഓർഗാനിക് സെർച്ച്"
 msgid "OS version"
 msgstr "OS പതിപ്പ്"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "മറ്റുള്ളവ"
@@ -1550,6 +1672,10 @@ msgstr "സ്വന്തം ഡൊമെയ്ൻ"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "ഉടമകളും അഡ്മിനുകളും ലക്ഷ്യങ്ങളിൽ നിന്ന് ഫണലുകൾ ഉണ്ടാക്കുന്നു. അവ ഓരോ ഘട്ടത്തിന്റെയും ഡ്രോപ്പ്-ഓഫ് സഹിതം ഇവിടെ കാണിക്കുന്നു."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "ഉടമകളും അഡ്മിനുകളും ലക്ഷ്യങ്ങൾ ഉണ്ടാക്കുന്നു. നിരക്ക് 100 സന്ദർശകർക്ക് എത്ര കൺവേർഷൻ എന്നതാണ്."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "പ്ലാറ്റ്ഫോം"
 msgid "Platforms"
 msgstr "പ്ലാറ്റ്ഫോമുകൾ"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "മുൻ കാലയളവ് {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "ഉൽപ്പന്നം"
@@ -1752,6 +1882,7 @@ msgstr "സ്ക്രിപ്റ്റ് ഓരോ പേജിന്റെ�
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "ഈ ലിങ്കുകൾ നിങ്ങളുടെ സ്വകാര്യതാ പേജിൽ ഇടുക. ഒഴിവാകൽ ആണ് സ്ക്രിപ്റ്റ് സന്ദർശകന്റെ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്ന ഒരേയൊരു കാര്യം, അവർ ആവശ്യപ്പെടുമ്പോൾ മാത്രം. Do Not Track അല്ലെങ്കിൽ Global Privacy Control ഉള്ള സന്ദർശകരെ ഒരിക്കലും എണ്ണില്ല."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1843,11 +1974,6 @@ msgstr "കോമ്പോണന്റ് റൂട്ട് ലേഔട്ട�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "റിപ്പോർട്ട്"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr "റിപ്പോർട്ടുകൾ"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2067,12 +2193,17 @@ msgstr "വീണ്ടും തുടങ്ങുക"
 msgid "Started a conversation"
 msgstr "സംഭാഷണം ആരംഭിച്ചു"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "ഘട്ടം"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "ഘട്ടം {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "ഘട്ടങ്ങൾ"
 
@@ -2128,6 +2259,10 @@ msgstr "ഫയലുകൾ എല്ലാവർക്കും ഇല്ലാ�
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "ആദ്യ ഇവന്റ് {at}-ന് എത്തി."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "ഇല്ലാതാക്കിയ ഫണലിന്റെ ലക്ഷ്യങ്ങൾ നിലനിൽക്കും; ഈ റിപ്പോർട്ട് മാത്രം പോകുന്നു."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "റിപ്പോർട്ട് ലോഡ് ചെയ്യാൻ ക
 msgid "The server’s own database"
 msgstr "സെർവറിന്റെ സ്വന്തം ഡാറ്റാബേസ്"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "അവയുടെ ലക്ഷ്യങ്ങൾ നിലനിൽക്കും."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "ഓരോ ഉപകരണത്തിലെയും ആദ്യ ഘട്ടത്തിലെ സന്ദർശകരിൽ ഓരോ ഘട്ടത്തിലും എത്തിയവരുടെ പങ്ക്."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "UTM ഉറവിടം"
 msgid "UTM term"
 msgstr "UTM ടേം"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "കഴിഞ്ഞ 30 മിനിറ്റിലെ സന്ദർശകർ"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "ഇന്നത്തെ സന്ദർശകർ"
 
@@ -2462,7 +2597,6 @@ msgstr "ലക്ഷ്യത്തിൽ എത്തിയ സന്ദർശ�
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Do Not Track അല്ലെങ്കിൽ Global Privacy Control ഉള്ള സന്ദർശകർ ഒന്നും അയയ്ക്കില്ല, അതിനാൽ അവരെ ഇവിടെയും എണ്ണില്ല. ഉപേക്ഷിച്ച ഇവന്റിനെക്കുറിച്ച് അതിന്റെ എണ്ണം ഒഴികെ ഒന്നും സൂക്ഷിക്കുന്നില്ല."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "സന്ദർശനങ്ങൾ"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "ആഴ്ച {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "പ്രതിവാരം"
 
@@ -2538,6 +2673,10 @@ msgstr "ലക്ഷ്യത്തിന്റെ ഇവന്റുകൾ വ�
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "എന്ത് എക്സ്പോർട്ട് ചെയ്യണം"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "ഇല്ലാതാക്കുമ്പോൾ"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

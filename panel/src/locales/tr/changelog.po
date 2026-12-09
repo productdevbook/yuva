@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: zamanlanmış yayınlama başarısız oldu"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Bunu yayınlama izni olan bir üye değiştirir."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Yayındaki bir yazının etiketlerini yayınlama yetkisi olan bir üye değiştirir."
@@ -14,6 +23,10 @@ msgstr "Yayındaki bir yazının etiketlerini yayınlama yetkisi olan bir üye d
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Herkese açık bir sayfa, bir akış ve widget müşterilerinize yenilikleri anlatır. Henüz hiçbir şey herkese açık değil."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Adres"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Tüm diller"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Kitle"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Değiştir"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Zamanı değiştir"
 
@@ -64,7 +82,7 @@ msgstr "Taslak bülten oluştur"
 msgid "Create post"
 msgstr "Yazı oluştur"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Tarih"
 
@@ -108,6 +126,7 @@ msgstr "Silindi"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Yazıları ve çevirileri silinir. Herkese açık adres, akış ve widget bölümü durur."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Taslak"
@@ -120,16 +139,29 @@ msgstr "Taslak gönderildi. Bir sahip veya yönetici yayınlayabilir."
 msgid "Drafts"
 msgstr "Taslaklar"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-posta"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-posta: yazıdan oluşturulan bültenlerin alıcıları."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Tüm çeviriler silinir. Kayıttan hazırlanan bültenler kalır."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "herkes"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Düzeltildi"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "{at} tarihinde kendiliğinden yayınlanır."
 
@@ -145,6 +177,11 @@ msgstr "Herkese açık sayfadan, akıştan ve widget’tan kalkar. Taslaklar kal
 msgid "It had no text in the main language."
 msgstr "Ana dilde metni yoktu."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Hâlâ taslak ve kimse görmedi."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Taslağı silinir. Diğer diller kalır."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Etiket"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Etiketler"
 msgid "Language"
 msgstr "Dil"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Diller"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Son {days} gün"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Listeler"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "İncele"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Bunu abonelere e-postayla gönder"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Abonelere gönderildi"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Taslak bir bülten hazırlar ve açar. Siz gözden geçirmeden hiçbir şey gönderilmez."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Yazıdan taslak bir bülten oluşturur; siz gözden geçirmeden hiçbir şey gönderilmez."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Henüz bir şey anlatılmadı"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Bir ile üç arasında etiket."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Sayfayı aç"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "sayfa görüntüleme"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Görsel"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Yazı"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Yazı silindi"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "yayınlanan yazı"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Yazının önizlemesi"
 msgid "Product"
 msgstr "Ürün"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Herkese açık sayfa"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Yayınlar"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Yayınla"
 
@@ -236,34 +300,41 @@ msgstr "Yayınla"
 msgid "Publish changes"
 msgstr "Değişiklikleri yayınla"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Şimdi yayınla"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Yayında"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Zamanlanmış yayınlama başarısız oldu."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Zamanlanmış yayınlama başarısız oldu"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Okurlar bunu {where} adresinde görür; web sohbetinde ve uygulamalarda da yeni olarak gösterilir."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Kaldır"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "İncele"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Zamanla"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Yeniden zamanla"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Zamanlama başarısız oldu"
@@ -278,6 +349,15 @@ msgstr "Bu yazıyı zamanla"
 msgid "Scheduled"
 msgstr "Zamanlandı"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0} tarafından zamanlandı."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Zamanlandı: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Yazılarda ara"
@@ -285,6 +365,14 @@ msgstr "Yazılarda ara"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Sayfada gör"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Seç: {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Gösterilenlerin tümünü seç"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Gönderim kanalı"
 msgid "Settings"
 msgstr "Ayarlar"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "yeni olarak gösterilir"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Web sohbetinde ve uygulamalarda gösterilir"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Bir başlıkla başlayın. Metni sonra yazarsınız."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Durum"
 
@@ -313,6 +410,10 @@ msgstr "Abone: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Aboneler"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "aboneye e-posta gönderildi, {mails} yazıdan"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Zamanlayan üye artık yayınlayamayabilir."
 msgid "This changelog no longer exists."
 msgstr "Bu değişiklik günlüğü artık yok."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Bu yazı zamanlanmış. Bunu yayınlama yetkisi olan bir üye yapar."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Bu yazı zamanlandı."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Çeviri silindi"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Yayından kaldır"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Yayında değil"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Zamanlamayı kaldır"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Başlıksız"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Yenilikler ayarları"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Sayfada görüntüle"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Herkese açık sayfayı görüntüle"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Web sohbeti ve uygulamalar"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

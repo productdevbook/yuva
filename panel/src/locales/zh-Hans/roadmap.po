@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, other {# 条评论}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, other {# 条关联反馈}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, other {# 票}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "已关联 {0} 条"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, other {# 个想法}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} 条已关联反馈"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, other {另有 # 票}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "{pending} 条帖子等待审批"
 msgid "{votes} votes"
 msgstr "{votes} 票"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0>于 {date} 提出了建议"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "添加网页聊天渠道"
@@ -27,6 +59,10 @@ msgstr "添加网页聊天渠道"
 msgid "Add idea"
 msgstr "添加创意"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "所有反馈"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "所有阶段"
@@ -34,6 +70,10 @@ msgstr "所有阶段"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "批准"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "看板"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "看板已删除"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "聊天渠道"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "关闭"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "删除看板及其想法、投票、回复和阶段历史。已关联的
 msgid "Description"
 msgstr "描述"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "将卡片拖到另一个阶段；关联反馈的进度会随之移动。"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "关于此产品、尚未归属任何想法的反馈。"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "未关联想法的反馈"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "好消息：“{title}”已发布。感谢你的提议。"
@@ -85,6 +141,10 @@ msgstr "隐藏"
 msgid "Idea added"
 msgstr "创意已添加"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "个想法已上线"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "创意、投票和阶段,以及每个创意背后的反馈。目前尚未公开任何内容。"
@@ -93,9 +153,22 @@ msgstr "创意、投票和阶段,以及每个创意背后的反馈。目前尚�
 msgid "Issues"
 msgstr "问题"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "它已被隐藏，不再接受更改。请在<0>{targetName}</0>中继续。"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "最近 {days} 天"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "关联问题"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "关联到想法"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "已将关联的反馈设为“{progress}”：{set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "将获得进度“{progress}”的已关联反馈：{linked} 条中的 {gets} 条。"
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "已关联到{title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "支持 Markdown。"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "合并"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "将“{from}”合并到“{0}”？"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "合并到另一个想法"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "已合并"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "呼声最高"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "想法已移到 {stage}"
 msgid "New idea"
 msgstr "新想法"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "个新想法"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "个新想法，{0} 个等待审批"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "没有匹配的想法。"
 
@@ -160,18 +270,54 @@ msgstr "没有匹配的想法。"
 msgid "No ideas yet"
 msgstr "还没有创意"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "没有关联的反馈"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "还没有人投票。"
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "关"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "你批准某位读者后，其之后的建议会立即显示"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "未结"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "打开看板"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "可选。将作为你对该创意的公开回复发布。支持 Markdown。"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "页面浏览量"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "选择此看板的一个想法"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "选择要保留的想法。投票、关联反馈和评论会移到它那里。"
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "产品"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "公开地址"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "路线图设置"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "搜索想法"
 
@@ -204,11 +352,20 @@ msgstr "搜索想法"
 msgid "Settings"
 msgstr "设置"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "已上线的想法不再接受新的投票。"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "显示更多"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "展示你的计划,让客户投票,并在上线时通知他们。"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "阶段"
@@ -217,17 +374,25 @@ msgstr "阶段"
 msgid "Stage history"
 msgstr "阶段历史"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "读者提议"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "读者的建议"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "等待审批的建议"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "通知关注者"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "该想法会被隐藏并锁定，其读者会看到指向另一个想法的说明。此操作无法撤销。"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "合并到的想法"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "公开看板会嵌入产品的网页聊天,而该产品还没有。"
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "公开看板会嵌入此聊天，你的团队创建的想法会归档到其中。"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "此想法已合并"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "标题"
@@ -249,9 +418,25 @@ msgstr "标题"
 msgid "Unlink {key}"
 msgstr "取消关联 {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "未命名的联系人"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "在看板上查看"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "在公开看板上查看"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "投票者"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "票"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "票数"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "无论哪种方式,投票和回复都可用。被标记为垃圾内容的作者始终需要等待。"
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "谁投了票"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

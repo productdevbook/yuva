@@ -47,6 +47,10 @@ msgstr "Et design kan ha høyst 200 blokker."
 msgid "A design can hold one message block."
 msgstr "Et design kan ha én meldingsblokk."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Et design er hvordan utsendelser, utløste e-poster og svar i samtaler ser ut. En planlagt utsendelse går med versjonen den ble planlagt med; å endre designet senere endrer den ikke."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Et felt uten reserveverdi kan gi et hull, som «Hei ,»."
@@ -94,6 +98,10 @@ msgstr "Det ligger igjen en oversettelse for en blokk som ikke lenger har tekst.
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "En versjon lagres høyst hvert tiende minutt mens du redigerer, når du lagrer for hånd, når du gjenoppretter en og når noen andres lagring vinner en konflikt. De nyeste 50 blir værende."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Avbrutt. {name} blir der den var."
 msgid "Centre"
 msgstr "Midtstilt"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Endret et annet sted"
@@ -296,6 +308,10 @@ msgstr "Kode"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Farge"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Bilder"
 msgid "Images can be at most 10 MB."
 msgstr "Bilder kan være høyst 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "I samtaler"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "I bruk"
@@ -708,6 +728,7 @@ msgstr "Språkinnstillinger"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Språk"
@@ -945,9 +966,17 @@ msgstr "Ett design med én versjon per språk. Det første du velger, er basen."
 msgid "One under the other on narrow screens."
 msgstr "Én under den andre på smale skjermer."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Original ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Eiere og administratorer lager design. Arkiverte design forlater listen og beholder versjonene sine; utkast som bruker dem, sendes fortsatt."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Telefoner"
 msgid "Pick a colour"
 msgstr "Velg en farge"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Velg en mal for å se den her og lage et design av den."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Velg en mal; den kopieres som et design, og du kan endre alt i den."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Velg et bilde fra biblioteket ditt."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Fjerne {language} og tekstene?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Fjern lenke"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Velg alle viste design"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Velg designet under markøren"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Valgt mal"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Start"
 msgid "Start from an empty mail with simple colours."
 msgstr "Start fra en tom e-post med enkle farger."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Start fra en tom side"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Gjennomstreking"
@@ -1259,6 +1312,10 @@ msgstr "System"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Ta den ut av disse designene først, eller arkiver dem:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Malgalleri"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Laster opp …"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Bruk «{title}»"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Bruk malen «{title}»"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# zoekopdracht} other {# zoekopdrachten}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {Lezers openden # gesprek na dit artikel} other {Lezers openden # gesprekken na dit artikel}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} artikelen, {1} collecties"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} ja, {1} nee"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# artikel} other {# artikelen}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {vond het nuttig, # stem} other {vonden het nuttig, # stemmen}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# artikel} other {# artikelen}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Een voormalig teamlid"
@@ -76,19 +118,30 @@ msgstr "Subcollectie toevoegen"
 msgid "Add the languages in the settings, then import again."
 msgstr "Voeg de talen toe in de instellingen en importeer dan opnieuw."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "Het helpt ook om de woorden die lezers gebruiken toe te voegen aan de zoekwoorden van een artikel."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "Adres"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "Alle"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "Alle artikelen"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Een adres, een link of een nummer"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "Een API-sleutel"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "Een https-afbeelding."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Artikel"
@@ -106,6 +159,10 @@ msgstr "Artikel"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Artikel verwijderd"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "artikelweergaven"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "Filters wissen"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "Sluiten"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "Code"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "Collectie"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "Collecties"
@@ -211,6 +271,23 @@ msgstr "Collecties"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Collecties groeperen artikelen zodat bezoekers kunnen bladeren. Artikelen kunnen ook zonder collectie blijven."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "Vergelijken met de gepubliceerde versie"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "Gesprekken"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "Gestarte gesprekken"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "Geteld over de afgelopen 30 dagen."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "Verwijdert de collecties, artikelen, revisies en tellers. Het openbare a
 msgid "Description"
 msgstr "Beschrijving"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "Verschillen"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "Downloaden als CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "Concept"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "Concept van {author}, opgeslagen {0}."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "Bewerken"
 msgid "Edit collection"
 msgstr "Collectie bewerken"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "Het artikel bewerken"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Leeg"
@@ -326,7 +416,6 @@ msgstr "Leeg"
 msgid "Every collection"
 msgstr "Elke collectie"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "Elke zoekopdracht vond iets."
@@ -340,9 +429,17 @@ msgstr "Elke vertaling, de revisies en de tellers worden verwijderd."
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "Vonden het nuttig"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Van een Zendesk Guide- of Help Scout Docs-site, met vertalingen en afbeeldingen, als concepten."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "Volledig rapport"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "Helpcentrum verwijderd"
 msgid "Help center settings"
 msgstr "Instellingen van het helpcentrum"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Nuttig"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "Verborgen omdat het op persoonsgegevens leek."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "Open in Help Scout Je profiel, dan API-sleutels. De sleutel wordt verwijderd als de import eindigt."
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "In de afgelopen 30 dagen vond {share} van de lezers die stemden het nuttig."
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "In"
@@ -432,17 +538,35 @@ msgstr "Taal"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Talen"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "Laatste {0} dagen"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "Laatste {d} dagen"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "Laatste 30 dagen"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "Laatst opgeslagen {0} door {author}."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "Regels die uit de gepubliceerde versie zijn verwijderd, zijn rood; regels die het concept toevoegt, zijn groen."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "Logo-URL"
 msgid "Mail"
 msgstr "Mail"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "Collecties beheren"
 
@@ -515,6 +639,10 @@ msgstr "Geen artikel kreeg een “nee” in deze periode."
 msgid "No article matches."
 msgstr "Geen artikel komt overeen."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "Geen artikel of concept komt overeen."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "In deze periode is geen artikel gelezen."
@@ -525,6 +653,7 @@ msgstr "Nog geen artikelen"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Geen collectie"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "Eén pad per regel. De chatwidget stelt dit artikel daar voor."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "Slechts {0} van de lezers vond het nuttig. Lezers schreven je direct nadat ze het hadden gelezen."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "Site openen"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "Wijzigingen publiceren"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "Wijzigingen publiceren"
 msgid "Published"
 msgstr "Gepubliceerd"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "Gepubliceerd {0}."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Vraagteken"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "Gelezen, geen gesprek"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "Lezers zien de gepubliceerde versie totdat je de wijzigingen publiceert."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "Lezers schreven je direct nadat ze het hadden gelezen."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "Weergaven"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "Weergaven min gesprekken. Weergaven zijn bij benadering: één per adres, artikel en uur."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "weergaven die een gesprek werden"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "Weergaven, nuttig en gesprekken tellen de afgelopen {0} dagen. Gesprekken zijn die welke een lezer direct na het lezen van het artikel startte."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "Rapportperiode"
 msgid "Restore this version"
 msgstr "Deze versie herstellen"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Hersteld"
@@ -638,6 +813,7 @@ msgstr "Een versie herstellen vervangt het concept. De gepubliceerde tekst blijf
 msgid "Results opened"
 msgstr "Geopende resultaten"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "Opslaan"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Opgeslagen"
@@ -683,18 +860,30 @@ msgstr "Zoekwoorden"
 msgid "Searches"
 msgstr "Zoekopdrachten"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Zoekopdrachten zonder resultaat"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "Het volledige rapport bekijken"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "zoekopdrachten, {0} zonder resultaat"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "{title} selecteren"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "Alle getoonde selecteren"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Verzonden"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "Verzonden in een chat"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "Gestart"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "Voorstellen op pagina’s"
 msgid "Team"
 msgstr "Team"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "Het concept is gelijk aan de gepubliceerde versie."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "De pagina werkt niet meer voor bezoekers. Het concept blijft, en je kunt het opnieuw publiceren."
@@ -763,9 +957,21 @@ msgstr "De pagina’s werken niet meer voor bezoekers. De concepten blijven en u
 msgid "The read-only sign-in of this migration is reused."
 msgstr "De alleen-lezeninlog van deze migratie wordt hergebruikt."
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "Dit artikel"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "Dit artikel is te lang om hier te vergelijken."
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "Dit helpcentrum bestaat niet meer."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "keer verzonden in een chat"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "Deze vertaling depubliceren?"
 msgid "Unpublished"
 msgstr "Niet gepubliceerd"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "Naamloos"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "Bijgewerkt"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "Versie hersteld in het concept"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "Op de pagina bekijken"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "De openbare pagina bekijken"
 msgid "Views"
 msgstr "Weergaven"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "Weergaven, 7 dagen"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "Wat lezers niet konden vinden"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Wat lezers deden"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "Woorden die bezoekers typten en die niets vonden. Een nieuw artikel voor
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Schrijven"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "Een artikel schrijven"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

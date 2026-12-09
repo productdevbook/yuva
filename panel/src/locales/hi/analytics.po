@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(सेट नहीं)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# पूर्णता} other {# पूर्णताएँ}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# बातचीत} other {# बातचीत}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# अंक} other {# अंक}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# पंक्ति} other {# पंक्तियाँ}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# चरण} other {# चरण}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {गोल “{goal}” का # कन्वर्�
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "इस रेंज में {count}, तुलना के दिनों में कोई नहीं।"
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} विज़िटर"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "सभी फ़नल"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "सभी गोल"
 
@@ -342,6 +367,16 @@ msgstr "ऑडियंस"
 msgid "Available until {expires}"
 msgstr "{expires} तक उपलब्ध"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "औसत"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "पहले {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "बॉट"
@@ -375,9 +410,17 @@ msgstr "ब्राउज़र"
 msgid "Browser version"
 msgstr "ब्राउज़र वर्शन"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "डिवाइस के अनुसार"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "इसे ब्राउज़र में एक बार कॉल करें। सर्वर रेंडरिंग के दौरान यह कुछ नहीं करता।"
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "लौटे, पहले चार"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "इन दिनों से तुलना करें"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "तुलना के दिन"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "पिछली अवधि से तुलना"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "कस्टम और बिल्ट-इन इवेंट।"
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "कस्टम रेंज…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "दैनिक"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "छोड़े गए"
 msgid "E-mail"
 msgstr "ई-मेल"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "हर पंक्ति उन विज़िटर की है जो तब पहली बार आए; हर खाना उनमें से उनका हिस्सा है जो बाद में लौटे।"
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} के साथ इवेंट {event}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "फ़ीडबैक"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "100 से कम व्यू"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "आँकड़े"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "गोल में गिरावट"
 msgid "Goals"
 msgstr "गोल"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "पिछले 30 मिनट के गोल"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "इसके अनुसार समूहित करें"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "जिनका पता हटाया गया"
@@ -1040,6 +1108,10 @@ msgstr "होस्ट"
 msgid "Host or app"
 msgstr "होस्ट या ऐप"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "घंटेवार"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "इंस्टॉल कैसे करें"
@@ -1051,6 +1123,14 @@ msgstr "इवेंट कैसे भेजें"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "मैंने सहेज लिया"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "चौथे महीने में यह <0>{b}</0> है।"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "चौथे सप्ताह में यह <0>{b}</0> है।"
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "पिछले 28 दिन"
 msgid "Last 30 days"
 msgstr "पिछले 30 दिन"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "पिछले 30 मिनट, हर 15 सेकंड में ताज़ा"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "पिछले 6 महीने"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "पिछले 90 दिन"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "आख़िरी इवेंट"
@@ -1187,6 +1272,10 @@ msgstr "इनबॉक्स लिंक करें"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "साइन-इन यूज़र को उनके कॉन्टैक्ट से जोड़ें"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "लाइव"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "नया रेफ़रर"
 msgid "New share link"
 msgstr "नया शेयर लिंक"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "कोहोर्ट का नया आधा हिस्सा"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "कोई तुलना नहीं"
@@ -1391,6 +1484,10 @@ msgstr "इस रेंज के लिए उपलब्ध नहीं।"
 msgid "Not helpful"
 msgstr "उपयोगी नहीं"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "अलग से नहीं दिखाए गए: {leftText}।"
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "नोट"
@@ -1414,6 +1511,18 @@ msgstr "इस रेंज में कुछ नहीं गिना गय
 msgid "Notify me"
 msgstr "मुझे सूचित करें"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "पहली बार आने वाले विज़िटर में से <0>{a}</0> एक दिन बाद लौटते हैं।"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "पहली बार आने वाले विज़िटर में से <0>{a}</0> एक महीने बाद लौटते हैं।"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "पहली बार आने वाले विज़िटर में से <0>{a}</0> एक सप्ताह बाद लौटते हैं।"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "पहले चरण तक पहुँचे विज़िटर में से उतने आख़िरी चरण तक भी पहुँचे, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "बंद"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "केवल उन विज़िटर को दिया जाता है जो आपके सहमति टूल में सहमत होते हैं। बाकी सभी पहले की तरह ही गिने जाते हैं, एक बार में एक दिन और डिवाइस पर कुछ संग्रहीत किए बिना।"
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "कोहोर्ट का पुराना आधा हिस्सा"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "72 घंटे से पुराना। ऐप कनेक्शन के बिना इवेंट अधिकतम इतने समय तक रखते हैं।"
@@ -1437,6 +1550,10 @@ msgstr "{email} को जा रहा है।"
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "हर महीने की 1 तारीख़ को 08:00 बजे {zone} में, पिछले महीने के बारे में।"
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "चौथे दिन यह <0>{b}</0> है।"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "स्निपेट लगाकर अपनी साइट का �
 msgid "Open consent features"
 msgstr "सहमति फ़ीचर खोलें"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "खुली लाइव चैट"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "रिपोर्ट खोलें"
@@ -1514,6 +1635,7 @@ msgstr "ऑर्गेनिक सर्च"
 msgid "OS version"
 msgstr "OS वर्शन"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "अन्य"
@@ -1550,6 +1672,10 @@ msgstr "अपना डोमेन"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "ओनर और एडमिन गोल से फ़नल बनाते हैं। वे यहाँ हर चरण की गिरावट के साथ दिखते हैं।"
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "गोल ओनर और एडमिन बनाते हैं। दर प्रति 100 विज़िटर पर कन्वर्ज़न है।"
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "प्लेटफ़ॉर्म"
 msgid "Platforms"
 msgstr "प्लेटफ़ॉर्म"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "पिछली अवधि {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "उत्पाद"
@@ -1752,6 +1882,7 @@ msgstr "स्क्रिप्ट को हर पेज के head मे�
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "इन लिंक को अपने प्राइवेसी पेज पर रखें। ऑप्ट-आउट करना ही एकमात्र चीज़ है जो स्क्रिप्ट विज़िटर के डिवाइस पर संग्रहीत करती है, और केवल तब जब वे माँगें। Do Not Track या Global Privacy Control वाले विज़िटर कभी नहीं गिने जाते।"
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1842,11 +1973,6 @@ msgstr "कॉम्पोनेंट को रूट लेआउट मे�
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
-msgstr "रिपोर्ट"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
 msgstr "रिपोर्ट"
 
 #: src/features/analytics/Overview.tsx
@@ -2067,12 +2193,17 @@ msgstr "फिर से शुरू करें"
 msgid "Started a conversation"
 msgstr "बातचीत शुरू की"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "चरण"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "चरण {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "चरण"
 
@@ -2128,6 +2259,10 @@ msgstr "फ़ाइलें सबके लिए हट गई हैं।"
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "पहला इवेंट {at} पर आया।"
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "हटाए गए फ़नल के गोल बने रहते हैं; केवल यह रिपोर्ट जाती है।"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "रिपोर्ट लोड नहीं हो सकी"
 msgid "The server’s own database"
 msgstr "सर्वर का अपना डेटाबेस"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "इनके गोल रहते हैं।"
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "हर डिवाइस के पहले चरण के विज़िटर में से हर चरण तक पहुँचने वालों का हिस्सा।"
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "UTM स्रोत"
 msgid "UTM term"
 msgstr "UTM टर्म"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "पिछले 30 मिनट में विज़िटर"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "आज के विज़िटर"
 
@@ -2462,7 +2597,6 @@ msgstr "गोल तक पहुँचे विज़िटर, प्रत�
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Do Not Track या Global Privacy Control वाले विज़िटर कुछ नहीं भेजते, इसलिए वे यहाँ भी नहीं गिने जाते। छोड़े गए इवेंट के बारे में उसकी गिनती के सिवा कुछ नहीं रखा जाता।"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "विज़िट"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "सप्ताह {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "साप्ताहिक"
 
@@ -2538,6 +2673,10 @@ msgstr "गोल के इवेंट ने क्या वहन किय
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "क्या एक्सपोर्ट करें"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "हटाए जाने पर"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

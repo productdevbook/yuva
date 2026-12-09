@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: ajastettu julkaisu epäonnistui"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Julkaisuoikeuden omaava jäsen muuttaa sitä."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Jäsen, jolla on julkaisuoikeus, muuttaa julkaistun julkaisun tunnisteita."
@@ -14,6 +23,10 @@ msgstr "Jäsen, jolla on julkaisuoikeus, muuttaa julkaistun julkaisun tunnisteit
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Julkinen sivu, syöte ja widget kertovat asiakkaille, mikä on uutta. Mitään ei ole vielä julkista."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Osoite"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Kaikki kielet"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Yleisö"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Vaihda"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Muuta ajankohtaa"
 
@@ -64,7 +82,7 @@ msgstr "Luo luonnos joukkolähetyksestä"
 msgid "Create post"
 msgstr "Luo julkaisu"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Päivämäärä"
 
@@ -108,6 +126,7 @@ msgstr "Poistettu"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Poistaa sen julkaisut ja käännökset. Julkinen osoite, syöte ja widget-osuus lakkaavat toimimasta."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Luonnos"
@@ -120,16 +139,29 @@ msgstr "Luonnos lähetetty. Omistaja tai ylläpitäjä voi julkaista sen."
 msgid "Drafts"
 msgstr "Luonnokset"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "Sähköposti"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "Sähköposti: viestistä tehtyjen joukkolähetysten vastaanottajat."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Kaikki käännökset poistetaan. Siitä tehdyt joukkolähetykset säilyvät."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "kaikki"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Korjattu"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Julkaistaan itsestään {at}."
 
@@ -145,6 +177,11 @@ msgstr "Se poistuu julkiselta sivulta, syötteestä ja widgetistä. Luonnokset s
 msgid "It had no text in the main language."
 msgstr "Siinä ei ollut tekstiä pääkielellä."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Se on yhä luonnos, eikä kukaan ole nähnyt sitä."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Sen luonnos poistetaan. Muut kielet säilyvät."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Tunniste"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Tunnisteet"
 msgid "Language"
 msgstr "Kieli"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Kielet"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Viimeiset {days} päivää"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Listat"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Ulkoasu"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Lähetä tilaajille sähköpostilla"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Lähetetty tilaajille"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Tekee joukkolähetyksen luonnoksen ja avaa sen. Mitään ei lähetetä, ennen kuin tarkistat sen."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Tekee viestistä luonnosjoukkolähetyksen; mitään ei lähetetä, ennen kuin tarkistat sen."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Ei vielä kerrottu"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Yhdestä kolmeen tunnistetta."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Avaa sivu"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "sivun katselukertaa"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Kuva"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Julkaisu"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Julkaisu poistettu"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "julkaistua viestiä"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Julkaisun esikatselu"
 msgid "Product"
 msgstr "Tuote"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Julkinen sivu"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Julkiset sivut"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Julkaise"
 
@@ -236,34 +300,41 @@ msgstr "Julkaise"
 msgid "Publish changes"
 msgstr "Julkaise muutokset"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Julkaise nyt"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Julkaistu"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Ajastettu julkaisu epäonnistui."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Ajastettu julkaisu epäonnistui"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Lukijat näkevät sen kohteessa {where} sekä uutena verkkochatissa ja sovelluksissa."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Poista"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Tarkista"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Ajasta"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Ajasta uudelleen"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Ajastus epäonnistui"
@@ -278,6 +349,15 @@ msgstr "Ajasta tämä julkaisu"
 msgid "Scheduled"
 msgstr "Ajastettu"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Ajastanut: {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Ajastettu: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Hae julkaisuja"
@@ -285,6 +365,14 @@ msgstr "Hae julkaisuja"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Näytä sivulla"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Valitse {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Valitse kaikki näkyvät"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Lähetä kautta"
 msgid "Settings"
 msgstr "Asetukset"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "näytetty uutena"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Näytetään verkkochatissa ja sovelluksissa"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Aloita otsikolla. Kirjoitat tekstin seuraavaksi."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Tila"
 
@@ -313,6 +410,10 @@ msgstr "Tilaajia: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Tilaajat"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "tilaajalle lähetetty sähköposti, {mails} viestistä"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Sen ajastanut jäsen ei ehkä enää saa julkaista."
 msgid "This changelog no longer exists."
 msgstr "Tätä muutoslokia ei ole enää olemassa."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Tämä julkaisu on ajastettu. Jäsen, jolla on julkaisuoikeus, tekee sen."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Tämä viesti on ajastettu."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Käännös poistettu"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Poista julkaisusta"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Julkaisematon"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Peruuta ajastus"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Nimetön"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Päivitysten asetukset"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Näytä sivulla"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Näytä julkinen sivu"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Verkkochat ja sovellukset"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

@@ -47,6 +47,10 @@ msgstr "Desain dapat memuat paling banyak 200 blok."
 msgid "A design can hold one message block."
 msgstr "Satu desain hanya bisa memuat satu blok pesan."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Desain adalah tampilan siaran massal, e-mail terpicu, dan balasan di percakapan. Siaran massal terjadwal berjalan dengan versi saat dijadwalkan; mengubah desain nanti tidak mengubahnya."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Bidang tanpa nilai cadangan dapat meninggalkan celah, seperti “Halo ,”."
@@ -94,6 +98,10 @@ msgstr "Tersisa terjemahan untuk blok yang sudah tidak punya teks."
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Satu versi disimpan paling sering setiap sepuluh menit saat Anda mengedit, saat Anda menyimpan manual, saat Anda memulihkan satu, dan saat simpanan orang lain menang dalam konflik. 50 terbaru tetap ada."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Dibatalkan. {name} tetap di tempatnya."
 msgid "Centre"
 msgstr "Tengah"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Diubah di tempat lain"
@@ -296,6 +308,10 @@ msgstr "Kode"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Warna"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Gambar"
 msgid "Images can be at most 10 MB."
 msgstr "Gambar paling besar 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "Di percakapan"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "Sedang dipakai"
@@ -708,6 +728,7 @@ msgstr "Pengaturan bahasa"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Bahasa"
@@ -945,9 +966,17 @@ msgstr "Satu desain dengan satu versi per bahasa. Bahasa pertama yang Anda pilih
 msgid "One under the other on narrow screens."
 msgstr "Bertumpuk di layar sempit."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Asli ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Pemilik dan admin membuat desain. Desain yang diarsipkan keluar dari daftar dan mempertahankan versinya; draf yang memakainya tetap terkirim."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Ponsel"
 msgid "Pick a colour"
 msgstr "Pilih warna"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Pilih templat untuk melihatnya di sini dan membuat desain darinya."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Pilih templat; templat disalin sebagai desain dan Anda dapat mengubah semuanya."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Pilih gambar dari pustaka Anda."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Hapus {language} beserta teksnya?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Hapus tautan"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Pilih semua desain yang ditampilkan"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Pilih desain di bawah kursor"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Templat terpilih"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Mulai"
 msgid "Start from an empty mail with simple colours."
 msgstr "Mulai dari email kosong dengan warna sederhana."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Mulai dari halaman kosong"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Coret"
@@ -1259,6 +1312,10 @@ msgstr "Sistem"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Keluarkan dari desain ini dulu, atau arsipkan:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Galeri templat"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Mengunggah…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Gunakan “{title}”"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Pakai templat “{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

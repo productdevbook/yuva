@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(未設定)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, other {# 次完成}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, other {# 個對話}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# 個點}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, other {# 行}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# 個步驟}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, other {目標「{goal}」有 # 次轉化,之前一週日
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "此範圍內 {count},對比的日子裡沒有。"
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}，{visitors} 位訪客"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "所有漏斗"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "所有目標"
 
@@ -342,6 +367,16 @@ msgstr "受眾"
 msgid "Available until {expires}"
 msgstr "可用至 {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "平均"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "此前 {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "機器人"
@@ -375,9 +410,17 @@ msgstr "瀏覽器"
 msgid "Browser version"
 msgstr "瀏覽器版本"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "按裝置"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "在瀏覽器中呼叫一次。在服務端渲染期間它不會執行任何操作。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "回訪，前四個"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "與這些日子對比"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "對比的日子"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "與上一時段相比"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "自訂事件和內建事件。"
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "自訂範圍…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "每日"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "已丟棄"
 msgid "E-mail"
 msgstr "電子郵件"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "每一行是當時首次到訪的訪客；每個單元格是其中之後再次回訪的比例。"
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "事件 {event},{key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "反饋"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "瀏覽不足 100 次"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "資料"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "目標下滑"
 msgid "Goals"
 msgstr "目標"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "最近 30 分鐘的目標"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "分組依據"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "已刪除位址"
@@ -1040,6 +1108,10 @@ msgstr "主機"
 msgid "Host or app"
 msgstr "主機或應用程式"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "每小時"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "如何安裝"
@@ -1051,6 +1123,14 @@ msgstr "如何傳送事件"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "我已儲存"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "在第四個月為 <0>{b}</0>。"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "在第四周為 <0>{b}</0>。"
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "最近 28 天"
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "最近 30 分鐘，每 15 秒重新整理一次"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "最近 6 個月"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "最近 90 天"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "最近事件"
@@ -1187,6 +1272,10 @@ msgstr "關聯收件匣"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "將已登入使用者關聯到其聯絡人"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "即時"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "新的引薦來源"
 msgid "New share link"
 msgstr "新建共享連結"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "較新的一半群組"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "不對比"
@@ -1391,6 +1484,10 @@ msgstr "此範圍不可用。"
 msgid "Not helpful"
 msgstr "沒有幫助"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "不單獨顯示：{leftText}。"
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "備註"
@@ -1414,6 +1511,18 @@ msgstr "此範圍內沒有統計到任何內容。"
 msgid "Notify me"
 msgstr "通知我"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "首次到訪的訪客中，<0>{a}</0> 在一天後回訪。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "首次到訪的訪客中，<0>{a}</0> 在一個月後回訪。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "首次到訪的訪客中，<0>{a}</0> 在一週後回訪。"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "到達第一步的訪客中,有這些比例到達了最後一步,{from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "關"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "只對在你的同意工具中同意的訪客提供。其他所有人的統計方式與以前完全一樣:按天統計,裝置上不儲存任何內容。"
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "較早的一半群組"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "早於 72 小時。應用程式在沒有網路時最多保留事件這麼久。"
@@ -1437,6 +1550,10 @@ msgstr "正在發往 {email}。"
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "每月 1 日 {zone} 08:00,彙報上個月的情況。"
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "在第四天為 <0>{b}</0>。"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "開啟已放置程式碼片段的網站頁面。啟用了 Do Not Track �
 msgid "Open consent features"
 msgstr "開啟同意功能"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "進行中的即時聊天"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "開啟報告"
@@ -1514,6 +1635,7 @@ msgstr "自然搜尋"
 msgid "OS version"
 msgstr "系統版本"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "其他"
@@ -1550,6 +1672,10 @@ msgstr "自有域名"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "所有者和管理員用目標建立漏斗。它們會連同每一步的流失顯示在這裡。"
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "所有者和管理員建立目標。比率為每 100 位訪客的轉化數。"
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "平臺"
 msgid "Platforms"
 msgstr "平臺"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "上一時段 {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "產品"
@@ -1752,6 +1882,7 @@ msgstr "把指令碼放在每個頁面的 head 中。它會統計頁面瀏覽,�
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "把這些連結放在你的隱私頁面上。退出統計是指令碼在訪客裝置上儲存的唯一內容,而且僅在對方要求時才會儲存。帶有 Do Not Track 或 Global Privacy Control 的訪客絕不會被統計。"
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1842,11 +1973,6 @@ msgstr "在根佈局中渲染該元件一次。它不渲染任何內容;其下�
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
-msgstr "報告"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
 msgstr "報告"
 
 #: src/features/analytics/Overview.tsx
@@ -2067,12 +2193,17 @@ msgstr "重新開始"
 msgid "Started a conversation"
 msgstr "發起了對話"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "步驟"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "第 {0} 步"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "步驟"
 
@@ -2128,6 +2259,10 @@ msgstr "這些檔案將對所有人刪除。"
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "第一個事件在 {at} 到達。"
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "已刪除漏斗的目標會保留；只會刪除此報告。"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "無法載入報告"
 msgid "The server’s own database"
 msgstr "伺服器自己的資料庫"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "它們的目標會保留。"
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "每種裝置在第一步的訪客中，到達各步驟的比例。"
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "UTM 來源"
 msgid "UTM term"
 msgstr "UTM 關鍵詞"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "最近 30 分鐘的訪客"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "今日訪客"
 
@@ -2462,7 +2597,6 @@ msgstr "達成目標的訪客,按天統計,按範圍內的天數相加。"
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "帶有 Do Not Track 或 Global Privacy Control 的訪客不會傳送任何內容,因此這裡也不會統計他們。對於被丟棄的事件,除了數量之外不保留任何內容。"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "存取"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "第 {i} 週"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "每週"
 
@@ -2538,6 +2673,10 @@ msgstr "目標的事件攜帶的內容,按幣種統計。幣種絕不會被換�
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "要匯出什麼"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "刪除時"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

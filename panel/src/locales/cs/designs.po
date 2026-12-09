@@ -47,6 +47,10 @@ msgstr "Návrh může mít nejvýše 200 bloků."
 msgid "A design can hold one message block."
 msgstr "Návrh může mít jen jeden blok zprávy."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Design určuje, jak vypadají hromadné zprávy, spouštěné e-maily a odpovědi v konverzacích. Naplánovaná hromadná zpráva odejde ve verzi, se kterou byla naplánována; pozdější změna designu ji nezmění."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Pole bez záložní hodnoty může zanechat mezeru, jako „Dobrý den ,“."
@@ -94,6 +98,10 @@ msgstr "Zůstal překlad bloku, který už nemá text."
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Verze se uchovává nejvýše každých deset minut při úpravách, když ukládáte ručně, když jednu obnovíte a když něčí uložení vyhraje konflikt. Nejnovějších 50 zůstává."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Zrušeno. {name} zůstává na místě."
 msgid "Centre"
 msgstr "Na střed"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Změněno jinde"
@@ -296,6 +308,10 @@ msgstr "Kód"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Barva"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Obrázky"
 msgid "Images can be at most 10 MB."
 msgstr "Obrázky mohou mít nejvýše 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "V konverzacích"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "Používá se"
@@ -708,6 +728,7 @@ msgstr "Nastavení jazyků"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Jazyky"
@@ -945,9 +966,17 @@ msgstr "Jeden návrh s verzí pro každý jazyk. První vybraný je základ."
 msgid "One under the other on narrow screens."
 msgstr "Pod sebou na úzkých obrazovkách."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Originál ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Designy vytvářejí vlastníci a správci. Archivované designy zmizí ze seznamu a zachovají své verze; koncepty, které je používají, se stále odesílají."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Telefony"
 msgid "Pick a colour"
 msgstr "Vyberte barvu"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Vyberte šablonu, aby se zde zobrazila, a vytvořte z ní design."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Vyberte šablonu; zkopíruje se jako design a můžete v ní změnit cokoli."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Vyberte obrázek ze své knihovny."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Odebrat {language} a jeho texty?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Odebrat odkaz"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Vybrat všechny zobrazené návrhy"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Vybrat návrh pod kurzorem"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Vybraná šablona"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Začít"
 msgid "Start from an empty mail with simple colours."
 msgstr "Začněte prázdnou zprávou s jednoduchými barvami."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Začít z prázdné stránky"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Přeškrtnutí"
@@ -1259,6 +1312,10 @@ msgstr "Systém"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Nejprve ho z těchto návrhů odeberte, nebo je archivujte:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Galerie šablon"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Nahrává se…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Použít „{title}“"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Použít šablonu „{title}“"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

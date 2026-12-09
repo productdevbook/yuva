@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: η προγραμματισμένη δημοσίευση απέτυχε"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Το αλλάζει ένα μέλος που έχει δικαίωμα δημοσίευσης."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "Ένα μέλος που μπορεί να δημοσιεύει αλλάζει τις ετικέτες μιας δημοσιευμένης ανάρτησης."
@@ -14,6 +23,10 @@ msgstr "Ένα μέλος που μπορεί να δημοσιεύει αλλά
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Μια δημόσια σελίδα, ένα feed και το widget ενημερώνουν τους πελάτες για τα νέα. Τίποτα δεν είναι δημόσιο ακόμη."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Διεύθυνση"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Όλες οι γλώσσες"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Κοινό"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Αλλαγή"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Αλλαγή ώρας"
 
@@ -64,7 +82,7 @@ msgstr "Δημιουργία πρόχειρου μαζικής αποστολή�
 msgid "Create post"
 msgstr "Δημιουργία ανάρτησης"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Ημερομηνία"
 
@@ -108,6 +126,7 @@ msgstr "Διαγράφηκε"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Διαγράφει τις αναρτήσεις και τις μεταφράσεις του. Η δημόσια διεύθυνση, το feed και το τμήμα του widget σταματούν."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Πρόχειρο"
@@ -120,16 +139,29 @@ msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτη�
 msgid "Drafts"
 msgstr "Πρόχειρα"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: οι παραλήπτες των μαζικών αποστολών που γίνονται από την ανάρτηση."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Όλες οι μεταφράσεις διαγράφονται. Οι μαζικές αποστολές που έγιναν από αυτήν παραμένουν."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "όλοι"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Διορθώθηκε"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Γίνεται δημόσια αυτόματα στις {at}."
 
@@ -145,6 +177,11 @@ msgstr "Εξαφανίζεται από τη δημόσια σελίδα, το f
 msgid "It had no text in the main language."
 msgstr "Δεν είχε κείμενο στην κύρια γλώσσα."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Είναι ακόμη πρόχειρο και κανείς δεν το έχει δει."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "Το πρόχειρό της διαγράφεται. Οι άλλες γλώσσες παραμένουν."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Ετικέτα"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Ετικέτες"
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Γλώσσες"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Τελευταίες {days} ημέρες"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Λίστες"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Εμφάνιση"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Αποστολή στους συνδρομητές με email"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Στάλθηκε στους συνδρομητές"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Δημιουργεί μια πρόχειρη μαζική αποστολή και την ανοίγει. Τίποτα δεν στέλνεται μέχρι να την ελέγξετε."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Δημιουργεί πρόχειρο μαζικής αποστολής από την ανάρτηση· τίποτα δεν στέλνεται μέχρι να το ελέγξετε."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Κανείς δεν ενημερώθηκε ακόμη"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Μία έως τρεις ετικέτες."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Άνοιγμα σελίδας"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "προβολές σελίδων"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Εικόνα"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Ανάρτηση"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Η ανάρτηση διαγράφηκε"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "δημοσιευμένες αναρτήσεις"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "Προεπισκόπηση της ανάρτησης"
 msgid "Product"
 msgstr "Προϊόν"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Δημόσια σελίδα"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Δημόσιες σελίδες"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Δημοσίευση"
 
@@ -236,34 +300,41 @@ msgstr "Δημοσίευση"
 msgid "Publish changes"
 msgstr "Δημοσίευση αλλαγών"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Δημοσίευση τώρα"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Δημοσιευμένη"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Η προγραμματισμένη δημοσίευση απέτυχε."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Η προγραμματισμένη δημοσίευση απέτυχε"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Οι αναγνώστες το βλέπουν στο {where} και ως νέο στη συνομιλία ιστού και στις εφαρμογές."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Έλεγχος"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Προγραμματισμός"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Νέος προγραμματισμός"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Ο προγραμματισμός απέτυχε"
@@ -278,6 +349,15 @@ msgstr "Προγραμματισμός αυτής της ανάρτησης"
 msgid "Scheduled"
 msgstr "Προγραμματισμένη"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Προγραμματίστηκε από {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Προγραμματισμένο: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Αναζήτηση αναρτήσεων"
@@ -285,6 +365,14 @@ msgstr "Αναζήτηση αναρτήσεων"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Δείτε την στη σελίδα"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Επιλογή του {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Επιλογή όλων των εμφανιζόμενων"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Αποστολή μέσω"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "εμφανίστηκε ως νέο"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Εμφανίζεται στη συνομιλία ιστού και στις εφαρμογές"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Ξεκινήστε με έναν τίτλο. Το κείμενο το γράφετε μετά."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -313,6 +410,10 @@ msgstr "Συνδρομητές: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Συνδρομητές"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "συνδρομητές που έλαβαν e-mail, από {mails} αναρτήσεις"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Το μέλος που την προγραμμάτισε μπορεί ν
 msgid "This changelog no longer exists."
 msgstr "Αυτό το αρχείο αλλαγών δεν υπάρχει πια."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Αυτή η ανάρτηση είναι προγραμματισμένη. Την εκτελεί ένα μέλος που μπορεί να δημοσιεύει."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Αυτή η ανάρτηση είναι προγραμματισμένη."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Η μετάφραση διαγράφηκε"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Απόσυρση"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Αδημοσίευτη"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Ακύρωση προγραμματισμού"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Χωρίς τίτλο"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Ρυθμίσεις ενημερώσεων"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Προβολή στη σελίδα"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Προβολή της δημόσιας σελίδας"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Συνομιλία ιστού και εφαρμογές"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

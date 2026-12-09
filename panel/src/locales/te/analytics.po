@@ -11,10 +11,30 @@ msgstr ""
 msgid "(not set)"
 msgstr "(సెట్ చేయలేదు)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# పూర్తి} other {# పూర్తులు}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# సంభాషణ} other {# సంభాషణలు}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# పాయింట్} other {# పాయింట్లు}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# అడ్డు వరుస} other {# అడ్డు వరుసలు}}"
+
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# దశ} other {# దశలు}}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {లక్ష్యం “{goal}” కు # కన�
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "ఈ పరిధిలో {count}, పోల్చిన రోజుల్లో ఏదీ లేదు."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} సందర్శకులు"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -295,6 +319,7 @@ msgid "All funnels"
 msgstr "అన్ని ఫన్నెల్‌లు"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "అన్ని లక్ష్యాలు"
 
@@ -342,6 +367,16 @@ msgstr "ప్రేక్షకులు"
 msgid "Available until {expires}"
 msgstr "{expires} వరకు అందుబాటులో ఉంది"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "సగటు"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "ముందు {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "బాట్‌లు"
@@ -375,9 +410,17 @@ msgstr "బ్రౌజర్"
 msgid "Browser version"
 msgstr "బ్రౌజర్ వెర్షన్"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "పరికరం వారీగా"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "బ్రౌజర్‌లో ఒకసారి పిలవండి. సర్వర్ రెండరింగ్ సమయంలో అది ఏమీ చేయదు."
+
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "తిరిగి వచ్చారు, మొదటి నాలుగు"
 
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
@@ -438,6 +481,10 @@ msgstr "రోజులతో పోల్చండి"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "పోల్చిన రోజులు"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "మునుపటి కాలంతో పోలిస్తే"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -562,6 +609,10 @@ msgstr "కస్టమ్ మరియు అంతర్నిర్మిత 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Custom range…"
 msgstr "కస్టమ్ పరిధి…"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "రోజువారీ"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
@@ -763,6 +814,10 @@ msgstr "వదిలివేసినవి"
 msgid "E-mail"
 msgstr "ఇమెయిల్"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "ప్రతి అడ్డు వరుస అప్పుడు మొదటిసారి వచ్చిన సందర్శకులు; ప్రతి గడి వారిలో తర్వాత తిరిగి వచ్చినవారి వాటా."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} తో ఈవెంట్ {event}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -900,6 +956,10 @@ msgstr "అభిప్రాయం"
 #: src/features/analytics/Questions.tsx
 msgid "Fewer than 100 views"
 msgstr "100 కంటే తక్కువ వీక్షణలు"
+
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "సంఖ్యలు"
 
 #: src/features/analytics/text.ts
 msgid "File download"
@@ -1008,6 +1068,14 @@ msgstr "లక్ష్యంలో తగ్గుదల"
 msgid "Goals"
 msgstr "లక్ష్యాలు"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "గత 30 నిమిషాల్లో లక్ష్యాలు"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "ఇలా సమూహపరచండి"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
 msgstr "చిరునామా తొలగించబడినవారు"
@@ -1040,6 +1108,10 @@ msgstr "హోస్ట్"
 msgid "Host or app"
 msgstr "హోస్ట్ లేదా యాప్"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "గంటవారీ"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "ఎలా ఇన్‌స్టాల్ చేయాలి"
@@ -1051,6 +1123,14 @@ msgstr "ఈవెంట్‌లను ఎలా పంపాలి"
 #: src/features/analytics/settings/Sharing.tsx
 msgid "I saved it"
 msgstr "నేను సేవ్ చేశాను"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "నాల్గవ నెలలో ఇది <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "నాల్గవ వారంలో ఇది <0>{b}</0>."
 
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
@@ -1135,6 +1215,10 @@ msgstr "గత 28 రోజులు"
 msgid "Last 30 days"
 msgstr "గత 30 రోజులు"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "గత 30 నిమిషాలు, ప్రతి 15 సెకన్లకు రిఫ్రెష్ అవుతుంది"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "గత 6 నెలలు"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "గత 90 రోజులు"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "చివరి ఈవెంట్"
@@ -1187,6 +1272,10 @@ msgstr "ఇన్‌బాక్స్‌ను లింక్ చేయండ�
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "సైన్ ఇన్ చేసిన వినియోగదారులను వారి కాంటాక్ట్‌కు లింక్ చేయండి"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "లైవ్"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1322,6 +1411,10 @@ msgstr "కొత్త రెఫరర్"
 msgid "New share link"
 msgstr "కొత్త షేర్ లింక్"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "కొత్త సగం కోహార్ట్‌లు"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "పోలిక లేదు"
@@ -1391,6 +1484,10 @@ msgstr "ఈ పరిధికి అందుబాటులో లేదు."
 msgid "Not helpful"
 msgstr "ఉపయోగకరం కాదు"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "విడిగా చూపబడవు: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "గమనిక"
@@ -1414,6 +1511,18 @@ msgstr "ఈ పరిధిలో ఏదీ లెక్కించబడలే
 msgid "Notify me"
 msgstr "నాకు తెలియజేయండి"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "మొదటిసారి వచ్చిన సందర్శకులలో <0>{a}</0> ఒక రోజు తర్వాత తిరిగి వస్తారు."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "మొదటిసారి వచ్చిన సందర్శకులలో <0>{a}</0> ఒక నెల తర్వాత తిరిగి వస్తారు."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "మొదటిసారి వచ్చిన సందర్శకులలో <0>{a}</0> ఒక వారం తర్వాత తిరిగి వస్తారు."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
 msgstr "మొదటి దశకు చేరిన సందర్శకులలో చివరి దశకు కూడా చేరినవారు, {from} – {to}"
@@ -1426,6 +1535,10 @@ msgstr "ఆఫ్"
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "మీ సమ్మతి సాధనంలో అంగీకరించే సందర్శకులకు మాత్రమే అందించబడుతుంది. మిగతా ప్రతి ఒక్కరూ మునుపటిలాగే, ఒకసారి ఒక రోజు చొప్పున, పరికరంలో ఏదీ నిల్వ చేయకుండా లెక్కించబడతారు."
 
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "కోహార్ట్‌ల పాత సగం"
+
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
 msgstr "72 గంటల కంటే పాతది. కనెక్షన్ లేకుండా యాప్‌లు ఈవెంట్‌లను గరిష్టంగా ఇంతకాలం ఉంచుతాయి."
@@ -1437,6 +1550,10 @@ msgstr "{email} కు వెళ్తోంది."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "ప్రతి నెల 1వ తేదీన {zone} లో 08:00 కు, ముందటి నెల గురించి."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "నాల్గవ రోజున ఇది <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1494,6 +1611,10 @@ msgstr "స్నిప్పెట్‌తో మీ సైట్‌లోన�
 msgid "Open consent features"
 msgstr "సమ్మతి ఫీచర్‌లను తెరవండి"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "తెరిచిన లైవ్ చాట్‌లు"
+
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
 msgstr "నివేదికను తెరవండి"
@@ -1514,6 +1635,7 @@ msgstr "ఆర్గానిక్ శోధన"
 msgid "OS version"
 msgstr "OS వెర్షన్"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "ఇతర"
@@ -1550,6 +1672,10 @@ msgstr "స్వంత డొమైన్"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "యజమానులు మరియు అడ్మిన్‌లు లక్ష్యాల నుండి ఫన్నెల్‌లను తయారు చేస్తారు. అవి ప్రతి దశ తగ్గుదలతో ఇక్కడ కనిపిస్తాయి."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "యజమానులు మరియు అడ్మిన్‌లు లక్ష్యాలను తయారు చేస్తారు. రేటు అంటే 100 సందర్శకులకు కన్వర్షన్‌లు."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1703,6 +1829,10 @@ msgstr "ప్లాట్‌ఫామ్"
 msgid "Platforms"
 msgstr "ప్లాట్‌ఫామ్‌లు"
 
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "మునుపటి కాలం {earlier}"
+
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
 msgstr "ఉత్పత్తి"
@@ -1752,6 +1882,7 @@ msgstr "స్క్రిప్ట్‌ను ప్రతి పేజీ hea
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "ఈ లింక్‌లను మీ గోప్యతా పేజీలో ఉంచండి. ఆప్ట్-అవుట్ అనేది స్క్రిప్ట్ సందర్శకుడి పరికరంలో నిల్వ చేసే ఒకే ఒక్క విషయం, అది కూడా వారు కోరినప్పుడు మాత్రమే. Do Not Track లేదా Global Privacy Control ఉన్న సందర్శకులు ఎప్పుడూ లెక్కించబడరు."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
@@ -1843,11 +1974,6 @@ msgstr "కాంపోనెంట్‌ను రూట్ లేఅవుట�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "నివేదిక"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr "నివేదికలు"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2067,12 +2193,17 @@ msgstr "మళ్లీ మొదలుపెట్టండి"
 msgid "Started a conversation"
 msgstr "సంభాషణ ప్రారంభించారు"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "దశ"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "దశ {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "దశలు"
 
@@ -2128,6 +2259,10 @@ msgstr "ఫైల్‌లు అందరికీ పోయాయి."
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "మొదటి ఈవెంట్ {at} కు వచ్చింది."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "తొలగించిన ఫన్నెల్ లక్ష్యాలు ఉంటాయి; ఈ నివేదిక మాత్రమే పోతుంది."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "నివేదికను లోడ్ చేయలేకపోయా�
 msgid "The server’s own database"
 msgstr "సర్వర్ స్వంత డేటాబేస్"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "వాటి లక్ష్యాలు ఉంటాయి."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "ప్రతి పరికరం మొదటి దశలోని సందర్శకులలో ప్రతి దశను చేరినవారి వాటా."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2388,7 +2523,6 @@ msgstr "UTM మూలం"
 msgid "UTM term"
 msgstr "UTM పదం"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "గత 30 నిమిషాల్లో సందర్శకులు"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "నేటి సందర్శకులు"
 
@@ -2462,7 +2597,6 @@ msgstr "లక్ష్యాన్ని చేరిన సందర్శక�
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Do Not Track లేదా Global Privacy Control ఉన్న సందర్శకులు ఏదీ పంపరు, కాబట్టి వారు ఇక్కడ కూడా లెక్కించబడరు. వదిలివేసిన ఈవెంట్ గురించి దాని లెక్క తప్ప ఏదీ ఉంచబడదు."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "సందర్శనలు"
@@ -2516,6 +2650,7 @@ msgid "Week {i}"
 msgstr "వారం {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "వారానికి"
 
@@ -2538,6 +2673,10 @@ msgstr "లక్ష్య ఈవెంట్‌లు మోసుకెళ్�
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "ఏమి ఎగుమతి చేయాలి"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "తొలగించినప్పుడు"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ca\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# comentari} other {# comentaris}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# comentari vinculat} other {# comentaris vinculats}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# vot} other {# vots}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} vinculats"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# idea} other {# idees}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} comentaris vinculats"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {i # vot més} other {i # vots més}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "{pending} publicacions pendents d’aprovació"
 msgid "{votes} votes"
 msgstr "{votes} vots"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> ho va suggerir el {date}"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "Afegeix un canal de xat web"
@@ -27,6 +59,10 @@ msgstr "Afegeix un canal de xat web"
 msgid "Add idea"
 msgstr "Afegeix una idea"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Tots els comentaris"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "Totes les etapes"
@@ -34,6 +70,10 @@ msgstr "Totes les etapes"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Aprova"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Tauler"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "Tauler eliminat"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "Canal de xat"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Tanca"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "Elimina el tauler amb les seves idees, vots, respostes i historial d’e
 msgid "Description"
 msgstr "Descripció"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Arrossega una targeta a una altra etapa; el progrés dels comentaris vinculats es mou amb ella."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Comentaris sobre aquest producte que encara no pertanyen a cap idea."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Comentaris no vinculats a una idea"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Bones notícies: «{title}» ja s’ha lliurat. Gràcies per demanar-ho."
@@ -85,6 +141,10 @@ msgstr "Amaga"
 msgid "Idea added"
 msgstr "Idea afegida"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "idees lliurades"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "Idees, vots i etapes, amb els comentaris que hi ha darrere de cada idea. Encara no hi ha res de públic."
@@ -93,9 +153,22 @@ msgstr "Idees, vots i etapes, amb els comentaris que hi ha darrere de cada idea.
 msgid "Issues"
 msgstr "Incidències"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "És oculta i no admet canvis. Continua a <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "Últims {days} dies"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "Vincula una incidència"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Vincula a una idea"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Comentaris vinculats establerts a {progress}: {set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Comentaris vinculats que reben el progrés {progress}: {gets} de {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Vinculat a {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown funciona."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Fusiona"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Fusiones «{from}» amb «{0}»?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Fusiona amb una altra idea"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Fusionada"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "El més demanat"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "Idea moguda a {stage}"
 msgid "New idea"
 msgstr "Idea nova"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "idees noves"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "idees noves, {0} esperant aprovació"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Cap idea coincideix."
 
@@ -160,18 +270,54 @@ msgstr "Cap idea coincideix."
 msgid "No ideas yet"
 msgstr "Encara no hi ha idees"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Sense comentaris vinculats"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Encara ningú no ha votat."
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Desactivat"
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Un cop aproves un lector, els seus propers suggeriments apareixen a l’instant"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Oberta"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Obre el tauler"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "Opcional. Es publica com a resposta pública teva a la idea. Admet Markdown."
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "visites a pàgines"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Tria una idea d’aquest tauler"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Tria la idea que es queda. Els vots, comentaris vinculats i comentaris passen a ella."
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "Producte"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Adreça pública"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "Configuració del full de ruta"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Cerca idees"
 
@@ -204,11 +352,20 @@ msgstr "Cerca idees"
 msgid "Settings"
 msgstr "Configuració"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Les idees lliurades no admeten vots nous."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Mostra’n més"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "Mostra què planeges, deixa que els clients votin i avisa’ls quan surti."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Etapa"
@@ -217,17 +374,25 @@ msgstr "Etapa"
 msgid "Stage history"
 msgstr "Historial d’etapes"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "Suggerit pels lectors"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Suggeriments dels lectors"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Suggeriments esperant aprovació"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "Avisa les persones que el segueixen"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "La idea queda oculta i bloquejada, i els seus lectors veuen una nota que apunta a l’altra. Aquesta acció no es pot desfer."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "la idea amb què s’ha fusionat"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "El tauler públic incrusta el xat web del producte, i encara no en té."
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "El tauler públic incrusta aquest xat, i les idees que comenci el teu equip s’hi arxiven."
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Aquesta idea s’ha fusionat"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "Títol"
@@ -249,9 +418,25 @@ msgstr "Títol"
 msgid "Unlink {key}"
 msgstr "Desvincula {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Contacte sense nom"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Mira al tauler"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "Mostra al tauler públic"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Votants"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "vots"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "Vots"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "Els vots i les respostes funcionen igualment. Els autors marcats com a brossa sempre esperen."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Qui ha votat"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

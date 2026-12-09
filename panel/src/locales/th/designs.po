@@ -47,6 +47,10 @@ msgstr "ดีไซน์หนึ่งมีบล็อกได้สูง
 msgid "A design can hold one message block."
 msgstr "หนึ่งดีไซน์มีบล็อกข้อความได้หนึ่งบล็อก"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "ดีไซน์คือรูปลักษณ์ของบรอดคาสต์ อีเมลที่ถูกทริกเกอร์ และการตอบกลับในการสนทนา บรอดคาสต์ที่ตั้งเวลาไว้จะใช้เวอร์ชันที่ตั้งเวลา การเปลี่ยนดีไซน์ภายหลังไม่กระทบรายการนั้น"
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ฟิลด์ที่ไม่มีค่าสำรองอาจทิ้งช่องว่าง เช่น “สวัสดี ,”"
@@ -94,6 +98,10 @@ msgstr "มีคำแปลค้างอยู่สำหรับบล็
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "เก็บเวอร์ชันไว้อย่างมากทุกสิบนาทีขณะแก้ไข เมื่อคุณบันทึกเอง เมื่อกู้คืน และเมื่อการบันทึกของคนอื่นชนะในความขัดแย้ง เก็บ 50 รายการล่าสุด"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "ยกเลิกแล้ว {name} อยู่ที่เดิม"
 msgid "Centre"
 msgstr "กลาง"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "เปลี่ยนที่อื่น"
@@ -296,6 +308,10 @@ msgstr "โค้ด"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "สี"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "รูปภาพ"
 msgid "Images can be at most 10 MB."
 msgstr "รูปภาพใหญ่ได้สูงสุด 10 MB"
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "ในการสนทนา"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "ใช้งานอยู่"
@@ -708,6 +728,7 @@ msgstr "การตั้งค่าภาษา"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "ภาษา"
@@ -945,9 +966,17 @@ msgstr "ดีไซน์เดียวที่มีเวอร์ชัน
 msgid "One under the other on narrow screens."
 msgstr "เรียงซ้อนกันบนหน้าจอแคบ"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "ต้นฉบับ ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "เจ้าของและผู้ดูแลเป็นผู้สร้างดีไซน์ ดีไซน์ที่เก็บถาวรจะออกจากรายการแต่คงเวอร์ชันไว้ ฉบับร่างที่ใช้ดีไซน์เหล่านั้นยังส่งได้"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "โทรศัพท์"
 msgid "Pick a colour"
 msgstr "เลือกสี"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "เลือกเทมเพลตเพื่อดูที่นี่และสร้างดีไซน์จากเทมเพลตนั้น"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "เลือกเทมเพลต ระบบจะคัดลอกเป็นดีไซน์และคุณแก้ไขได้ทุกอย่าง"
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "เลือกรูปภาพจากไลบรารีของคุณ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "ลบ{language}และข้อความของภาษาน�
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "นำลิงก์ออก"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "เลือกการออกแบบที่แสดงทั้
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "เลือกการออกแบบที่เคอร์เซอร์อยู่"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "เทมเพลตที่เลือก"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "เริ่ม"
 msgid "Start from an empty mail with simple colours."
 msgstr "เริ่มจากอีเมลว่างพร้อมสีเรียบง่าย"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "เริ่มจากหน้าว่าง"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "ขีดทับ"
@@ -1259,6 +1312,10 @@ msgstr "ระบบ"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "นำออกจากดีไซน์เหล่านี้ก่อน หรือเก็บถาวร:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "แกลเลอรีเทมเพลต"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "กำลังอัปโหลด…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "ใช้ “{title}”"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "ใช้เทมเพลต “{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

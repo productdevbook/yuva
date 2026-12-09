@@ -7,9 +7,37 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# komentár} few {# komentáre} many {# komentára} other {# komentárov}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# prepojená spätná väzba} few {# prepojené spätné väzby} many {# prepojenej spätnej väzby} other {# prepojených spätných väzieb}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# hlas} few {# hlasy} many {# hlasu} other {# hlasov}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} prepojených"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# nápad} few {# nápady} many {# nápadu} other {# nápadov}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "Prepojená spätná väzba: {linked}"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {a # ďalší hlas} few {a # ďalšie hlasy} many {a # ďalšieho hlasu} other {a # ďalších hlasov}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
@@ -19,6 +47,10 @@ msgstr "Príspevkov čakajúcich na schválenie: {pending}"
 msgid "{votes} votes"
 msgstr "Hlasov: {votes}"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> to navrhol(a) {date}"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
 msgstr "Pridať kanál webového chatu"
@@ -27,6 +59,10 @@ msgstr "Pridať kanál webového chatu"
 msgid "Add idea"
 msgstr "Pridať nápad"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Všetka spätná väzba"
+
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
 msgstr "Všetky fázy"
@@ -34,6 +70,10 @@ msgstr "Všetky fázy"
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Schváliť"
+
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Nástenka"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
@@ -47,6 +87,10 @@ msgstr "Nástenka bola odstránená"
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Chat channel"
 msgstr "Kanál chatu"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Zavrieť"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
@@ -73,6 +117,18 @@ msgstr "Odstráni nástenku s jej nápadmi, hlasmi, odpoveďami a históriou fá
 msgid "Description"
 msgstr "Popis"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Presuňte kartu do inej fázy; priebeh prepojenej spätnej väzby sa presunie s ňou."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Spätná väzba k tomuto produktu, ktorá zatiaľ nepatrí k žiadnemu nápadu."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Spätná väzba neprepojená s nápadom"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Dobrá správa: „{title}“ bolo dodané. Ďakujeme, že ste o to stáli."
@@ -85,6 +141,10 @@ msgstr "Skryť"
 msgid "Idea added"
 msgstr "Nápad bol pridaný"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "nápady dodané"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
 msgstr "Nápady, hlasy a fázy so spätnou väzbou za každým nápadom. Zatiaľ nie je nič verejné."
@@ -93,9 +153,22 @@ msgstr "Nápady, hlasy a fázy so spätnou väzbou za každým nápadom. Zatiaľ
 msgid "Issues"
 msgstr "Úlohy"
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "Je skrytý a nemožno ho meniť. Pokračujte v <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "Posledných {days} dní"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
 msgstr "Prepojiť úlohu"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Prepojiť s nápadom"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Prepojená spätná väzba nastavená na {progress}: {set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Prepojená spätná väzba, ktorá dostane priebeh {progress}: {gets} z {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Prepojené s {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown funguje."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Zlúčiť"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Zlúčiť „{from}“ do „{0}“?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Zlúčiť do iného nápadu"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Zlúčené"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "Najžiadanejšie"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -152,7 +251,18 @@ msgstr "Nápad presunutý do fázy {stage}"
 msgid "New idea"
 msgstr "Nový nápad"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "nové nápady"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "nové nápady, {0} čaká na schválenie"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Žiadny nápad nezodpovedá."
 
@@ -160,18 +270,54 @@ msgstr "Žiadny nápad nezodpovedá."
 msgid "No ideas yet"
 msgstr "Zatiaľ žiadne nápady"
 
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Žiadna prepojená spätná väzba"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Zatiaľ nikto nehlasoval."
+
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Vyp."
+
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Keď čitateľa schválite, jeho ďalšie návrhy sa zobrazia hneď"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Otvorené"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Otvoriť nástenku"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
 msgstr "Voliteľné. Zverejní sa ako vaša verejná odpoveď na nápad. Markdown funguje."
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "zobrazenia stránok"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Vyberte nápad z tejto nástenky"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Vyberte nápad, ktorý zostane. Hlasy, prepojená spätná väzba a komentáre sa presunú k nemu."
+
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
 msgstr "Produkt"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Verejná adresa"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
@@ -197,6 +343,8 @@ msgid "Roadmap settings"
 msgstr "Nastavenia plánu"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Hľadať nápady"
 
@@ -204,11 +352,20 @@ msgstr "Hľadať nápady"
 msgid "Settings"
 msgstr "Nastavenia"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Dodané nápady už neprijímajú nové hlasy."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Zobraziť viac"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
 msgstr "Ukážte, čo plánujete, nechajte zákazníkov hlasovať a dajte im vedieť, kedy to vyjde."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fáza"
@@ -217,17 +374,25 @@ msgstr "Fáza"
 msgid "Stage history"
 msgstr "História fáz"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr "Navrhli čitatelia"
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Návrhy od čitateľov"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Návrhy čakajúce na schválenie"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
 msgstr "Povedzte ľuďom, ktorí to sledujú"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "Nápad je skrytý a uzamknutý a jeho čitatelia uvidia poznámku, ktorá odkazuje na druhý. Túto akciu nemožno vrátiť späť."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "nápad, do ktorého bol zlúčený"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -241,6 +406,10 @@ msgstr "Verejná nástenka vkladá webový chat produktu a ten zatiaľ nemá ži
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "Verejná nástenka vkladá tento chat a nápady, ktoré založí váš tím, sa do neho ukladajú."
 
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Tento nápad bol zlúčený"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
 msgstr "Názov"
@@ -249,9 +418,25 @@ msgstr "Názov"
 msgid "Unlink {key}"
 msgstr "Odpojiť {key}"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Kontakt bez mena"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Zobraziť na nástenke"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
 msgstr "Zobraziť na verejnej nástenke"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Hlasujúci"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "hlasov"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -260,6 +445,11 @@ msgstr "Hlasy"
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
 msgstr "Hlasy a odpovede fungujú v oboch prípadoch. Autori označení ako spam vždy čakajú."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Kto hlasoval"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

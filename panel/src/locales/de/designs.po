@@ -47,6 +47,10 @@ msgstr "Ein Design kann höchstens 200 Blöcke enthalten."
 msgid "A design can hold one message block."
 msgstr "Ein Design kann einen Nachrichtenblock enthalten."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Ein Design bestimmt, wie Broadcasts, ausgelöste E-Mails und Antworten in Unterhaltungen aussehen. Ein geplanter Broadcast geht mit der Version raus, mit der er geplant wurde; eine spätere Änderung des Designs ändert ihn nicht."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Ein Feld ohne Ersatzwert kann eine Lücke lassen, etwa „Hallo ,“."
@@ -94,6 +98,10 @@ msgstr "Für einen Block, der keinen Text mehr hat, ist noch eine Übersetzung �
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Eine Version wird höchstens alle zehn Minuten beim Bearbeiten behalten, beim manuellen Speichern, beim Wiederherstellen einer Version und wenn die Speicherung eines anderen einen Konflikt gewinnt. Die neuesten 50 bleiben."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Abgebrochen. {name} bleibt, wo es war."
 msgid "Centre"
 msgstr "Zentriert"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Anderswo geändert"
@@ -296,6 +308,10 @@ msgstr "Code"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Farbe"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Bilder"
 msgid "Images can be at most 10 MB."
 msgstr "Bilder dürfen höchstens 10 MB groß sein."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "In Unterhaltungen"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "In Verwendung"
@@ -708,6 +728,7 @@ msgstr "Spracheinstellungen"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Sprachen"
@@ -945,9 +966,17 @@ msgstr "Ein Design mit einer Version pro Sprache. Die erste gewählte Sprache is
 msgid "One under the other on narrow screens."
 msgstr "Auf schmalen Bildschirmen untereinander."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Original ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Inhaber und Admins erstellen Designs. Archivierte Designs verschwinden aus der Liste und behalten ihre Versionen; Entwürfe, die sie verwenden, werden weiterhin gesendet."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Smartphones"
 msgid "Pick a colour"
 msgstr "Farbe wählen"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Wählen Sie eine Vorlage, um sie hier zu sehen und ein Design daraus zu erstellen."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Wählen Sie eine Vorlage; sie wird als Design kopiert, und Sie können alles darin ändern."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Wählen Sie ein Bild aus Ihrer Bibliothek."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language} und die zugehörigen Texte entfernen?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Link entfernen"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Alle angezeigten Designs auswählen"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Design unter dem Cursor auswählen"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Gewählte Vorlage"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Start"
 msgid "Start from an empty mail with simple colours."
 msgstr "Mit einer leeren Mail in einfachen Farben beginnen."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Mit einer leeren Seite beginnen"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Durchgestrichen"
@@ -1259,6 +1312,10 @@ msgstr "System"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Nehmen Sie es zuerst aus diesen Designs oder archivieren Sie sie:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Vorlagengalerie"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Wird hochgeladen …"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "„{title}“ verwenden"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Die Vorlage „{title}“ verwenden"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

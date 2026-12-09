@@ -47,6 +47,10 @@ msgstr "ஒரு வடிவமைப்பில் அதிகபட்ச�
 msgid "A design can hold one message block."
 msgstr "ஒரு வடிவமைப்பில் ஒரு செய்தித் தொகுதி இருக்கலாம்."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "வடிவமைப்பு என்பது ஒளிபரப்புகள், தூண்டப்பட்ட மின்னஞ்சல்கள் மற்றும் உரையாடல்களில் உள்ள பதில்கள் எப்படித் தெரிகின்றன என்பது. திட்டமிட்ட ஒளிபரப்பு திட்டமிடப்பட்ட பதிப்புடன் செல்லும்; பின்னர் வடிவமைப்பை மாற்றினால் அது மாறாது."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "மாற்று மதிப்பு இல்லாத புலம் “வணக்கம் ,” போல இடைவெளி விடலாம்."
@@ -94,6 +98,10 @@ msgstr "இனி உரை இல்லாத ஒரு தொகுதிக�
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "நீங்கள் திருத்தும்போது அதிகபட்சம் ஒவ்வொரு பத்து நிமிடமும், கைமுறையாகச் சேமிக்கும்போது, ஒன்றை மீட்டெடுக்கும்போது, வேறொருவரின் சேமிப்பு முரண்பாட்டில் வெல்லும்போது பதிப்பு வைக்கப்படும். புதிய 50 இருக்கும்."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "ரத்து செய்யப்பட்டது. {name} இர�
 msgid "Centre"
 msgstr "மையம்"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "வேறிடத்தில் மாறியது"
@@ -296,6 +308,10 @@ msgstr "குறியீடு"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "வண்ணம்"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "படங்கள்"
 msgid "Images can be at most 10 MB."
 msgstr "படங்கள் அதிகபட்சம் 10 MB இருக்கலாம்."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "உரையாடல்களில்"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "பயன்பாட்டில் உள்ளது"
@@ -708,6 +728,7 @@ msgstr "மொழி அமைப்புகள்"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "மொழிகள்"
@@ -945,9 +966,17 @@ msgstr "ஒவ்வொரு மொழிக்கும் ஒரு பதி
 msgid "One under the other on narrow screens."
 msgstr "குறுகிய திரைகளில் ஒன்றன் கீழ் ஒன்று."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "மூலம் ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "உரிமையாளர்களும் நிர்வாகிகளும் வடிவமைப்புகளை உருவாக்குகிறார்கள். காப்பகப்படுத்தப்பட்ட வடிவமைப்புகள் பட்டியலை விட்டு நீங்கி பதிப்புகளை வைத்திருக்கும்; அவற்றைப் பயன்படுத்தும் வரைவுகள் தொடர்ந்து அனுப்பப்படும்."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "தொலைபேசிகள்"
 msgid "Pick a colour"
 msgstr "நிறத்தைத் தேர்ந்தெடுங்கள்"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "இங்கே காண ஒரு டெம்ப்ளேட்டைத் தேர்ந்தெடுத்து அதிலிருந்து வடிவமைப்பை உருவாக்கவும்."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "டெம்ப்ளேட்டைத் தேர்ந்தெடுக்கவும்; அது வடிவமைப்பாக நகலெடுக்கப்படும், அதில் எதையும் மாற்றலாம்."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "உங்கள் நூலகத்திலிருந்து படத்தைத் தேர்ந்தெடுங்கள்."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language} மற்றும் அதன் உரைகளை அக�
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "இணைப்பை அகற்று"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "காட்டப்பட்ட அனைத்து வடிவம�
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "கர்சரின் கீழுள்ள வடிவமைப்பைத் தேர்ந்தெடு"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "தேர்ந்தெடுத்த டெம்ப்ளேட்"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "தொடங்கு"
 msgid "Start from an empty mail with simple colours."
 msgstr "எளிய நிறங்களுடன் காலி அஞ்சலிலிருந்து தொடங்குங்கள்."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "காலியான பக்கத்திலிருந்து தொடங்கு"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "குறுக்குக்கோடு"
@@ -1259,6 +1312,10 @@ msgstr "அமைப்பு"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "முதலில் இதை இந்த வடிவமைப்புகளிலிருந்து எடுங்கள், அல்லது அவற்றைக் காப்பகப்படுத்துங்கள்:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "டெம்ப்ளேட் தொகுப்பு"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "பதிவேற்றுகிறது…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}”-ஐப் பயன்படுத்து"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” டெம்ப்ளேட்டைப் பயன்படுத்து"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

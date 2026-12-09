@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hr\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} few {{2}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,15 +54,50 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# pretraga} few {# pretrage} other {# pretraga}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {Čitatelji su nakon ovog članka otvorili # razgovor} few {Čitatelji su nakon ovog članka otvorili # razgovora} other {Čitatelji su nakon ovog članka otvorili # razgovora}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "Članaka: {0}, zbirki: {1}"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "da: {0}, ne: {1}"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# članak} few {# članka} other {# članaka}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {smatra korisnim, # glas} few {smatra korisnim, # glasa} other {smatra korisnim, # glasova}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# članak} few {# članka} other {# članaka}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Bivši član tima"
@@ -76,19 +118,30 @@ msgstr "Dodaj podzbirku"
 msgid "Add the languages in the settings, then import again."
 msgstr "Dodajte jezike u postavkama, a zatim ponovno uvezite."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "Pomaže i dodavanje riječi koje čitatelji koriste u tražene riječi članka."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "Adresa"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "Sve"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
 msgstr "Svi članci"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Adresa, poveznica ili broj"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "API ključ"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "Slika https."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Članak"
@@ -106,6 +159,10 @@ msgstr "Članak"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Članak je izbrisan"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "čitanja članka"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -192,6 +249,10 @@ msgstr "Checking the sign-in"
 msgid "Clear the filters"
 msgstr "Očisti filtre"
 
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "Zatvori"
+
 #: src/features/help/text.ts
 msgid "Code"
 msgstr "Kôd"
@@ -203,7 +264,6 @@ msgid "Collection"
 msgstr "Zbirka"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "Zbirke"
@@ -211,6 +271,23 @@ msgstr "Zbirke"
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Zbirke grupiraju članke kako bi ih posjetitelji mogli pregledavati. Članci mogu ostati i bez zbirke."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "Usporedi s objavljenom"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "Razgovori"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "Započeti razgovori"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "Računa se za zadnjih 30 dana."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -278,6 +355,10 @@ msgstr "Briše njegove zbirke, članke, revizije i brojače. Javna adresa presta
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "Razlike"
+
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
 msgstr "Docs API key"
@@ -297,6 +378,11 @@ msgstr "Preuzmi kao CSV"
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "Skica"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "Skica: {author}, spremljena {0}."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -318,6 +404,10 @@ msgstr "Uredi"
 msgid "Edit collection"
 msgstr "Uredi zbirku"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "Uredi članak"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Prazno"
@@ -326,7 +416,6 @@ msgstr "Prazno"
 msgid "Every collection"
 msgstr "Svaka zbirka"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "Svako je pretraživanje nešto pronašlo."
@@ -340,9 +429,17 @@ msgstr "Svi prijevodi, njihove revizije i brojači brišu se."
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "Smatraju korisnim"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Iz Zendesk Guidea ili Help Scout Docsa, s prijevodima i slikama, kao skice."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "Cijelo izvješće"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -371,9 +468,14 @@ msgstr "Centar za pomoć izbrisan"
 msgid "Help center settings"
 msgstr "Postavke centra za pomoć"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Korisno"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "Skriveno jer je izgledalo kao osobni podaci."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -409,6 +511,10 @@ msgstr "Import progress"
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
 msgstr "U Help Scoutu otvorite Your Profile, a zatim API Keys. Briše se kad uvoz završi."
 
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "U zadnjih 30 dana {share} čitatelja koji su glasali smatralo je to korisnim."
+
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Unutar"
@@ -432,17 +538,35 @@ msgstr "Jezik"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Jezici"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "Zadnjih {0} dana"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "Zadnjih {d} dana"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "Zadnjih 30 dana"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "Zadnje spremanje {0}: {author}."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "Retci uklonjeni iz objavljene kopije su crveni, retci koje skica dodaje zeleni."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,7 +580,7 @@ msgstr "URL logotipa"
 msgid "Mail"
 msgstr "Pošta"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
 msgstr "Upravljaj zbirkama"
 
@@ -515,6 +639,10 @@ msgstr "Nijedan članak u ovom razdoblju nije dobio „ne”."
 msgid "No article matches."
 msgstr "Nijedan članak ne odgovara."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "Nijedan članak ni skica ne odgovara."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "U ovom razdoblju nije pročitan nijedan članak."
@@ -525,6 +653,7 @@ msgstr "Još nema članaka"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Bez zbirke"
@@ -560,6 +689,15 @@ msgstr "Old address"
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
 msgstr "Jedna putanja po retku. Widget za chat tamo predlaže ovaj članak."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "Samo je {0} čitatelja smatralo to korisnim. Čitatelji su vam napisali odmah nakon čitanja."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "Otvori web-mjesto"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -603,6 +741,7 @@ msgid "Publish changes"
 msgstr "Objavi promjene"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr "Objavi promjene"
 msgid "Published"
 msgstr "Objavljeno"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "Objavljeno {0}."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Upitnik"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "Pročitano, bez razgovora"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "Čitatelji vide objavljenu kopiju dok ne objavite promjene."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "Čitatelji su vam napisali odmah nakon čitanja."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "Čitanja"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "Čitanja minus razgovori. Čitanja su približna: jedno po adresi, članku i satu."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "čitanja koja su postala razgovor"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "Čitanja, korisni i razgovori broje se za zadnjih {0} dana. Razgovori su oni koje je čitatelj započeo odmah nakon čitanja članka."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,6 +800,7 @@ msgstr "Razdoblje izvješća"
 msgid "Restore this version"
 msgstr "Vrati ovu verziju"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Vraćeno"
@@ -638,6 +813,7 @@ msgstr "Vraćanje verzije zamjenjuje skicu. Objavljeni tekst ostaje dok ne objav
 msgid "Results opened"
 msgstr "Otvoreni rezultati"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,6 +835,7 @@ msgstr "Running"
 msgid "Save"
 msgstr "Spremi"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Spremljeno"
@@ -683,18 +860,30 @@ msgstr "Riječi za pretraživanje"
 msgid "Searches"
 msgstr "Pretraživanja"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Pretraživanja bez rezultata"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr "Prikaži cijelo izvješće"
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "pretraga, bez rezultata: {0}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "Odaberi {title}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "Odaberi sve prikazano"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Poslano"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "Poslano u chatu"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -730,6 +919,7 @@ msgid "Started"
 msgstr "Pokrenuto"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "Predloži na stranicama"
 msgid "Team"
 msgstr "Tim"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "Skica je ista kao objavljena kopija."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "Stranica prestaje raditi za posjetitelje. Skica ostaje i možete je ponovno objaviti."
@@ -763,9 +957,21 @@ msgstr "Stranice prestaju raditi za posjetitelje. Skice ostaju i možete ih pono
 msgid "The read-only sign-in of this migration is reused."
 msgstr "Ponovno se koristi prijava samo za čitanje ove migracije."
 
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "Ovaj članak"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "Ovaj je članak predug za usporedbu ovdje."
+
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
 msgstr "Ovaj centar za pomoć više ne postoji."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "puta poslano u chatu"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,9 +1007,21 @@ msgstr "Povući objavu ovog prijevoda?"
 msgid "Unpublished"
 msgstr "Neobjavljeno"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "Bez naslova"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "Ažurirano"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "Verzija vraćena u skicu"
+
+#: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "Pogledaj na stranici"
 
 #: src/features/help/ArticlePage.tsx
 msgid "View the public page"
@@ -813,13 +1031,17 @@ msgstr "Prikaži javnu stranicu"
 msgid "Views"
 msgstr "Pregledi"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr "Pregledi, 7 dana"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "Što čitatelji nisu mogli pronaći"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Što su čitatelji radili"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
@@ -832,6 +1054,10 @@ msgstr "Riječi koje su posjetitelji utipkali i nisu ništa pronašle. Novi čla
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Piši"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "Napiši članak"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

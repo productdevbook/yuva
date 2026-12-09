@@ -47,6 +47,10 @@ msgstr "ଏକ ଡିଜାଇନ୍ରେ ସର୍ବାଧିକ 200 ବ୍�
 msgid "A design can hold one message block."
 msgstr "ଗୋଟିଏ ଡିଜାଇନ୍‌ରେ ଗୋଟିଏ ବାର୍ତ୍ତା ବ୍ଲକ୍ ରହିପାରିବ।"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "ଡିଜାଇନ୍ ହେଉଛି ବ୍ରଡକାଷ୍ଟ, ଟ୍ରିଗର୍ ହୋଇଥିବା ଇ-ମେଲ୍ ଓ ବାର୍ତ୍ତାଳାପରେ ଉତ୍ତର କିପରି ଦିଶେ। ନିର୍ଦ୍ଧାରିତ ବ୍ରଡକାଷ୍ଟ ନିର୍ଦ୍ଧାରଣ ବେଳର ସଂସ୍କରଣ ସହ ଯାଏ; ପରେ ଡିଜାଇନ୍ ବଦଳାଇଲେ ଏହା ବଦଳେ ନାହିଁ।"
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ଫଲବ୍ୟାକ୍ ବିନା ଫିଲ୍ଡ “ନମସ୍କାର ,” ପରି ଖାଲି ସ୍ଥାନ ଛାଡ଼ିପାରେ।"
@@ -94,6 +98,10 @@ msgstr "ଆଉ ଲେଖା ନଥିବା ଏକ ବ୍ଲକ୍ ପାଇଁ 
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "ଆପଣ ସମ୍ପାଦନ କଲାବେଳେ ସର୍ବାଧିକ ପ୍ରତି ଦଶ ମିନିଟ୍ରେ, ହାତରେ ସେଭ୍ କଲାବେଳେ, ଗୋଟିଏ ପୁନଃସ୍ଥାପନ କଲାବେଳେ ଏବଂ ଅନ୍ୟ କାହାର ସେଭ୍ ସଂଘର୍ଷ ଜିତିଲେ ସଂସ୍କରଣ ରଖାଯାଏ। ନବୀନତମ 50 ରହେ।"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "ବାତିଲ ହେଲା। {name} ଯେଉଁଠି ଥିଲା �
 msgid "Centre"
 msgstr "କେନ୍ଦ୍ର"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "ଅନ୍ୟତ୍ର ବଦଳିଲା"
@@ -296,6 +308,10 @@ msgstr "କୋଡ୍"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "ରଙ୍ଗ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "ଇମେଜ୍"
 msgid "Images can be at most 10 MB."
 msgstr "ଇମେଜ୍ ସର୍ବାଧିକ 10 MB ହୋଇପାରେ।"
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "ବାର୍ତ୍ତାଳାପରେ"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "ବ୍ୟବହାରରେ"
@@ -708,6 +728,7 @@ msgstr "ଭାଷା ସେଟିଂସ୍"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "ଭାଷାଗୁଡ଼ିକ"
@@ -945,9 +966,17 @@ msgstr "ପ୍ରତ୍ୟେକ ଭାଷା ପାଇଁ ଗୋଟିଏ ସ�
 msgid "One under the other on narrow screens."
 msgstr "ସଂକୀର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ରେ ଗୋଟିଏ ତଳେ ଗୋଟିଏ।"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "ମୂଳ ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "ମାଲିକ ଓ ଆଡମିନ୍ ଡିଜାଇନ୍ ତିଆରି କରନ୍ତି। ଆର୍କାଇଭ୍ ହୋଇଥିବା ଡିଜାଇନ୍ ତାଲିକା ଛାଡ଼େ ଏବଂ ଏହାର ସଂସ୍କରଣ ରଖେ; ଏହାକୁ ବ୍ୟବହାର କରୁଥିବା ଡ୍ରାଫ୍ଟ ଏବେ ବି ପଠାଯାଏ।"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "ଫୋନ୍"
 msgid "Pick a colour"
 msgstr "ଏକ ରଙ୍ଗ ବାଛନ୍ତୁ"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "ଏଠାରେ ଦେଖିବାକୁ ଏବଂ ଏଥିରୁ ଏକ ଡିଜାଇନ୍ ତିଆରି କରିବାକୁ ଏକ ଟେମ୍ପଲେଟ୍ ବାଛନ୍ତୁ।"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "ଏକ ଟେମ୍ପଲେଟ୍ ବାଛନ୍ତୁ; ଏହା ଏକ ଡିଜାଇନ୍ ଭାବେ କପି ହୁଏ ଏବଂ ଆପଣ ଏଥିରେ ସବୁକିଛି ବଦଳାଇପାରିବେ।"
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରୁ ଏକ ଇମେଜ୍ ବାଛନ୍ତୁ।"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "{language} ଓ ଏହାର ଲେଖା କାଢ଼ିବେ?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "ଲିଙ୍କ୍ ହଟାନ୍ତୁ"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "ଦେଖାଯାଇଥିବା ସମସ୍ତ ଡିଜାଇନ୍ 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "କର୍ସର୍ ତଳେ ଥିବା ଡିଜାଇନ୍ ଚୟନ କରନ୍ତୁ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "ବଛାଯାଇଥିବା ଟେମ୍ପଲେଟ୍"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "ଆରମ୍ଭ କରନ୍ତୁ"
 msgid "Start from an empty mail with simple colours."
 msgstr "ସରଳ ରଙ୍ଗ ସହ ଏକ ଖାଲି ମେଲ୍ରୁ ଆରମ୍ଭ କରନ୍ତୁ।"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "ଖାଲି ପୃଷ୍ଠାରୁ ଆରମ୍ଭ କରନ୍ତୁ"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "କଟା ଦାଗ"
@@ -1259,6 +1312,10 @@ msgstr "ସିଷ୍ଟମ୍"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "ପ୍ରଥମେ ଏହାକୁ ଏହି ଡିଜାଇନ୍ରୁ ବାହାର କରନ୍ତୁ, କିମ୍ବା ସେଗୁଡ଼ିକୁ ଆର୍କାଇଭ୍ କରନ୍ତୁ:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "ଟେମ୍ପଲେଟ୍ ଗ୍ୟାଲେରୀ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "ଅପଲୋଡ୍ ହେଉଛି…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}” ବ୍ୟବହାର କରନ୍ତୁ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” ଟେମ୍ପଲେଟ୍ ବ୍ୟବହାର କରନ୍ତୁ"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: az ütemezett közzététel sikertelen volt"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Egy tag módosíthatja, aki közzétehet."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
 msgstr "A közzétételre jogosult tag módosíthatja a közzétett bejegyzés címkéit."
@@ -14,6 +23,10 @@ msgstr "A közzétételre jogosult tag módosíthatja a közzétett bejegyzés c
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
 msgstr "Egy nyilvános oldal, egy hírcsatorna és a widget tájékoztatja az ügyfeleket az újdonságokról. Egyelőre semmi sem nyilvános."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Cím"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
@@ -28,10 +41,15 @@ msgid "All languages"
 msgstr "Minden nyelv"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Közönség"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Módosítás"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Időpont módosítása"
 
@@ -64,7 +82,7 @@ msgstr "Tömeges levél piszkozatának létrehozása"
 msgid "Create post"
 msgstr "Bejegyzés létrehozása"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dátum"
 
@@ -108,6 +126,7 @@ msgstr "Törölve"
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
 msgstr "Törli a bejegyzéseit és fordításait. A nyilvános cím, a hírcsatorna és a widget része megszűnik."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Piszkozat"
@@ -120,16 +139,29 @@ msgstr "A piszkozat beküldve. Tulajdonos vagy adminisztrátor közzéteheti."
 msgid "Drafts"
 msgstr "Piszkozatok"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: a bejegyzésből készült tömeges levelek címzettjei."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Minden fordítás törlődik. A belőle készült tömeges levelek megmaradnak."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "mindenki"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Javítva"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
 msgstr "Magától nyilvános lesz ekkor: {at}."
 
@@ -145,6 +177,11 @@ msgstr "Eltűnik a nyilvános oldalról, a hírcsatornából és a widgetből. A
 msgid "It had no text in the main language."
 msgstr "Nem volt szövege a fő nyelven."
 
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Még piszkozat, és senki sem látta."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
 msgstr "A piszkozata törlődik. A többi nyelv megmarad."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Címke"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Címkék"
 msgid "Language"
 msgstr "Nyelv"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Nyelvek"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Elmúlt {days} nap"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Listák"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Megjelenés"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Küldés e-mailben a feliratkozóknak"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Elküldve a feliratkozóknak"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
 msgstr "Piszkozat tömeges levelet készít, és megnyitja. Semmi sem megy ki, amíg át nem nézed."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Tömeges levél piszkozatot készít a bejegyzésből; semmi sem megy el, amíg át nem nézed."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -203,17 +246,33 @@ msgid "Nothing told yet"
 msgstr "Még senkit sem értesítettünk"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Egy–három címke."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Oldal megnyitása"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "oldalmegtekintések"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Kép"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
 msgstr "Bejegyzés"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Bejegyzés törölve"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "közzétett bejegyzés"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
@@ -223,12 +282,17 @@ msgstr "A bejegyzés előnézete"
 msgid "Product"
 msgstr "Termék"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Nyilvános oldal"
+
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
 msgstr "Nyilvános oldalak"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Közzététel"
 
@@ -236,34 +300,41 @@ msgstr "Közzététel"
 msgid "Publish changes"
 msgstr "Módosítások közzététele"
 
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Közzététel most"
+
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Közzétéve"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Az ütemezett közzététel nem sikerült."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Az ütemezett közzététel sikertelen volt"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Az olvasók itt látják: {where}, valamint újdonságként a webes csevegésben és az alkalmazásokban."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Áttekintés"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Ütemezés"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Újraütemezés"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
 msgstr "Az ütemezés sikertelen"
@@ -278,6 +349,15 @@ msgstr "Bejegyzés ütemezése"
 msgid "Scheduled"
 msgstr "Ütemezve"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Ütemezte: {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Ütemezve: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
 msgstr "Bejegyzések keresése"
@@ -285,6 +365,14 @@ msgstr "Bejegyzések keresése"
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
 msgstr "Megtekintés az oldalon"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} kijelölése"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Az összes látható kijelölése"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,11 +382,20 @@ msgstr "Küldés ezen keresztül"
 msgid "Settings"
 msgstr "Beállítások"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "újdonságként megjelenítve"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Megjelenik a webes csevegésben és az alkalmazásokban"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
 msgstr "Kezdj egy címmel. A szöveget ezután írod meg."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
 msgstr "Állapot"
 
@@ -313,6 +410,10 @@ msgstr "Feliratkozók: {subscribed}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
 msgstr "Feliratkozók"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "e-mailben elért feliratkozók {mails} bejegyzésből"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
@@ -334,9 +435,9 @@ msgstr "Lehet, hogy az ütemező tag már nem tehet közzé."
 msgid "This changelog no longer exists."
 msgstr "Ez a változásnapló már nem létezik."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr "Ez a bejegyzés ütemezett. A közzétételre jogosult tag teszi közzé."
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Ez a bejegyzés ütemezve van."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
@@ -351,6 +452,7 @@ msgid "Translation deleted"
 msgstr "Fordítás törölve"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Visszavonás"
 
@@ -363,8 +465,13 @@ msgid "Unpublished"
 msgstr "Nincs közzétéve"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Ütemezés törlése"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Névtelen"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -378,8 +485,16 @@ msgid "Updates settings"
 msgstr "Újdonságok beállításai"
 
 #: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Megtekintés az oldalon"
+
+#: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
 msgstr "Nyilvános oldal megtekintése"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Webes csevegés és alkalmazások"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"

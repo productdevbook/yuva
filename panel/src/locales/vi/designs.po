@@ -47,6 +47,10 @@ msgstr "Một thiết kế có tối đa 200 khối."
 msgid "A design can hold one message block."
 msgstr "Một thiết kế chỉ có một khối tin nhắn."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Thiết kế là cách thư hàng loạt, e-mail kích hoạt và câu trả lời trong cuộc trò chuyện trông như thế nào. Thư hàng loạt đã lên lịch đi kèm phiên bản lúc lên lịch; đổi thiết kế sau đó không làm nó thay đổi."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Một trường không có giá trị dự phòng có thể để lại khoảng trống, như “Chào ,”."
@@ -94,6 +98,10 @@ msgstr "Còn sót một bản dịch cho khối không còn văn bản."
 #: src/features/designs/designer/Versions.tsx
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Một phiên bản được giữ tối đa mỗi mười phút khi bạn chỉnh sửa, khi bạn lưu thủ công, khi bạn khôi phục một bản và khi bản lưu của người khác thắng trong một xung đột. 50 bản mới nhất được giữ."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr ""
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -258,6 +266,10 @@ msgstr "Đã hủy. {name} vẫn ở vị trí cũ."
 msgid "Centre"
 msgstr "Giữa"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr ""
+
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
 msgstr "Đã thay đổi ở nơi khác"
@@ -296,6 +308,10 @@ msgstr "Mã"
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Colour"
 msgstr "Màu sắc"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr ""
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -643,6 +659,10 @@ msgstr "Hình ảnh"
 msgid "Images can be at most 10 MB."
 msgstr "Hình ảnh tối đa 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "Trong cuộc trò chuyện"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
 msgstr "Đang dùng"
@@ -708,6 +728,7 @@ msgstr "Cài đặt ngôn ngữ"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Ngôn ngữ"
@@ -945,9 +966,17 @@ msgstr "Một thiết kế với một phiên bản cho mỗi ngôn ngữ. Ngôn
 msgid "One under the other on narrow screens."
 msgstr "Xếp chồng trên màn hình hẹp."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr ""
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Bản gốc ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Chủ sở hữu và quản trị viên tạo thiết kế. Thiết kế đã lưu trữ rời khỏi danh sách và giữ các phiên bản; các bản nháp dùng chúng vẫn được gửi."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,9 +1002,21 @@ msgstr "Điện thoại"
 msgid "Pick a colour"
 msgstr "Chọn một màu"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Chọn một mẫu để xem ở đây và tạo thiết kế từ nó."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Chọn một mẫu; nó được sao chép thành một thiết kế và bạn có thể đổi mọi thứ trong đó."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Chọn một hình ảnh từ thư viện của bạn."
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr ""
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1046,6 +1087,10 @@ msgstr "Xóa {language} và các văn bản của nó?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Gỡ liên kết"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr ""
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1145,6 +1190,10 @@ msgstr "Chọn tất cả thiết kế đang hiển thị"
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Chọn thiết kế dưới con trỏ"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Mẫu đã chọn"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -1248,6 +1297,10 @@ msgstr "Bắt đầu"
 msgid "Start from an empty mail with simple colours."
 msgstr "Bắt đầu từ một thư trống với màu đơn giản."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Bắt đầu từ trang trống"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Gạch ngang"
@@ -1259,6 +1312,10 @@ msgstr "Hệ thống"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Hãy gỡ nó khỏi các thiết kế này trước, hoặc lưu trữ chúng:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Thư viện mẫu"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1511,6 +1568,10 @@ msgstr "Đang tải lên…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Dùng “{title}”"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Dùng mẫu “{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"
