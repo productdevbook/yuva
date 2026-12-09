@@ -186,3 +186,31 @@ func (s *Server) RefreshMigrationCounts(ctx context.Context, ws, id uuid.UUID, m
 func (s *Server) WrapAnalyticsStore(wrap func(analytics.Store) analytics.Store) {
 	s.analytics.store = wrap(s.analytics.store)
 }
+
+func (s *Server) CheckWorkspaceRates(ctx context.Context, ws uuid.UUID) error {
+	return s.checkWorkspaceRates(ctx, ws)
+}
+
+// BroadcastRateConstants are the named limits the pause and suspension checks use.
+func BroadcastRateConstants() map[string]float64 {
+	return map[string]float64{
+		"suspend_bounce_rate": float64(suspendBounceRate) / rateScale, "suspend_bounce_min_mails": suspendBounceMinMails,
+		"suspend_complaint_rate": float64(suspendComplaintRate) / rateScale, "suspend_complaint_min_mails": suspendComplaintMinMails,
+		"pause_bounce_rate": float64(pauseBounceRate) / rateScale, "pause_bounce_min_mails": pauseBounceMinMails,
+		"pause_complaint_rate": float64(pauseComplaintRate) / rateScale, "pause_complaint_min_mails": pauseComplaintMinMails,
+		"complaint_target": float64(complaintTargetRate) / rateScale,
+	}
+}
+
+// SuppressWithoutSource suppresses an address as a conversation bounce and a status notice
+// complaint do, without a source broadcast.
+func (s *Server) SuppressWithoutSource(ctx context.Context, ws uuid.UUID, bounce, complaint string) error {
+	return s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
+		if err := s.suppressBounced(ctx, q, events, ws, bounce, "5.1.1 user unknown", nil); err != nil {
+			return err
+		}
+		return q.SuppressEmailScoped(ctx, store.SuppressEmailScopedParams{
+			WorkspaceID: ws, Email: complaint, Reason: suppressComplaint, Detail: "abuse", Scope: "broadcasts", Now: s.now(),
+		})
+	})
+}

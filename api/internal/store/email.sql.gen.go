@@ -146,6 +146,43 @@ func (q *Queries) CountRecentInboundEmails(ctx context.Context, arg CountRecentI
 	return count, err
 }
 
+const countSuppressions = `-- name: CountSuppressions :one
+SELECT count(*) AS total, count(*) FILTER (WHERE s.reason = 'bounce') AS bounce, count(*) FILTER (WHERE s.reason = 'complaint') AS complaint
+FROM email_suppressions s
+WHERE s.workspace_id = $1 AND s.scope <> 'confirmations'
+  AND ($2::uuid IS NULL OR s.source_broadcast_id = $2::uuid)
+  AND ($3::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM list_subscriptions l
+      WHERE l.workspace_id = s.workspace_id AND l.list_id = $3::uuid AND l.email = s.email
+        AND l.state IN ('pending', 'subscribed')))
+  AND ($4::text IS NULL OR strpos(s.email, lower($4::text)) > 0)
+`
+
+type CountSuppressionsParams struct {
+	WorkspaceID uuid.UUID
+	BroadcastID *uuid.UUID
+	ListID      *uuid.UUID
+	Q           *string
+}
+
+type CountSuppressionsRow struct {
+	Total     int64
+	Bounce    int64
+	Complaint int64
+}
+
+func (q *Queries) CountSuppressions(ctx context.Context, arg CountSuppressionsParams) (CountSuppressionsRow, error) {
+	row := q.db.QueryRow(ctx, countSuppressions,
+		arg.WorkspaceID,
+		arg.BroadcastID,
+		arg.ListID,
+		arg.Q,
+	)
+	var i CountSuppressionsRow
+	err := row.Scan(&i.Total, &i.Bounce, &i.Complaint)
+	return i, err
+}
+
 const createEmailChannel = `-- name: CreateEmailChannel :one
 INSERT INTO email_channels (workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port,
                             smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text,
@@ -1704,6 +1741,89 @@ func (q *Queries) ListMessageEmails(ctx context.Context, arg ListMessageEmailsPa
 	return items, nil
 }
 
+const listSuppressions = `-- name: ListSuppressions :many
+SELECT s.email, s.reason, s.scope, s.detail, s.created_at, b.id AS broadcast_id, b.name AS broadcast_name,
+    c.id AS contact_id, c.name AS contact_name
+FROM email_suppressions s
+LEFT JOIN broadcasts b ON b.workspace_id = s.workspace_id AND b.id = s.source_broadcast_id
+LEFT JOIN contact_emails ce ON ce.workspace_id = s.workspace_id AND ce.email = s.email
+LEFT JOIN contacts c ON c.workspace_id = ce.workspace_id AND c.id = ce.contact_id
+WHERE s.workspace_id = $1 AND s.scope <> 'confirmations'
+  AND ($2::text IS NULL OR s.reason = $2::text)
+  AND ($3::uuid IS NULL OR s.source_broadcast_id = $3::uuid)
+  AND ($4::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM list_subscriptions l
+      WHERE l.workspace_id = s.workspace_id AND l.list_id = $4::uuid AND l.email = s.email
+        AND l.state IN ('pending', 'subscribed')))
+  AND ($5::text IS NULL OR strpos(s.email, lower($5::text)) > 0)
+  AND ($6::timestamptz IS NULL
+       OR (s.created_at, s.email) < ($6::timestamptz, $7::text))
+ORDER BY s.created_at DESC, s.email DESC
+LIMIT $8
+`
+
+type ListSuppressionsParams struct {
+	WorkspaceID uuid.UUID
+	Reason      *string
+	BroadcastID *uuid.UUID
+	ListID      *uuid.UUID
+	Q           *string
+	CursorAt    *time.Time
+	CursorEmail *string
+	Lim         int32
+}
+
+type ListSuppressionsRow struct {
+	Email         string
+	Reason        string
+	Scope         string
+	Detail        string
+	CreatedAt     time.Time
+	BroadcastID   *uuid.UUID
+	BroadcastName *string
+	ContactID     *uuid.UUID
+	ContactName   *string
+}
+
+func (q *Queries) ListSuppressions(ctx context.Context, arg ListSuppressionsParams) ([]ListSuppressionsRow, error) {
+	rows, err := q.db.Query(ctx, listSuppressions,
+		arg.WorkspaceID,
+		arg.Reason,
+		arg.BroadcastID,
+		arg.ListID,
+		arg.Q,
+		arg.CursorAt,
+		arg.CursorEmail,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListSuppressionsRow
+	for rows.Next() {
+		var i ListSuppressionsRow
+		if err := rows.Scan(
+			&i.Email,
+			&i.Reason,
+			&i.Scope,
+			&i.Detail,
+			&i.CreatedAt,
+			&i.BroadcastID,
+			&i.BroadcastName,
+			&i.ContactID,
+			&i.ContactName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listUnmailedAddressLosses = `-- name: ListUnmailedAddressLosses :many
 SELECT l.address, l.channel_id, c.name AS channel_name, c.inbox_id FROM email_address_losses l
 LEFT JOIN channels c ON c.workspace_id = l.workspace_id AND c.id = l.channel_id
@@ -2487,17 +2607,19 @@ func (q *Queries) SuppressConfirmations(ctx context.Context, arg SuppressConfirm
 }
 
 const suppressEmail = `-- name: SuppressEmail :exec
-INSERT INTO email_suppressions (workspace_id, email, reason, detail, created_at)
-VALUES ($1, $2, $3, $4, $5)
-ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail, scope = 'all', created_at = excluded.created_at
+INSERT INTO email_suppressions (workspace_id, email, reason, detail, source_broadcast_id, created_at)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail, scope = 'all',
+    source_broadcast_id = COALESCE(excluded.source_broadcast_id, email_suppressions.source_broadcast_id), created_at = excluded.created_at
 `
 
 type SuppressEmailParams struct {
-	WorkspaceID uuid.UUID
-	Email       string
-	Reason      string
-	Detail      string
-	Now         time.Time
+	WorkspaceID       uuid.UUID
+	Email             string
+	Reason            string
+	Detail            string
+	SourceBroadcastID *uuid.UUID
+	Now               time.Time
 }
 
 func (q *Queries) SuppressEmail(ctx context.Context, arg SuppressEmailParams) error {
@@ -2506,6 +2628,7 @@ func (q *Queries) SuppressEmail(ctx context.Context, arg SuppressEmailParams) er
 		arg.Email,
 		arg.Reason,
 		arg.Detail,
+		arg.SourceBroadcastID,
 		arg.Now,
 	)
 	return err

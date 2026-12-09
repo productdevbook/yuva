@@ -424,10 +424,10 @@ UPDATE conversations SET broadcast_id = @broadcast_id WHERE workspace_id = @work
 
 -- A complaint about a broadcast stops broadcasts only; it never narrows a suppression of all mail.
 -- name: SuppressEmailScoped :exec
-INSERT INTO email_suppressions (workspace_id, email, reason, detail, scope, created_at)
-VALUES (@workspace_id, @email, @reason, @detail, @scope, @now)
+INSERT INTO email_suppressions (workspace_id, email, reason, detail, scope, source_broadcast_id, created_at)
+VALUES (@workspace_id, @email, @reason, @detail, @scope, sqlc.narg(source_broadcast_id), @now)
 ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail,
-    scope = excluded.scope, created_at = excluded.created_at
+    scope = excluded.scope, source_broadcast_id = COALESCE(excluded.source_broadcast_id, email_suppressions.source_broadcast_id), created_at = excluded.created_at
 WHERE email_suppressions.scope <> 'all' OR excluded.scope = 'all';
 
 -- name: IsContactSubscribed :one

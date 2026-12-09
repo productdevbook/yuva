@@ -8052,6 +8052,72 @@ func (e SubscriptionState) Valid() bool {
 	}
 }
 
+// Defines values for SuppressionScope.
+const (
+	All        SuppressionScope = "all"
+	Broadcasts SuppressionScope = "broadcasts"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionScope enum.
+func (e SuppressionScope) Valid() bool {
+	switch e {
+	case All:
+		return true
+	case Broadcasts:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionKind.
+const (
+	DomainNoMail   SuppressionKind = "domain_no_mail"
+	MailboxFull    SuppressionKind = "mailbox_full"
+	MailboxMissing SuppressionKind = "mailbox_missing"
+	Other          SuppressionKind = "other"
+	Rejected       SuppressionKind = "rejected"
+	SpamReport     SuppressionKind = "spam_report"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionKind enum.
+func (e SuppressionKind) Valid() bool {
+	switch e {
+	case DomainNoMail:
+		return true
+	case MailboxFull:
+		return true
+	case MailboxMissing:
+		return true
+	case Other:
+		return true
+	case Rejected:
+		return true
+	case SpamReport:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionReason.
+const (
+	SuppressionReasonBounce    SuppressionReason = "bounce"
+	SuppressionReasonComplaint SuppressionReason = "complaint"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionReason enum.
+func (e SuppressionReason) Valid() bool {
+	switch e {
+	case SuppressionReasonBounce:
+		return true
+	case SuppressionReasonComplaint:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TeamEventType.
 const (
 	TeamCreatedEvent TeamEventType = "team.created"
@@ -17887,7 +17953,15 @@ type EmailDesignSummary struct {
 
 // EmailDesignTemplateRef defines model for EmailDesignTemplateRef.
 type EmailDesignTemplateRef struct {
-	Locale *EmailTemplateLocale `json:"locale,omitempty"`
+	// Branding The product's colour and logo for a design made from a template. `accent` becomes the
+	// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+	// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+	// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+	// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+	// gallery template has that block, and one without it ignores the image. The server never
+	// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+	Branding *EmailTemplateBranding `json:"branding,omitempty"`
+	Locale   *EmailTemplateLocale   `json:"locale,omitempty"`
 
 	// Locales The template's other languages to add as versions; `locale` is the base. Each version
 	// gets the template's texts in that language.
@@ -18458,6 +18532,19 @@ type EmailTemplate struct {
 
 	// Slug Examples: newsletter
 	Slug string `json:"slug"`
+}
+
+// EmailTemplateBranding The product's colour and logo for a design made from a template. `accent` becomes the
+// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+// gallery template has that block, and one without it ignores the image. The server never
+// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+type EmailTemplateBranding struct {
+	// Accent Examples: #2563eb
+	Accent      *EmailColor `json:"accent,omitempty"`
+	LogoImageId *uuid.UUID  `json:"logo_image_id,omitempty"`
 }
 
 // EmailTemplateDetail defines model for EmailTemplateDetail.
@@ -27222,6 +27309,55 @@ type SubscriptionUpdate struct {
 	State SubscriptionState `json:"state"`
 }
 
+// Suppression defines model for Suppression.
+type Suppression struct {
+	Broadcast *BroadcastRef        `json:"broadcast,omitempty"`
+	Contact   *SubscriptionContact `json:"contact,omitempty"`
+	CreatedAt time.Time            `json:"created_at"`
+
+	// Detail The receiving server's answer or the report's type, cut to 300 characters.
+	Detail string `json:"detail"`
+	Email  string `json:"email"`
+
+	// Kind What the receiving server answered, read from the enhanced status code in `detail`:
+	// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+	// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+	Kind SuppressionKind `json:"kind"`
+
+	// Reason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+	Reason SuppressionReason `json:"reason"`
+
+	// Scope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+	Scope SuppressionScope `json:"scope"`
+}
+
+// SuppressionScope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+type SuppressionScope string
+
+// SuppressionCounts defines model for SuppressionCounts.
+type SuppressionCounts struct {
+	All       int64 `json:"all"`
+	Bounce    int64 `json:"bounce"`
+	Complaint int64 `json:"complaint"`
+}
+
+// SuppressionKind What the receiving server answered, read from the enhanced status code in `detail`:
+// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+type SuppressionKind string
+
+// SuppressionPage defines model for SuppressionPage.
+type SuppressionPage struct {
+	Counts SuppressionCounts `json:"counts"`
+	Items  []Suppression     `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// SuppressionReason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+type SuppressionReason string
+
 // Team defines model for Team.
 type Team struct {
 	// AssignmentCap Absent when there is no cap.
@@ -28221,6 +28357,48 @@ type Workspace struct {
 
 	// WeekStart The first day of a week, which the panel passes to reports as `week_start`.
 	WeekStart ReportWeekStart `json:"week_start"`
+}
+
+// WorkspaceBroadcastRateLimits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+type WorkspaceBroadcastRateLimits struct {
+	// ComplaintTarget Stay below this complaint rate; passing it changes nothing.
+	ComplaintTarget float64 `json:"complaint_target"`
+
+	// PauseBounceMinMails Mails tried (sent and bounced) since the broadcast started or was resumed.
+	PauseBounceMinMails      int64   `json:"pause_bounce_min_mails"`
+	PauseBounceRate          float64 `json:"pause_bounce_rate"`
+	PauseComplaintMinMails   int64   `json:"pause_complaint_min_mails"`
+	PauseComplaintRate       float64 `json:"pause_complaint_rate"`
+	SuspendBounceMinMails    int64   `json:"suspend_bounce_min_mails"`
+	SuspendBounceRate        float64 `json:"suspend_bounce_rate"`
+	SuspendComplaintMinMails int64   `json:"suspend_complaint_min_mails"`
+	SuspendComplaintRate     float64 `json:"suspend_complaint_rate"`
+}
+
+// WorkspaceBroadcastRates defines model for WorkspaceBroadcastRates.
+type WorkspaceBroadcastRates struct {
+	// BounceRate `bounced` / `sent`; 0 when nothing was sent.
+	BounceRate float64 `json:"bounce_rate"`
+	Bounced    int64   `json:"bounced"`
+	Complained int64   `json:"complained"`
+
+	// ComplaintRate `complained` / `sent`; 0 when nothing was sent.
+	ComplaintRate float64 `json:"complaint_rate"`
+
+	// Limits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+	Limits WorkspaceBroadcastRateLimits `json:"limits"`
+
+	// Reason The operator's or the server's reason for the status.
+	Reason *string `json:"reason,omitempty"`
+	Sent   int64   `json:"sent"`
+
+	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
+	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
+	// or 0.3% of its broadcast mail in the last 30 days was reported as spam).
+	Status BroadcastsStatus `json:"status"`
+
+	// WindowDays The sums cover the UTC days from `window_days` days ago to today.
+	WindowDays int32 `json:"window_days"`
 }
 
 // WorkspaceBroadcasts defines model for WorkspaceBroadcasts.
@@ -32967,6 +33145,29 @@ type PreviewStatusPageParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListSuppressionsParams defines parameters for ListSuppressions.
+type ListSuppressionsParams struct {
+	Reason *SuppressionReason `form:"reason,omitempty" json:"reason,omitempty"`
+
+	// BroadcastId Only addresses this broadcast's mail suppressed.
+	BroadcastId *uuid.UUID `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
+
+	// ListId Only addresses with a `pending` or `subscribed` subscription on this list.
+	ListId *uuid.UUID `form:"list_id,omitempty" json:"list_id,omitempty"`
+
+	// Q Part of the address, at least 3 characters.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListTeamsParams defines parameters for ListTeams.
 type ListTeamsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33180,6 +33381,12 @@ type RequestBroadcastApprovalParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceBroadcastRatesParams defines parameters for GetWorkspaceBroadcastRates.
+type GetWorkspaceBroadcastRatesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -51531,6 +51738,25 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/status-pages/{pageId}/preview (the `PreviewStatusPage` operationId).
 	PreviewStatusPage(ctx context.Context, pageId StatusPageId, params *PreviewStatusPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListSuppressions List suppressed addresses
+	//
+	// The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+	// to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+	// mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+	// conversation mail and for suppressions older than this field); `kind` is read from the
+	// receiving server's answer in `detail`. Addresses that only
+	// unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+	// them.
+	//
+	// `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+	// (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+	//
+	// Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+	// list. Scope: `lists:read` and `contacts:read`.
+	//
+	// Corresponds with GET /v1/suppressions (the `ListSuppressions` operationId).
+	ListSuppressions(ctx context.Context, params *ListSuppressionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListTeams List teams
 	//
 	// Owners, admins and API keys not limited to inboxes see every team. Agents see the teams
@@ -52054,6 +52280,22 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/workspace/broadcast-approval (the `RequestBroadcastApproval` operationId).
 	RequestBroadcastApproval(ctx context.Context, params *RequestBroadcastApprovalParams, body RequestBroadcastApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+	//
+	// The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+	// with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+	// count. The workspace is suspended from sending when `complaint_rate` reaches
+	// `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+	// reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+	// paused at the `pause_*` limits, counted since it started or was resumed.
+	// `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+	// happens when it is passed.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/workspace/broadcast-rates (the `GetWorkspaceBroadcastRates` operationId).
+	GetWorkspaceBroadcastRates(ctx context.Context, params *GetWorkspaceBroadcastRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteWorkspaceLogo Remove the workspace's logo
 	//
@@ -72425,6 +72667,35 @@ func (c *Client) PreviewStatusPage(ctx context.Context, pageId StatusPageId, par
 	return c.Client.Do(req)
 }
 
+// ListSuppressions List suppressed addresses
+//
+// The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+// to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+// mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+// conversation mail and for suppressions older than this field); `kind` is read from the
+// receiving server's answer in `detail`. Addresses that only
+// unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+// them.
+//
+// `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+// (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+//
+// Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+// list. Scope: `lists:read` and `contacts:read`.
+//
+// Corresponds with GET /v1/suppressions (the `ListSuppressions` operationId).
+func (c *Client) ListSuppressions(ctx context.Context, params *ListSuppressionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSuppressionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListTeams List teams
 //
 // Owners, admins and API keys not limited to inboxes see every team. Agents see the teams
@@ -73349,6 +73620,32 @@ func (c *Client) RequestBroadcastApprovalWithBody(ctx context.Context, params *R
 // Corresponds with POST /v1/workspace/broadcast-approval (the `RequestBroadcastApproval` operationId).
 func (c *Client) RequestBroadcastApproval(ctx context.Context, params *RequestBroadcastApprovalParams, body RequestBroadcastApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRequestBroadcastApprovalRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+//
+// The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+// with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+// count. The workspace is suspended from sending when `complaint_rate` reaches
+// `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+// reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+// paused at the `pause_*` limits, counted since it started or was resumed.
+// `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+// happens when it is passed.
+//
+// Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+//
+// Corresponds with GET /v1/workspace/broadcast-rates (the `GetWorkspaceBroadcastRates` operationId).
+func (c *Client) GetWorkspaceBroadcastRates(ctx context.Context, params *GetWorkspaceBroadcastRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceBroadcastRatesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -109257,6 +109554,135 @@ func NewPreviewStatusPageRequest(server string, pageId StatusPageId, params *Pre
 	return req, nil
 }
 
+// NewListSuppressionsRequest constructs an http.Request for the ListSuppressions method
+func NewListSuppressionsRequest(server string, params *ListSuppressionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/suppressions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Reason != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "reason", *params.Reason, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BroadcastId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "broadcast_id", *params.BroadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ListId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "list_id", *params.ListId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListTeamsRequest constructs an http.Request for the ListTeams method
 func NewListTeamsRequest(server string, params *ListTeamsParams) (*http.Request, error) {
 	var err error
@@ -111045,6 +111471,48 @@ func NewRequestBroadcastApprovalRequestWithBody(server string, params *RequestBr
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWorkspaceBroadcastRatesRequest constructs an http.Request for the GetWorkspaceBroadcastRates method
+func NewGetWorkspaceBroadcastRatesRequest(server string, params *GetWorkspaceBroadcastRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspace/broadcast-rates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -124487,6 +124955,27 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/status-pages/{pageId}/preview (the `PreviewStatusPage` operationId).
 	PreviewStatusPageWithResponse(ctx context.Context, pageId StatusPageId, params *PreviewStatusPageParams, reqEditors ...RequestEditorFn) (*PreviewStatusPageResponse, error)
 
+	// ListSuppressionsWithResponse List suppressed addresses
+	//
+	// The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+	// to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+	// mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+	// conversation mail and for suppressions older than this field); `kind` is read from the
+	// receiving server's answer in `detail`. Addresses that only
+	// unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+	// them.
+	//
+	// `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+	// (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+	//
+	// Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+	// list. Scope: `lists:read` and `contacts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/suppressions (the `ListSuppressions` operationId).
+	ListSuppressionsWithResponse(ctx context.Context, params *ListSuppressionsParams, reqEditors ...RequestEditorFn) (*ListSuppressionsResponse, error)
+
 	// ListTeamsWithResponse List teams
 	//
 	// Owners, admins and API keys not limited to inboxes see every team. Agents see the teams
@@ -125052,6 +125541,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/workspace/broadcast-approval (the `RequestBroadcastApproval` operationId).
 	RequestBroadcastApprovalWithResponse(ctx context.Context, params *RequestBroadcastApprovalParams, body RequestBroadcastApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestBroadcastApprovalResponse, error)
+
+	// GetWorkspaceBroadcastRatesWithResponse The workspace's bounce and complaint rates
+	//
+	// The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+	// with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+	// count. The workspace is suspended from sending when `complaint_rate` reaches
+	// `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+	// reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+	// paused at the `pause_*` limits, counted since it started or was resumed.
+	// `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+	// happens when it is passed.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/workspace/broadcast-rates (the `GetWorkspaceBroadcastRates` operationId).
+	GetWorkspaceBroadcastRatesWithResponse(ctx context.Context, params *GetWorkspaceBroadcastRatesParams, reqEditors ...RequestEditorFn) (*GetWorkspaceBroadcastRatesResponse, error)
 
 	// DeleteWorkspaceLogoWithResponse Remove the workspace's logo
 	//
@@ -163153,6 +163660,75 @@ func (r PreviewStatusPageResponse) ContentType() string {
 	return ""
 }
 
+type ListSuppressionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SuppressionPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSuppressionsResponse) GetJSON200() *SuppressionPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListSuppressionsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListSuppressionsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListSuppressionsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListSuppressionsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSuppressionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSuppressionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSuppressionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSuppressionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListTeamsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -165048,6 +165624,61 @@ func (r RequestBroadcastApprovalResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RequestBroadcastApprovalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceBroadcastRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceBroadcastRates
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceBroadcastRatesResponse) GetJSON200() *WorkspaceBroadcastRates {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetWorkspaceBroadcastRatesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetWorkspaceBroadcastRatesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceBroadcastRatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceBroadcastRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceBroadcastRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceBroadcastRatesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -183194,6 +183825,33 @@ func (c *ClientWithResponses) PreviewStatusPageWithResponse(ctx context.Context,
 	return ParsePreviewStatusPageResponse(rsp)
 }
 
+// ListSuppressionsWithResponse List suppressed addresses
+//
+// The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+// to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+// mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+// conversation mail and for suppressions older than this field); `kind` is read from the
+// receiving server's answer in `detail`. Addresses that only
+// unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+// them.
+//
+// `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+// (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+//
+// Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+// list. Scope: `lists:read` and `contacts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/suppressions (the `ListSuppressions` operationId).
+func (c *ClientWithResponses) ListSuppressionsWithResponse(ctx context.Context, params *ListSuppressionsParams, reqEditors ...RequestEditorFn) (*ListSuppressionsResponse, error) {
+	rsp, err := c.ListSuppressions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSuppressionsResponse(rsp)
+}
+
 // ListTeamsWithResponse List teams
 //
 // Owners, admins and API keys not limited to inboxes see every team. Agents see the teams
@@ -184004,6 +184662,30 @@ func (c *ClientWithResponses) RequestBroadcastApprovalWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseRequestBroadcastApprovalResponse(rsp)
+}
+
+// GetWorkspaceBroadcastRatesWithResponse The workspace's bounce and complaint rates
+//
+// The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+// with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+// count. The workspace is suspended from sending when `complaint_rate` reaches
+// `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+// reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+// paused at the `pause_*` limits, counted since it started or was resumed.
+// `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+// happens when it is passed.
+//
+// Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/workspace/broadcast-rates (the `GetWorkspaceBroadcastRates` operationId).
+func (c *ClientWithResponses) GetWorkspaceBroadcastRatesWithResponse(ctx context.Context, params *GetWorkspaceBroadcastRatesParams, reqEditors ...RequestEditorFn) (*GetWorkspaceBroadcastRatesResponse, error) {
+	rsp, err := c.GetWorkspaceBroadcastRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceBroadcastRatesResponse(rsp)
 }
 
 // DeleteWorkspaceLogoWithResponse Remove the workspace's logo
@@ -214086,6 +214768,60 @@ func ParsePreviewStatusPageResponse(rsp *http.Response) (*PreviewStatusPageRespo
 	return response, nil
 }
 
+// ParseListSuppressionsResponse parses an HTTP response from a ListSuppressionsWithResponse call
+func ParseListSuppressionsResponse(rsp *http.Response) (*ListSuppressionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSuppressionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SuppressionPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListTeamsResponse parses an HTTP response from a ListTeamsWithResponse call
 func ParseListTeamsResponse(rsp *http.Response) (*ListTeamsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -215543,6 +216279,46 @@ func ParseRequestBroadcastApprovalResponse(rsp *http.Response) (*RequestBroadcas
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceBroadcastRatesResponse parses an HTTP response from a GetWorkspaceBroadcastRatesWithResponse call
+func ParseGetWorkspaceBroadcastRatesResponse(rsp *http.Response) (*GetWorkspaceBroadcastRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceBroadcastRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceBroadcastRates
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 

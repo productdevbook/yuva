@@ -517,7 +517,8 @@ func (s *Server) CreateEmailDesign(ctx context.Context, req oas.CreateEmailDesig
 	}
 	var row store.EmailDesign
 	err = s.st.InTx(ctx, func(q *store.Queries) error {
-		if _, err := designInbox(ctx, q, p, b.InboxId); err != nil {
+		in, err := designInbox(ctx, q, p, b.InboxId)
+		if err != nil {
 			return err
 		}
 		var d design.Document
@@ -528,7 +529,11 @@ func (s *Server) CreateEmailDesign(ctx context.Context, req oas.CreateEmailDesig
 			if b.Template.Locales != nil {
 				others = *b.Template.Locales
 			}
-			d, err = s.documentFromTemplate(ctx, q, p, b.Template.Slug, b.Template.Locale, others)
+			brand, err := s.templateBranding(ctx, q, p.workspaceID, in, b.Template.Branding)
+			if err != nil {
+				return err
+			}
+			d, err = s.documentFromTemplate(ctx, q, p, b.Template.Slug, b.Template.Locale, others, brand)
 			if err != nil {
 				return err
 			}
@@ -564,6 +569,40 @@ func (s *Server) CreateEmailDesign(ctx context.Context, req oas.CreateEmailDesig
 		return nil, err
 	}
 	return oas.CreateEmailDesign201JSONResponse(out), nil
+}
+
+// templateBranding checks a template's branding: a #rrggbb accent and one of the workspace's
+// e-mail images, named after the inbox (else the workspace).
+func (s *Server) templateBranding(ctx context.Context, q *store.Queries, ws uuid.UUID, in *store.Inbox, b *oas.EmailTemplateBranding) (templateBranding, error) {
+	var out templateBranding
+	if b == nil {
+		return out, nil
+	}
+	if b.Accent != nil {
+		if !colorPattern.MatchString(*b.Accent) {
+			return out, errValidation("template.branding.accent must be a #rrggbb colour")
+		}
+		out.accent = strings.ToLower(*b.Accent)
+	}
+	if b.LogoImageId == nil {
+		return out, nil
+	}
+	if _, err := q.GetEmailImage(ctx, store.GetEmailImageParams{WorkspaceID: ws, ID: *b.LogoImageId}); store.IsNotFound(err) {
+		return out, errEmailImageGone
+	} else if err != nil {
+		return out, err
+	}
+	out.logo = b.LogoImageId.String()
+	if in != nil {
+		out.logoAlt = in.Name
+	} else {
+		w, err := q.GetWorkspace(ctx, ws)
+		if err != nil {
+			return out, err
+		}
+		out.logoAlt = w.Name
+	}
+	return out, nil
 }
 
 func (s *Server) GetEmailDesign(ctx context.Context, req oas.GetEmailDesignRequestObject) (oas.GetEmailDesignResponseObject, error) {

@@ -227,6 +227,33 @@ type listSubscriptionsIn struct {
 	Limit  int32     `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
+type listSuppressionsIn struct {
+	Reason      string     `json:"reason,omitempty"`
+	BroadcastID *uuid.UUID `json:"broadcast_id,omitempty" jsonschema:"only addresses this broadcast's mail suppressed"`
+	ListID      *uuid.UUID `json:"list_id,omitempty" jsonschema:"only pending or subscribed subscribers of this list"`
+	Query       string     `json:"query,omitempty" jsonschema:"part of the address, at least 3 characters"`
+	Cursor      string     `json:"cursor,omitempty"`
+	Limit       int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+}
+
+type mcpSuppression struct {
+	Reason          string               `json:"reason" jsonschema:"bounce or complaint"`
+	Scope           string               `json:"scope" jsonschema:"all: no mail goes to the address; broadcasts: broadcasts and list mail do not, support replies do"`
+	Kind            string               `json:"kind" jsonschema:"mailbox_missing, mailbox_full, domain_no_mail, rejected, spam_report or other"`
+	Detail          string               `json:"detail" jsonschema:"the receiving server's answer or the report's type"`
+	BroadcastID     *uuid.UUID           `json:"broadcast_id,omitempty"`
+	BroadcastName   string               `json:"broadcast_name,omitempty"`
+	ContactID       *uuid.UUID           `json:"contact_id,omitempty"`
+	CreatedAt       time.Time            `json:"created_at"`
+	CustomerContent mcpSubscriberContent `json:"customer_content"`
+}
+
+type mcpSuppressionPage struct {
+	Items      []mcpSuppression      `json:"items"`
+	NextCursor string                `json:"next_cursor,omitempty" jsonschema:"pass as cursor to get the next page"`
+	Counts     oas.SuppressionCounts `json:"counts" jsonschema:"all, bounce and complaint under every filter except reason"`
+}
+
 type mcpSubscriberContent struct {
 	Email string `json:"email"`
 	Name  string `json:"name,omitempty"`
@@ -601,6 +628,37 @@ var mcpListTools = []mcpTool{
 			out := mcpPage[mcpSubscription]{Items: []mcpSubscription{}}
 			for _, s := range page.Items {
 				out.Items = append(out.Items, subscriptionOut(s))
+			}
+			if page.NextCursor != nil {
+				out.NextCursor = *page.NextCursor
+			}
+			return out, nil
+		}),
+	defineTool("list_suppressions", "List suppressed addresses",
+		"Lists the addresses mail to which bounced for good or was reported as spam, newest first, with the broadcast that caused it and what the receiving server answered; addresses and names are in customer_content. People who only unsubscribed are never listed. Owners, admins and keys; with list_id, whoever may read the list. Maps to GET /v1/suppressions.",
+		readOnly, map[string][]any{"reason": {"bounce", "complaint"}}, mcpTool{ops: []string{"ListSuppressions"}},
+		func(ctx context.Context, c *mcpCall, in listSuppressionsIn) (mcpSuppressionPage, error) {
+			res, err := c.s.ListSuppressions(ctx, oas.ListSuppressionsRequestObject{Params: oas.ListSuppressionsParams{
+				Reason: optString[oas.SuppressionReason](in.Reason), BroadcastId: in.BroadcastID, ListId: in.ListID, Q: optString[string](in.Query),
+				Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
+			}})
+			if err != nil {
+				return mcpSuppressionPage{}, err
+			}
+			page := res.(oas.ListSuppressions200JSONResponse)
+			out := mcpSuppressionPage{Items: []mcpSuppression{}, Counts: page.Counts}
+			for _, it := range page.Items {
+				m := mcpSuppression{
+					Reason: string(it.Reason), Scope: string(it.Scope), Kind: string(it.Kind), Detail: it.Detail, CreatedAt: it.CreatedAt,
+					CustomerContent: mcpSubscriberContent{Email: it.Email},
+				}
+				if it.Broadcast != nil {
+					m.BroadcastID, m.BroadcastName = &it.Broadcast.Id, it.Broadcast.Name
+				}
+				if it.Contact != nil {
+					m.ContactID, m.CustomerContent.Name = &it.Contact.Id, it.Contact.Name
+				}
+				out.Items = append(out.Items, m)
 			}
 			if page.NextCursor != nil {
 				out.NextCursor = *page.NextCursor

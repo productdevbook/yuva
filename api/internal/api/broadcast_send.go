@@ -1225,7 +1225,7 @@ func (s *Server) commitBatch(ctx context.Context, b store.Broadcast, results []d
 			case string(oas.BroadcastDeliveryStateBounced):
 				delta["bounced"]++
 				bounced++
-				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText)); err != nil {
+				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText), &b.ID); err != nil {
 					return err
 				}
 			case string(oas.BroadcastDeliveryStateSkipped):

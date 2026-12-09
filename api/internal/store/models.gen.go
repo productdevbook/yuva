@@ -1273,12 +1273,13 @@ type EmailOptout struct {
 }
 
 type EmailSuppression struct {
-	WorkspaceID uuid.UUID
-	Email       string
-	Reason      string
-	Detail      string
-	CreatedAt   time.Time
-	Scope       string
+	WorkspaceID       uuid.UUID
+	Email             string
+	Reason            string
+	Detail            string
+	CreatedAt         time.Time
+	Scope             string
+	SourceBroadcastID *uuid.UUID
 }
 
 type Event struct {

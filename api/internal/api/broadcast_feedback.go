@@ -36,6 +36,25 @@ const (
 	noticeTriggeredStarted   = "triggered_started"
 )
 
+// The automatic pause and suspension limits, in mails per 10,000 so that a check reached at exactly
+// the advertised rate stays integer arithmetic; GET /v1/workspace/broadcast-rates reports these.
+const (
+	rateScale                = 10000
+	pauseBounceRate          = 500
+	pauseBounceMinMails      = 200
+	pauseComplaintRate       = 30
+	pauseComplaintMinMails   = 1000
+	suspendBounceRate        = 800
+	suspendBounceMinMails    = 2000
+	suspendComplaintRate     = 30
+	suspendComplaintMinMails = 1000
+	complaintTargetRate      = 10
+)
+
+func rateReached(n, of, limit, minMails int64) bool {
+	return of >= minMails && n*rateScale >= limit*of
+}
+
 // warmupCap is the daily limit of an approved workspace on an approval server: 500 recipients,
 // doubled for every clean day (at least 100 sent, under 3% bounces and 0.1% complaints); a bad day
 // takes one doubling back.
@@ -86,9 +105,12 @@ func (s *Server) dailyAllowance(ctx context.Context, q *store.Queries, w store.W
 	return limit, sent, nil
 }
 
-// suppressBounced stops all mail to an address that bounced for good.
-func (s *Server) suppressBounced(ctx context.Context, q *store.Queries, events *eventBatch, ws uuid.UUID, addr, detail string) error {
-	if err := q.SuppressEmail(ctx, store.SuppressEmailParams{WorkspaceID: ws, Email: addr, Reason: suppressBounce, Detail: truncateRunes(detail, 2000), Now: s.now()}); err != nil {
+// suppressBounced stops all mail to an address that bounced for good; source is the broadcast
+// whose mail bounced.
+func (s *Server) suppressBounced(ctx context.Context, q *store.Queries, events *eventBatch, ws uuid.UUID, addr, detail string, source *uuid.UUID) error {
+	if err := q.SuppressEmail(ctx, store.SuppressEmailParams{
+		WorkspaceID: ws, Email: addr, Reason: suppressBounce, Detail: truncateRunes(detail, 2000), SourceBroadcastID: source, Now: s.now(),
+	}); err != nil {
 		return err
 	}
 	return s.contactChanged(ctx, q, events, ws, addr)
@@ -134,7 +156,7 @@ func (s *Server) broadcastBounced(ctx context.Context, q *store.Queries, events 
 			return err
 		}
 	}
-	return s.suppressBounced(ctx, q, events, d.WorkspaceID, d.Email, detail)
+	return s.suppressBounced(ctx, q, events, d.WorkspaceID, d.Email, detail, &d.BroadcastID)
 }
 
 // broadcastComplained records a recipient who called a broadcast spam: broadcasts stop for the
@@ -156,7 +178,8 @@ func (s *Server) broadcastComplained(ctx context.Context, q *store.Queries, even
 		}
 	}
 	if err := q.SuppressEmailScoped(ctx, store.SuppressEmailScopedParams{
-		WorkspaceID: ws, Email: d.Email, Reason: suppressComplaint, Detail: truncateRunes(detail, 2000), Scope: "broadcasts", Now: s.now(),
+		WorkspaceID: ws, Email: d.Email, Reason: suppressComplaint, Detail: truncateRunes(detail, 2000), Scope: "broadcasts",
+		SourceBroadcastID: &d.BroadcastID, Now: s.now(),
 	}); err != nil {
 		return err
 	}
@@ -204,10 +227,10 @@ func (s *Server) checkBroadcastRates(ctx context.Context, ws, id uuid.UUID) erro
 		}
 		reason, detail := oas.BroadcastPauseReason(""), ""
 		switch {
-		case r.Tried >= 200 && r.Bounced*100 >= 5*r.Tried:
+		case rateReached(r.Bounced, r.Tried, pauseBounceRate, pauseBounceMinMails):
 			reason = oas.BroadcastPauseReasonBounceRate
 			detail = fmt.Sprintf("%d of %d mails bounced (%.1f%%)", r.Bounced, r.Tried, 100*rate(r.Bounced, r.Tried))
-		case r.Sent >= 1000 && r.Complained*1000 >= 3*r.Sent:
+		case rateReached(r.Complained, r.Sent, pauseComplaintRate, pauseComplaintMinMails):
 			reason = oas.BroadcastPauseReasonComplaintRate
 			detail = fmt.Sprintf("%d of %d recipients reported it as spam (%.2f%%)", r.Complained, r.Sent, 100*rate(r.Complained, r.Sent))
 		}
@@ -229,22 +252,34 @@ func (s *Server) checkBroadcastRates(ctx context.Context, ws, id uuid.UUID) erro
 	return s.checkWorkspaceRates(ctx, ws)
 }
 
-// checkWorkspaceRates suspends the workspace from sending when, over the last 30 days, 0.3% of at
-// least 1,000 broadcast mails were reported as spam or 8% of at least 2,000 bounced.
+type sendingTotals struct{ sent, bounced, complained int64 }
+
+// workspaceSendingTotals sums the workspace's sending days of the last 30 days.
+func (s *Server) workspaceSendingTotals(ctx context.Context, q *store.Queries, ws uuid.UUID) (sendingTotals, error) {
+	var t sendingTotals
+	days, err := q.ListSendingDays(ctx, store.ListSendingDaysParams{WorkspaceID: ws, Since: utcDay(s.now()).Add(-rateWindow)})
+	if err != nil {
+		return t, err
+	}
+	for _, d := range days {
+		t.sent, t.bounced, t.complained = t.sent+int64(d.Sent), t.bounced+int64(d.Bounced), t.complained+int64(d.Complained)
+	}
+	return t, nil
+}
+
+// checkWorkspaceRates suspends the workspace from sending when its last 30 days reach the
+// suspension limits.
 func (s *Server) checkWorkspaceRates(ctx context.Context, ws uuid.UUID) error {
-	days, err := s.st.ListSendingDays(ctx, store.ListSendingDaysParams{WorkspaceID: ws, Since: utcDay(s.now()).Add(-rateWindow)})
+	t, err := s.workspaceSendingTotals(ctx, s.st.Queries, ws)
 	if err != nil {
 		return err
 	}
-	var sent, bounced, complained int64
-	for _, d := range days {
-		sent, bounced, complained = sent+int64(d.Sent), bounced+int64(d.Bounced), complained+int64(d.Complained)
-	}
+	sent, bounced, complained := t.sent, t.bounced, t.complained
 	why := ""
 	switch {
-	case sent >= 1000 && complained*1000 >= 3*sent:
+	case rateReached(complained, sent, suspendComplaintRate, suspendComplaintMinMails):
 		why = fmt.Sprintf("%.2f%% of the %d broadcast mails of the last 30 days were reported as spam", 100*rate(complained, sent), sent)
-	case sent >= 2000 && bounced*100 >= 8*sent:
+	case rateReached(bounced, sent, suspendBounceRate, suspendBounceMinMails):
 		why = fmt.Sprintf("%.1f%% of the %d broadcast mails of the last 30 days bounced", 100*rate(bounced, sent), sent)
 	default:
 		return nil

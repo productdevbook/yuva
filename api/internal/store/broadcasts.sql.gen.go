@@ -2776,20 +2776,21 @@ func (q *Queries) SkipQueuedDeliveries(ctx context.Context, arg SkipQueuedDelive
 }
 
 const suppressEmailScoped = `-- name: SuppressEmailScoped :exec
-INSERT INTO email_suppressions (workspace_id, email, reason, detail, scope, created_at)
-VALUES ($1, $2, $3, $4, $5, $6)
+INSERT INTO email_suppressions (workspace_id, email, reason, detail, scope, source_broadcast_id, created_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
 ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail,
-    scope = excluded.scope, created_at = excluded.created_at
+    scope = excluded.scope, source_broadcast_id = COALESCE(excluded.source_broadcast_id, email_suppressions.source_broadcast_id), created_at = excluded.created_at
 WHERE email_suppressions.scope <> 'all' OR excluded.scope = 'all'
 `
 
 type SuppressEmailScopedParams struct {
-	WorkspaceID uuid.UUID
-	Email       string
-	Reason      string
-	Detail      string
-	Scope       string
-	Now         time.Time
+	WorkspaceID       uuid.UUID
+	Email             string
+	Reason            string
+	Detail            string
+	Scope             string
+	SourceBroadcastID *uuid.UUID
+	Now               time.Time
 }
 
 // A complaint about a broadcast stops broadcasts only; it never narrows a suppression of all mail.
@@ -2800,6 +2801,7 @@ func (q *Queries) SuppressEmailScoped(ctx context.Context, arg SuppressEmailScop
 		arg.Reason,
 		arg.Detail,
 		arg.Scope,
+		arg.SourceBroadcastID,
 		arg.Now,
 	)
 	return err

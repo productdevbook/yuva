@@ -8054,6 +8054,72 @@ func (e SubscriptionState) Valid() bool {
 	}
 }
 
+// Defines values for SuppressionScope.
+const (
+	All        SuppressionScope = "all"
+	Broadcasts SuppressionScope = "broadcasts"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionScope enum.
+func (e SuppressionScope) Valid() bool {
+	switch e {
+	case All:
+		return true
+	case Broadcasts:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionKind.
+const (
+	DomainNoMail   SuppressionKind = "domain_no_mail"
+	MailboxFull    SuppressionKind = "mailbox_full"
+	MailboxMissing SuppressionKind = "mailbox_missing"
+	Other          SuppressionKind = "other"
+	Rejected       SuppressionKind = "rejected"
+	SpamReport     SuppressionKind = "spam_report"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionKind enum.
+func (e SuppressionKind) Valid() bool {
+	switch e {
+	case DomainNoMail:
+		return true
+	case MailboxFull:
+		return true
+	case MailboxMissing:
+		return true
+	case Other:
+		return true
+	case Rejected:
+		return true
+	case SpamReport:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionReason.
+const (
+	SuppressionReasonBounce    SuppressionReason = "bounce"
+	SuppressionReasonComplaint SuppressionReason = "complaint"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionReason enum.
+func (e SuppressionReason) Valid() bool {
+	switch e {
+	case SuppressionReasonBounce:
+		return true
+	case SuppressionReasonComplaint:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TeamEventType.
 const (
 	TeamCreatedEvent TeamEventType = "team.created"
@@ -17841,7 +17907,15 @@ type EmailDesignSummary struct {
 
 // EmailDesignTemplateRef defines model for EmailDesignTemplateRef.
 type EmailDesignTemplateRef struct {
-	Locale *EmailTemplateLocale `json:"locale,omitempty"`
+	// Branding The product's colour and logo for a design made from a template. `accent` becomes the
+	// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+	// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+	// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+	// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+	// gallery template has that block, and one without it ignores the image. The server never
+	// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+	Branding *EmailTemplateBranding `json:"branding,omitempty"`
+	Locale   *EmailTemplateLocale   `json:"locale,omitempty"`
 
 	// Locales The template's other languages to add as versions; `locale` is the base. Each version
 	// gets the template's texts in that language.
@@ -18412,6 +18486,19 @@ type EmailTemplate struct {
 
 	// Slug Examples: newsletter
 	Slug string `json:"slug"`
+}
+
+// EmailTemplateBranding The product's colour and logo for a design made from a template. `accent` becomes the
+// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+// gallery template has that block, and one without it ignores the image. The server never
+// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+type EmailTemplateBranding struct {
+	// Accent Examples: #2563eb
+	Accent      *EmailColor `json:"accent,omitempty"`
+	LogoImageId *uuid.UUID  `json:"logo_image_id,omitempty"`
 }
 
 // EmailTemplateDetail defines model for EmailTemplateDetail.
@@ -27176,6 +27263,55 @@ type SubscriptionUpdate struct {
 	State SubscriptionState `json:"state"`
 }
 
+// Suppression defines model for Suppression.
+type Suppression struct {
+	Broadcast *BroadcastRef        `json:"broadcast,omitempty"`
+	Contact   *SubscriptionContact `json:"contact,omitempty"`
+	CreatedAt time.Time            `json:"created_at"`
+
+	// Detail The receiving server's answer or the report's type, cut to 300 characters.
+	Detail string `json:"detail"`
+	Email  string `json:"email"`
+
+	// Kind What the receiving server answered, read from the enhanced status code in `detail`:
+	// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+	// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+	Kind SuppressionKind `json:"kind"`
+
+	// Reason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+	Reason SuppressionReason `json:"reason"`
+
+	// Scope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+	Scope SuppressionScope `json:"scope"`
+}
+
+// SuppressionScope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+type SuppressionScope string
+
+// SuppressionCounts defines model for SuppressionCounts.
+type SuppressionCounts struct {
+	All       int64 `json:"all"`
+	Bounce    int64 `json:"bounce"`
+	Complaint int64 `json:"complaint"`
+}
+
+// SuppressionKind What the receiving server answered, read from the enhanced status code in `detail`:
+// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+type SuppressionKind string
+
+// SuppressionPage defines model for SuppressionPage.
+type SuppressionPage struct {
+	Counts SuppressionCounts `json:"counts"`
+	Items  []Suppression     `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// SuppressionReason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+type SuppressionReason string
+
 // Team defines model for Team.
 type Team struct {
 	// AssignmentCap Absent when there is no cap.
@@ -28175,6 +28311,48 @@ type Workspace struct {
 
 	// WeekStart The first day of a week, which the panel passes to reports as `week_start`.
 	WeekStart ReportWeekStart `json:"week_start"`
+}
+
+// WorkspaceBroadcastRateLimits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+type WorkspaceBroadcastRateLimits struct {
+	// ComplaintTarget Stay below this complaint rate; passing it changes nothing.
+	ComplaintTarget float64 `json:"complaint_target"`
+
+	// PauseBounceMinMails Mails tried (sent and bounced) since the broadcast started or was resumed.
+	PauseBounceMinMails      int64   `json:"pause_bounce_min_mails"`
+	PauseBounceRate          float64 `json:"pause_bounce_rate"`
+	PauseComplaintMinMails   int64   `json:"pause_complaint_min_mails"`
+	PauseComplaintRate       float64 `json:"pause_complaint_rate"`
+	SuspendBounceMinMails    int64   `json:"suspend_bounce_min_mails"`
+	SuspendBounceRate        float64 `json:"suspend_bounce_rate"`
+	SuspendComplaintMinMails int64   `json:"suspend_complaint_min_mails"`
+	SuspendComplaintRate     float64 `json:"suspend_complaint_rate"`
+}
+
+// WorkspaceBroadcastRates defines model for WorkspaceBroadcastRates.
+type WorkspaceBroadcastRates struct {
+	// BounceRate `bounced` / `sent`; 0 when nothing was sent.
+	BounceRate float64 `json:"bounce_rate"`
+	Bounced    int64   `json:"bounced"`
+	Complained int64   `json:"complained"`
+
+	// ComplaintRate `complained` / `sent`; 0 when nothing was sent.
+	ComplaintRate float64 `json:"complaint_rate"`
+
+	// Limits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+	Limits WorkspaceBroadcastRateLimits `json:"limits"`
+
+	// Reason The operator's or the server's reason for the status.
+	Reason *string `json:"reason,omitempty"`
+	Sent   int64   `json:"sent"`
+
+	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
+	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
+	// or 0.3% of its broadcast mail in the last 30 days was reported as spam).
+	Status BroadcastsStatus `json:"status"`
+
+	// WindowDays The sums cover the UTC days from `window_days` days ago to today.
+	WindowDays int32 `json:"window_days"`
 }
 
 // WorkspaceBroadcasts defines model for WorkspaceBroadcasts.
@@ -32867,6 +33045,29 @@ type PreviewStatusPageParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListSuppressionsParams defines parameters for ListSuppressions.
+type ListSuppressionsParams struct {
+	Reason *SuppressionReason `form:"reason,omitempty" json:"reason,omitempty"`
+
+	// BroadcastId Only addresses this broadcast's mail suppressed.
+	BroadcastId *uuid.UUID `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
+
+	// ListId Only addresses with a `pending` or `subscribed` subscription on this list.
+	ListId *uuid.UUID `form:"list_id,omitempty" json:"list_id,omitempty"`
+
+	// Q Part of the address, at least 3 characters.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListTeamsParams defines parameters for ListTeams.
 type ListTeamsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33080,6 +33281,12 @@ type RequestBroadcastApprovalParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceBroadcastRatesParams defines parameters for GetWorkspaceBroadcastRates.
+type GetWorkspaceBroadcastRatesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -40436,6 +40643,9 @@ type ServerInterface interface {
 	// PreviewStatusPage Preview a status page
 	// (GET /v1/status-pages/{pageId}/preview)
 	PreviewStatusPage(w http.ResponseWriter, r *http.Request, pageId StatusPageId, params PreviewStatusPageParams)
+	// ListSuppressions List suppressed addresses
+	// (GET /v1/suppressions)
+	ListSuppressions(w http.ResponseWriter, r *http.Request, params ListSuppressionsParams)
 	// ListTeams List teams
 	// (GET /v1/teams)
 	ListTeams(w http.ResponseWriter, r *http.Request, params ListTeamsParams)
@@ -40529,6 +40739,9 @@ type ServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(w http.ResponseWriter, r *http.Request, params RequestBroadcastApprovalParams)
+	// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+	// (GET /v1/workspace/broadcast-rates)
+	GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request, params GetWorkspaceBroadcastRatesParams)
 	// DeleteWorkspaceLogo Remove the workspace's logo
 	// (DELETE /v1/workspace/logo)
 	DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request, params DeleteWorkspaceLogoParams)
@@ -72608,6 +72821,125 @@ func (siw *ServerInterfaceWrapper) PreviewStatusPage(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ListSuppressions operation middleware
+func (siw *ServerInterfaceWrapper) ListSuppressions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSuppressionsParams
+
+	// ------------- Optional query parameter "reason" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "reason", r.URL.Query(), &params.Reason, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "reason"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "reason", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "broadcast_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "broadcast_id", r.URL.Query(), &params.BroadcastId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "broadcast_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcast_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "list_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "list_id", r.URL.Query(), &params.ListId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "list_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "list_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSuppressions(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListTeams operation middleware
 func (siw *ServerInterfaceWrapper) ListTeams(w http.ResponseWriter, r *http.Request) {
 
@@ -74273,6 +74605,47 @@ func (siw *ServerInterfaceWrapper) RequestBroadcastApproval(w http.ResponseWrite
 	handler.ServeHTTP(w, r)
 }
 
+// GetWorkspaceBroadcastRates operation middleware
+func (siw *ServerInterfaceWrapper) GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWorkspaceBroadcastRatesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWorkspaceBroadcastRates(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteWorkspaceLogo operation middleware
 func (siw *ServerInterfaceWrapper) DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
 
@@ -74609,6 +74982,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.DeleteSsoDomain)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.UpdateSsoDomain)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}/verify", wrapper.VerifySsoDomain)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspace/broadcast-rates", wrapper.GetWorkspaceBroadcastRates)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/workspaces", wrapper.CreateWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/members", wrapper.ListMembers)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/members/{memberId}", wrapper.RemoveMember)
@@ -74838,6 +75212,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}", wrapper.UpdateListImport)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}/start", wrapper.StartListImport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}/errors", wrapper.GetListImportErrors)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/suppressions", wrapper.ListSuppressions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-templates", wrapper.ListEmailTemplates)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-templates/{slug}", wrapper.GetEmailTemplate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-designs", wrapper.ListEmailDesigns)
@@ -123562,6 +123937,86 @@ func (response PreviewStatusPage404ApplicationProblemPlusJSONResponse) VisitPrev
 	return err
 }
 
+type ListSuppressionsRequestObject struct {
+	Params ListSuppressionsParams
+}
+
+type ListSuppressionsResponseObject interface {
+	VisitListSuppressionsResponse(w http.ResponseWriter) error
+}
+
+type ListSuppressions200JSONResponse SuppressionPage
+
+func (response ListSuppressions200JSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListSuppressions400ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions401ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions403ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions404ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListTeamsRequestObject struct {
 	Params ListTeamsParams
 }
@@ -125669,6 +126124,58 @@ func (response RequestBroadcastApproval409ApplicationProblemPlusJSONResponse) Vi
 	return err
 }
 
+type GetWorkspaceBroadcastRatesRequestObject struct {
+	Params GetWorkspaceBroadcastRatesParams
+}
+
+type GetWorkspaceBroadcastRatesResponseObject interface {
+	VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error
+}
+
+type GetWorkspaceBroadcastRates200JSONResponse WorkspaceBroadcastRates
+
+func (response GetWorkspaceBroadcastRates200JSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceBroadcastRates401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetWorkspaceBroadcastRates401ApplicationProblemPlusJSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceBroadcastRates403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceBroadcastRates403ApplicationProblemPlusJSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteWorkspaceLogoRequestObject struct {
 	Params DeleteWorkspaceLogoParams
 }
@@ -127657,6 +128164,9 @@ type StrictServerInterface interface {
 	// PreviewStatusPage Preview a status page
 	// (GET /v1/status-pages/{pageId}/preview)
 	PreviewStatusPage(ctx context.Context, request PreviewStatusPageRequestObject) (PreviewStatusPageResponseObject, error)
+	// ListSuppressions List suppressed addresses
+	// (GET /v1/suppressions)
+	ListSuppressions(ctx context.Context, request ListSuppressionsRequestObject) (ListSuppressionsResponseObject, error)
 	// ListTeams List teams
 	// (GET /v1/teams)
 	ListTeams(ctx context.Context, request ListTeamsRequestObject) (ListTeamsResponseObject, error)
@@ -127750,6 +128260,9 @@ type StrictServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(ctx context.Context, request RequestBroadcastApprovalRequestObject) (RequestBroadcastApprovalResponseObject, error)
+	// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+	// (GET /v1/workspace/broadcast-rates)
+	GetWorkspaceBroadcastRates(ctx context.Context, request GetWorkspaceBroadcastRatesRequestObject) (GetWorkspaceBroadcastRatesResponseObject, error)
 	// DeleteWorkspaceLogo Remove the workspace's logo
 	// (DELETE /v1/workspace/logo)
 	DeleteWorkspaceLogo(ctx context.Context, request DeleteWorkspaceLogoRequestObject) (DeleteWorkspaceLogoResponseObject, error)
@@ -144361,6 +144874,32 @@ func (sh *strictHandler) PreviewStatusPage(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// ListSuppressions operation middleware
+func (sh *strictHandler) ListSuppressions(w http.ResponseWriter, r *http.Request, params ListSuppressionsParams) {
+	var request ListSuppressionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSuppressions(ctx, request.(ListSuppressionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSuppressions")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSuppressionsResponseObject); ok {
+		if err := validResponse.VisitListSuppressionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListTeams operation middleware
 func (sh *strictHandler) ListTeams(w http.ResponseWriter, r *http.Request, params ListTeamsParams) {
 	var request ListTeamsRequestObject
@@ -145252,6 +145791,32 @@ func (sh *strictHandler) RequestBroadcastApproval(w http.ResponseWriter, r *http
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(RequestBroadcastApprovalResponseObject); ok {
 		if err := validResponse.VisitRequestBroadcastApprovalResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetWorkspaceBroadcastRates operation middleware
+func (sh *strictHandler) GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request, params GetWorkspaceBroadcastRatesParams) {
+	var request GetWorkspaceBroadcastRatesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWorkspaceBroadcastRates(ctx, request.(GetWorkspaceBroadcastRatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWorkspaceBroadcastRates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWorkspaceBroadcastRatesResponseObject); ok {
+		if err := validResponse.VisitGetWorkspaceBroadcastRatesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

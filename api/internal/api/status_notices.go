@@ -1028,7 +1028,7 @@ func (s *Server) commitNoticeBatch(ctx context.Context, ns *noticeSend, results 
 				sent++
 			case string(oas.BroadcastDeliveryStateBounced):
 				bounced++
-				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText)); err != nil {
+				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText), nil); err != nil {
 					return err
 				}
 			}
@@ -1110,7 +1110,7 @@ func (s *Server) noticeFeedback(ctx context.Context, d store.StatusNoticeDeliver
 					return err
 				}
 			}
-			if err := s.suppressBounced(ctx, q, events, ws, d.Email, detail); err != nil {
+			if err := s.suppressBounced(ctx, q, events, ws, d.Email, detail, nil); err != nil {
 				return err
 			}
 		}

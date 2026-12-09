@@ -3024,6 +3024,35 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/workspace/broadcast-rates:
+    get:
+      operationId: getWorkspaceBroadcastRates
+      summary: The workspace's bounce and complaint rates
+      description: |
+        The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+        with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+        count. The workspace is suspended from sending when `complaint_rate` reaches
+        `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+        reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+        paused at the `pause_*` limits, counted since it started or was resumed.
+        `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+        happens when it is passed.
+
+        Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+      tags: [workspace]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The rates.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceBroadcastRates"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
   /v1/workspaces:
     post:
       operationId: createWorkspace
@@ -11618,6 +11647,72 @@ paths:
             text/csv:
               schema:
                 type: string
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/suppressions:
+    get:
+      operationId: listSuppressions
+      summary: List suppressed addresses
+      description: |
+        The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+        to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+        mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+        conversation mail and for suppressions older than this field); `kind` is read from the
+        receiving server's answer in `detail`. Addresses that only
+        unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+        them.
+
+        `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+        (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+
+        Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+        list. Scope: `lists:read` and `contacts:read`.
+      tags: [lists]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: reason
+          in: query
+          schema:
+            $ref: "#/components/schemas/SuppressionReason"
+        - name: broadcast_id
+          in: query
+          description: Only addresses this broadcast's mail suppressed.
+          schema:
+            type: string
+            format: uuid
+        - name: list_id
+          in: query
+          description: Only addresses with a `pending` or `subscribed` subscription on this list.
+          schema:
+            type: string
+            format: uuid
+        - name: q
+          in: query
+          description: Part of the address, at least 3 characters.
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 320
+        - name: cursor
+          in: query
+          description: The `next_cursor` of the previous page.
+          schema:
+            type: string
+            maxLength: 600
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of suppressed addresses.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuppressionPage"
+        "400":
+          $ref: "#/components/responses/Problem"
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -38585,6 +38680,73 @@ components:
         by_keys:
           type: boolean
           description: API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Off by default.
+    WorkspaceBroadcastRateLimits:
+      type: object
+      description: Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+      required: [suspend_bounce_rate, suspend_bounce_min_mails, suspend_complaint_rate, suspend_complaint_min_mails,
+        pause_bounce_rate, pause_bounce_min_mails, pause_complaint_rate, pause_complaint_min_mails, complaint_target]
+      properties:
+        suspend_bounce_rate:
+          type: number
+          format: double
+        suspend_bounce_min_mails:
+          type: integer
+          format: int64
+        suspend_complaint_rate:
+          type: number
+          format: double
+        suspend_complaint_min_mails:
+          type: integer
+          format: int64
+        pause_bounce_rate:
+          type: number
+          format: double
+        pause_bounce_min_mails:
+          type: integer
+          format: int64
+          description: Mails tried (sent and bounced) since the broadcast started or was resumed.
+        pause_complaint_rate:
+          type: number
+          format: double
+        pause_complaint_min_mails:
+          type: integer
+          format: int64
+        complaint_target:
+          type: number
+          format: double
+          description: Stay below this complaint rate; passing it changes nothing.
+    WorkspaceBroadcastRates:
+      type: object
+      required: [window_days, sent, bounced, complained, bounce_rate, complaint_rate, status, limits]
+      properties:
+        window_days:
+          type: integer
+          format: int32
+          description: The sums cover the UTC days from `window_days` days ago to today.
+        sent:
+          type: integer
+          format: int64
+        bounced:
+          type: integer
+          format: int64
+        complained:
+          type: integer
+          format: int64
+        bounce_rate:
+          type: number
+          format: double
+          description: "`bounced` / `sent`; 0 when nothing was sent."
+        complaint_rate:
+          type: number
+          format: double
+          description: "`complained` / `sent`; 0 when nothing was sent."
+        status:
+          $ref: "#/components/schemas/BroadcastsStatus"
+        reason:
+          type: string
+          description: The operator's or the server's reason for the status.
+        limits:
+          $ref: "#/components/schemas/WorkspaceBroadcastRateLimits"
     BroadcastApprovalRequest:
       type: object
       required: [website, sender_description, consent_description]
@@ -38919,6 +39081,68 @@ components:
               type: array
               items:
                 $ref: "#/components/schemas/ConsentEvent"
+    SuppressionReason:
+      type: string
+      description: "`bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam."
+      enum: [bounce, complaint]
+    SuppressionKind:
+      type: string
+      description: |
+        What the receiving server answered, read from the enhanced status code in `detail`:
+        `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+        `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+      enum: [mailbox_missing, mailbox_full, domain_no_mail, rejected, spam_report, other]
+    Suppression:
+      type: object
+      required: [email, reason, scope, kind, detail, created_at]
+      properties:
+        email:
+          type: string
+        reason:
+          $ref: "#/components/schemas/SuppressionReason"
+        scope:
+          type: string
+          description: "`all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do."
+          enum: [all, broadcasts]
+        kind:
+          $ref: "#/components/schemas/SuppressionKind"
+        detail:
+          type: string
+          maxLength: 300
+          description: The receiving server's answer or the report's type, cut to 300 characters.
+        broadcast:
+          $ref: "#/components/schemas/BroadcastRef"
+        contact:
+          $ref: "#/components/schemas/SubscriptionContact"
+        created_at:
+          type: string
+          format: date-time
+    SuppressionCounts:
+      type: object
+      required: [all, bounce, complaint]
+      properties:
+        all:
+          type: integer
+          format: int64
+        bounce:
+          type: integer
+          format: int64
+        complaint:
+          type: integer
+          format: int64
+    SuppressionPage:
+      type: object
+      required: [items, counts]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Suppression"
+        next_cursor:
+          type: string
+          description: Absent on the last page.
+        counts:
+          $ref: "#/components/schemas/SuppressionCounts"
     SubscriptionPage:
       type: object
       required: [items]
@@ -46352,6 +46576,24 @@ components:
           uniqueItems: true
           items:
             $ref: "#/components/schemas/EmailTemplateLocale"
+        branding:
+          $ref: "#/components/schemas/EmailTemplateBranding"
+    EmailTemplateBranding:
+      type: object
+      description: |
+        The product's colour and logo for a design made from a template. `accent` becomes the
+        theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+        back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+        (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+        inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+        gallery template has that block, and one without it ignores the image. The server never
+        fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+      properties:
+        accent:
+          $ref: "#/components/schemas/EmailColor"
+        logo_image_id:
+          type: string
+          format: uuid
     EmailDesignCreate:
       type: object
       required: [name]

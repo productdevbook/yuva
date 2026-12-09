@@ -121,6 +121,15 @@ func checkContent(t *testing.T, locale string, d design.Document) {
 	if r := style.Contrast(c.Muted, c.Page); r < 4.5 {
 		t.Errorf("%s: muted on page %.2f:1", locale, r)
 	}
+	logos := 0
+	d.Walk(func(b design.Block) {
+		if b.ID == "logo" && b.Type == "image" {
+			logos++
+		}
+	})
+	if logos != 1 {
+		t.Errorf("%s: %d image blocks with id logo, want 1", locale, logos)
+	}
 	d.Walk(func(b design.Block) {
 		if b.Type == "image" {
 			if b.Asset == "" {

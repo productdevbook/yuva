@@ -165,6 +165,12 @@ type createDesignIn struct {
 	Locale     string         `json:"locale,omitempty" jsonschema:"the design's base language: the template's language when starting from a template, else the language of document's texts"`
 	AddLocales []string       `json:"add_locales,omitempty" jsonschema:"with template: the template's other languages to add as versions, such as [\"tr\", \"de\"]; one design with versions serves contacts in several languages"`
 	Document   map[string]any `json:"document,omitempty" jsonschema:"a whole design document instead of a template; a blank design when neither is given"`
+	Branding   *brandingIn    `json:"branding,omitempty" jsonschema:"with template: the product's accent colour and logo"`
+}
+
+type brandingIn struct {
+	Accent      string     `json:"accent,omitempty" jsonschema:"a #rrggbb colour for buttons and links, such as the inbox's branding colour"`
+	LogoImageID *uuid.UUID `json:"logo_image_id,omitempty" jsonschema:"an image from list_email_images or upload_email_image that replaces the template's logo"`
 }
 
 type updateDesignIn struct {
@@ -903,6 +909,18 @@ func broadcastActivityOut(a oas.BroadcastActivity) mcpBroadcastActivity {
 	return out
 }
 
+type mcpBroadcastRates struct {
+	WindowDays    int32                            `json:"window_days"`
+	Sent          int64                            `json:"sent"`
+	Bounced       int64                            `json:"bounced"`
+	Complained    int64                            `json:"complained"`
+	BounceRate    float64                          `json:"bounce_rate" jsonschema:"a fraction: 0.01 is 1%"`
+	ComplaintRate float64                          `json:"complaint_rate" jsonschema:"a fraction: 0.001 is 0.1%"`
+	Status        string                           `json:"status" jsonschema:"allowed, approval_required, approval_requested or suspended"`
+	Reason        string                           `json:"reason,omitempty"`
+	Limits        oas.WorkspaceBroadcastRateLimits `json:"limits"`
+}
+
 var mcpBroadcastTools = []mcpTool{
 	defineTool("list_email_templates", "List e-mail templates",
 		"Lists the starter designs (newsletter, product update, announcement, welcome, event, digest) with the languages each exists in. Start a design from one with create_design. Owners, admins and keys only. Maps to GET /v1/email-templates.",
@@ -924,13 +942,16 @@ var mcpBroadcastTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("create_design", "Create an e-mail design",
-		"Creates an e-mail design from a template in a language, from a whole document, or blank, and returns it with its document and version. Owners, admins and keys only. Maps to POST /v1/email-designs.",
+		"Creates an e-mail design from a template in a language, from a whole document, or blank, and returns it with its document and version. With a template, branding sets the accent colour and puts an uploaded image in the template's logo; branding never fetches a logo itself, so upload it with upload_email_image first. Owners, admins and keys only. Maps to POST /v1/email-designs.",
 		additive, map[string][]any{"locale": templateLocales},
 		mcpTool{ops: []string{"CreateEmailDesign"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
 		func(ctx context.Context, c *mcpCall, in createDesignIn) (mcpDesign, error) {
 			body := oas.EmailDesignCreate{Name: in.Name, InboxId: in.InboxID}
 			if in.Template != "" {
 				body.Template = &oas.EmailDesignTemplateRef{Slug: in.Template, Locale: optString[oas.EmailTemplateLocale](in.Locale)}
+				if in.Branding != nil {
+					body.Template.Branding = &oas.EmailTemplateBranding{Accent: optString[oas.EmailColor](in.Branding.Accent), LogoImageId: in.Branding.LogoImageID}
+				}
 				if len(in.AddLocales) > 0 {
 					ls := make([]oas.EmailTemplateLocale, len(in.AddLocales))
 					for i, l := range in.AddLocales {
@@ -940,6 +961,8 @@ var mcpBroadcastTools = []mcpTool{
 				}
 			} else if len(in.AddLocales) > 0 {
 				return mcpDesign{}, errValidation("add_locales takes a template's languages; pass template too, or add versions with update_design")
+			} else if in.Branding != nil {
+				return mcpDesign{}, errValidation("branding applies to a template; pass template too, or change the theme and images with update_design")
 			}
 			if in.Document != nil {
 				doc, err := documentIn(in.Document)
@@ -1213,6 +1236,20 @@ var mcpBroadcastTools = []mcpTool{
 				return removeWaitingOut{}, err
 			}
 			return removeWaitingOut{Removed: true}, nil
+		}),
+	defineTool("get_broadcast_rates", "Get the workspace's bounce and complaint rates",
+		"Returns the last 30 days' sent, bounced and complained mail of the workspace with the rates, its sending status and the limits the server applies: a broadcast is paused and the workspace suspended when the rates reach them. complaint_target is the level mailbox providers ask senders to stay below; passing it changes nothing. Owners, admins and keys only. Maps to GET /v1/workspace/broadcast-rates.",
+		readOnly, nil, mcpTool{ops: []string{"GetWorkspaceBroadcastRates"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, _ struct{}) (mcpBroadcastRates, error) {
+			res, err := c.s.GetWorkspaceBroadcastRates(ctx, oas.GetWorkspaceBroadcastRatesRequestObject{})
+			if err != nil {
+				return mcpBroadcastRates{}, err
+			}
+			r := res.(oas.GetWorkspaceBroadcastRates200JSONResponse)
+			return mcpBroadcastRates{
+				WindowDays: r.WindowDays, Sent: r.Sent, Bounced: r.Bounced, Complained: r.Complained, BounceRate: r.BounceRate,
+				ComplaintRate: r.ComplaintRate, Status: string(r.Status), Reason: deref(r.Reason), Limits: r.Limits,
+			}, nil
 		}),
 	defineTool("get_broadcast_report", "Get a broadcast's report",
 		"Reports a broadcast: counts, rates of sent mail, a timeline, clicks per link with click tracking, and the conversations replies opened; for a design with language versions also counts and rates per version, and with locale the report of one version. Maps to GET /v1/broadcasts/{id}/report.",
