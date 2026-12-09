@@ -27,7 +27,18 @@ function withSoFar(rows: ChartProps["rows"], series: ChartProps["series"], parti
   })
 }
 
-export function SeriesChart({ rows, series, name, format, bars, decimals, marks, partial, className }: ChartProps) {
+export function SeriesChart({
+  rows,
+  series,
+  name,
+  format,
+  bars,
+  decimals,
+  marks,
+  partial,
+  target,
+  className,
+}: ChartProps) {
   const { t } = useLingui()
   const config = Object.fromEntries(series.map((s) => [s.key, { label: s.label, color: s.color }]))
   const data = bars ? rows : withSoFar(rows, series, partial)
@@ -89,6 +100,15 @@ export function SeriesChart({ rows, series, name, format, bars, decimals, marks,
             <ReferenceArea key={m.id} x1={m.from} x2={m.to} fill={color} fillOpacity={0.08} ifOverflow="extendDomain" />
           )
         })}
+        {target && (
+          <ReferenceLine
+            y={target.value}
+            stroke="var(--muted-foreground)"
+            strokeDasharray="2 3"
+            ifOverflow="extendDomain"
+            label={{ value: target.label, position: "insideTopRight", fontSize: 11, fill: "var(--muted-foreground)" }}
+          />
+        )}
         {series.map((s, i) =>
           bars ? (
             <Bar

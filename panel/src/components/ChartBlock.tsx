@@ -21,6 +21,7 @@ export type ChartProps = {
   marks?: { id: string; from: string; to: string; late?: boolean }[]
   partial?: string
   compared?: boolean
+  target?: { value: number; label: string }
   className?: string
 }
 

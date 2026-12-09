@@ -15,6 +15,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 const PAGES = 10
+const WEEK_START = "monday" as const
 
 export function dayStart(daysAgo: number, from = new Date()) {
   const d = new Date(from)
@@ -77,7 +78,7 @@ export type ReportQuery = {
   from: string
   to: string
   granularity: ReportGranularity
-  group_by?: ReportGroupBy
+  group_by?: ReportGroupBy | ReportGroupBy[]
   metrics?: ReportMetric[]
   product_inbox_id?: string
   channel_kind?: ChannelKind
@@ -90,7 +91,8 @@ export type ReportQuery = {
 function reportParams(q: ReportQuery) {
   return {
     ...q,
-    group_by: q.group_by ? [q.group_by] : undefined,
+    group_by: q.group_by === undefined ? undefined : [q.group_by].flat(),
+    week_start: WEEK_START,
     product_inbox_id: q.product_inbox_id || undefined,
     label_id: q.label_id || undefined,
     team_id: q.team_id || undefined,

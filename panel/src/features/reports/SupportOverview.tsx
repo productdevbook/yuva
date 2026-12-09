@@ -10,6 +10,9 @@ import { hasActivity } from "@/features/reports/figures"
 import { GroupTable } from "@/features/reports/GroupTable"
 import type { ReportPeriod } from "@/features/reports/period"
 import { SupportSummary } from "@/features/reports/SupportSummary"
+import { TargetsCard } from "@/features/reports/targets/TargetsCard"
+import { goalOf } from "@/features/reports/targets/targets"
+import { WhyFirstReply } from "@/features/reports/WhyFirstReply"
 import { useNow } from "@/hooks/use-now"
 import type { ReportValues } from "@/lib/api"
 import { formatSpan } from "@/lib/format"
@@ -85,6 +88,10 @@ function SupportChart({ period }: { period: ReportPeriod }) {
     query.granularity
   )
   const measured = rows.some((r) => r.now !== undefined)
+  const goal = timed
+    ? goalOf(report.data?.targets, chart === "first" ? "first_reply_median" : "resolution_median")
+    : undefined
+  const goalText = goal === undefined ? "" : formatSpan(goal, i18n.locale)
   return (
     <Card>
       <CardBody className="pt-3.5">
@@ -111,6 +118,7 @@ function SupportChart({ period }: { period: ReportPeriod }) {
           name={(at) => label.format(new Date(`${at}T00:00:00Z`))}
           format={(v) => (timed ? formatSpan(v, i18n.locale) : number.format(v))}
           decimals={timed}
+          target={goal === undefined ? undefined : { value: goal, label: t`Target ${goalText}` }}
         />
       </CardBody>
     </Card>
@@ -138,6 +146,7 @@ export function SupportOverview({ period }: { period: ReportPeriod }) {
         built={data?.built_until}
         open={period.range.to >= period.today}
       />
+      <TargetsCard targets={data?.targets} totals={data?.totals} product={product} />
       {preset === "today" ? (
         <Card>
           <CardBody className="pt-3.5">
@@ -147,7 +156,8 @@ export function SupportOverview({ period }: { period: ReportPeriod }) {
       ) : (
         <SupportChart period={period} />
       )}
-      <GroupTable period={period} totals={data?.totals} />
+      {preset !== "today" && <WhyFirstReply period={period} />}
+      <GroupTable period={period} totals={data?.totals} targets={data?.targets} />
     </>
   )
 }

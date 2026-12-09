@@ -5,10 +5,14 @@ import { Link } from "react-router"
 
 import { Change } from "@/components/Change"
 import { Spark } from "@/components/Spark"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { change, present, rate, type Home } from "@/features/overview/data"
+import { EditTargets } from "@/features/reports/targets/EditTargets"
+import { goalOf, meets, useGoalText, type TargetMetric } from "@/features/reports/targets/targets"
 import { formatSpan } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
+import { useSession } from "@/lib/session"
 
 const ActivityChart = lazy(() =>
   import("@/features/overview/ActivityChart").then((m) => ({ default: m.ActivityChart }))
@@ -30,6 +34,7 @@ function Measure({
   delta,
   trend,
   foot,
+  goal,
 }: {
   label: React.ReactNode
   hint: React.ReactNode
@@ -37,6 +42,7 @@ function Measure({
   delta: React.ReactNode
   trend?: number[]
   foot?: React.ReactNode
+  goal?: { value: number; text: React.ReactNode; ok: boolean }
 }) {
   return (
     <div className="flex items-end gap-4 border-b p-4 last:border-b-0">
@@ -48,15 +54,56 @@ function Measure({
           <span className="text-2xl font-medium tabular-nums">{value}</span>
           {delta}
         </span>
+        {goal && (
+          <span
+            className={
+              goal.ok ? "flex items-center gap-1.5 text-xs text-good" : "flex items-center gap-1.5 text-xs text-warn"
+            }
+          >
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {goal.text}
+          </span>
+        )}
         {foot && <span className="text-xs text-muted-foreground">{foot}</span>}
       </div>
-      {trend && <Spark data={trend} className="h-8 w-28 text-muted-foreground" />}
+      {trend && <Spark data={trend} target={goal?.value} className="h-8 w-28 text-muted-foreground" />}
     </div>
   )
 }
 
-export function Trend({ home }: { home: Home }) {
+function useGoals(home: Home) {
+  const text = useGoalText()
+  return (metric: TargetMetric, actual: number | undefined) => {
+    const value = goalOf(home.targets, metric)
+    if (value === undefined || actual === undefined) return undefined
+    const ok = meets(metric, actual, value)
+    const shown = text.value(metric, value)
+    const points = Math.max(1, Math.round(Math.abs(value - actual) * 100))
+    const time = metric === "first_reply_median"
+    return {
+      value,
+      ok,
+      text: time ? (
+        ok ? (
+          <Trans>Target {shown}, under it</Trans>
+        ) : (
+          <Trans>Target {shown}, over it</Trans>
+        )
+      ) : ok ? (
+        <Trans>Target {shown}, above it</Trans>
+      ) : (
+        <Trans>
+          Target {shown}, <Plural value={points} one="# point behind" other="# points behind" />
+        </Trans>
+      ),
+    }
+  }
+}
+
+export function Trend({ home, productId = "" }: { home: Home; productId?: string }) {
   const { i18n } = useLingui()
+  const goal = useGoals(home)
+  const { canManage } = useSession()
   const { activity, period } = home
   const number = new Intl.NumberFormat(i18n.locale)
   const came = number.format(activity.conversations)
@@ -111,6 +158,18 @@ export function Trend({ home }: { home: Home }) {
           </Suspense>
         </div>
         <div className="flex min-w-0 flex-col border-t lg:border-t-0 lg:border-s">
+          {(canManage || !!home.targets?.length) && (
+            <div className="flex min-h-10 items-center gap-2 border-b px-4 text-xs text-muted-foreground">
+              <span className="flex-1">
+                <Trans>Targets</Trans>
+              </span>
+              <EditTargets product={productId}>
+                <Button variant="ghost" size="sm" className="-me-2 text-xs">
+                  {home.targets?.length ? <Trans>Edit targets</Trans> : <Trans>Set targets</Trans>}
+                </Button>
+              </EditTargets>
+            </div>
+          )}
           {reply !== undefined && (
             <Measure
               label={<Trans>First reply</Trans>}
@@ -123,6 +182,21 @@ export function Trend({ home }: { home: Home }) {
                 />
               }
               trend={present(activity.days.map((d) => d.median_first_reply_seconds))}
+              goal={goal("first_reply_median", reply)}
+            />
+          )}
+          {onTime !== undefined && (
+            <Measure
+              label={<Trans>Replies on time</Trans>}
+              hint={<Trans>share of targets met</Trans>}
+              value={percent.format(onTime)}
+              delta={<Points value={onTimePoints} />}
+              goal={goal("sla_met_share", onTime)}
+              foot={
+                <Trans>
+                  {number.format(activity.sla_met)} met · {number.format(activity.sla_breached)} missed
+                </Trans>
+              }
             />
           )}
           {happy !== undefined && (
@@ -132,22 +206,10 @@ export function Trend({ home }: { home: Home }) {
               value={percent.format(happy)}
               delta={<Points value={points} />}
               trend={present(activity.days.map(rate))}
+              goal={goal("good_rating_share", happy)}
               foot={
                 <Trans>
                   {number.format(activity.good)} good · {number.format(activity.bad)} bad
-                </Trans>
-              }
-            />
-          )}
-          {onTime !== undefined && (
-            <Measure
-              label={<Trans>Replies on time</Trans>}
-              hint={<Trans>share of targets met</Trans>}
-              value={percent.format(onTime)}
-              delta={<Points value={onTimePoints} />}
-              foot={
-                <Trans>
-                  {number.format(activity.sla_met)} met · {number.format(activity.sla_breached)} missed
                 </Trans>
               }
             />
