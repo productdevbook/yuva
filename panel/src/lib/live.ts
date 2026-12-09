@@ -472,14 +472,16 @@ function patchImport(qc: QueryClient, ws: string, listId: string, id: string, pa
 }
 
 function setImport(qc: QueryClient, ws: string, i: ListImport) {
-  const current = qc.getQueryData<ListImport>(keys.listImport(ws, i.list_id, i.id))
+  const listId = i.list_id
+  if (!listId) return
+  const current = qc.getQueryData<ListImport>(keys.listImport(ws, listId, i.id))
   if (current && current.updated_at > i.updated_at) return
-  qc.setQueryData(keys.listImport(ws, i.list_id, i.id), i)
-  patchImport(qc, ws, i.list_id, i.id, () => i)
+  qc.setQueryData(keys.listImport(ws, listId, i.id), i)
+  patchImport(qc, ws, listId, i.id, () => i)
   if (i.state === "done" || i.state === "cancelled" || i.state === "failed") {
-    void qc.invalidateQueries({ queryKey: keys.list(ws, i.list_id) })
-    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "subscriptions", i.list_id] })
-    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "growth", i.list_id] })
+    void qc.invalidateQueries({ queryKey: keys.list(ws, listId) })
+    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "subscriptions", listId] })
+    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "growth", listId] })
     refreshLists(qc, ws)
   }
 }

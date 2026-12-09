@@ -24,6 +24,7 @@ export function SlaWhere({ period }: { period: ReportPeriod }) {
     label: t`Label`,
     team: t`Team`,
     member: t`Member`,
+    sla_policy: t`SLA policy`,
   }
   const rows = now.rows
     .filter((r) => slaCounts(r.v).met + slaCounts(r.v).breached > 0)

@@ -114,6 +114,7 @@ export function GroupTable({ period, totals }: { period: ReportPeriod; totals?: 
     label: t`By label`,
     team: t`By team`,
     member: t`By member`,
+    sla_policy: t`By SLA policy`,
   }
   const all: Record<ReportGroupBy, string> = {
     inbox: t`All products`,
@@ -121,6 +122,7 @@ export function GroupTable({ period, totals }: { period: ReportPeriod; totals?: 
     label: t`All labels`,
     team: t`All teams`,
     member: t`Everyone`,
+    sla_policy: t`All SLA policies`,
   }
   return (
     <Card

@@ -6,7 +6,13 @@ import type { components } from "@/lib/schema.gen"
 import { useSession } from "@/lib/session"
 
 export type FeedEvent = components["schemas"]["FeedEvent"]
-export type FeedItem = components["schemas"]["FeedItem"]
+type ApiFeedItem = components["schemas"]["FeedItem"]
+export type FeedItem = ApiFeedItem & { conversation: NonNullable<ApiFeedItem["conversation"]> }
+
+const withConversation = (page: components["schemas"]["FeedPage"]) => ({
+  ...page,
+  items: page.items.filter((i): i is FeedItem => !!i.conversation),
+})
 
 const FRESH = 60_000
 
@@ -26,7 +32,7 @@ export function useFeed(events: FeedEvent[], unread: boolean) {
             },
           },
         })
-      ),
+      ).then(withConversation),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor,
     refetchInterval: FRESH,
@@ -47,7 +53,8 @@ export function useFeedUnreadItems() {
   const { workspaceId: ws } = useSession()
   return useQuery({
     queryKey: [...keys.feed(ws), "unread-items"],
-    queryFn: () => unwrap(api.GET("/v1/me/feed", { params: { query: { unread: true, limit: 100 } } })),
+    queryFn: () =>
+      unwrap(api.GET("/v1/me/feed", { params: { query: { unread: true, limit: 100 } } })).then(withConversation),
     refetchInterval: FRESH,
   })
 }

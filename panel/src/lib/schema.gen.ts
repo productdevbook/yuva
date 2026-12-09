@@ -292,10 +292,76 @@ export interface paths {
         head?: never;
         /**
          * Update the signed-in person
-         * @description Name, locale and availability belong to the person in every workspace, so a session made
-         *     through single sign-on is refused with `403 sso_session_scope`.
+         * @description Name, locale, availability, time zone and notification quiet times belong to the person in
+         *     every workspace, so a session made through single sign-on is refused with
+         *     `403 sso_session_scope`.
+         *
+         *     `availability_until` goes only with `availability: away` (sent in the same request or
+         *     already set): from 1 minute to 30 days ahead, `null` for away until changed. When it passes
+         *     the person is set back to `auto`, as a manual change would: `member.presence` in each
+         *     workspace and waiting conversations offered for assignment. Setting `auto` clears it.
+         *
+         *     `notifications_paused_until` (at most 7 days ahead, `null` resumes) stops push
+         *     notifications and notification e-mails in every workspace while it is in the future; the
+         *     notification feed is still written. `quiet_hours` are read in `time_zone`, which must be set
+         *     first or in the same request: inside them no push is sent and the e-mail fallback waits
+         *     until they end. `null` removes them.
          */
         patch: operations["updateMe"];
+        trace?: never;
+    };
+    "/v1/me/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload the signed-in person's avatar
+         * @description One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+         *     pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+         *     cropped to its centre square and stored as a 256×256 PNG, which drops EXIF and location
+         *     data. It replaces the previous avatar, whose file is deleted. Teammates see it at
+         *     `Person.avatar_url` and `Member.avatar_url`; the widget and `/client/v1` do not show it.
+         *     10 uploads an hour per person; more are refused with `429 rate_limited` and `Retry-After`.
+         *     A session made through single sign-on is refused with `403 sso_session_scope`.
+         */
+        put: operations["setMyAvatar"];
+        post?: never;
+        /**
+         * Remove the signed-in person's avatar
+         * @description Removes the avatar and deletes its file; `204` also when there is none. A session made
+         *     through single sign-on is refused with `403 sso_session_scope`.
+         */
+        delete: operations["deleteMyAvatar"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/people/{personId}/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A person's avatar
+         * @description The 256×256 PNG of a person who shares a workspace with the signed-in person (for a session
+         *     made through single sign-on, that workspace); `404` for anyone else and when the person has
+         *     no avatar. Link it as `Person.avatar_url` or `Member.avatar_url`, whose `v` changes with
+         *     every upload: the answer is `Cache-Control: private, max-age=31536000, immutable`.
+         */
+        get: operations["getPersonAvatar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/me/passkeys": {
@@ -389,6 +455,127 @@ export interface paths {
          *     A session made through single sign-on is refused with `403 sso_session_scope`.
          */
         delete: operations["deleteOtherSessions"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/sessions/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * End one sign-in session
+         * @description Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+         *     its live updates close within a minute. The session making this request is refused with
+         *     `409 current_session` (sign out instead), and a session that is not the person's, or no
+         *     longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+         *     `403 member_session_required`. A session made through single sign-on is refused with
+         *     `403 sso_session_scope`.
+         */
+        delete: operations["deleteSession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Invites waiting for the signed-in person
+         * @description Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+         *     newest first; for a session made through single sign-on only those of its workspace. Signing
+         *     in with a code accepts them all; these endpoints let the person accept or decline one at a
+         *     time. Needs a member session: keys and tokens get `403 member_session_required`.
+         */
+        get: operations["listMyInvites"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/invites/{inviteId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept an invite
+         * @description Makes the person a member of the invite's workspace with its role, as signing in with a code
+         *     does, and answers the person with their memberships. Audited as `member.joined`. An invite
+         *     that is not to the person's address, expired, withdrawn or already answered is
+         *     `404 not_found`; a session made through single sign-on is refused for any other workspace
+         *     with `403 sso_session_scope`.
+         */
+        post: operations["acceptMyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/invites/{inviteId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decline an invite
+         * @description Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+         *     not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+         *     session made through single sign-on is refused for any other workspace with
+         *     `403 sso_session_scope`.
+         */
+        post: operations["declineMyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/memberships/{workspaceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Leave a workspace
+         * @description Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+         *     does, with the person as the actor: their private drafts go, and the body says what happens
+         *     to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+         *     named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+         *     owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+         *     member of is `404 not_found`; a session made through single sign-on is refused for any
+         *     other workspace with `403 sso_session_scope`.
+         */
+        delete: operations["leaveWorkspace"];
         options?: never;
         head?: never;
         patch?: never;
@@ -768,7 +955,15 @@ export interface paths {
          *     theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
          *     (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
          *     but an item is kept whatever the member's notification settings, availability or open
-         *     panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+         *     panel. An item is about exactly one subject: a conversation, a broadcast
+         *     (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+         *     (`discussion_post`, shown to members who can see its inbox).
+         *
+         *     Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+         *     picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+         *     waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+         *     marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+         *     under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
          *
          *     An item is read once the member reads its conversation past it (`POST
          *     /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -802,6 +997,82 @@ export interface paths {
          *     sessions only.
          */
         post: operations["markFeedRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/feed/snooze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Snooze notifications
+         * @description Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+         *     ahead) or, with `until_reply: true`, until the contact next writes in the item's
+         *     conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+         *     must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+         *     item takes it out of `done`.
+         *
+         *     When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+         *     job checks every minute. Ids of items that are not the member's are ignored. Member
+         *     sessions only.
+         */
+        post: operations["snoozeFeed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/feed/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark notifications done
+         * @description With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+         *     one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+         *     snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+         *     back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+         *     `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+         *     sessions only.
+         */
+        post: operations["markFeedDone"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/feed/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Notification counts
+         * @description The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+         *     unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+         *     items in `inbox` per event and per inbox (only events and inboxes with unread items are
+         *     listed). Member sessions only.
+         */
+        get: operations["getFeedCounts"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2423,9 +2694,19 @@ export interface paths {
          *     by when they were created). `q` searches names, e-mail addresses and external ids.
          *     With `sort=last_seen`, a contact who becomes active while you page moves above the pages
          *     already read and does not appear on the later ones; no contact appears twice.
-         *     Each item carries `activity`, counted over the inboxes the caller can see.
+         *     Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
+         *     with `lists:read`, `list_ids`.
          *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
          *     belong to it; `inbox_id` stays one inbox.
+         *
+         *     `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
+         *     `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
+         *     its own). A key that is a contact custom field is matched as its type (a number for
+         *     `number`, `true` or `false` for `checkbox`); any other key matches the value stored as
+         *     text, and also as a number or boolean when the value reads as one (`attribute.seats=5`
+         *     finds `"seats": 5`). Up to 10 keys, each once, all of which must match; a key outside
+         *     `^[A-Za-z0-9_.-]{1,64}$`, a repeated key, more than 10 keys or a value that does not fit
+         *     the field's type answers `400 validation_failed` with `field`.
          *
          *     Scope: `contacts:read`.
          */
@@ -2521,6 +2802,212 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/contacts/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count contacts by kind
+         * @description The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
+         *     `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
+         *     rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+         *     external id), `visitor` (neither) and `has_open` (an open conversation the caller can
+         *     see). Each count stops after one second; a count that did not finish is absent and
+         *     `count_unavailable` is `true`.
+         *
+         *     Scope: `contacts:read`.
+         */
+        get: operations["getContactCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List likely duplicate contacts
+         * @description Pairs of contacts that are probably one person, for merging: `same_name` when their names
+         *     match once lower-cased, stripped of accents and spaces collapsed (at least 3 characters; a
+         *     one-word name also needs an e-mail address of the same domain on both, not a free-mail
+         *     domain such as gmail.com), `same_external_id` when they hold the same external id in two
+         *     inboxes and their names also match (each product numbers its own users, so an id alone
+         *     does not pair two contacts). In each pair `a` has the smaller id.
+         *     Contacts known only from personal mailboxes the caller does not read are left out, and so
+         *     are dismissed pairs. Pages hold at most 50 pairs. The search stops after two seconds;
+         *     a page it could not finish is empty with `incomplete: true` and no cursor.
+         *
+         *     Owners, admins and API keys not limited to inboxes, as for merging. Scope: `contacts:read`.
+         */
+        get: operations["listContactDuplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/duplicates/dismissals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Dismiss a pair of likely duplicates
+         * @description The pair is no longer listed by `GET /v1/contacts/duplicates`. Dismissing a pair twice
+         *     changes nothing. A dismissal goes when either contact is deleted or merged.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scope: `contacts:write`.
+         */
+        put: operations["dismissContactDuplicate"];
+        post?: never;
+        /**
+         * Undo a dismissal
+         * @description The pair is listed again when it still matches. Undoing a dismissal that does not exist
+         *     changes nothing.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scope: `contacts:write`.
+         */
+        delete: operations["restoreContactDuplicate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contact-imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List contact imports
+         * @description CSV imports of contacts without a list, newest first.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:read`.
+         */
+        get: operations["listContactImports"];
+        put?: never;
+        /**
+         * Upload a CSV file of contacts
+         * @description Creates or updates contacts from a CSV file, with no list: nobody is subscribed, so no
+         *     consent statement is asked for and none is recorded. It runs as a list import does
+         *     (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
+         *     the same file rules, limits and one import per workspace at a time (`409
+         *     import_running`). Rows are found by e-mail address: an address that belongs to a contact
+         *     counts as `existing` and only fills that contact's missing name, locale and attributes;
+         *     any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+         *     Invalid, repeated and role addresses and domains that take no mail are refused as in a
+         *     list import; suppressed and opted-out addresses are not refused, since nothing is sent.
+         *     An `external_id` column is ignored: an external id belongs to an inbox and a contact
+         *     import has none. Contact imports send no realtime events; poll the import.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        post: operations["createContactImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contact-imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A contact import
+         * @description Owners, admins and API keys. Scope: `contacts:read`.
+         */
+        get: operations["getContactImport"];
+        put?: never;
+        post?: never;
+        /**
+         * Cancel a contact import
+         * @description Stops a `validating`, `ready` or `importing` import and deletes the uploaded file.
+         *     Contacts it already created or filled stay.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        delete: operations["cancelContactImport"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a contact import's column mapping
+         * @description As for a list import: only while `ready` (`409 not_ready`), and the file is validated
+         *     again.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        patch: operations["updateContactImport"];
+        trace?: never;
+    };
+    "/v1/contact-imports/{importId}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a validated contact import
+         * @description Moves a `ready` import to `importing` (`409 not_ready` otherwise; `422
+         *     email_column_required` when no column is mapped to `email`; `409 import_running` while
+         *     another import of the workspace runs). Rows are written 1,000 per transaction. Imports
+         *     send no `contact.updated` events or webhooks per row and start no triggered e-mails.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        post: operations["startContactImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contact-imports/{importId}/errors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a contact import's refused rows
+         * @description As for a list import: one CSV row per refused row, `404` once it is 7 days past its end.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:read`.
+         */
+        get: operations["getContactImportErrors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/contacts/{contactId}": {
         parameters: {
             query?: never;
@@ -2594,11 +3081,17 @@ export interface paths {
          * Merge another contact into this one
          * @description Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
          *     e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-         *     name and locale when it has none, and every conversation of the source. The source is
+         *     name and locale when it has none, and every conversation of the source. `prefer` names
+         *     what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
+         *     when the source has a value. The source is
          *     deleted with its sessions and visitor ids; identity tokens and inbound mail for its
-         *     addresses and external ids now find this contact. Emits `conversation.updated` for each
+         *     addresses and external ids now find this contact. List subscriptions move to this
+         *     contact; a subscription belongs to one address, so when both were on the same list
+         *     under different addresses both subscriptions stay, each with its own state and consent
+         *     history. Emits `conversation.updated` for each
          *     moved conversation, `contact.updated` for this contact and `contact.deleted` (with
-         *     `merged_into_id`) for the source.
+         *     `merged_into_id`) for the source. The audit log records `contact.merged` and the
+         *     contact's timeline shows the merge.
          *
          *     Scope: `contacts:write`.
          */
@@ -2675,6 +3168,36 @@ export interface paths {
          *     Scope: `contacts:read` and `conversations:read`.
          */
         get: operations["getContactSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/{contactId}/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A contact's timeline
+         * @description What happened with the contact, newest first, read from what Yuva already keeps:
+         *     `conversation_started`, `conversation_closed` and `rated` (conversation ids and the
+         *     rating, never subjects or message text; with `conversations:read`), `visit` (a consented
+         *     analytics visit; with `analytics:read`), `subscribed` and `unsubscribed` (a list's consent
+         *     events; with `lists:read`), `bounced` (an address of the contact that bounced or
+         *     complained) and `merged` (another contact was merged into this one). Each kind covers
+         *     only what the caller can see: conversations and visits in inboxes the caller can access,
+         *     lists of those inboxes. A kind the caller may not read is left out; `kinds` keeps only
+         *     the named ones. Pages hold at most 50 items.
+         *
+         *     Scope: `contacts:read`.
+         */
+        get: operations["getContactTimeline"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3173,10 +3696,10 @@ export interface paths {
         /**
          * Team activity over days, weeks or months
          * @description Conversations opened, closed and reopened, replies, first-reply and resolution times
-         *     (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-         *     Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-         *     channel kind, label, team or member, over the inboxes the caller can see. At most 13
-         *     months.
+         *     (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+         *     `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+         *     broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+         *     the inboxes the caller can see. At most 13 months.
          *
          *     Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
          *     to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -3204,6 +3727,22 @@ export interface paths {
          *     conversation's team, and the team at the outcome for SLA. Figures with no member, team or
          *     channel kind go to a group without `key`. `label` groups count a conversation under each
          *     of its labels and leave out conversations without one.
+         *
+         *     Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+         *     for the first and `key2` for the second, and the groups of one `key` add up to that key's
+         *     group of a report by the first key alone (with `label` second, conversations without a
+         *     label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+         *     narrow it with a filter or a shorter period.
+         *
+         *     `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+         *     not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+         *     group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+         *     were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+         *     without a key too.
+         *
+         *     `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+         *     that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+         *     workspace's (`GET /v1/report-targets`).
          *
          *     Without `origin`, every figure counts conversations of both origins, replies to
          *     broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
@@ -3240,9 +3779,10 @@ export interface paths {
          *     (`Content-Disposition: attachment`): a header row, then one row per period, or per group
          *     and period with `group_by` (groups in the order of `groups`, every period of each, oldest
          *     first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-         *     `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-         *     or member name, or the channel kind), then one column per figure of the chosen metrics
-         *     in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+         *     `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+         *     member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+         *     `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+         *     ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
          *     `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
          *     `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
          *     `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -3254,6 +3794,42 @@ export interface paths {
          */
         get: operations["exportReport"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/report-targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List report targets
+         * @description The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+         *     inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+         *     Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+         *     and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+         *
+         *     Scope: `reports:read`.
+         */
+        get: operations["listReportTargets"];
+        /**
+         * Replace the report targets of the workspace or of one inbox
+         * @description Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+         *     with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+         *     empty `targets` removes them all. Each metric at most once. Answers every target the caller
+         *     sees, as `GET` does.
+         *
+         *     Owners, admins and API keys not limited to inboxes.
+         *
+         *     Scope: `workspace:manage`.
+         */
+        put: operations["setReportTargets"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3390,7 +3966,8 @@ export interface paths {
          * Get a conversation
          * @description A conversation in the trash answers `404` except to those who see that trash (owners,
          *     admins, keys and tokens with `conversations:delete` outside personal mailboxes; a personal
-         *     mailbox's owner in it), who get it with `trashed_at`.
+         *     mailbox's owner in it), who get it with `trashed_at`. A conversation merged into another
+         *     answers `404` with `merged_into_id` naming that one when the caller sees it.
          *
          *     Scope: `conversations:read`.
          */
@@ -3489,6 +4066,67 @@ export interface paths {
          *     Scope: `conversations:write`.
          */
         post: operations["moveConversation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversationId}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge conversations into this one
+         * @description Moves everything of the conversations in `source_ids` into this one (the target) and
+         *     deletes them, in one transaction: messages, notes, attachments and raw e-mails, the
+         *     participants (a union) and labels (the target's first, then the sources' in the order
+         *     given, up to 50), feed items and SLA outcomes (where both have an outcome for the same
+         *     target and start, the target's is kept), the links of incidents, broadcast and status
+         *     notice replies, discussions, imports and Slack threads, and the incident and idea replies
+         *     still to be sent, which then go to the target. A source's roadmap idea link and issue
+         *     links move only when the target has none of its own; otherwise the target keeps its own
+         *     and the source's go. When any source is open the target is opened (its snooze ends); a
+         *     closed target otherwise takes a pending or snoozed source's state, the earliest snooze.
+         *     A target without an assignee takes the assignee of the most recently active source that
+         *     has one. The target's SLA is then worked out again from all its messages. Dropped with
+         *     the sources: members' read positions, stars and pins, the contact's read position,
+         *     automation run records, notification e-mail bookkeeping and the sources' SLA clocks.
+         *     Each source's id becomes a redirect to the target: `GET /v1/conversations/{id}` on it
+         *     answers `404` with `merged_into_id` when the caller sees the target, every
+         *     `/client/v1/conversations/{id}` call on it acts on the target, and e-mail replies to any
+         *     of its messages thread into the target. A target merged later carries its redirects
+         *     along.
+         *
+         *     Every conversation must be one the caller sees (`404 not_found` otherwise, also for
+         *     another workspace's ids), in the target's inbox (`409 inbox_mismatch`: move it first),
+         *     of the same contact (`409 contact_mismatch`), the same channel and `channel_kind`
+         *     (`409 channel_mismatch`: two e-mail addresses of one inbox do not merge, so replies keep
+         *     their sender) and the same `kind` (`409 not_mergeable`, so feedback merges only into
+         *     feedback); none may be in the trash, spam or a member's unsent new-mail draft
+         *     (`409 not_mergeable`). The target named in `source_ids` is `400 validation_failed`;
+         *     repeated ids count once. In a personal mailbox only its owner merges (`403 forbidden`).
+         *     Agents merge in inboxes they may write to. Sending the same merge again after it went
+         *     through, when every id in `source_ids` already redirects to this target, answers `200`
+         *     with the target and changes nothing.
+         *
+         *     The target's timeline gets a `merged` event with `source_count`, never the sources'
+         *     subjects, and `status_changed` or `assigned` events for what the merge changed. Emits
+         *     `conversation.deleted` with `merged_into_id` for each source (the contact's realtime
+         *     stream gets `conversation.removed` with `merged_into_id`, then `resync_required`) and
+         *     `conversation.updated` for the target. The sources' earlier events and their webhook
+         *     deliveries, sent or pending, stay and are filed under the target, with their payloads
+         *     unchanged. The audit log records `conversation.merged` on the target. Reports built
+         *     again later no longer count a source as opened.
+         *
+         *     Scope: `conversations:write`.
+         */
+        post: operations["mergeConversations"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4444,7 +5082,10 @@ export interface paths {
         };
         /**
          * List canned replies
-         * @description Scope: `conversations:read`.
+         * @description The workspace's canned replies; a caller limited to some inboxes gets those of its inboxes
+         *     and the unrestricted ones.
+         *
+         *     Scope: `conversations:read`.
          */
         get: operations["listCannedReplies"];
         put?: never;
@@ -4455,6 +5096,28 @@ export interface paths {
          *     Scope: `canned_replies:write`.
          */
         post: operations["createCannedReply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/canned-replies/variables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List canned reply variables
+         * @description The variables a canned reply body may hold as `{{key}}`.
+         *
+         *     Scope: `conversations:read`.
+         */
+        get: operations["listCannedReplyVariables"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4499,7 +5162,8 @@ export interface paths {
         /**
          * List macros
          * @description The workspace's shared macros and the caller's own personal ones: personal first, then
-         *     shared, each by `position` and name. API keys see the shared ones only.
+         *     shared, each by `position` and name. API keys see the shared ones only. A caller limited to
+         *     some inboxes gets those of its inboxes and the unrestricted ones.
          *
          *     Scope: `conversations:read`.
          */
@@ -4555,6 +5219,32 @@ export interface paths {
         patch: operations["updateMacro"];
         trace?: never;
     };
+    "/v1/macros/{macroId}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview a macro on a conversation
+         * @description What applying the macro to the conversation would do, with nothing written: its body with
+         *     the variables filled in for the conversation's contact and the caller (an API key or a
+         *     connected app gets the inbox's name for the member), the change it would make, and what it
+         *     would skip. A macro or conversation the caller cannot see is `404`; a macro not offered in
+         *     the conversation's inbox is `409 macro_inbox`.
+         *
+         *     Scope: `conversations:read`.
+         */
+        post: operations["previewMacro"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/views": {
         parameters: {
             query?: never;
@@ -4578,7 +5268,11 @@ export interface paths {
          *     caller, for example `assignee=me` for an API key or an inbox the caller cannot see, and
          *     when counting took longer than a second (`count_unavailable`).
          *
-         *     Scope: `conversations:read`.
+         *     `object` picks the rail: conversation views (the default) or contact views. A contact
+         *     view's `count` is the contacts its filters keep that the caller sees, also stopping at
+         *     1000 and after a second.
+         *
+         *     Scope: `conversations:read` for conversation views, `contacts:read` for contact views.
          */
         get: operations["listViews"];
         put?: never;
@@ -4590,14 +5284,17 @@ export interface paths {
          *     OAuth token) and API keys with `views:write`; agents get `403 forbidden`, and keys limited
          *     to inboxes get it for `team` views. A `team` view names its `team_id` and is seen by that
          *     team's members, owners, admins and keys not limited to inboxes; deleting the team deletes
-         *     its views. Writing a view of any kind also needs `conversations:read`, since the answer
-         *     carries its count.
+         *     its views. Writing a view also needs `conversations:read` (`contacts:read` for a contact
+         *     view), since the answer carries its count.
          *
-         *     `filters` are checked as `GET /v1/conversations` checks its query parameters, for the
-         *     caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
+         *     `object` is set here and never changes: a `conversation` view (the default) holds the
+         *     filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
+         *     (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
+         *     `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+         *     the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
          *     `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
-         *     personal views, a workspace 50 workspace views and each team 50 team views
-         *     (`403 view_limit`).
+         *     personal views, a workspace 50 workspace views and each team 50 team views of each
+         *     `object` (`403 view_limit`).
          */
         post: operations["createView"];
         delete?: never;
@@ -4669,7 +5366,8 @@ export interface paths {
         };
         /**
          * List custom fields
-         * @description The workspace's custom field definitions, by object, position and creation.
+         * @description The workspace's custom field definitions, by object, position and creation. A caller
+         *     limited to some inboxes gets those of its inboxes and the unrestricted ones.
          *
          *     Scope: `conversations:read` or `contacts:read`.
          */
@@ -6429,6 +7127,79 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/broadcasts/{broadcastId}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A broadcast's activity
+         * @description What happened to the broadcast and what the team said about it, newest first: comments,
+         *     tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+         *     resuming and cancelling. The last item of the last page is `created`, made from the
+         *     broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+         *     realtime frame carries them and they do not change the broadcast's `updated_at`.
+         *
+         *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+         */
+        get: operations["listBroadcastActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcasts/{broadcastId}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comment on a broadcast
+         * @description A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+         *     30 comments an hour per member or API key (`429 rate_limited`).
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        post: operations["createBroadcastComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcasts/{broadcastId}/comments/{activityId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a comment on a broadcast
+         * @description Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+         *     comments); anyone else gets `403 forbidden`. Only comments can be deleted
+         *     (`409 not_a_comment`).
+         *
+         *     Scope: `broadcasts:write`.
+         */
+        delete: operations["deleteBroadcastComment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/broadcasts/{broadcastId}/test": {
         parameters: {
             query?: never;
@@ -7829,7 +8600,8 @@ export interface paths {
          *     use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
          *     workspace the person is not a member of, are refused (`400 validation_failed`,
          *     `403 not_a_member`), and so is any workspace but its own for a session made through single
-         *     sign-on (`403 sso_session_scope`).
+         *     sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+         *     (see `OAuthApproval`).
          */
         post: operations["approveOAuthRequest"];
         delete?: never;
@@ -11524,7 +12296,9 @@ export interface paths {
          *     Into a conversation a member moved to the trash, the message starts a new conversation
          *     with the same kind, subject and page: the answer's `conversation_id` names it, and
          *     `conversation.created` announces it. A `client_id` already used in the trashed
-         *     conversation answers that message with `200` and starts nothing.
+         *     conversation answers that message with `200` and starts nothing. A message to a
+         *     conversation merged into another lands in that one; the answer's `conversation_id` names
+         *     it.
          *     Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
          *     per IP address and per channel.
          */
@@ -12733,8 +13507,10 @@ export interface webhooks {
         put?: never;
         /**
          * A conversation was deleted for good
-         * @description 30 days after it went to the trash, with its messages and files. Only its id, inbox and
-         *     contact are sent.
+         * @description 30 days after it went to the trash, with its messages and files, or deleted from the
+         *     trash; only its id, inbox and contact are sent. A conversation merged into another
+         *     (`POST /v1/conversations/{id}/merge`) is deleted too, with `merged_into_id` naming the
+         *     conversation that holds its messages now.
          */
         post: operations["webhookConversationDeleted"];
         delete?: never;
@@ -13577,6 +14353,39 @@ export interface components {
             name: string;
             locale: components["schemas"]["Locale"];
             availability: components["schemas"]["Availability"];
+            /**
+             * Format: date-time
+             * @description When `away` turns back into `auto`; absent while away until changed.
+             */
+            availability_until?: string;
+            time_zone?: components["schemas"]["TimeZone"];
+            /**
+             * Format: date-time
+             * @description Push and notification e-mails are paused until then; absent when not paused.
+             */
+            notifications_paused_until?: string;
+            quiet_hours?: components["schemas"]["QuietHours"];
+            /**
+             * @description `/v1/people/{id}/avatar?v=<version>`, relative to the API; absent without an avatar.
+             * @example /v1/people/0195e3a4-7c1d-7b2e-9a51-3f0c2d8e4b11/avatar?v=2
+             */
+            avatar_url?: string;
+        };
+        /**
+         * @description Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+         *     on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+         *     is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+         */
+        QuietHours: {
+            days: number[];
+            /** @example 22:00 */
+            start: string;
+            /** @example 08:00 */
+            end: string;
+        };
+        AvatarUpload: {
+            /** Format: binary */
+            file: string;
         };
         Workspace: {
             /** Format: uuid */
@@ -13656,12 +14465,14 @@ export interface components {
          * @description The action; the part before the dot is the target's type. `details` by action:
          *     - `member.joined`: `role`; the actor is the member who accepted an invite.
          *     - `member.role_changed`: `from`, `to`.
-         *     - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+         *     - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+         *       `self: true` when they left the workspace.
          *     - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-         *     - `invite.created`: `email`, `role`. `invite.deleted`: none.
+         *     - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+         *       since the person is not a member): `email`.
          *     - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
          *       `api_key.revoked`: `name`, `prefix`.
-         *     - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+         *     - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
          *     - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
          *       `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
          *       `webhook.secret_rotated`: none.
@@ -13688,13 +14499,15 @@ export interface components {
          *       `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
          *       `inbox_name`.
          *     - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-         *       `inbox_id`, by `system` (never the subject or content).
+         *       `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+         *       target is the conversation the others went into; `inbox_id`, `source_count`.
          *     - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
          *       deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
          *       its job is done): `count`. The target is the workspace; never ids, subjects or content.
          *     - `message.redacted`: `conversation_id`, `inbox_id`, `kind` (`message` or `note`),
          *       `files` (attachments and raw e-mails removed); never the removed content.
-         *     - `contact.deleted`: none (no name or address is kept). `contact.consent_exported`: `format`,
+         *     - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
+         *       (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
          *       `started` (the entry is written when the export starts streaming).
          *     - `list.consent_exported`: `name`, `format`, `started`.
          *     - `analytics_export.created`: `property_id`, `kind`, `format`.
@@ -13760,7 +14573,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled";
         /**
          * @description `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
          * @enum {string}
@@ -13986,6 +14799,14 @@ export interface components {
             /** Format: uuid */
             member_id: string;
             role: components["schemas"]["Role"];
+            /** @description The person is the workspace's only owner, so they cannot leave it. */
+            only_owner: boolean;
+            /** @description The support inboxes the member sees. */
+            inbox_count: number;
+            /** @description The workspace's members. */
+            member_count: number;
+            /** @description Unread items in the member's notification feed (`GET /v1/me/feed`). */
+            unread: number;
         };
         Me: {
             person: components["schemas"]["Person"];
@@ -13995,6 +14816,18 @@ export interface components {
             name?: string;
             locale?: components["schemas"]["Locale"];
             availability?: components["schemas"]["Availability"];
+            /**
+             * Format: date-time
+             * @description Only with `away`; 1 minute to 30 days ahead; `null` is away until changed.
+             */
+            availability_until?: string | null;
+            time_zone?: components["schemas"]["TimeZone"];
+            /**
+             * Format: date-time
+             * @description At most 7 days ahead; `null` resumes notifications.
+             */
+            notifications_paused_until?: string | null;
+            quiet_hours?: components["schemas"]["QuietHours"] | null;
         };
         Member: {
             /** Format: uuid */
@@ -14012,6 +14845,8 @@ export interface components {
              *     or device). `member.presence` events on `/v1/realtime` report changes.
              */
             online: boolean;
+            /** @description The person's `avatar_url`; absent without an avatar. */
+            avatar_url?: string;
             /** Format: date-time */
             created_at: string;
         };
@@ -14119,6 +14954,28 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             expires_at: string;
+        };
+        /** @description An invite to the signed-in person's address. */
+        MyInvite: {
+            /** Format: uuid */
+            id: string;
+            workspace: components["schemas"]["MyInviteWorkspace"];
+            role: components["schemas"]["Role"];
+            /**
+             * @description The inviting member's name, or their address when they have none, as the invite e-mail
+             *     named them; absent when that member was removed.
+             */
+            invited_by?: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        MyInviteWorkspace: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MyInviteList: {
+            items: components["schemas"]["MyInvite"][];
         };
         InviteList: {
             items: components["schemas"]["Invite"][];
@@ -14577,6 +15434,10 @@ export interface components {
             id: string;
             name: string;
             slug: components["schemas"]["Slug"];
+            /** @description What the inbox or product is, for the team; "" when none. */
+            description: string;
+            languages: components["schemas"]["InboxLanguages"];
+            channel_counts?: components["schemas"]["InboxChannelCounts"];
             purpose: components["schemas"]["InboxPurpose"];
             /**
              * Format: uuid
@@ -14738,9 +15599,24 @@ export interface components {
              */
             percent: number;
         };
+        /** @description The languages the team answers in, as BCP 47 tags; `[]` when not set. */
+        InboxLanguages: components["schemas"]["LanguageTag"][];
+        /** @description How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`. */
+        InboxChannelCounts: {
+            /** Format: int32 */
+            email: number;
+            /** Format: int32 */
+            chat: number;
+            /** Format: int32 */
+            app: number;
+            /** Format: int32 */
+            api: number;
+        };
         InboxCreate: {
             name: string;
             slug: components["schemas"]["Slug"];
+            description?: string;
+            languages?: components["schemas"]["InboxLanguages"];
             /** @description Defaults to `support`, or `mail` with `owner_member_id`. A `mail` inbox with an `assignment_mode` other than `off` answers `409 purpose_mismatch`. */
             purpose?: components["schemas"]["InboxPurpose"];
             /**
@@ -14772,6 +15648,8 @@ export interface components {
         InboxUpdate: {
             name?: string;
             slug?: components["schemas"]["Slug"];
+            description?: string;
+            languages?: components["schemas"]["InboxLanguages"];
             /**
              * @description `mail` to `support` is always allowed. `support` to `mail` answers `409
              *     purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
@@ -15364,6 +16242,12 @@ export interface components {
             inbox_id: string;
             /** @description The host app's user id. */
             external_id: string;
+            /**
+             * @description Read-only. `true` when the id was set by an identity token the host app signed;
+             *     `false` for ids set through `/v1`, by a list import, and for ids from before this was
+             *     recorded. Ignored on input.
+             */
+            readonly verified?: boolean;
         };
         /**
          * @description Free-form data about the contact (plan, app version, ...), at most 16 KiB. A key that is a
@@ -15414,6 +16298,12 @@ export interface components {
             /** @description The contact's addresses that must not be mailed. */
             undeliverable: components["schemas"]["UndeliverableEmail"][];
             activity?: components["schemas"]["ContactActivity"];
+            /**
+             * @description Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
+             *     with `lists:read`: the mailing lists the contact is `subscribed` or `pending` on, among
+             *     the lists of inboxes the caller can see.
+             */
+            readonly list_ids?: string[];
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -15856,6 +16746,112 @@ export interface components {
              * @description The contact to merge into this one and delete.
              */
             source_id: string;
+            /**
+             * @description Values the source's wins on: `name`, `locale` or `attributes.<key>`. One the source has
+             *     no value for keeps this contact's. Anything else answers `400 validation_failed`.
+             */
+            prefer?: string[];
+        };
+        /** @description A count that took longer than a second is absent, and `count_unavailable` is then `true`. */
+        ContactCounts: {
+            /** Format: int64 */
+            total?: number;
+            /** Format: int64 */
+            known?: number;
+            /** Format: int64 */
+            visitor?: number;
+            /** Format: int64 */
+            has_open?: number;
+            count_unavailable?: boolean;
+        };
+        ContactDuplicateContact: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @description The contact's first e-mail address; absent when it has none. */
+            email?: components["schemas"]["Email"];
+        };
+        ContactDuplicate: {
+            a: components["schemas"]["ContactDuplicateContact"];
+            b: components["schemas"]["ContactDuplicateContact"];
+            /**
+             * @description When both hold, `same_external_id`.
+             * @enum {string}
+             */
+            reason: "same_name" | "same_external_id";
+        };
+        ContactDuplicatePage: {
+            items: components["schemas"]["ContactDuplicate"][];
+            /** @description Absent on the last page. */
+            next_cursor?: string;
+            /** @description `true` when the search took longer than two seconds; `items` is then empty. */
+            incomplete?: boolean;
+        };
+        ContactDuplicateDismissal: {
+            /** Format: uuid */
+            a: string;
+            /**
+             * Format: uuid
+             * @description The other contact of the pair, in either order.
+             */
+            b: string;
+        };
+        /** @enum {string} */
+        ContactTimelineKind: "conversation_started" | "conversation_closed" | "rated" | "visit" | "subscribed" | "unsubscribed" | "bounced" | "merged";
+        ContactTimelineItem: {
+            /**
+             * Format: uuid
+             * @description Stable for the item; with `at` it orders the pages.
+             */
+            id: string;
+            kind: components["schemas"]["ContactTimelineKind"];
+            /** Format: date-time */
+            at: string;
+            /**
+             * Format: uuid
+             * @description For `conversation_started`, `conversation_closed` and `rated`.
+             */
+            conversation_id?: string;
+            /**
+             * Format: uuid
+             * @description The conversation's inbox, or the inbox of a visit's property or of a list.
+             */
+            inbox_id?: string;
+            /** @description For `rated`. */
+            rating?: components["schemas"]["Rating"];
+            /**
+             * Format: uuid
+             * @description For `subscribed` and `unsubscribed`.
+             */
+            list_id?: string;
+            /**
+             * Format: uuid
+             * @description For `visit`, the analytics property.
+             */
+            property_id?: string;
+            /**
+             * Format: int32
+             * @description For `visit`.
+             */
+            pageviews?: number;
+            /** @description For `bounced`, the contact's address that bounced or complained. */
+            email?: components["schemas"]["Email"];
+            /**
+             * @description For `bounced`.
+             * @enum {string}
+             */
+            reason?: "bounce" | "complaint";
+        };
+        ContactTimelinePage: {
+            items: components["schemas"]["ContactTimelineItem"][];
+            /** @description Absent on the last page. */
+            next_cursor?: string;
+        };
+        ContactImportUpload: {
+            /** Format: binary */
+            file: string;
+            /** @description A `ListImportMappingUpdate` as JSON. */
+            mapping?: string;
         };
         ContactPage: {
             items: components["schemas"]["Contact"][];
@@ -16032,6 +17028,11 @@ export interface components {
             inbox_id: string;
             /** Format: uuid */
             contact_id: string;
+            /**
+             * Format: uuid
+             * @description The conversation it was merged into, which holds its messages now; absent when it was deleted.
+             */
+            merged_into_id?: string;
         };
         /**
          * @description The contact's latest rating. A conversation can be rated once each time it is closed, so
@@ -16279,6 +17280,10 @@ export interface components {
             /** Format: uuid */
             inbox_id: string;
         };
+        ConversationMergeRequest: {
+            /** @description The conversations merged into the target and then deleted. */
+            source_ids: string[];
+        };
         /** @description The conversation's contact, enough for a list row. */
         ConversationContact: {
             /** Format: uuid */
@@ -16389,12 +17394,20 @@ export interface components {
             unseen: number;
         };
         /** @enum {string} */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded";
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post";
+        /**
+         * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+         * @enum {string}
+         */
+        FeedState: "inbox" | "snoozed" | "done";
+        /** @description Exactly one of `conversation`, `broadcast` and `discussion` is present. */
         FeedItem: {
             /** Format: uuid */
             id: string;
             event: components["schemas"]["FeedEvent"];
-            conversation: components["schemas"]["ConversationSummary"];
+            conversation?: components["schemas"]["ConversationSummary"];
+            broadcast?: components["schemas"]["FeedBroadcast"];
+            discussion?: components["schemas"]["FeedDiscussion"];
             /**
              * Format: uuid
              * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
@@ -16404,9 +17417,50 @@ export interface components {
             actor?: string;
             /** @description For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer. */
             text?: string;
+            sla?: components["schemas"]["FeedSla"];
             /** Format: date-time */
             created_at: string;
             read: boolean;
+            state: components["schemas"]["FeedState"];
+            /**
+             * Format: date-time
+             * @description When a snoozed item comes back; absent for one waiting for a reply and outside `snoozed`.
+             */
+            snoozed_until?: string;
+            /** @description `true` while the item waits for the contact's reply. */
+            snooze_until_reply?: boolean;
+            /**
+             * Format: date-time
+             * @description When the item last came back from a snooze.
+             */
+            returned_at?: string;
+        };
+        FeedBroadcast: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        FeedDiscussion: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            kind: components["schemas"]["DiscussionKind"];
+        };
+        /**
+         * @description For `sla_breached`, the target that was missed, the policy that applied when it was missed
+         *     (its current name) and that policy's minutes for the target then; absent when the policy is
+         *     gone.
+         */
+        FeedSla: {
+            target: components["schemas"]["SlaTargetName"];
+            /** Format: uuid */
+            policy_id: string;
+            policy_name: string;
+            /**
+             * Format: int32
+             * @description The policy's minutes for this target when it was missed.
+             */
+            target_minutes?: number;
         };
         FeedPage: {
             items: components["schemas"]["FeedItem"][];
@@ -16414,7 +17468,12 @@ export interface components {
             next_cursor?: string;
             /**
              * Format: int64
-             * @description Unread items over all pages.
+             * @description Items over all pages under the same filters.
+             */
+            total: number;
+            /**
+             * Format: int64
+             * @description Unread items in `inbox` over all pages, whatever the filters.
              */
             unread: number;
         };
@@ -16434,6 +17493,72 @@ export interface components {
              * Format: int64
              * @description Unread items left over all pages.
              */
+            unread: number;
+        };
+        FeedSnoozeRequest: {
+            ids: string[];
+            /**
+             * Format: date-time
+             * @description 1 minute to 366 days ahead.
+             */
+            until?: string;
+            /** @description `true`: until the contact writes in the item's conversation. */
+            until_reply?: boolean;
+        };
+        FeedSnooze: {
+            /**
+             * Format: int64
+             * @description Items snoozed by the call.
+             */
+            snoozed: number;
+            /**
+             * Format: int64
+             * @description Unread items in `inbox` over all pages.
+             */
+            unread: number;
+        };
+        FeedDoneRequest: {
+            ids?: string[];
+            /** Format: uuid */
+            conversation_id?: string;
+            all?: boolean;
+            /** @description `false` undoes it. */
+            done: boolean;
+        };
+        FeedDone: {
+            /**
+             * Format: int64
+             * @description Items whose state the call changed.
+             */
+            changed: number;
+            /**
+             * Format: int64
+             * @description Unread items in `inbox` over all pages.
+             */
+            unread: number;
+        };
+        FeedCounts: {
+            /**
+             * Format: int64
+             * @description Unread items in `inbox`.
+             */
+            unread: number;
+            /** Format: int64 */
+            snoozed: number;
+            /** Format: int64 */
+            done: number;
+            events: components["schemas"]["FeedEventCount"][];
+            inboxes: components["schemas"]["FeedInboxCount"][];
+        };
+        FeedEventCount: {
+            event: components["schemas"]["FeedEvent"];
+            /** Format: int64 */
+            unread: number;
+        };
+        FeedInboxCount: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int64 */
             unread: number;
         };
         MentionsSeen: {
@@ -16530,7 +17655,12 @@ export interface components {
          */
         ReportMetric: "opened" | "closed" | "reopened" | "replies" | "first_reply" | "resolution" | "sla" | "ratings";
         /** @enum {string} */
-        ReportGroupBy: "inbox" | "channel" | "label" | "team" | "member";
+        ReportGroupBy: "inbox" | "channel" | "label" | "team" | "member" | "sla_policy";
+        /**
+         * @default monday
+         * @enum {string}
+         */
+        ReportWeekStart: "monday" | "sunday" | "saturday";
         Report: {
             /** Format: date */
             from: string;
@@ -16538,9 +17668,15 @@ export interface components {
             to: string;
             timezone: string;
             granularity: components["schemas"]["ReportGranularity"];
+            week_start?: components["schemas"]["ReportWeekStart"];
             /** @description The metrics counted; the figures of the others are absent. */
             metrics: components["schemas"]["ReportMetric"][];
+            /** @description The first key of `group_by` (the key of each group's `key`). */
             group_by?: components["schemas"]["ReportGroupBy"];
+            /** @description The second key of `group_by` (the key of each group's `key2`); absent with one key. */
+            group_by2?: components["schemas"]["ReportGroupBy"];
+            /** @description The report targets that apply to the report's inbox scope, by metric. */
+            targets?: components["schemas"]["ReportTarget"][];
             /**
              * Format: date-time
              * @description The rollups hold everything before this instant. Absent until the first rollup ran;
@@ -16551,18 +17687,20 @@ export interface components {
             /** @description Every period from `from` to `to`, oldest first. */
             series: components["schemas"]["ReportPeriod"][];
             /**
-             * @description With `group_by`: each group with any figure, by `key`, the group without `key` last.
-             *     Inboxes, labels, teams and members are named by id; their names come from their own
-             *     endpoints.
+             * @description With `group_by`: each group with any figure, by `key` and then `key2`, a group
+             *     without one after those with it. Inboxes, labels, teams, members and SLA policies are
+             *     named by id; their names come from their own endpoints.
              */
             groups?: components["schemas"]["ReportGroup"][];
         };
         ReportGroup: {
             /**
-             * @description The inbox, label, team or member id, or the channel kind. Absent for figures without
-             *     a team, a member or a channel kind.
+             * @description The inbox, label, team, member or SLA policy id, or the channel kind. Absent for
+             *     figures without a team, a member, a policy or a channel kind.
              */
             key?: string;
+            /** @description The same for the second key of `group_by`; absent with one key and for figures without one. */
+            key2?: string;
             totals: components["schemas"]["ReportValues"];
             /** @description Every period, as in the report's `series`. */
             series: components["schemas"]["ReportPeriod"][];
@@ -16619,6 +17757,50 @@ export interface components {
             good: number;
             /** Format: int64 */
             bad: number;
+        };
+        /**
+         * @description `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+         *     times in seconds; `sla_met_share` (targets met out of all outcomes) and
+         *     `good_rating_share` (good out of all ratings) are shares in per mille.
+         * @enum {string}
+         */
+        ReportTargetMetric: "first_reply_median" | "first_reply_p90" | "resolution_median" | "resolution_p90" | "sla_met_share" | "good_rating_share";
+        ReportTarget: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The inbox whose reports it applies to; absent for the workspace's.
+             */
+            inbox_id?: string;
+            metric: components["schemas"]["ReportTargetMetric"];
+            /**
+             * Format: int64
+             * @description Seconds for times, per mille (1 to 1000) for shares.
+             */
+            value: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        ReportTargetList: {
+            items: components["schemas"]["ReportTarget"][];
+        };
+        ReportTargetsUpdate: {
+            /**
+             * Format: uuid
+             * @description The inbox whose targets these are; absent or `null` for the workspace's.
+             */
+            inbox_id?: string | null;
+            targets: {
+                metric: components["schemas"]["ReportTargetMetric"];
+                /**
+                 * Format: int64
+                 * @description Seconds for times, per mille (1 to 1000) for shares.
+                 */
+                value: number;
+            }[];
         };
         /** @description Ratings contacts gave in the window, in total and per inbox (inboxes without any are left out). */
         RatingStats: {
@@ -16776,6 +17958,11 @@ export interface components {
             analytics?: components["schemas"]["HomeAnalytics"];
             broadcasts?: components["schemas"]["HomeBroadcasts"];
             setup?: components["schemas"]["HomeSetup"];
+            /**
+             * @description The report targets that apply to the page's inbox or product (its own, the workspace's
+             *     for the other metrics) or, on the whole page, the workspace's; as `Report.targets`.
+             */
+            targets?: components["schemas"]["ReportTarget"][];
         };
         HomePeriod: {
             days: number;
@@ -17244,7 +18431,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged";
         MessageEvent: {
             type: components["schemas"]["EventType"];
             /**
@@ -17276,6 +18463,11 @@ export interface components {
              * @description The inbox it moved from (`moved`).
              */
             previous_inbox_id?: string;
+            /**
+             * Format: int32
+             * @description `merged` only: how many conversations were merged into this one.
+             */
+            source_count?: number;
             /** @description `rated` only: the contact's rating; the message body is their comment. */
             rating?: components["schemas"]["Rating"];
             /** @description `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation. */
@@ -17589,7 +18781,8 @@ export interface components {
             article_ids?: string[];
             /**
              * Format: uuid
-             * @description A macro whose actions are applied with the message; see the operation.
+             * @description A macro whose actions are applied with the message; see the operation. A macro not
+             *     offered in the conversation's inbox (`inbox_ids`) answers `409 macro_inbox`.
              */
             macro_id?: string;
             /** @description Changes to the conversation applied with the message; see the operation. */
@@ -17675,7 +18868,8 @@ export interface components {
             send_at?: string;
             /**
              * Format: uuid
-             * @description A macro whose actions are applied with the send; see `sendMessage`.
+             * @description A macro whose actions are applied with the send; see `sendMessage`. A macro not offered
+             *     in the conversation's inbox answers `409 macro_inbox`.
              */
             macro_id?: string;
             /** @description Changes to the conversation applied with the send; see `sendMessage`. */
@@ -17835,6 +19029,8 @@ export interface components {
             id: string;
             name: string;
             color: string;
+            /** @description What the label is for, "" when none. */
+            description: string;
             /** Format: date-time */
             created_at: string;
         };
@@ -17842,20 +19038,51 @@ export interface components {
             name: string;
             /** @description Defaults to `#6b7280`. */
             color?: string;
+            /** @description Defaults to "". */
+            description?: string;
         };
         LabelUpdate: {
             name?: string;
             color?: string;
+            description?: string;
         };
         LabelList: {
             items: components["schemas"]["Label"][];
         };
+        /**
+         * @description The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+         *     (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+         *     sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+         *     not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+         */
+        ScopedInboxIds: string[];
+        CannedReplyVariable: {
+            /**
+             * @description Written in a body as `{{key}}`.
+             * @example contact.first_name
+             */
+            key: string;
+            description: string;
+        };
+        CannedReplyVariableList: {
+            items: components["schemas"]["CannedReplyVariable"][];
+        };
+        /**
+         * @description The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+         *     `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+         *     insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+         *     member and empty text for a value the contact or member does not have.
+         */
+        CannedReplyBody: string;
         CannedReply: {
             /** Format: uuid */
             id: string;
             shortcut: components["schemas"]["Slug"];
             title: string;
             body: string;
+            inbox_ids: components["schemas"]["ScopedInboxIds"];
+            /** @description The variable keys `body` uses, each once, in order of first use. */
+            variables: string[];
             /**
              * @description Who last set its text; absent for replies last saved before this was recorded, which
              *     automation rules send only while `bots_may_send` is on.
@@ -17869,12 +19096,14 @@ export interface components {
         CannedReplyCreate: {
             shortcut: components["schemas"]["Slug"];
             title: string;
-            body: string;
+            body: components["schemas"]["CannedReplyBody"];
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
         };
         CannedReplyUpdate: {
             shortcut?: components["schemas"]["Slug"];
             title?: string;
-            body?: string;
+            body?: components["schemas"]["CannedReplyBody"];
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
         };
         CannedReplyList: {
             items: components["schemas"]["CannedReply"][];
@@ -17905,10 +19134,17 @@ export interface components {
             type: components["schemas"]["CustomFieldType"];
             options: components["schemas"]["CustomFieldOptions"];
             /**
-             * @description Conversation fields only: closing a conversation without a value answers
-             *     `409 field_required` naming the field. Spam is closed without it.
+             * @description Conversation fields only: closing a conversation of one of its `inbox_ids` (any inbox
+             *     when empty) without a value answers `409 field_required` naming the field. Spam is
+             *     closed without it.
              */
             required_on_close: boolean;
+            /**
+             * @description The inboxes the field is offered and required in; `[]` means every inbox. See
+             *     `ScopedInboxIds`. Setting a value of a conversation of another inbox answers
+             *     `400 field_invalid`.
+             */
+            inbox_ids: components["schemas"]["ScopedInboxIds"];
             /** Format: int32 */
             position: number;
             /** Format: date-time */
@@ -17924,6 +19160,7 @@ export interface components {
             options?: components["schemas"]["CustomFieldOptions"];
             /** @default false */
             required_on_close: boolean;
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
             /** Format: int32 */
             position?: number;
         };
@@ -17931,6 +19168,7 @@ export interface components {
             name?: string;
             options?: components["schemas"]["CustomFieldOptions"];
             required_on_close?: boolean;
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
             /** Format: int32 */
             position?: number;
         };
@@ -17989,6 +19227,7 @@ export interface components {
             shortcut: components["schemas"]["Slug"];
             /** @description The reply text that fills the composer; absent for a macro of actions only. */
             body?: string;
+            inbox_ids: components["schemas"]["ScopedInboxIds"];
             actions: components["schemas"]["MacroActions"];
             /** Format: int32 */
             position: number;
@@ -18002,7 +19241,9 @@ export interface components {
             visibility: components["schemas"]["MacroVisibility"];
             name: string;
             shortcut: components["schemas"]["Slug"];
+            /** @description May hold the variables of `GET /v1/canned-replies/variables`; any other `{{...}}` answers `400 validation_failed`. */
             body?: string;
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
             actions?: components["schemas"]["MacroActions"];
             /** Format: int32 */
             position?: number;
@@ -18010,8 +19251,9 @@ export interface components {
         MacroUpdate: {
             name?: string;
             shortcut?: components["schemas"]["Slug"];
-            /** @description `null` removes the reply text. */
+            /** @description `null` removes the reply text. Variables as on creation. */
             body?: string | null;
+            inbox_ids?: components["schemas"]["ScopedInboxIds"];
             actions?: components["schemas"]["MacroActions"];
             /** Format: int32 */
             position?: number;
@@ -18021,6 +19263,22 @@ export interface components {
         };
         /** @enum {string} */
         MacroSkipped: "assignee";
+        MacroPreviewRequest: {
+            /** Format: uuid */
+            conversation_id: string;
+        };
+        MacroPreview: {
+            /** @description The macro's body with its variables filled in; absent for a macro of actions only. */
+            body?: string;
+            /**
+             * @description The change applying it would send, with `labels` as the whole resulting set; absent
+             *     for a macro without actions, or when only a skipped action was left. Snoozing counts
+             *     from now.
+             */
+            changes?: components["schemas"]["ConversationUpdate"];
+            /** @description Actions it would leave out, such as an assignee without access to the conversation's inbox. */
+            skipped: components["schemas"]["MacroSkipped"][];
+        };
         MacroRef: {
             /** Format: uuid */
             id: string;
@@ -18034,9 +19292,15 @@ export interface components {
          */
         SavedViewVisibility: "personal" | "workspace" | "team";
         /**
-         * @description Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-         *     appear in the query string (lists comma-separated), e.g.
-         *     `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+         * @description What a view lists; set when it is created.
+         * @enum {string}
+         */
+        SavedViewObject: "conversation" | "contact";
+        /**
+         * @description Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+         *     name, each with its value as it would appear in the query string (lists
+         *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
          *     are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
          *     deleted label, team or conversation field drops out of every view's filters.
          */
@@ -18046,6 +19310,7 @@ export interface components {
         SavedView: {
             /** Format: uuid */
             id: string;
+            object: components["schemas"]["SavedViewObject"];
             visibility: components["schemas"]["SavedViewVisibility"];
             /**
              * Format: uuid
@@ -18063,11 +19328,11 @@ export interface components {
             position: number;
             /**
              * Format: int32
-             * @description Open conversations under the filters that the caller sees, at most 1000. Absent when
-             *     the filters do not apply to the caller.
+             * @description Open conversations (contacts, for a contact view) under the filters that the caller
+             *     sees, at most 1000. Absent when the filters do not apply to the caller.
              */
             count?: number;
-            /** @description `true` when more than 1000 conversations match; `count` is then 1000. */
+            /** @description `true` when more than 1000 conversations (or contacts) match; `count` is then 1000. */
             count_capped?: boolean;
             /** @description `true` when counting took longer than a second; `count` is then absent. */
             count_unavailable?: boolean;
@@ -18077,6 +19342,7 @@ export interface components {
             updated_at: string;
         };
         SavedViewCreate: {
+            object?: components["schemas"]["SavedViewObject"];
             visibility: components["schemas"]["SavedViewVisibility"];
             /**
              * Format: uuid
@@ -19360,7 +20626,7 @@ export interface components {
             created_at: string;
             data: components["schemas"]["Conversation"];
         };
-        /** @description A conversation was deleted for good, 30 days after it went to the trash. */
+        /** @description A conversation was deleted for good, from the trash or merged into another (`merged_into_id`). */
         ConversationDeletedEvent: {
             /** Format: int64 */
             id: number;
@@ -20048,7 +21314,8 @@ export interface components {
              *     contact, spam, a rule reply in the last hour or three in the last day),
              *     `bot_sending_disabled` (see
              *     `AutomationRuleAuthor`), `label_gone`,
-             *     `canned_reply_gone`, `webhook_unavailable`, `no_access` (a member a filter stars for,
+             *     `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+             *     conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
              *     assigns or notifies no longer reads the inbox).
              */
             error?: string;
@@ -22062,6 +23329,71 @@ export interface components {
             /** Format: date-time */
             at: string;
         };
+        /**
+         * @description `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+         *     `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+         *     `cancelled`: its state changed; a pause without a member or key was automatic.
+         *     `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+         *     a reviewer's sign-off.
+         * @enum {string}
+         */
+        BroadcastActivityKind: "created" | "comment" | "test_sent" | "signoff_requested" | "signoff_changes_requested" | "signoff_approved" | "signoff_withdrawn" | "scheduled" | "unscheduled" | "paused" | "resumed" | "cancelled";
+        BroadcastActivityActor: {
+            /**
+             * @description `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+             * @enum {string}
+             */
+            kind: "member" | "api_key" | "system";
+            /**
+             * Format: uuid
+             * @description Absent once the member was removed.
+             */
+            member_id?: string;
+            /**
+             * Format: uuid
+             * @description Absent once the key was deleted.
+             */
+            api_key_id?: string;
+            /** @description The member's name or the key's bot name; empty for `system` and for a removed member. */
+            name: string;
+            /** @description The client it was written through (an assistant connected over MCP), when not the panel. */
+            via?: string;
+        };
+        /**
+         * @description By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+         *     audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+         *     pause, `detail`.
+         */
+        BroadcastActivityDetail: {
+            member_ids?: string[];
+            /** Format: date-time */
+            send_at?: string;
+            /** Format: int64 */
+            recipients?: number;
+            reason?: components["schemas"]["BroadcastPauseReason"];
+            detail?: string;
+        };
+        BroadcastActivity: {
+            /**
+             * Format: uuid
+             * @description For `created`, the broadcast's id.
+             */
+            id: string;
+            kind: components["schemas"]["BroadcastActivityKind"];
+            actor: components["schemas"]["BroadcastActivityActor"];
+            /** @description A comment's text, plain. */
+            body?: string;
+            detail?: components["schemas"]["BroadcastActivityDetail"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        BroadcastActivityPage: {
+            items: components["schemas"]["BroadcastActivity"][];
+            next_cursor?: string;
+        };
+        BroadcastCommentCreate: {
+            body: string;
+        };
         BroadcastReport: {
             /** Format: uuid */
             broadcast_id: string;
@@ -22599,7 +23931,10 @@ export interface components {
         /**
          * @description `valid` is found by the validation: rows that would be added. The rest are refused rows
          *     by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
-         *     importing, `added` and `created_contacts`.
+         *     importing, `added` and `created_contacts`. In a contact import `valid` counts new
+         *     contacts, `existing` addresses that already belong to a contact, and `added` and
+         *     `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
+         *     stay 0.
          */
         ListImportCounts: {
             /** Format: int64 */
@@ -22640,8 +23975,11 @@ export interface components {
         ListImport: {
             /** Format: uuid */
             id: string;
-            /** Format: uuid */
-            list_id: string;
+            /**
+             * Format: uuid
+             * @description The list it subscribes people to; absent for a contact import (`/v1/contact-imports`).
+             */
+            list_id?: string;
             state: components["schemas"]["ListImportState"];
             filename: string;
             encoding?: components["schemas"]["ListImportEncoding"];
@@ -22652,9 +23990,9 @@ export interface components {
             delimiter?: "comma" | "semicolon" | "tab";
             /** @description New addresses become `pending` and get a confirmation mail instead of being subscribed. */
             reconfirm: boolean;
-            /** @description The statement the importer accepted. */
+            /** @description The statement the importer accepted; empty for a contact import. */
             attestation: string;
-            /** @description Where and when the people in the file agreed, as the importer wrote it. */
+            /** @description Where and when the people in the file agreed, as the importer wrote it; empty for a contact import. */
             consent_source: string;
             /**
              * Format: int32
@@ -23422,6 +24760,12 @@ export interface components {
         ClientConversationRemoved: {
             /** Format: uuid */
             id: string;
+            /**
+             * Format: uuid
+             * @description Set when the conversation was merged into another of the contact's conversations,
+             *     which now holds its messages; a `resync_required` frame follows.
+             */
+            merged_into_id?: string;
         };
         /**
          * @description A message was added or changed. `message.redacted`: a member removed its content; `data`
@@ -26564,6 +27908,17 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
             scopes: components["schemas"]["ApiKeyScope"][];
+            /**
+             * @description Every message the client writes is a draft for a member to send, and it cannot send
+             *     drafts, forward, post in discussions, schedule or resume broadcasts, save an enabled
+             *     automation rule with `send_reply` in its name (it may still switch one off), or change
+             *     or delete a canned reply that a `send_reply` rule sends, whatever the workspace's
+             *     `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
+             *     `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
+             *     Approving the same client again replaces the setting.
+             * @default false
+             */
+            drafts_only: boolean;
         };
         OAuthRedirect: {
             /** @description Send the browser here. */
@@ -26577,6 +27932,8 @@ export interface components {
             member_id: string;
             scopes: components["schemas"]["ApiKeyScope"][];
             resource: components["schemas"]["OAuthResource"];
+            /** @description The client only writes drafts (`OAuthApproval.drafts_only`). */
+            drafts_only: boolean;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -28813,6 +30170,12 @@ export interface components {
              * @description `count_changed` only: the number as it is now (for contacts, the different ids sent).
              */
             count?: number;
+            /**
+             * Format: uuid
+             * @description `not_found` for a conversation merged into another one the caller sees: that
+             *     conversation's id.
+             */
+            merged_into_id?: string;
             detail?: string;
         };
         SlackConnection: {
@@ -29012,6 +30375,8 @@ export interface components {
         IssueLinkId: string;
         MemberId: string;
         InviteId: string;
+        SessionId: string;
+        MembershipWorkspaceId: string;
         /** @description Makes a retried request return the first response; see "Idempotency". */
         IdempotencyKey: string;
         ApiKeyId: string;
@@ -29063,6 +30428,7 @@ export interface components {
         ImportId: string;
         DesignId: string;
         BroadcastId: string;
+        ActivityId: string;
         DesignVersion: number;
         ImageId: string;
         TemplateSlug: string;
@@ -29123,8 +30489,16 @@ export interface components {
          *     comma-separated list.
          */
         ReportMetrics: components["schemas"]["ReportMetric"][];
-        /** @description Break every figure down by this, into `groups`. */
-        ReportGroupBy: components["schemas"]["ReportGroupBy"];
+        /**
+         * @description Break every figure down by this, into `groups`; two different values, comma-separated,
+         *     break it down by both (`inbox,member`).
+         */
+        ReportGroupBy: components["schemas"]["ReportGroupBy"][];
+        /**
+         * @description The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+         *     `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+         */
+        ReportWeekStart: components["schemas"]["ReportWeekStart"];
         /** @description Only this inbox (`404` when the caller cannot see it). */
         ReportInboxId: string;
         /** @description Only conversations that started on a channel of this kind. */
@@ -29484,6 +30858,85 @@ export interface operations {
             403: components["responses"]["Problem"];
         };
     };
+    setMyAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["AvatarUpload"];
+            };
+        };
+        responses: {
+            /** @description The person with the new avatar and their memberships. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    deleteMyAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    getPersonAvatar: {
+        parameters: {
+            query?: {
+                /** @description The avatar's version, from `avatar_url`. */
+                v?: number;
+            };
+            header?: never;
+            path: {
+                personId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The avatar. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
     listPasskeys: {
         parameters: {
             query?: never;
@@ -29620,6 +31073,129 @@ export interface operations {
             };
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
+        };
+    };
+    deleteSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: components["parameters"]["SessionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ended. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listMyInvites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The invites. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyInviteList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    acceptMyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inviteId: components["parameters"]["InviteId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The person and their memberships, the new one included. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    declineMyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inviteId: components["parameters"]["InviteId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Declined. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    leaveWorkspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspaceId: components["parameters"]["MembershipWorkspaceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MemberRemoval"];
+            };
+        };
+        responses: {
+            /** @description Left. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
         };
     };
     getVapidPublicKey: {
@@ -30152,6 +31728,17 @@ export interface operations {
                 unread?: boolean;
                 /** @description Only items of these events. */
                 event?: components["schemas"]["FeedEvent"][];
+                /** @description Which list; `inbox` when absent. */
+                state?: components["schemas"]["FeedState"];
+                /** @description Only items whose subject is in this inbox (`404` when the caller cannot see it). */
+                inbox_id?: string;
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
                 /** @description Page size, 1 to 100; 25 by default. */
@@ -30208,6 +31795,95 @@ export interface operations {
                 };
             };
             400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    snoozeFeed: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedSnoozeRequest"];
+            };
+        };
+        responses: {
+            /** @description How many were snoozed. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedSnooze"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    markFeedDone: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedDoneRequest"];
+            };
+        };
+        responses: {
+            /** @description How many changed. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedDone"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    getFeedCounts: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The counts. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedCounts"];
+                };
+            };
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
         };
@@ -32849,6 +34525,344 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    getContactCounts: {
+        parameters: {
+            query?: {
+                /** @description Full-text search (Postgres `simple` configuration, `websearch` syntax). */
+                q?: components["parameters"]["Search"];
+                /** @description As on `GET /v1/contacts`. */
+                inbox_id?: string;
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The counts. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactCounts"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listContactDuplicates: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 50; 25 by default. */
+                limit?: number;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of pairs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDuplicatePage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    dismissContactDuplicate: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactDuplicateDismissal"];
+            };
+        };
+        responses: {
+            /** @description Dismissed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    restoreContactDuplicate: {
+        parameters: {
+            query: {
+                a: string;
+                b: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The pair is listed again. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    listContactImports: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of imports. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListImportPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    createContactImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ContactImportUpload"];
+            };
+        };
+        responses: {
+            /** @description The import, `validating`. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListImport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            415: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    getContactImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The import. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListImport"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    cancelContactImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cancelled. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateContactImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListImportMappingUpdate"];
+            };
+        };
+        responses: {
+            /** @description The import, `validating`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListImport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    startContactImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The import, `importing`. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListImport"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    getContactImportErrors: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The refused rows. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
     getContact: {
         parameters: {
             query?: never;
@@ -33117,6 +35131,42 @@ export interface operations {
                     "application/json": components["schemas"]["ContactSummary"];
                 };
             };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    getContactTimeline: {
+        parameters: {
+            query?: {
+                /** @description Only these kinds, comma-separated. */
+                kinds?: components["schemas"]["ContactTimelineKind"][];
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 50; 25 by default. */
+                limit?: number;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of the timeline. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactTimelinePage"];
+                };
+            };
+            400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
@@ -33700,8 +35750,16 @@ export interface operations {
                  *     comma-separated list.
                  */
                 metrics?: components["parameters"]["ReportMetrics"];
-                /** @description Break every figure down by this, into `groups`. */
+                /**
+                 * @description Break every figure down by this, into `groups`; two different values, comma-separated,
+                 *     break it down by both (`inbox,member`).
+                 */
                 group_by?: components["parameters"]["ReportGroupBy"];
+                /**
+                 * @description The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+                 *     `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+                 */
+                week_start?: components["parameters"]["ReportWeekStart"];
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: components["parameters"]["ReportInboxId"];
                 /**
@@ -33769,8 +35827,16 @@ export interface operations {
                  *     comma-separated list.
                  */
                 metrics?: components["parameters"]["ReportMetrics"];
-                /** @description Break every figure down by this, into `groups`. */
+                /**
+                 * @description Break every figure down by this, into `groups`; two different values, comma-separated,
+                 *     break it down by both (`inbox,member`).
+                 */
                 group_by?: components["parameters"]["ReportGroupBy"];
+                /**
+                 * @description The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+                 *     `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+                 */
+                week_start?: components["parameters"]["ReportWeekStart"];
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: components["parameters"]["ReportInboxId"];
                 /**
@@ -33812,6 +35878,62 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listReportTargets: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The targets. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportTargetList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    setReportTargets: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportTargetsUpdate"];
+            };
+        };
+        responses: {
+            /** @description The targets after the change. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportTargetList"];
                 };
             };
             400: components["responses"]["Problem"];
@@ -34057,6 +36179,42 @@ export interface operations {
         };
         responses: {
             /** @description The moved conversation. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    mergeConversations: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationMergeRequest"];
+            };
+        };
+        responses: {
+            /** @description The target conversation with what was merged into it. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -35143,7 +37301,10 @@ export interface operations {
     };
     listCannedReplies: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only the replies offered in this inbox, the unrestricted ones included. */
+                inbox_id?: string;
+            };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
                 "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
@@ -35197,6 +37358,31 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    listCannedReplyVariables: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The variables. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CannedReplyVariableList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
         };
     };
     deleteCannedReply: {
@@ -35261,7 +37447,10 @@ export interface operations {
     };
     listMacros: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only the macros offered in this inbox, the unrestricted ones included. */
+                inbox_id?: string;
+            };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
                 "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
@@ -35405,11 +37594,47 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    previewMacro: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                macroId: components["parameters"]["MacroId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MacroPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description The preview. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MacroPreview"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     listViews: {
         parameters: {
             query?: {
                 /** @description Only this team's views. */
                 team_id?: string;
+                /** @description Which views; `conversation` by default. */
+                object?: components["schemas"]["SavedViewObject"];
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
@@ -35586,6 +37811,8 @@ export interface operations {
             query?: {
                 /** @description Only the fields of this object. */
                 object?: components["schemas"]["CustomFieldObject"];
+                /** @description Only the fields offered in this inbox, the unrestricted ones included. */
+                inbox_id?: string;
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
@@ -38334,6 +40561,102 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    listBroadcastActivity: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of activity. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastActivityPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    createBroadcastComment: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BroadcastCommentCreate"];
+            };
+        };
+        responses: {
+            /** @description The comment. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastActivity"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    deleteBroadcastComment: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+                activityId: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
         };
     };
     sendBroadcastTest: {

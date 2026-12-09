@@ -3,7 +3,9 @@ import {
   AtSignIcon,
   ClockAlertIcon,
   ForwardIcon,
+  MailCheckIcon,
   MailWarningIcon,
+  MessagesSquareIcon,
   UserRoundPlusIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -36,6 +38,8 @@ export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   mail_forwarded: ForwardIcon,
   sla_breached: ClockAlertIcon,
   scheduled_send_failed: MailWarningIcon,
+  broadcast_approval_requested: MailCheckIcon,
+  discussion_post: MessagesSquareIcon,
 }
 
 export function isReason(v: string | null): v is Reason {

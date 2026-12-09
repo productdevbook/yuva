@@ -37,6 +37,7 @@ export function RatingsTable({ period }: { period: ReportPeriod }) {
     label: t`By label`,
     team: t`By team`,
     member: t`By member`,
+    sla_policy: t`By SLA policy`,
   }
   const rows = now.rows
     .filter((r) => (r.v.closed ?? 0) > 0 || ratingShare(r.v) !== undefined)

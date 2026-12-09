@@ -90,6 +90,7 @@ export type ReportQuery = {
 function reportParams(q: ReportQuery) {
   return {
     ...q,
+    group_by: q.group_by ? [q.group_by] : undefined,
     product_inbox_id: q.product_inbox_id || undefined,
     label_id: q.label_id || undefined,
     team_id: q.team_id || undefined,

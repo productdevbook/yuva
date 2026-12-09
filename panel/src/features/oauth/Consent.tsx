@@ -64,7 +64,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
       unwrap(
         api.POST("/v1/oauth/requests/{oauthRequestId}/approve", {
           params: { path },
-          body: { workspace_id: workspaceId, scopes },
+          body: { workspace_id: workspaceId, scopes, drafts_only: false },
         })
       ),
     onSuccess,
