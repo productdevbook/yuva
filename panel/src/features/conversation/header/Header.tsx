@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useCurrent } from "@/features/conversation/current"
 import { Facts } from "@/features/conversation/header/Facts"
+import type { Conversation } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
 function Title({ title, editable }: { title: string; editable: boolean }) {
@@ -54,8 +55,7 @@ function Title({ title, editable }: { title: string; editable: boolean }) {
   )
 }
 
-export function useTitle(opening?: string) {
-  const { c, name } = useCurrent()
+export function conversationTitle(c: Conversation, name: string, opening?: string) {
   const subject = c.kind === "feedback" ? "" : c.subject.trim()
   const first = opening?.trim().split("\n")[0] ?? ""
   return subject || (first.length > 90 ? `${first.slice(0, 89)}…` : first) || name

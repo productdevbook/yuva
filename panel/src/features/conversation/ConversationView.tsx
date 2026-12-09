@@ -15,7 +15,7 @@ import { CurrentContext, type Current } from "@/features/conversation/current"
 import { Panel } from "@/features/conversation/details/Panel"
 import { usePanel } from "@/features/conversation/details/usePanel"
 import { FindBar } from "@/features/conversation/FindBar"
-import { Header, PhoneFacts, useTitle } from "@/features/conversation/header/Header"
+import { conversationTitle, Header, PhoneFacts } from "@/features/conversation/header/Header"
 import { TopBar, type ListPlace } from "@/features/conversation/header/TopBar"
 import { useChatFallback } from "@/features/conversation/messages/fallback"
 import { Timeline } from "@/features/conversation/messages/Timeline"
@@ -144,7 +144,7 @@ function Loaded({
   usePageActions({ title: t`This conversation`, actions: groups.flat() }, active)
   const drop = useFileDrop(editable, (files) => composer.call((h) => h.addFiles(files)))
   useOpenRequests(thread, composer)
-  const title = useTitle(messages.hasNextPage ? undefined : thread.inbound[0]?.body)
+  const title = conversationTitle(c, name, messages.hasNextPage ? undefined : thread.inbound[0]?.body)
   const waiting = unanswered(c, thread.shown)
   const count = messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length
   return (
