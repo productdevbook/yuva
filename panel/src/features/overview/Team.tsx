@@ -36,7 +36,12 @@ export function Team({ home }: { home: Home }) {
           const away = member.availability === "away"
           return (
             <li key={member.id} className="flex items-center gap-2.5">
-              <PersonAvatar name={memberName(member)} size="sm" online={member.online && !away} />
+              <PersonAvatar
+                name={memberName(member)}
+                size="sm"
+                online={member.online && !away}
+                src={member.avatar_url}
+              />
               <span className="min-w-0 flex-1 truncate">
                 {memberName(member)}
                 <span className="text-muted-foreground">

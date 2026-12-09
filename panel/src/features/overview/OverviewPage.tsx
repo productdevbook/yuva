@@ -56,10 +56,17 @@ function parts(home: Home, products: Product[]): { main: React.ReactNode; aside?
         <Team home={home} />
         <Upcoming items={home.upcoming} />
         {steps && <SetupProgress steps={steps} />}
+        <Suspense fallback={null}>
+          <RecentActivity />
+        </Suspense>
       </>
     ),
   }
 }
+
+const RecentActivity = lazy(() =>
+  import("@/features/overview/RecentActivity").then((m) => ({ default: m.RecentActivity }))
+)
 
 const PeriodToggle = lazy(() => import("@/features/overview/PeriodToggle").then((m) => ({ default: m.PeriodToggle })))
 
