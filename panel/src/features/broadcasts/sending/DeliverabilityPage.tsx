@@ -15,12 +15,59 @@ import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import { Daily, SendingStatus } from "@/features/broadcasts/sending/Daily"
 import { DomainTable } from "@/features/broadcasts/sending/DomainTable"
 import { FixFirst, useIssues } from "@/features/broadcasts/sending/FixFirst"
-import { BroadcastRates } from "@/features/broadcasts/sending/Rates"
+import { Blocked } from "@/features/broadcasts/sending/Blocked"
+import { BroadcastRates, RateBar } from "@/features/broadcasts/sending/Rates"
+import { useWorkspaceRates } from "@/features/broadcasts/sending/rates"
 import { useSenderRows } from "@/features/broadcasts/sending/senders"
 import { useScoped } from "@/features/broadcasts/useScoped"
+import type { WorkspaceBroadcastRates } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
 import { useProductInbox } from "@/lib/products"
 import { useSession } from "@/lib/session"
+
+function WorkspaceRates({ rates }: { rates: WorkspaceBroadcastRates }) {
+  const { t } = useLingui()
+  const num = useNumber()
+  const percent = usePercent()
+  const { limits } = rates
+  const days = rates.window_days
+  const sent = num(rates.sent)
+  const target = percent(limits.complaint_target)
+  const bounceMin = num(limits.suspend_bounce_min_mails)
+  const complaintMin = num(limits.suspend_complaint_min_mails)
+  return (
+    <Box
+      title={<Trans>Workspace, last {days} days</Trans>}
+      note={<Trans>{sent} e-mails sent</Trans>}
+      foot={
+        <span>
+          <Trans>Sending is suspended when a limit is reached.</Trans>
+        </span>
+      }
+    >
+      <div className="grid gap-4 p-4 md:grid-cols-2">
+        <RateBar
+          label={t`Bounced`}
+          count={rates.bounced}
+          of={rates.sent}
+          limit={limits.suspend_bounce_rate}
+          note={<Trans>Counts from {bounceMin} e-mails.</Trans>}
+        />
+        <RateBar
+          label={t`Reported as spam`}
+          count={rates.complained}
+          of={rates.sent}
+          limit={limits.suspend_complaint_rate}
+          note={
+            <Trans>
+              Counts from {complaintMin} e-mails. Mail providers ask you to stay under {target}.
+            </Trans>
+          }
+        />
+      </div>
+    </Box>
+  )
+}
 
 const MONTH_MS = 30 * 86_400_000
 
@@ -29,7 +76,8 @@ export function DeliverabilityPage() {
   const num = useNumber()
   const percent = usePercent()
   const at = useScoped()
-  const { workspaceId: ws, membership } = useSession()
+  const { workspaceId: ws, membership, canManage } = useSession()
+  const rates = useWorkspaceRates().data
   const inbox = useProductInbox()
   const all = useSenderRows()
   const rows = all?.filter((r) => !inbox || r.product.id === inbox)
@@ -51,6 +99,8 @@ export function DeliverabilityPage() {
   const sent = num(total)
   const bounces = percent(total ? bounced / total : 0)
   const complaints = percent(total ? complained / total : 0)
+  const pauseBounce = percent(rates?.limits.pause_bounce_rate ?? 0)
+  const pauseComplaint = percent(rates?.limits.pause_complaint_rate ?? 0)
   return (
     <Page
       title={t`Campaigns`}
@@ -78,19 +128,23 @@ export function DeliverabilityPage() {
         <>
           <FixFirst issues={issues} />
           <DomainTable rows={rows} />
+          {rates && <WorkspaceRates rates={rates} />}
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
-            {recent.length > 0 && (
+            {recent.length > 0 && rates && (
               <Box
                 title={<Trans>Rates per broadcast</Trans>}
                 foot={<Trans>Yuva counts clicks and replies. It does not track opens.</Trans>}
               >
                 <p className="px-4 pt-3 text-sm text-muted-foreground">
-                  <Trans>A broadcast pauses itself when 5% of its mail bounces or 0.3% is reported as spam.</Trans>
+                  <Trans>
+                    A broadcast pauses itself when {pauseBounce} of its mail bounces or {pauseComplaint} is reported as
+                    spam.
+                  </Trans>
                 </p>
                 <ul className="flex flex-col divide-y">
                   {recent.slice(0, 3).map((b) => (
                     <li key={b.id} className="p-4">
-                      <BroadcastRates b={b} />
+                      <BroadcastRates b={b} limits={rates.limits} />
                     </li>
                   ))}
                 </ul>
@@ -111,6 +165,7 @@ export function DeliverabilityPage() {
               </Box>
             )}
           </div>
+          {canManage && <Blocked />}
         </>
       )}
     </Page>

@@ -96,7 +96,12 @@ export function useCreateDesign() {
       name: string
       inbox_id?: string
       document?: EmailDesignDocument
-      template?: { slug: string; locale?: EmailTemplateLocale; locales?: EmailTemplateLocale[] }
+      template?: {
+        slug: string
+        locale?: EmailTemplateLocale
+        locales?: EmailTemplateLocale[]
+        branding?: { accent?: string; logo_image_id?: string }
+      }
     }) => unwrap(api.POST("/v1/email-designs", { body })),
     onSuccess: (d) => refresh(d),
   })

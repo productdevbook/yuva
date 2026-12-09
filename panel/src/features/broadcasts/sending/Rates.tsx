@@ -3,11 +3,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { formatShort } from "@/lib/format"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
-import type { Broadcast } from "@/lib/api"
+import type { Broadcast, WorkspaceBroadcastRateLimits } from "@/lib/api"
 import { cn } from "@/lib/utils"
-
-export const BOUNCE_LIMIT = 0.05
-export const COMPLAINT_LIMIT = 0.003
 
 export function RateBar({
   label,
@@ -47,7 +44,7 @@ export function RateBar({
   )
 }
 
-export function BroadcastRates({ b }: { b: Broadcast }) {
+export function BroadcastRates({ b, limits }: { b: Broadcast; limits: WorkspaceBroadcastRateLimits }) {
   const { t, i18n } = useLingui()
   const num = useNumber()
   const c = b.counts
@@ -68,14 +65,14 @@ export function BroadcastRates({ b }: { b: Broadcast }) {
         label={t`Bounced`}
         count={c.bounced}
         of={c.sent}
-        limit={BOUNCE_LIMIT}
+        limit={limits.pause_bounce_rate}
         note={plural(c.bounced, { one: "# mail", other: "# mails" })}
       />
       <RateBar
         label={t`Reported as spam`}
         count={c.complained}
         of={c.sent}
-        limit={COMPLAINT_LIMIT}
+        limit={limits.pause_complaint_rate}
         note={plural(c.complained, { one: "# person", other: "# people" })}
       />
     </div>

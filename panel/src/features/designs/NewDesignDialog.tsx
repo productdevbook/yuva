@@ -1,19 +1,28 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { ImageUpIcon, XIcon } from "lucide-react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
 import { PickSelect } from "@/components/PickSelect"
+import { IconButton } from "@/components/IconButton"
 import { SubmitRow } from "@/components/SubmitRow"
+import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { ColorField } from "@/features/designs/designer/ColorField"
 import { designLink, useCreateDesign } from "@/features/designs/designQueries"
 import { useTemplateLocales } from "@/features/designs/text"
-import type { EmailTemplate, EmailTemplateLocale } from "@/lib/api"
+import type { EmailImage, EmailTemplate, EmailTemplateLocale } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useProductInbox } from "@/lib/products"
 import { useInboxes } from "@/lib/workspace"
+
+const ImageLibrary = lazy(() =>
+  import("@/features/designs/designer/ImageLibrary").then((m) => ({ default: m.ImageLibrary }))
+)
 
 const WORKSPACE = "workspace"
 
@@ -65,6 +74,10 @@ export function NewDesignForm({
   const [languages, setLanguages] = useState<EmailTemplateLocale[]>(() => [
     !template || template.locales.includes(locale) ? locale : (offered[0]?.value ?? "en"),
   ])
+  const [accent, setAccent] = useState<string | undefined>()
+  const [logo, setLogo] = useState<EmailImage | null>(null)
+  const [choosing, setChoosing] = useState(false)
+  const branding = accent || logo ? { accent, logo_image_id: logo?.id } : undefined
   return (
     <form
       className="flex flex-col gap-5"
@@ -76,7 +89,7 @@ export function NewDesignForm({
             name: name.trim(),
             inbox_id: inbox === WORKSPACE ? undefined : inbox,
             template: template
-              ? { slug: template.slug, locale: base, locales: others.length > 0 ? others : undefined }
+              ? { slug: template.slug, locale: base, locales: others.length > 0 ? others : undefined, branding }
               : undefined,
           },
           { onSuccess: (d) => void navigate(designLink(d.id), { replace: true }) }
@@ -131,6 +144,33 @@ export function NewDesignForm({
             </div>
           </FieldSet>
         )}
+        {template && (
+          <FieldSet>
+            <FieldLegend variant="label">
+              <Trans>Colour and logo</Trans>
+            </FieldLegend>
+            <FieldDescription>
+              <Trans>
+                Optional. The accent colour is used for buttons and links, and the logo replaces the template’s.
+              </Trans>
+            </FieldDescription>
+            <ColorField label={<Trans>Accent colour</Trans>} value={accent} onChange={setAccent} clearable />
+            <div className="flex flex-wrap items-center gap-3">
+              {logo && (
+                <img src={logo.url} alt="" className="h-10 max-w-32 rounded-md border bg-muted object-contain" />
+              )}
+              <Button type="button" variant="outline" size="sm" onClick={() => setChoosing(true)}>
+                <ImageUpIcon data-icon="inline-start" />
+                {logo ? <Trans>Change logo</Trans> : <Trans>Pick or upload a logo</Trans>}
+              </Button>
+              {logo && (
+                <IconButton size="icon-xs" label={t`Remove the logo`} onClick={() => setLogo(null)}>
+                  <XIcon />
+                </IconButton>
+              )}
+            </div>
+          </FieldSet>
+        )}
         {inboxes.length > 0 && (
           <Field>
             <FieldLabel htmlFor="new-design-inbox">
@@ -148,6 +188,19 @@ export function NewDesignForm({
           </Field>
         )}
       </FieldGroup>
+      {choosing && (
+        <Suspense fallback={null}>
+          <ImageLibrary
+            current={logo?.id}
+            onPick={(image) => {
+              setLogo(image)
+              setChoosing(false)
+            }}
+            onClose={() => setChoosing(false)}
+            finalFocus={() => true}
+          />
+        </Suspense>
+      )}
       <ErrorAlert error={create.error} />
       <SubmitRow
         submit={<Trans>Create and edit</Trans>}

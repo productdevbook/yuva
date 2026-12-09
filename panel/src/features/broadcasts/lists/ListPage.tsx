@@ -17,6 +17,7 @@ import { ListAside } from "@/features/broadcasts/lists/ListAside"
 import { useNumber } from "@/features/broadcasts/numbers"
 import { ListSettings, useListRemoval } from "@/features/broadcasts/lists/ListSettings"
 import { SubscribeForm } from "@/features/broadcasts/lists/SubscribeForm"
+import { Blocked } from "@/features/broadcasts/sending/Blocked"
 import { Subscribers } from "@/features/broadcasts/lists/Subscribers"
 import { PageTabs } from "@/features/broadcasts/PageTabs"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
@@ -38,7 +39,7 @@ const ExportDialog = lazy(() =>
   import("@/features/broadcasts/lists/ExportDialog").then((m) => ({ default: m.ExportDialog }))
 )
 
-type Tab = "subscribers" | "import" | "growth" | "form" | "settings"
+type Tab = "subscribers" | "bounced" | "import" | "growth" | "form" | "settings"
 
 function Notices({
   list,
@@ -106,6 +107,7 @@ export function ListPage() {
     )
   const tabs: [Tab, string][] = [
     ["subscribers", t`Subscribers`],
+    ["bounced", t`Bounced`],
     ["growth", t`Growth`],
     ["import", t`Import`],
     ["form", t`Form`],
@@ -243,6 +245,7 @@ export function ListPage() {
               <Imports list={l} />
             </Suspense>
           )}
+          {tab === "bounced" && <Blocked listId={l.id} />}
           {tab === "growth" && <Growth list={l} />}
           {tab === "form" && <SubscribeForm list={l} />}
           {tab === "settings" && <ListSettings key={l.id} list={l} />}
