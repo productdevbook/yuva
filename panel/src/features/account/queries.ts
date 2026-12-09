@@ -1,6 +1,8 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { api, unwrap, type ReaderAccount } from "@/lib/api"
+import { api, unwrap, type MailboxOnLeave, type ReaderAccount } from "@/lib/api"
+import { keys } from "@/lib/keys"
+import { meKey } from "@/lib/session"
 
 const root = ["account"] as const
 
@@ -80,5 +82,49 @@ export function useMarkNotificationsRead() {
   return useMutation({
     mutationFn: (ids?: string[]) => unwrap(api.POST("/v1/account/notifications/read", { body: ids ? { ids } : {} })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: [...root, "notifications"] }),
+  })
+}
+
+export const invitesKey = ["me", "invites"] as const
+
+export function useMyInvites() {
+  return useQuery({
+    queryKey: invitesKey,
+    queryFn: () => unwrap(api.GET("/v1/me/invites")).then((r) => r.items),
+  })
+}
+
+export function useAnswerInvite() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ id, accept }: { id: string; accept: boolean }) => {
+      const path = { params: { path: { inviteId: id } } }
+      if (accept) qc.setQueryData(meKey, await unwrap(api.POST("/v1/me/invites/{inviteId}/accept", path)))
+      else await unwrap(api.POST("/v1/me/invites/{inviteId}/decline", path))
+    },
+    onSettled: () => void qc.invalidateQueries({ queryKey: invitesKey }),
+  })
+}
+
+export function useLeaveWorkspace() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ ws, mailboxes }: { ws: string; mailboxes?: MailboxOnLeave[] }) =>
+      unwrap(
+        api.DELETE("/v1/me/memberships/{workspaceId}", {
+          params: { path: { workspaceId: ws } },
+          body: mailboxes ? { mailboxes } : undefined,
+        })
+      ),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: meKey }),
+  })
+}
+
+export function useEndSession() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/v1/me/sessions/{sessionId}", { params: { path: { sessionId: id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: keys.sessions }),
   })
 }

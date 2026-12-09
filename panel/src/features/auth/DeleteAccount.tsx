@@ -12,10 +12,12 @@ export function DeleteAccount({
   email,
   redirect = "/sign-in",
   description,
+  disabled,
 }: {
   email: string
   redirect?: string
   description?: React.ReactNode
+  disabled?: boolean
 }) {
   const { t } = useLingui()
   const qc = useQueryClient()
@@ -37,6 +39,7 @@ export function DeleteAccount({
         type="button"
         variant="destructive"
         className="self-start"
+        disabled={disabled}
         onClick={() => {
           remove.reset()
           setOpen(true)

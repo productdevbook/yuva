@@ -11,11 +11,12 @@ import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AccountBox } from "@/features/account/AccountBox"
 import { AppsBox } from "@/features/account/AppsBox"
+import { InvitesBox } from "@/features/account/InvitesBox"
 import { SessionsBox } from "@/features/account/SessionsBox"
 import { Workspaces } from "@/features/account/Workspaces"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
 import { api, unwrap, type Availability } from "@/lib/api"
-import { useSetAvailability } from "@/lib/availability"
+import { useClockTime, useSetAvailability } from "@/lib/availability"
 import { useLanguageName } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession, useSignOut } from "@/lib/session"
@@ -33,13 +34,23 @@ function Aside() {
   })
   const n = passkeys.data?.length ?? 0
   const p = me.person
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const clock = useClockTime()
+  const awayUntil = p.availability === "away" && p.availability_until ? clock(p.availability_until) : ""
   return (
     <>
       <Side title={<Trans>Profile</Trans>}>
+        <div className="flex items-center gap-3">
+          <PersonAvatar name={p.name || p.email} size="lg" src={p.avatar_url} />
+          <span className="text-muted-foreground">
+            {p.avatar_url ? <Trans>Your photo, seen by your teammates</Trans> : <Trans>No photo yet</Trans>}
+          </span>
+        </div>
         <Facts
           rows={[
             [t`Name`, p.name || "—"],
             [t`Language`, language(p.locale)],
+            [t`Time zone`, p.time_zone ?? t`This device's (${zone})`],
           ]}
         />
         <p className="text-muted-foreground">
@@ -68,6 +79,11 @@ function Aside() {
             <Trans>Away</Trans>
           </ToggleGroupItem>
         </ToggleGroup>
+        {awayUntil && (
+          <p className="font-medium text-warn">
+            <Trans>Away until {awayUntil}, then automatic again.</Trans>
+          </p>
+        )}
         <p className="text-muted-foreground">
           <Trans>
             In working hours, with the panel open, you show as online in live chats. While away you never show as
@@ -117,12 +133,27 @@ function Aside() {
   )
 }
 
+function OnlyOwner({ name, onTeam }: { name: string; onTeam: () => void }) {
+  return (
+    <span className="text-late">
+      <Trans>
+        You are the only owner of {name}; first{" "}
+        <button type="button" className={linkClass} onClick={onTeam}>
+          make someone else an owner
+        </button>
+        .
+      </Trans>
+    </span>
+  )
+}
+
 export function MemberAccount() {
-  const { me } = useSession()
+  const { me, switchWorkspace } = useSession()
   const signOut = useSignOut()
   const navigate = useNavigate()
   const p = me.person
   const n = me.memberships.length
+  const owned = me.memberships.find((m) => m.only_owner)
   return (
     <Page
       title={<Trans>Account</Trans>}
@@ -134,7 +165,7 @@ export function MemberAccount() {
       aside={<Aside />}
     >
       <header className="flex items-center gap-3">
-        <PersonAvatar name={p.name || p.email} size="lg" />
+        <PersonAvatar name={p.name || p.email} size="lg" src={p.avatar_url} />
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-2xl">{p.name || p.email}</span>
           <span className="text-sm break-words text-muted-foreground">
@@ -142,6 +173,7 @@ export function MemberAccount() {
           </span>
         </div>
       </header>
+      <InvitesBox />
       <Workspaces />
       <SessionsBox />
       <AppsBox />
@@ -158,9 +190,13 @@ export function MemberAccount() {
         foot={
           <>
             <span className="min-w-0 flex-1">
-              <Trans>If you are the only owner of a workspace, make someone else an owner there first.</Trans>
+              {owned ? (
+                <OnlyOwner name={owned.workspace.name} onTeam={() => switchWorkspace(owned.workspace.id, "/team")} />
+              ) : (
+                <Trans>If you are the only owner of a workspace, make someone else an owner there first.</Trans>
+              )}
             </span>
-            <DeleteAccount email={p.email} />
+            <DeleteAccount email={p.email} disabled={!!owned} />
           </>
         }
       />

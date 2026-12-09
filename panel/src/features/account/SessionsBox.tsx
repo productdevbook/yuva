@@ -7,10 +7,11 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { AccountBox, AccountRow, RowIcon } from "@/features/account/AccountBox"
+import { useEndSession } from "@/features/account/queries"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type Session } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
-import { formatDateTime, formatRelative } from "@/lib/format"
+import { formatDate, formatDateTime, formatRelative } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { toast } from "@/lib/toast"
 
@@ -24,6 +25,7 @@ export function SessionsBox() {
     queryFn: () => unwrap(api.GET("/v1/me/sessions")).then((r) => r.items),
   })
   const signOut = useChange(() => unwrap(api.DELETE("/v1/me/sessions")), keys.sessions)
+  const end = useEndSession()
   const method: Record<Session["method"], string> = {
     code: t`with an e-mailed code`,
     passkey: t`with a passkey`,
@@ -70,9 +72,9 @@ export function SessionsBox() {
           <RowSkeletons count={2} />
         </li>
       )}
-      {(list.error || signOut.error) && (
+      {(list.error || signOut.error || end.error) && (
         <li className="p-4">
-          <ErrorAlert error={list.error ?? signOut.error} />
+          <ErrorAlert error={list.error ?? signOut.error ?? end.error} />
         </li>
       )}
       {list.data?.map((s) => {
@@ -80,13 +82,15 @@ export function SessionsBox() {
         const created = formatDateTime(s.created_at, i18n.locale)
         const seen = formatRelative(s.last_seen_at, i18n.locale)
         const until = formatDateTime(s.expires_at, i18n.locale)
+        const closes = formatDate(s.expires_at, i18n.locale)
+        const device = s.device ?? t`Unknown device`
         return (
           <AccountRow
             key={s.id}
             icon={<RowIcon>{PHONE.test(s.device ?? "") ? <SmartphoneIcon /> : <MonitorIcon />}</RowIcon>}
             title={
               <>
-                <span className="truncate">{s.device ?? t`Unknown device`}</span>
+                <span className="truncate">{device}</span>
                 {s.current && (
                   <Badge variant="outline" className="border-good/30 bg-good/10 text-good">
                     <Trans>This device</Trans>
@@ -101,8 +105,31 @@ export function SessionsBox() {
                 </Trans>
               ) : (
                 <Trans>
-                  Signed in {created} {via} · last active {seen}
+                  Signed in {created} {via} · last active {seen} · closes by itself on {closes}
                 </Trans>
+              )
+            }
+            end={
+              !s.current && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={end.isPending}
+                  onClick={() =>
+                    confirm({
+                      title: <Trans>Sign out of {device}?</Trans>,
+                      description: (
+                        <Trans>
+                          That browser or device is signed out within a minute and stops getting notifications.
+                        </Trans>
+                      ),
+                      confirm: <Trans>Sign out</Trans>,
+                      run: () => end.mutate(s.id, { onSuccess: () => toast(t`Signed out of ${device}`) }),
+                    })
+                  }
+                >
+                  <Trans>Sign out</Trans>
+                </Button>
               )
             }
           />

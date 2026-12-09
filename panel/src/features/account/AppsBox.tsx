@@ -78,6 +78,12 @@ export function AppsBox() {
             text={
               <>
                 {ws.name} · {access(g)}
+                {g.drafts_only && (
+                  <>
+                    {" · "}
+                    <Trans>drafts only</Trans>
+                  </>
+                )}
                 {used && (
                   <>
                     {" · "}
