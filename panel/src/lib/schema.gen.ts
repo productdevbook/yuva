@@ -1644,6 +1644,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspace/broadcast-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The workspace's bounce and complaint rates
+         * @description The sums of the last 30 UTC days that the server checks after every bounce and complaint,
+         *     with the limits it applies. Broadcasts, triggered e-mails and status page notices all
+         *     count. The workspace is suspended from sending when `complaint_rate` reaches
+         *     `suspend_complaint_rate` over at least `suspend_complaint_min_mails` sent, or `bounce_rate`
+         *     reaches `suspend_bounce_rate` over at least `suspend_bounce_min_mails`; one broadcast is
+         *     paused at the `pause_*` limits, counted since it started or was resumed.
+         *     `complaint_target` is the level mailbox providers ask senders to stay below; nothing
+         *     happens when it is passed.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scope: `broadcasts:read`.
+         */
+        get: operations["getWorkspaceBroadcastRates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces": {
         parameters: {
             query?: never;
@@ -6832,6 +6861,38 @@ export interface paths {
          *     Scope: `lists:read`.
          */
         get: operations["getListImportErrors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/suppressions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List suppressed addresses
+         * @description The addresses mail to which bounced for good or was reported as spam, newest first. Mail
+         *     to them is skipped (`scope: all`, every mail; `scope: broadcasts`, broadcasts and list
+         *     mail only). `broadcast` is the broadcast whose mail caused it (absent for bounces of
+         *     conversation mail and for suppressions older than this field); `kind` is read from the
+         *     receiving server's answer in `detail`. Addresses that only
+         *     unsubscribed from everything or objected are never listed: Yuva keeps only a keyed hash of
+         *     them.
+         *
+         *     `list_id` keeps the addresses with a `pending` or `subscribed` subscription on that list
+         *     (the subscription stays; sending skips them). `counts` follow every filter except `reason`.
+         *
+         *     Owners, admins and API keys not limited to inboxes; with `list_id`, whoever may read that
+         *     list. Scope: `lists:read` and `contacts:read`.
+         */
+        get: operations["listSuppressions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -24200,6 +24261,60 @@ export interface components {
             /** @description API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Off by default. */
             by_keys: boolean;
         };
+        /** @description Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it. */
+        WorkspaceBroadcastRateLimits: {
+            /** Format: double */
+            suspend_bounce_rate: number;
+            /** Format: int64 */
+            suspend_bounce_min_mails: number;
+            /** Format: double */
+            suspend_complaint_rate: number;
+            /** Format: int64 */
+            suspend_complaint_min_mails: number;
+            /** Format: double */
+            pause_bounce_rate: number;
+            /**
+             * Format: int64
+             * @description Mails tried (sent and bounced) since the broadcast started or was resumed.
+             */
+            pause_bounce_min_mails: number;
+            /** Format: double */
+            pause_complaint_rate: number;
+            /** Format: int64 */
+            pause_complaint_min_mails: number;
+            /**
+             * Format: double
+             * @description Stay below this complaint rate; passing it changes nothing.
+             */
+            complaint_target: number;
+        };
+        WorkspaceBroadcastRates: {
+            /**
+             * Format: int32
+             * @description The sums cover the UTC days from `window_days` days ago to today.
+             */
+            window_days: number;
+            /** Format: int64 */
+            sent: number;
+            /** Format: int64 */
+            bounced: number;
+            /** Format: int64 */
+            complained: number;
+            /**
+             * Format: double
+             * @description `bounced` / `sent`; 0 when nothing was sent.
+             */
+            bounce_rate: number;
+            /**
+             * Format: double
+             * @description `complained` / `sent`; 0 when nothing was sent.
+             */
+            complaint_rate: number;
+            status: components["schemas"]["BroadcastsStatus"];
+            /** @description The operator's or the server's reason for the status. */
+            reason?: string;
+            limits: components["schemas"]["WorkspaceBroadcastRateLimits"];
+        };
         BroadcastApprovalRequest: {
             /** Format: uri */
             website: string;
@@ -24415,6 +24530,48 @@ export interface components {
         };
         SubscriptionDetail: components["schemas"]["Subscription"] & {
             events: components["schemas"]["ConsentEvent"][];
+        };
+        /**
+         * @description `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+         * @enum {string}
+         */
+        SuppressionReason: "bounce" | "complaint";
+        /**
+         * @description What the receiving server answered, read from the enhanced status code in `detail`:
+         *     `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+         *     `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+         * @enum {string}
+         */
+        SuppressionKind: "mailbox_missing" | "mailbox_full" | "domain_no_mail" | "rejected" | "spam_report" | "other";
+        Suppression: {
+            email: string;
+            reason: components["schemas"]["SuppressionReason"];
+            /**
+             * @description `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+             * @enum {string}
+             */
+            scope: "all" | "broadcasts";
+            kind: components["schemas"]["SuppressionKind"];
+            /** @description The receiving server's answer or the report's type, cut to 300 characters. */
+            detail: string;
+            broadcast?: components["schemas"]["BroadcastRef"];
+            contact?: components["schemas"]["SubscriptionContact"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        SuppressionCounts: {
+            /** Format: int64 */
+            all: number;
+            /** Format: int64 */
+            bounce: number;
+            /** Format: int64 */
+            complaint: number;
+        };
+        SuppressionPage: {
+            items: components["schemas"]["Suppression"][];
+            /** @description Absent on the last page. */
+            next_cursor?: string;
+            counts: components["schemas"]["SuppressionCounts"];
         };
         SubscriptionPage: {
             items: components["schemas"]["Subscription"][];
@@ -29234,6 +29391,21 @@ export interface components {
              *     gets the template's texts in that language.
              */
             locales?: components["schemas"]["EmailTemplateLocale"][];
+            branding?: components["schemas"]["EmailTemplateBranding"];
+        };
+        /**
+         * @description The product's colour and logo for a design made from a template. `accent` becomes the
+         *     theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+         *     back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+         *     (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+         *     inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+         *     gallery template has that block, and one without it ignores the image. The server never
+         *     fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+         */
+        EmailTemplateBranding: {
+            accent?: components["schemas"]["EmailColor"];
+            /** Format: uuid */
+            logo_image_id?: string;
         };
         /** @description At most one of `document` and `template`; with neither the design starts empty. */
         EmailDesignCreate: {
@@ -33413,6 +33585,31 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    getWorkspaceBroadcastRates: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The rates. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceBroadcastRates"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
         };
     };
     createWorkspace: {
@@ -40873,6 +41070,45 @@ export interface operations {
                     "text/csv": string;
                 };
             };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listSuppressions: {
+        parameters: {
+            query?: {
+                reason?: components["schemas"]["SuppressionReason"];
+                /** @description Only addresses this broadcast's mail suppressed. */
+                broadcast_id?: string;
+                /** @description Only addresses with a `pending` or `subscribed` subscription on this list. */
+                list_id?: string;
+                /** @description Part of the address, at least 3 characters. */
+                q?: string;
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: string;
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of suppressed addresses. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuppressionPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
