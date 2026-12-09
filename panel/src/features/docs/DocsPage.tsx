@@ -29,10 +29,11 @@ import type { DiscussionFilters } from "@/lib/keys"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { hostOf } from "@/lib/source"
 
-type View = "all" | "unanswered" | "pending" | "locked" | "hidden"
+type View = "all" | "mine" | "unanswered" | "pending" | "locked" | "hidden"
 
 const FILTERS: Record<View, DiscussionFilters> = {
   all: {},
+  mine: { assignee: "me" },
   unanswered: { state: "published", answered: false, locked: false },
   pending: { pending: true },
   locked: { locked: true },
@@ -53,6 +54,7 @@ export function DocsPage() {
   const waiting = useDocsSummary(scope).data?.totals.pending_posts ?? 0
   const views: [View, string][] = [
     ["all", t`All`],
+    ["mine", t`Assigned to me`],
     ["unanswered", t`Unanswered`],
     ["pending", t`Waiting for approval`],
     ["locked", t`Locked`],
@@ -80,6 +82,7 @@ export function DocsPage() {
     ],
   })
   const empty: Record<View, React.ReactNode> = {
+    mine: <Trans>No discussion is assigned to you.</Trans>,
     all: <Trans>No discussions yet. Readers start them under your documentation pages.</Trans>,
     unanswered: <Trans>Every open discussion has an answer.</Trans>,
     pending: <Trans>Nothing is waiting for approval.</Trans>,

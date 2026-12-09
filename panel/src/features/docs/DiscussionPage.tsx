@@ -7,6 +7,8 @@ import { ProductMark } from "@/components/ProductMark"
 import { Side } from "@/components/Side"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { ArticleSide } from "@/features/discussions/ArticleSide"
+import { AssigneeSide } from "@/features/discussions/AssigneeSide"
 import { DiscussionState } from "@/features/discussions/DiscussionState"
 import { THREAD_KEYS } from "@/features/discussions/keys"
 import { useUpdateDiscussion } from "@/features/discussions/queries"
@@ -78,6 +80,8 @@ function Aside({ d }: { d: Discussion }) {
           <Trans>You can still reply in a locked thread.</Trans>
         </p>
       </Side>
+      <ArticleSide d={d} />
+      <AssigneeSide d={d} />
       <Side title={<Trans>Votes</Trans>}>
         <span className="flex items-center gap-2">
           <span className="flex h-7 items-center gap-1 rounded-md border px-2 text-xs tabular-nums">

@@ -64,6 +64,11 @@ export function useErrorText() {
     if (err.code === "issue_not_found") return t`The tracker has no such issue, or the token cannot see it.`
     if (err.code === "tracker_rejected")
       return t`The tracker refused the request. Check the target and your permissions.`
+    if (err.code === "merged") return t`This idea was merged into another one and takes no changes.`
+    if (err.code === "no_published_text")
+      return t`This thread has no published text to copy yet. Publish a post first, or write the article yourself.`
+    if (err.code === "nothing_to_copy") return t`This thread has nothing to copy into an article.`
+    if (err.code === "not_an_idea") return t`Only ideas can be merged or list their voters.`
     if (err.code === "too_many_links") return t`This issue or this item has as many links as allowed.`
     if (err.code === "tracker_unavailable") return t`The tracker could not be reached. Try again in a moment.`
     if (err.code === "sso_discovery_failed")
