@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils"
 type Bucket = components["schemas"]["StatusCheckBucket"]
 
 function tone(b: Bucket) {
-  if (b.checks === 0) return "bg-muted"
-  if (b.failures === 0) return "bg-good/60"
+  if (b.checks === 0) return "bg-muted-foreground/15"
+  if (b.failures === 0) return "bg-good/70"
   return b.failures >= b.checks ? "bg-late" : "bg-warn"
 }
 
@@ -24,14 +24,14 @@ export function MonitorDayBars({ monitor: m, className }: { monitor: StatusMonit
   const day = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeZone: "UTC" })
   if (!data) return <Skeleton className={cn("h-6", className)} />
   return (
-    <span role="img" aria-label={t`Daily uptime, 30 days`} className={cn("flex h-6 items-end gap-px", className)}>
+    <span role="img" aria-label={t`Daily uptime, 30 days`} className={cn("flex h-6 gap-0.5", className)}>
       {data.buckets.map((b) => {
         const said = b.checks === 0 ? t`No checks` : percent(((b.checks - b.failures) / b.checks) * 100)
         return (
           <span
             key={b.start}
             title={`${day.format(new Date(b.start))} · ${said}`}
-            className={cn("min-w-px flex-1 rounded-full", b.checks === 0 ? "h-1/2" : "h-full", tone(b))}
+            className={cn("min-w-0.5 flex-1 rounded-[2px]", tone(b))}
           />
         )
       })}
@@ -50,18 +50,18 @@ export function MonitorDays({ monitor: m }: { monitor: StatusMonitor }) {
     >
       <div className="flex flex-col gap-2 p-4">
         <ErrorAlert error={error} />
-        <MonitorDayBars monitor={m} className="h-12" />
+        <MonitorDayBars monitor={m} className="h-10" />
         <span className="flex gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-good/60" />
+            <span className="size-2.5 rounded-[2px] bg-good/70" />
             <Trans>No failures</Trans>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-warn" />
+            <span className="size-2.5 rounded-[2px] bg-warn" />
             <Trans>Some failed</Trans>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-late" />
+            <span className="size-2.5 rounded-[2px] bg-late" />
             <Trans>All failed</Trans>
           </span>
         </span>
