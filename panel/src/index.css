@@ -160,4 +160,12 @@
   html {
     @apply font-sans;
     }
+  @media (pointer: coarse) {
+    :is(button, [role="tab"], [role="combobox"], select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"])):not([role="checkbox"], [role="switch"], [role="radio"], [data-slot="combobox-chip"] *) {
+      min-height: 2.5rem;
+    }
+    button:has(> svg:only-child):not([role="checkbox"], [role="switch"], [data-slot="combobox-chip"] *) {
+      min-width: 2.5rem;
+    }
+  }
 }
