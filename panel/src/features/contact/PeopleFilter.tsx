@@ -5,7 +5,7 @@ import { PopoverButton } from "@/components/PopoverButton"
 import { RemovableChip } from "@/components/RemovableChip"
 import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
-import { FILTERS, type Directory } from "@/features/contact/directory"
+import type { Directory } from "@/features/contact/directory"
 import { useFilterNames } from "@/features/contact/filterNames"
 import { lazy } from "@/lib/lazy"
 
@@ -30,14 +30,20 @@ export function PeopleFilter({ directory }: { directory: Directory }) {
   )
 }
 
-export function ActiveFilters({ directory: { value, set } }: { directory: Directory }) {
+export function ActiveFilters({ directory: { value, set, filters } }: { directory: Directory }) {
   const { t } = useLingui()
   const names = useFilterNames()
+  const label = (f: string) => {
+    if (f === "open" || f === "blocked" || f === "undeliverable") return names[f]
+    const key = f.slice("attribute.".length)
+    const name = key === "plan" ? names.plan : key === "country" ? names.country : key
+    return `${name}: ${value(f)}`
+  }
   return (
     <div className="flex flex-wrap gap-2 empty:hidden">
       <ScopeChip />
-      {FILTERS.filter((f) => value(f)).map((f) => {
-        const text = value(f) === "1" ? names[f] : value(f)
+      {filters.map((f) => {
+        const text = label(f)
         return (
           <RemovableChip key={f} label={t`Remove the filter ${text}`} onRemove={() => set({ [f]: "" })}>
             {text}

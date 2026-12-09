@@ -1,6 +1,6 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMemo } from "react"
 
+import { useContactCounts, type Attributes } from "@/features/contact/peopleQueries"
 import { useContactDirectory } from "@/features/contact/queries"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
@@ -10,26 +10,17 @@ import { useProduct } from "@/lib/products"
 export const TABS = ["all", "customers", "visitors"] as const
 export type PeopleTab = (typeof TABS)[number] | "recent" | "duplicates" | "companies"
 
-export const FILTERS = ["plan", "country", "open", "blocked", "undeliverable"] as const
+export const CHECKS = ["open", "blocked", "undeliverable"] as const
+
+const ATTRIBUTE = /^attribute\.[A-Za-z0-9_.-]{1,64}$/
 
 function attribute(c: Contact, key: string) {
   const v = c.attributes?.[key]
-  return typeof v === "string" && v.trim() ? v.trim() : undefined
+  return typeof v === "string" && v.trim() ? v.trim() : typeof v === "number" ? String(v) : undefined
 }
 
 export function planOf(c: Contact) {
   return attribute(c, "plan")
-}
-
-function countryOf(c: Contact, locale: string) {
-  const region = c.locale?.split(/[-_]/).find((part, i) => i > 0 && /^([a-z]{2}|\d{3})$/i.test(part))
-  const own = attribute(c, "country")
-  if (own || !region) return own
-  try {
-    return new Intl.DisplayNames([locale], { type: "region" }).of(region.toUpperCase())
-  } catch {
-    return undefined
-  }
 }
 
 function choices(values: (string | undefined)[], chosen: string) {
@@ -37,7 +28,6 @@ function choices(values: (string | undefined)[], chosen: string) {
 }
 
 export function useDirectory() {
-  const { i18n } = useLingui()
   const { params, set } = useAddress()
   const product = useProduct().id
   const raw = params.get("tab")
@@ -46,36 +36,42 @@ export function useDirectory() {
   const value = (key: string) => params.get(key) ?? ""
   const q = useDebounced(value("q").trim(), 250)
   const recent = tab === "recent" || value("sort") === "last_seen"
+  const pairs = [...params.entries()].filter(([k, v]) => ATTRIBUTE.test(k) && v)
+  const key = pairs.map(([k, v]) => `${k}=${v}`).join("&")
+  const attributes = useMemo(() => Object.fromEntries(new URLSearchParams(key)) as Attributes, [key])
   const query = useContactDirectory(
     q,
     { kind: tab === "customers" ? "known" : tab === "visitors" ? "visitor" : undefined, open: value("open") === "1" },
     product,
-    recent ? "last_seen" : "created"
+    recent ? "last_seen" : "created",
+    attributes
   )
+  const counts = useContactCounts(q, product, attributes)
   const loaded = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
   const people = loaded.filter(
-    (c) =>
-      (!value("plan") || planOf(c) === value("plan")) &&
-      (!value("country") || countryOf(c, i18n.locale) === value("country")) &&
-      (value("blocked") !== "1" || c.blocked) &&
-      (value("undeliverable") !== "1" || c.undeliverable.length > 0)
+    (c) => (value("blocked") !== "1" || c.blocked) && (value("undeliverable") !== "1" || c.undeliverable.length > 0)
   )
+  const filters = [...CHECKS.filter((f) => value(f)), ...Object.keys(attributes)]
   return {
     query,
+    counts: counts.data,
     people,
     tab,
     recent,
+    product,
     q: value("q"),
     value,
     set,
-    plans: choices(loaded.map(planOf), value("plan")),
+    attributes,
+    plans: choices(loaded.map(planOf), value("attribute.plan")),
     countries: choices(
-      loaded.map((c) => countryOf(c, i18n.locale)),
-      value("country")
+      loaded.map((c) => attribute(c, "country")),
+      value("attribute.country")
     ),
-    narrowed: !!q || FILTERS.some((f) => value(f)),
+    filters,
+    narrowed: !!q || filters.length > 0,
     partly: people.length < loaded.length && query.hasNextPage,
-    clear: () => set(Object.fromEntries([...FILTERS, "q"].map((f) => [f, ""]))),
+    clear: () => set(Object.fromEntries([...filters, "q"].map((f) => [f, ""]))),
   }
 }
 

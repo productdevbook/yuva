@@ -3,11 +3,13 @@ import { ChevronRightIcon, InfoIcon } from "lucide-react"
 import { Fragment, useMemo, useState } from "react"
 import { Link } from "react-router"
 
+import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { ProductMark } from "@/components/ProductMark"
 import { TableBox } from "@/components/TableBox"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { groupCompanies, type Company } from "@/features/contact/companies"
 import type { Directory } from "@/features/contact/directory"
@@ -148,15 +150,35 @@ function Row({ company, search }: { company: Company; search: string }) {
         <TableCell className="hidden text-end text-muted-foreground sm:table-cell">{when(company.last)}</TableCell>
       </TableRow>
       {open && company.people.map((c) => <Member key={c.id} contact={c} search={search} />)}
+      {open && company.field && (
+        <TableRow className="bg-muted/30">
+          <TableCell colSpan={6} className="ps-14!">
+            <Link
+              to={`/contacts?${new URLSearchParams({ "attribute.company": company.field })}`}
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              <Trans>Find everyone at {company.name}</Trans>
+            </Link>
+          </TableCell>
+        </TableRow>
+      )}
     </Fragment>
   )
 }
 
 export function Companies({ directory, search }: { directory: Directory; search: string }) {
   const { t } = useLingui()
-  const { companies, alone } = useMemo(() => groupCompanies(directory.people), [directory.people])
-  const count = companies.length
-  const waiting = companies.filter((c) => c.open > 0).length
+  const { companies: all, alone } = useMemo(() => groupCompanies(directory.people), [directory.people])
+  const [text, setText] = useState("")
+  const [show, setShow] = useState<"all" | "open">("all")
+  const count = all.length
+  const waiting = all.filter((c) => c.open > 0).length
+  const needle = text.trim().toLocaleLowerCase()
+  const companies = all.filter(
+    (c) =>
+      (show === "all" || c.open > 0) &&
+      (!needle || c.name.toLocaleLowerCase().includes(needle) || !!c.domain?.includes(needle))
+  )
   if (count === 0)
     return (
       <EmptyPage
@@ -183,6 +205,36 @@ export function Companies({ directory, search }: { directory: Directory; search:
           other="# people without a company"
         />
       </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Input
+          type="search"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={t`Search by company name or domain`}
+          aria-label={t`Search companies`}
+          className="max-w-sm min-w-0 flex-1"
+        />
+        <Choices
+          size="sm"
+          label={t`Companies`}
+          value={show}
+          onChange={setShow}
+          options={[
+            [
+              "all",
+              <Fragment key="all">
+                <Trans>All · {count}</Trans>
+              </Fragment>,
+            ],
+            [
+              "open",
+              <Fragment key="open">
+                <Trans>With an open conversation · {waiting}</Trans>
+              </Fragment>,
+            ],
+          ]}
+        />
+      </div>
       <TableBox>
         <Table aria-label={t`Companies`}>
           <TableHeader>
@@ -196,6 +248,13 @@ export function Companies({ directory, search }: { directory: Directory; search:
             </TableRow>
           </TableHeader>
           <TableBody>
+            {companies.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                  <Trans>No company matches</Trans>
+                </TableCell>
+              </TableRow>
+            )}
             {companies.map((c) => (
               <Row key={c.key} company={c} search={search} />
             ))}

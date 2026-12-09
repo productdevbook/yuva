@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, GitMergeIcon } from "lucide-react"
+import { useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -28,6 +29,14 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
   const name = usePersonName()
   const merge = useMergeContact(keep.id)
   const [confirm, dialog] = useConfirm()
+  const [prefer, setPrefer] = useState<Set<string>>(() => new Set())
+  const pick = (key: string, theirs: boolean) =>
+    setPrefer((old) => {
+      const next = new Set(old)
+      if (theirs) next.add(key)
+      else next.delete(key)
+      return next
+    })
   const pairs = useDuplicates().pairs.filter(
     (p) => ![keep.id, gone.id].includes(p.a.id) && ![keep.id, gone.id].includes(p.b.id)
   )
@@ -48,12 +57,15 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
       description: <Trans>{leftLabel} is deleted. This cannot be undone.</Trans>,
       confirm: <Trans>Merge</Trans>,
       run: () =>
-        merge.mutate(gone.id, {
-          onSuccess: () => {
-            toast(t`Merged`)
-            void navigate(`/contacts/${keep.id}`, { replace: true })
-          },
-        }),
+        merge.mutate(
+          { sourceId: gone.id, prefer: [...prefer] },
+          {
+            onSuccess: () => {
+              toast(t`Merged`)
+              void navigate(`/contacts/${keep.id}`, { replace: true })
+            },
+          }
+        ),
     })
   usePageActions({
     title: t`Merge people`,
@@ -104,7 +116,7 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
       }
       aside={
         <>
-          <MergeResult keep={keep} gone={gone} />
+          <MergeResult keep={keep} gone={gone} prefer={prefer} />
           <Side title={<Trans>Who can merge</Trans>}>
             <p className="text-muted-foreground">
               <Trans>Owners and admins.</Trans>
@@ -135,7 +147,7 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
         </Alert>
       )}
       <ErrorAlert error={merge.error} />
-      <MergeValues keep={keep} gone={gone} onSwap={swap} />
+      <MergeValues keep={keep} gone={gone} onSwap={swap} prefer={prefer} onPick={pick} />
       <MergeMoves keep={keep} gone={gone} />
       {dialog}
     </Page>

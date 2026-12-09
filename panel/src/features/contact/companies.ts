@@ -13,6 +13,7 @@ export type Company = {
   plan?: string
   inboxes: { id: string; name: string }[]
   last?: string
+  field?: string
 }
 
 function companyOf(c: Contact) {
@@ -53,6 +54,8 @@ export function groupCompanies(people: Contact[]) {
     const key = name.toLocaleLowerCase()
     const g = groups.get(key) ?? { key, name, people: [], open: 0, inboxes: [] }
     g.domain ??= domain
+    const own = c.attributes?.company
+    if (typeof own === "string" && own.trim()) g.field ??= own.trim()
     g.people.push(c)
     g.open += c.activity?.open_conversations ?? 0
     g.plan ??= planOf(c)

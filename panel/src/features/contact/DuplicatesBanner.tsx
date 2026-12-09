@@ -2,15 +2,13 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { GitMergeIcon } from "lucide-react"
 
 import { LinkButton } from "@/components/LinkButton"
-import { usePersonName } from "@/features/contact/name"
 import type { Pair } from "@/features/contact/pairs"
 
 export function DuplicatesBanner({ pairs, to }: { pairs: Pair[]; to: string }) {
   const { i18n } = useLingui()
-  const name = usePersonName()
   if (pairs.length === 0) return null
   const names = new Intl.ListFormat(i18n.locale, { type: "conjunction" }).format(
-    [...new Set(pairs.map((p) => name(p.a)))].slice(0, 3)
+    [...new Set(pairs.map((p) => p.a.name || p.a.email || p.b.email || ""))].filter(Boolean).slice(0, 3)
   )
   const count = pairs.length
   return (

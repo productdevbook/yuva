@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeIcon } from "lucide-react"
+import { Fragment } from "react"
 import { Link } from "react-router"
 
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -11,14 +12,19 @@ import { mergeLink, type Pair } from "@/features/contact/pairs"
 import type { Contact } from "@/lib/api"
 import { productOf, useProducts } from "@/lib/products"
 
-export function MergeResult({ keep, gone }: { keep: Contact; gone: Contact }) {
+export function MergeResult({ keep, gone, prefer }: { keep: Contact; gone: Contact; prefer: Set<string> }) {
   const { t, i18n } = useLingui()
   const products = useProducts()
-  const name = usePersonName()({ ...keep, name: keep.name || gone.name })
+  const name = usePersonName()({ ...keep, name: (prefer.has("name") && gone.name) || keep.name || gone.name })
   const emails = [...new Set([...keep.emails, ...gone.emails])]
   const refused = new Set([...keep.undeliverable, ...gone.undeliverable].map((u) => u.email))
   const inboxes = [...keep.inboxes, ...gone.inboxes.filter((i) => !keep.inboxes.some((k) => k.id === i.id))]
-  const attributes = { ...gone.attributes, ...keep.attributes }
+  const attributes: Record<string, unknown> = { ...gone.attributes, ...keep.attributes }
+  for (const key of prefer)
+    if (key.startsWith("attributes.")) {
+      const k = key.slice("attributes.".length)
+      if (gone.attributes?.[k] !== undefined && gone.attributes[k] !== null) attributes[k] = gone.attributes[k]
+    }
   const number = new Intl.NumberFormat(i18n.locale)
   const total = number.format((keep.activity?.conversations ?? 0) + (gone.activity?.conversations ?? 0))
   const open = number.format((keep.activity?.open_conversations ?? 0) + (gone.activity?.open_conversations ?? 0))
@@ -43,9 +49,11 @@ export function MergeResult({ keep, gone }: { keep: Contact; gone: Contact }) {
       .map(([k, v]): [string, string] => [k, attrValue(v)]),
     [
       t`Conversations`,
-      <Trans key="c">
-        {total} · {open} open
-      </Trans>,
+      <Fragment key="c">
+        <Trans>
+          {total} · {open} open
+        </Trans>
+      </Fragment>,
     ],
   ]
   return (
@@ -90,7 +98,8 @@ export function MergeResult({ keep, gone }: { keep: Contact; gone: Contact }) {
 }
 
 export function NextDuplicates({ pairs }: { pairs: Pair[] }) {
-  const name = usePersonName()
+  const { t } = useLingui()
+  const name = (p: Pair["a"]) => p.name || p.email || t`Unnamed contact`
   if (pairs.length === 0) return null
   return (
     <Side
@@ -110,9 +119,7 @@ export function NextDuplicates({ pairs }: { pairs: Pair[] }) {
             >
               <PersonAvatar name={name(p.a)} size="sm" />
               <span className="min-w-0 flex-1 truncate font-medium">{name(p.a)}</span>
-              <span className="truncate text-xs text-muted-foreground">
-                {[...new Set([...p.a.inboxes, ...p.b.inboxes].map((i) => i.name))].join(" · ")}
-              </span>
+              {p.a.email && <span className="truncate text-xs text-muted-foreground">{p.a.email}</span>}
             </Link>
           </li>
         ))}

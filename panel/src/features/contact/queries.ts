@@ -6,6 +6,24 @@ import { applyEvent } from "@/lib/live"
 import { useSession } from "@/lib/session"
 import { useLiveContext } from "@/lib/workspace"
 
+export type Attributes = Record<`attribute.${string}`, string>
+
+export type DirectoryQuery = {
+  q?: string
+  kind?: "known" | "visitor"
+  has_open?: boolean
+  product_inbox_id?: string
+  sort?: "created" | "last_seen"
+}
+
+export function contactQuery(base: DirectoryQuery, attributes: Attributes) {
+  return { ...base, ...attributes } as DirectoryQuery
+}
+
+export function duplicatesKey(ws: string) {
+  return ["ws", ws, "contact-duplicates"] as const
+}
+
 export function useContact(id: string | undefined) {
   const { workspaceId: ws } = useSession()
   return useQuery({
@@ -57,17 +75,18 @@ export function useMergeContact(targetId: string) {
   const qc = useQueryClient()
   const live = useLiveContext()
   return useMutation({
-    mutationFn: (sourceId: string) =>
+    mutationFn: ({ sourceId, prefer }: { sourceId: string; prefer: string[] }) =>
       unwrap(
         api.POST("/v1/contacts/{contactId}/merge", {
           params: { path: { contactId: targetId } },
-          body: { source_id: sourceId },
+          body: { source_id: sourceId, prefer: prefer.length > 0 ? prefer : undefined },
         })
       ),
-    onSuccess: (data, sourceId) => {
+    onSuccess: (data, { sourceId }) => {
       applyEvent(qc, live, { type: "contact.updated", data })
       applyEvent(qc, live, { type: "contact.deleted", data: { id: sourceId, merged_into_id: data.id } })
       void qc.invalidateQueries({ queryKey: keys.contactSearch(live.ws) })
+      void qc.invalidateQueries({ queryKey: duplicatesKey(live.ws) })
     },
   })
 }
@@ -83,21 +102,36 @@ export function useContactDirectory(
   q: string,
   filter: DirectoryFilter,
   productId?: string,
-  sort: "created" | "last_seen" = "last_seen"
+  sort: "created" | "last_seen" = "last_seen",
+  attributes: Attributes = {}
 ) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
-    queryKey: [...keys.contactSearch(ws), "directory", q, filter.kind ?? "", !!filter.open, productId ?? "", sort],
+    queryKey: [
+      ...keys.contactSearch(ws),
+      "directory",
+      q,
+      filter.kind ?? "",
+      !!filter.open,
+      productId ?? "",
+      sort,
+      attributes,
+    ],
     queryFn: ({ pageParam }) =>
       unwrap(
         api.GET("/v1/contacts", {
           params: {
             query: {
-              q: q || undefined,
-              product_inbox_id: productId || undefined,
-              kind: filter.kind,
-              has_open: filter.open ? true : undefined,
-              sort: q ? undefined : sort,
+              ...contactQuery(
+                {
+                  q: q || undefined,
+                  product_inbox_id: productId || undefined,
+                  kind: filter.kind,
+                  has_open: filter.open ? true : undefined,
+                  sort: q ? undefined : sort,
+                },
+                attributes
+              ),
               cursor: pageParam,
               limit: 50,
             },
@@ -216,6 +250,7 @@ function useRefreshAfterContactDelete() {
     void qc.invalidateQueries({ queryKey: keys.contactSearch(ws) })
     void qc.invalidateQueries({ queryKey: keys.conversationLists(ws) })
     void qc.invalidateQueries({ queryKey: keys.counts(ws) })
+    void qc.invalidateQueries({ queryKey: duplicatesKey(ws) })
   }
 }
 

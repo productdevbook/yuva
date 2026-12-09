@@ -13,6 +13,9 @@ import { useDirectory } from "@/features/contact/directory"
 import { DuplicatesBanner } from "@/features/contact/DuplicatesBanner"
 import { KeyHints } from "@/features/contact/KeyHints"
 import { useDuplicates } from "@/features/contact/pairs"
+import { PeopleFoot, PeopleHead } from "@/features/contact/PeopleHead"
+import { useContactViewMutations, useContactViews } from "@/features/contact/peopleQueries"
+import { filtersOf } from "@/features/contact/views"
 import { PeopleBulk } from "@/features/contact/PeopleBulk"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
 import { PeopleNav, usePeopleNames } from "@/features/contact/PeopleNav"
@@ -26,11 +29,15 @@ import { lazy } from "@/lib/lazy"
 import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
+import { toast } from "@/lib/toast"
 
 const AddContactDialog = lazy(() =>
   import("@/features/contact/AddContactDialog").then((m) => ({ default: m.AddContactDialog }))
 )
 const Duplicates = lazy(() => import("@/features/contact/Duplicates").then((m) => ({ default: m.Duplicates })))
+const SaveViewDialog = lazy(() =>
+  import("@/features/contact/SaveViewDialog").then((m) => ({ default: m.SaveViewDialog }))
+)
 const Companies = lazy(() => import("@/features/contact/Companies").then((m) => ({ default: m.Companies })))
 
 export function ContactsPage() {
@@ -41,12 +48,18 @@ export function ContactsPage() {
   const directory = useDirectory()
   const { query, people, tab, set } = directory
   const names = usePeopleNames()
-  const pairs = useDuplicates().pairs
+  const duplicates = useDuplicates()
+  const pairs = duplicates.pairs
+  const views = useContactViews().data ?? []
+  const { remove: removeView } = useContactViewMutations()
   const [adding, setAdding] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const listing = tab !== "duplicates" && tab !== "companies"
   const here = new URLSearchParams(search)
+  const view = views.find((v) => v.id === here.get("view"))
+  const saving = here.get("save") === "1"
+  const unsaved = new URLSearchParams([...here.entries()].filter(([k]) => k !== "save"))
   const at = (change: Record<string, string>) => {
     const next = new URLSearchParams()
     const product = here.get("product")
@@ -55,7 +68,27 @@ export function ContactsPage() {
     const out = next.toString()
     return out ? `/contacts?${out}` : "/contacts"
   }
-  const current = here.get("open") === "1" ? "open" : here.get("blocked") === "1" ? "blocked" : tab
+  const current = view
+    ? `view:${view.id}`
+    : here.get("open") === "1"
+      ? "open"
+      : here.get("blocked") === "1"
+        ? "blocked"
+        : tab
+  const filters = filtersOf(here)
+  const savable = listing && !view && Object.keys(filters).some((k) => k !== "product_inbox_id")
+  const saveTo = savable ? `/contacts?${new URLSearchParams([...here.entries(), ["save", "1"]])}` : undefined
+  const counts = directory.counts
+  const total =
+    current === "open"
+      ? counts?.has_open
+      : tab === "customers"
+        ? counts?.known
+        : tab === "visitors"
+          ? counts?.visitor
+          : tab === "all" && !here.get("blocked") && !here.get("undeliverable")
+            ? counts?.total
+            : undefined
   const open = (id: string) => void navigate(`/contacts/${id}${search}`)
   const { cursorId, moveCursor, openCursor } = useListCursor(people, null, open, listing, scroller, true, true)
   const selection = useSelection(canManage ? people.map((c) => c.id) : [], `${tab}${directory.q}`)
@@ -82,9 +115,19 @@ export function ContactsPage() {
   return (
     <Page
       title={t`People`}
-      heading={names[current as keyof typeof names] ?? names.all}
+      heading={view?.name ?? names[current as keyof typeof names] ?? names.all}
+      count={listing && !view ? total : undefined}
       scroller={scroller}
-      tabs={<PeopleNav current={current} at={at} duplicates={pairs.length} />}
+      tabs={
+        <PeopleNav
+          current={current}
+          at={at}
+          duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
+          counts={counts}
+          views={views}
+          save={saveTo}
+        />
+      }
       actions={
         <>
           {canManage && (
@@ -108,6 +151,22 @@ export function ContactsPage() {
                 },
                 ...(canManage
                   ? [{ id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") }]
+                  : []),
+                ...(saveTo
+                  ? [{ id: "people-save-view", label: t`Save this filter`, run: () => void navigate(saveTo) }]
+                  : []),
+                ...(view
+                  ? [
+                      {
+                        id: "people-delete-view",
+                        label: t`Delete this view`,
+                        run: () =>
+                          removeView.mutate(view, {
+                            onSuccess: () => void navigate("/contacts", { replace: true }),
+                            onError: () => toast(t`Only who made the view, or an owner or admin, can delete it`),
+                          }),
+                      },
+                    ]
                   : []),
               ],
             ]}
@@ -146,6 +205,8 @@ export function ContactsPage() {
       ) : people.length > 0 ? (
         <section>
           <PeopleTable
+            head={<PeopleHead directory={directory} at={at} />}
+            foot={<PeopleFoot directory={directory} total={total} />}
             people={people}
             cursorId={cursorId}
             selection={canManage ? selection : undefined}
@@ -174,7 +235,7 @@ export function ContactsPage() {
           text={<Trans>Everyone who writes to you, or signs in where your chat runs, appears here.</Trans>}
         />
       )}
-      {tab !== "duplicates" && <MoreButton query={query} />}
+      {tab === "companies" && <MoreButton query={query} />}
       {listing && people.length > 0 && (
         <KeyHints
           hints={[
@@ -184,6 +245,18 @@ export function ContactsPage() {
             [keyLabel(SHORTCUTS.newMail), t`add a person`],
           ]}
         />
+      )}
+      {saving && (
+        <Suspense fallback={null}>
+          <SaveViewDialog
+            filters={filters}
+            onClose={() => void navigate(`/contacts?${unsaved}`, { replace: true })}
+            onDone={(v) => {
+              toast(t`View saved`)
+              void navigate(`/contacts?view=${v.id}&${unsaved}`, { replace: true })
+            }}
+          />
+        </Suspense>
       )}
       {adding && (
         <Suspense fallback={null}>

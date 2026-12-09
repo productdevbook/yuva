@@ -38,21 +38,64 @@ function Values({ values, struck, mono }: { values: string[]; struck?: boolean; 
   )
 }
 
-function Row({ row }: { row: ValueRow }) {
+type Choice = { prefer: Set<string>; onPick: (key: string, theirs: boolean) => void }
+
+function Pick({ row, theirs, choice }: { row: ValueRow; theirs: boolean; choice: Choice }) {
+  const { t } = useLingui()
+  const taken = choice.prefer.has(row.pick!) === theirs
+  const values = theirs ? row.gone : row.keep
+  return (
+    <label
+      className={cn(
+        "-mx-2 -my-1 flex min-w-0 cursor-pointer items-start gap-2 rounded-md px-2 py-1 has-focus-visible:ring-2 has-focus-visible:ring-ring",
+        taken && "bg-primary/5"
+      )}
+    >
+      <input
+        type="radio"
+        name={`merge-${row.key}`}
+        checked={taken}
+        onChange={() => choice.onPick(row.pick!, theirs)}
+        className="mt-1 size-4 shrink-0 accent-primary"
+        aria-label={t`Keep ${values[0]} for ${row.label}`}
+      />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <Values values={values} struck={!taken} mono={row.mono} />
+        {taken && (
+          <span className="text-xs text-muted-foreground">
+            {theirs ? <Trans>your choice</Trans> : <Trans>the value that stays</Trans>}
+          </span>
+        )}
+      </span>
+    </label>
+  )
+}
+
+function Row({ row, choice }: { row: ValueRow; choice: Choice }) {
   const added = row.gone.filter((v) => !row.keep.includes(v))
+  const label = <span className="col-span-3 pb-1 text-muted-foreground md:col-span-1 md:pb-0">{row.label}</span>
+  if (row.pick)
+    return (
+      <div className={cn(grid, "items-start border-t px-4 py-3 text-sm")}>
+        {label}
+        <Pick row={row} theirs={false} choice={choice} />
+        <span
+          aria-hidden
+          className="grid size-6 place-items-center rounded-full bg-muted text-muted-foreground [&_svg]:size-3.5"
+        >
+          <CheckIcon />
+        </span>
+        <Pick row={row} theirs choice={choice} />
+      </div>
+    )
   return (
     <div className={cn(grid, "items-start border-t px-4 py-3 text-sm")}>
-      <span className="col-span-3 pb-1 text-muted-foreground md:col-span-1 md:pb-0">{row.label}</span>
+      {label}
       <span className="flex min-w-0 flex-col gap-0.5">
         <Values values={row.keep} mono={row.mono} />
         {row.mark === "take" && (
           <span className="text-xs text-muted-foreground">
             <Trans>filled in from the other</Trans>
-          </span>
-        )}
-        {row.mark === "keep" && (
-          <span className="text-xs text-muted-foreground">
-            <Trans>the value that stays</Trans>
           </span>
         )}
       </span>
@@ -63,7 +106,7 @@ function Row({ row }: { row: ValueRow }) {
         {MARKS[row.mark]}
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">
-        <Values values={row.mark === "add" ? added : row.gone} struck={row.mark === "keep"} mono={row.mono} />
+        <Values values={row.mark === "add" ? added : row.gone} mono={row.mono} />
         {row.mark === "add" && (
           <span className="text-xs text-muted-foreground">
             <Trans>added</Trans>
@@ -102,20 +145,33 @@ function Head({ contact, keep }: { contact: Contact; keep: boolean }) {
   )
 }
 
-function Group({ title, rows }: { title?: React.ReactNode; rows: ValueRow[] }) {
+function Group({ title, rows, choice }: { title?: React.ReactNode; rows: ValueRow[]; choice: Choice }) {
   if (rows.length === 0) return null
   return (
     <>
       {title && <h3 className="border-t bg-band px-4 py-2 text-xs font-medium text-muted-foreground">{title}</h3>}
       {rows.map((r) => (
-        <Row key={r.key} row={r} />
+        <Row key={r.key} row={r} choice={choice} />
       ))}
     </>
   )
 }
 
-export function MergeValues({ keep, gone, onSwap }: { keep: Contact; gone: Contact; onSwap: () => void }) {
+export function MergeValues({
+  keep,
+  gone,
+  onSwap,
+  prefer,
+  onPick,
+}: {
+  keep: Contact
+  gone: Contact
+  onSwap: () => void
+  prefer: Set<string>
+  onPick: (key: string, theirs: boolean) => void
+}) {
   const { t } = useLingui()
+  const choice = { prefer, onPick }
   const { common, conflicts, single, struck } = useMergeRows(keep, gone)
   return (
     <section className="overflow-hidden rounded-lg border">
@@ -126,7 +182,7 @@ export function MergeValues({ keep, gone, onSwap }: { keep: Contact; gone: Conta
         <p className="text-sm text-muted-foreground">
           <Trans>
             The value of the entry that stays is kept; empty fields are filled from the other one. Addresses and ids are
-            brought together, so nothing is lost.
+            brought together, so nothing is lost. Where a field differs, you can pick the other value.
           </Trans>
         </p>
       </div>
@@ -138,12 +194,12 @@ export function MergeValues({ keep, gone, onSwap }: { keep: Contact; gone: Conta
         </IconButton>
         <Head contact={gone} keep={false} />
       </div>
-      <Group rows={common} />
-      <Group title={<Trans>Fields that differ</Trans>} rows={conflicts} />
-      <Group title={<Trans>Only in one of them</Trans>} rows={single} />
+      <Group rows={common} choice={choice} />
+      <Group title={<Trans>Fields that differ</Trans>} rows={conflicts} choice={choice} />
+      <Group title={<Trans>Only in one of them</Trans>} rows={single} choice={choice} />
       {struck > 0 && (
         <p className="border-t bg-band px-4 py-2.5 text-xs text-muted-foreground">
-          <Trans>Struck-out values are not taken over, because there is already a value.</Trans>
+          <Trans>Struck-out values are not taken over.</Trans>
         </p>
       )}
     </section>

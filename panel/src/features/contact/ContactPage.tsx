@@ -1,5 +1,12 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronLeftIcon, EyeIcon, MessageSquareIcon, MessageSquarePlusIcon, UserIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import {
+  ActivityIcon,
+  ChevronLeftIcon,
+  EyeIcon,
+  MessageSquareIcon,
+  MessageSquarePlusIcon,
+  UserIcon,
+} from "lucide-react"
 import { Suspense, useState } from "react"
 import { useLocation, useNavigate, useParams } from "react-router"
 
@@ -12,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { UnderlineNav } from "@/components/UnderlineNav"
 import { usePersonName } from "@/features/contact/name"
+import { PersonActivity } from "@/features/contact/PersonActivity"
 import { PersonConversations } from "@/features/contact/PersonConversations"
 import { PersonDevice } from "@/features/contact/PersonDevice"
 import { PersonDuplicate } from "@/features/contact/PersonDuplicate"
@@ -84,9 +92,29 @@ function usePersonActions(contact: Contact, name: string, open: (what: "edit" | 
   return { actions, unblock: () => setBlocked(false) }
 }
 
-type Tab = "overview" | "conversations" | "visits"
+type Tab = "overview" | "conversations" | "activity" | "visits"
 
-function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) {
+function Chips({ contact }: { contact: Contact }) {
+  const open = contact.activity?.open_conversations ?? 0
+  const verified = contact.external_ids.some((x) => x.verified)
+  return (
+    <>
+      {verified && (
+        <span className="flex items-center gap-1.5 rounded-full border px-2 text-xs leading-5">
+          <span aria-hidden className="size-1.5 rounded-full bg-good" />
+          <Trans>Identity verified</Trans>
+        </span>
+      )}
+      {open > 0 && (
+        <span className="rounded-full border px-2 text-xs leading-5 max-sm:hidden">
+          <Plural value={open} one="# open conversation" other="# open conversations" />
+        </span>
+      )}
+    </>
+  )
+}
+
+function Person({ contact, search }: { contact: Contact; search: string }) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { params, set } = useAddress()
@@ -96,7 +124,7 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
   const { actions, unblock } = usePersonActions(contact, name, setDialog)
   const visits = (useContactVisits(contact.id).data?.pages[0]?.items.length ?? 0) > 0
   const raw = params.get("tab")
-  const tab: Tab = raw === "conversations" || (raw === "visits" && visits) ? raw : "overview"
+  const tab: Tab = raw === "conversations" || raw === "activity" || (raw === "visits" && visits) ? raw : "overview"
   const to = (next: Tab) => {
     const q = new URLSearchParams(params)
     if (next === "overview") q.delete("tab")
@@ -112,12 +140,17 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
       ...actions,
       { id: "person-tab-overview", label: t`Show the overview`, run: () => set({ tab: "" }) },
       { id: "person-tab-conversations", label: t`Show all conversations`, run: () => set({ tab: "conversations" }) },
+      { id: "person-tab-activity", label: t`Show activity`, run: () => set({ tab: "activity" }) },
       ...(visits ? [{ id: "person-tab-visits", label: t`Show visits`, run: () => set({ tab: "visits" }) }] : []),
     ],
   })
   return (
     <Page
-      back={back}
+      crumbs={{
+        trail: [{ label: <Trans>People</Trans>, to: `/contacts${search}` }],
+        name,
+        badges: <Chips contact={contact} />,
+      }}
       title={
         <span className="flex items-center gap-3">
           <PersonAvatar name={name} size="lg" />
@@ -138,6 +171,7 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
               icon: MessageSquareIcon,
               count: contact.activity?.conversations,
             },
+            { key: "activity", to: to("activity"), label: t`Activity`, icon: ActivityIcon },
             ...(visits ? [{ key: "visits", to: to("visits"), label: t`Visits`, icon: EyeIcon }] : []),
           ]}
         />
@@ -180,6 +214,8 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
       {tab === "overview" && <PersonDuplicate contact={contact} />}
       {tab === "visits" ? (
         <PersonVisits contactId={contact.id} />
+      ) : tab === "activity" ? (
+        <PersonActivity contact={contact} />
       ) : (
         <PersonConversations
           key={tab}
@@ -208,7 +244,7 @@ export function ContactPage() {
       <Trans>People</Trans>
     </LinkButton>
   )
-  if (contact.data) return <Person key={contactId} contact={contact.data} back={back} />
+  if (contact.data) return <Person key={contactId} contact={contact.data} search={search} />
   return (
     <Page back={back} title={contact.error ? t`People` : <Skeleton className="h-10 w-56" />}>
       <ErrorAlert error={contact.error} onRetry={() => void contact.refetch()} />
