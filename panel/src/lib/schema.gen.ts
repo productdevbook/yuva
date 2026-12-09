@@ -3119,7 +3119,7 @@ export interface paths {
         /**
          * Change a contact import's column mapping
          * @description As for a list import: only while `ready` (`409 not_ready`), and the file is validated
-         *     again.
+         *     again unless only `constants` change.
          *
          *     Owners, admins and API keys. Scope: `contacts:write`.
          */
@@ -6471,7 +6471,8 @@ export interface paths {
          *     confirmation and welcome mails; it must be an e-mail channel of the same inbox with an SMTP
          *     account (`409 email_channel_required`). A list without one still takes subscribers from the
          *     API, but its forms send nothing and its subscriptions stay `pending`. Names are unique per
-         *     inbox (`409 name_taken`).
+         *     inbox (`409 name_taken`). `hosted_page: true` needs a public list with such a channel
+         *     (`409 hosted_page_unavailable`, the detail says what is missing).
          *
          *     Owners, admins and API keys. Scope: `lists:write`.
          */
@@ -6513,7 +6514,10 @@ export interface paths {
          * @description Changes the given fields. `channel_id: null` leaves the list without a sending channel;
          *     `archived: true` hides it from forms, the preference page and the default list. A status
          *     list takes only `name` and `description`; its channel is set on its status page (`409
-         *     list_kind` for anything else).
+         *     list_kind` for anything else). `hosted_page: true` needs the list, as changed, to be
+         *     public, not archived and to have an e-mail channel with an SMTP account (`409
+         *     hosted_page_unavailable`, the detail says what is missing); a later change that breaks one
+         *     of these keeps `hosted_page.enabled` but the page answers 404 until it is fixed.
          *
          *     Owners, admins and API keys. Scope: `lists:write`.
          */
@@ -6532,6 +6536,8 @@ export interface paths {
          * @description Per UTC day of the last `days` days (30 by default), oldest first and without gaps: new
          *     subscriptions, confirmations and unsubscriptions. `confirmation_rate` is the share of the
          *     period's subscriptions that needed a confirmation and got one; absent when none needed one.
+         *     `leavers` says how the list's unsubscribed subscriptions left, and which broadcast most of
+         *     the period's leavers left from.
          *
          *     Scope: `lists:read`.
          */
@@ -6805,7 +6811,10 @@ export interface paths {
         /**
          * Change an import's column mapping
          * @description Only while `ready` (`409 not_ready`): sets what each column holds and validates the file
-         *     again (the import goes back to `validating`). Exactly one column must be `email`.
+         *     again (the import goes back to `validating`). Exactly one column must be `email`. When the
+         *     request sends `constants` with unchanged columns, the import stays `ready` and is not
+         *     validated again. A constant that a contact custom field of the same key refuses answers
+         *     `400 validation_failed`.
          *
          *     Owners, admins and API keys. Scope: `lists:write`.
          */
@@ -7296,7 +7305,9 @@ export interface paths {
         /**
          * List broadcasts
          * @description Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-         *     one-off broadcasts or triggered e-mails.
+         *     one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+         *     (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+         *     drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
          *
          *     Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
          *     `broadcasts:read`.
@@ -7361,6 +7372,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/broadcasts/triggered-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Triggered e-mails over 30 or 90 days
+         * @description Every triggered e-mail the caller can see (or one with `broadcast_id`, or those of one
+         *     inbox with `inbox_id`) summed over the last `days` UTC days up to today, next to the
+         *     `days` before them. Each mail counts under the UTC day it was sent (a bounce refused at
+         *     sending under the day it was refused), with everything that happened to it since: a
+         *     cohort, so today's and last week's columns fill in as clicks, replies and complaints
+         *     arrive. Summed over one e-mail and the same days, the figures equal its own report's
+         *     counts of the mails sent on those days. The click rate is over `click_base`, the mails of
+         *     the e-mails with click tracking (`click_tracking_emails` of them sent in the window).
+         *     The bounce rate is over the mails tried: those sent and those refused at sending as a
+         *     bounce, as the automatic pause counts them. `markers` are the starts, pauses, resumes and
+         *     cancels in the window from the broadcasts' activity (none before it was kept): the newest
+         *     500, oldest first, with `markers_truncated` when older ones were left out.
+         *
+         *     `broadcast_id` of a one-off broadcast is `400 validation_failed`; of an inbox the caller
+         *     cannot see, `404`. Owners, admins, agents of the inboxes and API keys. Scope:
+         *     `broadcasts:read`.
+         */
+        get: operations["getTriggeredReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/broadcasts/{broadcastId}": {
         parameters: {
             query?: never;
@@ -7396,7 +7442,12 @@ export interface paths {
          *     `409 invalid_state` once it finished); a change applies to the next mail, and
          *     `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
          *     change under which the mail still to go out would take more than 365 days. Changing
-         *     `timezone` never moves `scheduled_at`.
+         *     `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+         *     is on, a scheduled one-off broadcast that has not started keeps what was approved:
+         *     `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+         *
+         *     A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+         *     reviewer approves the new `revision`.
          *
          *     A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
          *     (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -7408,6 +7459,9 @@ export interface paths {
          *
          *     `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
          *     shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+         *
+         *     `goal_id` changes in every state, alone or with the fields the state allows: it only
+         *     measures. A goal the caller cannot read is `404 goal_not_found`.
          *
          *     Owners, admins and API keys. Scope: `broadcasts:write`.
          */
@@ -7462,7 +7516,9 @@ export interface paths {
          *     (warning: versions of the design without their own subject, with block texts missing or
          *     with an English footer, and subjects for languages the design does not have). With
          *     versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-         *     worst decides and `detail` names it.
+         *     worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+         *     `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+         *     which schedules the broadcast.
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -7611,11 +7667,105 @@ export interface paths {
          *     `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
          *     (the server's operator has not approved the workspace yet),
          *     `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-         *     while the workspace's `broadcasts.by_keys` is off).
+         *     while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+         *     broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+         *     alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+         *     sign-off ends the sign-off.
          *
          *     Owners, admins and API keys. Scope: `broadcasts:send`.
          */
         post: operations["scheduleBroadcast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcasts/{broadcastId}/signoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A draft's sign-off
+         * @description Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+         *     `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+         *     broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+         *     one asked about. `changes_since` compares the draft with the last change request, else with
+         *     the request. `eligible` lists the owners and admins who may answer, without the requester;
+         *     `can_answer` is the caller's own right to answer now.
+         *
+         *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+         */
+        get: operations["getBroadcastSignoff"];
+        put?: never;
+        /**
+         * Ask for a sign-off
+         * @description Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+         *     sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+         *     or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+         *     absent: when approved). The review must have no blocking item but `signoff`
+         *     (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+         *     revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+         *     `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+         *     Emits `broadcast.updated`.
+         *
+         *     Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+         *     else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+         *     requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        post: operations["requestBroadcastSignoff"];
+        /**
+         * Withdraw a sign-off request
+         * @description Ends an open sign-off and removes the reviewers' unread feed items about it
+         *     (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+         *
+         *     The requester (the member or API key that asked), or any owner or admin. Scope:
+         *     `broadcasts:write`.
+         */
+        delete: operations["withdrawBroadcastSignoff"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcasts/{broadcastId}/signoff/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer a sign-off
+         * @description A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+         *     `revision` must be the draft's current one, which `GET .../signoff` shows
+         *     (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+         *     what the reviewer saw.
+         *
+         *     `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+         *     who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+         *     and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+         *     `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+         *     `send_at` or `send_at_local` when given, else the time the author asked for, else now
+         *     (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+         *     future). The author
+         *     gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+         *     for everyone and emits `broadcast.updated`.
+         *
+         *     A member session of an owner or admin who did not ask: `403 member_session_required` for
+         *     API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+         *     `409 signoff_own_request` for the requester (for a request made through an API key, the member
+         *     who created the key). Also `409 review_failed`,
+         *     `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+         */
+        post: operations["answerBroadcastSignoff"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7770,6 +7920,10 @@ export interface paths {
          *     recipients who got it, without `locales`. Per-version figures come from the deliveries,
          *     kept 400 days. A `locale` that is not a version of the broadcast is
          *     `400 validation_failed`.
+         *
+         *     `lists` breaks the counts down per list the recipients were taken from; each recipient
+         *     counts once, so the lists add up to the totals. With a `goal_id`, `goal` counts the
+         *     campaign's visits that reached the Analytics goal (visits, not people).
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -14874,6 +15028,12 @@ export interface components {
             bots_may_send?: boolean;
             /** @description Whether API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Owners and admins, with a member session. */
             broadcasts_by_keys?: boolean;
+            /**
+             * @description Whether one-off broadcasts need a sign-off, with a member session. Owners and admins turn it
+             *     on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); only an
+             *     owner turns it off (`403 forbidden` for an admin). Every change is in the audit log.
+             */
+            broadcasts_require_signoff?: boolean;
             /** @description Owners and admins, with a member session. It cannot be cleared once set. */
             focus?: components["schemas"]["WorkspaceFocus"];
         };
@@ -15014,6 +15174,10 @@ export interface components {
          *     - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
          *       `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
          *       by the actor). One-off broadcasts are not recorded.
+         *     - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+         *       `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+         *       `reviewer_id` when one was named, `recipients` when approved.
+         *     - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
          *
          *     Details never make an action fail: when they would be too long, lists are replaced by
          *     `<name>_count` and `truncated` is `true`.
@@ -15023,7 +15187,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed";
         /**
          * @description `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -17896,8 +18060,13 @@ export interface components {
              */
             unseen: number;
         };
-        /** @enum {string} */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post";
+        /**
+         * @description `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+         *     `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+         *     request. The three carry `broadcast`.
+         * @enum {string}
+         */
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved";
         /**
          * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
          * @enum {string}
@@ -17916,9 +18085,17 @@ export interface components {
              * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
              */
             message_id?: string;
-            /** @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise. */
+            /**
+             * @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+             *     contact, for `broadcast_approval_requested` the member or API key that asked, for
+             *     `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
+             */
             actor?: string;
-            /** @description For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer. */
+            /**
+             * @description For `mentioned` and `forward_answer`, the message's plain text on one line; for
+             *     `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
+             *     and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
+             */
             text?: string;
             sla?: components["schemas"]["FeedSla"];
             /** Format: date-time */
@@ -23606,6 +23783,14 @@ export interface components {
              * @description The What's new entry it was made from with `broadcastChangelogEntry`; absent otherwise or once the entry is deleted.
              */
             changelog_entry_id?: string;
+            signoff?: components["schemas"]["BroadcastSignoffSummary"];
+            /**
+             * Format: uuid
+             * @description The Analytics goal its report measures; absent without one or once the goal is deleted.
+             *     Everyone who can read the broadcast sees it; the report's `goal` block appears only for a
+             *     caller who can read the goal (`analytics:read` and its property).
+             */
+            goal_id?: string;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -23646,6 +23831,12 @@ export interface components {
             /** @description The inbox's time zone when absent. */
             timezone?: components["schemas"]["TimeZone"];
             send_window?: components["schemas"]["BroadcastSendWindow"];
+            /**
+             * Format: uuid
+             * @description An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
+             *     caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+             */
+            goal_id?: string;
         };
         BroadcastUpdate: {
             trigger?: components["schemas"]["BroadcastTriggerInput"];
@@ -23675,6 +23866,13 @@ export interface components {
             timezone?: components["schemas"]["TimeZone"];
             /** @description `null` removes the window. */
             send_window?: components["schemas"]["BroadcastSendWindow"] | null;
+            /**
+             * Format: uuid
+             * @description The Analytics goal the report measures, in any state (it changes no mail); `null` removes
+             *     it. A goal of a property the caller sees, with the scope `analytics:read`; otherwise
+             *     `404 goal_not_found`.
+             */
+            goal_id?: string | null;
         };
         BroadcastTranslation: {
             /** @description May hold merge fields. */
@@ -23724,6 +23922,11 @@ export interface components {
         BroadcastPage: {
             items: components["schemas"]["Broadcast"][];
             next_cursor?: string;
+            /**
+             * Format: int64
+             * @description Drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
+             */
+            signoff_requested: number;
         };
         /**
          * @description Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
@@ -23788,7 +23991,9 @@ export interface components {
             fallback: number;
         };
         /**
-         * @description Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+         * @description `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+         *     listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+         *     Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
          *     a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
          *     `warning` naming what service mail may be about, never advertising), and
          *     `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -23802,7 +24007,7 @@ export interface components {
          *     then.
          * @enum {string}
          */
-        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis";
+        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis" | "signoff";
         /** @enum {string} */
         BroadcastReviewStatus: "ok" | "warning" | "blocking";
         BroadcastReviewItem: {
@@ -23846,6 +24051,8 @@ export interface components {
              * @description `audience_changed` only: the audience count now.
              */
             recipients?: number;
+            /** @description `changed_since_review` only: the draft's revision now. */
+            revision?: string;
         };
         BroadcastTest: {
             member_ids?: string[];
@@ -24040,6 +24247,17 @@ export interface components {
              * @description Recipients who opened it.
              */
             clicks: number;
+            /**
+             * @description The design block the link sits in, found by rendering the broadcast's frozen design
+             *     (the base version, or the version of `locale`) the way sending finds its links; render
+             *     that design with `annotate_blocks` to place the counts. Absent for a link in the
+             *     required footer and for a URL that is not in that version. A row summed over language
+             *     versions has it only when every version draws that URL in the same single block, and
+             *     `label` only when that text is also the same everywhere.
+             */
+            block_id?: string;
+            /** @description The link's text, a button's label or an image's alt text, at most 80 characters. */
+            label?: string;
         };
         BroadcastReportReply: {
             /** Format: uuid */
@@ -24081,7 +24299,9 @@ export interface components {
         /**
          * @description By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
          *     audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-         *     pause, `detail`.
+         *     pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+         *     a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+         *     `recipients`.
          */
         BroadcastActivityDetail: {
             member_ids?: string[];
@@ -24100,11 +24320,114 @@ export interface components {
             id: string;
             kind: components["schemas"]["BroadcastActivityKind"];
             actor: components["schemas"]["BroadcastActivityActor"];
-            /** @description A comment's text, plain. */
+            /** @description A comment's text, the author's note to a sign-off request or the reviewer's comment on the answer, plain. */
             body?: string;
             detail?: components["schemas"]["BroadcastActivityDetail"];
             /** Format: date-time */
             created_at: string;
+        };
+        /**
+         * @description `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+         * @enum {string}
+         */
+        BroadcastSignoffState: "none" | "requested" | "changes_requested";
+        BroadcastSignoffMember: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /**
+         * @description What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+         * @enum {string}
+         */
+        BroadcastSignoffField: "subject" | "preheader" | "translations" | "design" | "send_at" | "audience" | "channel" | "pace" | "send_window" | "click_tracking" | "utm";
+        BroadcastSignoffChange: {
+            field: components["schemas"]["BroadcastSignoffField"];
+            /** @description Shown in words, such as the design as `News · version 4` and the audience as list names; empty for none. */
+            before: string;
+            after: string;
+        };
+        BroadcastSignoffChanges: {
+            /**
+             * Format: date-time
+             * @description When the draft was as `before` shows: the last change request, else the request.
+             */
+            at: string;
+            by: components["schemas"]["BroadcastActivityActor"];
+            items: components["schemas"]["BroadcastSignoffChange"][];
+        };
+        /** @description An open sign-off of a draft; absent without one. */
+        BroadcastSignoffSummary: {
+            state: components["schemas"]["BroadcastSignoffState"];
+            requested_by?: components["schemas"]["BroadcastActivityActor"];
+            /** Format: date-time */
+            requested_at: string;
+            /**
+             * Format: uuid
+             * @description The reviewer the author named; absent when every owner and admin was asked.
+             */
+            reviewer_id?: string;
+            /** @description The draft changed since the sign-off was asked for. */
+            stale: boolean;
+        };
+        BroadcastSignoff: {
+            state: components["schemas"]["BroadcastSignoffState"];
+            /** @description The workspace's `broadcasts.require_signoff` applies to this broadcast. */
+            required: boolean;
+            requested_by?: components["schemas"]["BroadcastActivityActor"];
+            /** Format: date-time */
+            requested_at?: string;
+            reviewer?: components["schemas"]["BroadcastSignoffMember"];
+            /** @description The author's note to the reviewer. */
+            note?: string;
+            /**
+             * Format: date-time
+             * @description The time the author wants it to go out; absent for when it is approved.
+             */
+            send_at?: string;
+            /** @description `changes_requested`: what the reviewer asked to change. */
+            comment?: string;
+            /**
+             * @description The draft's current revision: a hash of the subject, preheader, translations, channel,
+             *     design and its version, audience, pace, time zone, send window, click tracking, UTM
+             *     settings and the time asked for. Not the name.
+             */
+            revision: string;
+            /** @description The draft changed since the sign-off was asked for; `false` for `none`. */
+            stale: boolean;
+            changes_since?: components["schemas"]["BroadcastSignoffChanges"];
+            /** @description The owners and admins who may answer, without the requester (for a request made through an API key, the member who created the key). */
+            eligible: components["schemas"]["BroadcastSignoffMember"][];
+            /** @description The caller may answer now (a member session of an eligible owner or admin, with a request waiting). */
+            can_answer: boolean;
+        };
+        /** @description At most one of `send_at` and `send_at_local`. */
+        BroadcastSignoffRequest: {
+            note?: string;
+            /** Format: uuid */
+            reviewer_id?: string;
+            /** Format: date-time */
+            send_at?: string;
+            /** @description A wall-clock time in the broadcast's `timezone`. */
+            send_at_local?: string;
+        };
+        /** @enum {string} */
+        BroadcastSignoffDecision: "approve" | "request_changes";
+        /** @description At most one of `send_at` and `send_at_local`, for `approve` only. */
+        BroadcastSignoffAnswer: {
+            decision: components["schemas"]["BroadcastSignoffDecision"];
+            /** @description The `revision` the reviewer saw. */
+            revision: string;
+            /** @description Required for `request_changes`; with `approve`, an optional word to the author. */
+            comment?: string;
+            /**
+             * Format: int64
+             * @description Required for `approve`; the audience count the reviewer saw.
+             */
+            confirm_recipients?: number;
+            /** Format: date-time */
+            send_at?: string;
+            send_at_local?: string;
         };
         BroadcastActivityPage: {
             items: components["schemas"]["BroadcastActivity"][];
@@ -24140,6 +24463,138 @@ export interface components {
              *     properties with any. Absent with `locale`.
              */
             campaign_visits?: components["schemas"]["BroadcastCampaignVisits"][];
+            /**
+             * @description Whole report of a broadcast with lists: counts and rates per list, largest first, from the
+             *     deliveries (kept 400 days). Each recipient counts once, under the list it was taken from:
+             *     the first list of the broadcast's audience it was subscribed to. A recipient on several
+             *     of the lists is therefore not counted under the others, and the rows add up to the
+             *     report's `recipients`, `sent`, `bounced`, `complained`, `unsubscribed`, `replied`,
+             *     `clicked` and skips. One row without `list` holds the recipients whose list was deleted
+             *     since or who were not taken from a list. Absent with `locale`, and when the broadcast has
+             *     no lists and none of its mails came from a list.
+             */
+            lists?: components["schemas"]["BroadcastListReport"][];
+            goal?: components["schemas"]["BroadcastGoalReport"];
+        };
+        BroadcastListReport: {
+            /** @description Absent for recipients whose list was deleted. */
+            list?: components["schemas"]["MailingListRef"];
+            counts: components["schemas"]["BroadcastCounts"];
+            rates: components["schemas"]["BroadcastRates"];
+        };
+        /**
+         * @description With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+         *     once sending started; absent with `locale`. Counted from Analytics visits whose
+         *     `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+         *     zone) or the first day raw visits are still kept, whichever is later, to today. These are
+         *     visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+         *     is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+         *     goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+         */
+        BroadcastGoalReport: {
+            /** Format: uuid */
+            goal_id: string;
+            name: string;
+            /** Format: uuid */
+            property_id: string;
+            property_name: string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /**
+             * Format: int64
+             * @description The campaign's daily visitors.
+             */
+            visitors: number;
+            /** Format: int64 */
+            visits: number;
+            /**
+             * Format: int64
+             * @description Daily visitors of the campaign who completed the goal.
+             */
+            reached: number;
+            /**
+             * Format: double
+             * @description `reached` over `visitors`, 0 to 1.
+             */
+            conversion_rate: number;
+        };
+        TriggeredReport: {
+            /** @enum {integer} */
+            days: 30 | 90;
+            /**
+             * Format: date
+             * @description The window's first UTC day.
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description The window's last UTC day, today.
+             */
+            to: string;
+            current: components["schemas"]["TriggeredWindow"];
+            /** @description The `days` UTC days before `from`. */
+            previous: components["schemas"]["TriggeredWindow"];
+            /** @description One point per UTC day of the window, oldest first, days without mail included. */
+            series: components["schemas"]["TriggeredReportPoint"][];
+            /**
+             * Format: int64
+             * @description How many triggered e-mails with click tracking sent mail in the window.
+             */
+            click_tracking_emails: number;
+            markers: components["schemas"]["TriggeredReportMarker"][];
+            /** @description More than 500 markers fell in the window; only the newest 500 are listed. */
+            markers_truncated: boolean;
+        };
+        TriggeredWindow: {
+            /** Format: int64 */
+            sent: number;
+            /** Format: int64 */
+            bounced: number;
+            /** Format: int64 */
+            complained: number;
+            /** Format: int64 */
+            unsubscribed: number;
+            /** Format: int64 */
+            replied: number;
+            /** Format: int64 */
+            clicked: number;
+            /**
+             * Format: int64
+             * @description Mails sent by e-mails that count clicks; the click rate's base.
+             */
+            click_base: number;
+            /**
+             * @description Shares of `sent`; `bounced` of the mails tried (`sent` and those refused at sending), and
+             *     `clicked` of `click_base`.
+             */
+            rates: components["schemas"]["BroadcastRates"];
+        };
+        TriggeredReportPoint: {
+            /** Format: date */
+            day: string;
+            /** Format: int64 */
+            sent: number;
+            /** Format: int64 */
+            bounced: number;
+            /** Format: int64 */
+            complained: number;
+            /** Format: int64 */
+            unsubscribed: number;
+            /** Format: int64 */
+            replied: number;
+            /** Format: int64 */
+            clicked: number;
+        };
+        TriggeredReportMarker: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            kind: "scheduled" | "paused" | "resumed" | "cancelled";
+            /** @description `paused` only. */
+            reason?: components["schemas"]["BroadcastPauseReason"];
+            broadcast: components["schemas"]["BroadcastRef"];
         };
         BroadcastLocaleReport: {
             locale: components["schemas"]["LanguageTag"];
@@ -24260,6 +24715,12 @@ export interface components {
             sent_today: number;
             /** @description API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Off by default. */
             by_keys: boolean;
+            /**
+             * @description One-off broadcasts go out only after a sign-off: an owner or admin who did not ask
+             *     approves, which schedules them; nobody, member or key, schedules one directly. Off by
+             *     default.
+             */
+            require_signoff: boolean;
         };
         /** @description Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it. */
         WorkspaceBroadcastRateLimits: {
@@ -24365,6 +24826,7 @@ export interface components {
             welcome: boolean;
             /** @description `channel_id` names an e-mail channel with an SMTP account, so the list's mails can go out. */
             sender_ready: boolean;
+            hosted_page: components["schemas"]["MailingListHostedPage"];
             /** Format: date-time */
             archived_at?: string;
             counts: components["schemas"]["MailingListCounts"];
@@ -24372,6 +24834,20 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        /**
+         * @description A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+         *     opaque token: the list's name and description, an address, an optional name and an unticked
+         *     consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+         *     German, else English), which is stored as the consent text. Everyone who signs up there
+         *     confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+         *     page answers every address alike and has the form's limits. It answers 404 while the list is
+         *     archived, not public or cannot send. `url` is present only while `enabled`.
+         */
+        MailingListHostedPage: {
+            enabled: boolean;
+            /** Format: uri */
+            url?: string;
         };
         MailingListRef: {
             /** Format: uuid */
@@ -24396,6 +24872,11 @@ export interface components {
             welcome: boolean;
             /** Format: uuid */
             channel_id?: string;
+            /**
+             * @description Turns the hosted sign-up page on (`MailingListHostedPage`).
+             * @default false
+             */
+            hosted_page: boolean;
         };
         MailingListUpdate: {
             name?: string;
@@ -24410,6 +24891,8 @@ export interface components {
              */
             channel_id?: string | null;
             archived?: boolean;
+            /** @description Turns the hosted sign-up page on or off; its address stays the same. */
+            hosted_page?: boolean;
         };
         MailingListPage: {
             items: components["schemas"]["MailingList"][];
@@ -24433,6 +24916,41 @@ export interface components {
             days: components["schemas"]["MailingListGrowthDay"][];
             /** Format: double */
             confirmation_rate?: number;
+            leavers: components["schemas"]["MailingListLeavers"];
+        };
+        /**
+         * @description The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+         *     `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+         */
+        MailingListLeavers: {
+            /** Format: int64 */
+            total: number;
+            by_reason: components["schemas"]["MailingListLeaverReason"][];
+            recent: components["schemas"]["MailingListRecentLeavers"];
+        };
+        MailingListLeaverReason: {
+            reason: components["schemas"]["UnsubscribeReason"];
+            /** Format: int64 */
+            count: number;
+        };
+        /**
+         * @description Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+         *     mail most of them left; absent when none left through a broadcast.
+         */
+        MailingListRecentLeavers: {
+            /** Format: int32 */
+            days: number;
+            /** Format: int64 */
+            count: number;
+            top_broadcast?: components["schemas"]["MailingListLeaverBroadcast"];
+        };
+        MailingListLeaverBroadcast: {
+            broadcast: components["schemas"]["BroadcastRef"];
+            /**
+             * Format: int64
+             * @description The recent leavers who left from it.
+             */
+            count: number;
         };
         /**
          * @description `pending`: waiting for the person to confirm by mail (deleted after 30 days).
@@ -24742,6 +25260,22 @@ export interface components {
         ListImportMappingUpdate: {
             /** @description Columns left out are skipped. Exactly one must be `email`. */
             columns: components["schemas"]["ListImportColumnMapping"][];
+            /**
+             * @description The same attribute for every row. An attribute named twice, or also by an `attribute`
+             *     column, or a value the contact custom field of that key refuses, answers `400
+             *     validation_failed`. Absent keeps the import's constants; `[]` removes them.
+             */
+            constants?: components["schemas"]["ListImportConstant"][];
+        };
+        /**
+         * @description Fills the contact attribute `attribute` with `value`, exactly like an `attribute` column:
+         *     only on contacts that do not have the key yet, never overwriting it. It is not consent and
+         *     changes no counts.
+         */
+        ListImportConstant: {
+            attribute: string;
+            /** @description Trimmed; no control characters. */
+            value: string;
         };
         /**
          * @description `valid` is found by the validation: rows that would be added. The rest are refused rows
@@ -24819,6 +25353,13 @@ export interface components {
             counts: components["schemas"]["ListImportCounts"];
             /** @description The file's columns with what each holds; empty until validated. */
             columns: components["schemas"]["ListImportColumn"][];
+            /** @description Attributes given to every row. */
+            constants: components["schemas"]["ListImportConstant"][];
+            /**
+             * Format: int64
+             * @description The uploaded file's size; absent for imports from before it was recorded.
+             */
+            size_bytes?: number;
             /** @description The first 20 data rows, cells cut at 200 characters; absent once the import ends. */
             preview?: string[][];
             /** @description Why the import failed. */
@@ -24851,6 +25392,35 @@ export interface components {
             items: components["schemas"]["ListImport"][];
             /** @description Absent on the last page. */
             next_cursor?: string;
+            limits: components["schemas"]["ListImportLimits"];
+        };
+        /** @description The server's limits on imports. */
+        ListImportLimits: {
+            /**
+             * Format: int64
+             * @description The largest file.
+             */
+            max_bytes: number;
+            /**
+             * Format: int32
+             * @description The most data rows in a file (`YUVA_IMPORT_MAX_ROWS`).
+             */
+            max_rows: number;
+            /**
+             * Format: int32
+             * @description Imports of a workspace that validate or import at the same time.
+             */
+            running_per_workspace: number;
+            /**
+             * Format: int32
+             * @description Days the refused rows are kept after an import ends.
+             */
+            error_rows_kept_days: number;
+            /**
+             * Format: int32
+             * @description Days after which an import left validating or ready is cancelled.
+             */
+            unstarted_cancel_days: number;
         };
         ListImportUpload: {
             /** Format: binary */
@@ -29488,6 +30058,13 @@ export interface components {
              */
             locale?: components["schemas"]["LanguageTag"];
             dark?: boolean;
+            /**
+             * @description Mark each block's row with `data-yuva-block="<block id>"`, for a preview that puts a
+             *     report's clicks on the blocks. `size_bytes` and `warnings` are those of the mail without
+             *     them; mail that is sent never carries them.
+             * @default false
+             */
+            annotate_blocks: boolean;
         };
         EmailDesignRender: {
             /** @description The version rendered; absent for a design without versions. */
@@ -35926,7 +36503,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description The import, `validating`. */
+            /** @description The import, `validating`, or still `ready` when only `constants` changed. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -40998,7 +41575,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description The import, `validating`. */
+            /** @description The import, `validating`, or still `ready` when only `constants` changed. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -41689,6 +42266,7 @@ export interface operations {
                 inbox_id?: string;
                 kind?: components["schemas"]["BroadcastKind"];
                 state?: components["schemas"]["BroadcastState"][];
+                signoff?: "requested" | "changes_requested";
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
                 /** @description Page size, 1 to 100; 25 by default. */
@@ -41782,6 +42360,37 @@ export interface operations {
             400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
+        };
+    };
+    getTriggeredReport: {
+        parameters: {
+            query?: {
+                days?: 30 | 90;
+                inbox_id?: string;
+                broadcast_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sums. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TriggeredReport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     getBroadcast: {
@@ -42085,6 +42694,134 @@ export interface operations {
         };
         responses: {
             /** @description The scheduled broadcast. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Broadcast"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["BroadcastProblem"];
+        };
+    };
+    getBroadcastSignoff: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sign-off. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastSignoff"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    requestBroadcastSignoff: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BroadcastSignoffRequest"];
+            };
+        };
+        responses: {
+            /** @description The sign-off. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastSignoff"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["BroadcastProblem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    withdrawBroadcastSignoff: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Withdrawn. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    answerBroadcastSignoff: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BroadcastSignoffAnswer"];
+            };
+        };
+        responses: {
+            /** @description The broadcast, scheduled when approved. */
             200: {
                 headers: {
                     [name: string]: unknown;
