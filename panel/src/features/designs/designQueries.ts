@@ -77,6 +77,23 @@ export function useDesign(id: string) {
   })
 }
 
+export function useDesignVersion(id: string, version: number | undefined) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: [...k.one(ws, id), "version", version] as const,
+    queryFn: () =>
+      unwrap(
+        api.GET("/v1/email-designs/{designId}/versions/{version}", {
+          params: { path: { designId: id, version: version! } },
+        })
+      ),
+    enabled: !!id && version !== undefined,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: (n, err) => !(err instanceof ApiError && err.status < 500) && n < 2,
+  })
+}
+
 export function useRefreshDesigns() {
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()

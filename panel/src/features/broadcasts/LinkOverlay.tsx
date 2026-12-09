@@ -5,7 +5,7 @@ import { useState } from "react"
 import { PanelDialog } from "@/components/PanelDialog"
 import { Button } from "@/components/ui/button"
 import { Preview } from "@/features/designs/designer/Preview"
-import { useDesign, useRender } from "@/features/designs/designQueries"
+import { useDesign, useDesignVersion, useRender } from "@/features/designs/designQueries"
 import type { Broadcast, BroadcastReport } from "@/lib/api"
 
 const SAFE_ID = /^[\w-]+$/
@@ -25,7 +25,10 @@ function marked(html: string, counts: Map<string, number>, label: (n: number) =>
 
 function Overlay({ b, report, onClose }: { b: Broadcast; report: BroadcastReport; onClose: () => void }) {
   const { t } = useLingui()
-  const doc = useDesign(b.design_id ?? "").data?.document
+  const sent = useDesignVersion(b.design_id ?? "", b.design_version)
+  const fallback = !sent.data && (b.design_version === undefined || !!sent.error)
+  const current = useDesign(fallback ? (b.design_id ?? "") : "").data?.document
+  const doc = sent.data?.document ?? current
   const render = useRender(
     doc ? { document: doc, inbox_id: b.inbox_id, locale: report.locale, annotate_blocks: true } : null
   )
@@ -37,13 +40,18 @@ function Overlay({ b, report, onClose }: { b: Broadcast; report: BroadcastReport
       title={<Trans>Clicks on the design</Trans>}
       description={
         <Trans>
-          The design as it is saved now, with the people who opened a link in each block. Blocks without a number had no
+          The design as it was sent, with the people who opened a link in each block. Blocks without a number had no
           clicks.
         </Trans>
       }
       className="sm:max-w-3xl"
       onClose={onClose}
     >
+      {fallback && (
+        <p className="text-xs text-muted-foreground">
+          <Trans>The sent version is not available, so this is the design as it is saved now.</Trans>
+        </p>
+      )}
       <div className="max-h-[70svh] overflow-y-auto rounded-xl border">
         <Preview
           html={html}
