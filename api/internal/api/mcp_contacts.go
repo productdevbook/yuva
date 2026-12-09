@@ -345,7 +345,7 @@ var mcpContactTools = []mcpTool{
 			page := oas.ContactPage(res.(oas.ListContacts200JSONResponse))
 			out := mcpPage[mcpContact]{Items: []mcpContact{}}
 			for _, ct := range page.Items {
-				out.Items = append(out.Items, contactOut(ct))
+				out.Items = append(out.Items, contactOut(contactOfListItem(ct)))
 			}
 			if page.NextCursor != nil {
 				out.NextCursor = *page.NextCursor

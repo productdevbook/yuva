@@ -645,6 +645,7 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   75 seconds. Members see their teammates the same way: `/v1/members` reports each member's
   `availability` and whether they are `online`, and a `member.presence` notice reaches the
   workspace's member connections when a member connects, disconnects or changes availability.
+  A `feed.changed` notice (data `{}`) reaches only the connections of the member whose feed changed: after the commit that added an item, when snoozed items wake, and after the member's own read, done or snooze changes; the retention job's removal of old items sends none; it is ephemeral, never stored and sent to no webhook.
   Contacts likewise: a `contact.presence` notice reaches the member connections that can see the
   contact when its first `/client/v1/realtime` connection in a process has loaded (`ready`) and when
   the last loaded one closes, at most once per 2 seconds per contact (a change inside that time is

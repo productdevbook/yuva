@@ -522,10 +522,10 @@ func (s *Server) RequestBroadcastSignoff(ctx context.Context, req oas.RequestBro
 		if err := s.audit(ctx, q, p, oas.AuditBroadcastSignoffRequested, oas.AuditTargetBroadcast, cur.ID, signoffAudit(cur, rev, body.ReviewerId, nil)); err != nil {
 			return err
 		}
-		if err := q.DeleteUnreadBroadcastFeed(ctx, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+		if err := s.deleteUnreadBroadcastFeed(ctx, q, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
 			return err
 		}
-		if err := recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastApprovalRequested, to, cur.ID, act.ActorName, note, s.now()); err != nil {
+		if err := s.recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastApprovalRequested, to, cur.ID, act.ActorName, note, s.now()); err != nil {
 			return err
 		}
 		return s.emitSignoff(ctx, q, events, cur)
@@ -544,9 +544,9 @@ func (s *Server) RequestBroadcastSignoff(ctx context.Context, req oas.RequestBro
 	return oas.RequestBroadcastSignoff200JSONResponse(out), nil
 }
 
-func clearSignoffAnswers(ctx context.Context, q *store.Queries, ws, broadcast uuid.UUID) error {
+func (s *Server) clearSignoffAnswers(ctx context.Context, q *store.Queries, ws, broadcast uuid.UUID) error {
 	for _, ev := range []oas.FeedEvent{oas.FeedBroadcastChangesRequested, oas.FeedBroadcastApproved} {
-		if err := q.DeleteUnreadBroadcastFeed(ctx, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: ws, BroadcastID: broadcast, Event: string(ev)}); err != nil {
+		if err := s.deleteUnreadBroadcastFeed(ctx, q, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: ws, BroadcastID: broadcast, Event: string(ev)}); err != nil {
 			return err
 		}
 	}
@@ -594,7 +594,7 @@ func (s *Server) WithdrawBroadcastSignoff(ctx context.Context, req oas.WithdrawB
 		if _, err := q.DeleteBroadcastSignoff(ctx, store.DeleteBroadcastSignoffParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID}); err != nil {
 			return err
 		}
-		if err := q.DeleteUnreadBroadcastFeed(ctx, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+		if err := s.deleteUnreadBroadcastFeed(ctx, q, store.DeleteUnreadBroadcastFeedParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
 			return err
 		}
 		if _, err := s.noteActivity(ctx, q, p, b, oas.BroadcastActivityKindSignoffWithdrawn, "", oas.BroadcastActivityDetail{}); err != nil {
@@ -717,10 +717,10 @@ func (s *Server) AnswerBroadcastSignoff(ctx context.Context, req oas.AnswerBroad
 		if so.RequestedBy == nil {
 			return nil
 		}
-		if err := clearSignoffAnswers(ctx, q, p.workspaceID, cur.ID); err != nil {
+		if err := s.clearSignoffAnswers(ctx, q, p.workspaceID, cur.ID); err != nil {
 			return err
 		}
-		return recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastApproved, []uuid.UUID{*so.RequestedBy}, cur.ID, act.ActorName, comment, s.now())
+		return s.recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastApproved, []uuid.UUID{*so.RequestedBy}, cur.ID, act.ActorName, comment, s.now())
 	})
 	if err != nil {
 		return nil, err
@@ -759,7 +759,7 @@ func (s *Server) requestSignoffChanges(ctx context.Context, p principal, b store
 		}); err != nil {
 			return err
 		}
-		if err := q.MarkBroadcastFeedRead(ctx, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+		if err := s.markBroadcastFeedRead(ctx, q, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
 			return err
 		}
 		act, err := s.noteActivity(ctx, q, p, cur, oas.BroadcastActivityKindSignoffChangesRequested, comment, oas.BroadcastActivityDetail{})
@@ -770,10 +770,10 @@ func (s *Server) requestSignoffChanges(ctx context.Context, p principal, b store
 			return err
 		}
 		if so.RequestedBy != nil {
-			if err := clearSignoffAnswers(ctx, q, p.workspaceID, cur.ID); err != nil {
+			if err := s.clearSignoffAnswers(ctx, q, p.workspaceID, cur.ID); err != nil {
 				return err
 			}
-			if err := recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastChangesRequested, []uuid.UUID{*so.RequestedBy}, cur.ID, act.ActorName, comment, s.now()); err != nil {
+			if err := s.recordBroadcastFeed(ctx, q, p.workspaceID, oas.FeedBroadcastChangesRequested, []uuid.UUID{*so.RequestedBy}, cur.ID, act.ActorName, comment, s.now()); err != nil {
 				return err
 			}
 		}

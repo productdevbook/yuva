@@ -4313,6 +4313,21 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for FeedChangedEventType.
+const (
+	FeedChanged FeedChangedEventType = "feed.changed"
+)
+
+// Valid indicates whether the value is a known member of the FeedChangedEventType enum.
+func (e FeedChangedEventType) Valid() bool {
+	switch e {
+	case FeedChanged:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeedEvent.
 const (
 	FeedAssignedToMe               FeedEvent = "assigned_to_me"
@@ -15855,6 +15870,56 @@ type ContactInbox struct {
 	Name string    `json:"name"`
 }
 
+// ContactListItem defines model for ContactListItem.
+type ContactListItem struct {
+	// Activity Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`. The counts cover the
+	// conversations the caller can see, spam left out; `last_seen_at` does not depend on the caller.
+	Activity *ContactActivity `json:"activity,omitempty"`
+
+	// Attributes Free-form data about the contact (plan, app version, ...), at most 16 KiB. A key that is a
+	// contact custom field must hold a value of its type (`400 field_invalid` naming the key in
+	// `field` on `/v1`; identity tokens drop such a value); `null` leaves it unset.
+	Attributes Attributes `json:"attributes"`
+
+	// Blocked Mail and chat from a blocked contact are refused.
+	Blocked bool `json:"blocked"`
+
+	// ClientInfo Read-only. The app and device details of the contact's latest message, in any of their
+	// conversations, that carried them; absent when none did. Written by the customer's
+	// client, so treat it as data from the customer.
+	ClientInfo *ClientInfo `json:"client_info,omitempty"`
+
+	// ClientInfoAt When `client_info` was last written; absent with it.
+	ClientInfoAt *time.Time   `json:"client_info_at,omitempty"`
+	CreatedAt    time.Time    `json:"created_at"`
+	Emails       []Email      `json:"emails"`
+	ExternalIds  []ExternalId `json:"external_ids"`
+	Id           uuid.UUID    `json:"id"`
+
+	// Inboxes The inboxes (products) where the contact has a conversation or an external id, limited
+	// to those the caller can see, sorted by name. Webhook payloads list all of them; realtime
+	// and event-feed payloads are cut to the inboxes the receiving member can see.
+	Inboxes []ContactInbox `json:"inboxes"`
+
+	// ListIds Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
+	// with `lists:read`: the mailing lists the contact is `subscribed` or `pending` on, among
+	// the lists of inboxes the caller can see.
+	ListIds *[]uuid.UUID `json:"list_ids,omitempty"`
+
+	// Locale The language from the contact's identity token; absent when not known.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Name   string       `json:"name"`
+
+	// Online A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`.
+	Online bool `json:"online"`
+
+	// Undeliverable The contact's addresses that must not be mailed.
+	Undeliverable []UndeliverableEmail `json:"undeliverable"`
+	UpdatedAt     time.Time            `json:"updated_at"`
+}
+
 // ContactMerge defines model for ContactMerge.
 type ContactMerge struct {
 	// Prefer Values the source's wins on: `name`, `locale` or `attributes.<key>`. One the source has
@@ -15890,7 +15955,7 @@ type ContactNotePage struct {
 
 // ContactPage defines model for ContactPage.
 type ContactPage struct {
-	Items []Contact `json:"items"`
+	Items []ContactListItem `json:"items"`
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
@@ -19176,9 +19241,31 @@ type ExternalId struct {
 
 // FeedBroadcast defines model for FeedBroadcast.
 type FeedBroadcast struct {
-	Id   uuid.UUID `json:"id"`
-	Name string    `json:"name"`
+	Id uuid.UUID `json:"id"`
+
+	// InboxId The broadcast's inbox (product).
+	InboxId uuid.UUID `json:"inbox_id"`
+	Name    string    `json:"name"`
+
+	// SendAt The time an open sign-off request asks for, or else the broadcast's scheduled time while
+	// it is scheduled. Absent when neither applies, for example for a request "for when it is
+	// approved".
+	SendAt *time.Time `json:"send_at,omitempty"`
 }
+
+// FeedChangedEvent The member's feed changed: an item arrived, came back from a snooze, or was read, done,
+// snoozed or restored from another tab or device. Sent to the connections of that member only;
+// reload `/v1/feed` and `/v1/feed/counts`. Not stored: it has no `id`, is not replayed, reaches
+// no webhook, and is sent after the change committed.
+type FeedChangedEvent struct {
+	CreatedAt   time.Time              `json:"created_at"`
+	Data        map[string]interface{} `json:"data"`
+	Type        FeedChangedEventType   `json:"type"`
+	WorkspaceId uuid.UUID              `json:"workspace_id"`
+}
+
+// FeedChangedEventType defines model for FeedChangedEvent.Type.
+type FeedChangedEventType string
 
 // FeedCounts defines model for FeedCounts.
 type FeedCounts struct {
@@ -38408,6 +38495,32 @@ func (t *RealtimeMessage) MergeMemberPresenceEvent(v MemberPresenceEvent) error 
 	return err
 }
 
+// AsFeedChangedEvent returns the union data inside the RealtimeMessage as a FeedChangedEvent
+func (t RealtimeMessage) AsFeedChangedEvent() (FeedChangedEvent, error) {
+	var body FeedChangedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFeedChangedEvent overwrites any union data inside the RealtimeMessage as the provided FeedChangedEvent
+func (t *RealtimeMessage) FromFeedChangedEvent(v FeedChangedEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFeedChangedEvent performs a merge with any union data inside the RealtimeMessage, using the provided FeedChangedEvent
+func (t *RealtimeMessage) MergeFeedChangedEvent(v FeedChangedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsContactPresenceEvent returns the union data inside the RealtimeMessage as a ContactPresenceEvent
 func (t RealtimeMessage) AsContactPresenceEvent() (ContactPresenceEvent, error) {
 	var body ContactPresenceEvent
@@ -38590,6 +38703,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsDraftEvent()
 	case "draft.updated":
 		return t.AsDraftEvent()
+	case "feed.changed":
+		return t.AsFeedChangedEvent()
 	case "help.article.deleted":
 		return t.AsHelpArticleEvent()
 	case "help.article.published":

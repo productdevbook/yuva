@@ -48,6 +48,7 @@ const (
 	Typing               = "typing"
 	PresenceHint         = "presence.hint"
 	MemberPresence       = "member.presence"
+	FeedChanged          = "feed.changed"
 	ContactPresence      = "contact.presence"
 	Viewing              = "viewing"
 	ChannelUpdated       = "channel.updated"

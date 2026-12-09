@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/exaring/otelpgx"
@@ -68,9 +69,35 @@ func (s *Store) WaitReady(ctx context.Context) error {
 }
 
 func (s *Store) InTx(ctx context.Context, fn func(q *Queries) error) error {
-	return pgx.BeginFunc(ctx, s.Pool, func(tx pgx.Tx) error {
-		return fn(s.WithTx(tx))
-	})
+	return s.InTxRaw(ctx, func(_ pgx.Tx, q *Queries) error { return fn(q) })
+}
+
+type commitHooks struct {
+	mu  sync.Mutex
+	fns []func()
+}
+
+func (h *commitHooks) add(fns ...func()) {
+	h.mu.Lock()
+	h.fns = append(h.fns, fns...)
+	h.mu.Unlock()
+}
+
+var txHooks sync.Map
+
+// AfterCommit runs fn once the transaction q belongs to has committed, and never when it rolls
+// back. A hook added inside a savepoint that rolls back is dropped; one from a savepoint that
+// releases runs when the outer transaction commits. Outside a transaction it runs fn at once;
+// on a transaction opened by hand with WithTx, which nothing commits for us, it is dropped.
+func (q *Queries) AfterCommit(fn func()) {
+	if h, ok := txHooks.Load(q); ok {
+		h.(*commitHooks).add(fn)
+		return
+	}
+	if _, ok := q.db.(pgx.Tx); ok {
+		return
+	}
+	fn()
 }
 
 // Savepoint runs fn in a savepoint when q runs in a transaction, so a statement that fails there
@@ -80,13 +107,41 @@ func (q *Queries) Savepoint(ctx context.Context, fn func(q *Queries) error) erro
 	if !ok {
 		return fn(q)
 	}
-	return pgx.BeginFunc(ctx, tx, func(sp pgx.Tx) error { return fn(q.WithTx(sp)) })
+	parent, hooked := txHooks.Load(q)
+	return pgx.BeginFunc(ctx, tx, func(sp pgx.Tx) error {
+		sq := q.WithTx(sp)
+		if !hooked {
+			return fn(sq)
+		}
+		own := &commitHooks{}
+		txHooks.Store(sq, own)
+		defer txHooks.Delete(sq)
+		if err := fn(sq); err != nil {
+			return err
+		}
+		parent.(*commitHooks).add(own.fns...)
+		return nil
+	})
 }
 
 func (s *Store) InTxRaw(ctx context.Context, fn func(tx pgx.Tx, q *Queries) error) error {
-	return pgx.BeginFunc(ctx, s.Pool, func(tx pgx.Tx) error {
-		return fn(tx, s.WithTx(tx))
+	q := s.WithTx(nil)
+	hooks := &commitHooks{}
+	txHooks.Store(q, hooks)
+	defer txHooks.Delete(q)
+	err := pgx.BeginFunc(ctx, s.Pool, func(tx pgx.Tx) error {
+		q.db = tx
+		return fn(tx, q)
 	})
+	if err == nil {
+		hooks.mu.Lock()
+		fns := hooks.fns
+		hooks.mu.Unlock()
+		for _, f := range fns {
+			f()
+		}
+	}
+	return err
 }
 
 func (s *Store) migrations(log *slog.Logger) (*goose.Provider, error) {

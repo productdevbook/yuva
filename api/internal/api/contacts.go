@@ -584,7 +584,47 @@ func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestOb
 	if err := s.withListIDs(ctx, p, items); err != nil {
 		return nil, err
 	}
-	return oas.ListContacts200JSONResponse{Items: items, NextCursor: next}, nil
+	online, err := s.onlineContacts(ctx, p.workspaceID, items)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]oas.ContactListItem, len(items))
+	for i, c := range items {
+		out[i] = listItemOf(c, online[c.Id])
+	}
+	return oas.ListContacts200JSONResponse{Items: out, NextCursor: next}, nil
+}
+
+func (s *Server) onlineContacts(ctx context.Context, ws uuid.UUID, items []oas.Contact) (map[uuid.UUID]bool, error) {
+	ids := make([]uuid.UUID, len(items))
+	for i, c := range items {
+		ids[i] = c.Id
+	}
+	connected, err := s.st.ListConnectedContacts(ctx, store.ListConnectedContactsParams{WorkspaceID: ws, Ids: ids, FreshAfter: s.now().Add(-presenceFresh)})
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[uuid.UUID]bool, len(connected))
+	for _, id := range connected {
+		out[id] = true
+	}
+	return out, nil
+}
+
+func listItemOf(c oas.Contact, online bool) oas.ContactListItem {
+	return oas.ContactListItem{
+		Activity: c.Activity, Attributes: c.Attributes, Blocked: c.Blocked, ClientInfo: c.ClientInfo, ClientInfoAt: c.ClientInfoAt,
+		CreatedAt: c.CreatedAt, Emails: c.Emails, ExternalIds: c.ExternalIds, Id: c.Id, Inboxes: c.Inboxes, ListIds: c.ListIds,
+		Locale: c.Locale, Name: c.Name, Online: online, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
+	}
+}
+
+func contactOfListItem(c oas.ContactListItem) oas.Contact {
+	return oas.Contact{
+		Activity: c.Activity, Attributes: c.Attributes, Blocked: c.Blocked, ClientInfo: c.ClientInfo, ClientInfoAt: c.ClientInfoAt,
+		CreatedAt: c.CreatedAt, Emails: c.Emails, ExternalIds: c.ExternalIds, Id: c.Id, Inboxes: c.Inboxes, ListIds: c.ListIds,
+		Locale: c.Locale, Name: c.Name, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
+	}
 }
 
 func (s *Server) GetContactCounts(ctx context.Context, req oas.GetContactCountsRequestObject) (oas.GetContactCountsResponseObject, error) {

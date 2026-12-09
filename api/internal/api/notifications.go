@@ -420,9 +420,11 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	}
 	if m.Kind == string(oas.MessageKindMessage) && m.AuthorType == string(oas.AuthorTypeContact) {
 		now := s.now()
-		if _, err := s.st.WakeFeedOnReply(ctx, store.WakeFeedOnReplyParams{Now: &now, WorkspaceID: ws, ConversationID: c.ID}); err != nil {
+		woken, err := s.st.WakeFeedOnReply(ctx, store.WakeFeedOnReplyParams{Now: &now, WorkspaceID: ws, ConversationID: c.ID})
+		if err != nil {
 			return err
 		}
+		s.feedChanged(ctx, ws, woken...)
 	}
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
@@ -473,7 +475,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 				to = append(to, r.ID)
 			}
 		}
-		if err := recordFeed(ctx, s.st.Queries, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt); err != nil {
+		if err := s.recordFeed(ctx, s.st.Queries, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt); err != nil {
 			return err
 		}
 	}

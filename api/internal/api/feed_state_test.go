@@ -348,7 +348,7 @@ func TestFeedBroadcastSubject(t *testing.T) {
 	}
 	r := page(tm.agent, "/v1/me/feed")
 	items := pageItems(r)
-	if len(items) != 1 || items[0]["conversation"] != nil || fmt.Sprint(items[0]["broadcast"]) != fmt.Sprintf("map[id:%s name:Spring sale]", b) ||
+	if len(items) != 1 || items[0]["conversation"] != nil || fmt.Sprint(items[0]["broadcast"]) != fmt.Sprintf("map[id:%s inbox_id:%s name:Spring sale]", b, tm.inbox) ||
 		items[0]["event"] != "broadcast_approval_requested" || r.body["unread"] != float64(1) {
 		t.Fatalf("broadcast item: %s", r.raw)
 	}

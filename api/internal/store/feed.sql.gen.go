@@ -101,9 +101,10 @@ func (q *Queries) DeleteOldFeed(ctx context.Context, arg DeleteOldFeedParams) (i
 	return result.RowsAffected(), nil
 }
 
-const deleteUnreadBroadcastFeed = `-- name: DeleteUnreadBroadcastFeed :exec
+const deleteUnreadBroadcastFeed = `-- name: DeleteUnreadBroadcastFeed :many
 DELETE FROM member_feed
 WHERE workspace_id = $1 AND broadcast_id = $2::uuid AND event = $3 AND read_at IS NULL
+RETURNING member_id
 `
 
 type DeleteUnreadBroadcastFeedParams struct {
@@ -112,9 +113,24 @@ type DeleteUnreadBroadcastFeedParams struct {
 	Event       string
 }
 
-func (q *Queries) DeleteUnreadBroadcastFeed(ctx context.Context, arg DeleteUnreadBroadcastFeedParams) error {
-	_, err := q.db.Exec(ctx, deleteUnreadBroadcastFeed, arg.WorkspaceID, arg.BroadcastID, arg.Event)
-	return err
+func (q *Queries) DeleteUnreadBroadcastFeed(ctx context.Context, arg DeleteUnreadBroadcastFeedParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, deleteUnreadBroadcastFeed, arg.WorkspaceID, arg.BroadcastID, arg.Event)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const feedCounts = `-- name: FeedCounts :many
@@ -238,11 +254,14 @@ SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.mess
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
        coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
-       f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes
+       f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes,
+       b.inbox_id AS broadcast_inbox_id,
+       coalesce(CASE WHEN bs.state = 'requested' THEN bs.send_at WHEN b.state = 'scheduled' THEN b.scheduled_at END, 'epoch'::timestamptz)::timestamptz AS broadcast_send_at
 FROM member_feed f
 LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
 LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
 LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
+LEFT JOIN broadcast_signoffs bs ON bs.workspace_id = f.workspace_id AND bs.broadcast_id = f.broadcast_id
 LEFT JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id AND m.redacted_at IS NULL
 LEFT JOIN sla_policies sp ON sp.workspace_id = f.workspace_id AND sp.id = f.sla_policy_id
 WHERE f.workspace_id = $1 AND f.member_id = $2
@@ -302,6 +321,8 @@ type ListFeedRow struct {
 	SlaPolicyID      *uuid.UUID
 	SlaPolicyName    string
 	SlaTargetMinutes *int32
+	BroadcastInboxID *uuid.UUID
+	BroadcastSendAt  time.Time
 }
 
 func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedRow, error) {
@@ -350,6 +371,8 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 			&i.SlaPolicyID,
 			&i.SlaPolicyName,
 			&i.SlaTargetMinutes,
+			&i.BroadcastInboxID,
+			&i.BroadcastSendAt,
 		); err != nil {
 			return nil, err
 		}
@@ -361,9 +384,10 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 	return items, nil
 }
 
-const markBroadcastFeedRead = `-- name: MarkBroadcastFeedRead :exec
+const markBroadcastFeedRead = `-- name: MarkBroadcastFeedRead :many
 UPDATE member_feed SET read_at = $1
 WHERE workspace_id = $2 AND broadcast_id = $3::uuid AND event = $4 AND read_at IS NULL
+RETURNING member_id
 `
 
 type MarkBroadcastFeedReadParams struct {
@@ -373,14 +397,29 @@ type MarkBroadcastFeedReadParams struct {
 	Event       string
 }
 
-func (q *Queries) MarkBroadcastFeedRead(ctx context.Context, arg MarkBroadcastFeedReadParams) error {
-	_, err := q.db.Exec(ctx, markBroadcastFeedRead,
+func (q *Queries) MarkBroadcastFeedRead(ctx context.Context, arg MarkBroadcastFeedReadParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, markBroadcastFeedRead,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.BroadcastID,
 		arg.Event,
 	)
-	return err
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const markFeedDone = `-- name: MarkFeedDone :execrows
@@ -444,7 +483,7 @@ func (q *Queries) MarkFeedRead(ctx context.Context, arg MarkFeedReadParams) (int
 	return result.RowsAffected(), nil
 }
 
-const markFeedReadUpTo = `-- name: MarkFeedReadUpTo :exec
+const markFeedReadUpTo = `-- name: MarkFeedReadUpTo :execrows
 UPDATE member_feed SET read_at = $1
 WHERE workspace_id = $2 AND member_id = $3 AND conversation_id = $4::uuid
   AND read_at IS NULL AND (created_at <= $5 OR message_id IS NULL OR event = 'scheduled_send_failed')
@@ -458,15 +497,18 @@ type MarkFeedReadUpToParams struct {
 	UpTo           time.Time
 }
 
-func (q *Queries) MarkFeedReadUpTo(ctx context.Context, arg MarkFeedReadUpToParams) error {
-	_, err := q.db.Exec(ctx, markFeedReadUpTo,
+func (q *Queries) MarkFeedReadUpTo(ctx context.Context, arg MarkFeedReadUpToParams) (int64, error) {
+	result, err := q.db.Exec(ctx, markFeedReadUpTo,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.MemberID,
 		arg.ConversationID,
 		arg.UpTo,
 	)
-	return err
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const snoozeFeed = `-- name: SnoozeFeed :execrows
@@ -525,7 +567,7 @@ func (q *Queries) UndoFeedDone(ctx context.Context, arg UndoFeedDoneParams) (int
 	return result.RowsAffected(), nil
 }
 
-const wakeDueFeed = `-- name: WakeDueFeed :execrows
+const wakeDueFeed = `-- name: WakeDueFeed :many
 UPDATE member_feed f SET snoozed_until = NULL, returned_at = $1, sort_at = $1, read_at = NULL
 WHERE f.workspace_id = $2 AND f.id IN (
     SELECT x.id FROM member_feed x
@@ -533,6 +575,7 @@ WHERE f.workspace_id = $2 AND f.id IN (
     ORDER BY x.snoozed_until
     LIMIT $3
     FOR UPDATE SKIP LOCKED)
+RETURNING f.member_id
 `
 
 type WakeDueFeedParams struct {
@@ -541,17 +584,30 @@ type WakeDueFeedParams struct {
 	Lim         int32
 }
 
-func (q *Queries) WakeDueFeed(ctx context.Context, arg WakeDueFeedParams) (int64, error) {
-	result, err := q.db.Exec(ctx, wakeDueFeed, arg.Now, arg.WorkspaceID, arg.Lim)
+func (q *Queries) WakeDueFeed(ctx context.Context, arg WakeDueFeedParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, wakeDueFeed, arg.Now, arg.WorkspaceID, arg.Lim)
 	if err != nil {
-		return 0, err
+		return nil, err
 	}
-	return result.RowsAffected(), nil
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
-const wakeFeedOnReply = `-- name: WakeFeedOnReply :execrows
+const wakeFeedOnReply = `-- name: WakeFeedOnReply :many
 UPDATE member_feed SET snooze_until_reply = false, returned_at = $1, sort_at = $1, read_at = NULL
 WHERE workspace_id = $2 AND conversation_id = $3::uuid AND snooze_until_reply AND done_at IS NULL
+RETURNING member_id
 `
 
 type WakeFeedOnReplyParams struct {
@@ -560,10 +616,22 @@ type WakeFeedOnReplyParams struct {
 	ConversationID uuid.UUID
 }
 
-func (q *Queries) WakeFeedOnReply(ctx context.Context, arg WakeFeedOnReplyParams) (int64, error) {
-	result, err := q.db.Exec(ctx, wakeFeedOnReply, arg.Now, arg.WorkspaceID, arg.ConversationID)
+func (q *Queries) WakeFeedOnReply(ctx context.Context, arg WakeFeedOnReplyParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, wakeFeedOnReply, arg.Now, arg.WorkspaceID, arg.ConversationID)
 	if err != nil {
-		return 0, err
+		return nil, err
 	}
-	return result.RowsAffected(), nil
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

@@ -605,7 +605,7 @@ func (s *Server) scheduleBroadcastDraft(ctx context.Context, p principal, b stor
 		if _, err := q.DeleteBroadcastSignoff(ctx, store.DeleteBroadcastSignoffParams{WorkspaceID: p.workspaceID, BroadcastID: cur.ID}); err != nil {
 			return err
 		}
-		if err := q.MarkBroadcastFeedRead(ctx, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+		if err := s.markBroadcastFeedRead(ctx, q, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
 			return err
 		}
 		if err := s.freezeDesign(ctx, q, p, &cur); err != nil {

@@ -155,7 +155,7 @@ func (s *Server) NotifyMailForwarded(ctx context.Context, a MailForwardedArgs) e
 			events = applyNotificationEvents(events, parseNotificationUpdate(o.Events))
 		}
 	}
-	if err := recordFeed(ctx, s.st.Queries, ws, oas.FeedMailForwarded, []uuid.UUID{r.ID}, c.ID, &msg.ID, "", msg.CreatedAt); err != nil {
+	if err := s.recordFeed(ctx, s.st.Queries, ws, oas.FeedMailForwarded, []uuid.UUID{r.ID}, c.ID, &msg.ID, "", msg.CreatedAt); err != nil {
 		return err
 	}
 	ch := notificationChannelsFor(events, oas.MailForwarded)

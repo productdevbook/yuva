@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
 	"maps"
 	"slices"
@@ -12,6 +13,7 @@ import (
 
 	"github.com/productdevbook/yuva/api/internal/jobs"
 	"github.com/productdevbook/yuva/api/internal/oas"
+	"github.com/productdevbook/yuva/api/internal/realtime"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
@@ -23,20 +25,20 @@ var feedEventOf = map[notificationEvent]oas.FeedEvent{
 
 // recordFeed keeps a notification for each member; at is the time of the message it is about, so that
 // reading the conversation past that message marks it read.
-func recordFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, conversation uuid.UUID, message *uuid.UUID, actor string, at time.Time) error {
-	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+func (s *Server) recordFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, conversation uuid.UUID, message *uuid.UUID, actor string, at time.Time) error {
+	return s.insertFeed(ctx, q, store.InsertFeedItemsParams{
 		WorkspaceID: ws, Event: string(ev), ConversationID: &conversation, MessageID: message, Actor: actor, Now: at, MemberIds: members,
 	})
 }
 
-func recordSLAFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, members []uuid.UUID, conversation uuid.UUID, target string, at time.Time) error {
-	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+func (s *Server) recordSLAFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, members []uuid.UUID, conversation uuid.UUID, target string, at time.Time) error {
+	return s.insertFeed(ctx, q, store.InsertFeedItemsParams{
 		WorkspaceID: ws, Event: string(oas.FeedSlaBreached), ConversationID: &conversation, SlaTarget: &target, Now: at, MemberIds: members,
 	})
 }
 
-func recordDiscussionFeed(ctx context.Context, q *store.Queries, ws, member, discussion uuid.UUID, actor string, at time.Time) error {
-	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+func (s *Server) recordDiscussionFeed(ctx context.Context, q *store.Queries, ws, member, discussion uuid.UUID, actor string, at time.Time) error {
+	return s.insertFeed(ctx, q, store.InsertFeedItemsParams{
 		WorkspaceID: ws, Event: string(oas.FeedDiscussionPost), DiscussionID: &discussion, Actor: actor, Now: at, MemberIds: []uuid.UUID{member},
 	})
 }
@@ -44,16 +46,16 @@ func recordDiscussionFeed(ctx context.Context, q *store.Queries, ws, member, dis
 const maxFeedText = 300
 
 // recordBroadcastFeed keeps a notification about a broadcast for each member; one stays while it is unread.
-func recordBroadcastFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, broadcast uuid.UUID, actor, text string, at time.Time) error {
+func (s *Server) recordBroadcastFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, broadcast uuid.UUID, actor, text string, at time.Time) error {
 	if r := []rune(text); len(r) > maxFeedText {
 		text = string(r[:maxFeedText])
 	}
-	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+	return s.insertFeed(ctx, q, store.InsertFeedItemsParams{
 		WorkspaceID: ws, Event: string(ev), BroadcastID: &broadcast, Actor: actor, Body: text, Now: at, MemberIds: members,
 	})
 }
 
-func insertFeed(ctx context.Context, q *store.Queries, arg store.InsertFeedItemsParams) error {
+func (s *Server) insertFeed(ctx context.Context, q *store.Queries, arg store.InsertFeedItemsParams) error {
 	if len(arg.MemberIds) == 0 {
 		return nil
 	}
@@ -61,7 +63,36 @@ func insertFeed(ctx context.Context, q *store.Queries, arg store.InsertFeedItems
 	for i := range arg.Ids {
 		arg.Ids[i] = newID()
 	}
-	return q.InsertFeedItems(ctx, arg)
+	if err := q.InsertFeedItems(ctx, arg); err != nil {
+		return err
+	}
+	ws, members := arg.WorkspaceID, slices.Clone(arg.MemberIds)
+	q.AfterCommit(func() { s.feedChanged(context.WithoutCancel(ctx), ws, members...) })
+	return nil
+}
+
+func (s *Server) deleteUnreadBroadcastFeed(ctx context.Context, q *store.Queries, arg store.DeleteUnreadBroadcastFeedParams) error {
+	members, err := q.DeleteUnreadBroadcastFeed(ctx, arg)
+	s.feedChangedAfter(ctx, q, arg.WorkspaceID, members)
+	return err
+}
+
+func (s *Server) markBroadcastFeedRead(ctx context.Context, q *store.Queries, arg store.MarkBroadcastFeedReadParams) error {
+	members, err := q.MarkBroadcastFeedRead(ctx, arg)
+	s.feedChangedAfter(ctx, q, arg.WorkspaceID, members)
+	return err
+}
+
+func (s *Server) feedChangedAfter(ctx context.Context, q *store.Queries, ws uuid.UUID, members []uuid.UUID) {
+	if len(members) > 0 {
+		q.AfterCommit(func() { s.feedChanged(context.WithoutCancel(ctx), ws, members...) })
+	}
+}
+
+func (s *Server) feedChanged(ctx context.Context, ws uuid.UUID, members ...uuid.UUID) {
+	for _, m := range slices.Compact(slices.SortedFunc(slices.Values(members), uuid.UUID.Compare)) {
+		s.signal(ctx, realtime.Event{Type: realtime.FeedChanged, WorkspaceID: ws, Data: json.RawMessage("{}"), OnlyMember: &m})
+	}
 }
 
 const feedWakeSize = 500
@@ -94,9 +125,10 @@ func (s *Server) WakeFeedIn(ctx context.Context, ws uuid.UUID) (int64, error) {
 	var total int64
 	for {
 		now := s.now()
-		n, err := s.st.WakeDueFeed(ctx, store.WakeDueFeedParams{Now: &now, WorkspaceID: ws, Lim: feedWakeSize})
-		total += n
-		if err != nil || n < feedWakeSize {
+		woken, err := s.st.WakeDueFeed(ctx, store.WakeDueFeedParams{Now: &now, WorkspaceID: ws, Lim: feedWakeSize})
+		total += int64(len(woken))
+		s.feedChanged(ctx, ws, woken...)
+		if err != nil || len(woken) < feedWakeSize {
 			return total, err
 		}
 	}
@@ -205,8 +237,12 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 			if c, ok := convs[*r.ConversationID]; ok {
 				it.Conversation = &c
 			}
-		case r.BroadcastID != nil:
+		case r.BroadcastID != nil && r.BroadcastInboxID != nil:
 			it.Broadcast = &oas.FeedBroadcast{Id: *r.BroadcastID, Name: r.BroadcastName}
+			if r.BroadcastSendAt.Unix() > 0 {
+				it.Broadcast.SendAt = &r.BroadcastSendAt
+			}
+			it.Broadcast.InboxId = *r.BroadcastInboxID
 		case r.DiscussionID != nil:
 			it.Discussion = &oas.FeedDiscussion{Id: *r.DiscussionID, Title: r.DiscussionTitle, Kind: oas.DiscussionKind(r.DiscussionKind)}
 		}
@@ -253,6 +289,9 @@ func (s *Server) SnoozeFeed(ctx context.Context, req oas.SnoozeFeedRequestObject
 	if err != nil {
 		return nil, err
 	}
+	if n > 0 {
+		s.feedChanged(ctx, p.workspaceID, p.memberID)
+	}
 	unread, err := s.unreadFeed(ctx, p)
 	if err != nil {
 		return nil, err
@@ -297,6 +336,9 @@ func (s *Server) MarkFeedDone(ctx context.Context, req oas.MarkFeedDoneRequestOb
 	}
 	if err != nil {
 		return nil, err
+	}
+	if n > 0 {
+		s.feedChanged(ctx, p.workspaceID, p.memberID)
 	}
 	unread, err := s.unreadFeed(ctx, p)
 	if err != nil {
@@ -366,6 +408,9 @@ func (s *Server) MarkFeedRead(ctx context.Context, req oas.MarkFeedReadRequestOb
 	})
 	if err != nil {
 		return nil, err
+	}
+	if marked > 0 {
+		s.feedChanged(ctx, p.workspaceID, p.memberID)
 	}
 	unread, err := s.unreadFeed(ctx, p)
 	if err != nil {

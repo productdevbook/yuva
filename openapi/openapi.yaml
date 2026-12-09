@@ -5001,7 +5001,7 @@ paths:
         With `sort=last_seen`, a contact who becomes active while you page moves above the pages
         already read and does not appear on the later ones; no contact appears twice.
         Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
-        with `lists:read`, `list_ids`.
+        with `lists:read`, `list_ids`, and `online`.
         `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
         belong to it; `inbox_id` stays one inbox.
 
@@ -16748,7 +16748,8 @@ paths:
         does the `conversation.updated` a star change sends (it carries `starred`). `typing` (a contact or another member typing) has no
         `id`, is not stored and is not replayed. `member.presence` (a member of the workspace opened
         or closed the panel or changed `availability`) reaches member sessions only, also has no
-        `id` and is not replayed; so does `viewing` (another member opened or left a conversation),
+        `id` and is not replayed; `feed.changed` (the member's own feed changed) is sent to that
+        member's connections only, with no `id`, and is not replayed; so does `viewing` (another member opened or left a conversation),
         which follows inbox access like conversation events. `contact.presence` (a contact
         connected to or disconnected from `/client/v1/realtime`) follows contact events, also has no
         `id` and is not replayed. `contact.read` (the contact read the conversation up to a
@@ -25839,6 +25840,27 @@ components:
           format: date-time
         data:
           $ref: "#/components/schemas/ContactPresence"
+    FeedChangedEvent:
+      type: object
+      description: |
+        The member's feed changed: an item arrived, came back from a snooze, or was read, done,
+        snoozed or restored from another tab or device. Sent to the connections of that member only;
+        reload `/v1/feed` and `/v1/feed/counts`. Not stored: it has no `id`, is not replayed, reaches
+        no webhook, and is sent after the change committed.
+      required: [type, workspace_id, created_at, data]
+      properties:
+        type:
+          type: string
+          enum: [feed.changed]
+        workspace_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        data:
+          type: object
+          additionalProperties: false
     MemberList:
       type: object
       required: [items]
@@ -28805,6 +28827,15 @@ components:
         mapping:
           type: string
           description: A `ListImportMappingUpdate` as JSON.
+    ContactListItem:
+      allOf:
+        - $ref: "#/components/schemas/Contact"
+        - type: object
+          required: [online]
+          properties:
+            online:
+              type: boolean
+              description: A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`.
     ContactPage:
       type: object
       required: [items]
@@ -28812,7 +28843,7 @@ components:
         items:
           type: array
           items:
-            $ref: "#/components/schemas/Contact"
+            $ref: "#/components/schemas/ContactListItem"
         next_cursor:
           type: string
           description: Absent on the last page.
@@ -29651,13 +29682,24 @@ components:
           description: When the item last came back from a snooze.
     FeedBroadcast:
       type: object
-      required: [id, name]
+      required: [id, name, inbox_id]
       properties:
         id:
           type: string
           format: uuid
         name:
           type: string
+        inbox_id:
+          type: string
+          format: uuid
+          description: The broadcast's inbox (product).
+        send_at:
+          type: string
+          format: date-time
+          description: |
+            The time an open sign-off request asks for, or else the broadcast's scheduled time while
+            it is scheduled. Absent when neither applies, for example for a request "for when it is
+            approved".
     FeedDiscussion:
       type: object
       required: [id, title, kind]
@@ -35872,6 +35914,7 @@ components:
         - $ref: "#/components/schemas/ListImportProgressEvent"
         - $ref: "#/components/schemas/TypingEvent"
         - $ref: "#/components/schemas/MemberPresenceEvent"
+        - $ref: "#/components/schemas/FeedChangedEvent"
         - $ref: "#/components/schemas/ContactPresenceEvent"
         - $ref: "#/components/schemas/ViewingEvent"
         - $ref: "#/components/schemas/RealtimeReady"
@@ -35948,6 +35991,7 @@ components:
           list_import.progress: "#/components/schemas/ListImportProgressEvent"
           typing: "#/components/schemas/TypingEvent"
           member.presence: "#/components/schemas/MemberPresenceEvent"
+          feed.changed: "#/components/schemas/FeedChangedEvent"
           contact.presence: "#/components/schemas/ContactPresenceEvent"
           viewing: "#/components/schemas/ViewingEvent"
           ready: "#/components/schemas/RealtimeReady"

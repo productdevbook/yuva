@@ -640,7 +640,7 @@ func (s *Server) feedAssignee(ctx context.Context, q *store.Queries, d store.Dis
 	if err != nil || !ok {
 		return err
 	}
-	return recordDiscussionFeed(ctx, q, d.WorkspaceID, *d.AssigneeID, d.ID, strings.TrimSpace(p.AuthorName), s.now())
+	return s.recordDiscussionFeed(ctx, q, d.WorkspaceID, *d.AssigneeID, d.ID, strings.TrimSpace(p.AuthorName), s.now())
 }
 
 // setAnswer marks or clears the accepted answer.

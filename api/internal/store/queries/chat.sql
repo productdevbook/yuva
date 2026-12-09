@@ -248,6 +248,10 @@ SELECT EXISTS (
     SELECT 1 FROM realtime_connections WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND seen_at > @fresh_after
 ) AS connected;
 
+-- name: ListConnectedContacts :many
+SELECT DISTINCT contact_id::uuid AS contact_id FROM realtime_connections
+WHERE workspace_id = @workspace_id AND contact_id = ANY(@ids::uuid[]) AND seen_at > @fresh_after;
+
 -- name: ListAvailableMembers :many
 SELECT DISTINCT ON (m.id) m.id, p.name, m.created_at FROM realtime_connections rc
 JOIN members m ON m.workspace_id = rc.workspace_id AND m.id = rc.member_id

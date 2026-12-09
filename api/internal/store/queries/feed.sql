@@ -29,11 +29,14 @@ SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.mess
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
        coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
-       f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes
+       f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes,
+       b.inbox_id AS broadcast_inbox_id,
+       coalesce(CASE WHEN bs.state = 'requested' THEN bs.send_at WHEN b.state = 'scheduled' THEN b.scheduled_at END, 'epoch'::timestamptz)::timestamptz AS broadcast_send_at
 FROM member_feed f
 LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
 LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
 LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
+LEFT JOIN broadcast_signoffs bs ON bs.workspace_id = f.workspace_id AND bs.broadcast_id = f.broadcast_id
 LEFT JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id AND m.redacted_at IS NULL
 LEFT JOIN sla_policies sp ON sp.workspace_id = f.workspace_id AND sp.id = f.sla_policy_id
 WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id
@@ -102,7 +105,7 @@ UPDATE member_feed f SET read_at = @now
 WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id AND f.read_at IS NULL
   AND (@every::bool OR f.id = ANY(@ids::uuid[]) OR f.conversation_id = sqlc.narg(conversation_id)::uuid);
 
--- name: MarkFeedReadUpTo :exec
+-- name: MarkFeedReadUpTo :execrows
 UPDATE member_feed SET read_at = @now
 WHERE workspace_id = @workspace_id AND member_id = @member_id AND conversation_id = @conversation_id::uuid
   AND read_at IS NULL AND (created_at <= @up_to OR message_id IS NULL OR event = 'scheduled_send_failed');
@@ -127,23 +130,27 @@ UPDATE member_feed f SET done_at = NULL
 WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id AND f.done_at IS NOT NULL
   AND (@every::bool OR f.id = ANY(@ids::uuid[]) OR f.conversation_id = sqlc.narg(conversation_id)::uuid);
 
--- name: WakeDueFeed :execrows
+-- name: WakeDueFeed :many
 UPDATE member_feed f SET snoozed_until = NULL, returned_at = @now, sort_at = @now, read_at = NULL
 WHERE f.workspace_id = @workspace_id AND f.id IN (
     SELECT x.id FROM member_feed x
     WHERE x.workspace_id = @workspace_id AND x.snoozed_until <= @now AND x.done_at IS NULL
     ORDER BY x.snoozed_until
     LIMIT @lim
-    FOR UPDATE SKIP LOCKED);
+    FOR UPDATE SKIP LOCKED)
+RETURNING f.member_id;
 
--- name: WakeFeedOnReply :execrows
+-- name: WakeFeedOnReply :many
 UPDATE member_feed SET snooze_until_reply = false, returned_at = @now, sort_at = @now, read_at = NULL
-WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id::uuid AND snooze_until_reply AND done_at IS NULL;
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id::uuid AND snooze_until_reply AND done_at IS NULL
+RETURNING member_id;
 
--- name: MarkBroadcastFeedRead :exec
+-- name: MarkBroadcastFeedRead :many
 UPDATE member_feed SET read_at = @now
-WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL;
+WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL
+RETURNING member_id;
 
--- name: DeleteUnreadBroadcastFeed :exec
+-- name: DeleteUnreadBroadcastFeed :many
 DELETE FROM member_feed
-WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL;
+WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL
+RETURNING member_id;

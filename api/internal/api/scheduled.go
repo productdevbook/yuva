@@ -501,7 +501,7 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 			events = applyNotificationEvents(events, parseNotificationUpdate(o.Events))
 		}
 	}
-	if err := recordFeed(ctx, s.st.Queries, ws, oas.FeedScheduledSendFailed, []uuid.UUID{r.ID}, c.ID, &msg.ID, "", s.now()); err != nil {
+	if err := s.recordFeed(ctx, s.st.Queries, ws, oas.FeedScheduledSendFailed, []uuid.UUID{r.ID}, c.ID, &msg.ID, "", s.now()); err != nil {
 		return err
 	}
 	ch := notificationChannelsFor(events, oas.ScheduledSendFailed)
