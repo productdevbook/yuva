@@ -12,6 +12,7 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { AuthLayout, Pair } from "@/features/auth/AuthLayout"
 import { DraftPreview } from "@/features/oauth/DraftPreview"
+import { isManagerScope, ProductScope } from "@/features/oauth/ProductScope"
 import { ScopeList } from "@/features/oauth/ScopeList"
 import { API_KEY_SCOPES, OPT_IN_SCOPES } from "@/features/settings/connections/apiText"
 import { PickField } from "@/features/settings/inputs"
@@ -55,6 +56,10 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
   const asked = defaultScopes(req, offered)
   const [scopes, setScopes] = useState(() => asked)
   const [draftsOnly, setDraftsOnly] = useState(false)
+  const [only, setOnly] = useState<string[] | null>(null)
+  const manager = asked.some(isManagerScope)
+  const limited = only !== null && !manager
+  const granted = limited ? scopes.filter((s) => !isManagerScope(s)) : scopes
   const mayAsk = offered.some((s) => s === "messages:write" || s === "drafts:send")
   const maySend = !!workspace?.may_send && !draftsOnly
   const unavailable = (req.requested_scopes ?? []).filter((s) => !offered.includes(s as ApiKeyScope)).join(", ")
@@ -68,7 +73,12 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
       unwrap(
         api.POST("/v1/oauth/requests/{oauthRequestId}/approve", {
           params: { path },
-          body: { workspace_id: workspaceId, scopes, drafts_only: draftsOnly },
+          body: {
+            workspace_id: workspaceId,
+            scopes: granted,
+            drafts_only: draftsOnly,
+            ...(limited ? { inbox_ids: only } : {}),
+          },
         })
       ),
     onSuccess,
@@ -127,7 +137,9 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
             <Button
               type="submit"
               form="consent"
-              disabled={busy || !workspace || scopes.length === 0 || offered.length === 0}
+              disabled={
+                busy || !workspace || granted.length === 0 || offered.length === 0 || (limited && only.length === 0)
+              }
             >
               {approve.isPending && <Spinner data-icon="inline-start" />}
               <Trans>Allow</Trans>
@@ -151,7 +163,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
         className="flex flex-col gap-5"
         onSubmit={(e) => {
           e.preventDefault()
-          if (scopes.length > 0 && workspace) approve.mutate()
+          if (granted.length > 0 && workspace && !(limited && only.length === 0)) approve.mutate()
         }}
       >
         <p className="flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm text-muted-foreground">
@@ -238,6 +250,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
               onChange={(id) => {
                 setWorkspaceId(id)
                 setDraftsOnly(false)
+                setOnly(null)
                 setScopes(defaultScopes(req, offeredBy(req, id)))
               }}
             />
@@ -247,10 +260,13 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
                 <Trans>Your role in this workspace cannot give any of the access this app asks for.</Trans>
               </p>
             ) : (
+              <ProductScope inboxes={workspace?.inboxes ?? []} value={only} onChange={setOnly} manager={manager} />
+            )}
+            {offered.length > 0 && (
               <ScopeList
                 key={workspaceId}
                 asked={asked}
-                more={offered.filter((s) => !asked.includes(s))}
+                more={offered.filter((s) => !asked.includes(s) && !(limited && isManagerScope(s)))}
                 value={scopes}
                 unavailable={unavailable}
                 onChange={setScopes}

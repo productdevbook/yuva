@@ -3,6 +3,7 @@ import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query"
 import { BlocksIcon, TerminalIcon } from "lucide-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { GrantProducts } from "@/components/GrantProducts"
 import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
 import { AccountBox, AccountRow, RowIcon } from "@/features/account/AccountBox"
@@ -40,6 +41,17 @@ export function AppsBox() {
       void qc.invalidateQueries({ queryKey: keys.oauthGrants(ws) })
     },
   })
+  const limitedIn = me.memberships.filter((_, i) => lists[i]?.data?.some((g) => g.inbox_ids))
+  const inboxLists = useQueries({
+    queries: limitedIn.map((m) => ({
+      queryKey: ["account", "inboxes", m.workspace.id],
+      queryFn: () =>
+        unwrap(api.GET("/v1/inboxes", { params: { header: { "Yuva-Workspace": m.workspace.id } } })).then(
+          (r) => r.items
+        ),
+    })),
+  })
+  const inboxesOf = (ws: string) => inboxLists[limitedIn.findIndex((m) => m.workspace.id === ws)]?.data ?? []
   const rows = me.memberships.flatMap((m, i) =>
     (lists[i]?.data ?? []).map((g) => ({ ws: m.workspace, g, current: m.workspace.id === workspaceId }))
   )
@@ -92,6 +104,7 @@ export function AppsBox() {
                 )}
                 {" · "}
                 <Plural value={n} one="# request this month" other="# requests this month" />
+                <GrantProducts ids={g.inbox_ids} inboxes={inboxesOf(ws.id)} />
               </>
             }
             end={

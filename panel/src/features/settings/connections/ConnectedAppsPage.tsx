@@ -1,6 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 
 import { CopyText } from "@/components/CopyText"
+import { GrantProducts } from "@/components/GrantProducts"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { API_KEY_SCOPES, useApiText } from "@/features/settings/connections/apiText"
@@ -14,7 +15,7 @@ import type { OAuthGrant } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatRelative } from "@/lib/format"
 import { useSession } from "@/lib/session"
-import { useMemberMap } from "@/lib/workspace"
+import { useInboxes, useMemberMap } from "@/lib/workspace"
 
 function useHints() {
   const { t } = useLingui()
@@ -43,6 +44,7 @@ function GrantRow({ g, onRevoke }: { g: OAuthGrant; onRevoke: () => void }) {
   const { t, i18n } = useLingui()
   const text = useApiText()
   const members = useMemberMap()
+  const inboxes = useInboxes().data ?? []
   const { canManage, membership } = useSession()
   const member = members.get(g.member_id)
   const used = g.last_used_at && formatRelative(g.last_used_at, i18n.locale)
@@ -67,6 +69,7 @@ function GrantRow({ g, onRevoke }: { g: OAuthGrant; onRevoke: () => void }) {
           {used ? <Trans>last used {used}</Trans> : <Trans>never used</Trans>}
           {" · "}
           <Plural value={g.requests_this_month} one="# request this month" other="# requests this month" />
+          <GrantProducts ids={g.inbox_ids} inboxes={inboxes} />
           <span className="block text-foreground" title={g.scopes.map((s) => text.scope[s]).join("\n")}>
             {all ? (
               <Trans>Every permission the member’s role allows.</Trans>
