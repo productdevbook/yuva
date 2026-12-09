@@ -101,7 +101,7 @@ msgstr "Egy verziót legfeljebb tízpercenként őrzünk meg szerkesztés közbe
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "Kiemelőszín"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "Középre"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "Logó cseréje"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "Szín"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "Szín és logó"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "Egymás alatt keskeny képernyőkön."
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "Nem kötelező. A kiemelőszín a gombokon és a linkeken jelenik meg, a logó pedig a sablonét váltja le."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "Válassz képet a könyvtáradból."
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "Logó kiválasztása vagy feltöltése"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "Link eltávolítása"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "Logó eltávolítása"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

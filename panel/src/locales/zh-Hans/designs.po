@@ -101,7 +101,7 @@ msgstr "编辑时最多每十分钟保留一个版本,手动保存、恢复版�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "强调色"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "居中"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "更换徽标"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "颜色"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "颜色和徽标"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "在窄屏幕上上下堆叠。"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "可选。强调色用于按钮和链接，徽标会替换模板中的徽标。"
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "从你的图库中选择图片。"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "选择或上传徽标"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "移除链接"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "移除徽标"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

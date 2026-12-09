@@ -466,7 +466,7 @@ msgstr "{0} ni e-poštni naslov"
 #. placeholder {0}: num(leavers.recent.count)
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} left in the last {days} days"
-msgstr ""
+msgstr "V zadnjih {days} dneh se jih je odjavilo: {0}"
 
 #. placeholder {0}: number.format(rows.length)
 #: src/features/reports/team/TeamReport.tsx
@@ -510,7 +510,7 @@ msgstr "{0} od {1}; najnovejši in tisti, ki še zamujajo, so na vrhu."
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} of them from {1}"
-msgstr ""
+msgstr "od tega {0} iz množičnega sporočila {1}"
 
 #. placeholder {0}: number.format(s.open_feedback)
 #: src/features/docs/DocsTop.tsx
@@ -536,7 +536,7 @@ msgstr "Strani: {0}"
 #. placeholder {0}: num(leavers.total)
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} people have left this list"
-msgstr ""
+msgstr "Ta seznam je zapustilo {0} oseb"
 
 #. placeholder {0}: n.format(recipients)
 #: src/features/status/RecentNotices.tsx
@@ -666,7 +666,7 @@ msgstr "Prispelo je pogovorov: {came}, zaključenih: {finished}."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{cancel, plural, one {An import you do not start is cancelled after # day.} other {An import you do not start is cancelled after # days.}}"
-msgstr ""
+msgstr "{cancel, plural, one {Uvoz, ki ga ne zaženete, se po # dnevu prekliče.} two {Uvoz, ki ga ne zaženete, se po # dneh prekliče.} few {Uvoz, ki ga ne zaženete, se po # dneh prekliče.} other {Uvoz, ki ga ne zaženete, se po # dneh prekliče.}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
@@ -1038,7 +1038,7 @@ msgstr "Prejetih: {incoming}, poslanih: {outgoing}"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
-msgstr ""
+msgstr "{kept, plural, one {Zavrnjene vrstice se hranijo # dan po koncu uvoza.} two {Zavrnjene vrstice se hranijo # dneva po koncu uvoza.} few {Zavrnjene vrstice se hranijo # dni po koncu uvoza.} other {Zavrnjene vrstice se hranijo # dni po koncu uvoza.}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1129,6 +1129,10 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# sporočilo} two {# sporočili} few {# sporočila} other {# sporočil}}"
 
+#: src/features/conversation/composer/useTriggers.ts
+msgid "{n, plural, one {# member} other {# members}}"
+msgstr "{n, plural, one {# član} two {# člana} few {# člani} other {# članov}}"
+
 #: src/features/oauth/ScopeList.tsx
 msgid "{n, plural, one {# more permission it did not ask for} other {# more permissions it did not ask for}}"
 msgstr "{n, plural, one {Še # dovoljenje, ki ga ni zahtevalo} two {Še # dovoljenji, ki ju ni zahtevalo} few {Še # dovoljenja, ki jih ni zahtevalo} other {Še # dovoljenj, ki jih ni zahtevalo}}"
@@ -1136,6 +1140,10 @@ msgstr "{n, plural, one {Še # dovoljenje, ki ga ni zahtevalo} two {Še # dovolj
 #: src/features/account/MemberAccount.tsx
 msgid "{n, plural, one {# passkey} other {# passkeys}}"
 msgstr "{n, plural, one {# passkey} two {# passkeya} few {# passkeyi} other {# passkeyev}}"
+
+#: src/features/conversation/composer/useMentions.ts
+msgid "{n, plural, one {# person will be notified} other {# people will be notified}}"
+msgstr "{n, plural, one {Obveščena bo # oseba} two {Obveščeni bosta # osebi} few {Obveščene bodo # osebe} other {Obveščenih bo # oseb}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
@@ -1233,7 +1241,7 @@ msgstr "{n} premaknjenih v koš"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "{n} people"
-msgstr ""
+msgstr "{n} oseb"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "{n} reopened"
@@ -1396,7 +1404,7 @@ msgstr "{name} prek {via}"
 
 #: src/features/notifications/feedText.ts
 msgid "{name} was approved"
-msgstr ""
+msgstr "Potrjeno: {name}"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
@@ -1422,17 +1430,13 @@ msgstr "Nastavitve za {name} za vse člane."
 msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
 msgstr "{names} imajo po dva vnosa. Z združitvijo se njihovi pogovori, naslovi in opombe zberejo pri eni osebi."
 
-#: src/features/conversation/composer/useReply.ts
+#: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
 msgstr "Obvestilo bodo dobili: {names}"
 
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} za premik, {enter} za odpiranje, {select} za izbiro."
-
-#: src/features/conversation/composer/useReplyStatus.ts
-msgid "{notified} will be notified"
-msgstr "Obvestilo bodo dobili: {notified}"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
@@ -1686,7 +1690,7 @@ msgstr "{retention, plural, one {Vnosi se hranijo # dan.} two {Vnosi se hranijo 
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "{reviewer} has to approve it before it is scheduled."
-msgstr ""
+msgstr "{reviewer} mora to potrditi, preden se načrtuje."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "{revoked, plural, one {Show # revoked key} other {Show # revoked keys}}"
@@ -1706,7 +1710,7 @@ msgstr "Vrstic: {rows}."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{running, plural, one {# import runs at a time in a workspace.} other {# imports run at a time in a workspace.}}"
-msgstr ""
+msgstr "{running, plural, one {V delovnem prostoru hkrati teče # uvoz.} two {V delovnem prostoru hkrati tečeta # uvoza.} few {V delovnem prostoru hkrati tečejo # uvozi.} other {V delovnem prostoru hkrati teče # uvozov.}}"
 
 #: src/features/inbox/ListHint.tsx
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
@@ -1714,7 +1718,7 @@ msgstr "{select} izbere, {shift} in klik izbereta obseg, {escape} počisti izbor
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
-msgstr ""
+msgstr "Poslana e-sporočila: {sent}"
 
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
@@ -1819,11 +1823,11 @@ msgstr "{who} je odgovoril(a) na vaše posredovanje"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} approved {name}"
-msgstr ""
+msgstr "{who} je potrdil(a): {name}"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} asks for changes to {name}"
-msgstr ""
+msgstr "{who} prosi za spremembe v: {name}"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} asks you to approve {name}"
@@ -1831,7 +1835,7 @@ msgstr "{who} vas prosi, da odobrite {name}"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "{who} asks you to approve this broadcast. Approving schedules it."
-msgstr ""
+msgstr "{who} vas prosi, da potrdite to množično sporočilo. S potrditvijo se načrtuje."
 
 #: src/features/notifications/feedText.ts
 msgid "{who} assigned {contact}’s conversation to you"
@@ -2035,7 +2039,7 @@ msgstr "7 dni"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "90 days"
-msgstr ""
+msgstr "90 dni"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/team/columns.tsx
@@ -2076,7 +2080,7 @@ msgstr "A broadcast or triggered e-mail that is scheduled, running or paused sti
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "A broadcast pauses itself when {pauseBounce} of its mail bounces or {pauseComplaint} is reported as spam."
-msgstr ""
+msgstr "Množično sporočilo se samo začasno ustavi, ko se vrne {pauseBounce} pošte ali je {pauseComplaint} prijavljenih kot neželena pošta."
 
 #: src/features/broadcasts/BroadcastAside.tsx
 msgid "A broadcast that reaches a limit pauses itself."
@@ -2269,7 +2273,7 @@ msgstr "Prazna vrednost tukaj sledi cilju za vse izdelke."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "A file is at most {size} and {rows} rows."
-msgstr ""
+msgstr "Datoteka ima lahko največ {size} in {rows} vrstic."
 
 #: src/lib/errors.ts
 msgid "A file's content does not match its type. Check the file and try again."
@@ -2448,7 +2452,7 @@ msgstr "Stran se tu prikaže s prvo oceno ali vprašanjem."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "A page of its own for this list, with nothing to install. People always confirm by e-mail before they are subscribed, even when the list does not ask for it otherwise."
-msgstr ""
+msgstr "Lastna stran za ta seznam, brez česar koli za namestitev. Ljudje vedno potrdijo prijavo po e-pošti, tudi če seznam tega sicer ne zahteva."
 
 #: src/features/status/StatusSettings.tsx
 msgid "A page or a mailto: link where customers get help."
@@ -2606,7 +2610,7 @@ msgstr "Prijava se mora vrniti v 10 minutah in deluje enkrat. Prijavite se znova
 
 #: src/lib/errors.ts
 msgid "A sign-off needs a second owner or admin. Invite one in the team settings first."
-msgstr ""
+msgstr "Potrditev zahteva drugega lastnika ali skrbnika. Najprej ga povabite v nastavitvah ekipe."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
@@ -2901,7 +2905,7 @@ msgstr "Dodaj naročnika na {listName}"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
-msgstr ""
+msgstr "Dodaj vrednost"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Add a web chat channel"
@@ -2931,7 +2935,7 @@ msgstr "Dodaj naslov"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "Add an attribute that is the same for everyone in the file, such as the event they signed up at. It only fills keys a contact does not have yet, and it is not consent."
-msgstr ""
+msgstr "Dodajte atribut, ki je enak za vse v datoteki, na primer dogodek, na katerega so se prijavili. Izpolni le ključe, ki jih stik še nima, in ni privolitev."
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Add an e-mail address"
@@ -3507,7 +3511,7 @@ msgstr "Vse ekipe"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "All triggered e-mails together, compared with the {days} days before. Yuva counts clicks and replies; it does not track opens."
-msgstr ""
+msgstr "Vsa sprožena e-sporočila skupaj, v primerjavi s prejšnjimi {days} dnevi. Yuva šteje klike in odgovore; odpiranj ne spremlja."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "all unassigned"
@@ -3810,7 +3814,7 @@ msgstr "Lastnika ni mogoče odstraniti. Najprej mu spremenite vlogo."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "An owner or admin has to approve it before it is scheduled."
-msgstr ""
+msgstr "Lastnik ali skrbnik mora to potrditi, preden se načrtuje."
 
 #: src/features/overview/OverviewPage.tsx
 msgid "An owner or admin of the workspace can give you access."
@@ -3917,15 +3921,15 @@ msgstr "Another member has already linked this Slack user."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners or admins, and only an owner can turn it off again."
-msgstr ""
+msgstr "Drug lastnik ali skrbnik mora množično sporočilo potrditi, preden se načrtuje. Potrebna sta vsaj dva lastnika ali skrbnika, izklopi pa ga lahko samo lastnik."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn this off again."
-msgstr ""
+msgstr "Drug lastnik ali skrbnik mora množično sporočilo potrditi, preden se načrtuje. Izklopi ga lahko samo lastnik."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Another owner or admin has to approve this broadcast before it goes out. Ask for a sign-off."
-msgstr ""
+msgstr "Drug lastnik ali skrbnik mora to množično sporočilo potrditi, preden se pošlje. Zaprosite za potrditev."
 
 #: src/features/public/errors.ts
 msgid "Another page already uses this address, now or before."
@@ -4044,7 +4048,7 @@ msgstr "Katera koli od izbranih oznak."
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Any owner or admin"
-msgstr ""
+msgstr "Kateri koli lastnik ali skrbnik"
 
 #: src/features/settings/connections/WebhookFields.tsx
 msgid "Any public http or https address, without a user name or password."
@@ -4209,7 +4213,7 @@ msgstr "Odobri {address}"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Approve and schedule"
-msgstr ""
+msgstr "Potrdi in načrtuj"
 
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
@@ -4313,7 +4317,7 @@ msgstr "Zahtevaj oceno po zaprtju"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for a sign-off"
-msgstr ""
+msgstr "Zaprosi za potrditev"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
@@ -4326,11 +4330,11 @@ msgstr "Zahtevaj odobritev"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
-msgstr ""
+msgstr "Zaprosi za spremembe"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
-msgstr ""
+msgstr "Zaprosi za potrditev"
 
 #: src/features/migrations/ways.ts
 msgid "Ask the admin of your mail server to deliver {address} to the address below instead of to {provider}."
@@ -4358,7 +4362,7 @@ msgstr "Vprašal(a)"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Asked by {who} on {asked}."
-msgstr ""
+msgstr "Zaprosil(a) {who}, {asked}."
 
 #: src/features/broadcasts/Activity.tsx
 msgid "asked for a sign-off"
@@ -4374,7 +4378,7 @@ msgstr "Zaprosil(a) za dovoljenje za pošiljanje množičnih pošiljk"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Asked to go out on {at}."
-msgstr ""
+msgstr "Zaprošeno za pošiljanje {at}."
 
 #: src/lib/enums.ts
 msgid "Asked to subscribe"
@@ -4520,7 +4524,7 @@ msgstr "Vsaj 3 znaki"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "At least 3 letters of the address"
-msgstr ""
+msgstr "Vsaj 3 črke naslova"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "At least one target; each up to 525,600 minutes. Warning from 0 to 1,440 minutes."
@@ -4622,7 +4626,7 @@ msgstr "Atribut"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Attribute key"
-msgstr ""
+msgstr "Ključ atributa"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "Attribute key for {header}"
@@ -4634,7 +4638,7 @@ msgstr "Ključ atributa za {name}"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Attribute key, such as event"
-msgstr ""
+msgstr "Ključ atributa, na primer event"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx
@@ -4690,7 +4694,7 @@ msgstr "Na voljo do {until}"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Awaiting sign-off"
-msgstr ""
+msgstr "Čaka na potrditev"
 
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -4857,7 +4861,7 @@ msgstr "Blokirano"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Blocked addresses"
-msgstr ""
+msgstr "Blokirani naslovi"
 
 #: src/lib/enums.ts
 msgid "Blocked contact"
@@ -5057,12 +5061,12 @@ msgstr "Za množična sporočila so potrebni pravno ime, poštni naslov in stik.
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcasts need a sign-off"
-msgstr ""
+msgstr "Množična sporočila zahtevajo potrditev"
 
 #. placeholder {0}: listId ? "The people stay subscribed." : "Support replies still reach them."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
-msgstr ""
+msgstr "Množična sporočila te naslove preskočijo. {0}"
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5118,7 +5122,7 @@ msgstr "Po jeziku"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "By list"
-msgstr ""
+msgstr "Po seznamu"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -5168,7 +5172,7 @@ msgstr "Ime kampanje"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Campaign tags"
-msgstr ""
+msgstr "Oznake kampanje"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
@@ -5382,7 +5386,7 @@ msgstr "Spremeni čas"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Change what they asked for, then ask again from Review and send."
-msgstr ""
+msgstr "Spremenite, kar so zahtevali, nato znova zaprosite v koraku Preglej in pošlji."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Change, delete and merge contacts"
@@ -5398,11 +5402,11 @@ msgstr "Spremenil(a) čas hrambe pogovorov z {from} na {to}"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Changed since {at}"
-msgstr ""
+msgstr "Spremenjeno od {at}"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Changed since it was asked for. The reviewer sees what is different."
-msgstr ""
+msgstr "Spremenjeno, odkar je bilo zaprošeno. Pregledovalec vidi, kaj je drugače."
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the {protocol} single sign-on provider"
@@ -5442,7 +5446,7 @@ msgstr "Spremembe se uporabijo, ko jih izberete; tema, gostota, pogled e-pošte 
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Changes asked for"
-msgstr ""
+msgstr "Zahtevane spremembe"
 
 #: src/app/CommandMenu.tsx
 msgid "changes the scope"
@@ -5454,7 +5458,7 @@ msgstr "Spremembe članov, ključev, webhookov in drugih občutljivih nastavitev
 
 #: src/features/notifications/feedText.ts
 msgid "Changes were asked for in {name}"
-msgstr ""
+msgstr "Zahtevane so bile spremembe v: {name}"
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Changes when you send"
@@ -5777,7 +5781,7 @@ msgstr "Kliknjeno"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
-msgstr ""
+msgstr "Kliki na zasnovo"
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Client ID"
@@ -6537,11 +6541,11 @@ msgstr "Država"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Counts from {bounceMin} e-mails."
-msgstr ""
+msgstr "Šteje se od {bounceMin} e-sporočil."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Counts from {complaintMin} e-mails. Mail providers ask you to stay under {target}."
-msgstr ""
+msgstr "Šteje se od {complaintMin} e-sporočil. Ponudniki pošte zahtevajo, da ostanete pod {target}."
 
 #: src/features/public/usePropertyOptions.tsx
 msgid "Counts page views of the public page without cookies."
@@ -7291,7 +7295,7 @@ msgstr "Izbrisan nabiralnik"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Deleted lists"
-msgstr ""
+msgstr "Izbrisani seznami"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -7784,7 +7788,7 @@ msgstr "Spustite datoteke, da jih priložite odgovoru"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Drop the request"
-msgstr ""
+msgstr "Umakni prošnjo"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Due {at}"
@@ -7913,7 +7917,7 @@ msgstr "Vsako dejanje enkrat, največ 10. Opombo vidi samo ekipa."
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Each attribute can be used once, and not on a column too."
-msgstr ""
+msgstr "Vsak atribut lahko uporabite samo enkrat, in ne tudi pri stolpcu."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "Each choice applies at once, for this product only."
@@ -8639,7 +8643,7 @@ msgstr "Številke po jeziku"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Figures by list"
-msgstr ""
+msgstr "Številke po seznamu"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -9308,15 +9312,19 @@ msgstr "Pojdi na korak Ekipa"
 #: src/features/broadcasts/GoalPicker.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
-msgstr ""
+msgstr "Cilj"
 
 #: src/features/reports/ReportNav.tsx
 msgid "Goals"
 msgstr "Cilji"
 
+#: src/features/notifications/feedText.ts
+msgid "goes out {when}"
+msgstr "pošlje se {when}"
+
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Goes to {people} people."
-msgstr ""
+msgstr "Poslano bo {people} osebam."
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
@@ -9670,7 +9678,7 @@ msgstr "Gostitelj"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "Hosted sign-up page"
-msgstr ""
+msgstr "Gostovana stran za prijavo"
 
 #: src/features/public/OwnDomain.tsx
 msgid "Hostname"
@@ -9824,7 +9832,7 @@ msgstr "Preverjanje HTTP"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "I checked it and it goes to {people} people."
-msgstr ""
+msgstr "Preveril(a) sem in poslano bo {people} osebam."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "I confirm that this person agreed to get e-mails from this list as described above, and that we can show how and when if asked."
@@ -10005,7 +10013,7 @@ msgstr "Uvozi iz datoteke CSV"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Import limits"
-msgstr ""
+msgstr "Omejitve uvoza"
 
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10547,7 +10555,7 @@ msgstr "Končati se mora v brskalniku člana, ki jo je začel. Začnite jo znova
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
-msgstr ""
+msgstr "Potreben je javen seznam, ki ni arhiviran, in kanal, ki lahko pošilja."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -10936,7 +10944,7 @@ msgstr "Jezik za ohranitev"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Language versions"
-msgstr ""
+msgstr "Jezikovne različice"
 
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/Details.tsx
@@ -10969,7 +10977,7 @@ msgstr "Zadnjih {0} dni"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Last {days} days"
-msgstr ""
+msgstr "Zadnjih {days} dni"
 
 #: src/features/reports/period.ts
 msgid "Last 12 months"
@@ -11016,7 +11024,7 @@ msgstr "Zadnja dejavnost"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Last change by {by}."
-msgstr ""
+msgstr "Zadnja sprememba: {by}."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
@@ -11277,7 +11285,7 @@ msgstr "Omeji tempo"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Limits"
-msgstr ""
+msgstr "Omejitve"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear makes the signing secret; you paste it above."
@@ -12673,7 +12681,7 @@ msgstr "Imena do 80 znakov; sprememba je takoj vidna vsem članom. Nov logotip s
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Needed to ask for changes"
-msgstr ""
+msgstr "Potrebno za zahtevo sprememb"
 
 #: src/app/ProductItems.tsx
 #: src/features/overview/ProductTable.tsx
@@ -13121,7 +13129,7 @@ msgstr "Še ni poskusa."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
-msgstr ""
+msgstr "Ni blokiranih naslovov"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13302,7 +13310,7 @@ msgstr "Ni naslova pošiljatelja"
 
 #: src/features/broadcasts/GoalPicker.tsx
 msgid "No goal"
-msgstr ""
+msgstr "Brez cilja"
 
 #: src/features/status/ComponentForms.tsx
 msgid "No group"
@@ -13701,6 +13709,10 @@ msgstr "V tem obdobju ni nihče odgovoril ali česa zaprl."
 msgid "Nobody here yet"
 msgstr "Tu še nikogar ni"
 
+#: src/features/conversation/composer/useMentions.ts
+msgid "Nobody in {handles} sees this inbox, so no one there is notified."
+msgstr "Nihče iz {handles} ne vidi tega nabiralnika, zato tam nihče ne dobi obvestila."
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Na seznamu prejemnikov še nikogar ni."
@@ -14013,7 +14025,7 @@ msgstr "Opomba o tej osebi"
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Note for the reviewer"
-msgstr ""
+msgstr "Opomba za pregledovalca"
 
 #: src/features/conversation/header/AssignList.tsx
 msgid "Note for the teammate"
@@ -14220,7 +14232,7 @@ msgstr "Tu ni bilo nič odprto, odgovorjeno ali zaprto. Poskusite z daljšim obd
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
-msgstr ""
+msgstr "V tem obdobju ni bilo poslano nič."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14595,6 +14607,7 @@ msgstr "Enočrkovne bližnjice delujejo takoj, ko pritisnete tipko zunaj besedil
 msgid "Online"
 msgstr "Na spletu"
 
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonMeta.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -14615,7 +14628,7 @@ msgstr "To lahko izbere samo član, prijavljen kot on sam; ključi API in poveza
 
 #: src/lib/errors.ts
 msgid "Only a signed-in member can answer a sign-off."
-msgstr ""
+msgstr "Na potrditev lahko odgovori samo prijavljen član."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Only add people who agreed to get this list. What you enter here is kept as their consent record."
@@ -14786,7 +14799,7 @@ msgstr "Samo naslov, brez prikaznega imena; nanj se pošlje koda za preverjanje.
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Only the newest 500 are listed."
-msgstr ""
+msgstr "Prikazanih je samo 500 najnovejših."
 
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Only the owner of a personal mailbox manages its settings."
@@ -15535,7 +15548,7 @@ msgstr "Ustavi obvestila"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "paused"
-msgstr ""
+msgstr "začasno ustavljeno"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/migrations/text.ts
@@ -15815,7 +15828,7 @@ msgstr "Izberite polje"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Pick a goal to see how many visits from this campaign’s links reached it."
-msgstr ""
+msgstr "Izberite cilj in videli boste, koliko obiskov s povezav te kampanje ga je doseglo."
 
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -15911,7 +15924,7 @@ msgstr "Izberite odprt incident ali vzdrževanje"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Pick another time"
-msgstr ""
+msgstr "Izberi drug čas"
 
 #: src/features/broadcasts/HoursFields.tsx
 msgid "Pick at least 30 minutes"
@@ -16935,7 +16948,7 @@ msgstr "Zavrnil(a) prijavo z enotno prijavo ({protocol}) osebe {who}: {reason}"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Refused by the mail server"
-msgstr ""
+msgstr "Zavrnil poštni strežnik"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Refused your mail on {date}"
@@ -17203,7 +17216,7 @@ msgstr "Želite odstraniti ta zapisek?"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Remove this value"
-msgstr ""
+msgstr "Odstrani to vrednost"
 
 #: src/features/migrations/Access.tsx
 msgid "Remove Yuva's access in Microsoft"
@@ -17710,7 +17723,7 @@ msgstr "Nadaljuj zdaj"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "resumed"
-msgstr ""
+msgstr "nadaljevano"
 
 #: src/features/status/Monitors.tsx
 msgid "Resumed"
@@ -17756,7 +17769,7 @@ msgstr "Pregled"
 #. placeholder {0}: b.name
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Review “{0}”"
-msgstr ""
+msgstr "Preglej »{0}«"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/ReviewDialog.tsx
@@ -17774,7 +17787,7 @@ msgstr "Preglej dvojnike"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
-msgstr ""
+msgstr "Preglej"
 
 #: src/features/linked/LinkedConversations.tsx
 #: src/features/settings/rules/RulesPage.tsx
@@ -17783,7 +17796,7 @@ msgstr "Preglej odgovor"
 
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Review the sign-off"
-msgstr ""
+msgstr "Preglej potrditev"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Review the text"
@@ -18293,7 +18306,7 @@ msgstr "Išči po vseh pogovorih"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
-msgstr ""
+msgstr "Išči blokirane naslove"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Search broadcasts"
@@ -18521,7 +18534,7 @@ msgstr "Poglej dostave"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
-msgstr ""
+msgstr "Poglej na zasnovi"
 
 #: src/features/status/Reach.tsx
 msgid "See subscribers"
@@ -18847,7 +18860,7 @@ msgstr "Pošiljajte prek svojega računa Amazon SES z njegovimi poverilnicami SM
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Send time"
-msgstr ""
+msgstr "Čas pošiljanja"
 
 #: src/features/broadcasts/TestForm.tsx
 msgid "Send to"
@@ -18974,7 +18987,7 @@ msgstr "Ure pošiljanja za »{name}«"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Sending is suspended when a limit is reached."
-msgstr ""
+msgstr "Ko je omejitev dosežena, se pošiljanje ustavi."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Sending kept failing, so Yuva gave up."
@@ -19782,7 +19795,7 @@ msgstr "Prijave na vaših domenah se preverjajo prek tega ponudnika identitete."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Sign-off"
-msgstr ""
+msgstr "Potrditev"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Sign-up sheet at the spring fair"
@@ -19865,7 +19878,7 @@ msgstr "Skrivnost za podpisovanje"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Since"
-msgstr ""
+msgstr "Od"
 
 #. placeholder {0}: formatDate(b.status_at, i18n.locale)
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -20179,7 +20192,7 @@ msgstr "Nekdo me omeni v opombi"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Someone on more than one list counts under the first list of the broadcast, so the rows add up to the total."
-msgstr ""
+msgstr "Kdor je na več seznamih, se šteje pri prvem seznamu množičnega sporočila, zato vrstice seštejejo v skupno vsoto."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Someone on several lists gets one mail, under the first list they are on in this order."
@@ -20376,7 +20389,7 @@ msgstr "Zaženite strežnik. VS Code vas prosi za prijavo v Yuvo in odpre vaš b
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "started"
-msgstr ""
+msgstr "zagnano"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
@@ -20444,7 +20457,7 @@ msgstr "Starts when a change to the person’s attributes makes them match, and 
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Starts, pauses and stops"
-msgstr ""
+msgstr "Zagoni, premori in ustavitve"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "STARTTLS (port 587)"
@@ -20574,7 +20587,7 @@ msgstr "Nehaj podpisovati"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "stopped"
-msgstr ""
+msgstr "ustavljeno"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -21215,11 +21228,11 @@ msgstr "The attribute that lists a person's groups."
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The author"
-msgstr ""
+msgstr "Avtor"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The author asked for {askedAt}."
-msgstr ""
+msgstr "Avtor je zaprosil za {askedAt}."
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The bot token is revoked in Slack; every product’s channels and every member’s Slack link are deleted. Replies in old threads no longer reach Yuva."
@@ -21235,7 +21248,7 @@ msgstr "Množično sporočilo „{title}“ je bilo poslano"
 
 #: src/lib/errors.ts
 msgid "The broadcast changed after you opened it. Look at the changes again, then answer."
-msgstr ""
+msgstr "Množično sporočilo se je po odprtju spremenilo. Poglejte spremembe znova, nato odgovorite."
 
 #: src/lib/errors.ts
 msgid "The broadcast changed in the meantime. Look at its state and try again."
@@ -21461,7 +21474,7 @@ msgstr "Razlog je naveden v razdelku o dostavljivosti spodaj."
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "The design as it was sent, with the people who opened a link in each block. Blocks without a number had no clicks."
-msgstr ""
+msgstr "Zasnova, kakršna je bila poslana, s številom ljudi, ki so kliknili povezavo v posameznem bloku. Bloki brez števila niso imeli klikov."
 
 #: src/features/compose/DesignCard.tsx
 msgid "The design goes in the recipient’s language. Merge fields show one person’s details, so it takes one recipient and no Cc."
@@ -21836,7 +21849,7 @@ msgstr "Povezava velja 7 dni."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
-msgstr ""
+msgstr "Seznam je zdaj zaseben, zato stran ne prikazuje ničesar. V nastavitvah ga nastavite kot javnega."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "The list sends in this inbox's name, and replies to its mail land there."
@@ -21876,7 +21889,7 @@ msgstr "Poštnega strežnika ni bilo mogoče doseči"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "The mailbox does not exist"
-msgstr ""
+msgstr "Nabiralnik ne obstaja"
 
 #: src/features/migrations/text.ts
 msgid "The mailbox has too many connections open. Close a mail app or wait a few minutes, then test again."
@@ -21884,7 +21897,7 @@ msgstr "Nabiralnik ima odprtih preveč povezav. Zaprite poštno aplikacijo ali p
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "The mailbox is full"
-msgstr ""
+msgstr "Nabiralnik je poln"
 
 #: src/lib/errors.ts
 msgid "The mailbox is larger than this server allows for one migration. Ask the server's operator."
@@ -21994,7 +22007,7 @@ msgstr "Število prejemnikov se je spremenilo, medtem ko ste gledali. Zdaj je {r
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The number of recipients changed. Check the new count and confirm again."
-msgstr ""
+msgstr "Število prejemnikov se je spremenilo. Preverite novo število in znova potrdite."
 
 #: src/features/public/SettingsForm.tsx
 msgid "The old address keeps redirecting if you change it."
@@ -22040,7 +22053,7 @@ msgstr "Stran odgovarja na"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The page cannot be turned on yet."
-msgstr ""
+msgstr "Strani še ni mogoče vklopiti."
 
 #: src/features/public/errors.ts
 msgid "The page does not offer this language. Add it in the settings first."
@@ -22271,7 +22284,7 @@ msgstr "Pravilo se izvede, ko se ujemajo vsi ti pogoji; brez njih pri vsakem pog
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
-msgstr ""
+msgstr "Enaka vrednost v vsaki vrstici"
 
 #. placeholder {0}: problem.reply.title
 #: src/features/settings/rules/RulesPage.tsx
@@ -22336,7 +22349,7 @@ msgstr "Ugled pošiljanja tega izdelka, ločen od drugih."
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "The sent version is not available, so this is the design as it is saved now."
-msgstr ""
+msgstr "Poslana različica ni na voljo, zato je to zasnova v trenutno shranjeni obliki."
 
 #: src/features/migrations/Detection.tsx
 msgid "The server {host} answered."
@@ -22514,7 +22527,7 @@ msgstr "E-sporočilo z vstopnico zamuja; odprl(a) sem nalogo."
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
-msgstr ""
+msgstr "Čas, ki ga je zahteval avtor, je minil. Izberite nov čas."
 
 #: src/features/status/monitorErrors.ts
 msgid "The timeout must be 1 to 30 seconds."
@@ -22696,7 +22709,7 @@ msgstr "Tu še ni strani. Ustvarijo jo lastniki in skrbniki."
 
 #: src/lib/errors.ts
 msgid "There is no sign-off waiting for an answer any more."
-msgstr ""
+msgstr "Nobena potrditev ne čaka več na odgovor."
 
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
@@ -22768,7 +22781,7 @@ msgstr "Prejmejo e-pošto s povezavo in obvestila začnejo prejemati šele, ko k
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
-msgstr ""
+msgstr "Dobijo obvestilo. Kdor potrdi, ga načrtuje."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -23452,7 +23465,7 @@ msgstr "Ta delovni prostor lahko pošilja množična sporočila, ko jih upravlja
 
 #: src/lib/errors.ts
 msgid "This workspace needs another owner or admin to sign off a broadcast before it is scheduled. Ask for a sign-off."
-msgstr ""
+msgstr "Ta delovni prostor zahteva, da množično sporočilo pred načrtovanjem potrdi drug lastnik ali skrbnik. Zaprosite za potrditev."
 
 #: src/app/SsoDialog.tsx
 msgid "This workspace requires single sign-on. Continue with your organisation's sign-in as {email} to keep working here."
@@ -23783,7 +23796,7 @@ msgstr "Spet vklopi obvestila"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "Turn off"
-msgstr ""
+msgstr "Izklopi"
 
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Turn off for service announcements to existing customers. Consent is needed either way; this is recorded in the consent export."
@@ -24443,7 +24456,7 @@ msgstr "Uporabi predlagani odgovor"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Use the time they asked for"
-msgstr ""
+msgstr "Uporabi čas, ki so ga zahtevali"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Use the usual choice"
@@ -24692,11 +24705,11 @@ msgstr "Obiski iz te kampanje"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Visits from this campaign’s links, from {from} to {to}, counted by Analytics without cookies. Analytics does not link a visit to a person, so these are visits, not recipients."
-msgstr ""
+msgstr "Obiski s povezav te kampanje od {from} do {to}, šteti z analitiko brez piškotkov. Analitika obiska ne poveže z osebo, zato so to obiski, ne prejemniki."
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "visits that reached the goal"
-msgstr ""
+msgstr "obiskov, ki so dosegli cilj"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Visits to your sites with utm_campaign={campaign} since sending started, counted by Analytics without cookies."
@@ -24753,7 +24766,7 @@ msgstr "Na odgovor čaka {waited}"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Waiting for a sign-off"
-msgstr ""
+msgstr "Čaka na potrditev"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -25087,7 +25100,7 @@ msgstr "Kaj bralci pišejo pod stranmi vašega spletnega mesta dokumentacije."
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "What should they look at?"
-msgstr ""
+msgstr "Kaj naj pogledajo?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "What should Yuva bring?"
@@ -25466,7 +25479,7 @@ msgstr "Kdo pošilja in o čem?"
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
-msgstr ""
+msgstr "Kdo naj to potrdi"
 
 #: src/features/reports/team/TeamReport.tsx
 msgid "Whole team"
@@ -25474,7 +25487,7 @@ msgstr "Vsa ekipa"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
-msgstr ""
+msgstr "Zakaj"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "Why first reply grew"
@@ -25500,7 +25513,7 @@ msgstr "Windows-1254 (turški Excel)"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "With “Send now” it goes out as soon as someone approves it."
-msgstr ""
+msgstr "Pri možnosti »Pošlji zdaj« se pošlje takoj, ko ga nekdo potrdi."
 
 #: src/features/conversation/header/Facts.tsx
 msgid "With {assigned}"
@@ -25566,7 +25579,7 @@ msgstr "Umakni povabilo za {email}"
 
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Withdraw the sign-off"
-msgstr ""
+msgstr "Umakni zahtevo za potrditev"
 
 #: src/features/broadcasts/Activity.tsx
 msgid "withdrew the sign-off request"
@@ -25639,7 +25652,7 @@ msgstr "Nastavitve delovnega prostora"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Workspace, last {days} days"
-msgstr ""
+msgstr "Delovni prostor, zadnjih {days} dni"
 
 #: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
@@ -25864,7 +25877,7 @@ msgstr "Ste edini lastnik delovnega prostora. Preden izbrišete svoj račun, tam
 
 #: src/lib/errors.ts
 msgid "You asked for this sign-off, so someone else has to answer it."
-msgstr ""
+msgstr "Za to potrditev ste zaprosili vi, zato mora odgovoriti nekdo drug."
 
 #: src/features/account/InvitesBox.tsx
 msgid "You can also accept the same invite with the link in your e-mail."

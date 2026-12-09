@@ -101,7 +101,7 @@ msgstr "Verzija se čuva najviše svakih deset minuta tijekom uređivanja, kad s
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "Naglasna boja"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "Središnje"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "Promijeni logotip"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "Boja"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "Boja i logotip"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "Jedan ispod drugog na uskim zaslonima."
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "Neobavezno. Naglasna boja koristi se za gumbe i poveznice, a logotip zamjenjuje logotip predloška."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "Odaberite sliku iz svoje biblioteke."
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "Odaberi ili učitaj logotip"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "Ukloni poveznicu"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "Ukloni logotip"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

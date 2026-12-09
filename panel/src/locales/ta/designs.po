@@ -101,7 +101,7 @@ msgstr "நீங்கள் திருத்தும்போது அத�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "அழுத்த நிறம்"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "மையம்"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "லோகோவை மாற்று"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "வண்ணம்"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "நிறமும் லோகோவும்"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "குறுகிய திரைகளில் ஒன்றன் க
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "விருப்பத்திற்குரியது. அழுத்த நிறம் பொத்தான்கள் மற்றும் இணைப்புகளுக்குப் பயன்படும், லோகோ டெம்ப்ளேட்டின் லோகோவை மாற்றும்."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "உங்கள் நூலகத்திலிருந்து ப�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "லோகோவைத் தேர்ந்தெடுக்கவும் அல்லது பதிவேற்றவும்"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "இணைப்பை அகற்று"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "லோகோவை அகற்று"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

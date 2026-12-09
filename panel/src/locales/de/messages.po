@@ -466,7 +466,7 @@ msgstr "{0} ist keine E-Mail-Adresse"
 #. placeholder {0}: num(leavers.recent.count)
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} left in the last {days} days"
-msgstr ""
+msgstr "{0} in den letzten {days} Tagen abgemeldet"
 
 #. placeholder {0}: number.format(rows.length)
 #: src/features/reports/team/TeamReport.tsx
@@ -510,7 +510,7 @@ msgstr "{0} von {1}; die neuesten und die noch verspäteten zuerst."
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} of them from {1}"
-msgstr ""
+msgstr "{0} davon von {1}"
 
 #. placeholder {0}: number.format(s.open_feedback)
 #: src/features/docs/DocsTop.tsx
@@ -536,7 +536,7 @@ msgstr "{0} Seiten"
 #. placeholder {0}: num(leavers.total)
 #: src/features/broadcasts/lists/Growth.tsx
 msgid "{0} people have left this list"
-msgstr ""
+msgstr "{0} Personen haben diese Liste verlassen"
 
 #. placeholder {0}: n.format(recipients)
 #: src/features/status/RecentNotices.tsx
@@ -666,7 +666,7 @@ msgstr "{came} Unterhaltungen eingegangen, {finished} erledigt."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{cancel, plural, one {An import you do not start is cancelled after # day.} other {An import you do not start is cancelled after # days.}}"
-msgstr ""
+msgstr "{cancel, plural, one {Ein Import, den Sie nicht starten, wird nach # Tag abgebrochen.} other {Ein Import, den Sie nicht starten, wird nach # Tagen abgebrochen.}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
@@ -1038,7 +1038,7 @@ msgstr "{incoming} empfangen, {outgoing} gesendet"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
-msgstr ""
+msgstr "{kept, plural, one {Abgelehnte Zeilen werden # Tag nach Ende eines Imports aufbewahrt.} other {Abgelehnte Zeilen werden # Tage nach Ende eines Imports aufbewahrt.}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1129,6 +1129,10 @@ msgstr "{n, plural, one {# Stunde nachdem sich jemand zum ersten Mal bei {inbox}
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# Mail} other {# Mails}}"
 
+#: src/features/conversation/composer/useTriggers.ts
+msgid "{n, plural, one {# member} other {# members}}"
+msgstr "{n, plural, one {# Mitglied} other {# Mitglieder}}"
+
 #: src/features/oauth/ScopeList.tsx
 msgid "{n, plural, one {# more permission it did not ask for} other {# more permissions it did not ask for}}"
 msgstr "{n, plural, one {# weitere Berechtigung, die nicht angefragt wurde} other {# weitere Berechtigungen, die nicht angefragt wurden}}"
@@ -1136,6 +1140,10 @@ msgstr "{n, plural, one {# weitere Berechtigung, die nicht angefragt wurde} othe
 #: src/features/account/MemberAccount.tsx
 msgid "{n, plural, one {# passkey} other {# passkeys}}"
 msgstr "{n, plural, one {# Passkey} other {# Passkeys}}"
+
+#: src/features/conversation/composer/useMentions.ts
+msgid "{n, plural, one {# person will be notified} other {# people will be notified}}"
+msgstr "{n, plural, one {# Person wird benachrichtigt} other {# Personen werden benachrichtigt}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
@@ -1233,7 +1241,7 @@ msgstr "{n} in den Papierkorb verschoben"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "{n} people"
-msgstr ""
+msgstr "{n} Personen"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "{n} reopened"
@@ -1396,7 +1404,7 @@ msgstr "{name} über {via}"
 
 #: src/features/notifications/feedText.ts
 msgid "{name} was approved"
-msgstr ""
+msgstr "{name} wurde freigegeben"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
@@ -1422,17 +1430,13 @@ msgstr "Einstellungen von {name} für jedes Mitglied."
 msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
 msgstr "{names} haben jeweils zwei Einträge. Beim Zusammenführen werden ihre Unterhaltungen, Adressen und Notizen in einer Person vereint."
 
-#: src/features/conversation/composer/useReply.ts
+#: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
 msgstr "{names} werden benachrichtigt"
 
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} zum Bewegen, {enter} zum Öffnen, {select} zum Auswählen."
-
-#: src/features/conversation/composer/useReplyStatus.ts
-msgid "{notified} will be notified"
-msgstr "{notified} werden benachrichtigt"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
@@ -1686,7 +1690,7 @@ msgstr "{retention, plural, one {Einträge werden # Tag aufbewahrt.} other {Eint
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "{reviewer} has to approve it before it is scheduled."
-msgstr ""
+msgstr "{reviewer} muss es freigeben, bevor es geplant wird."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "{revoked, plural, one {Show # revoked key} other {Show # revoked keys}}"
@@ -1706,7 +1710,7 @@ msgstr "{rows} Zeilen."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{running, plural, one {# import runs at a time in a workspace.} other {# imports run at a time in a workspace.}}"
-msgstr ""
+msgstr "{running, plural, one {# Import läuft gleichzeitig in einem Workspace.} other {# Importe laufen gleichzeitig in einem Workspace.}}"
 
 #: src/features/inbox/ListHint.tsx
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
@@ -1714,7 +1718,7 @@ msgstr "{select} wählt aus, {shift} und ein Klick wählen einen Bereich aus, {e
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
-msgstr ""
+msgstr "{sent} E-Mails gesendet"
 
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
@@ -1819,11 +1823,11 @@ msgstr "{who} hat auf Ihre Weiterleitung geantwortet"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} approved {name}"
-msgstr ""
+msgstr "{who} hat {name} freigegeben"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} asks for changes to {name}"
-msgstr ""
+msgstr "{who} bittet um Änderungen an {name}"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} asks you to approve {name}"
@@ -1831,7 +1835,7 @@ msgstr "{who} bittet Sie, {name} freizugeben"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "{who} asks you to approve this broadcast. Approving schedules it."
-msgstr ""
+msgstr "{who} bittet Sie, diesen Broadcast freizugeben. Mit der Freigabe wird er geplant."
 
 #: src/features/notifications/feedText.ts
 msgid "{who} assigned {contact}’s conversation to you"
@@ -2035,7 +2039,7 @@ msgstr "7 Tage"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "90 days"
-msgstr ""
+msgstr "90 Tage"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/team/columns.tsx
@@ -2076,7 +2080,7 @@ msgstr "Ein geplanter, laufender oder pausierter Versand oder eine ausgelöste E
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "A broadcast pauses itself when {pauseBounce} of its mail bounces or {pauseComplaint} is reported as spam."
-msgstr ""
+msgstr "Ein Broadcast pausiert sich selbst, wenn {pauseBounce} seiner E-Mails nicht zugestellt werden oder {pauseComplaint} als Spam gemeldet werden."
 
 #: src/features/broadcasts/BroadcastAside.tsx
 msgid "A broadcast that reaches a limit pauses itself."
@@ -2269,7 +2273,7 @@ msgstr "Eine hier leer gelassene Zahl folgt dem Ziel für alle Produkte."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "A file is at most {size} and {rows} rows."
-msgstr ""
+msgstr "Eine Datei darf höchstens {size} und {rows} Zeilen haben."
 
 #: src/lib/errors.ts
 msgid "A file's content does not match its type. Check the file and try again."
@@ -2448,7 +2452,7 @@ msgstr "Eine Seite erscheint hier mit ihrer ersten Bewertung oder Frage."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "A page of its own for this list, with nothing to install. People always confirm by e-mail before they are subscribed, even when the list does not ask for it otherwise."
-msgstr ""
+msgstr "Eine eigene Seite für diese Liste, ohne dass etwas installiert werden muss. Personen bestätigen immer per E-Mail, bevor sie angemeldet sind, auch wenn die Liste das sonst nicht verlangt."
 
 #: src/features/status/StatusSettings.tsx
 msgid "A page or a mailto: link where customers get help."
@@ -2606,7 +2610,7 @@ msgstr "Eine Anmeldung muss innerhalb von 10 Minuten zurückkommen und funktioni
 
 #: src/lib/errors.ts
 msgid "A sign-off needs a second owner or admin. Invite one in the team settings first."
-msgstr ""
+msgstr "Für eine Freigabe wird ein zweiter Eigentümer oder Admin benötigt. Laden Sie zuerst in den Team-Einstellungen jemanden ein."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
@@ -2901,7 +2905,7 @@ msgstr "Abonnenten zu {listName} hinzufügen"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
-msgstr ""
+msgstr "Wert hinzufügen"
 
 #: src/features/docs/ConnectSite.tsx
 msgid "Add a web chat channel"
@@ -2931,7 +2935,7 @@ msgstr "Adresse hinzufügen"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "Add an attribute that is the same for everyone in the file, such as the event they signed up at. It only fills keys a contact does not have yet, and it is not consent."
-msgstr ""
+msgstr "Fügen Sie ein Attribut hinzu, das für alle in der Datei gleich ist, etwa die Veranstaltung, bei der sie sich angemeldet haben. Es füllt nur Schlüssel, die ein Kontakt noch nicht hat, und ist keine Einwilligung."
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "Add an e-mail address"
@@ -3507,7 +3511,7 @@ msgstr "Alle Teams"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "All triggered e-mails together, compared with the {days} days before. Yuva counts clicks and replies; it does not track opens."
-msgstr ""
+msgstr "Alle ausgelösten E-Mails zusammen, verglichen mit den {days} Tagen davor. Yuva zählt Klicks und Antworten, aber keine Öffnungen."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "all unassigned"
@@ -3810,7 +3814,7 @@ msgstr "Ein Inhaber kann nicht entfernt werden. Ändere zuerst seine Rolle."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "An owner or admin has to approve it before it is scheduled."
-msgstr ""
+msgstr "Ein Eigentümer oder Admin muss es freigeben, bevor es geplant wird."
 
 #: src/features/overview/OverviewPage.tsx
 msgid "An owner or admin of the workspace can give you access."
@@ -3917,15 +3921,15 @@ msgstr "Ein anderes Mitglied hat diesen Slack-Benutzer bereits verknüpft."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners or admins, and only an owner can turn it off again."
-msgstr ""
+msgstr "Ein anderer Eigentümer oder Admin muss einen Broadcast freigeben, bevor er geplant wird. Dafür braucht es mindestens zwei Eigentümer oder Admins, und nur ein Eigentümer kann das wieder ausschalten."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn this off again."
-msgstr ""
+msgstr "Ein anderer Eigentümer oder Admin muss einen Broadcast freigeben, bevor er geplant wird. Nur ein Eigentümer kann das wieder ausschalten."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Another owner or admin has to approve this broadcast before it goes out. Ask for a sign-off."
-msgstr ""
+msgstr "Ein anderer Eigentümer oder Admin muss diesen Broadcast freigeben, bevor er rausgeht. Bitten Sie um eine Freigabe."
 
 #: src/features/public/errors.ts
 msgid "Another page already uses this address, now or before."
@@ -4044,7 +4048,7 @@ msgstr "Eines der gewählten Labels."
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Any owner or admin"
-msgstr ""
+msgstr "Jeder Eigentümer oder Admin"
 
 #: src/features/settings/connections/WebhookFields.tsx
 msgid "Any public http or https address, without a user name or password."
@@ -4209,7 +4213,7 @@ msgstr "{address} freigeben"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Approve and schedule"
-msgstr ""
+msgstr "Freigeben und planen"
 
 #: src/features/discussions/Thread.tsx
 msgid "Approve or show the post"
@@ -4313,7 +4317,7 @@ msgstr "Nach dem Schließen um eine Bewertung bitten"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for a sign-off"
-msgstr ""
+msgstr "Um Freigabe bitten"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
@@ -4326,11 +4330,11 @@ msgstr "Um Freigabe bitten"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
-msgstr ""
+msgstr "Um Änderungen bitten"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
-msgstr ""
+msgstr "Um Freigabe bitten"
 
 #: src/features/migrations/ways.ts
 msgid "Ask the admin of your mail server to deliver {address} to the address below instead of to {provider}."
@@ -4358,7 +4362,7 @@ msgstr "Gefragt von"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Asked by {who} on {asked}."
-msgstr ""
+msgstr "Angefragt von {who} am {asked}."
 
 #: src/features/broadcasts/Activity.tsx
 msgid "asked for a sign-off"
@@ -4374,7 +4378,7 @@ msgstr "Um die Erlaubnis für Broadcasts gebeten"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Asked to go out on {at}."
-msgstr ""
+msgstr "Soll am {at} rausgehen."
 
 #: src/lib/enums.ts
 msgid "Asked to subscribe"
@@ -4520,7 +4524,7 @@ msgstr "Mindestens 3 Zeichen"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "At least 3 letters of the address"
-msgstr ""
+msgstr "Mindestens 3 Buchstaben der Adresse"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "At least one target; each up to 525,600 minutes. Warning from 0 to 1,440 minutes."
@@ -4622,7 +4626,7 @@ msgstr "Attribut"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Attribute key"
-msgstr ""
+msgstr "Attributschlüssel"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "Attribute key for {header}"
@@ -4634,7 +4638,7 @@ msgstr "Attributschlüssel für {name}"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Attribute key, such as event"
-msgstr ""
+msgstr "Attributschlüssel, z. B. event"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx
@@ -4690,7 +4694,7 @@ msgstr "Verfügbar bis {until}"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Awaiting sign-off"
-msgstr ""
+msgstr "Wartet auf Freigabe"
 
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -4857,7 +4861,7 @@ msgstr "Blockiert"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Blocked addresses"
-msgstr ""
+msgstr "Gesperrte Adressen"
 
 #: src/lib/enums.ts
 msgid "Blocked contact"
@@ -5057,12 +5061,12 @@ msgstr "Broadcasts brauchen einen Rechtsnamen, eine Postanschrift und einen Kont
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcasts need a sign-off"
-msgstr ""
+msgstr "Broadcasts brauchen eine Freigabe"
 
 #. placeholder {0}: listId ? "The people stay subscribed." : "Support replies still reach them."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
-msgstr ""
+msgstr "Broadcasts überspringen diese Adressen. {0}"
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5118,7 +5122,7 @@ msgstr "Nach Sprache"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "By list"
-msgstr ""
+msgstr "Nach Liste"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -5168,7 +5172,7 @@ msgstr "Kampagnenname"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Campaign tags"
-msgstr ""
+msgstr "Kampagnen-Tags"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
@@ -5382,7 +5386,7 @@ msgstr "Zeit ändern"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Change what they asked for, then ask again from Review and send."
-msgstr ""
+msgstr "Ändern Sie, worum gebeten wurde, und bitten Sie dann unter „Prüfen und senden“ erneut um Freigabe."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Change, delete and merge contacts"
@@ -5398,11 +5402,11 @@ msgstr "Die Aufbewahrung von Unterhaltungen von {from} auf {to} geändert"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Changed since {at}"
-msgstr ""
+msgstr "Geändert seit {at}"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Changed since it was asked for. The reviewer sees what is different."
-msgstr ""
+msgstr "Seit der Anfrage geändert. Die prüfende Person sieht, was sich unterscheidet."
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the {protocol} single sign-on provider"
@@ -5442,7 +5446,7 @@ msgstr "Änderungen gelten, sobald Sie sie wählen; Design, Dichte, E-Mail-Ansic
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Changes asked for"
-msgstr ""
+msgstr "Änderungen angefragt"
 
 #: src/app/CommandMenu.tsx
 msgid "changes the scope"
@@ -5454,7 +5458,7 @@ msgstr "Änderungen an Mitgliedern, Schlüsseln, Webhooks und anderen sensiblen 
 
 #: src/features/notifications/feedText.ts
 msgid "Changes were asked for in {name}"
-msgstr ""
+msgstr "Für {name} wurden Änderungen angefragt"
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Changes when you send"
@@ -5777,7 +5781,7 @@ msgstr "Geklickt"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
-msgstr ""
+msgstr "Klicks auf das Design"
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Client ID"
@@ -6537,11 +6541,11 @@ msgstr "Land"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Counts from {bounceMin} e-mails."
-msgstr ""
+msgstr "Zählt ab {bounceMin} E-Mails."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Counts from {complaintMin} e-mails. Mail providers ask you to stay under {target}."
-msgstr ""
+msgstr "Zählt ab {complaintMin} E-Mails. E-Mail-Anbieter erwarten, dass Sie unter {target} bleiben."
 
 #: src/features/public/usePropertyOptions.tsx
 msgid "Counts page views of the public page without cookies."
@@ -7291,7 +7295,7 @@ msgstr "Gelöschtes Postfach"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Deleted lists"
-msgstr ""
+msgstr "Gelöschte Listen"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -7784,7 +7788,7 @@ msgstr "Dateien hier ablegen, um sie an Ihre Antwort anzuhängen"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Drop the request"
-msgstr ""
+msgstr "Anfrage zurückziehen"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Due {at}"
@@ -7913,7 +7917,7 @@ msgstr "Jede Aktion einmal, höchstens 10. Eine Notiz sieht nur das Team."
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Each attribute can be used once, and not on a column too."
-msgstr ""
+msgstr "Jedes Attribut kann nur einmal verwendet werden, auch nicht zusätzlich für eine Spalte."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "Each choice applies at once, for this product only."
@@ -8639,7 +8643,7 @@ msgstr "Zahlen nach Sprache"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Figures by list"
-msgstr ""
+msgstr "Zahlen nach Liste"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -9308,15 +9312,19 @@ msgstr "Zum Team-Schritt"
 #: src/features/broadcasts/GoalPicker.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
-msgstr ""
+msgstr "Ziel"
 
 #: src/features/reports/ReportNav.tsx
 msgid "Goals"
 msgstr "Ziele"
 
+#: src/features/notifications/feedText.ts
+msgid "goes out {when}"
+msgstr "geht {when} raus"
+
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Goes to {people} people."
-msgstr ""
+msgstr "Geht an {people} Personen."
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
@@ -9670,7 +9678,7 @@ msgstr "Host"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "Hosted sign-up page"
-msgstr ""
+msgstr "Gehostete Anmeldeseite"
 
 #: src/features/public/OwnDomain.tsx
 msgid "Hostname"
@@ -9824,7 +9832,7 @@ msgstr "HTTP-Prüfung"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "I checked it and it goes to {people} people."
-msgstr ""
+msgstr "Ich habe es geprüft, es geht an {people} Personen."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "I confirm that this person agreed to get e-mails from this list as described above, and that we can show how and when if asked."
@@ -10005,7 +10013,7 @@ msgstr "Aus einer CSV-Datei importieren"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Import limits"
-msgstr ""
+msgstr "Importlimits"
 
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10547,7 +10555,7 @@ msgstr "Es muss im Browser des Mitglieds enden, das es gestartet hat. Starten Si
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
-msgstr ""
+msgstr "Sie braucht eine öffentliche, nicht archivierte Liste und einen Kanal, der senden kann."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -10936,7 +10944,7 @@ msgstr "Zu behaltende Sprache"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Language versions"
-msgstr ""
+msgstr "Sprachversionen"
 
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/Details.tsx
@@ -10969,7 +10977,7 @@ msgstr "Letzte {0} Tage"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Last {days} days"
-msgstr ""
+msgstr "Letzte {days} Tage"
 
 #: src/features/reports/period.ts
 msgid "Last 12 months"
@@ -11016,7 +11024,7 @@ msgstr "Letzte Aktivität"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Last change by {by}."
-msgstr ""
+msgstr "Zuletzt geändert von {by}."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
@@ -11277,7 +11285,7 @@ msgstr "Tempo begrenzen"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Limits"
-msgstr ""
+msgstr "Limits"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear makes the signing secret; you paste it above."
@@ -12673,7 +12681,7 @@ msgstr "Namen bis 80 Zeichen; eine Änderung zeigt sich sofort für jedes Mitgli
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Needed to ask for changes"
-msgstr ""
+msgstr "Erforderlich, um um Änderungen zu bitten"
 
 #: src/app/ProductItems.tsx
 #: src/features/overview/ProductTable.tsx
@@ -13121,7 +13129,7 @@ msgstr "Noch kein Versuch."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
-msgstr ""
+msgstr "Keine gesperrten Adressen"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13302,7 +13310,7 @@ msgstr "Keine Von-Adresse"
 
 #: src/features/broadcasts/GoalPicker.tsx
 msgid "No goal"
-msgstr ""
+msgstr "Kein Ziel"
 
 #: src/features/status/ComponentForms.tsx
 msgid "No group"
@@ -13701,6 +13709,10 @@ msgstr "In diesem Zeitraum hat niemand geantwortet oder etwas geschlossen."
 msgid "Nobody here yet"
 msgstr "Noch niemand hier"
 
+#: src/features/conversation/composer/useMentions.ts
+msgid "Nobody in {handles} sees this inbox, so no one there is notified."
+msgstr "Niemand in {handles} sieht dieses Postfach, daher wird dort niemand benachrichtigt."
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Noch niemand steht auf der Empfängerliste."
@@ -14013,7 +14025,7 @@ msgstr "Notiz zu dieser Person"
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Note for the reviewer"
-msgstr ""
+msgstr "Hinweis für die prüfende Person"
 
 #: src/features/conversation/header/AssignList.tsx
 msgid "Note for the teammate"
@@ -14220,7 +14232,7 @@ msgstr "Hier wurde nichts geöffnet, beantwortet oder geschlossen. Versuchen Sie
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
-msgstr ""
+msgstr "In diesem Zeitraum wurde nichts gesendet."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14595,6 +14607,7 @@ msgstr "Einbuchstaben-Kürzel wirken, sobald Sie die Taste außerhalb eines Text
 msgid "Online"
 msgstr "Online"
 
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonMeta.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -14615,7 +14628,7 @@ msgstr "Das kann nur ein Mitglied wählen, das als es selbst angemeldet ist; API
 
 #: src/lib/errors.ts
 msgid "Only a signed-in member can answer a sign-off."
-msgstr ""
+msgstr "Nur ein angemeldetes Mitglied kann eine Freigabe beantworten."
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Only add people who agreed to get this list. What you enter here is kept as their consent record."
@@ -14786,7 +14799,7 @@ msgstr "Nur die Adresse, ohne Anzeigenamen; zur Bestätigung wird ein Code an si
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Only the newest 500 are listed."
-msgstr ""
+msgstr "Es werden nur die neuesten 500 aufgelistet."
 
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Only the owner of a personal mailbox manages its settings."
@@ -15535,7 +15548,7 @@ msgstr "Benachrichtigungen pausieren"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "paused"
-msgstr ""
+msgstr "pausiert"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/migrations/text.ts
@@ -15815,7 +15828,7 @@ msgstr "Feld wählen"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Pick a goal to see how many visits from this campaign’s links reached it."
-msgstr ""
+msgstr "Wählen Sie ein Ziel, um zu sehen, wie viele Besuche über die Links dieser Kampagne es erreicht haben."
 
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -15911,7 +15924,7 @@ msgstr "Offenen Vorfall oder offene Wartung wählen"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Pick another time"
-msgstr ""
+msgstr "Anderen Zeitpunkt wählen"
 
 #: src/features/broadcasts/HoursFields.tsx
 msgid "Pick at least 30 minutes"
@@ -16935,7 +16948,7 @@ msgstr "Anmeldung per Single Sign-on ({protocol}) durch {who} abgelehnt: {reason
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Refused by the mail server"
-msgstr ""
+msgstr "Vom Mailserver abgelehnt"
 
 #: src/features/contact/PersonFacts.tsx
 msgid "Refused your mail on {date}"
@@ -17203,7 +17216,7 @@ msgstr "Diese Notiz entfernen?"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Remove this value"
-msgstr ""
+msgstr "Diesen Wert entfernen"
 
 #: src/features/migrations/Access.tsx
 msgid "Remove Yuva's access in Microsoft"
@@ -17710,7 +17723,7 @@ msgstr "Jetzt fortsetzen"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "resumed"
-msgstr ""
+msgstr "fortgesetzt"
 
 #: src/features/status/Monitors.tsx
 msgid "Resumed"
@@ -17756,7 +17769,7 @@ msgstr "Prüfen"
 #. placeholder {0}: b.name
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Review “{0}”"
-msgstr ""
+msgstr "„{0}“ prüfen"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/ReviewDialog.tsx
@@ -17774,7 +17787,7 @@ msgstr "Duplikate prüfen"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
-msgstr ""
+msgstr "Prüfen"
 
 #: src/features/linked/LinkedConversations.tsx
 #: src/features/settings/rules/RulesPage.tsx
@@ -17783,7 +17796,7 @@ msgstr "Antwort prüfen"
 
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Review the sign-off"
-msgstr ""
+msgstr "Freigabe prüfen"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Review the text"
@@ -18293,7 +18306,7 @@ msgstr "Alle Unterhaltungen durchsuchen"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
-msgstr ""
+msgstr "Gesperrte Adressen durchsuchen"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "Search broadcasts"
@@ -18521,7 +18534,7 @@ msgstr "Zustellungen ansehen"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
-msgstr ""
+msgstr "Im Design ansehen"
 
 #: src/features/status/Reach.tsx
 msgid "See subscribers"
@@ -18847,7 +18860,7 @@ msgstr "Über Ihr Amazon-SES-Konto mit seinen SMTP-Zugangsdaten senden"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Send time"
-msgstr ""
+msgstr "Sendezeit"
 
 #: src/features/broadcasts/TestForm.tsx
 msgid "Send to"
@@ -18974,7 +18987,7 @@ msgstr "Sendezeiten von „{name}“"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Sending is suspended when a limit is reached."
-msgstr ""
+msgstr "Das Senden wird ausgesetzt, wenn ein Limit erreicht ist."
 
 #: src/features/linked/ReplyOutcome.tsx
 msgid "Sending kept failing, so Yuva gave up."
@@ -19782,7 +19795,7 @@ msgstr "Anmeldungen in Ihren Domains werden bei diesem Identitätsanbieter gepr�
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Sign-off"
-msgstr ""
+msgstr "Freigabe"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Sign-up sheet at the spring fair"
@@ -19865,7 +19878,7 @@ msgstr "Signing Secret"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Since"
-msgstr ""
+msgstr "Seit"
 
 #. placeholder {0}: formatDate(b.status_at, i18n.locale)
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -20179,7 +20192,7 @@ msgstr "Mich erwähnt jemand in einer Notiz"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Someone on more than one list counts under the first list of the broadcast, so the rows add up to the total."
-msgstr ""
+msgstr "Wer auf mehreren Listen steht, wird unter der ersten Liste des Broadcasts gezählt, sodass die Zeilen zusammen die Gesamtzahl ergeben."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Someone on several lists gets one mail, under the first list they are on in this order."
@@ -20376,7 +20389,7 @@ msgstr "Starten Sie den Server. VS Code bittet um die Anmeldung bei Yuva und öf
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "started"
-msgstr ""
+msgstr "gestartet"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
@@ -20444,7 +20457,7 @@ msgstr "Startet, wenn eine Änderung der Attribute einer Person die Bedingung er
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Starts, pauses and stops"
-msgstr ""
+msgstr "Starts, Pausen und Stopps"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "STARTTLS (port 587)"
@@ -20574,7 +20587,7 @@ msgstr "Signieren beenden"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "stopped"
-msgstr ""
+msgstr "gestoppt"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -21215,11 +21228,11 @@ msgstr "Das Attribut, das die Gruppen einer Person auflistet."
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The author"
-msgstr ""
+msgstr "Die Autorin oder der Autor"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The author asked for {askedAt}."
-msgstr ""
+msgstr "Die Autorin oder der Autor hat {askedAt} angefragt."
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The bot token is revoked in Slack; every product’s channels and every member’s Slack link are deleted. Replies in old threads no longer reach Yuva."
@@ -21235,7 +21248,7 @@ msgstr "Der Broadcast „{title}“ wurde gesendet"
 
 #: src/lib/errors.ts
 msgid "The broadcast changed after you opened it. Look at the changes again, then answer."
-msgstr ""
+msgstr "Der Broadcast wurde geändert, nachdem Sie ihn geöffnet haben. Sehen Sie sich die Änderungen noch einmal an und antworten Sie dann."
 
 #: src/lib/errors.ts
 msgid "The broadcast changed in the meantime. Look at its state and try again."
@@ -21461,7 +21474,7 @@ msgstr "Der Abschnitt Zustellbarkeit unten nennt den Grund."
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "The design as it was sent, with the people who opened a link in each block. Blocks without a number had no clicks."
-msgstr ""
+msgstr "Das Design, wie es gesendet wurde, mit den Personen, die in jedem Block auf einen Link geklickt haben. Blöcke ohne Zahl hatten keine Klicks."
 
 #: src/features/compose/DesignCard.tsx
 msgid "The design goes in the recipient’s language. Merge fields show one person’s details, so it takes one recipient and no Cc."
@@ -21836,7 +21849,7 @@ msgstr "Der Link ist 7 Tage gültig."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
-msgstr ""
+msgstr "Die Liste ist jetzt privat, daher zeigt die Seite nichts an. Machen Sie sie in den Einstellungen öffentlich."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "The list sends in this inbox's name, and replies to its mail land there."
@@ -21876,7 +21889,7 @@ msgstr "Der Mailserver war nicht erreichbar"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "The mailbox does not exist"
-msgstr ""
+msgstr "Das Postfach existiert nicht"
 
 #: src/features/migrations/text.ts
 msgid "The mailbox has too many connections open. Close a mail app or wait a few minutes, then test again."
@@ -21884,7 +21897,7 @@ msgstr "Das Postfach hat zu viele offene Verbindungen. Schließen Sie eine Mail-
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "The mailbox is full"
-msgstr ""
+msgstr "Das Postfach ist voll"
 
 #: src/lib/errors.ts
 msgid "The mailbox is larger than this server allows for one migration. Ask the server's operator."
@@ -21994,7 +22007,7 @@ msgstr "Die Zahl der Empfänger hat sich geändert, während Sie nachgesehen hab
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "The number of recipients changed. Check the new count and confirm again."
-msgstr ""
+msgstr "Die Zahl der Empfänger hat sich geändert. Prüfen Sie die neue Anzahl und bestätigen Sie erneut."
 
 #: src/features/public/SettingsForm.tsx
 msgid "The old address keeps redirecting if you change it."
@@ -22040,7 +22053,7 @@ msgstr "Die Seite antwortet unter"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The page cannot be turned on yet."
-msgstr ""
+msgstr "Die Seite kann noch nicht aktiviert werden."
 
 #: src/features/public/errors.ts
 msgid "The page does not offer this language. Add it in the settings first."
@@ -22271,7 +22284,7 @@ msgstr "Die Regel läuft, wenn alle diese zutreffen; ohne Bedingungen bei jeder 
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
-msgstr ""
+msgstr "Derselbe Wert in jeder Zeile"
 
 #. placeholder {0}: problem.reply.title
 #: src/features/settings/rules/RulesPage.tsx
@@ -22336,7 +22349,7 @@ msgstr "Die Versandreputation dieses Produkts, getrennt von den anderen geführt
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "The sent version is not available, so this is the design as it is saved now."
-msgstr ""
+msgstr "Die gesendete Version ist nicht verfügbar, daher zeigt dies das Design in seinem aktuellen gespeicherten Stand."
 
 #: src/features/migrations/Detection.tsx
 msgid "The server {host} answered."
@@ -22514,7 +22527,7 @@ msgstr "Die Ticket-Mail kommt verspätet; ich habe ein Issue geöffnet."
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
-msgstr ""
+msgstr "Der gewünschte Zeitpunkt ist vorbei. Wählen Sie einen neuen."
 
 #: src/features/status/monitorErrors.ts
 msgid "The timeout must be 1 to 30 seconds."
@@ -22696,7 +22709,7 @@ msgstr "Hier gibt es noch keine Seite. Owner und Admins erstellen sie."
 
 #: src/lib/errors.ts
 msgid "There is no sign-off waiting for an answer any more."
-msgstr ""
+msgstr "Es wartet keine Freigabe mehr auf eine Antwort."
 
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
@@ -22768,7 +22781,7 @@ msgstr "Sie bekommen eine Mail mit einem Link und erhalten Benachrichtigungen er
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
-msgstr ""
+msgstr "Sie werden benachrichtigt. Wer es freigibt, plant es auch."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -23452,7 +23465,7 @@ msgstr "Dieser Workspace darf Broadcasts senden, sobald der Betreiber des Server
 
 #: src/lib/errors.ts
 msgid "This workspace needs another owner or admin to sign off a broadcast before it is scheduled. Ask for a sign-off."
-msgstr ""
+msgstr "Dieser Workspace verlangt, dass ein anderer Eigentümer oder Admin einen Broadcast freigibt, bevor er geplant wird. Bitten Sie um eine Freigabe."
 
 #: src/app/SsoDialog.tsx
 msgid "This workspace requires single sign-on. Continue with your organisation's sign-in as {email} to keep working here."
@@ -23783,7 +23796,7 @@ msgstr "Benachrichtigungen wieder einschalten"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "Turn off"
-msgstr ""
+msgstr "Ausschalten"
 
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Turn off for service announcements to existing customers. Consent is needed either way; this is recorded in the consent export."
@@ -24443,7 +24456,7 @@ msgstr "Die vorgeschlagene Antwort verwenden"
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Use the time they asked for"
-msgstr ""
+msgstr "Gewünschten Zeitpunkt verwenden"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Use the usual choice"
@@ -24692,11 +24705,11 @@ msgstr "Besuche aus dieser Kampagne"
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Visits from this campaign’s links, from {from} to {to}, counted by Analytics without cookies. Analytics does not link a visit to a person, so these are visits, not recipients."
-msgstr ""
+msgstr "Besuche über die Links dieser Kampagne vom {from} bis {to}, von Analytics ohne Cookies gezählt. Analytics verknüpft einen Besuch nicht mit einer Person, es sind also Besuche, keine Empfänger."
 
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "visits that reached the goal"
-msgstr ""
+msgstr "Besuche, die das Ziel erreicht haben"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Visits to your sites with utm_campaign={campaign} since sending started, counted by Analytics without cookies."
@@ -24753,7 +24766,7 @@ msgstr "Wartet seit {waited} auf eine Antwort"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Waiting for a sign-off"
-msgstr ""
+msgstr "Wartet auf eine Freigabe"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for an available teammate since {since}"
@@ -25087,7 +25100,7 @@ msgstr "Was Leser unter den Seiten Ihrer Dokumentationsseite schreiben."
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "What should they look at?"
-msgstr ""
+msgstr "Was sollen sie sich ansehen?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "What should Yuva bring?"
@@ -25466,7 +25479,7 @@ msgstr "Wer sendet, und worum geht es?"
 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
-msgstr ""
+msgstr "Wer soll es freigeben?"
 
 #: src/features/reports/team/TeamReport.tsx
 msgid "Whole team"
@@ -25474,7 +25487,7 @@ msgstr "Ganzes Team"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
-msgstr ""
+msgstr "Warum"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "Why first reply grew"
@@ -25500,7 +25513,7 @@ msgstr "Windows-1254 (türkisches Excel)"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "With “Send now” it goes out as soon as someone approves it."
-msgstr ""
+msgstr "Bei „Jetzt senden“ geht es raus, sobald jemand es freigibt."
 
 #: src/features/conversation/header/Facts.tsx
 msgid "With {assigned}"
@@ -25566,7 +25579,7 @@ msgstr "Einladung für {email} zurückziehen"
 
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Withdraw the sign-off"
-msgstr ""
+msgstr "Freigabe zurückziehen"
 
 #: src/features/broadcasts/Activity.tsx
 msgid "withdrew the sign-off request"
@@ -25639,7 +25652,7 @@ msgstr "Workspace-Einstellungen"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Workspace, last {days} days"
-msgstr ""
+msgstr "Workspace, letzte {days} Tage"
 
 #: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
@@ -25864,7 +25877,7 @@ msgstr "Sie sind der einzige Eigentümer eines Workspaces. Machen Sie dort jeman
 
 #: src/lib/errors.ts
 msgid "You asked for this sign-off, so someone else has to answer it."
-msgstr ""
+msgstr "Sie haben diese Freigabe angefragt, daher muss jemand anderes antworten."
 
 #: src/features/account/InvitesBox.tsx
 msgid "You can also accept the same invite with the link in your e-mail."

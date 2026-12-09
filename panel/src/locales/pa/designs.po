@@ -101,7 +101,7 @@ msgstr "ਸੰਪਾਦਨ ਦੌਰਾਨ ਵੱਧ ਤੋਂ ਵੱਧ ਹਰ 
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "ਉਭਾਰ ਰੰਗ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "ਕੇਂਦਰ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "ਲੋਗੋ ਬਦਲੋ"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "ਰੰਗ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "ਰੰਗ ਅਤੇ ਲੋਗੋ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "ਤੰਗ ਸਕ੍ਰੀਨਾਂ ਉੱਤੇ ਇੱਕ ਦੇ ਹੇ�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "ਵਿਕਲਪਿਕ। ਉਭਾਰ ਰੰਗ ਬਟਨਾਂ ਅਤੇ ਲਿੰਕਾਂ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਲੋਗੋ ਟੈਂਪਲੇਟ ਦੇ ਲੋਗੋ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ।"
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚੋਂ ਚਿੱਤ
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "ਲੋਗੋ ਚੁਣੋ ਜਾਂ ਅੱਪਲੋਡ ਕਰੋ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "ਲਿੰਕ ਹਟਾਓ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "ਲੋਗੋ ਹਟਾਓ"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

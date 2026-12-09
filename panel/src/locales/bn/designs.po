@@ -101,7 +101,7 @@ msgstr "সম্পাদনার সময় সর্বোচ্চ প্
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "অ্যাকসেন্ট রং"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "কেন্দ্র"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "লোগো বদলান"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "রং"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "রং ও লোগো"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "সরু স্ক্রিনে একটির নিচে আর�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "ঐচ্ছিক। অ্যাকসেন্ট রং বোতাম ও লিংকে ব্যবহার হয়, আর লোগো টেমপ্লেটের লোগোর জায়গা নেয়।"
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "আপনার লাইব্রেরি থেকে একটি �
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "লোগো বেছে নিন বা আপলোড করুন"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "লিংক সরান"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "লোগো সরান"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

@@ -1123,6 +1123,10 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# mail} other {# mails}}"
 
+#: src/features/conversation/composer/useTriggers.ts
+msgid "{n, plural, one {# member} other {# members}}"
+msgstr "{n, plural, one {# member} other {# members}}"
+
 #: src/features/oauth/ScopeList.tsx
 msgid "{n, plural, one {# more permission it did not ask for} other {# more permissions it did not ask for}}"
 msgstr "{n, plural, one {# more permission it did not ask for} other {# more permissions it did not ask for}}"
@@ -1130,6 +1134,10 @@ msgstr "{n, plural, one {# more permission it did not ask for} other {# more per
 #: src/features/account/MemberAccount.tsx
 msgid "{n, plural, one {# passkey} other {# passkeys}}"
 msgstr "{n, plural, one {# passkey} other {# passkeys}}"
+
+#: src/features/conversation/composer/useMentions.ts
+msgid "{n, plural, one {# person will be notified} other {# people will be notified}}"
+msgstr "{n, plural, one {# person will be notified} other {# people will be notified}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
@@ -1416,17 +1424,13 @@ msgstr "{name}’s settings for every member."
 msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
 msgstr "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
 
-#: src/features/conversation/composer/useReply.ts
+#: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
 msgstr "{names} will be notified"
 
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} to move, {enter} to open, {select} to select."
-
-#: src/features/conversation/composer/useReplyStatus.ts
-msgid "{notified} will be notified"
-msgstr "{notified} will be notified"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
@@ -9308,6 +9312,10 @@ msgstr "Goal"
 msgid "Goals"
 msgstr "Goals"
 
+#: src/features/notifications/feedText.ts
+msgid "goes out {when}"
+msgstr "goes out {when}"
+
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Goes to {people} people."
 msgstr "Goes to {people} people."
@@ -13695,6 +13703,10 @@ msgstr "Nobody has replied or closed anything in this period."
 msgid "Nobody here yet"
 msgstr "Nobody here yet"
 
+#: src/features/conversation/composer/useMentions.ts
+msgid "Nobody in {handles} sees this inbox, so no one there is notified."
+msgstr "Nobody in {handles} sees this inbox, so no one there is notified."
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Nobody is on the list of recipients yet."
@@ -14589,6 +14601,7 @@ msgstr "One-letter shortcuts act as soon as you press the key outside a text fie
 msgid "Online"
 msgstr "Online"
 
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonMeta.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/settings/products/ChatTab.tsx

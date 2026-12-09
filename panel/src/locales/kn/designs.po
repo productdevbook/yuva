@@ -101,7 +101,7 @@ msgstr "ನೀವು ಸಂಪಾದಿಸುವಾಗ ಪ್ರತಿ ಹತ್
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "ಒತ್ತು ಬಣ್ಣ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "ಮಧ್ಯ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "ಲೋಗೋ ಬದಲಾಯಿಸಿ"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "ಬಣ್ಣ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "ಬಣ್ಣ ಮತ್ತು ಲೋಗೋ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "ಕಿರಿದಾದ ಪರದೆಗಳಲ್ಲಿ ಒಂದರ ಕೆ
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "ಐಚ್ಛಿಕ. ಒತ್ತು ಬಣ್ಣವನ್ನು ಬಟನ್‌ಗಳು ಮತ್ತು ಲಿಂಕ್‌ಗಳಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಲೋಗೋ ಟೆಂಪ್ಲೇಟ್‌ನ ಲೋಗೋ ಬದಲಿಗೆ ಬರುತ್ತದೆ."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "ನಿಮ್ಮ ಲೈಬ್ರರಿಯಿಂದ ಚಿತ್ರ ಆರ
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "ಲೋಗೋ ಆರಿಸಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "ಲಿಂಕ್ ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "ಲೋಗೋ ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

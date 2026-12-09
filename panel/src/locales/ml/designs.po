@@ -101,7 +101,7 @@ msgstr "നിങ്ങൾ എഡിറ്റ് ചെയ്യുമ്പോ�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "ആക്സന്റ് നിറം"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "മധ്യം"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "ലോഗോ മാറ്റുക"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "നിറം"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "നിറവും ലോഗോയും"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "ഇടുങ്ങിയ സ്ക്രീനുകളിൽ ഒന്�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "ഐച്ഛികം. ആക്സന്റ് നിറം ബട്ടണുകൾക്കും ലിങ്കുകൾക്കും ഉപയോഗിക്കുന്നു, ലോഗോ ടെംപ്ലേറ്റിന്റെ ലോഗോയ്ക്ക് പകരം വരുന്നു."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "നിങ്ങളുടെ ലൈബ്രറിയിൽ നിന്�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "ലോഗോ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ അപ്‌ലോഡ് ചെയ്യുക"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "ലിങ്ക് നീക്കം ചെയ്യുക"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "ലോഗോ നീക്കം ചെയ്യുക"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"

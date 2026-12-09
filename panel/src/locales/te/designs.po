@@ -101,7 +101,7 @@ msgstr "మీరు సవరించేటప్పుడు గరిష్�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Accent colour"
-msgstr ""
+msgstr "యాక్సెంట్ రంగు"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
@@ -268,7 +268,7 @@ msgstr "మధ్య"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Change logo"
-msgstr ""
+msgstr "లోగోను మార్చండి"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -311,7 +311,7 @@ msgstr "రంగు"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Colour and logo"
-msgstr ""
+msgstr "రంగు మరియు లోగో"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
@@ -968,7 +968,7 @@ msgstr "ఇరుకైన స్క్రీన్‌లపై ఒకదాన�
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
-msgstr ""
+msgstr "ఐచ్ఛికం. యాక్సెంట్ రంగు బటన్‌లు, లింక్‌లకు వాడబడుతుంది, లోగో టెంప్లేట్ లోగో స్థానంలో ఉంటుంది."
 
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
@@ -1016,7 +1016,7 @@ msgstr "మీ లైబ్రరీ నుండి చిత్రాన్న
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Pick or upload a logo"
-msgstr ""
+msgstr "లోగోను ఎంచుకోండి లేదా అప్‌లోడ్ చేయండి"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
@@ -1090,7 +1090,7 @@ msgstr "లింక్‌ను తొలగించండి"
 
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Remove the logo"
-msgstr ""
+msgstr "లోగోను తీసివేయండి"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
