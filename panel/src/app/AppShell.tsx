@@ -51,6 +51,10 @@ export function AppShell() {
   const header = !phone || chrome.header
   const tabBar = phone && chrome.tabBar && !pane
   useRealtime(workspaceId, membership.member_id)
+  const opened = /^\/inbox\/([0-9a-f-]{36})$/.exec(path)?.[1]
+  useEffect(() => {
+    if (opened) void import("@/lib/recent").then((m) => m.rememberConversation(workspaceId, opened))
+  }, [opened, workspaceId])
   useRegisterPushOnStart()
 
   const pages = [...places.flatMap((p) => p.pages), ...others]

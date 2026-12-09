@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { useQueries } from "@tanstack/react-query"
 import { Command as Cmd } from "cmdk"
 import { MessageSquareIcon, SearchIcon } from "lucide-react"
 import { Suspense, useState } from "react"
@@ -14,11 +15,15 @@ import { useConversations } from "@/features/inbox/queries"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useIsMobile } from "@/hooks/use-mobile"
-import type { ConversationListItem } from "@/lib/api"
+import { api, isGone, unwrap, type ConversationListItem } from "@/lib/api"
+import { formatRelative } from "@/lib/format"
 import { foldText } from "@/lib/highlight"
 import { lazy } from "@/lib/lazy"
 import { currentActions } from "@/lib/pageActions"
-import { useProduct, useProducts } from "@/lib/products"
+import { keys } from "@/lib/keys"
+import { productOf, useProduct, useProducts } from "@/lib/products"
+import { forgetConversation, recentConversations } from "@/lib/recent"
+import { useSession } from "@/lib/session"
 import { keyLabel } from "@/lib/shortcuts"
 import { setTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
@@ -34,6 +39,7 @@ type Entry = {
   run: () => void
   found?: boolean
   person?: boolean
+  recent?: boolean
   conversation?: ConversationListItem
 }
 type Group = { title: string; scope: Exclude<Scope, "all">; entries: Entry[] }
@@ -52,8 +58,28 @@ function Marked({ text, word }: { text: string; word: string }) {
   )
 }
 
+function useRecent() {
+  const { workspaceId: ws } = useSession()
+  const [opened] = useState(() => recentConversations(ws).slice(0, 5))
+  const found = useQueries({
+    queries: opened.map(({ id }) => ({
+      queryKey: keys.conversation(ws, id),
+      queryFn: () =>
+        unwrap(api.GET("/v1/conversations/{conversationId}", { params: { path: { conversationId: id } } })),
+      retry: false,
+    })),
+  })
+  opened.forEach(({ id }, i) => {
+    if (isGone(found[i]?.error)) forgetConversation(ws, id)
+  })
+  return opened.flatMap(({ at }, i) => {
+    const c = found[i]?.data
+    return c && !c.trashed_at ? [{ c, at }] : []
+  })
+}
+
 function useGroups(q: string, onKeys: () => void): Group[] {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const places = usePlaces()
   const others = useWorkspacePages()
@@ -64,8 +90,25 @@ function useGroups(q: string, onKeys: () => void): Group[] {
   const conversations = useConversations(q ? { q } : { status: ["open"] })
   const people = useContactSearch(q, q.length >= 2)
   const inboxLink = useInboxLink()
+  const recent = useRecent()
   const go = (to: string) => () => void navigate(to)
   return [
+    {
+      title: t`Recently opened`,
+      scope: "conversations",
+      entries: recent.map(({ c, at }) => {
+        const where = productOf(products, c.inbox_id)?.inbox.name
+        const when = formatRelative(new Date(at).toISOString(), i18n.locale)
+        const opened = t`you opened it ${when}`
+        return {
+          id: `r:${c.id}`,
+          label: c.subject || t`Untitled conversation`,
+          hint: where ? `${where} · ${opened}` : opened,
+          recent: true,
+          run: go(`/inbox/${c.id}`),
+        }
+      }),
+    },
     ...actions.map((g) => ({ title: g.title, scope: "actions" as const, entries: g.actions as Entry[] })),
     {
       title: q ? t`Conversations` : t`Open conversations`,
@@ -227,7 +270,7 @@ export function CommandMenu({ onClose, onKeys }: { onClose: () => void; onKeys: 
                       e.run()
                     }}
                   >
-                    {e.conversation && <MessageSquareIcon className="text-muted-foreground" />}
+                    {(e.conversation || e.recent) && <MessageSquareIcon className="text-muted-foreground" />}
                     {e.person && <PersonAvatar name={e.label} size="sm" />}
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate" dir="auto">
