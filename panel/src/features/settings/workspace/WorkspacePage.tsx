@@ -11,24 +11,11 @@ import { CheckLine, Dot, KeyValues, Lead, RadioList } from "@/components/Setting
 import { Loaded } from "@/features/settings/Loaded"
 import { useWorkspaceSettings } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { NameCard, ReportsCard, useSaveWorkspace } from "@/features/settings/workspace/WorkspaceCards"
 import { TypedConfirm } from "@/features/settings/TypedConfirm"
 import { api, setWorkspace, unwrap, type WorkspaceBroadcasts } from "@/lib/api"
 import { formatDate } from "@/lib/format"
-import { keys } from "@/lib/keys"
 import { meKey, useSession } from "@/lib/session"
-
-function useSaveWorkspace() {
-  const qc = useQueryClient()
-  const { workspaceId: ws } = useSession()
-  return useMutation({
-    mutationFn: (body: { retention_days?: number | null; broadcasts_by_keys?: boolean }) =>
-      unwrap(api.PATCH("/v1/workspace", { body })),
-    onSuccess: (w) => {
-      qc.setQueryData(keys.workspace(ws), w)
-      void qc.invalidateQueries({ queryKey: meKey })
-    },
-  })
-}
 
 function Retention() {
   const { t, i18n } = useLingui()
@@ -277,9 +264,15 @@ export function WorkspacePage() {
           <Trans>Closed conversations are kept until someone deletes them.</Trans>
         )}
       </Lead>
-      <Retention key={days ?? 0} />
       <Loaded query={workspace}>
-        {(w) => w.broadcasts && <Broadcasts key={String(w.broadcasts.by_keys)} b={w.broadcasts} />}
+        {(w) => (
+          <>
+            <NameCard key={`${w.name}`} w={w} />
+            <Retention key={days ?? 0} />
+            {w.broadcasts && <Broadcasts key={String(w.broadcasts.by_keys)} b={w.broadcasts} />}
+            <ReportsCard key={`${w.timezone}-${w.week_start}`} w={w} />
+          </>
+        )}
       </Loaded>
       <DeleteWorkspace />
     </SettingsPage>
