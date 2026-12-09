@@ -932,6 +932,10 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       else void qc.invalidateQueries({ queryKey: key })
       return
     }
+    case "channel.origin_seen":
+      void qc.invalidateQueries({ queryKey: keys.channel(ctx.ws, event.data.channel_id) })
+      void qc.invalidateQueries({ queryKey: keys.channels(ctx.ws, event.data.inbox_id) })
+      return
     case "analytics.alert": {
       const data = keys.analyticsData(ctx.ws, event.data.property.id)
       void qc.invalidateQueries({ queryKey: [...data, "alerts"] })

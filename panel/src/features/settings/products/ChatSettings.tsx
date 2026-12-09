@@ -16,6 +16,7 @@ import {
   POSITIONS,
   type ChatForm,
 } from "@/features/settings/products/chatForm"
+import { SeenOrigins } from "@/features/settings/products/SeenOrigins"
 import type { Channel, ChatLauncherPosition, DiscussionMode } from "@/lib/api"
 
 type ChatProps = { f: ChatForm; set: (p: Partial<ChatForm>) => void; bad: ReturnType<typeof chatErrorField> }
@@ -98,6 +99,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
       >
         {({ f, set, bad, input }) => <OriginsField f={f} set={set} input={input} refused={bad === "allowed_origins"} />}
       </ChatSection>
+      <SeenOrigins channel={channel} />
       <ChatSection
         channel={channel}
         id="visitors"
