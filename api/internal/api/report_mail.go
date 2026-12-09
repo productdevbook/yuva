@@ -47,13 +47,26 @@ func (s *Server) reportSubscriptionOf(ctx context.Context, p principal) (*store.
 	return &sub, nil
 }
 
-func personLocation(tz *string) *time.Location {
-	if tz != nil {
-		if l, err := zone(*tz); err == nil {
-			return l
+// personLocation is the person's time zone, else the workspace's, else UTC.
+func personLocation(tz *string, ws store.Workspace) *time.Location {
+	for _, z := range []*string{tz, ws.Timezone} {
+		if z != nil {
+			if l, err := zone(*z); err == nil {
+				return l
+			}
 		}
 	}
 	return time.UTC
+}
+
+// summaryRange is reportRange with the week starting on the workspace's week_start.
+func summaryRange(cadence string, today time.Time, recent bool, ws store.Workspace) (time.Time, time.Time) {
+	if cadence == reportMonthly || recent {
+		return reportRange(cadence, today, recent)
+	}
+	first := (int(time.Monday) - int(reportWeekShift[oas.ReportWeekStart(ws.WeekStart)]) + 7) % 7
+	start := today.AddDate(0, 0, -((int(today.Weekday()) - first + 7) % 7))
+	return start.AddDate(0, 0, -7), start.AddDate(0, 0, -1)
 }
 
 func (s *Server) GetReportSubscription(ctx context.Context, _ oas.GetReportSubscriptionRequestObject) (oas.GetReportSubscriptionResponseObject, error) {
@@ -95,7 +108,11 @@ func (s *Server) SetReportSubscription(ctx context.Context, req oas.SetReportSub
 	if err != nil {
 		return nil, err
 	}
-	from, _ := reportRange(string(b.Cadence), analytics.LocalDay(s.now(), personLocation(person.TimeZone)), false)
+	ws, err := s.st.GetWorkspace(ctx, p.workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	from, _ := summaryRange(string(b.Cadence), analytics.LocalDay(s.now(), personLocation(person.TimeZone, ws)), false, ws)
 	out, err := s.st.UpsertReportSubscription(ctx, store.UpsertReportSubscriptionParams{
 		WorkspaceID: p.workspaceID, MemberID: p.memberID, Cadence: string(b.Cadence), InboxIds: ids, LastPeriod: &from, Now: s.now(),
 	})
@@ -126,9 +143,13 @@ func (s *Server) SendReportSummary(ctx context.Context, _ oas.SendReportSummaryR
 	if err != nil {
 		return nil, err
 	}
-	loc := personLocation(person.TimeZone)
-	from, to := reportRange(cadence, analytics.LocalDay(s.now(), loc), true)
-	msg, err := s.renderReportSummary(ctx, p, cadence, ids, from, to, loc.String(), addr.Locale)
+	ws, err := s.st.GetWorkspace(ctx, p.workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	loc := personLocation(person.TimeZone, ws)
+	from, to := summaryRange(cadence, analytics.LocalDay(s.now(), loc), true, ws)
+	msg, err := s.renderReportSummary(ctx, p, ws, cadence, ids, from, to, loc.String(), addr.Locale)
 	if err != nil {
 		return nil, err
 	}
@@ -270,11 +291,7 @@ func newSummaryTarget(inbox string, t store.ReportTarget, v oas.ReportValues, lo
 
 // renderReportSummary builds the summary of the days from to for the member p, over the inboxes
 // p sees (of ids, when given): counts and times only, never anything a conversation holds.
-func (s *Server) renderReportSummary(ctx context.Context, p principal, cadence string, ids []uuid.UUID, from, to time.Time, tz, locale string) (mail.Message, error) {
-	ws, err := s.st.GetWorkspace(ctx, p.workspaceID)
-	if err != nil {
-		return mail.Message{}, err
-	}
+func (s *Server) renderReportSummary(ctx context.Context, p principal, ws store.Workspace, cadence string, ids []uuid.UUID, from, to time.Time, tz, locale string) (mail.Message, error) {
 	grain := oas.ReportGranularityMonth
 	res, err := s.runReport(ctx, p, oas.GetReportParams{
 		From: openapi_types.Date{Time: from}, To: openapi_types.Date{Time: to}, Timezone: &tz, Granularity: &grain,
@@ -362,6 +379,10 @@ func (s *Server) SendDueReportSummaries(ctx context.Context) (int, error) {
 }
 
 func (s *Server) sendDueReportSummaries(ctx context.Context, ws uuid.UUID) (int, error) {
+	w, err := s.st.GetWorkspace(ctx, ws)
+	if err != nil {
+		return 0, err
+	}
 	due, err := s.st.ListReportMailsDue(ctx, ws)
 	if err != nil {
 		return 0, err
@@ -369,8 +390,8 @@ func (s *Server) sendDueReportSummaries(ctx context.Context, ws uuid.UUID) (int,
 	now, sent := s.now(), 0
 	var errs []error
 	for _, d := range due {
-		loc := personLocation(d.TimeZone)
-		from, to := reportRange(d.Cadence, analytics.LocalDay(now, loc), false)
+		loc := personLocation(d.TimeZone, w)
+		from, to := summaryRange(d.Cadence, analytics.LocalDay(now, loc), false, w)
 		start := to.AddDate(0, 0, 1)
 		if now.Before(time.Date(start.Year(), start.Month(), start.Day(), reportHour, 0, 0, 0, loc)) {
 			continue
@@ -387,7 +408,7 @@ func (s *Server) sendDueReportSummaries(ctx context.Context, ws uuid.UUID) (int,
 			continue
 		}
 		p := principal{personID: d.PersonID, workspaceID: ws, memberID: d.MemberID, role: d.Role}
-		err = s.sendReportSummary(ctx, p, d, from, to, loc)
+		err = s.sendReportSummary(ctx, p, w, d, from, to, loc)
 		if errors.Is(err, errNothingToReport) {
 			if err := s.st.ReleaseReportMail(ctx, store.ReleaseReportMailParams{
 				PreviousPeriod: &from, PreviousSentAt: d.LastSentAt, WorkspaceID: ws, MemberID: d.MemberID, Period: from,
@@ -412,7 +433,7 @@ func (s *Server) sendDueReportSummaries(ctx context.Context, ws uuid.UUID) (int,
 
 var errNothingToReport = errors.New("none of the subscription's inboxes is still visible")
 
-func (s *Server) sendReportSummary(ctx context.Context, p principal, d store.ListReportMailsDueRow, from, to time.Time, loc *time.Location) error {
+func (s *Server) sendReportSummary(ctx context.Context, p principal, w store.Workspace, d store.ListReportMailsDueRow, from, to time.Time, loc *time.Location) error {
 	if len(d.InboxIds) > 0 {
 		seen := false
 		for _, id := range d.InboxIds {
@@ -427,7 +448,7 @@ func (s *Server) sendReportSummary(ctx context.Context, p principal, d store.Lis
 			return errNothingToReport
 		}
 	}
-	msg, err := s.renderReportSummary(ctx, p, d.Cadence, d.InboxIds, from, to, loc.String(), d.Locale)
+	msg, err := s.renderReportSummary(ctx, p, w, d.Cadence, d.InboxIds, from, to, loc.String(), d.Locale)
 	if err != nil {
 		return err
 	}

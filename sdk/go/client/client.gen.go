@@ -48563,9 +48563,10 @@ type ClientInterface interface {
 
 	// SetReportSubscriptionWithBody Choose my report summary e-mail
 	//
-	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-	// monthly ones on the 1st from 08:00 about the month before, both in the member's
-	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+	// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+	// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+	// UTC; in the member's language, to the member's address. The
 	// first one is about the first period that ends after the change. A summary holds counts,
 	// median times, the SLA met share and the targets against what was reached, in total and
 	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -48581,9 +48582,10 @@ type ClientInterface interface {
 
 	// SetReportSubscription Choose my report summary e-mail
 	//
-	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-	// monthly ones on the 1st from 08:00 about the month before, both in the member's
-	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+	// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+	// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+	// UTC; in the member's language, to the member's address. The
 	// first one is about the first period that ends after the change. A summary holds counts,
 	// median times, the SLA met share and the targets against what was reached, in total and
 	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -67665,9 +67667,10 @@ func (c *Client) GetReportSubscription(ctx context.Context, params *GetReportSub
 
 // SetReportSubscriptionWithBody Choose my report summary e-mail
 //
-// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-// monthly ones on the 1st from 08:00 about the month before, both in the member's
-// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+// UTC; in the member's language, to the member's address. The
 // first one is about the first period that ends after the change. A summary holds counts,
 // median times, the SLA met share and the targets against what was reached, in total and
 // per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -67693,9 +67696,10 @@ func (c *Client) SetReportSubscriptionWithBody(ctx context.Context, params *SetR
 
 // SetReportSubscription Choose my report summary e-mail
 //
-// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-// monthly ones on the 1st from 08:00 about the month before, both in the member's
-// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+// UTC; in the member's language, to the member's address. The
 // first one is about the first period that ends after the change. A summary holds counts,
 // median times, the SLA met share and the targets against what was reached, in total and
 // per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -121301,9 +121305,10 @@ type ClientWithResponsesInterface interface {
 
 	// SetReportSubscriptionWithBodyWithResponse Choose my report summary e-mail
 	//
-	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-	// monthly ones on the 1st from 08:00 about the month before, both in the member's
-	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+	// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+	// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+	// UTC; in the member's language, to the member's address. The
 	// first one is about the first period that ends after the change. A summary holds counts,
 	// median times, the SLA met share and the targets against what was reached, in total and
 	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -121319,9 +121324,10 @@ type ClientWithResponsesInterface interface {
 
 	// SetReportSubscriptionWithResponse Choose my report summary e-mail
 	//
-	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-	// monthly ones on the 1st from 08:00 about the month before, both in the member's
-	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+	// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+	// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+	// UTC; in the member's language, to the member's address. The
 	// first one is about the first period that ends after the change. A summary holds counts,
 	// median times, the SLA met share and the targets against what was reached, in total and
 	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -178928,9 +178934,10 @@ func (c *ClientWithResponses) GetReportSubscriptionWithResponse(ctx context.Cont
 
 // SetReportSubscriptionWithBodyWithResponse Choose my report summary e-mail
 //
-// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-// monthly ones on the 1st from 08:00 about the month before, both in the member's
-// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+// UTC; in the member's language, to the member's address. The
 // first one is about the first period that ends after the change. A summary holds counts,
 // median times, the SLA met share and the targets against what was reached, in total and
 // per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -178952,9 +178959,10 @@ func (c *ClientWithResponses) SetReportSubscriptionWithBodyWithResponse(ctx cont
 
 // SetReportSubscriptionWithResponse Choose my report summary e-mail
 //
-// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-// monthly ones on the 1st from 08:00 about the month before, both in the member's
-// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+// by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+// the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+// UTC; in the member's language, to the member's address. The
 // first one is about the first period that ends after the change. A summary holds counts,
 // median times, the SLA met share and the targets against what was reached, in total and
 // per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):

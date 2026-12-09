@@ -6983,9 +6983,10 @@ paths:
       operationId: setReportSubscription
       summary: Choose my report summary e-mail
       description: |
-        Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-        monthly ones on the 1st from 08:00 about the month before, both in the member's
-        `time_zone` (UTC without one), in the member's language, to the member's address. The
+        Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+        by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+        the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+        UTC; in the member's language, to the member's address. The
         first one is about the first period that ends after the change. A summary holds counts,
         median times, the SLA met share and the targets against what was reached, in total and
         per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):

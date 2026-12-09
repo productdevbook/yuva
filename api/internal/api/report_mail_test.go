@@ -203,3 +203,34 @@ func TestReportSummaryRetriesAndSkips(t *testing.T) {
 		t.Fatalf("the skipped period went out later: %v", err)
 	}
 }
+
+func TestReportSummaryWorkspaceZoneAndWeekStart(t *testing.T) {
+	h := newHarness(t)
+	h.clock.Set(time.Date(2026, 10, 7, 9, 0, 0, 0, time.UTC))
+	tm := summaryTeam(t, h)
+	ctx := context.Background()
+	tm.owner.expect(http.StatusOK, "PATCH", "/v1/workspace", map[string]any{"timezone": "Asia/Tokyo", "week_start": "sunday"})
+	tm.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+tm.inbox+"/members/"+tm.agentID, nil)
+	if tz := tm.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["time_zone"]; tz != nil {
+		t.Fatalf("the agent has a time zone: %v", tz)
+	}
+	tm.agent.expect(http.StatusOK, "PUT", "/v1/me/report-subscription", map[string]any{"cadence": "weekly"})
+	agent := memberEmail(tm.agent)
+	before := len(h.mail.to(agent))
+
+	h.clock.Set(time.Date(2026, 10, 10, 22, 30, 0, 0, time.UTC))
+	if _, err := h.srv.SendDueReportSummaries(ctx); err != nil || len(h.mail.to(agent)) != before {
+		t.Fatalf("before Sunday 08:00 in the workspace's zone: %v", err)
+	}
+	h.clock.Set(time.Date(2026, 10, 10, 23, 30, 0, 0, time.UTC))
+	if _, err := h.srv.SendDueReportSummaries(ctx); err != nil || len(h.mail.to(agent)) != before+1 {
+		t.Fatalf("not sent on Sunday 08:30 in Tokyo: %v", err)
+	}
+	if m := h.mail.to(agent)[before]; !strings.Contains(m.Text, "2026-10-04 to 2026-10-10") {
+		t.Fatalf("not the Sunday to Saturday week:\n%s", m.Text)
+	}
+	h.clock.Set(time.Date(2026, 10, 11, 23, 30, 0, 0, time.UTC))
+	if _, err := h.srv.SendDueReportSummaries(ctx); err != nil || len(h.mail.to(agent)) != before+1 {
+		t.Fatalf("the week went out again on Monday: %v", err)
+	}
+}
