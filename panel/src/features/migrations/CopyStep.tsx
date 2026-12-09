@@ -9,6 +9,7 @@ import { useNumber } from "@/features/broadcasts/numbers"
 import { Frame } from "@/features/migrations/Frame"
 import { FolderWord, MigrationBar, StateAnnouncement, StateBadge } from "@/features/migrations/parts"
 import { Note } from "@/features/settings/Note"
+import { PeriodsReady } from "@/features/migrations/PeriodsReady"
 import { Problems } from "@/features/migrations/Problems"
 import { percentOf, useMigrationFolders, useMigrationStep } from "@/features/migrations/queries"
 import { isWaiting, needsReconnect } from "@/features/migrations/steps"
@@ -173,6 +174,7 @@ export default function CopyStep({ m, preset }: { m: Migration; preset: Migratio
           </ul>
         </SettingsPart>
       )}
+      <PeriodsReady m={m} />
       <Problems m={m} />
     </Frame>
   )

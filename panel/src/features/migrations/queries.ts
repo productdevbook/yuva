@@ -247,6 +247,34 @@ export function useMigrationStep(id: string, step: Step) {
   })
 }
 
+export function useMigrationNotify(id: string) {
+  const qc = useQueryClient()
+  const put = usePutMigration()
+  const { workspaceId: ws, membership } = useSession()
+  const key = keys.migration(ws, id)
+  return useMutation({
+    mutationFn: (notify: boolean) =>
+      unwrap(
+        api.PUT("/v1/migrations/{migrationId}/notify", { params: { path: { migrationId: id } }, body: { notify } })
+      ),
+    onMutate: (notify) => {
+      const before = qc.getQueryData<Migration>(key)
+      if (before) {
+        const others = (before.notify_member_ids ?? []).filter((x) => x !== membership.member_id)
+        qc.setQueryData<Migration>(key, {
+          ...before,
+          notify_member_ids: notify ? [...others, membership.member_id] : others,
+        })
+      }
+      return before
+    },
+    onError: (_err, _notify, before) => {
+      if (before) qc.setQueryData(key, before)
+    },
+    onSuccess: put,
+  })
+}
+
 export function useFinishMigration(id: string) {
   const put = usePutMigration()
   return useMutation({

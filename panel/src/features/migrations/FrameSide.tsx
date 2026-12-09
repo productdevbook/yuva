@@ -4,6 +4,7 @@ import { Link } from "react-router"
 
 import { Facts } from "@/components/Facts"
 import { Side } from "@/components/Side"
+import { NotifyMe } from "@/features/migrations/NotifyMe"
 import { StateBadge } from "@/features/migrations/parts"
 import { useMigrations, usePresets } from "@/features/migrations/queries"
 import { isFile } from "@/features/migrations/steps"
@@ -64,6 +65,7 @@ export function FrameSide({ m }: { m: Migration }) {
           ]}
         />
       </Side>
+      <NotifyMe m={m} />
       {!file && (
         <Side title={<Trans>Access</Trans>}>
           <ul className="flex flex-col gap-3">

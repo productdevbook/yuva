@@ -567,7 +567,7 @@ function applyMigrationProgress(qc: QueryClient, ws: string, p: MigrationProgres
   patchMigration(qc, ws, p.id, (m) => ({
     ...m,
     state: p.state,
-    counts: p.counts,
+    counts: { ...p.counts, months: p.counts.months ?? m.counts.months },
     rate_per_minute: p.rate_per_minute,
     seconds_left: p.seconds_left,
     waiting_until: p.waiting_until,
