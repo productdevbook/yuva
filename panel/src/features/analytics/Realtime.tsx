@@ -1,4 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { Link } from "react-router"
 
 import { Bars } from "@/components/Bars"
 import { ChartBlock } from "@/components/ChartBlock"
@@ -53,6 +54,10 @@ export function Realtime() {
   const time = new Intl.DateTimeFormat(i18n.locale, { timeStyle: "short" })
   const now = useNow(15_000)
   if (!r) return live.error ? <ErrorAlert error={live.error} /> : <Skeleton className="h-64 w-full" />
+  const goalsText = (r.goals ?? [])
+    .filter((g) => g.conversions > 0)
+    .map((g) => `${g.name} ${fmt.format(g.conversions)}`)
+    .join(", ")
   const last = r.minutes.findLast((m) => m.pageviews > 0)?.at ?? (share ? undefined : property.last_event_at)
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
@@ -82,6 +87,31 @@ export function Realtime() {
                   <Trans>Last event</Trans>
                 </dt>
                 <dd>{formatRelative(last, i18n.locale, now)}</dd>
+              </div>
+            )}
+            {r.open_chats !== undefined && property.inbox_id && (
+              <div>
+                <dt>
+                  <Trans>Open live chats</Trans>
+                </dt>
+                <dd>
+                  <Link
+                    to={`/inbox?${new URLSearchParams({ product: property.inbox_id, channel_kind: "chat" }).toString()}`}
+                    className="hover:underline"
+                  >
+                    <Plural value={r.open_chats} one="# conversation" other="# conversations" />
+                  </Link>
+                </dd>
+              </div>
+            )}
+            {r.goal_conversions !== undefined && (
+              <div>
+                <dt>
+                  <Trans>Goals in the last 30 minutes</Trans>
+                </dt>
+                <dd title={goalsText || undefined}>
+                  <Plural value={r.goal_conversions} one="# completion" other="# completions" />
+                </dd>
               </div>
             )}
           </dl>
