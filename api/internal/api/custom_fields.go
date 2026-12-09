@@ -648,7 +648,7 @@ func (s *Server) DeleteCustomField(ctx context.Context, req oas.DeleteCustomFiel
 			events.job(CustomFieldClearArgs{WorkspaceID: p.workspaceID, FieldID: &f.ID, Key: f.Key, Run: newID()}, nil)
 			return q.StripFieldFromSavedViews(ctx, store.StripFieldFromSavedViewsParams{WorkspaceID: p.workspaceID, Key: f.Key})
 		}
-		return nil
+		return q.StripAttributeFromContactViews(ctx, store.StripAttributeFromContactViewsParams{WorkspaceID: p.workspaceID, Key: f.Key})
 	})
 	if err != nil {
 		return nil, err

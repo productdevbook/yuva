@@ -822,6 +822,14 @@ type Contact struct {
 	ClientInfoAt         *time.Time
 }
 
+type ContactDuplicateDismissal struct {
+	WorkspaceID uuid.UUID
+	ContactA    uuid.UUID
+	ContactB    uuid.UUID
+	MemberID    *uuid.UUID
+	CreatedAt   time.Time
+}
+
 type ContactEmail struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
@@ -835,6 +843,7 @@ type ContactExternalID struct {
 	ExternalID  string
 	ContactID   uuid.UUID
 	CreatedAt   *time.Time
+	Source      string
 }
 
 type ContactNote struct {
@@ -1603,7 +1612,7 @@ type LinkedReplyTarget struct {
 type ListImport struct {
 	ID            uuid.UUID
 	WorkspaceID   uuid.UUID
-	ListID        uuid.UUID
+	ListID        *uuid.UUID
 	MemberID      *uuid.UUID
 	ApiKeyID      *uuid.UUID
 	State         string
@@ -2368,6 +2377,7 @@ type SavedView struct {
 	Position      int32
 	CreatedAt     time.Time
 	UpdatedAt     time.Time
+	Object        string
 }
 
 type SesTenant struct {

@@ -4452,9 +4452,19 @@ paths:
         by when they were created). `q` searches names, e-mail addresses and external ids.
         With `sort=last_seen`, a contact who becomes active while you page moves above the pages
         already read and does not appear on the later ones; no contact appears twice.
-        Each item carries `activity`, counted over the inboxes the caller can see.
+        Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
+        with `lists:read`, `list_ids`.
         `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
         belong to it; `inbox_id` stays one inbox.
+
+        `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
+        `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
+        its own). A key that is a contact custom field is matched as its type (a number for
+        `number`, `true` or `false` for `checkbox`); any other key matches the value stored as
+        text, and also as a number or boolean when the value reads as one (`attribute.seats=5`
+        finds `"seats": 5`). Up to 10 keys, each once, all of which must match; a key outside
+        `^[A-Za-z0-9_.-]{1,64}$`, a repeated key, more than 10 keys or a value that does not fit
+        the field's type answers `400 validation_failed` with `field`.
 
         Scope: `contacts:read`.
       tags: [contacts]
@@ -4655,6 +4665,359 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/contacts/counts:
+    get:
+      operationId: getContactCounts
+      summary: Count contacts by kind
+      description: |
+        The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
+        `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
+        rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+        external id), `visitor` (neither) and `has_open` (an open conversation the caller can
+        see). Each count stops after one second; a count that did not finish is absent and
+        `count_unavailable` is `true`.
+
+        Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/Search"
+        - name: inbox_id
+          in: query
+          description: As on `GET /v1/contacts`.
+          schema:
+            type: string
+            format: uuid
+        - $ref: "#/components/parameters/ProductInboxScope"
+      responses:
+        "200":
+          description: The counts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactCounts"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/duplicates:
+    get:
+      operationId: listContactDuplicates
+      summary: List likely duplicate contacts
+      description: |
+        Pairs of contacts that are probably one person, for merging: `same_name` when their names
+        match once lower-cased, stripped of accents and spaces collapsed (at least 3 characters; a
+        one-word name also needs an e-mail address of the same domain on both, not a free-mail
+        domain such as gmail.com), `same_external_id` when they hold the same external id in two
+        inboxes and their names also match (each product numbers its own users, so an id alone
+        does not pair two contacts). In each pair `a` has the smaller id.
+        Contacts known only from personal mailboxes the caller does not read are left out, and so
+        are dismissed pairs. Pages hold at most 50 pairs. The search stops after two seconds;
+        a page it could not finish is empty with `incomplete: true` and no cursor.
+
+        Owners, admins and API keys not limited to inboxes, as for merging. Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/Cursor"
+        - name: limit
+          in: query
+          description: Page size, 1 to 50; 25 by default.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+      responses:
+        "200":
+          description: A page of pairs.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDuplicatePage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/duplicates/dismissals:
+    put:
+      operationId: dismissContactDuplicate
+      summary: Dismiss a pair of likely duplicates
+      description: |
+        The pair is no longer listed by `GET /v1/contacts/duplicates`. Dismissing a pair twice
+        changes nothing. A dismissal goes when either contact is deleted or merged.
+
+        Owners, admins and API keys not limited to inboxes. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactDuplicateDismissal"
+      responses:
+        "204":
+          description: Dismissed.
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: restoreContactDuplicate
+      summary: Undo a dismissal
+      description: |
+        The pair is listed again when it still matches. Undoing a dismissal that does not exist
+        changes nothing.
+
+        Owners, admins and API keys not limited to inboxes. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: a
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: b
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: The pair is listed again.
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-imports:
+    get:
+      operationId: listContactImports
+      summary: List contact imports
+      description: |
+        CSV imports of contacts without a list, newest first.
+
+        Owners, admins and API keys. Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of imports.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListImportPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createContactImport
+      summary: Upload a CSV file of contacts
+      description: |
+        Creates or updates contacts from a CSV file, with no list: nobody is subscribed, so no
+        consent statement is asked for and none is recorded. It runs as a list import does
+        (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
+        the same file rules, limits and one import per workspace at a time (`409
+        import_running`). Rows are found by e-mail address: an address that belongs to a contact
+        counts as `existing` and only fills that contact's missing name, locale and attributes;
+        any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+        Invalid, repeated and role addresses and domains that take no mail are refused as in a
+        list import; suppressed and opted-out addresses are not refused, since nothing is sent.
+        An `external_id` column is ignored: an external id belongs to an inbox and a contact
+        import has none. Contact imports send no realtime events; poll the import.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ContactImportUpload"
+      responses:
+        "202":
+          description: The import, `validating`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListImport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "415":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-imports/{importId}:
+    get:
+      operationId: getContactImport
+      summary: A contact import
+      description: "Owners, admins and API keys. Scope: `contacts:read`."
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ImportId"
+      responses:
+        "200":
+          description: The import.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListImport"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    patch:
+      operationId: updateContactImport
+      summary: Change a contact import's column mapping
+      description: |
+        As for a list import: only while `ready` (`409 not_ready`), and the file is validated
+        again.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ImportId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ListImportMappingUpdate"
+      responses:
+        "200":
+          description: The import, `validating`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListImport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: cancelContactImport
+      summary: Cancel a contact import
+      description: |
+        Stops a `validating`, `ready` or `importing` import and deletes the uploaded file.
+        Contacts it already created or filled stay.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ImportId"
+      responses:
+        "204":
+          description: Cancelled.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-imports/{importId}/start:
+    post:
+      operationId: startContactImport
+      summary: Start a validated contact import
+      description: |
+        Moves a `ready` import to `importing` (`409 not_ready` otherwise; `422
+        email_column_required` when no column is mapped to `email`; `409 import_running` while
+        another import of the workspace runs). Rows are written 1,000 per transaction. Imports
+        send no `contact.updated` events or webhooks per row and start no triggered e-mails.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ImportId"
+      responses:
+        "202":
+          description: The import, `importing`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListImport"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-imports/{importId}/errors:
+    get:
+      operationId: getContactImportErrors
+      summary: Download a contact import's refused rows
+      description: |
+        As for a list import: one CSV row per refused row, `404` once it is 7 days past its end.
+
+        Owners, admins and API keys. Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ImportId"
+      responses:
+        "200":
+          description: The refused rows.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/contacts/{contactId}:
     get:
       operationId: getContact
@@ -4769,11 +5132,17 @@ paths:
       description: |
         Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
         e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-        name and locale when it has none, and every conversation of the source. The source is
+        name and locale when it has none, and every conversation of the source. `prefer` names
+        what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
+        when the source has a value. The source is
         deleted with its sessions and visitor ids; identity tokens and inbound mail for its
-        addresses and external ids now find this contact. Emits `conversation.updated` for each
+        addresses and external ids now find this contact. List subscriptions move to this
+        contact; a subscription belongs to one address, so when both were on the same list
+        under different addresses both subscriptions stay, each with its own state and consent
+        history. Emits `conversation.updated` for each
         moved conversation, `contact.updated` for this contact and `contact.deleted` (with
-        `merged_into_id`) for the source.
+        `merged_into_id`) for the source. The audit log records `contact.merged` and the
+        contact's timeline shows the merge.
 
         Scope: `contacts:write`.
       tags: [contacts]
@@ -4910,6 +5279,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContactSummary"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/timeline:
+    get:
+      operationId: getContactTimeline
+      summary: A contact's timeline
+      description: |
+        What happened with the contact, newest first, read from what Yuva already keeps:
+        `conversation_started`, `conversation_closed` and `rated` (conversation ids and the
+        rating, never subjects or message text; with `conversations:read`), `visit` (a consented
+        analytics visit; with `analytics:read`), `subscribed` and `unsubscribed` (a list's consent
+        events; with `lists:read`), `bounced` (an address of the contact that bounced or
+        complained) and `merged` (another contact was merged into this one). Each kind covers
+        only what the caller can see: conversations and visits in inboxes the caller can access,
+        lists of those inboxes. A kind the caller may not read is left out; `kinds` keeps only
+        the named ones. Pages hold at most 50 items.
+
+        Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - name: kinds
+          in: query
+          description: Only these kinds, comma-separated.
+          style: form
+          explode: false
+          schema:
+            type: array
+            maxItems: 8
+            items:
+              $ref: "#/components/schemas/ContactTimelineKind"
+        - $ref: "#/components/parameters/Cursor"
+        - name: limit
+          in: query
+          description: Page size, 1 to 50; 25 by default.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+      responses:
+        "200":
+          description: A page of the timeline.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactTimelinePage"
+        "400":
+          $ref: "#/components/responses/Problem"
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -8072,7 +8495,11 @@ paths:
         caller, for example `assignee=me` for an API key or an inbox the caller cannot see, and
         when counting took longer than a second (`count_unavailable`).
 
-        Scope: `conversations:read`.
+        `object` picks the rail: conversation views (the default) or contact views. A contact
+        view's `count` is the contacts its filters keep that the caller sees, also stopping at
+        1000 and after a second.
+
+        Scope: `conversations:read` for conversation views, `contacts:read` for contact views.
       tags: [views]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -8082,6 +8509,11 @@ paths:
           schema:
             type: string
             format: uuid
+        - name: object
+          in: query
+          description: Which views; `conversation` by default.
+          schema:
+            $ref: "#/components/schemas/SavedViewObject"
       responses:
         "200":
           description: The views.
@@ -8103,14 +8535,17 @@ paths:
         OAuth token) and API keys with `views:write`; agents get `403 forbidden`, and keys limited
         to inboxes get it for `team` views. A `team` view names its `team_id` and is seen by that
         team's members, owners, admins and keys not limited to inboxes; deleting the team deletes
-        its views. Writing a view of any kind also needs `conversations:read`, since the answer
-        carries its count.
+        its views. Writing a view also needs `conversations:read` (`contacts:read` for a contact
+        view), since the answer carries its count.
 
-        `filters` are checked as `GET /v1/conversations` checks its query parameters, for the
-        caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
+        `object` is set here and never changes: a `conversation` view (the default) holds the
+        filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
+        (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
+        `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+        the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
         `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
-        personal views, a workspace 50 workspace views and each team 50 team views
-        (`403 view_limit`).
+        personal views, a workspace 50 workspace views and each team 50 team views of each
+        `object` (`403 view_limit`).
       tags: [views]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -23241,7 +23676,8 @@ components:
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
         - `message.redacted`: `conversation_id`, `inbox_id`, `kind` (`message` or `note`),
           `files` (attachments and raw e-mails removed); never the removed content.
-        - `contact.deleted`: none (no name or address is kept). `contact.consent_exported`: `format`,
+        - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
+          (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
           `started` (the entry is written when the export starts streaming).
         - `list.consent_exported`: `name`, `format`, `started`.
         - `analytics_export.created`: `property_id`, `kind`, `format`.
@@ -23345,6 +23781,7 @@ components:
         - trash.emptied
         - message.redacted
         - contact.deleted
+        - contact.merged
         - contact.consent_exported
         - list.consent_exported
         - analytics_export.created
@@ -23389,7 +23826,7 @@ components:
         - member_address.removed
         - email_design.updated
         - broadcast.scheduled
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
     AuditTargetType:
       type: string
       description: "`conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's."
@@ -25836,6 +26273,13 @@ components:
           minLength: 1
           maxLength: 200
           description: The host app's user id.
+        verified:
+          type: boolean
+          readOnly: true
+          description: |
+            Read-only. `true` when the id was set by an identity token the host app signed;
+            `false` for ids set through `/v1`, by a list import, and for ids from before this was
+            recorded. Ignored on input.
     Attributes:
       type: object
       additionalProperties: true
@@ -25911,6 +26355,16 @@ components:
             $ref: "#/components/schemas/UndeliverableEmail"
         activity:
           $ref: "#/components/schemas/ContactActivity"
+        list_ids:
+          type: array
+          readOnly: true
+          description: |
+            Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
+            with `lists:read`: the mailing lists the contact is `subscribed` or `pending` on, among
+            the lists of inboxes the caller can see.
+          items:
+            type: string
+            format: uuid
         created_at:
           type: string
           format: date-time
@@ -26636,6 +27090,151 @@ components:
           type: string
           format: uuid
           description: The contact to merge into this one and delete.
+        prefer:
+          type: array
+          maxItems: 50
+          uniqueItems: true
+          description: |
+            Values the source's wins on: `name`, `locale` or `attributes.<key>`. One the source has
+            no value for keeps this contact's. Anything else answers `400 validation_failed`.
+          items:
+            type: string
+            pattern: '^(name|locale|attributes\.[A-Za-z0-9_.-]{1,64})$'
+    ContactCounts:
+      type: object
+      description: A count that took longer than a second is absent, and `count_unavailable` is then `true`.
+      properties:
+        total:
+          type: integer
+          format: int64
+        known:
+          type: integer
+          format: int64
+        visitor:
+          type: integer
+          format: int64
+        has_open:
+          type: integer
+          format: int64
+        count_unavailable:
+          type: boolean
+    ContactDuplicateContact:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          $ref: "#/components/schemas/Email"
+          description: The contact's first e-mail address; absent when it has none.
+    ContactDuplicate:
+      type: object
+      required: [a, b, reason]
+      properties:
+        a:
+          $ref: "#/components/schemas/ContactDuplicateContact"
+        b:
+          $ref: "#/components/schemas/ContactDuplicateContact"
+        reason:
+          type: string
+          enum: [same_name, same_external_id]
+          description: When both hold, `same_external_id`.
+    ContactDuplicatePage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactDuplicate"
+        next_cursor:
+          type: string
+          description: Absent on the last page.
+        incomplete:
+          type: boolean
+          description: "`true` when the search took longer than two seconds; `items` is then empty."
+    ContactDuplicateDismissal:
+      type: object
+      required: [a, b]
+      properties:
+        a:
+          type: string
+          format: uuid
+        b:
+          type: string
+          format: uuid
+          description: The other contact of the pair, in either order.
+    ContactTimelineKind:
+      type: string
+      enum: [conversation_started, conversation_closed, rated, visit, subscribed, unsubscribed, bounced, merged]
+      x-enum-varnames: [TimelineConversationStarted, TimelineConversationClosed, TimelineRated, TimelineVisit, TimelineSubscribed, TimelineUnsubscribed, TimelineBounced, TimelineMerged]
+    ContactTimelineItem:
+      type: object
+      required: [id, kind, at]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Stable for the item; with `at` it orders the pages.
+        kind:
+          $ref: "#/components/schemas/ContactTimelineKind"
+        at:
+          type: string
+          format: date-time
+        conversation_id:
+          type: string
+          format: uuid
+          description: For `conversation_started`, `conversation_closed` and `rated`.
+        inbox_id:
+          type: string
+          format: uuid
+          description: The conversation's inbox, or the inbox of a visit's property or of a list.
+        rating:
+          $ref: "#/components/schemas/Rating"
+          description: For `rated`.
+        list_id:
+          type: string
+          format: uuid
+          description: For `subscribed` and `unsubscribed`.
+        property_id:
+          type: string
+          format: uuid
+          description: For `visit`, the analytics property.
+        pageviews:
+          type: integer
+          format: int32
+          description: For `visit`.
+        email:
+          $ref: "#/components/schemas/Email"
+          description: For `bounced`, the contact's address that bounced or complained.
+        reason:
+          type: string
+          enum: [bounce, complaint]
+          description: For `bounced`.
+    ContactTimelinePage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactTimelineItem"
+        next_cursor:
+          type: string
+          description: Absent on the last page.
+    ContactImportUpload:
+      type: object
+      required: [file]
+      properties:
+        file:
+          type: string
+          format: binary
+        mapping:
+          type: string
+          description: A `ListImportMappingUpdate` as JSON.
     ContactPage:
       type: object
       required: [items]
@@ -30001,13 +30600,19 @@ components:
       description: |
         `personal`: only its owner sees it. `workspace`: every member. `team`: the team's members,
         owners and admins.
+    SavedViewObject:
+      type: string
+      enum: [conversation, contact]
+      x-enum-varnames: [SavedViewObjectConversation, SavedViewObjectContact]
+      description: What a view lists; set when it is created.
     SavedViewFilters:
       type: object
       maxProperties: 30
       description: |
-        Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-        appear in the query string (lists comma-separated), e.g.
-        `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+        Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+        name, each with its value as it would appear in the query string (lists
+        comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+        or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
         are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
         deleted label, team or conversation field drops out of every view's filters.
       additionalProperties:
@@ -30015,11 +30620,13 @@ components:
         maxLength: 2000
     SavedView:
       type: object
-      required: [id, visibility, name, filters, position, created_at, updated_at]
+      required: [id, object, visibility, name, filters, position, created_at, updated_at]
       properties:
         id:
           type: string
           format: uuid
+        object:
+          $ref: "#/components/schemas/SavedViewObject"
         visibility:
           $ref: "#/components/schemas/SavedViewVisibility"
         owner_member_id:
@@ -30043,11 +30650,11 @@ components:
           minimum: 0
           maximum: 1000
           description: |
-            Open conversations under the filters that the caller sees, at most 1000. Absent when
-            the filters do not apply to the caller.
+            Open conversations (contacts, for a contact view) under the filters that the caller
+            sees, at most 1000. Absent when the filters do not apply to the caller.
         count_capped:
           type: boolean
-          description: "`true` when more than 1000 conversations match; `count` is then 1000."
+          description: "`true` when more than 1000 conversations (or contacts) match; `count` is then 1000."
         count_unavailable:
           type: boolean
           description: "`true` when counting took longer than a second; `count` is then absent."
@@ -30061,6 +30668,8 @@ components:
       type: object
       required: [visibility, name, filters]
       properties:
+        object:
+          $ref: "#/components/schemas/SavedViewObject"
         visibility:
           $ref: "#/components/schemas/SavedViewVisibility"
         team_id:
@@ -36825,7 +37434,10 @@ components:
       description: |
         `valid` is found by the validation: rows that would be added. The rest are refused rows
         by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
-        importing, `added` and `created_contacts`.
+        importing, `added` and `created_contacts`. In a contact import `valid` counts new
+        contacts, `existing` addresses that already belong to a contact, and `added` and
+        `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
+        stay 0.
       required: [valid, existing, invalid_email, no_mail_domain, role_address, duplicate, suppressed, opted_out, unsubscribed, added, created_contacts]
       properties:
         valid:
@@ -36867,7 +37479,7 @@ components:
           format: int64
     ListImport:
       type: object
-      required: [id, list_id, state, filename, reconfirm, attestation, consent_source, rows_total, rows_done, counts, columns, created_at, updated_at]
+      required: [id, state, filename, reconfirm, attestation, consent_source, rows_total, rows_done, counts, columns, created_at, updated_at]
       properties:
         id:
           type: string
@@ -36875,6 +37487,7 @@ components:
         list_id:
           type: string
           format: uuid
+          description: The list it subscribes people to; absent for a contact import (`/v1/contact-imports`).
         state:
           $ref: "#/components/schemas/ListImportState"
         filename:
@@ -36890,10 +37503,10 @@ components:
           description: New addresses become `pending` and get a confirmation mail instead of being subscribed.
         attestation:
           type: string
-          description: The statement the importer accepted.
+          description: The statement the importer accepted; empty for a contact import.
         consent_source:
           type: string
-          description: Where and when the people in the file agreed, as the importer wrote it.
+          description: Where and when the people in the file agreed, as the importer wrote it; empty for a contact import.
         rows_total:
           type: integer
           format: int32

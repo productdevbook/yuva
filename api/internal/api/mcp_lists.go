@@ -358,7 +358,7 @@ type mcpListImport struct {
 
 func listImportOut(imp oas.ListImport) mcpListImport {
 	out := mcpListImport{
-		ID: imp.Id, ListID: imp.ListId, State: string(imp.State), Filename: imp.Filename, Reconfirm: imp.Reconfirm, RowsTotal: imp.RowsTotal,
+		ID: imp.Id, ListID: derefID(imp.ListId), State: string(imp.State), Filename: imp.Filename, Reconfirm: imp.Reconfirm, RowsTotal: imp.RowsTotal,
 		RowsDone: imp.RowsDone, Counts: imp.Counts, Columns: []mcpImportColumn{}, Error: deref(imp.Error), Attestation: imp.Attestation,
 		ConsentSource: imp.ConsentSource, CreatedAt: imp.CreatedAt, StartedAt: imp.StartedAt, FinishedAt: imp.FinishedAt, ErrorsUntil: imp.ErrorsUntil,
 	}

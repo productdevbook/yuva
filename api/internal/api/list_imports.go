@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"mime/multipart"
 	"net"
 	"net/http"
 	"net/netip"
@@ -122,7 +123,7 @@ func (s *Server) listImportProgress(ctx context.Context, list store.MailingList,
 	}
 	inbox := list.InboxID
 	s.signal(ctx, realtime.Event{Type: eventListImportProgress, WorkspaceID: imp.WorkspaceID, InboxID: &inbox, Data: mustJSON(oas.ListImportProgress{
-		Id: imp.ID, ListId: imp.ListID, State: oas.ListImportState(imp.State), RowsTotal: imp.RowsTotal, RowsDone: imp.RowsDone,
+		Id: imp.ID, ListId: list.ID, State: oas.ListImportState(imp.State), RowsTotal: imp.RowsTotal, RowsDone: imp.RowsDone,
 		Counts: importCounts(imp.Counts),
 	})})
 }
@@ -139,7 +140,7 @@ func visibleListImport(ctx context.Context, q *store.Queries, p principal, listI
 		}
 	}
 	imp, err := get(ctx, store.GetListImportParams{WorkspaceID: p.workspaceID, ID: id})
-	if store.IsNotFound(err) || (err == nil && imp.ListID != list.ID) {
+	if store.IsNotFound(err) || (err == nil && (imp.ListID == nil || *imp.ListID != list.ID)) {
 		return list, imp, errListImportGone
 	}
 	return list, imp, err
@@ -245,6 +246,76 @@ type importUpload struct {
 	sawFile       bool
 }
 
+// readImportUpload reads the multipart form of an import; consent asks for the attestation and
+// consent source of a list import, which a contact import neither needs nor takes.
+func readImportUpload(body *multipart.Reader, consent bool) (importUpload, error) {
+	var up importUpload
+	for {
+		part, err := body.NextPart()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return up, uploadError(err)
+		}
+		name := part.FormName()
+		if name == "file" {
+			if up.sawFile {
+				return up, errValidation("send one file")
+			}
+			up.sawFile = true
+			if up.data, err = io.ReadAll(io.LimitReader(part, maxImportBytes+1)); err != nil {
+				return up, uploadError(err)
+			}
+			if len(up.data) > maxImportBytes {
+				return up, errImportTooLarge
+			}
+			up.filename = part.FileName()
+			continue
+		}
+		v, err := io.ReadAll(io.LimitReader(part, 64<<10))
+		if err != nil {
+			return up, uploadError(err)
+		}
+		if !consent && name != "mapping" {
+			return up, errValidation("unknown form field " + name)
+		}
+		switch name {
+		case "attestation":
+			up.attestation = strings.TrimSpace(string(v))
+		case "consent_source":
+			up.consentSource = strings.TrimSpace(string(v))
+		case "reconfirm":
+			if up.reconfirm, err = strconv.ParseBool(strings.TrimSpace(string(v))); err != nil {
+				return up, errValidation("reconfirm must be true or false")
+			}
+		case "mapping":
+			var m oas.ListImportMappingUpdate
+			dec := json.NewDecoder(bytes.NewReader(v))
+			dec.DisallowUnknownFields()
+			if err := dec.Decode(&m); err != nil {
+				return up, errValidation("mapping must be a ListImportMappingUpdate as JSON")
+			}
+			up.mapping = &m
+		default:
+			return up, errValidation("unknown form field " + name)
+		}
+	}
+	if consent && (up.attestation == "" || up.consentSource == "") {
+		return up, errAttestationRequired
+	}
+	if len([]rune(up.attestation)) > 2000 || len([]rune(up.consentSource)) > 1000 {
+		return up, errValidation("attestation is at most 2,000 characters and consent_source at most 1,000")
+	}
+	if len(up.data) == 0 {
+		return up, errValidation("file is required")
+	}
+	if !csvimport.LooksLikeText(up.data) {
+		return up, errImportNotCSV
+	}
+	return up, nil
+}
+
 func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportRequestObject) (oas.CreateListImportResponseObject, error) {
 	p := principalFrom(ctx)
 	list, err := visibleList(ctx, s.st.Queries, p, req.ListId, false)
@@ -257,66 +328,9 @@ func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportR
 	if list.Kind == listKindStatus {
 		return nil, errListKind
 	}
-	var up importUpload
-	for {
-		part, err := req.Body.NextPart()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-		if err != nil {
-			return nil, uploadError(err)
-		}
-		name := part.FormName()
-		if name == "file" {
-			if up.sawFile {
-				return nil, errValidation("send one file")
-			}
-			up.sawFile = true
-			if up.data, err = io.ReadAll(io.LimitReader(part, maxImportBytes+1)); err != nil {
-				return nil, uploadError(err)
-			}
-			if len(up.data) > maxImportBytes {
-				return nil, errImportTooLarge
-			}
-			up.filename = part.FileName()
-			continue
-		}
-		v, err := io.ReadAll(io.LimitReader(part, 64<<10))
-		if err != nil {
-			return nil, uploadError(err)
-		}
-		switch name {
-		case "attestation":
-			up.attestation = strings.TrimSpace(string(v))
-		case "consent_source":
-			up.consentSource = strings.TrimSpace(string(v))
-		case "reconfirm":
-			if up.reconfirm, err = strconv.ParseBool(strings.TrimSpace(string(v))); err != nil {
-				return nil, errValidation("reconfirm must be true or false")
-			}
-		case "mapping":
-			var m oas.ListImportMappingUpdate
-			dec := json.NewDecoder(bytes.NewReader(v))
-			dec.DisallowUnknownFields()
-			if err := dec.Decode(&m); err != nil {
-				return nil, errValidation("mapping must be a ListImportMappingUpdate as JSON")
-			}
-			up.mapping = &m
-		default:
-			return nil, errValidation("unknown form field " + name)
-		}
-	}
-	if up.attestation == "" || up.consentSource == "" {
-		return nil, errAttestationRequired
-	}
-	if len([]rune(up.attestation)) > 2000 || len([]rune(up.consentSource)) > 1000 {
-		return nil, errValidation("attestation is at most 2,000 characters and consent_source at most 1,000")
-	}
-	if len(up.data) == 0 {
-		return nil, errValidation("file is required")
-	}
-	if !csvimport.LooksLikeText(up.data) {
-		return nil, errImportNotCSV
+	up, err := readImportUpload(req.Body, true)
+	if err != nil {
+		return nil, err
 	}
 	columns := []oas.ListImportColumn{}
 	if up.mapping != nil {
@@ -349,7 +363,7 @@ func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportR
 			keyID = &p.keyID
 		}
 		imp, err = q.CreateListImport(ctx, store.CreateListImportParams{
-			ID: id, WorkspaceID: p.workspaceID, ListID: list.ID, MemberID: p.memberRef(), ApiKeyID: keyID,
+			ID: id, WorkspaceID: p.workspaceID, ListID: &list.ID, MemberID: p.memberRef(), ApiKeyID: keyID,
 			Filename: truncateRunes(cleanFilename(up.filename), 255), StorageKey: &key, Columns: mustJSON(columns),
 			Attestation: up.attestation, ConsentSource: up.consentSource, Reconfirm: up.reconfirm, Now: s.now(),
 		})

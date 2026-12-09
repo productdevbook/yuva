@@ -30,6 +30,8 @@ const (
 	viewStatusOpen   = string(oas.ConversationStatusOpen)
 	viewParamLabelID = "label_id"
 	viewParamTeamID  = "team_id"
+	viewConversation = string(oas.SavedViewObjectConversation)
+	viewContact      = string(oas.SavedViewObjectContact)
 )
 
 var (
@@ -56,6 +58,47 @@ var listFilterNames = sync.OnceValue(func() map[string]bool {
 	}
 	return out
 })
+
+// contactFilterNames are the query parameters of ListContacts, as listFilterNames for
+// conversations.
+var contactFilterNames = sync.OnceValue(func() map[string]bool {
+	out := map[string]bool{}
+	t := reflect.TypeFor[oas.ListContactsParams]()
+	for i := range t.NumField() {
+		if tag, ok := t.Field(i).Tag.Lookup("form"); ok {
+			out[strings.Split(tag, ",")[0]] = true
+		}
+	}
+	return out
+})
+
+type contactParamsCapture struct {
+	oas.ServerInterface
+	got *oas.ListContactsParams
+}
+
+func (c contactParamsCapture) ListContacts(_ http.ResponseWriter, _ *http.Request, prm oas.ListContactsParams) {
+	*c.got = prm
+}
+
+// bindContactParams reads query parameters with the generated binding of ListContacts.
+func bindContactParams(vals url.Values) (oas.ListContactsParams, error) {
+	var got oas.ListContactsParams
+	var bindErr error
+	w := oas.ServerInterfaceWrapper{
+		Handler:          contactParamsCapture{got: &got},
+		ErrorHandlerFunc: func(_ http.ResponseWriter, _ *http.Request, err error) { bindErr = err },
+	}
+	w.ListContacts(nil, &http.Request{URL: &url.URL{RawQuery: vals.Encode()}, Header: http.Header{}})
+	if bindErr != nil {
+		var bad *oas.InvalidParamFormatError
+		if errors.As(bindErr, &bad) {
+			return got, errViewFilter(bad.ParamName, bad.ParamName+" is not valid: "+bad.Err.Error())
+		}
+		return got, errValidation(bindErr.Error())
+	}
+	return got, nil
+}
 
 type listParamsCapture struct {
 	oas.ServerInterface
@@ -86,7 +129,11 @@ func bindListParams(vals url.Values) (oas.ListConversationsParams, error) {
 }
 
 // cleanViewFilters checks the names and sizes of filters and writes ids in their canonical form.
-func cleanViewFilters(in map[string]string) (map[string]string, error) {
+func cleanViewFilters(in map[string]string, object string) (map[string]string, error) {
+	names, prefix, list := listFilterNames(), fieldFilterPrefix, "conversation"
+	if object == viewContact {
+		names, prefix, list = contactFilterNames(), attributeFilterPrefix, "contact"
+	}
 	if len(in) > maxViewFilters {
 		return nil, errValidation("filters holds at most 30 parameters")
 	}
@@ -96,15 +143,15 @@ func cleanViewFilters(in map[string]string) (map[string]string, error) {
 		if len([]rune(v)) > maxViewValue {
 			return nil, errViewFilter(k, k+" must be at most 2000 characters")
 		}
-		if key, ok := strings.CutPrefix(k, fieldFilterPrefix); ok && key != "" {
+		if key, ok := strings.CutPrefix(k, prefix); ok && key != "" {
 			out[k] = v
 			continue
 		}
 		switch {
 		case k == "cursor" || k == "limit":
 			return nil, errViewFilter(k, k+" pages the list; it is not a filter")
-		case !listFilterNames()[k]:
-			return nil, errViewFilter(k, k+" is not a parameter of the conversation list")
+		case !names[k]:
+			return nil, errViewFilter(k, k+" is not a parameter of the "+list+" list")
 		}
 		if strings.HasSuffix(k, "_id") {
 			if id, err := uuid.Parse(strings.TrimSpace(v)); err == nil {
@@ -144,12 +191,47 @@ func (s *Server) viewFilter(ctx context.Context, q *store.Queries, p principal, 
 	return arg, err
 }
 
+// contactViewFilter turns a contact view's filters into the contact list's query for p, with
+// the list's own parser.
+func (s *Server) contactViewFilter(ctx context.Context, q *store.Queries, p principal, filters map[string]string) (store.ListContactsParams, error) {
+	vals := url.Values{}
+	attrs := map[string][]string{}
+	for k, v := range filters {
+		if key, ok := strings.CutPrefix(k, attributeFilterPrefix); ok {
+			attrs[key] = []string{v}
+			continue
+		}
+		vals.Set(k, v)
+	}
+	prm, err := bindContactParams(vals)
+	if err != nil {
+		return store.ListContactsParams{}, err
+	}
+	arg, err := s.contactFilter(ctx, q, p, prm, attrs)
+	var bad *listFilterError
+	if errors.As(err, &bad) {
+		detail := bad.err.Error()
+		var e *apiError
+		if errors.As(bad.err, &e) {
+			detail = e.Detail
+		}
+		return arg, errViewFilter(bad.param, detail)
+	}
+	return arg, err
+}
+
 // checkViewFilters cleans and parses filters for the writer, holding the labels, teams and fields
 // they name until the transaction ends, so that a deletion strips them either before or after.
-func (s *Server) checkViewFilters(ctx context.Context, q *store.Queries, p principal, in map[string]string) ([]byte, error) {
-	filters, err := cleanViewFilters(in)
+func (s *Server) checkViewFilters(ctx context.Context, q *store.Queries, p principal, in map[string]string, object string) ([]byte, error) {
+	filters, err := cleanViewFilters(in, object)
 	if err != nil {
 		return nil, err
+	}
+	if object == viewContact {
+		if _, err := s.contactViewFilter(ctx, q, p, filters); err != nil {
+			return nil, err
+		}
+		return mustJSON(filters), nil
 	}
 	if v, ok := filters[viewParamLabelID]; ok {
 		if id, err := uuid.Parse(v); err == nil {
@@ -192,7 +274,7 @@ func viewFilters(v store.SavedView) map[string]string {
 
 func savedViewBody(v store.SavedView) oas.SavedView {
 	return oas.SavedView{
-		Id: v.ID, Visibility: oas.SavedViewVisibility(v.Visibility), OwnerMemberId: v.OwnerMemberID, TeamId: v.TeamID,
+		Id: v.ID, Object: oas.SavedViewObject(v.Object), Visibility: oas.SavedViewVisibility(v.Visibility), OwnerMemberId: v.OwnerMemberID, TeamId: v.TeamID,
 		Name: v.Name, Filters: viewFilters(v), Position: v.Position, CreatedAt: v.CreatedAt, UpdatedAt: v.UpdatedAt,
 	}
 }
@@ -209,7 +291,7 @@ func filterFieldDefs(ctx context.Context, q *store.Queries, workspaceID uuid.UUI
 }
 
 func hasFieldFilter(v oas.SavedView) bool {
-	return slices.ContainsFunc(slices.Collect(maps.Keys(v.Filters)), func(k string) bool { return strings.HasPrefix(k, fieldFilterPrefix) })
+	return v.Object == oas.SavedViewObjectConversation && slices.ContainsFunc(slices.Collect(maps.Keys(v.Filters)), func(k string) bool { return strings.HasPrefix(k, fieldFilterPrefix) })
 }
 
 // withViewCounts counts each view's open conversations under p's own access, a few at a time, each
@@ -245,6 +327,9 @@ func (s *Server) withViewCounts(ctx context.Context, p principal, rows []store.S
 }
 
 func (s *Server) countView(ctx context.Context, p principal, v *oas.SavedView) error {
+	if v.Object == oas.SavedViewObjectContact {
+		return s.countContactView(ctx, p, v)
+	}
 	f, err := s.viewFilter(ctx, s.st.Queries, p, v.Filters)
 	if err != nil {
 		var e *apiError
@@ -268,6 +353,30 @@ func (s *Server) countView(ctx context.Context, p principal, v *oas.SavedView) e
 			v.CountUnavailable = new(true)
 			return nil
 		}
+	}
+	v.Count = new(int32(min(n, viewCountCap)))
+	v.CountCapped = new(n > viewCountCap)
+	return nil
+}
+
+// countContactView counts the contacts a contact view keeps for p, as the list would show them.
+func (s *Server) countContactView(ctx context.Context, p principal, v *oas.SavedView) error {
+	arg, err := s.contactViewFilter(ctx, s.st.Queries, p, v.Filters)
+	if err != nil {
+		var e *apiError
+		if errors.As(err, &e) {
+			return nil
+		}
+		return err
+	}
+	arg.Lim = viewCountCap + 1
+	n, timedOut, err := s.st.CountListContactsWithin(ctx, arg, viewCountTimeout)
+	if err != nil {
+		return err
+	}
+	if timedOut {
+		v.CountUnavailable = new(true)
+		return nil
 	}
 	v.Count = new(int32(min(n, viewCountCap)))
 	v.CountCapped = new(n > viewCountCap)
@@ -306,9 +415,17 @@ func visibleView(ctx context.Context, q *store.Queries, p principal, id uuid.UUI
 	return rows[0], nil
 }
 
-// mayWriteView also asks for conversations:read: a written view answers with its count, which
-// searches the conversations.
-func mayWriteView(p principal, visibility string) error {
+// viewReadScope is the scope that reads what a view lists.
+func viewReadScope(object string) oas.ApiKeyScope {
+	if object == viewContact {
+		return oas.ContactsRead
+	}
+	return oas.ConversationsRead
+}
+
+// mayWriteView also asks for the scope that reads the view's list: a written view answers with
+// its count, which searches it.
+func mayWriteView(p principal, visibility, object string) error {
 	if visibility == viewPersonal {
 		if p.isKey() {
 			return errViewNeedsMember
@@ -327,7 +444,7 @@ func mayWriteView(p principal, visibility string) error {
 	if err := requireScope(p, oas.ViewsWrite); err != nil {
 		return err
 	}
-	return requireScope(p, oas.ConversationsRead)
+	return requireScope(p, viewReadScope(object))
 }
 
 func validViewPosition(pos *int32) error {
@@ -339,6 +456,16 @@ func validViewPosition(pos *int32) error {
 
 func (s *Server) ListViews(ctx context.Context, req oas.ListViewsRequestObject) (oas.ListViewsResponseObject, error) {
 	p := principalFrom(ctx)
+	object := viewConversation
+	if o := req.Params.Object; o != nil {
+		if !o.Valid() {
+			return nil, errValidation("object must be conversation or contact")
+		}
+		object = string(*o)
+	}
+	if err := requireScope(p, viewReadScope(object)); err != nil {
+		return nil, err
+	}
 	var rows []store.SavedView
 	var err error
 	if t := req.Params.TeamId; t != nil {
@@ -351,9 +478,9 @@ func (s *Server) ListViews(ctx context.Context, req oas.ListViewsRequestObject) 
 				return nil, errTeamGone
 			}
 		}
-		rows, err = s.st.ListTeamSavedViews(ctx, store.ListTeamSavedViewsParams{WorkspaceID: p.workspaceID, TeamID: t})
+		rows, err = s.st.ListTeamSavedViews(ctx, store.ListTeamSavedViewsParams{WorkspaceID: p.workspaceID, TeamID: t, Object: object})
 	} else {
-		rows, err = s.st.ListSavedViewsFor(ctx, store.ListSavedViewsForParams{WorkspaceID: p.workspaceID, MemberID: p.memberRef()})
+		rows, err = s.st.ListSavedViewsFor(ctx, store.ListSavedViewsForParams{WorkspaceID: p.workspaceID, MemberID: p.memberRef(), Object: object})
 	}
 	if err != nil {
 		return nil, err
@@ -371,6 +498,9 @@ func (s *Server) GetView(ctx context.Context, req oas.GetViewRequestObject) (oas
 	if err != nil {
 		return nil, err
 	}
+	if err := requireScope(p, viewReadScope(v.Object)); err != nil {
+		return nil, err
+	}
 	out, err := s.withViewCount(ctx, p, v)
 	if err != nil {
 		return nil, err
@@ -385,7 +515,14 @@ func (s *Server) CreateView(ctx context.Context, req oas.CreateViewRequestObject
 		return nil, errValidation("visibility must be personal, workspace or team")
 	}
 	visibility := string(b.Visibility)
-	if err := mayWriteView(p, visibility); err != nil {
+	object := viewConversation
+	if b.Object != nil {
+		if !b.Object.Valid() {
+			return nil, errValidation("object must be conversation or contact")
+		}
+		object = string(*b.Object)
+	}
+	if err := mayWriteView(p, visibility, object); err != nil {
 		return nil, err
 	}
 	name, err := trimmed(b.Name, 1, 100, "name")
@@ -398,7 +535,7 @@ func (s *Server) CreateView(ctx context.Context, req oas.CreateViewRequestObject
 	if (visibility == viewTeam) != (b.TeamId != nil) {
 		return nil, errValidation("team_id is required for a team view and only for one")
 	}
-	arg := store.CreateSavedViewParams{ID: newID(), WorkspaceID: p.workspaceID, Visibility: visibility, TeamID: b.TeamId, Name: name, Now: s.now()}
+	arg := store.CreateSavedViewParams{ID: newID(), WorkspaceID: p.workspaceID, Object: object, Visibility: visibility, TeamID: b.TeamId, Name: name, Now: s.now()}
 	if b.Position != nil {
 		arg.Position = *b.Position
 	}
@@ -419,14 +556,14 @@ func (s *Server) CreateView(ctx context.Context, req oas.CreateViewRequestObject
 				return errValidation("team_id must be a team of the workspace")
 			}
 		}
-		n, err := q.CountSavedViewsIn(ctx, store.CountSavedViewsInParams{WorkspaceID: p.workspaceID, Visibility: visibility, OwnerMemberID: arg.OwnerMemberID, TeamID: arg.TeamID})
+		n, err := q.CountSavedViewsIn(ctx, store.CountSavedViewsInParams{WorkspaceID: p.workspaceID, Visibility: visibility, Object: arg.Object, OwnerMemberID: arg.OwnerMemberID, TeamID: arg.TeamID})
 		if err != nil {
 			return err
 		}
 		if n >= maxViews {
 			return errViewLimit
 		}
-		if arg.Filters, err = s.checkViewFilters(ctx, q, p, b.Filters); err != nil {
+		if arg.Filters, err = s.checkViewFilters(ctx, q, p, b.Filters, object); err != nil {
 			return err
 		}
 		out, err = q.CreateSavedView(ctx, arg)
@@ -462,7 +599,7 @@ func (s *Server) UpdateView(ctx context.Context, req oas.UpdateViewRequestObject
 		if err != nil {
 			return err
 		}
-		if err := mayWriteView(p, v.Visibility); err != nil {
+		if err := mayWriteView(p, v.Visibility, v.Object); err != nil {
 			return err
 		}
 		if _, err := q.LockSavedView(ctx, store.LockSavedViewParams{WorkspaceID: p.workspaceID, ID: v.ID}); store.IsNotFound(err) {
@@ -471,7 +608,7 @@ func (s *Server) UpdateView(ctx context.Context, req oas.UpdateViewRequestObject
 			return err
 		}
 		if b.Filters != nil {
-			if arg.Filters, err = s.checkViewFilters(ctx, q, p, *b.Filters); err != nil {
+			if arg.Filters, err = s.checkViewFilters(ctx, q, p, *b.Filters, v.Object); err != nil {
 				return err
 			}
 		}
@@ -497,7 +634,7 @@ func (s *Server) DeleteView(ctx context.Context, req oas.DeleteViewRequestObject
 	if err != nil {
 		return nil, err
 	}
-	if err := mayWriteView(p, v.Visibility); err != nil {
+	if err := mayWriteView(p, v.Visibility, v.Object); err != nil {
 		return nil, err
 	}
 	n, err := s.st.DeleteSavedView(ctx, store.DeleteSavedViewParams{WorkspaceID: p.workspaceID, ID: v.ID})
@@ -531,7 +668,7 @@ func (s *Server) ReorderViews(ctx context.Context, req oas.ReorderViewsRequestOb
 			return errViewGone
 		}
 		for _, v := range seen {
-			if err := mayWriteView(p, v.Visibility); err != nil {
+			if err := mayWriteView(p, v.Visibility, v.Object); err != nil {
 				return err
 			}
 		}

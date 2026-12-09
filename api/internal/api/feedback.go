@@ -458,7 +458,7 @@ func (s *Server) feedbackContact(ctx context.Context, q *store.Queries, events *
 	if store.IsNotFound(err) && addr != "" {
 		id, err = q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: ws, Email: addr})
 		if err == nil {
-			err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, false)
+			err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, externalIDAPI, false)
 			changed = true
 		}
 	}
@@ -468,7 +468,7 @@ func (s *Server) feedbackContact(ctx context.Context, q *store.Queries, events *
 			return contactRow{}, cerr
 		}
 		id = r.ID
-		err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, true)
+		err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, externalIDAPI, true)
 		changed = true
 	}
 	if err != nil {

@@ -40,13 +40,14 @@ type mcpMember struct {
 type listMembersIn struct{}
 
 type searchContactsIn struct {
-	Query   string     `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
-	Kind    string     `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
-	HasOpen *bool      `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
-	InboxID *uuid.UUID `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
-	Sort    string     `json:"sort,omitempty" jsonschema:"created or last_seen"`
-	Cursor  string     `json:"cursor,omitempty"`
-	Limit   int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+	Query      string            `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
+	Kind       string            `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
+	HasOpen    *bool             `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
+	InboxID    *uuid.UUID        `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
+	Sort       string            `json:"sort,omitempty" jsonschema:"created or last_seen"`
+	Attributes map[string]string `json:"attributes,omitempty" jsonschema:"attribute key (such as plan or country) to the exact value it must hold; at most 10, all must match"`
+	Cursor     string            `json:"cursor,omitempty"`
+	Limit      int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
 type createContactIn struct {
@@ -332,6 +333,7 @@ var mcpContactTools = []mcpTool{
 		"Lists the contacts you can see, with full-text search and filters. Maps to GET /v1/contacts.",
 		readOnly, map[string][]any{"kind": {"known", "visitor"}, "sort": {"created", "last_seen"}}, mcpTool{ops: []string{"ListContacts"}},
 		func(ctx context.Context, c *mcpCall, in searchContactsIn) (mcpPage[mcpContact], error) {
+			ctx = withAttributeFilter(ctx, in.Attributes)
 			res, err := c.s.ListContacts(ctx, oas.ListContactsRequestObject{Params: oas.ListContactsParams{
 				Q: optString[string](in.Query), Kind: optString[oas.ListContactsParamsKind](in.Kind), HasOpen: in.HasOpen, InboxId: in.InboxID,
 				Sort: optString[oas.ListContactsParamsSort](in.Sort), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),

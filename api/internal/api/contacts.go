@@ -3,10 +3,15 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"maps"
+	"math"
 	"net/http"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"uuid"
 
@@ -15,7 +20,13 @@ import (
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
-const maxAttributesBytes = 16 << 10
+const (
+	maxAttributesBytes = 16 << 10
+
+	externalIDToken  = "token"
+	externalIDAPI    = "api"
+	externalIDImport = "import"
+)
 
 var (
 	errEmailTaken      = problem(http.StatusConflict, "email_taken", "another contact has this e-mail address")
@@ -93,7 +104,7 @@ func (s *Server) contactBodies(ctx context.Context, q *store.Queries, workspaceI
 	}
 	byExternal := map[uuid.UUID][]oas.ExternalId{}
 	for _, x := range externals {
-		byExternal[x.ContactID] = append(byExternal[x.ContactID], oas.ExternalId{InboxId: x.InboxID, ExternalId: x.ExternalID})
+		byExternal[x.ContactID] = append(byExternal[x.ContactID], oas.ExternalId{InboxId: x.InboxID, ExternalId: x.ExternalID, Verified: new(x.Source == externalIDToken)})
 	}
 	out := make([]oas.Contact, len(rows))
 	for i, r := range rows {
@@ -335,15 +346,19 @@ func (s *Server) writeContactKeys(ctx context.Context, q *store.Queries, events 
 		for _, x := range in.externalIDs {
 			at := &now
 			known := false
+			source := externalIDAPI
 			for _, o := range old {
 				if o.InboxID == x.InboxId && (!known || o.CreatedAt == nil || (at != nil && o.CreatedAt.Before(*at))) {
 					known, at = true, o.CreatedAt
+				}
+				if o.InboxID == x.InboxId && o.ExternalID == x.ExternalId {
+					source = o.Source
 				}
 			}
 			if trigger && !known && !slices.Contains(identified, x.InboxId) {
 				identified = append(identified, x.InboxId)
 			}
-			err := q.AddContactExternalID(ctx, store.AddContactExternalIDParams{WorkspaceID: workspaceID, InboxID: x.InboxId, ExternalID: x.ExternalId, ContactID: contactID, CreatedAt: at})
+			err := q.AddContactExternalID(ctx, store.AddContactExternalIDParams{WorkspaceID: workspaceID, InboxID: x.InboxId, ExternalID: x.ExternalId, ContactID: contactID, CreatedAt: at, Source: source})
 			if store.IsUniqueViolation(err) {
 				return errExternalIDTaken
 			}
@@ -363,6 +378,156 @@ func (s *Server) writeContactKeys(ctx context.Context, q *store.Queries, events 
 	return q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: workspaceID, ID: contactID})
 }
 
+const (
+	attributeFilterPrefix = "attribute."
+	maxAttributeFilters   = 10
+	contactCountTimeout   = time.Second
+)
+
+type attributeFilterKeyCtx struct{}
+
+// withAttributeFilter hands attribute filters to ListContacts from callers that have no query
+// string, such as MCP.
+func withAttributeFilter(ctx context.Context, pairs map[string]string) context.Context {
+	m := map[string][]string{}
+	for k, v := range pairs {
+		m[k] = []string{v}
+	}
+	return context.WithValue(ctx, attributeFilterKeyCtx{}, m)
+}
+
+func attributeFilterPairs(ctx context.Context) map[string][]string {
+	if m, ok := ctx.Value(attributeFilterKeyCtx{}).(map[string][]string); ok {
+		return m
+	}
+	r := requestFrom(ctx)
+	if r == nil {
+		return nil
+	}
+	out := map[string][]string{}
+	for k, v := range r.URL.Query() {
+		if key, ok := strings.CutPrefix(k, attributeFilterPrefix); ok {
+			out[key] = v
+		}
+	}
+	return out
+}
+
+// attributeFilter turns attribute.<key>=<value> pairs into a jsonb array of objects the list
+// matches with @> ANY, so the GIN index serves it: a contact field's key as its type, any other as
+// text and, where the text reads as one, as a number or boolean too.
+func attributeFilter(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, pairs map[string][]string) ([]byte, error) {
+	if len(pairs) == 0 {
+		return nil, nil
+	}
+	if len(pairs) > maxAttributeFilters {
+		return nil, onParam(attributeFilterPrefix, errValidation("at most 10 attribute filters"))
+	}
+	defs, err := contactFieldDefs(ctx, q, workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	byKey := fieldsByKey(defs)
+	out := []map[string]any{{}}
+	for _, k := range slices.Sorted(maps.Keys(pairs)) {
+		param := attributeFilterPrefix + k
+		bad := func(detail string) error {
+			e := errValidation(detail)
+			e.Field = param
+			return onParam(param, e)
+		}
+		if !attributeName.MatchString(k) {
+			return nil, bad(param + " is not an attribute key: letters, digits, _, . or -, at most 64")
+		}
+		if len(pairs[k]) != 1 {
+			return nil, bad(param + " may be given once")
+		}
+		v := pairs[k][0]
+		if len([]rune(v)) > 1000 {
+			return nil, bad(param + " must be at most 1000 characters")
+		}
+		if f, ok := byKey[k]; ok {
+			typed, ok := fieldFromText(f, v)
+			if !ok {
+				return nil, bad(fieldValueDetail(f))
+			}
+			out = withAttributeValues(out, k, typed)
+			continue
+		}
+		out = withAttributeValues(out, k, attributeTextForms(v)...)
+	}
+	return mustJSON(out), nil
+}
+
+func attributeTextForms(v string) []any {
+	forms := []any{v}
+	if n, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil && !math.IsInf(n, 0) && !math.IsNaN(n) {
+		forms = append(forms, n)
+	}
+	if v == "true" || v == "false" {
+		forms = append(forms, v == "true")
+	}
+	return forms
+}
+
+func withAttributeValues(objs []map[string]any, key string, values ...any) []map[string]any {
+	out := make([]map[string]any, 0, len(objs)*len(values))
+	for _, o := range objs {
+		for _, v := range values {
+			n := maps.Clone(o)
+			n[key] = v
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+// contactFilter turns the contact list's parameters into its query for p; errors name the
+// parameter, so a saved view can report it.
+func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principal, prm oas.ListContactsParams, attrs map[string][]string) (store.ListContactsParams, error) {
+	var none store.ListContactsParams
+	text, err := searchQuery(prm.Q)
+	if err != nil {
+		return none, onParam("q", err)
+	}
+	if prm.Kind != nil && !prm.Kind.Valid() {
+		return none, onParam("kind", errValidation("kind must be known or visitor"))
+	}
+	if prm.Sort != nil && !prm.Sort.Valid() {
+		return none, onParam("sort", errValidation("sort must be created or last_seen"))
+	}
+	if prm.InboxId != nil {
+		if _, err := visibleInbox(ctx, q, p, *prm.InboxId); err != nil {
+			return none, onParam("inbox_id", err)
+		}
+	}
+	productInboxes, err := productInboxIDs(ctx, q, p, prm.ProductInboxId)
+	if err != nil {
+		return none, onParam("product_inbox_id", err)
+	}
+	attributes, err := attributeFilter(ctx, q, p.workspaceID, attrs)
+	if err != nil {
+		return none, err
+	}
+	var viewer *uuid.UUID
+	if !p.seesAllInboxes() {
+		id := p.viewerID()
+		viewer = &id
+	}
+	return store.ListContactsParams{
+		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: text, Prefix: prefixQuery(text), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen,
+		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), Attributes: attributes,
+	}, nil
+}
+
+func plainParamError(err error) error {
+	var bad *listFilterError
+	if errors.As(err, &bad) {
+		return bad.err
+	}
+	return err
+}
+
 func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestObject) (oas.ListContactsResponseObject, error) {
 	p := principalFrom(ctx)
 	prm := req.Params
@@ -374,34 +539,11 @@ func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestOb
 	if err != nil {
 		return nil, err
 	}
-	q, err := searchQuery(prm.Q)
+	arg, err := s.contactFilter(ctx, s.st.Queries, p, prm, attributeFilterPairs(ctx))
 	if err != nil {
-		return nil, err
+		return nil, plainParamError(err)
 	}
-	if prm.Kind != nil && !prm.Kind.Valid() {
-		return nil, errValidation("kind must be known or visitor")
-	}
-	if prm.Sort != nil && !prm.Sort.Valid() {
-		return nil, errValidation("sort must be created or last_seen")
-	}
-	if prm.InboxId != nil {
-		if _, err := visibleInbox(ctx, s.st.Queries, p, *prm.InboxId); err != nil {
-			return nil, err
-		}
-	}
-	productInboxes, err := productInboxIDs(ctx, s.st.Queries, p, prm.ProductInboxId)
-	if err != nil {
-		return nil, err
-	}
-	var viewer *uuid.UUID
-	if !p.seesAllInboxes() {
-		id := p.viewerID()
-		viewer = &id
-	}
-	arg := store.ListContactsParams{
-		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: q, Prefix: prefixQuery(q), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen, InboxID: prm.InboxId, InboxIds: productInboxes,
-		PersonalViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
-	}
+	arg.CursorAt, arg.CursorID, arg.Lim = at, id, lim+1
 	var (
 		rows []contactRow
 		pos  []time.Time
@@ -439,7 +581,77 @@ func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestOb
 	if err := s.withActivity(ctx, p, items); err != nil {
 		return nil, err
 	}
+	if err := s.withListIDs(ctx, p, items); err != nil {
+		return nil, err
+	}
 	return oas.ListContacts200JSONResponse{Items: items, NextCursor: next}, nil
+}
+
+func (s *Server) GetContactCounts(ctx context.Context, req oas.GetContactCountsRequestObject) (oas.GetContactCountsResponseObject, error) {
+	p := principalFrom(ctx)
+	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId}
+	arg, err := s.contactFilter(ctx, s.st.Queries, p, prm, attributeFilterPairs(ctx))
+	if err != nil {
+		return nil, plainParamError(err)
+	}
+	arg.Lim = math.MaxInt32
+	known, visitor, open := string(oas.Known), string(oas.Visitor), true
+	variants := []store.ListContactsParams{arg, arg, arg, arg}
+	variants[1].Kind, variants[2].Kind, variants[3].HasOpen = &known, &visitor, &open
+	var out oas.ContactCounts
+	targets := []**int64{&out.Total, &out.Known, &out.Visitor, &out.HasOpen}
+	errs := make([]error, len(variants))
+	var wg sync.WaitGroup
+	for i := range variants {
+		wg.Go(func() {
+			n, timedOut, err := s.st.CountListContactsWithin(ctx, variants[i], contactCountTimeout)
+			if err != nil {
+				errs[i] = err
+				return
+			}
+			if !timedOut {
+				*targets[i] = &n
+			}
+		})
+	}
+	wg.Wait()
+	if err := errors.Join(errs...); err != nil {
+		return nil, err
+	}
+	if out.Total == nil || out.Known == nil || out.Visitor == nil || out.HasOpen == nil {
+		out.CountUnavailable = new(true)
+	}
+	return oas.GetContactCounts200JSONResponse(out), nil
+}
+
+// withListIDs adds the lists each contact is subscribed or pending on, for callers who may read
+// lists, among the lists of inboxes they see.
+func (s *Server) withListIDs(ctx context.Context, p principal, items []oas.Contact) error {
+	if requireScope(p, oas.ListsRead) != nil || len(items) == 0 {
+		return nil
+	}
+	ids := make([]uuid.UUID, len(items))
+	for i, c := range items {
+		ids[i] = c.Id
+	}
+	rows, err := s.st.ListContactListIDs(ctx, store.ListContactListIDsParams{
+		WorkspaceID: p.workspaceID, ContactIds: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+	})
+	if err != nil {
+		return err
+	}
+	byContact := map[uuid.UUID][]uuid.UUID{}
+	for _, r := range rows {
+		byContact[r.ContactID] = append(byContact[r.ContactID], r.ListID)
+	}
+	for i := range items {
+		l := byContact[items[i].Id]
+		if l == nil {
+			l = []uuid.UUID{}
+		}
+		items[i].ListIds = &l
+	}
+	return nil
 }
 
 // withActivity adds what the caller may know of each contact's conversations and when the contact
@@ -585,6 +797,9 @@ func (s *Server) GetContact(ctx context.Context, req oas.GetContactRequestObject
 	}
 	items := []oas.Contact{out}
 	if err := s.withActivity(ctx, p, items); err != nil {
+		return nil, err
+	}
+	if err := s.withListIDs(ctx, p, items); err != nil {
 		return nil, err
 	}
 	return oas.GetContact200JSONResponse(items[0]), nil
@@ -790,8 +1005,12 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 	if to == from {
 		return nil, errValidation("source_id must be another contact")
 	}
+	prefer, err := mergePreferences(req.Body.Prefer)
+	if err != nil {
+		return nil, err
+	}
 	var out oas.Contact
-	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		locked := map[uuid.UUID]store.LockContactRow{}
 		ids := []uuid.UUID{to, from}
 		slices.SortFunc(ids, func(a, b uuid.UUID) int { return a.Compare(b) })
@@ -811,6 +1030,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		var own map[string]any
 		_ = json.Unmarshal(target.Attributes, &own)
 		for k, v := range own {
+			if _, theirs := attrs[k]; theirs && prefer.attributes[k] {
+				continue
+			}
 			attrs[k] = v
 		}
 		merged := mustJSON(attrs)
@@ -843,10 +1065,10 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 			return err
 		}
 		name, locale := target.Name, target.Locale
-		if name == "" {
+		if name == "" || (prefer.name && source.Name != "") {
 			name = source.Name
 		}
-		if locale == nil {
+		if locale == nil || (prefer.locale && source.Locale != nil) {
 			locale = source.Locale
 		}
 		r, err := q.SetContactIdentity(ctx, store.SetContactIdentityParams{WorkspaceID: p.workspaceID, ID: to, Name: name, Locale: locale, Attributes: merged, Now: now})
@@ -886,6 +1108,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: p.workspaceID, ID: from}); err != nil {
 			return err
 		}
+		if err := s.audit(ctx, q, p, oas.AuditContactMerged, oas.AuditTargetContact, to, auditDetails{"conversations": len(moved)}); err != nil {
+			return err
+		}
 		if out, err = s.contactBodyAndEvent(ctx, q, p, events, contactRow(r)); err != nil {
 			return err
 		}
@@ -901,4 +1126,32 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		return nil, err
 	}
 	return oas.MergeContact200JSONResponse(out), nil
+}
+
+type mergePreference struct {
+	name, locale bool
+	attributes   map[string]bool
+}
+
+func mergePreferences(in *[]string) (mergePreference, error) {
+	out := mergePreference{attributes: map[string]bool{}}
+	if in == nil {
+		return out, nil
+	}
+	if len(*in) > 50 {
+		return out, errValidation("prefer names at most 50 values")
+	}
+	for _, v := range *in {
+		switch key, isAttr := strings.CutPrefix(v, "attributes."); {
+		case v == "name":
+			out.name = true
+		case v == "locale":
+			out.locale = true
+		case isAttr && attributeName.MatchString(key):
+			out.attributes[key] = true
+		default:
+			return out, errValidation("prefer holds name, locale or attributes.<key>, not " + v)
+		}
+	}
+	return out, nil
 }

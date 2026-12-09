@@ -124,7 +124,10 @@ func (s *Server) failListImport(ctx context.Context, ws, id uuid.UUID, reason st
 	if key != nil {
 		s.deleteObjects(ctx, []string{*key})
 	}
-	if list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: imp.ListID}); err == nil {
+	if imp.ListID == nil {
+		return nil
+	}
+	if list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: *imp.ListID}); err == nil {
 		s.listImportSignal(ctx, list, imp)
 	}
 	return nil
@@ -509,7 +512,12 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 			for i := start; i < min(start+importBatch, len(rows)); i++ {
 				batch = append(batch, &rows[i])
 			}
-			if err := s.classifyStored(ctx, s.st.Queries, ws, imp.ListID, batch); err != nil {
+			if imp.ListID == nil {
+				err = s.classifyContactRows(ctx, s.st.Queries, ws, batch)
+			} else {
+				err = s.classifyStored(ctx, s.st.Queries, ws, *imp.ListID, batch)
+			}
+			if err != nil {
 				return false, err
 			}
 		}
@@ -534,7 +542,10 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 	if err != nil {
 		return false, err
 	}
-	if list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: imp.ListID}); err == nil {
+	if imp.ListID == nil {
+		return true, nil
+	}
+	if list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: *imp.ListID}); err == nil {
 		s.listImportSignal(ctx, list, out)
 	}
 	return true, nil
@@ -557,7 +568,10 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 	domains := map[string]bool{}
 	_ = json.Unmarshal(imp.Domains, &domains)
 	rows := importRows(f, cols, domains)
-	list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: imp.ListID})
+	if imp.ListID == nil {
+		return s.importContactRows(ctx, imp, rows, deadline)
+	}
+	list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: *imp.ListID})
 	if store.IsNotFound(err) {
 		return true, nil
 	}
@@ -678,7 +692,7 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 			r.attrs, _ = keepValidContactFields(fieldDefs, r.attrs, true)
 			b.Attributes = new(oas.Attributes(r.attrs))
 		}
-		contactID, email, created, err := s.subscriber(ctx, q, events, p, list, &b)
+		contactID, email, created, err := s.subscriber(ctx, q, events, p, list, &b, externalIDImport)
 		var apiErr *apiError
 		if errors.As(err, &apiErr) {
 			refuse(r, reasonInvalidEmail)

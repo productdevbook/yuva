@@ -1,7 +1,7 @@
 -- name: CreateListImport :one
 INSERT INTO list_imports (id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, columns,
     attestation, consent_source, reconfirm, created_at, updated_at)
-VALUES (@id, @workspace_id, @list_id, sqlc.narg(member_id), sqlc.narg(api_key_id), 'validating', @filename, @storage_key,
+VALUES (@id, @workspace_id, sqlc.narg(list_id), sqlc.narg(member_id), sqlc.narg(api_key_id), 'validating', @filename, @storage_key,
     @columns, @attestation, @consent_source, @reconfirm, @now, @now)
 RETURNING *;
 
@@ -13,7 +13,7 @@ SELECT * FROM list_imports WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
 -- name: ListListImports :many
 SELECT * FROM list_imports
-WHERE workspace_id = @workspace_id AND list_id = @list_id
+WHERE workspace_id = @workspace_id AND list_id = @list_id::uuid
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (created_at, id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY created_at DESC, id DESC
@@ -93,3 +93,11 @@ SELECT email_hash FROM email_optouts WHERE workspace_id = @workspace_id AND emai
 -- name: ListSubscriptionsByEmails :many
 SELECT email, state, unsubscribe_reason FROM list_subscriptions
 WHERE workspace_id = @workspace_id AND list_id = @list_id AND email = ANY(@emails::text[]);
+
+-- name: ListContactImports :many
+SELECT * FROM list_imports
+WHERE workspace_id = @workspace_id AND list_id IS NULL
+  AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+       OR (created_at, id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT @lim;
