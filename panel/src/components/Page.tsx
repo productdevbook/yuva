@@ -47,7 +47,7 @@ export function Page({
   const here = usePlacePage().page
   const heading = named ?? (tabs && here ? here.label : title)
   const body = aside ? (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_296px]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_296px]">
       <div className="flex min-w-0 flex-col gap-4 lg:gap-6">{children}</div>
       <aside className="flex min-w-0 flex-col gap-5 max-lg:border-t max-lg:pt-6">{aside}</aside>
     </div>
@@ -106,7 +106,7 @@ export function Page({
       <>
         {bar}
         <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <div className="grid flex-1 md:grid-cols-[15rem_minmax(0,1fr)]">
+          <div className="grid flex-1 grid-cols-1 md:grid-cols-[15rem_minmax(0,1fr)]">
             <div className="px-4 pt-4 md:border-e md:bg-sidebar md:px-4 md:py-5 md:[&_[aria-current=page]]:bg-sidebar-accent">
               {tabs}
             </div>
