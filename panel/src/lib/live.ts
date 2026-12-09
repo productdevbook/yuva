@@ -603,7 +603,7 @@ function refreshLinked(qc: QueryClient, ws: string, id: string) {
 export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) {
   switch (event.type) {
     case "conversation.deleted": {
-      const id = event.data.id
+      const { id, merged_into_id } = event.data
       for (const [key, data] of listCaches(qc, ctx.ws)) {
         if (!data?.pages.some((p) => p.items.some((x) => x.id === id))) continue
         qc.setQueryData<Lists>(key, (old) =>
@@ -614,7 +614,12 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
         void qc.cancelQueries({ queryKey: key, exact: true })
         qc.getQueryCache()
           .find({ queryKey: key, exact: true })
-          ?.setState({ data: undefined, error: new ApiError(404), status: "error", fetchStatus: "idle" })
+          ?.setState({
+            data: undefined,
+            error: new ApiError(404, { merged_into_id }),
+            status: "error",
+            fetchStatus: "idle",
+          })
       }
       void qc.invalidateQueries({ queryKey: keys.contactSummary(ctx.ws, event.data.contact_id) })
       void qc.invalidateQueries({ queryKey: keys.contact(ctx.ws, event.data.contact_id), refetchType: "active" })

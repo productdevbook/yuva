@@ -1,9 +1,10 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import {
   ActivityIcon,
   ArrowRightLeftIcon,
   CircleDotIcon,
   FlagIcon,
+  MergeIcon,
   SparklesIcon,
   StarIcon,
   TagIcon,
@@ -119,6 +120,10 @@ function EventText({ m, ctx }: Props) {
       const from = ctx.inboxes.find((i) => i.id === e.previous_inbox_id)?.name ?? t`another inbox`
       return <Trans>Moved from {from}</Trans>
     }
+    case "merged": {
+      const n = e.source_count ?? 1
+      return <Plural value={n} one="Merged # conversation into this one" other="Merged # conversations into this one" />
+    }
     default:
       return null
   }
@@ -148,6 +153,7 @@ const ICONS: Record<string, React.ReactNode> = {
   feedback_progress: <FlagIcon />,
   macro_applied: <WandSparklesIcon />,
   moved: <ArrowRightLeftIcon />,
+  merged: <MergeIcon />,
 }
 
 export function EventRow({

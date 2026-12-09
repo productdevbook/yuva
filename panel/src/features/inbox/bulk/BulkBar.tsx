@@ -6,6 +6,7 @@ import {
   ClockIcon,
   EllipsisIcon,
   InboxIcon,
+  MergeIcon,
   RotateCcwIcon,
   ShieldCheckIcon,
   TagIcon,
@@ -37,6 +38,9 @@ import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
+const MergeDialog = lazy(() =>
+  import("@/features/conversation/merge/MergeDialog").then((m) => ({ default: m.MergeDialog }))
+)
 const IncidentDialog = lazy(() =>
   import("@/features/linking/IncidentDialog").then((m) => ({ default: m.IncidentDialog }))
 )
@@ -54,6 +58,7 @@ export function BulkBar({
   const { canManage } = useSession()
   const bulk = useBulk(rows, sel)
   const [linking, setLinking] = useState(false)
+  const [merging, setMerging] = useState(false)
   const { count } = sel
   const off = count === 0 || bulk.busy
   const finish = bulk.allDone ? bulk.reopen : bulk.done
@@ -71,6 +76,7 @@ export function BulkBar({
                 [SHORTCUTS.unread]: bulk.read,
                 [SHORTCUTS.hand]: () => void bulk.assignToMe(),
                 [SHORTCUTS.linkSelected]: () => setLinking(true),
+                ...(count > 1 ? { [SHORTCUTS.merge]: () => setMerging(true) } : {}),
               }
             : {}),
         },
@@ -179,6 +185,18 @@ export function BulkBar({
           {menu(<Trans>Status</Trans>, <StatusItems bulk={bulk} />, <CircleDotIcon data-icon="inline-start" />)}
           {menu(<Trans>Snooze</Trans>, <SnoozeItems bulk={bulk} />, <ClockIcon data-icon="inline-start" />)}
           {menu(<Trans>Move</Trans>, <MoveItems bulk={bulk} />, <InboxIcon data-icon="inline-start" />)}
+          {count > 1 && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="bg-background max-md:h-10"
+              disabled={off}
+              onClick={() => setMerging(true)}
+            >
+              <MergeIcon data-icon="inline-start" />
+              <Trans>Merge</Trans>
+            </Button>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger
               disabled={off}
@@ -202,11 +220,12 @@ export function BulkBar({
         <XIcon />
       </IconButton>
       {bulk.dialog}
-      {linking && (
-        <Suspense fallback={null}>
+      <Suspense fallback={null}>
+        {linking && (
           <IncidentDialog ids={bulk.chosen.map((c) => c.id)} onClose={() => setLinking(false)} onDone={sel.stop} />
-        </Suspense>
-      )}
+        )}
+        {merging && <MergeDialog chosen={bulk.chosen} onClose={() => setMerging(false)} onDone={sel.stop} />}
+      </Suspense>
       {bulk.failures.length > 0 && <BulkFailures failures={bulk.failures} rows={rows} onClose={bulk.clearFailures} />}
     </div>
   )

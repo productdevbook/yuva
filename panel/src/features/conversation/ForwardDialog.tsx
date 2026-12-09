@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { LockIcon } from "lucide-react"
 import { useState } from "react"
 
 import { AddressInput } from "@/components/AddressInput"
@@ -68,11 +69,7 @@ export function ForwardDialog({
   return (
     <PanelDialog
       title={target ? <Trans>Forward this message</Trans> : <Trans>Forward the conversation</Trans>}
-      description={
-        <Trans>
-          Notes are never forwarded. The contact does not see the forward or the answers; only your team does.
-        </Trans>
-      }
+      description={<Trans>The contact does not see the forward or the answers; only your team does.</Trans>}
       onClose={onClose}
     >
       <form
@@ -119,6 +116,10 @@ export function ForwardDialog({
             </Field>
           )}
         </FieldGroup>
+        <p className="flex items-start gap-2 rounded-md border bg-band px-3 py-2 text-[13px] text-muted-foreground">
+          <LockIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <Trans>Internal notes, drafts, labels and assignees are never forwarded.</Trans>
+        </p>
         <ErrorAlert error={error} />
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={onClose}>

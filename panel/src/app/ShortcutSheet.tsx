@@ -37,6 +37,7 @@ function useGroups(): Group[] {
         { keys: k(SHORTCUTS.select), label: t`Select the conversation under the cursor` },
         { keys: ["Esc"], label: t`Clear the selection` },
         { keys: k(SHORTCUTS.linkSelected), label: t`Link the selected conversations to an incident` },
+        { keys: k(SHORTCUTS.merge), label: t`Merge the selected conversations` },
         { keys: k(SHORTCUTS.saveView), label: t`Save as a view` },
         { keys: k(SHORTCUTS.newMail), label: t`New e-mail` },
       ],

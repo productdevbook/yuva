@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileUpIcon } from "lucide-react"
 import { Suspense, useEffect, useRef, useState } from "react"
-import { useSearchParams } from "react-router"
+import { useLocation, useNavigate, useSearchParams } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -15,8 +15,10 @@ import { CurrentContext, type Current } from "@/features/conversation/current"
 import { Panel } from "@/features/conversation/details/Panel"
 import { usePanel } from "@/features/conversation/details/usePanel"
 import { FindBar } from "@/features/conversation/FindBar"
+import { inboxHref } from "@/features/inbox/address"
 import { conversationTitle, Header, PhoneFacts } from "@/features/conversation/header/Header"
 import { TopBar, type ListPlace } from "@/features/conversation/header/TopBar"
+import { mergedHere } from "@/features/conversation/merge/mergedHere"
 import { useChatFallback } from "@/features/conversation/messages/fallback"
 import { Timeline } from "@/features/conversation/messages/Timeline"
 import { Notices } from "@/features/conversation/Notices"
@@ -36,6 +38,7 @@ import { lazy } from "@/lib/lazy"
 import { writesMailbox } from "@/lib/mailbox"
 import { usePageActions } from "@/lib/pageActions"
 import { useContactName } from "@/lib/source"
+import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 import { useChannel, useChannelMap, useInboxes } from "@/lib/workspace"
 
@@ -43,6 +46,9 @@ const ForwardDialog = lazy(() =>
   import("@/features/conversation/ForwardDialog").then((m) => ({ default: m.ForwardDialog }))
 )
 const PickDialog = lazy(() => import("@/features/conversation/PickDialog").then((m) => ({ default: m.PickDialog })))
+const MergeDialog = lazy(() =>
+  import("@/features/conversation/merge/MergeDialog").then((m) => ({ default: m.MergeDialog }))
+)
 const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
 
 type Props = {
@@ -203,6 +209,7 @@ function Loaded({
       {changes.dialog}
       <Suspense fallback={null}>
         {isPick(open) && <PickDialog pick={open} onClose={() => setOpen(null)} />}
+        {open === "merge" && <MergeDialog chosen={[c]} onClose={() => setOpen(null)} />}
         {isLink(open) && <LinkDialog kind={open} c={c} messages={thread.shown} onClose={() => setOpen(null)} />}
         {open && typeof open === "object" && (
           <ForwardDialog c={c} messageId={open.forward} messages={thread.shown} onClose={() => setOpen(null)} />
@@ -210,6 +217,22 @@ function Loaded({
       </Suspense>
     </CurrentContext>
   )
+}
+
+function mergedInto(error: unknown) {
+  return error instanceof ApiError ? (error.body as { merged_into_id?: string } | undefined)?.merged_into_id : undefined
+}
+
+function Merged({ from, to }: { from: string; to: string }) {
+  const { t } = useLingui()
+  const navigate = useNavigate()
+  const { search } = useLocation()
+  useEffect(() => {
+    if (!mergedHere.delete(from))
+      toast(t`This conversation was merged into another one. You are looking at that one now.`)
+    navigate(inboxHref(search, {}, to), { replace: true })
+  }, [from, to, search, navigate, t])
+  return null
 }
 
 export function ConversationView(props: Props) {
@@ -228,6 +251,8 @@ export function ConversationView(props: Props) {
         <Skeleton className="mt-6 h-24 w-2/3" />
       </div>
     )
+  const merged = mergedInto(conversation.error)
+  if (merged) return <Merged from={props.id} to={merged} />
   if (!c || isGone(conversation.error))
     return (
       <EmptyPage
