@@ -21,6 +21,20 @@ import { useVisitorsOf } from "@/features/product/queries"
 import { productOf, useProducts, type Product } from "@/lib/products"
 import { useInboxes } from "@/lib/workspace"
 
+function Loading() {
+  const { t } = useLingui()
+  return (
+    <div role="status" aria-label={t`Loading`} className="flex flex-col gap-6">
+      <Skeleton className="h-36 rounded-lg" />
+      <div className="grid gap-4 md:grid-cols-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} className="h-40 rounded-lg" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Content({ product, products }: { product: Product; products: Product[] }) {
   const { id } = product
   const home = useHome(id, 7)
@@ -72,7 +86,7 @@ function Content({ product, products }: { product: Product; products: Product[] 
           <ProductHelp productId={id} />
         </>
       ) : (
-        home.isPending && <Skeleton className="h-64 w-full" />
+        home.isPending && <Loading />
       )}
     </Page>
   )
@@ -92,7 +106,7 @@ export function ProductPage() {
       ) : inboxes.error ? (
         <ErrorAlert error={inboxes.error} onRetry={() => void inboxes.refetch()} />
       ) : (
-        <Skeleton className="h-64 w-full" />
+        <Loading />
       )}
     </Page>
   )
