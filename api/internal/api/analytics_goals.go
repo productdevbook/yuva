@@ -57,7 +57,7 @@ func mayEditShared(p principal, createdBy *uuid.UUID) bool {
 	if p.isKey() {
 		return !p.limited
 	}
-	if p.role == roleOwner || p.role == roleAdmin {
+	if !p.limited && (p.role == roleOwner || p.role == roleAdmin) {
 		return true
 	}
 	return createdBy != nil && *createdBy == p.memberID

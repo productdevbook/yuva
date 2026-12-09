@@ -1062,9 +1062,16 @@ inboxes (`OAuthApproval.inbox_ids`, `OAuthGrant.inbox_ids`, `oauth_grant_inboxes
 branch whose viewer is the grant, for each listed inbox the member may see at that moment (owners and admins
 any non-personal inbox, others through `member_inbox_access`, a personal mailbox only its owner), so
 losing access narrows the grant at once and a grant whose every inbox is gone sees nothing. A limited grant
-is refused manager scopes, as a limited key is; approving again replaces the set; draft privacy and
-personal-mailbox rights still follow the member. Handlers take the viewer from one `viewerID()` helper and a
-test fails on a raw member id used as a viewer.
+is refused manager scopes, as a limited key is; an empty `inbox_ids` answers `400` (leave it out for an
+unlimited grant); approving again replaces the set. Draft privacy follows the member, but a limited grant
+has no rights in the member's personal mailbox unless that mailbox is in its list: not its trash, lists,
+broadcasts, designs or analytics properties. Jobs a grant starts (trash emptying, roadmap and issue
+progress, linked replies) rebuild it with the limit, and feed writes and notification overrides go through
+its viewer. Rows a grant creates carry the member, without widening what the grant sees: the created-by
+rule that shows a member their contacts outside any inbox does not apply to a limited grant, which sees
+only contacts its inboxes reach. Handlers take the viewer from one `viewerID()` helper and a test fails on a
+raw member id used as a viewer, on a store call that leaves a viewer field out, and on a created-by bypass
+not taken from `sightCreator()`.
 
 **MCP endpoint.** `/mcp` in the same binary, Streamable HTTP, MCP specification 2026-07-28, built
 on `github.com/modelcontextprotocol/go-sdk` (MIT/Apache-2.0). Bearer is an OAuth token or a scoped

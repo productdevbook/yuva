@@ -1032,7 +1032,7 @@ func (s *Server) ExportContactConsent(ctx context.Context, req oas.ExportContact
 	return consentStream{
 		s: s, ctx: ctx, format: format, name: "consent-contact-" + req.ContactId.String(),
 		arg: store.ListConsentRecordsParams{
-			WorkspaceID: p.workspaceID, ContactID: &req.ContactId, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+			WorkspaceID: p.workspaceID, ContactID: &req.ContactId, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 		},
 	}, nil
 }

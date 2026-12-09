@@ -14981,8 +14981,9 @@ paths:
         resource, and for each of the person's workspaces the scopes that can be granted there:
         the scopes the client asked for (every scope when it asked for none) that the person's role
         can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
-        `workspace:manage` are not offered to agents. A request is valid for 10 minutes and once;
-        afterwards, or for an unknown id, `404 not_found`.
+        `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
+        grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
+        unknown id, `404 not_found`.
       tags: [oauth]
       security:
         - session: []
@@ -15012,7 +15013,9 @@ paths:
         workspace the person is not a member of, are refused (`400 validation_failed`,
         `403 not_a_member`), and so is any workspace but its own for a session made through single
         sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-        (see `OAuthApproval`).
+        (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+        offered in that workspace, or a scope a limited grant cannot hold, is refused
+        (`400 validation_failed`).
       tags: [oauth]
       security:
         - session: []
@@ -46418,7 +46421,7 @@ components:
           description: The client's home page, when it gave one.
     OAuthWorkspaceChoice:
       type: object
-      required: [workspace_id, name, role, scopes, may_send]
+      required: [workspace_id, name, role, scopes, may_send, inboxes]
       properties:
         workspace_id:
           type: string
@@ -46438,6 +46441,25 @@ components:
             Whether the client, given `messages:write` or `drafts:send`, can deliver messages to customers as the member
             in this workspace: true for the server's own member apps and where the workspace lets bots and assistants
             send (`bots_may_send`); false means everything it writes to customers is kept as a draft for a member to send.
+        inboxes:
+          type: array
+          description: >-
+            The inboxes the grant can be limited to (`OAuthApproval.inbox_ids`): those the person sees in this
+            workspace, every shared inbox for owners and admins, and of personal mailboxes only their own.
+          items:
+            $ref: "#/components/schemas/OAuthInboxChoice"
+    OAuthInboxChoice:
+      type: object
+      required: [id, name, personal]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        personal:
+          type: boolean
+          description: The person's own personal mailbox.
     OAuthRequest:
       type: object
       required: [id, client, first_party, redirect_uri, redirect_host, resource, workspaces, expires_at]
@@ -46495,6 +46517,25 @@ components:
             `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
             `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
             Approving the same client again replaces the setting.
+        inbox_ids:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: |
+            Limits the grant to these inboxes, chosen from `OAuthWorkspaceChoice.inboxes`; absent,
+            the grant sees what the member sees, and an empty list is refused
+            (`400 validation_failed`). A limited grant sees what an agent with
+            access to exactly those inboxes sees, and only while the member still sees them: an
+            inbox the member loses, or that is deleted, drops out at once, and a grant whose every
+            inbox is gone sees nothing. It cannot hold `inboxes:manage`, `webhooks:manage`,
+            `workspace:manage`, `migrations:manage`, `analytics:manage`, `audit:read`,
+            `integrations:manage`, `fields:manage` or `automations:manage`, and it cannot make
+            workspace-wide changes an owner or admin otherwise could (contact merges and
+            deletions, SLA policies, report targets, shared analytics segments). Approving the same
+            client again replaces the set.
+          items:
+            type: string
+            format: uuid
     OAuthRedirect:
       type: object
       required: [redirect_url]
@@ -46523,6 +46564,14 @@ components:
         drafts_only:
           type: boolean
           description: The client only writes drafts (`OAuthApproval.drafts_only`).
+        inbox_ids:
+          type: array
+          description: >-
+            Present when the grant is limited to inboxes (`OAuthApproval.inbox_ids`): those still in the limit; empty when
+            every one is gone and the grant sees nothing.
+          items:
+            type: string
+            format: uuid
         created_at:
           type: string
           format: date-time

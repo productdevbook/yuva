@@ -206,7 +206,7 @@ func (s *Server) checkOutreach(ctx context.Context, q *store.Queries, c store.Co
 func (s *Server) takeDesignedOutreach(ctx context.Context, q *store.Queries, p principal, ws uuid.UUID) error {
 	day := s.now().UTC().Format(time.DateOnly)
 	err := s.rateLimitTx(ctx, q,
-		rateCheck{"designed_outreach:" + p.viewerID().String(), limitDesignedOutreach},
+		rateCheck{"designed_outreach:" + p.actorID().String(), limitDesignedOutreach},
 		rateCheck{"designed_outreach_ws:" + ws.String() + ":" + day, limitDesignedOutreachWS})
 	var e *apiError
 	if errors.As(err, &e) {
@@ -354,7 +354,7 @@ func (s *Server) PreviewConversationDesign(ctx context.Context, req oas.PreviewC
 	if err != nil {
 		return nil, err
 	}
-	if err := s.rateLimit(ctx, rateCheck{"render:" + p.viewerID().String(), limitRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"render:" + p.actorID().String(), limitRender}); err != nil {
 		return nil, err
 	}
 	var locale *string

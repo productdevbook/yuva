@@ -480,7 +480,7 @@ func (s *Server) homeUpcoming(ctx context.Context, sc homeScope) ([]oas.HomeUpco
 	p := sc.p
 	rows, err := s.st.HomeUpcoming(ctx, store.HomeUpcomingParams{
 		WithBroadcasts: s.broadcastMode() != broadcastsOff, WithWhatsNew: !s.changelog.Off, Lim: homeUpcomingShown,
-		WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 	})
 	if err != nil {
 		return nil, err
@@ -503,7 +503,7 @@ func (s *Server) homeUpcoming(ctx context.Context, sc homeScope) ([]oas.HomeUpco
 
 func (s *Server) homeAnalytics(ctx context.Context, sc homeScope) (*oas.HomeAnalytics, error) {
 	p := sc.p
-	props, err := s.st.ListAnalyticsProperties(ctx, store.ListAnalyticsPropertiesParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	props, err := s.st.ListAnalyticsProperties(ctx, store.ListAnalyticsPropertiesParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
 	}
@@ -547,7 +547,7 @@ func (s *Server) homeAnalytics(ctx context.Context, sc homeScope) (*oas.HomeAnal
 
 func (s *Server) homeBroadcasts(ctx context.Context, sc homeScope) (*oas.HomeBroadcasts, error) {
 	p := sc.p
-	b, err := s.st.HomeLastBroadcast(ctx, store.HomeLastBroadcastParams{WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	b, err := s.st.HomeLastBroadcast(ctx, store.HomeLastBroadcastParams{WorkspaceID: p.workspaceID, InboxID: sc.pageInbox(), AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if store.IsNotFound(err) {
 		return &oas.HomeBroadcasts{}, nil
 	}

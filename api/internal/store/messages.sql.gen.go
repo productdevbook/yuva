@@ -309,17 +309,23 @@ WHERE v.workspace_id = $1 AND v.member_id = $2 AND v.mentions @> ARRAY[$2::uuid]
   AND NOT v.seen
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $2))
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $4))
 `
 
 type CountUnseenMentionsParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    interface{}
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) CountUnseenMentions(ctx context.Context, arg CountUnseenMentionsParams) (int64, error) {
-	row := q.db.QueryRow(ctx, countUnseenMentions, arg.WorkspaceID, arg.MemberID, arg.AllInboxes)
+	row := q.db.QueryRow(ctx, countUnseenMentions,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
 	var count int64
 	err := row.Scan(&count)
 	return count, err
@@ -1575,17 +1581,18 @@ LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_a
 WHERE v.workspace_id = $1 AND v.member_id = $2 AND v.mentions @> ARRAY[$2::uuid]
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $2))
-  AND ($4::timestamptz IS NULL
-       OR (v.created_at, v.message_id) < ($4::timestamptz, $5::uuid))
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $4))
+  AND ($5::timestamptz IS NULL
+       OR (v.created_at, v.message_id) < ($5::timestamptz, $6::uuid))
 ORDER BY v.created_at DESC, v.message_id DESC
-LIMIT $6
+LIMIT $7
 `
 
 type ListMentionsParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    interface{}
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 	CursorAt    *time.Time
 	CursorID    *uuid.UUID
 	Lim         int32
@@ -1610,6 +1617,7 @@ func (q *Queries) ListMentions(ctx context.Context, arg ListMentionsParams) ([]L
 		arg.WorkspaceID,
 		arg.MemberID,
 		arg.AllInboxes,
+		arg.ViewerID,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -2069,7 +2077,7 @@ WHERE v.workspace_id = $2 AND v.member_id = $3 AND v.mentions @> ARRAY[$3::uuid]
   AND NOT v.seen
   AND (($4::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $3))
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = $5))
 ON CONFLICT DO NOTHING
 `
 
@@ -2078,6 +2086,7 @@ type MarkMentionsSeenParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    interface{}
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) MarkMentionsSeen(ctx context.Context, arg MarkMentionsSeenParams) (int64, error) {
@@ -2086,6 +2095,7 @@ func (q *Queries) MarkMentionsSeen(ctx context.Context, arg MarkMentionsSeenPara
 		arg.WorkspaceID,
 		arg.MemberID,
 		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	if err != nil {
 		return 0, err

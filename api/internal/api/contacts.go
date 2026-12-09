@@ -230,7 +230,7 @@ func visibleContact(ctx context.Context, q *store.Queries, p principal, id uuid.
 		}
 		return nil
 	}
-	ok, err := q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: p.workspaceID, ViewerID: p.viewerID(), ContactID: id})
+	ok, err := q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: p.workspaceID, ViewerID: p.viewerID(), CreatorID: p.sightCreator(), ContactID: id})
 	if err != nil {
 		return err
 	}
@@ -516,7 +516,7 @@ func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principa
 	}
 	return store.ListContactsParams{
 		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: text, Prefix: prefixQuery(text), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen,
-		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), Attributes: attributes,
+		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), CreatorID: p.sightCreator(), Attributes: attributes,
 	}, nil
 }
 
@@ -675,7 +675,7 @@ func (s *Server) withListIDs(ctx context.Context, p principal, items []oas.Conta
 		ids[i] = c.Id
 	}
 	rows, err := s.st.ListContactListIDs(ctx, store.ListContactListIDsParams{
-		WorkspaceID: p.workspaceID, ContactIds: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		WorkspaceID: p.workspaceID, ContactIds: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 	})
 	if err != nil {
 		return err

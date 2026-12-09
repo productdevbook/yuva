@@ -126,7 +126,7 @@ func (s *Server) campaignVisits(ctx context.Context, p principal, b store.Broadc
 		return nil, nil
 	}
 	props, err := s.st.ListAnalyticsProperties(ctx, store.ListAnalyticsPropertiesParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(),
-		ViewerID: p.viewerID()})
+		ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
 	}

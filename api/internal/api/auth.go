@@ -271,21 +271,43 @@ func (p principal) viaClient() *string {
 	return &v
 }
 
-// viewerID names the caller in inbox_viewers: the member, or a key limited to inboxes.
+// viewerID names the caller in inbox_viewers: the member, a key, or a grant limited to inboxes.
+// Every inbox access check takes it; draft privacy and personal-mailbox rights stay with memberID.
 func (p principal) viewerID() uuid.UUID {
+	if p.isKey() {
+		return p.keyID
+	}
+	if p.isGrant() && p.limited {
+		return p.grantID
+	}
+	return p.memberID
+}
+
+// actorID is the member or key behind the call, for per-actor rate limits.
+func (p principal) actorID() uuid.UUID {
 	if p.isKey() {
 		return p.keyID
 	}
 	return p.memberID
 }
 
-// creator names the caller on rows it creates, nil when nobody is behind the call.
+// creator names the caller on rows it creates, nil when nobody is behind the call: a grant's rows
+// are its member's.
 func (p principal) creator() *uuid.UUID {
-	id := p.viewerID()
+	id := p.actorID()
 	if id == uuid.Nil() {
 		return nil
 	}
 	return &id
+}
+
+// sightCreator names whose created rows the caller sees outside its inboxes: a grant limited to
+// inboxes sees only what those inboxes reach, though its rows carry its member.
+func (p principal) sightCreator() *uuid.UUID {
+	if p.isGrant() && p.limited {
+		return nil
+	}
+	return p.creator()
 }
 
 type ctxKey int
@@ -533,7 +555,7 @@ func requestFrom(ctx context.Context) *http.Request {
 }
 
 func requireManagerOrFullKey(p principal) error {
-	if p.isKey() && p.limited {
+	if p.limited {
 		return errForbidden
 	}
 	return requireManagerOrKey(p)

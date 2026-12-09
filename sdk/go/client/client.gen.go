@@ -24641,7 +24641,20 @@ type OAuthApproval struct {
 	// `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
 	// `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
 	// Approving the same client again replaces the setting.
-	DraftsOnly  *bool         `json:"drafts_only,omitempty"`
+	DraftsOnly *bool `json:"drafts_only,omitempty"`
+
+	// InboxIds Limits the grant to these inboxes, chosen from `OAuthWorkspaceChoice.inboxes`; absent,
+	// the grant sees what the member sees, and an empty list is refused
+	// (`400 validation_failed`). A limited grant sees what an agent with
+	// access to exactly those inboxes sees, and only while the member still sees them: an
+	// inbox the member loses, or that is deleted, drops out at once, and a grant whose every
+	// inbox is gone sees nothing. It cannot hold `inboxes:manage`, `webhooks:manage`,
+	// `workspace:manage`, `migrations:manage`, `analytics:manage`, `audit:read`,
+	// `integrations:manage`, `fields:manage` or `automations:manage`, and it cannot make
+	// workspace-wide changes an owner or admin otherwise could (contact merges and
+	// deletions, SLA policies, report targets, shared analytics segments). Approving the same
+	// client again replaces the set.
+	InboxIds    *[]uuid.UUID  `json:"inbox_ids,omitempty"`
 	Scopes      []ApiKeyScope `json:"scopes"`
 	WorkspaceId uuid.UUID     `json:"workspace_id"`
 }
@@ -24717,10 +24730,13 @@ type OAuthGrant struct {
 	CreatedAt time.Time   `json:"created_at"`
 
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
-	DraftsOnly bool       `json:"drafts_only"`
-	Id         uuid.UUID  `json:"id"`
-	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
-	MemberId   uuid.UUID  `json:"member_id"`
+	DraftsOnly bool      `json:"drafts_only"`
+	Id         uuid.UUID `json:"id"`
+
+	// InboxIds Present when the grant is limited to inboxes (`OAuthApproval.inbox_ids`): those still in the limit; empty when every one is gone and the grant sees nothing.
+	InboxIds   *[]uuid.UUID `json:"inbox_ids,omitempty"`
+	LastUsedAt *time.Time   `json:"last_used_at,omitempty"`
+	MemberId   uuid.UUID    `json:"member_id"`
 
 	// RequestsThisMonth Requests made with the grant's tokens in the current calendar month (UTC).
 	RequestsThisMonth int64 `json:"requests_this_month"`
@@ -24733,6 +24749,15 @@ type OAuthGrant struct {
 // OAuthGrantList defines model for OAuthGrantList.
 type OAuthGrantList struct {
 	Items []OAuthGrant `json:"items"`
+}
+
+// OAuthInboxChoice defines model for OAuthInboxChoice.
+type OAuthInboxChoice struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+
+	// Personal The person's own personal mailbox.
+	Personal bool `json:"personal"`
 }
 
 // OAuthRedirect defines model for OAuthRedirect.
@@ -24827,6 +24852,9 @@ type OAuthTokenResponseTokenType string
 
 // OAuthWorkspaceChoice defines model for OAuthWorkspaceChoice.
 type OAuthWorkspaceChoice struct {
+	// Inboxes The inboxes the grant can be limited to (`OAuthApproval.inbox_ids`): those the person sees in this workspace, every shared inbox for owners and admins, and of personal mailboxes only their own.
+	Inboxes []OAuthInboxChoice `json:"inboxes"`
+
 	// MaySend Whether the client, given `messages:write` or `drafts:send`, can deliver messages to customers as the member in this workspace: true for the server's own member apps and where the workspace lets bots and assistants send (`bots_may_send`); false means everything it writes to customers is kept as a draft for a member to send.
 	MaySend bool   `json:"may_send"`
 	Name    string `json:"name"`
@@ -51162,8 +51190,9 @@ type ClientInterface interface {
 	// resource, and for each of the person's workspaces the scopes that can be granted there:
 	// the scopes the client asked for (every scope when it asked for none) that the person's role
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
-	// `workspace:manage` are not offered to agents. A request is valid for 10 minutes and once;
-	// afterwards, or for an unknown id, `404 not_found`.
+	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
+	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
+	// unknown id, `404 not_found`.
 	//
 	// Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 	GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -51176,7 +51205,9 @@ type ClientInterface interface {
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-	// (see `OAuthApproval`).
+	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+	// offered in that workspace, or a scope a limited grant cannot hold, is refused
+	// (`400 validation_failed`).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -51191,7 +51222,9 @@ type ClientInterface interface {
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-	// (see `OAuthApproval`).
+	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+	// offered in that workspace, or a scope a limited grant cannot hold, is refused
+	// (`400 validation_failed`).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -71284,8 +71317,9 @@ func (c *Client) RevokeOAuthGrant(ctx context.Context, oauthGrantId OAuthGrantId
 // resource, and for each of the person's workspaces the scopes that can be granted there:
 // the scopes the client asked for (every scope when it asked for none) that the person's role
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
-// `workspace:manage` are not offered to agents. A request is valid for 10 minutes and once;
-// afterwards, or for an unknown id, `404 not_found`.
+// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
+// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
+// unknown id, `404 not_found`.
 //
 // Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -71308,7 +71342,9 @@ func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthReques
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-// (see `OAuthApproval`).
+// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+// offered in that workspace, or a scope a limited grant cannot hold, is refused
+// (`400 validation_failed`).
 //
 // Takes any type of body and a specified content type.
 //
@@ -71333,7 +71369,9 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, oauthRequestId
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-// (see `OAuthApproval`).
+// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+// offered in that workspace, or a scope a limited grant cannot hold, is refused
+// (`400 validation_failed`).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -125092,8 +125130,9 @@ type ClientWithResponsesInterface interface {
 	// resource, and for each of the person's workspaces the scopes that can be granted there:
 	// the scopes the client asked for (every scope when it asked for none) that the person's role
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
-	// `workspace:manage` are not offered to agents. A request is valid for 10 minutes and once;
-	// afterwards, or for an unknown id, `404 not_found`.
+	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
+	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
+	// unknown id, `404 not_found`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -125108,7 +125147,9 @@ type ClientWithResponsesInterface interface {
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-	// (see `OAuthApproval`).
+	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+	// offered in that workspace, or a scope a limited grant cannot hold, is refused
+	// (`400 validation_failed`).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -125123,7 +125164,9 @@ type ClientWithResponsesInterface interface {
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-	// (see `OAuthApproval`).
+	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+	// offered in that workspace, or a scope a limited grant cannot hold, is refused
+	// (`400 validation_failed`).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -183913,8 +183956,9 @@ func (c *ClientWithResponses) RevokeOAuthGrantWithResponse(ctx context.Context, 
 // resource, and for each of the person's workspaces the scopes that can be granted there:
 // the scopes the client asked for (every scope when it asked for none) that the person's role
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
-// `workspace:manage` are not offered to agents. A request is valid for 10 minutes and once;
-// afterwards, or for an unknown id, `404 not_found`.
+// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
+// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
+// unknown id, `404 not_found`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -183935,7 +183979,9 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, o
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-// (see `OAuthApproval`).
+// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+// offered in that workspace, or a scope a limited grant cannot hold, is refused
+// (`400 validation_failed`).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -183956,7 +184002,9 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
-// (see `OAuthApproval`).
+// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
+// offered in that workspace, or a scope a limited grant cannot hold, is refused
+// (`400 validation_failed`).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

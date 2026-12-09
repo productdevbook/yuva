@@ -699,23 +699,24 @@ WHERE e.workspace_id = $1
   AND (($5::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = $6))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $6::uuid)
-  AND ($7::timestamptz IS NULL
-       OR (e.created_at, e.id) > ($7::timestamptz, $8::uuid))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
+  AND ($8::timestamptz IS NULL
+       OR (e.created_at, e.id) > ($8::timestamptz, $9::uuid))
 ORDER BY e.created_at, e.id
-LIMIT $9
+LIMIT $10
 `
 
 type ListConsentRecordsParams struct {
-	WorkspaceID uuid.UUID
-	ListID      *uuid.UUID
-	ContactID   *uuid.UUID
-	Since       *time.Time
-	AllInboxes  bool
-	ViewerID    uuid.UUID
-	AfterAt     *time.Time
-	AfterID     *uuid.UUID
-	Lim         int32
+	WorkspaceID    uuid.UUID
+	ListID         *uuid.UUID
+	ContactID      *uuid.UUID
+	Since          *time.Time
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+	AfterAt        *time.Time
+	AfterID        *uuid.UUID
+	Lim            int32
 }
 
 type ListConsentRecordsRow struct {
@@ -751,6 +752,7 @@ func (q *Queries) ListConsentRecords(ctx context.Context, arg ListConsentRecords
 		arg.Since,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 		arg.AfterAt,
 		arg.AfterID,
 		arg.Lim,
@@ -1004,23 +1006,24 @@ WHERE l.workspace_id = $1
   AND (($5::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = $6))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $6::uuid)
-  AND ($7::timestamptz IS NULL
-       OR (l.created_at, l.id) < ($7::timestamptz, $8::uuid))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
+  AND ($8::timestamptz IS NULL
+       OR (l.created_at, l.id) < ($8::timestamptz, $9::uuid))
 ORDER BY l.created_at DESC, l.id DESC
-LIMIT $9
+LIMIT $10
 `
 
 type ListMailingListsParams struct {
-	WorkspaceID uuid.UUID
-	InboxID     *uuid.UUID
-	Archived    bool
-	Kind        string
-	AllInboxes  bool
-	ViewerID    uuid.UUID
-	CursorAt    *time.Time
-	CursorID    *uuid.UUID
-	Lim         int32
+	WorkspaceID    uuid.UUID
+	InboxID        *uuid.UUID
+	Archived       bool
+	Kind           string
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+	CursorAt       *time.Time
+	CursorID       *uuid.UUID
+	Lim            int32
 }
 
 func (q *Queries) ListMailingLists(ctx context.Context, arg ListMailingListsParams) ([]MailingList, error) {
@@ -1031,6 +1034,7 @@ func (q *Queries) ListMailingLists(ctx context.Context, arg ListMailingListsPara
 		arg.Kind,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,

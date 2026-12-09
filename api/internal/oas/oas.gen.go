@@ -24595,7 +24595,20 @@ type OAuthApproval struct {
 	// `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
 	// `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
 	// Approving the same client again replaces the setting.
-	DraftsOnly  *bool         `json:"drafts_only,omitempty"`
+	DraftsOnly *bool `json:"drafts_only,omitempty"`
+
+	// InboxIds Limits the grant to these inboxes, chosen from `OAuthWorkspaceChoice.inboxes`; absent,
+	// the grant sees what the member sees, and an empty list is refused
+	// (`400 validation_failed`). A limited grant sees what an agent with
+	// access to exactly those inboxes sees, and only while the member still sees them: an
+	// inbox the member loses, or that is deleted, drops out at once, and a grant whose every
+	// inbox is gone sees nothing. It cannot hold `inboxes:manage`, `webhooks:manage`,
+	// `workspace:manage`, `migrations:manage`, `analytics:manage`, `audit:read`,
+	// `integrations:manage`, `fields:manage` or `automations:manage`, and it cannot make
+	// workspace-wide changes an owner or admin otherwise could (contact merges and
+	// deletions, SLA policies, report targets, shared analytics segments). Approving the same
+	// client again replaces the set.
+	InboxIds    *[]uuid.UUID  `json:"inbox_ids,omitempty"`
 	Scopes      []ApiKeyScope `json:"scopes"`
 	WorkspaceId uuid.UUID     `json:"workspace_id"`
 }
@@ -24671,10 +24684,13 @@ type OAuthGrant struct {
 	CreatedAt time.Time   `json:"created_at"`
 
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
-	DraftsOnly bool       `json:"drafts_only"`
-	Id         uuid.UUID  `json:"id"`
-	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
-	MemberId   uuid.UUID  `json:"member_id"`
+	DraftsOnly bool      `json:"drafts_only"`
+	Id         uuid.UUID `json:"id"`
+
+	// InboxIds Present when the grant is limited to inboxes (`OAuthApproval.inbox_ids`): those still in the limit; empty when every one is gone and the grant sees nothing.
+	InboxIds   *[]uuid.UUID `json:"inbox_ids,omitempty"`
+	LastUsedAt *time.Time   `json:"last_used_at,omitempty"`
+	MemberId   uuid.UUID    `json:"member_id"`
 
 	// RequestsThisMonth Requests made with the grant's tokens in the current calendar month (UTC).
 	RequestsThisMonth int64 `json:"requests_this_month"`
@@ -24687,6 +24703,15 @@ type OAuthGrant struct {
 // OAuthGrantList defines model for OAuthGrantList.
 type OAuthGrantList struct {
 	Items []OAuthGrant `json:"items"`
+}
+
+// OAuthInboxChoice defines model for OAuthInboxChoice.
+type OAuthInboxChoice struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+
+	// Personal The person's own personal mailbox.
+	Personal bool `json:"personal"`
 }
 
 // OAuthRedirect defines model for OAuthRedirect.
@@ -24781,6 +24806,9 @@ type OAuthTokenResponseTokenType string
 
 // OAuthWorkspaceChoice defines model for OAuthWorkspaceChoice.
 type OAuthWorkspaceChoice struct {
+	// Inboxes The inboxes the grant can be limited to (`OAuthApproval.inbox_ids`): those the person sees in this workspace, every shared inbox for owners and admins, and of personal mailboxes only their own.
+	Inboxes []OAuthInboxChoice `json:"inboxes"`
+
 	// MaySend Whether the client, given `messages:write` or `drafts:send`, can deliver messages to customers as the member in this workspace: true for the server's own member apps and where the workspace lets bots and assistants send (`bots_may_send`); false means everything it writes to customers is kept as a draft for a member to send.
 	MaySend bool   `json:"may_send"`
 	Name    string `json:"name"`

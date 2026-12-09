@@ -28,7 +28,7 @@ WHERE f.workspace_id = $1 AND f.member_id = $2
   AND ($7::uuid[] IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = ANY($7::uuid[]))
   AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($8::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $9))
 `
 
 type CountFeedParams struct {
@@ -40,6 +40,7 @@ type CountFeedParams struct {
 	InboxID     *uuid.UUID
 	InboxIds    []uuid.UUID
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) CountFeed(ctx context.Context, arg CountFeedParams) (int64, error) {
@@ -52,6 +53,7 @@ func (q *Queries) CountFeed(ctx context.Context, arg CountFeedParams) (int64, er
 		arg.InboxID,
 		arg.InboxIds,
 		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	var count int64
 	err := row.Scan(&count)
@@ -67,17 +69,23 @@ WHERE f.workspace_id = $1 AND f.member_id = $2 AND f.read_at IS NULL
   AND f.done_at IS NULL AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply
   AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $4))
 `
 
 type CountUnreadFeedParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    uuid.UUID
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) CountUnreadFeed(ctx context.Context, arg CountUnreadFeedParams) (int64, error) {
-	row := q.db.QueryRow(ctx, countUnreadFeed, arg.WorkspaceID, arg.MemberID, arg.AllInboxes)
+	row := q.db.QueryRow(ctx, countUnreadFeed,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
 	var count int64
 	err := row.Scan(&count)
 	return count, err
@@ -145,7 +153,7 @@ LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussi
 WHERE f.workspace_id = $1 AND f.member_id = $2
   AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $4))
 GROUP BY 1, 2, 3, 4
 `
 
@@ -153,6 +161,7 @@ type FeedCountsParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    uuid.UUID
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 type FeedCountsRow struct {
@@ -164,7 +173,12 @@ type FeedCountsRow struct {
 }
 
 func (q *Queries) FeedCounts(ctx context.Context, arg FeedCountsParams) ([]FeedCountsRow, error) {
-	rows, err := q.db.Query(ctx, feedCounts, arg.WorkspaceID, arg.MemberID, arg.AllInboxes)
+	rows, err := q.db.Query(ctx, feedCounts,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -275,11 +289,11 @@ WHERE f.workspace_id = $1 AND f.member_id = $2
   AND ($7::uuid[] IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = ANY($7::uuid[]))
   AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($8::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
-  AND ($9::timestamptz IS NULL
-       OR (f.sort_at, f.id) < ($9::timestamptz, $10::uuid))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $9))
+  AND ($10::timestamptz IS NULL
+       OR (f.sort_at, f.id) < ($10::timestamptz, $11::uuid))
 ORDER BY f.sort_at DESC, f.id DESC
-LIMIT $11
+LIMIT $12
 `
 
 type ListFeedParams struct {
@@ -291,6 +305,7 @@ type ListFeedParams struct {
 	InboxID     *uuid.UUID
 	InboxIds    []uuid.UUID
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 	CursorAt    *time.Time
 	CursorID    *uuid.UUID
 	Lim         int32
@@ -335,6 +350,7 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 		arg.InboxID,
 		arg.InboxIds,
 		arg.AllInboxes,
+		arg.ViewerID,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -427,6 +443,13 @@ UPDATE member_feed f SET done_at = $1, snoozed_until = NULL, snooze_until_reply 
 WHERE f.workspace_id = $2 AND f.member_id = $3 AND f.done_at IS NULL
   AND (($4::bool AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply)
        OR f.id = ANY($5::uuid[]) OR f.conversation_id = $6::uuid)
+  AND EXISTS (
+      SELECT 1 FROM (SELECT coalesce(
+          (SELECT c.inbox_id FROM conversations c WHERE c.workspace_id = f.workspace_id AND c.id = f.conversation_id),
+          (SELECT b.inbox_id FROM broadcasts b WHERE b.workspace_id = f.workspace_id AND b.id = f.broadcast_id),
+          (SELECT d.inbox_id FROM discussions d WHERE d.workspace_id = f.workspace_id AND d.id = f.discussion_id)) AS inbox_id) x
+      WHERE x.inbox_id IS NOT NULL AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = x.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $8)))
 `
 
 type MarkFeedDoneParams struct {
@@ -436,6 +459,8 @@ type MarkFeedDoneParams struct {
 	Every          bool
 	Ids            []uuid.UUID
 	ConversationID *uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
 }
 
 func (q *Queries) MarkFeedDone(ctx context.Context, arg MarkFeedDoneParams) (int64, error) {
@@ -446,6 +471,8 @@ func (q *Queries) MarkFeedDone(ctx context.Context, arg MarkFeedDoneParams) (int
 		arg.Every,
 		arg.Ids,
 		arg.ConversationID,
+		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	if err != nil {
 		return 0, err
@@ -457,6 +484,13 @@ const markFeedRead = `-- name: MarkFeedRead :execrows
 UPDATE member_feed f SET read_at = $1
 WHERE f.workspace_id = $2 AND f.member_id = $3 AND f.read_at IS NULL
   AND ($4::bool OR f.id = ANY($5::uuid[]) OR f.conversation_id = $6::uuid)
+  AND EXISTS (
+      SELECT 1 FROM (SELECT coalesce(
+          (SELECT c.inbox_id FROM conversations c WHERE c.workspace_id = f.workspace_id AND c.id = f.conversation_id),
+          (SELECT b.inbox_id FROM broadcasts b WHERE b.workspace_id = f.workspace_id AND b.id = f.broadcast_id),
+          (SELECT d.inbox_id FROM discussions d WHERE d.workspace_id = f.workspace_id AND d.id = f.discussion_id)) AS inbox_id) x
+      WHERE x.inbox_id IS NOT NULL AND (($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = x.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $8)))
 `
 
 type MarkFeedReadParams struct {
@@ -466,6 +500,8 @@ type MarkFeedReadParams struct {
 	Every          bool
 	Ids            []uuid.UUID
 	ConversationID *uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
 }
 
 func (q *Queries) MarkFeedRead(ctx context.Context, arg MarkFeedReadParams) (int64, error) {
@@ -476,6 +512,8 @@ func (q *Queries) MarkFeedRead(ctx context.Context, arg MarkFeedReadParams) (int
 		arg.Every,
 		arg.Ids,
 		arg.ConversationID,
+		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	if err != nil {
 		return 0, err
@@ -512,9 +550,16 @@ func (q *Queries) MarkFeedReadUpTo(ctx context.Context, arg MarkFeedReadUpToPara
 }
 
 const snoozeFeed = `-- name: SnoozeFeed :execrows
-UPDATE member_feed SET snoozed_until = $1, snooze_until_reply = $2::bool, done_at = NULL
-WHERE workspace_id = $3 AND member_id = $4 AND id = ANY($5::uuid[])
-  AND (NOT $2::bool OR conversation_id IS NOT NULL)
+UPDATE member_feed f SET snoozed_until = $1, snooze_until_reply = $2::bool, done_at = NULL
+WHERE f.workspace_id = $3 AND f.member_id = $4 AND f.id = ANY($5::uuid[])
+  AND (NOT $2::bool OR f.conversation_id IS NOT NULL)
+  AND EXISTS (
+      SELECT 1 FROM (SELECT coalesce(
+          (SELECT c.inbox_id FROM conversations c WHERE c.workspace_id = f.workspace_id AND c.id = f.conversation_id),
+          (SELECT b.inbox_id FROM broadcasts b WHERE b.workspace_id = f.workspace_id AND b.id = f.broadcast_id),
+          (SELECT d.inbox_id FROM discussions d WHERE d.workspace_id = f.workspace_id AND d.id = f.discussion_id)) AS inbox_id) x
+      WHERE x.inbox_id IS NOT NULL AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = x.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $7)))
 `
 
 type SnoozeFeedParams struct {
@@ -523,6 +568,8 @@ type SnoozeFeedParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    uuid.UUID
 	Ids         []uuid.UUID
+	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) SnoozeFeed(ctx context.Context, arg SnoozeFeedParams) (int64, error) {
@@ -532,6 +579,8 @@ func (q *Queries) SnoozeFeed(ctx context.Context, arg SnoozeFeedParams) (int64, 
 		arg.WorkspaceID,
 		arg.MemberID,
 		arg.Ids,
+		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	if err != nil {
 		return 0, err
@@ -543,6 +592,13 @@ const undoFeedDone = `-- name: UndoFeedDone :execrows
 UPDATE member_feed f SET done_at = NULL
 WHERE f.workspace_id = $1 AND f.member_id = $2 AND f.done_at IS NOT NULL
   AND ($3::bool OR f.id = ANY($4::uuid[]) OR f.conversation_id = $5::uuid)
+  AND EXISTS (
+      SELECT 1 FROM (SELECT coalesce(
+          (SELECT c.inbox_id FROM conversations c WHERE c.workspace_id = f.workspace_id AND c.id = f.conversation_id),
+          (SELECT b.inbox_id FROM broadcasts b WHERE b.workspace_id = f.workspace_id AND b.id = f.broadcast_id),
+          (SELECT d.inbox_id FROM discussions d WHERE d.workspace_id = f.workspace_id AND d.id = f.discussion_id)) AS inbox_id) x
+      WHERE x.inbox_id IS NOT NULL AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = x.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $7)))
 `
 
 type UndoFeedDoneParams struct {
@@ -551,6 +607,8 @@ type UndoFeedDoneParams struct {
 	Every          bool
 	Ids            []uuid.UUID
 	ConversationID *uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
 }
 
 func (q *Queries) UndoFeedDone(ctx context.Context, arg UndoFeedDoneParams) (int64, error) {
@@ -560,6 +618,8 @@ func (q *Queries) UndoFeedDone(ctx context.Context, arg UndoFeedDoneParams) (int
 		arg.Every,
 		arg.Ids,
 		arg.ConversationID,
+		arg.AllInboxes,
+		arg.ViewerID,
 	)
 	if err != nil {
 		return 0, err

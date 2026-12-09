@@ -1387,24 +1387,25 @@ WHERE b.workspace_id = $1
   AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = $7))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
-  AND ($8::timestamptz IS NULL
-       OR (b.created_at, b.id) < ($8::timestamptz, $9::uuid))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $8::uuid)
+  AND ($9::timestamptz IS NULL
+       OR (b.created_at, b.id) < ($9::timestamptz, $10::uuid))
 ORDER BY b.created_at DESC, b.id DESC
-LIMIT $10
+LIMIT $11
 `
 
 type ListBroadcastsParams struct {
-	WorkspaceID uuid.UUID
-	InboxID     *uuid.UUID
-	States      []string
-	Kind        *string
-	Signoff     *string
-	AllInboxes  bool
-	ViewerID    uuid.UUID
-	CursorAt    *time.Time
-	CursorID    *uuid.UUID
-	Lim         int32
+	WorkspaceID    uuid.UUID
+	InboxID        *uuid.UUID
+	States         []string
+	Kind           *string
+	Signoff        *string
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+	CursorAt       *time.Time
+	CursorID       *uuid.UUID
+	Lim            int32
 }
 
 func (q *Queries) ListBroadcasts(ctx context.Context, arg ListBroadcastsParams) ([]Broadcast, error) {
@@ -1416,6 +1417,7 @@ func (q *Queries) ListBroadcasts(ctx context.Context, arg ListBroadcastsParams) 
 		arg.Signoff,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,

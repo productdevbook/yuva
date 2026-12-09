@@ -319,16 +319,17 @@ WHERE b.workspace_id = $1 AND b.state = 'sent'
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = $4::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $4::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $5::uuid)
 ORDER BY b.finished_at DESC NULLS LAST, b.id DESC
 LIMIT 1
 `
 
 type HomeLastBroadcastParams struct {
-	WorkspaceID uuid.UUID
-	InboxID     *uuid.UUID
-	AllInboxes  bool
-	ViewerID    uuid.UUID
+	WorkspaceID    uuid.UUID
+	InboxID        *uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
 }
 
 func (q *Queries) HomeLastBroadcast(ctx context.Context, arg HomeLastBroadcastParams) (Broadcast, error) {
@@ -337,6 +338,7 @@ func (q *Queries) HomeLastBroadcast(ctx context.Context, arg HomeLastBroadcastPa
 		arg.InboxID,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 	)
 	var i Broadcast
 	err := row.Scan(
@@ -691,7 +693,7 @@ SELECT 'broadcast'::text AS kind, b.id, b.inbox_id, b.scheduled_at::timestamptz 
 FROM broadcasts b
 WHERE $6::bool AND b.workspace_id = $2 AND b.state = 'scheduled' AND b.scheduled_at IS NOT NULL
   AND b.inbox_id IN (SELECT id FROM visible)
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $5::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
 UNION ALL
 SELECT si.kind, si.id, p.inbox_id,
     CASE WHEN si.kind = 'maintenance' THEN si.scheduled_start ELSE coalesce(si.started_at, si.published_at) END,
@@ -711,7 +713,7 @@ LEFT JOIN LATERAL (
     ORDER BY tr.locale = cl.default_locale DESC, tr.locale
     LIMIT 1
 ) t ON true
-WHERE $7::bool AND e.workspace_id = $2 AND e.state = 'scheduled'
+WHERE $8::bool AND e.workspace_id = $2 AND e.state = 'scheduled'
   AND cl.inbox_id IN (SELECT id FROM visible)
 ORDER BY 4, 2
 LIMIT $1
@@ -724,6 +726,7 @@ type HomeUpcomingParams struct {
 	AllInboxes     bool
 	ViewerID       uuid.UUID
 	WithBroadcasts bool
+	ViewerMemberID *uuid.UUID
 	WithWhatsNew   bool
 }
 
@@ -746,6 +749,7 @@ func (q *Queries) HomeUpcoming(ctx context.Context, arg HomeUpcomingParams) ([]H
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.WithBroadcasts,
+		arg.ViewerMemberID,
 		arg.WithWhatsNew,
 	)
 	if err != nil {
@@ -805,16 +809,16 @@ WHERE $6::bool AND p.workspace_id = $1 AND p.deleted_at IS NULL
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = p.workspace_id AND pmb.id = p.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = p.workspace_id AND iv.inbox_id = p.inbox_id AND iv.viewer_id = $3::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $3::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
 UNION ALL
 SELECT 'list', l.id, l.inbox_id, l.name, '', l.created_at, '{}', '{}', false,
     row_number() OVER (ORDER BY l.created_at DESC, l.id DESC), ''
 FROM mailing_lists l
-WHERE $7::bool AND l.workspace_id = $1 AND l.archived_at IS NULL AND l.kind = 'list'
+WHERE $8::bool AND l.workspace_id = $1 AND l.archived_at IS NULL AND l.kind = 'list'
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = $3::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $3::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
 ORDER BY 1, 10
 `
 
@@ -825,6 +829,7 @@ type ListSetupPartsParams struct {
 	WithInboxes    bool
 	WithChannels   bool
 	WithProperties bool
+	ViewerMemberID *uuid.UUID
 	WithLists      bool
 }
 
@@ -850,6 +855,7 @@ func (q *Queries) ListSetupParts(ctx context.Context, arg ListSetupPartsParams) 
 		arg.WithInboxes,
 		arg.WithChannels,
 		arg.WithProperties,
+		arg.ViewerMemberID,
 		arg.WithLists,
 	)
 	if err != nil {

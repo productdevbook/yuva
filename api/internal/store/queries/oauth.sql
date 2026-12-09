@@ -27,12 +27,36 @@ WHERE r.id = @id AND r.expires_at > @now::timestamptz;
 DELETE FROM oauth_requests WHERE id = $1;
 
 -- name: UpsertOAuthGrant :one
-INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only)
-VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id), @drafts_only)
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only, inbox_limited)
+VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id), @drafts_only, @inbox_limited)
 ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
 DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
-    drafts_only = EXCLUDED.drafts_only
+    drafts_only = EXCLUDED.drafts_only, inbox_limited = EXCLUDED.inbox_limited
 RETURNING *;
+
+-- name: ClearOAuthGrantInboxes :exec
+DELETE FROM oauth_grant_inboxes WHERE workspace_id = @workspace_id AND grant_id = @grant_id;
+
+-- name: AddOAuthGrantInboxes :exec
+INSERT INTO oauth_grant_inboxes (workspace_id, grant_id, inbox_id)
+SELECT @workspace_id, @grant_id, unnest(@inbox_ids::uuid[]);
+
+-- name: ListOAuthGrantInboxes :many
+SELECT grant_id, inbox_id FROM oauth_grant_inboxes
+WHERE workspace_id = @workspace_id AND grant_id = ANY(@grant_ids::uuid[])
+ORDER BY grant_id, inbox_id;
+
+-- name: ListGrantableInboxes :many
+-- The inboxes a grant of member_id may be limited to: the inbox_viewers branch for grants, before any grant exists.
+SELECT i.id, i.name, i.personal FROM inboxes i
+JOIN members m ON m.workspace_id = i.workspace_id AND m.id = @member_id
+WHERE i.workspace_id = @workspace_id
+  AND CASE WHEN i.personal THEN i.owner_member_id = m.id
+           ELSE m.role IN ('owner', 'admin') OR EXISTS (
+               SELECT 1 FROM member_inbox_access a
+               WHERE a.workspace_id = i.workspace_id AND a.inbox_id = i.id AND a.member_id = m.id)
+      END
+ORDER BY i.name, i.id;
 
 -- name: CreateOAuthCode :exec
 INSERT INTO oauth_codes (workspace_id, id, grant_id, code_hash, redirect_uri, redirect_uri_sent, code_challenge, created_at, expires_at)
@@ -86,7 +110,7 @@ DELETE FROM oauth_tokens WHERE workspace_id = $1 AND grant_id = $2;
 DELETE FROM oauth_codes WHERE workspace_id = $1 AND grant_id = $2;
 
 -- name: GetOAuthAccess :one
-SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, m.id AS member_id, m.person_id, m.role,
+SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, g.inbox_limited, m.id AS member_id, m.person_id, m.role,
        m.last_active_at, cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
@@ -103,7 +127,7 @@ UPDATE oauth_grants SET last_used_at = @now::timestamptz,
 WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = @workspace_id AND g.revoked_at IS NULL

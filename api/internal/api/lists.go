@@ -223,7 +223,7 @@ func (s *Server) ListMailingLists(ctx context.Context, req oas.ListMailingListsR
 	}
 	rows, err := s.st.ListMailingLists(ctx, store.ListMailingListsParams{
 		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, Archived: boolOr(req.Params.Archived, false), Kind: kind,
-		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
+		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err

@@ -293,7 +293,7 @@ SELECT coalesce(EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
     OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
                ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $1
                WHERE x.workspace_id = $2 AND x.contact_id = $3)
-    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = $2 AND ct.id = $3 AND ct.created_by = $1)
+    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = $2 AND ct.id = $3 AND ct.created_by = $4::uuid)
         AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = $2 AND cv.contact_id = $3)
         AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = $2 AND x.contact_id = $3)), false)::bool
     AS visible
@@ -303,10 +303,16 @@ type ContactVisibleToViewerParams struct {
 	ViewerID    uuid.UUID
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	CreatorID   *uuid.UUID
 }
 
 func (q *Queries) ContactVisibleToViewer(ctx context.Context, arg ContactVisibleToViewerParams) (bool, error) {
-	row := q.db.QueryRow(ctx, contactVisibleToViewer, arg.ViewerID, arg.WorkspaceID, arg.ContactID)
+	row := q.db.QueryRow(ctx, contactVisibleToViewer,
+		arg.ViewerID,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.CreatorID,
+	)
 	var visible bool
 	err := row.Scan(&visible)
 	return visible, err
@@ -786,15 +792,16 @@ WHERE s.workspace_id = $1 AND s.contact_id = ANY($2::uuid[]) AND s.state IN ('su
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = $4::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $4::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $5::uuid)
 ORDER BY s.contact_id, s.list_id
 `
 
 type ListContactListIDsParams struct {
-	WorkspaceID uuid.UUID
-	ContactIds  []uuid.UUID
-	AllInboxes  bool
-	ViewerID    uuid.UUID
+	WorkspaceID    uuid.UUID
+	ContactIds     []uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
 }
 
 type ListContactListIDsRow struct {
@@ -808,6 +815,7 @@ func (q *Queries) ListContactListIDs(ctx context.Context, arg ListContactListIDs
 		arg.ContactIds,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 	)
 	if err != nil {
 		return nil, err
@@ -1075,7 +1083,7 @@ WHERE c.workspace_id = $1
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $2::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = $2::uuid
+   OR (c.created_by = $3::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -1084,36 +1092,37 @@ WHERE c.workspace_id = $1
                   WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
                     AND (NOT ci.personal OR EXISTS (
                         SELECT 1 FROM inbox_viewers iv
-                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $3::uuid)))
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $4::uuid)))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
-  AND ($4::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($4::text, 'İı', 'ii'))
-       OR c.search @@ to_tsquery('simple', $5::text))
-  AND ($6::text IS NULL OR ($6::text = 'known') = (
+  AND ($5::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($5::text, 'İı', 'ii'))
+       OR c.search @@ to_tsquery('simple', $6::text))
+  AND ($7::text IS NULL OR ($7::text = 'known') = (
       EXISTS (SELECT 1 FROM contact_emails e WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id)
       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)))
-  AND ($7::bool IS NULL OR $7::bool = EXISTS (
+  AND ($8::bool IS NULL OR $8::bool = EXISTS (
       SELECT 1 FROM conversations cv
       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.status = 'open' AND NOT cv.spam AND cv.trashed_at IS NULL
         AND ($2::uuid IS NULL OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
             WHERE iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = $2::uuid))))
-  AND ($8::uuid IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::uuid[] IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
-  AND ($10::jsonb IS NULL
-       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($10::jsonb))))
-  AND ($11::timestamptz IS NULL
-       OR (c.created_at, c.id) < ($11::timestamptz, $12::uuid))
+  AND ($9::uuid IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $9::uuid)
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $9::uuid))
+  AND ($10::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($10::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
+  AND ($11::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
+  AND ($12::timestamptz IS NULL
+       OR (c.created_at, c.id) < ($12::timestamptz, $13::uuid))
 ORDER BY c.created_at DESC, c.id DESC
-LIMIT $13
+LIMIT $14
 `
 
 type ListContactsParams struct {
 	WorkspaceID      uuid.UUID
 	ViewerID         *uuid.UUID
+	CreatorID        *uuid.UUID
 	PersonalViewerID uuid.UUID
 	Q                *string
 	Prefix           *string
@@ -1143,6 +1152,7 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 	rows, err := q.db.Query(ctx, listContacts,
 		arg.WorkspaceID,
 		arg.ViewerID,
+		arg.CreatorID,
 		arg.PersonalViewerID,
 		arg.Q,
 		arg.Prefix,
@@ -1195,7 +1205,7 @@ WHERE c.workspace_id = $1
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $2::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = $2::uuid
+   OR (c.created_by = $3::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -1204,36 +1214,37 @@ WHERE c.workspace_id = $1
                   WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
                     AND (NOT ci.personal OR EXISTS (
                         SELECT 1 FROM inbox_viewers iv
-                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $3::uuid)))
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $4::uuid)))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
-  AND ($4::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($4::text, 'İı', 'ii'))
-       OR c.search @@ to_tsquery('simple', $5::text))
-  AND ($6::text IS NULL OR ($6::text = 'known') = (
+  AND ($5::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($5::text, 'İı', 'ii'))
+       OR c.search @@ to_tsquery('simple', $6::text))
+  AND ($7::text IS NULL OR ($7::text = 'known') = (
       EXISTS (SELECT 1 FROM contact_emails e WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id)
       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)))
-  AND ($7::bool IS NULL OR $7::bool = EXISTS (
+  AND ($8::bool IS NULL OR $8::bool = EXISTS (
       SELECT 1 FROM conversations cv
       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.status = 'open' AND NOT cv.spam AND cv.trashed_at IS NULL
         AND ($2::uuid IS NULL OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
             WHERE iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = $2::uuid))))
-  AND ($8::uuid IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::uuid[] IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
-  AND ($10::jsonb IS NULL
-       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($10::jsonb))))
-  AND ($11::timestamptz IS NULL
-       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($11::timestamptz, $12::uuid))
+  AND ($9::uuid IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $9::uuid)
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $9::uuid))
+  AND ($10::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($10::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
+  AND ($11::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
+  AND ($12::timestamptz IS NULL
+       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($12::timestamptz, $13::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
-LIMIT $13
+LIMIT $14
 `
 
 type ListContactsByActivityParams struct {
 	WorkspaceID      uuid.UUID
 	ViewerID         *uuid.UUID
+	CreatorID        *uuid.UUID
 	PersonalViewerID uuid.UUID
 	Q                *string
 	Prefix           *string
@@ -1264,6 +1275,7 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 	rows, err := q.db.Query(ctx, listContactsByActivity,
 		arg.WorkspaceID,
 		arg.ViewerID,
+		arg.CreatorID,
 		arg.PersonalViewerID,
 		arg.Q,
 		arg.Prefix,

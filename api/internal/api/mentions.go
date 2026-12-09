@@ -52,12 +52,12 @@ func (s *Server) ListMentions(ctx context.Context, req oas.ListMentionsRequestOb
 		return nil, err
 	}
 	rows, err := s.st.ListMentions(ctx, store.ListMentionsParams{
-		MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), CursorAt: at, CursorID: cid, Lim: lim + 1,
+		MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), CursorAt: at, CursorID: cid, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err
 	}
-	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes()})
+	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -106,7 +106,7 @@ func (s *Server) MarkMentionSeen(ctx context.Context, req oas.MarkMentionSeenReq
 	if err != nil {
 		return nil, err
 	}
-	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes()})
+	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -116,12 +116,12 @@ func (s *Server) MarkMentionSeen(ctx context.Context, req oas.MarkMentionSeenReq
 func (s *Server) MarkMentionsSeen(ctx context.Context, _ oas.MarkMentionsSeenRequestObject) (oas.MarkMentionsSeenResponseObject, error) {
 	p := principalFrom(ctx)
 	marked, err := s.st.MarkMentionsSeen(ctx, store.MarkMentionsSeenParams{
-		WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes(), Now: s.now(),
+		WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), Now: s.now(),
 	})
 	if err != nil {
 		return nil, err
 	}
-	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes()})
+	unseen, err := s.st.CountUnseenMentions(ctx, store.CountUnseenMentionsParams{MemberID: p.memberID, WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}

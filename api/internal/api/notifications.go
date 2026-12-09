@@ -149,7 +149,7 @@ func (s *Server) notificationSettings(ctx context.Context, p principal) (oas.Not
 	}
 	defaults := roleNotificationDefaults(m.Role)
 	rows, err := s.st.ListInboxNotifications(ctx, store.ListInboxNotificationsParams{
-		WorkspaceID: p.workspaceID, MemberID: m.ID, AllInboxes: p.seesAllInboxes(),
+		WorkspaceID: p.workspaceID, MemberID: m.ID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return oas.NotificationSettings{}, err

@@ -261,7 +261,7 @@ LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_a
 WHERE v.workspace_id = @workspace_id AND v.member_id = @member_id AND v.mentions @> ARRAY[@member_id::uuid]
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @member_id))
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @viewer_id))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (v.created_at, v.message_id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY v.created_at DESC, v.message_id DESC
@@ -273,7 +273,7 @@ WHERE v.workspace_id = @workspace_id AND v.member_id = @member_id AND v.mentions
   AND NOT v.seen
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @member_id));
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @viewer_id));
 
 -- name: GetMentionNote :one
 SELECT v.message_id, v.conversation_id FROM member_mentions v
@@ -295,7 +295,7 @@ WHERE v.workspace_id = @workspace_id AND v.member_id = @member_id AND v.mentions
   AND NOT v.seen
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = v.workspace_id AND pmb.id = v.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @member_id))
+      WHERE iv.workspace_id = v.workspace_id AND iv.inbox_id = v.inbox_id AND iv.viewer_id = @viewer_id))
 ON CONFLICT DO NOTHING;
 
 -- name: ListConversationSummaries :many

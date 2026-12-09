@@ -374,8 +374,8 @@ func (s *Server) offerDesign(ctx context.Context, q *store.Queries, p principal,
 // to inboxes, one of them.
 func designInbox(ctx context.Context, q *store.Queries, p principal, id *uuid.UUID) (*store.Inbox, error) {
 	if id == nil {
-		if p.isKey() && p.limited {
-			return nil, problem(http.StatusForbidden, "forbidden", "a key limited to inboxes saves designs of its inboxes only")
+		if p.limited {
+			return nil, problem(http.StatusForbidden, "forbidden", "a key or grant limited to inboxes saves designs of its inboxes only")
 		}
 		return nil, nil
 	}
@@ -481,7 +481,7 @@ func (s *Server) ListEmailDesigns(ctx context.Context, req oas.ListEmailDesignsR
 	rows, err := s.st.ListEmailDesigns(ctx, store.ListEmailDesignsParams{
 		WorkspaceID: p.workspaceID, Archived: archived, InboxID: req.Params.InboxId, Q: search,
 		WithShared: offered && req.Params.InboxId != nil, ForConversations: req.Params.ForConversations,
-		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
+		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err
@@ -894,7 +894,7 @@ func (s *Server) RenderEmailDesign(ctx context.Context, req oas.RenderEmailDesig
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	if err := s.rateLimit(ctx, rateCheck{"render:" + p.viewerID().String(), limitRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"render:" + p.actorID().String(), limitRender}); err != nil {
 		return nil, err
 	}
 	b := req.Body

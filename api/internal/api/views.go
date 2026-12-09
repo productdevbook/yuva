@@ -394,8 +394,11 @@ func (s *Server) withViewCount(ctx context.Context, p principal, v store.SavedVi
 // seesAllTeamViews: owners, admins and keys not limited to inboxes see and manage the views of
 // every team; others only those of their teams.
 func seesAllTeamViews(p principal) bool {
+	if p.limited {
+		return false
+	}
 	if p.isKey() {
-		return !p.limited
+		return true
 	}
 	return p.role == roleOwner || p.role == roleAdmin
 }

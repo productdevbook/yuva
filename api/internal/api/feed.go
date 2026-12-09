@@ -187,19 +187,19 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 	onlyUnread := prm.Unread != nil && *prm.Unread
 	rows, err := s.st.ListFeed(ctx, store.ListFeedParams{
 		WorkspaceID: p.workspaceID, MemberID: p.memberID, OnlyUnread: onlyUnread, Events: events, State: string(state),
-		InboxID: prm.InboxId, InboxIds: inboxes, AllInboxes: p.seesAllInboxes(), CursorAt: at, CursorID: cid, Lim: lim + 1,
+		InboxID: prm.InboxId, InboxIds: inboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), CursorAt: at, CursorID: cid, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err
 	}
 	total, err := s.st.CountFeed(ctx, store.CountFeedParams{
 		WorkspaceID: p.workspaceID, MemberID: p.memberID, OnlyUnread: onlyUnread, Events: events, State: string(state),
-		InboxID: prm.InboxId, InboxIds: inboxes, AllInboxes: p.seesAllInboxes(),
+		InboxID: prm.InboxId, InboxIds: inboxes, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return nil, err
 	}
-	unread, err := s.st.CountUnreadFeed(ctx, store.CountUnreadFeedParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes()})
+	unread, err := s.st.CountUnreadFeed(ctx, store.CountUnreadFeedParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -263,7 +263,7 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 }
 
 func (s *Server) unreadFeed(ctx context.Context, p principal) (int64, error) {
-	return s.st.CountUnreadFeed(ctx, store.CountUnreadFeedParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes()})
+	return s.st.CountUnreadFeed(ctx, store.CountUnreadFeedParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 }
 
 const (
@@ -285,7 +285,7 @@ func (s *Server) SnoozeFeed(ctx context.Context, req oas.SnoozeFeedRequestObject
 	if b.Until != nil && (b.Until.Before(now.Add(feedSnoozeMin)) || b.Until.After(now.Add(feedSnoozeMax))) {
 		return nil, errValidation("until must be 1 minute to 366 days ahead")
 	}
-	n, err := s.st.SnoozeFeed(ctx, store.SnoozeFeedParams{Until: b.Until, UntilReply: reply, WorkspaceID: p.workspaceID, MemberID: p.memberID, Ids: b.Ids})
+	n, err := s.st.SnoozeFeed(ctx, store.SnoozeFeedParams{Until: b.Until, UntilReply: reply, WorkspaceID: p.workspaceID, MemberID: p.memberID, Ids: b.Ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -330,9 +330,9 @@ func (s *Server) MarkFeedDone(ctx context.Context, req oas.MarkFeedDoneRequestOb
 	var err error
 	if b.Done {
 		now := s.now()
-		n, err = s.st.MarkFeedDone(ctx, store.MarkFeedDoneParams{Now: &now, WorkspaceID: p.workspaceID, MemberID: p.memberID, Every: every, Ids: ids, ConversationID: b.ConversationId})
+		n, err = s.st.MarkFeedDone(ctx, store.MarkFeedDoneParams{Now: &now, WorkspaceID: p.workspaceID, MemberID: p.memberID, Every: every, Ids: ids, ConversationID: b.ConversationId, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	} else {
-		n, err = s.st.UndoFeedDone(ctx, store.UndoFeedDoneParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, Every: every, Ids: ids, ConversationID: b.ConversationId})
+		n, err = s.st.UndoFeedDone(ctx, store.UndoFeedDoneParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, Every: every, Ids: ids, ConversationID: b.ConversationId, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	}
 	if err != nil {
 		return nil, err
@@ -349,7 +349,7 @@ func (s *Server) MarkFeedDone(ctx context.Context, req oas.MarkFeedDoneRequestOb
 
 func (s *Server) GetFeedCounts(ctx context.Context, _ oas.GetFeedCountsRequestObject) (oas.GetFeedCountsResponseObject, error) {
 	p := principalFrom(ctx)
-	rows, err := s.st.FeedCounts(ctx, store.FeedCountsParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes()})
+	rows, err := s.st.FeedCounts(ctx, store.FeedCountsParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
 	if err != nil {
 		return nil, err
 	}
@@ -405,6 +405,7 @@ func (s *Server) MarkFeedRead(ctx context.Context, req oas.MarkFeedReadRequestOb
 	now := s.now()
 	marked, err := s.st.MarkFeedRead(ctx, store.MarkFeedReadParams{
 		Now: &now, WorkspaceID: p.workspaceID, MemberID: p.memberID, Every: b.All != nil && *b.All, Ids: ids, ConversationID: b.ConversationId,
+		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
 	})
 	if err != nil {
 		return nil, err

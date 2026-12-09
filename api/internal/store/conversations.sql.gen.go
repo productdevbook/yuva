@@ -91,10 +91,12 @@ SELECT b.bound::timestamptz AS bound, (
     JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
     WHERE c.workspace_id = $1 AND c.trashed_at <= b.bound
       AND conversation_visible_to(c.draft_of, $2::uuid)
-      AND ((i.personal AND i.owner_member_id = $3::uuid)
-        OR (NOT i.personal AND $4::bool AND ($5::bool OR EXISTS (
+      AND ((i.personal AND i.owner_member_id = $3::uuid AND ($4::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $5::uuid)))
+        OR (NOT i.personal AND $6::bool AND ($4::bool OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
-            WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
+            WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $5::uuid))))
 )::bigint AS n
 FROM b
 `
@@ -103,9 +105,9 @@ type CountDeletableTrashParams struct {
 	WorkspaceID    uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 	At             *time.Time
 }
 
@@ -121,9 +123,9 @@ func (q *Queries) CountDeletableTrash(ctx context.Context, arg CountDeletableTra
 		arg.WorkspaceID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 		arg.At,
 	)
 	var i CountDeletableTrashRow
@@ -635,10 +637,12 @@ SELECT c.workspace_id, $1::uuid, c.id, c.trashed_at FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = $2 AND c.trashed_at IS NOT NULL
   AND conversation_visible_to(c.draft_of, $3::uuid)
-  AND ((i.personal AND i.owner_member_id = $4::uuid)
-    OR (NOT i.personal AND $5::bool AND ($6::bool OR EXISTS (
+  AND ((i.personal AND i.owner_member_id = $4::uuid AND ($5::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $6::uuid)))
+    OR (NOT i.personal AND $7::bool AND ($5::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
-        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))))
+        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
 `
 
 type FreezeTrashEmptyParams struct {
@@ -646,9 +650,9 @@ type FreezeTrashEmptyParams struct {
 	WorkspaceID    uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 }
 
 func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyParams) (int64, error) {
@@ -657,9 +661,9 @@ func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyPara
 		arg.WorkspaceID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 	)
 	if err != nil {
 		return 0, err
@@ -1705,10 +1709,12 @@ JOIN conversations c ON c.workspace_id = t.workspace_id AND c.id = t.conversatio
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE t.workspace_id = $1 AND t.empty_id = $2 AND c.trashed_at = t.trashed_at
   AND conversation_visible_to(c.draft_of, $3::uuid)
-  AND ((i.personal AND i.owner_member_id = $4::uuid)
-    OR (NOT i.personal AND $5::bool AND ($6::bool OR EXISTS (
+  AND ((i.personal AND i.owner_member_id = $4::uuid AND ($5::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $6::uuid)))
+    OR (NOT i.personal AND $7::bool AND ($5::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
-        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))))
+        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
 ORDER BY c.id
 LIMIT $8
 FOR UPDATE OF c
@@ -1719,9 +1725,9 @@ type ListTrashEmptyBatchParams struct {
 	EmptyID        uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 	MaxRows        int32
 }
 
@@ -1737,9 +1743,9 @@ func (q *Queries) ListTrashEmptyBatch(ctx context.Context, arg ListTrashEmptyBat
 		arg.EmptyID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 		arg.MaxRows,
 	)
 	if err != nil {

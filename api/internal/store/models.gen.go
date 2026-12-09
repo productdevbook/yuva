@@ -2193,6 +2193,13 @@ type OauthGrant struct {
 	RevokedAt     *time.Time
 	SsoSettingsID *uuid.UUID
 	DraftsOnly    bool
+	InboxLimited  bool
+}
+
+type OauthGrantInbox struct {
+	WorkspaceID uuid.UUID
+	GrantID     uuid.UUID
+	InboxID     uuid.UUID
 }
 
 type OauthRequest struct {

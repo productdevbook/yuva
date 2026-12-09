@@ -458,6 +458,18 @@ func (s *Server) RunRoadmapProgress(ctx context.Context, a RoadmapProgressArgs) 
 		if refused != "" || requireScope(p, oas.RoadmapStage) != nil {
 			break
 		}
+		idea, err := s.st.GetDiscussion(ctx, store.GetDiscussionParams{WorkspaceID: a.WorkspaceID, ID: ch.IdeaID})
+		if store.IsNotFound(err) {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		if seen, err := canSeeInbox(ctx, s.st.Queries, p, idea.InboxID); err != nil {
+			return err
+		} else if !seen {
+			break
+		}
 		rows, err := s.st.IdeaLinkBatch(ctx, store.IdeaLinkBatchParams{WorkspaceID: a.WorkspaceID, IdeaID: ch.IdeaID, After: after, Lim: int32(roadmapBatchSize)})
 		if err != nil {
 			return err
@@ -658,11 +670,12 @@ func (s *Server) ListDiscussionVoters(ctx context.Context, req oas.ListDiscussio
 	if t.d.Kind != kindIdea {
 		return nil, errNotAnIdea
 	}
-	arg := store.ListDiscussionVotersParams{
-		WorkspaceID: p.workspaceID, PostID: t.d.OpeningPostID, PersonalViewerID: p.viewerID(), CursorAt: at, CursorID: cid, Lim: lim + 1,
-	}
+	var viewer *uuid.UUID
 	if !p.seesAllInboxes() {
-		arg.ViewerID = new(p.viewerID())
+		viewer = new(p.viewerID())
+	}
+	arg := store.ListDiscussionVotersParams{
+		WorkspaceID: p.workspaceID, PostID: t.d.OpeningPostID, ViewerID: viewer, PersonalViewerID: p.viewerID(), CursorAt: at, CursorID: cid, Lim: lim + 1,
 	}
 	rows, err := s.st.ListDiscussionVoters(ctx, arg)
 	if err != nil {

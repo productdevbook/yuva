@@ -97,7 +97,7 @@ func (s *Server) composeRecipients(ctx context.Context, q *store.Queries, ws uui
 }
 
 func (s *Server) takeComposeRecipients(ctx context.Context, p principal, n int) error {
-	if ok, wait := s.limits.takeAll(ctx, "compose_recipients:"+p.viewerID().String(), limitComposeRecipients, n); !ok {
+	if ok, wait := s.limits.takeAll(ctx, "compose_recipients:"+p.actorID().String(), limitComposeRecipients, n); !ok {
 		e := rateLimited(wait)
 		e.Detail = composeRecipientsBudget + "; " + e.Detail
 		return e
@@ -350,7 +350,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 			}
 		}
 	}
-	if err := s.rateLimit(ctx, rateCheck{"compose:" + p.viewerID().String(), limitComposePerActor}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"compose:" + p.actorID().String(), limitComposePerActor}); err != nil {
 		return nil, err
 	}
 	var stored []string

@@ -77,7 +77,7 @@ func visibleProperty(ctx context.Context, q *store.Queries, p principal, id uuid
 }
 
 func requireAnalyticsManager(p principal) error {
-	if p.isKey() && p.limited {
+	if p.limited {
 		return errForbidden
 	}
 	return requireManagerOrKey(p)
@@ -400,7 +400,7 @@ func (s *Server) ListAnalyticsProperties(ctx context.Context, _ oas.ListAnalytic
 		return nil, err
 	}
 	p := principalFrom(ctx)
-	rows, err := s.st.ListAnalyticsProperties(ctx, store.ListAnalyticsPropertiesParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	rows, err := s.st.ListAnalyticsProperties(ctx, store.ListAnalyticsPropertiesParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
 	}

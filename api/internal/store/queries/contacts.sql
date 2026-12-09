@@ -40,7 +40,7 @@ WHERE c.workspace_id = @workspace_id
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = sqlc.narg(viewer_id)::uuid
+   OR (c.created_by = sqlc.narg(creator_id)::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -87,7 +87,7 @@ WHERE c.workspace_id = @workspace_id
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = sqlc.narg(viewer_id)::uuid
+   OR (c.created_by = sqlc.narg(creator_id)::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -241,7 +241,7 @@ SELECT coalesce(EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
     OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
                ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = @viewer_id
                WHERE x.workspace_id = @workspace_id AND x.contact_id = @contact_id)
-    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = @workspace_id AND ct.id = @contact_id AND ct.created_by = @viewer_id)
+    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = @workspace_id AND ct.id = @contact_id AND ct.created_by = sqlc.narg(creator_id)::uuid)
         AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = @workspace_id AND cv.contact_id = @contact_id)
         AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = @workspace_id AND x.contact_id = @contact_id)), false)::bool
     AS visible;
@@ -279,7 +279,7 @@ WHERE s.workspace_id = @workspace_id AND s.contact_id = ANY(@contact_ids::uuid[]
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = @viewer_id::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 ORDER BY s.contact_id, s.list_id;
 
 -- name: ContactEmailsIn :many

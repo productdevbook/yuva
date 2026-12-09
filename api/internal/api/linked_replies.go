@@ -344,7 +344,7 @@ func (s *Server) callerPrincipal(ctx context.Context, ws uuid.UUID, member, apiK
 			if err != nil {
 				return p, "", err
 			}
-			p.grantID, p.scopes, p.firstParty, p.draftsOnly, sso = g.ID, g.Scopes, s.firstParty(key), g.DraftsOnly, g.SsoSettingsID
+			p.grantID, p.scopes, p.firstParty, p.draftsOnly, p.limited, sso = g.ID, g.Scopes, s.firstParty(key), g.DraftsOnly, g.InboxLimited, g.SsoSettingsID
 		}
 		var gate *apiError
 		if err := s.ssoGate(ctx, ws, m.PersonID, m.Role, sso); errors.As(err, &gate) {

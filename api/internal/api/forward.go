@@ -97,7 +97,7 @@ func checkForwardRecipients(ctx context.Context, q *store.Queries, c store.Conve
 
 func (s *Server) forwardLimit(ctx context.Context, p principal) error {
 	return s.rateLimit(ctx,
-		rateCheck{"forward:" + p.viewerID().String(), limitForwardPerActor},
+		rateCheck{"forward:" + p.actorID().String(), limitForwardPerActor},
 		rateCheck{"forward-workspace:" + p.workspaceID.String(), limitForwardPerWorkspace})
 }
 

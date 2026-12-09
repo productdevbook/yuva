@@ -676,7 +676,7 @@ func (s *Server) ListBroadcasts(ctx context.Context, req oas.ListBroadcastsReque
 	}
 	rows, err := s.st.ListBroadcasts(ctx, store.ListBroadcastsParams{
 		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, States: states, Kind: kind, Signoff: signoff, AllInboxes: p.seesAllInboxes(),
-		ViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
+		ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err

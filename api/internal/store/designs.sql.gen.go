@@ -544,12 +544,12 @@ WHERE d.workspace_id = $1
   AND (d.inbox_id IS NULL OR ($7::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = d.workspace_id AND pmb.id = d.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = d.workspace_id AND iv.inbox_id = d.inbox_id AND iv.viewer_id = $8))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = d.workspace_id AND own.id = d.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $8::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = d.workspace_id AND own.id = d.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $9::uuid)
 
-  AND ($9::timestamptz IS NULL
-       OR (d.updated_at, d.id) < ($9::timestamptz, $10::uuid))
+  AND ($10::timestamptz IS NULL
+       OR (d.updated_at, d.id) < ($10::timestamptz, $11::uuid))
 ORDER BY d.updated_at DESC, d.id DESC
-LIMIT $11
+LIMIT $12
 `
 
 type ListEmailDesignsParams struct {
@@ -561,6 +561,7 @@ type ListEmailDesignsParams struct {
 	Q                *string
 	AllInboxes       bool
 	ViewerID         uuid.UUID
+	ViewerMemberID   *uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -591,6 +592,7 @@ func (q *Queries) ListEmailDesigns(ctx context.Context, arg ListEmailDesignsPara
 		arg.Q,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.ViewerMemberID,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,

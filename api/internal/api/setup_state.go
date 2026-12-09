@@ -25,7 +25,7 @@ type setupParts struct {
 func (s *Server) setupParts(ctx context.Context, p principal, want setupWant) (setupParts, error) {
 	out := setupParts{channels: map[uuid.UUID][]store.ListSetupPartsRow{}, analytics: s.analytics != nil}
 	rows, err := s.st.ListSetupParts(ctx, store.ListSetupPartsParams{
-		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 		WithInboxes: want.inboxes, WithChannels: want.channels, WithProperties: want.properties && out.analytics, WithLists: want.lists,
 	})
 	if err != nil {

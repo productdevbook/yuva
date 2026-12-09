@@ -543,7 +543,9 @@ SELECT b.bound::timestamptz AS bound, (
     JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
     WHERE c.workspace_id = @workspace_id AND c.trashed_at <= b.bound
       AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
-      AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid)
+      AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid AND (@all_inboxes::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = @viewer_id::uuid)))
         OR (NOT i.personal AND @manager::bool AND (@all_inboxes::bool OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
             WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))))
@@ -559,7 +561,9 @@ SELECT c.workspace_id, @empty_id::uuid, c.id, c.trashed_at FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = @workspace_id AND c.trashed_at IS NOT NULL
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
-  AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid)
+  AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid AND (@all_inboxes::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = @viewer_id::uuid)))
     OR (NOT i.personal AND @manager::bool AND (@all_inboxes::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
         WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))));
@@ -570,7 +574,9 @@ JOIN conversations c ON c.workspace_id = t.workspace_id AND c.id = t.conversatio
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE t.workspace_id = @workspace_id AND t.empty_id = @empty_id AND c.trashed_at = t.trashed_at
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
-  AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid)
+  AND ((i.personal AND i.owner_member_id = sqlc.narg(owner_member_id)::uuid AND (@all_inboxes::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = @viewer_id::uuid)))
     OR (NOT i.personal AND @manager::bool AND (@all_inboxes::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
         WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))))

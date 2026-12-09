@@ -1186,18 +1186,24 @@ WHERE p.workspace_id = $1 AND p.deleted_at IS NULL
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = p.workspace_id AND pmb.id = p.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = p.workspace_id AND iv.inbox_id = p.inbox_id AND iv.viewer_id = $3))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $3::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $4::uuid)
 ORDER BY p.created_at, p.id
 `
 
 type ListAnalyticsPropertiesParams struct {
-	WorkspaceID uuid.UUID
-	AllInboxes  bool
-	ViewerID    uuid.UUID
+	WorkspaceID    uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
 }
 
 func (q *Queries) ListAnalyticsProperties(ctx context.Context, arg ListAnalyticsPropertiesParams) ([]AnalyticsProperty, error) {
-	rows, err := q.db.Query(ctx, listAnalyticsProperties, arg.WorkspaceID, arg.AllInboxes, arg.ViewerID)
+	rows, err := q.db.Query(ctx, listAnalyticsProperties,
+		arg.WorkspaceID,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.ViewerMemberID,
+	)
 	if err != nil {
 		return nil, err
 	}
