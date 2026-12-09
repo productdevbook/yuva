@@ -143,6 +143,8 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
 | `open` | Vorhanden: Das Fenster ist offen. |
+| `app-version`, `build` | Version Ihrer Website oder App, gesendet mit den [App- und Geräteangaben](headless.md). |
+| `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet. |
 
 ### Sprachen
 

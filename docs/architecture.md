@@ -75,7 +75,7 @@ Client details (migration 00147). Widgets and SDKs send app and device details t
 types (`ClientInfo`: app version and build, SDK name and version, platform `ios`/`android`/`web`,
 OS and version, device maker and model, app and device locale, IANA timezone, screen, free storage;
 every field optional, trimmed, length-checked with `400`, unknown keys dropped) as `client_info` on
-`POST /client/v1/sessions`, kept on `contact_sessions.client_info`. `client_info` on a new
+`POST /client/v1/session`, kept on `contact_sessions.client_info`. `client_info` on a new
 conversation or message (JSON, or a multipart part holding the JSON object) replaces the session's
 value from that request on, so an SDK refreshes it without a new session. Every conversation,
 message and feedback the session writes copies the session's value to `conversations.client_info`
@@ -85,7 +85,10 @@ that existed before hears `conversation.updated` when the value changed. Feedbac
 `FeedbackFields` unchanged. `/v1` returns read-only `client_info` and `client_info_at` on
 `Conversation` and `Contact` (and so in events and webhooks that carry them), absent when none;
 MCP returns `client_info` inside `customer_content` since the customer's client wrote it.
-`/client/v1` never returns it.
+`/client/v1` never returns it. Oversize values are refused, not cut, so a
+broken client shows up in its own error log instead of as a silently wrong device. Messages do not
+keep their own copy: the conversation's latest value with `client_info_at` answers what support asks,
+and the integrator guide is `docs/headless.md` ("App and device details").
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it

@@ -135,6 +135,8 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
 | `open` | Varsa panel açıktır. |
+| `app-version`, `build` | Sitenizin ya da uygulamanızın sürümü; [uygulama ve cihaz bilgileriyle](headless.md) gönderilir. |
+| `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez. |
 
 ### Diller
 

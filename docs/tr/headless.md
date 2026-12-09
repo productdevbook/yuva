@@ -110,6 +110,36 @@ Canlı bağlantıdaki bir `contact.updated` çerçevesi her değişikliği taş�
 günde 3, sunucuda adres başına günde 10, kişi başına günde 6, ağ ve çalışma alanı başına günde 30 ve çalışma
 alanı başına günde 2.000.
 
+### Uygulama ve cihaz bilgileri
+
+Widget ve SDK'lar, bir hata bildirimi için desteğin ihtiyaç duyduğu bilgileri müşteri yazmadan
+`POST /client/v1/session` üzerindeki `client_info` ile gönderir. `POST /client/v1/conversations` ya da
+`POST /client/v1/conversations/{id}/messages` üzerindeki bir `client_info` (multipart'ta JSON nesnesini
+taşıyan bir `client_info` parçası) o istekten itibaren oturumunkinin yerini alır. Her alan isteğe bağlıdır:
+
+| Alan | Sınır | Örnek |
+|---|---|---|
+| `app_version`, `build` | 50 karakter | `2.3.1`, `231` |
+| `sdk_name`, `sdk_version` | 50 karakter | `yuva-js`, `yuva-swift`, `yuva-kotlin`; `0.5.0` |
+| `platform` | `ios`, `android` ya da `web` | `android` |
+| `os`, `os_version` | 50 karakter | `Android`, `15` |
+| `device_manufacturer`, `device_model` | 100 karakter | `samsung`, `SM-S911B` |
+| `app_locale`, `device_locale` | 35 karakter | `tr`, `tr-TR` |
+| `timezone` | 64 karakter, bir IANA saat dilimi | `Europe/Istanbul` |
+| `screen` | 50 karakter, piksel olarak genişlik x yükseklik | `1080x2340` |
+| `free_storage_mb` | 0 ya da daha büyük bir tam sayı | `5120` |
+
+Değerlerin baştaki ve sondaki boşlukları atılır, boş değerler yok sayılır ve bilinmeyen anahtarlar düşülür.
+Daha uzun bir değer, başka bir `platform` ya da bir NUL karakteri `400` döndürür ve hiçbir şey kaydedilmez.
+Adlar geri bildirim formunun `app_version`, `build`, `os`, `os_version` ve `device_model` alanlarıyla aynıdır.
+
+Üyeler en son değeri konuşmada (`GET /v1/conversations/{id}`) ve kişide (`GET /v1/contacts/{id}`, kişinin
+tüm konuşmaları içindeki en sonuncusu) salt okunur `client_info` ve `client_info_at` olarak, ayrıca bunları
+taşıyan olaylarda ve webhook'larda okur; MCP'nin `get_conversation` ve `get_contact` araçları onu
+`customer_content` içinde döndürür. `/client/v1` onu hiçbir zaman döndürmez. Sunucu aldığını saklar: hiçbir
+şey göndermemek için `createYuvaClient()`'a `clientInfo: false` verin, widget'ta `client-info="off"`
+kullanın ya da Swift ve Kotlin yapılandırmasında `sendsClientInfo: false` ayarlayın.
+
 Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanalları yalnızca izin verilen
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler
 [SDK README](../../sdk/js/README.md)'sinde.

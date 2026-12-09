@@ -130,6 +130,8 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
 | `open` | Present: the panel is open. |
+| `app-version`, `build` | Your site's or app's version, sent with the [app and device details](headless.md). |
+| `client-info` | `off`: send no app and device details. |
 
 ### Languages
 
