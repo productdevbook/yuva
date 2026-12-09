@@ -74,13 +74,25 @@ type outbox struct {
 	mu    sync.Mutex
 	sent  []mail.Message
 	codes map[string]int
+	fail  func(mail.Message) error
 }
 
 func (o *outbox) Send(_ context.Context, m mail.Message) error {
 	o.mu.Lock()
 	defer o.mu.Unlock()
+	if o.fail != nil {
+		if err := o.fail(m); err != nil {
+			return err
+		}
+	}
 	o.sent = append(o.sent, m)
 	return nil
+}
+
+func (o *outbox) failWith(f func(mail.Message) error) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	o.fail = f
 }
 
 func (o *outbox) to(addr string) []mail.Message {

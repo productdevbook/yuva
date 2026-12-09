@@ -6737,6 +6737,86 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/me/report-subscription:
+    get:
+      operationId: getReportSubscription
+      summary: Get my report summary e-mail
+      description: |
+        The calling member's summary of the support reports by e-mail: `none` until they choose.
+        Member session only; nobody sees another member's subscription.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The subscription.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportSubscription"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    put:
+      operationId: setReportSubscription
+      summary: Choose my report summary e-mail
+      description: |
+        Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+        monthly ones on the 1st from 08:00 about the month before, both in the member's
+        `time_zone` (UTC without one), in the member's language, to the member's address. The
+        first one is about the first period that ends after the change. A summary holds counts,
+        median times, the SLA met share and the targets against what was reached, in total and
+        per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+        never a conversation's subject, a contact's name or address, or any message text. Plain
+        numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+
+        Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportSubscriptionUpdate"
+      responses:
+        "200":
+          description: The subscription.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportSubscription"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/me/report-subscription/send:
+    post:
+      operationId: sendReportSummary
+      summary: Send me a report summary now
+      description: |
+        Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+        last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+        is none), so they see what it looks like. Five an hour per member (`429`). Member session
+        only.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "202":
+          description: The summary is on its way.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /v1/conversations/bulk:
     post:
       operationId: bulkUpdateConversations
@@ -29222,6 +29302,43 @@ components:
                 format: int64
                 minimum: 1
                 description: Seconds for times, per mille (1 to 1000) for shares.
+    ReportSubscriptionCadence:
+      type: string
+      enum: [none, weekly, monthly]
+      x-enum-varnames: [ReportSubscriptionNone, ReportSubscriptionWeekly, ReportSubscriptionMonthly]
+    ReportSubscription:
+      type: object
+      required: [cadence, inbox_ids]
+      properties:
+        cadence:
+          $ref: "#/components/schemas/ReportSubscriptionCadence"
+        inbox_ids:
+          type: array
+          description: The inboxes the summary covers; empty for every inbox the member sees.
+          items:
+            type: string
+            format: uuid
+        last_sent_at:
+          type: string
+          format: date-time
+          description: When the last scheduled summary went out.
+        updated_at:
+          type: string
+          format: date-time
+          description: Absent until the member chose.
+    ReportSubscriptionUpdate:
+      type: object
+      required: [cadence]
+      properties:
+        cadence:
+          $ref: "#/components/schemas/ReportSubscriptionCadence"
+        inbox_ids:
+          type: array
+          maxItems: 100
+          description: The inboxes the summary covers; absent or empty for every inbox the member sees.
+          items:
+            type: string
+            format: uuid
     RatingStats:
       type: object
       description: Ratings contacts gave in the window, in total and per inbox (inboxes without any are left out).

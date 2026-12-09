@@ -6863,6 +6863,27 @@ func (e ReportMetric) Valid() bool {
 	}
 }
 
+// Defines values for ReportSubscriptionCadence.
+const (
+	ReportSubscriptionMonthly ReportSubscriptionCadence = "monthly"
+	ReportSubscriptionNone    ReportSubscriptionCadence = "none"
+	ReportSubscriptionWeekly  ReportSubscriptionCadence = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ReportSubscriptionCadence enum.
+func (e ReportSubscriptionCadence) Valid() bool {
+	switch e {
+	case ReportSubscriptionMonthly:
+		return true
+	case ReportSubscriptionNone:
+		return true
+	case ReportSubscriptionWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReportTargetMetric.
 const (
 	ReportTargetMetricFirstReplyMedian ReportTargetMetric = "first_reply_median"
@@ -24417,6 +24438,31 @@ type ReportSlaTarget struct {
 	Met      int64 `json:"met"`
 }
 
+// ReportSubscription defines model for ReportSubscription.
+type ReportSubscription struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; empty for every inbox the member sees.
+	InboxIds []uuid.UUID `json:"inbox_ids"`
+
+	// LastSentAt When the last scheduled summary went out.
+	LastSentAt *time.Time `json:"last_sent_at,omitempty"`
+
+	// UpdatedAt Absent until the member chose.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// ReportSubscriptionCadence defines model for ReportSubscriptionCadence.
+type ReportSubscriptionCadence string
+
+// ReportSubscriptionUpdate defines model for ReportSubscriptionUpdate.
+type ReportSubscriptionUpdate struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; absent or empty for every inbox the member sees.
+	InboxIds *[]uuid.UUID `json:"inbox_ids,omitempty"`
+}
+
 // ReportTarget defines model for ReportTarget.
 type ReportTarget struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -31400,6 +31446,24 @@ type SetInboxNotificationsParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetReportSubscriptionParams defines parameters for GetReportSubscription.
+type GetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportSubscriptionParams defines parameters for SetReportSubscription.
+type SetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendReportSummaryParams defines parameters for SendReportSummary.
+type SendReportSummaryParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMySignaturesParams defines parameters for ListMySignatures.
 type ListMySignaturesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33725,6 +33789,9 @@ type FinishPasskeyRegistrationJSONRequestBody = PasskeyRegistration
 
 // CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
 type CreatePushSubscriptionJSONRequestBody = PushSubscriptionCreate
+
+// SetReportSubscriptionJSONRequestBody defines body for SetReportSubscription for application/json ContentType.
+type SetReportSubscriptionJSONRequestBody = ReportSubscriptionUpdate
 
 // SetMySignatureJSONRequestBody defines body for SetMySignature for application/json ContentType.
 type SetMySignatureJSONRequestBody = MemberSignatureUpdate
@@ -39508,6 +39575,15 @@ type ServerInterface interface {
 	// TestPushSubscription Send a test notification
 	// (POST /v1/me/push-subscriptions/{pushSubscriptionId}/test)
 	TestPushSubscription(w http.ResponseWriter, r *http.Request, pushSubscriptionId PushSubscriptionId)
+	// GetReportSubscription Get my report summary e-mail
+	// (GET /v1/me/report-subscription)
+	GetReportSubscription(w http.ResponseWriter, r *http.Request, params GetReportSubscriptionParams)
+	// SetReportSubscription Choose my report summary e-mail
+	// (PUT /v1/me/report-subscription)
+	SetReportSubscription(w http.ResponseWriter, r *http.Request, params SetReportSubscriptionParams)
+	// SendReportSummary Send me a report summary now
+	// (POST /v1/me/report-subscription/send)
+	SendReportSummary(w http.ResponseWriter, r *http.Request, params SendReportSummaryParams)
 	// DeleteOtherSessions Sign out everywhere else
 	// (DELETE /v1/me/sessions)
 	DeleteOtherSessions(w http.ResponseWriter, r *http.Request)
@@ -64054,6 +64130,129 @@ func (siw *ServerInterfaceWrapper) TestPushSubscription(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetReportSubscription operation middleware
+func (siw *ServerInterfaceWrapper) GetReportSubscription(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetReportSubscriptionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetReportSubscription(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetReportSubscription operation middleware
+func (siw *ServerInterfaceWrapper) SetReportSubscription(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetReportSubscriptionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetReportSubscription(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendReportSummary operation middleware
+func (siw *ServerInterfaceWrapper) SendReportSummary(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendReportSummaryParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendReportSummary(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteOtherSessions operation middleware
 func (siw *ServerInterfaceWrapper) DeleteOtherSessions(w http.ResponseWriter, r *http.Request) {
 
@@ -73450,6 +73649,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/export", wrapper.ExportReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/report-targets", wrapper.ListReportTargets)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/report-targets", wrapper.SetReportTargets)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/report-subscription", wrapper.GetReportSubscription)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/me/report-subscription", wrapper.SetReportSubscription)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/report-subscription/send", wrapper.SendReportSummary)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/bulk", wrapper.BulkUpdateConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/delete", wrapper.DeleteConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/trash/empty", wrapper.EmptyTrash)
@@ -111535,6 +111737,199 @@ func (response TestPushSubscription404ApplicationProblemPlusJSONResponse) VisitT
 	return err
 }
 
+type GetReportSubscriptionRequestObject struct {
+	Params GetReportSubscriptionParams
+}
+
+type GetReportSubscriptionResponseObject interface {
+	VisitGetReportSubscriptionResponse(w http.ResponseWriter) error
+}
+
+type GetReportSubscription200JSONResponse ReportSubscription
+
+func (response GetReportSubscription200JSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportSubscription401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetReportSubscription401ApplicationProblemPlusJSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportSubscription403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetReportSubscription403ApplicationProblemPlusJSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscriptionRequestObject struct {
+	Params SetReportSubscriptionParams
+	Body   *SetReportSubscriptionJSONRequestBody
+}
+
+type SetReportSubscriptionResponseObject interface {
+	VisitSetReportSubscriptionResponse(w http.ResponseWriter) error
+}
+
+type SetReportSubscription200JSONResponse ReportSubscription
+
+func (response SetReportSubscription200JSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetReportSubscription400ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription401ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription403ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription404ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummaryRequestObject struct {
+	Params SendReportSummaryParams
+}
+
+type SendReportSummaryResponseObject interface {
+	VisitSendReportSummaryResponse(w http.ResponseWriter) error
+}
+
+type SendReportSummary202Response struct {
+}
+
+func (response SendReportSummary202Response) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+	w.WriteHeader(202)
+	return nil
+}
+
+type SendReportSummary401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendReportSummary401ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummary403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendReportSummary403ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummary429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendReportSummary429ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteOtherSessionsRequestObject struct {
 }
 
@@ -124955,6 +125350,15 @@ type StrictServerInterface interface {
 	// TestPushSubscription Send a test notification
 	// (POST /v1/me/push-subscriptions/{pushSubscriptionId}/test)
 	TestPushSubscription(ctx context.Context, request TestPushSubscriptionRequestObject) (TestPushSubscriptionResponseObject, error)
+	// GetReportSubscription Get my report summary e-mail
+	// (GET /v1/me/report-subscription)
+	GetReportSubscription(ctx context.Context, request GetReportSubscriptionRequestObject) (GetReportSubscriptionResponseObject, error)
+	// SetReportSubscription Choose my report summary e-mail
+	// (PUT /v1/me/report-subscription)
+	SetReportSubscription(ctx context.Context, request SetReportSubscriptionRequestObject) (SetReportSubscriptionResponseObject, error)
+	// SendReportSummary Send me a report summary now
+	// (POST /v1/me/report-subscription/send)
+	SendReportSummary(ctx context.Context, request SendReportSummaryRequestObject) (SendReportSummaryResponseObject, error)
 	// DeleteOtherSessions Sign out everywhere else
 	// (DELETE /v1/me/sessions)
 	DeleteOtherSessions(ctx context.Context, request DeleteOtherSessionsRequestObject) (DeleteOtherSessionsResponseObject, error)
@@ -137988,6 +138392,91 @@ func (sh *strictHandler) TestPushSubscription(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(TestPushSubscriptionResponseObject); ok {
 		if err := validResponse.VisitTestPushSubscriptionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetReportSubscription operation middleware
+func (sh *strictHandler) GetReportSubscription(w http.ResponseWriter, r *http.Request, params GetReportSubscriptionParams) {
+	var request GetReportSubscriptionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetReportSubscription(ctx, request.(GetReportSubscriptionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetReportSubscription")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetReportSubscriptionResponseObject); ok {
+		if err := validResponse.VisitGetReportSubscriptionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetReportSubscription operation middleware
+func (sh *strictHandler) SetReportSubscription(w http.ResponseWriter, r *http.Request, params SetReportSubscriptionParams) {
+	var request SetReportSubscriptionRequestObject
+
+	request.Params = params
+
+	var body SetReportSubscriptionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetReportSubscription(ctx, request.(SetReportSubscriptionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetReportSubscription")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetReportSubscriptionResponseObject); ok {
+		if err := validResponse.VisitSetReportSubscriptionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendReportSummary operation middleware
+func (sh *strictHandler) SendReportSummary(w http.ResponseWriter, r *http.Request, params SendReportSummaryParams) {
+	var request SendReportSummaryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendReportSummary(ctx, request.(SendReportSummaryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendReportSummary")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendReportSummaryResponseObject); ok {
+		if err := validResponse.VisitSendReportSummaryResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

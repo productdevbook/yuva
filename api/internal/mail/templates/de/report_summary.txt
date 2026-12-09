@@ -1,0 +1,23 @@
+{{.Workspace}}: Ihre {{if .Monthly}}monatliche{{else}}wöchentliche{{end}} Support-Zusammenfassung
+
+{{.Workspace}}, {{.From}} bis {{.To}}
+
+Geöffnet: {{.Totals.Opened}}
+Geschlossen: {{.Totals.Closed}}
+Antworten: {{.Totals.Replies}}
+Median erste Antwort: {{.Totals.FirstReply}}
+Median Lösung: {{.Totals.Resolution}}
+Erfüllte SLA-Ziele: {{.Totals.SLA}}
+{{if .Targets}}
+Ziele:
+{{range .Targets}}  {{if .Inbox}}{{.Inbox}}, {{end}}{{template "report_summary.metric" .Metric}}: {{.Actual}} (Ziel {{.Target}}){{if .Met}}, erreicht{{else if .Missed}}, verfehlt{{end}}
+{{end}}{{end}}{{if .Inboxes}}
+Nach Posteingang:
+{{range .Inboxes}}  {{.Name}}: {{.Opened}} geöffnet, {{.Closed}} geschlossen, {{.Replies}} Antworten, erste Antwort {{.FirstReply}}, Lösung {{.Resolution}}, SLA erfüllt {{.SLA}}
+{{end}}{{else}}
+Keine Unterhaltungen in diesem Zeitraum.
+{{end}}
+Berichte öffnen: {{.URL}}
+
+Sie erhalten diese Zusammenfassung, weil Sie sie gewählt haben. Ändern oder abbestellen: {{.SettingsURL}}
+{{define "report_summary.metric"}}{{if eq . "first_reply_median"}}Median erste Antwort{{else if eq . "first_reply_p90"}}Erste Antwort, 90. Perzentil{{else if eq . "resolution_median"}}Median Lösung{{else if eq . "resolution_p90"}}Lösung, 90. Perzentil{{else if eq . "sla_met_share"}}Erfüllte SLA-Ziele{{else if eq . "good_rating_share"}}Gute Bewertungen{{end}}{{end}}

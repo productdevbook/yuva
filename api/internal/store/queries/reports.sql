@@ -203,3 +203,42 @@ DELETE FROM report_targets WHERE workspace_id = @workspace_id AND inbox_id IS NO
 -- name: CreateReportTarget :exec
 INSERT INTO report_targets (workspace_id, id, inbox_id, metric, value, created_at, updated_at)
 VALUES (@workspace_id, @id, sqlc.narg(inbox_id), @metric, @value, @created_at, @now);
+
+-- name: GetReportSubscription :one
+SELECT * FROM report_subscriptions WHERE workspace_id = @workspace_id AND member_id = @member_id;
+
+-- name: UpsertReportSubscription :one
+INSERT INTO report_subscriptions (workspace_id, member_id, cadence, inbox_ids, last_period, created_at, updated_at)
+VALUES (@workspace_id, @member_id, @cadence, @inbox_ids, @last_period, @now, @now)
+ON CONFLICT (workspace_id, member_id) DO UPDATE SET cadence = excluded.cadence, inbox_ids = excluded.inbox_ids,
+    last_period = CASE WHEN report_subscriptions.cadence = excluded.cadence THEN report_subscriptions.last_period ELSE excluded.last_period END,
+    updated_at = excluded.updated_at
+RETURNING *;
+
+-- name: DeleteReportSubscription :exec
+DELETE FROM report_subscriptions WHERE workspace_id = @workspace_id AND member_id = @member_id;
+
+-- name: ListReportMailWorkspaceIDs :many
+-- The summary job finds the live workspaces that have subscriptions; everything after it is
+-- scoped by workspace.
+SELECT DISTINCT s.workspace_id FROM report_subscriptions s
+JOIN workspaces w ON w.id = s.workspace_id AND w.deleted_at IS NULL
+ORDER BY s.workspace_id;
+
+-- name: ListReportMailsDue :many
+SELECT s.member_id, s.cadence, s.inbox_ids, s.last_period, s.last_sent_at, m.role, m.person_id, pe.email, pe.locale, pe.time_zone
+FROM report_subscriptions s
+JOIN members m ON m.workspace_id = s.workspace_id AND m.id = s.member_id
+JOIN people pe ON pe.id = m.person_id
+WHERE s.workspace_id = @workspace_id
+ORDER BY s.member_id;
+
+-- name: ClaimReportMail :execrows
+UPDATE report_subscriptions SET last_period = @period::date, last_sent_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND member_id = @member_id AND cadence = @cadence
+  AND (last_period IS NULL OR last_period < @period::date);
+
+-- name: ReleaseReportMail :exec
+-- Puts a claimed period back when its summary could not be sent, so the next run tries again.
+UPDATE report_subscriptions SET last_period = sqlc.narg(previous_period)::date, last_sent_at = sqlc.narg(previous_sent_at)::timestamptz
+WHERE workspace_id = @workspace_id AND member_id = @member_id AND last_period = @period::date;

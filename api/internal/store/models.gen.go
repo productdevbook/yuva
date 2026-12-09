@@ -2326,6 +2326,17 @@ type ReportRollupState struct {
 	UpdatedAt    time.Time
 }
 
+type ReportSubscription struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Cadence     string
+	InboxIds    []uuid.UUID
+	LastPeriod  *time.Time
+	LastSentAt  *time.Time
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
 type ReportTarget struct {
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID

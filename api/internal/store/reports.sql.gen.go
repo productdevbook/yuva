@@ -12,6 +12,34 @@ import (
 	"uuid"
 )
 
+const claimReportMail = `-- name: ClaimReportMail :execrows
+UPDATE report_subscriptions SET last_period = $1::date, last_sent_at = $2::timestamptz
+WHERE workspace_id = $3 AND member_id = $4 AND cadence = $5
+  AND (last_period IS NULL OR last_period < $1::date)
+`
+
+type ClaimReportMailParams struct {
+	Period      time.Time
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Cadence     string
+}
+
+func (q *Queries) ClaimReportMail(ctx context.Context, arg ClaimReportMailParams) (int64, error) {
+	result, err := q.db.Exec(ctx, claimReportMail,
+		arg.Period,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Cadence,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const createReportTarget = `-- name: CreateReportTarget :exec
 INSERT INTO report_targets (workspace_id, id, inbox_id, metric, value, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -55,6 +83,20 @@ func (q *Queries) DeleteReportRollups(ctx context.Context, arg DeleteReportRollu
 	return err
 }
 
+const deleteReportSubscription = `-- name: DeleteReportSubscription :exec
+DELETE FROM report_subscriptions WHERE workspace_id = $1 AND member_id = $2
+`
+
+type DeleteReportSubscriptionParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+}
+
+func (q *Queries) DeleteReportSubscription(ctx context.Context, arg DeleteReportSubscriptionParams) error {
+	_, err := q.db.Exec(ctx, deleteReportSubscription, arg.WorkspaceID, arg.MemberID)
+	return err
+}
+
 const deleteReportTargets = `-- name: DeleteReportTargets :exec
 DELETE FROM report_targets WHERE workspace_id = $1 AND inbox_id IS NOT DISTINCT FROM $2::uuid
 `
@@ -81,6 +123,31 @@ func (q *Queries) GetReportRollupState(ctx context.Context, workspaceID uuid.UUI
 		&i.BuiltUntil,
 		&i.RecomputedOn,
 		&i.RecomputeAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getReportSubscription = `-- name: GetReportSubscription :one
+SELECT workspace_id, member_id, cadence, inbox_ids, last_period, last_sent_at, created_at, updated_at FROM report_subscriptions WHERE workspace_id = $1 AND member_id = $2
+`
+
+type GetReportSubscriptionParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+}
+
+func (q *Queries) GetReportSubscription(ctx context.Context, arg GetReportSubscriptionParams) (ReportSubscription, error) {
+	row := q.db.QueryRow(ctx, getReportSubscription, arg.WorkspaceID, arg.MemberID)
+	var i ReportSubscription
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.MemberID,
+		&i.Cadence,
+		&i.InboxIds,
+		&i.LastPeriod,
+		&i.LastSentAt,
+		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
 	return i, err
@@ -133,6 +200,87 @@ func (q *Queries) ListReportLabels(ctx context.Context, arg ListReportLabelsPara
 	for rows.Next() {
 		var i ListReportLabelsRow
 		if err := rows.Scan(&i.ConversationID, &i.LabelID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listReportMailWorkspaceIDs = `-- name: ListReportMailWorkspaceIDs :many
+SELECT DISTINCT s.workspace_id FROM report_subscriptions s
+JOIN workspaces w ON w.id = s.workspace_id AND w.deleted_at IS NULL
+ORDER BY s.workspace_id
+`
+
+// The summary job finds the live workspaces that have subscriptions; everything after it is
+// scoped by workspace.
+func (q *Queries) ListReportMailWorkspaceIDs(ctx context.Context) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listReportMailWorkspaceIDs)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var workspace_id uuid.UUID
+		if err := rows.Scan(&workspace_id); err != nil {
+			return nil, err
+		}
+		items = append(items, workspace_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listReportMailsDue = `-- name: ListReportMailsDue :many
+SELECT s.member_id, s.cadence, s.inbox_ids, s.last_period, s.last_sent_at, m.role, m.person_id, pe.email, pe.locale, pe.time_zone
+FROM report_subscriptions s
+JOIN members m ON m.workspace_id = s.workspace_id AND m.id = s.member_id
+JOIN people pe ON pe.id = m.person_id
+WHERE s.workspace_id = $1
+ORDER BY s.member_id
+`
+
+type ListReportMailsDueRow struct {
+	MemberID   uuid.UUID
+	Cadence    string
+	InboxIds   []uuid.UUID
+	LastPeriod *time.Time
+	LastSentAt *time.Time
+	Role       string
+	PersonID   uuid.UUID
+	Email      string
+	Locale     string
+	TimeZone   *string
+}
+
+func (q *Queries) ListReportMailsDue(ctx context.Context, workspaceID uuid.UUID) ([]ListReportMailsDueRow, error) {
+	rows, err := q.db.Query(ctx, listReportMailsDue, workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListReportMailsDueRow
+	for rows.Next() {
+		var i ListReportMailsDueRow
+		if err := rows.Scan(
+			&i.MemberID,
+			&i.Cadence,
+			&i.InboxIds,
+			&i.LastPeriod,
+			&i.LastSentAt,
+			&i.Role,
+			&i.PersonID,
+			&i.Email,
+			&i.Locale,
+			&i.TimeZone,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -229,6 +377,31 @@ SELECT pg_advisory_xact_lock(hashtextextended('yuva_report_targets:' || $1::uuid
 
 func (q *Queries) LockReportTargets(ctx context.Context, workspaceID uuid.UUID) error {
 	_, err := q.db.Exec(ctx, lockReportTargets, workspaceID)
+	return err
+}
+
+const releaseReportMail = `-- name: ReleaseReportMail :exec
+UPDATE report_subscriptions SET last_period = $1::date, last_sent_at = $2::timestamptz
+WHERE workspace_id = $3 AND member_id = $4 AND last_period = $5::date
+`
+
+type ReleaseReportMailParams struct {
+	PreviousPeriod *time.Time
+	PreviousSentAt *time.Time
+	WorkspaceID    uuid.UUID
+	MemberID       uuid.UUID
+	Period         time.Time
+}
+
+// Puts a claimed period back when its summary could not be sent, so the next run tries again.
+func (q *Queries) ReleaseReportMail(ctx context.Context, arg ReleaseReportMailParams) error {
+	_, err := q.db.Exec(ctx, releaseReportMail,
+		arg.PreviousPeriod,
+		arg.PreviousSentAt,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Period,
+	)
 	return err
 }
 
@@ -627,4 +800,45 @@ func (q *Queries) SetReportRecompute(ctx context.Context, arg SetReportRecompute
 		arg.WorkspaceID,
 	)
 	return err
+}
+
+const upsertReportSubscription = `-- name: UpsertReportSubscription :one
+INSERT INTO report_subscriptions (workspace_id, member_id, cadence, inbox_ids, last_period, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $6)
+ON CONFLICT (workspace_id, member_id) DO UPDATE SET cadence = excluded.cadence, inbox_ids = excluded.inbox_ids,
+    last_period = CASE WHEN report_subscriptions.cadence = excluded.cadence THEN report_subscriptions.last_period ELSE excluded.last_period END,
+    updated_at = excluded.updated_at
+RETURNING workspace_id, member_id, cadence, inbox_ids, last_period, last_sent_at, created_at, updated_at
+`
+
+type UpsertReportSubscriptionParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Cadence     string
+	InboxIds    []uuid.UUID
+	LastPeriod  *time.Time
+	Now         time.Time
+}
+
+func (q *Queries) UpsertReportSubscription(ctx context.Context, arg UpsertReportSubscriptionParams) (ReportSubscription, error) {
+	row := q.db.QueryRow(ctx, upsertReportSubscription,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Cadence,
+		arg.InboxIds,
+		arg.LastPeriod,
+		arg.Now,
+	)
+	var i ReportSubscription
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.MemberID,
+		&i.Cadence,
+		&i.InboxIds,
+		&i.LastPeriod,
+		&i.LastSentAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
 }

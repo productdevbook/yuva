@@ -1,0 +1,22 @@
+Acme Support: Ihre wöchentliche Support-Zusammenfassung
+
+Acme Support, 2026-10-05 bis 2026-10-11
+
+Geöffnet: 120
+Geschlossen: 112
+Antworten: 340
+Median erste Antwort: 42 min
+Median Lösung: 5 h 10 min
+Erfüllte SLA-Ziele: 93%
+
+Ziele:
+  Median erste Antwort: 42 min (Ziel 1 h), erreicht
+  Sales, Erfüllte SLA-Ziele: 80% (Ziel 95%), verfehlt
+
+Nach Posteingang:
+  Support: 100 geöffnet, 95 geschlossen, 300 Antworten, erste Antwort 40 min, Lösung 4 h, SLA erfüllt 95%
+  Sales: 20 geöffnet, 17 geschlossen, 40 Antworten, erste Antwort 1 h 5 min, Lösung 1 d 2 h, SLA erfüllt –
+
+Berichte öffnen: https://yuva.example.com/reports
+
+Sie erhalten diese Zusammenfassung, weil Sie sie gewählt haben. Ändern oder abbestellen: https://yuva.example.com/settings/notifications

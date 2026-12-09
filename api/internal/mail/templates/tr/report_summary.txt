@@ -1,0 +1,23 @@
+{{.Workspace}}: {{if .Monthly}}aylık{{else}}haftalık{{end}} destek özetiniz
+
+{{.Workspace}}, {{.From}} – {{.To}}
+
+Açılan: {{.Totals.Opened}}
+Kapatılan: {{.Totals.Closed}}
+Yanıt: {{.Totals.Replies}}
+Medyan ilk yanıt: {{.Totals.FirstReply}}
+Medyan çözüm: {{.Totals.Resolution}}
+Karşılanan SLA hedefleri: {{.Totals.SLA}}
+{{if .Targets}}
+Hedefler:
+{{range .Targets}}  {{if .Inbox}}{{.Inbox}}, {{end}}{{template "report_summary.metric" .Metric}}: {{.Actual}} (hedef {{.Target}}){{if .Met}}, karşılandı{{else if .Missed}}, kaçırıldı{{end}}
+{{end}}{{end}}{{if .Inboxes}}
+Gelen kutusuna göre:
+{{range .Inboxes}}  {{.Name}}: {{.Opened}} açılan, {{.Closed}} kapatılan, {{.Replies}} yanıt, ilk yanıt {{.FirstReply}}, çözüm {{.Resolution}}, SLA karşılanan {{.SLA}}
+{{end}}{{else}}
+Bu dönemde konuşma yok.
+{{end}}
+Raporları aç: {{.URL}}
+
+Bu özeti siz seçtiğiniz için alıyorsunuz. Değiştirin ya da durdurun: {{.SettingsURL}}
+{{define "report_summary.metric"}}{{if eq . "first_reply_median"}}Medyan ilk yanıt{{else if eq . "first_reply_p90"}}İlk yanıt, 90. yüzdelik{{else if eq . "resolution_median"}}Medyan çözüm{{else if eq . "resolution_p90"}}Çözüm, 90. yüzdelik{{else if eq . "sla_met_share"}}Karşılanan SLA hedefleri{{else if eq . "good_rating_share"}}İyi puanlar{{end}}{{end}}

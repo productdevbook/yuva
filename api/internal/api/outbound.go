@@ -384,6 +384,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &availabilityWakeWorker{s: s})
 	river.AddWorker(workers, &reportRollupWorker{s: s})
 	river.AddWorker(workers, &reportRollupScanWorker{s: s})
+	river.AddWorker(workers, &reportMailWorker{s: s})
 	river.AddWorker(workers, &ssoDomainCheckWorker{s: s})
 	river.AddWorker(workers, &ssoDomainSweepWorker{s: s})
 	s.addStatusDomainWorkers(workers)

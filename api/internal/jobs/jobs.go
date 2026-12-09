@@ -60,6 +60,7 @@ const (
 	AutomationIdleInterval      = 5 * time.Minute
 	AssignSweepInterval         = time.Minute
 	ReportRollupScanInterval    = 5 * time.Minute
+	ReportMailInterval          = time.Hour
 	SSODomainSweepInterval      = time.Hour
 )
 
@@ -211,6 +212,9 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(ReportRollupScanInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return ReportRollupScanArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "report_rollup_scan", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(ReportMailInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return ReportMailArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "report_mail", RunOnStart: true}),
 		river.NewPeriodicJob(river.PeriodicInterval(SSODomainSweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SSODomainSweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "sso_domain_sweep", RunOnStart: true}),
@@ -478,6 +482,12 @@ func (ReportRollupScanArgs) InsertOpts() river.InsertOpts {
 		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
 	}}}
 }
+
+// ReportMailArgs is worked by the api package: it mails the weekly and monthly report summaries
+// whose period ended.
+type ReportMailArgs struct{}
+
+func (ReportMailArgs) Kind() string { return "report_mail" }
 
 // StatusChecksCleanupArgs is worked by the api package: it deletes monitor checks after 30 days.
 type StatusChecksCleanupArgs struct{}

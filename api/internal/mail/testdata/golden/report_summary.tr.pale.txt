@@ -1,0 +1,22 @@
+Acme Support: haftalık destek özetiniz
+
+Acme Support, 2026-10-05 – 2026-10-11
+
+Açılan: 120
+Kapatılan: 112
+Yanıt: 340
+Medyan ilk yanıt: 42 min
+Medyan çözüm: 5 h 10 min
+Karşılanan SLA hedefleri: 93%
+
+Hedefler:
+  Medyan ilk yanıt: 42 min (hedef 1 h), karşılandı
+  Sales, Karşılanan SLA hedefleri: 80% (hedef 95%), kaçırıldı
+
+Gelen kutusuna göre:
+  Support: 100 açılan, 95 kapatılan, 300 yanıt, ilk yanıt 40 min, çözüm 4 h, SLA karşılanan 95%
+  Sales: 20 açılan, 17 kapatılan, 40 yanıt, ilk yanıt 1 h 5 min, çözüm 1 d 2 h, SLA karşılanan –
+
+Raporları aç: https://yuva.example.com/reports
+
+Bu özeti siz seçtiğiniz için alıyorsunuz. Değiştirin ya da durdurun: https://yuva.example.com/settings/notifications

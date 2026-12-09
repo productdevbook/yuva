@@ -6861,6 +6861,27 @@ func (e ReportMetric) Valid() bool {
 	}
 }
 
+// Defines values for ReportSubscriptionCadence.
+const (
+	ReportSubscriptionMonthly ReportSubscriptionCadence = "monthly"
+	ReportSubscriptionNone    ReportSubscriptionCadence = "none"
+	ReportSubscriptionWeekly  ReportSubscriptionCadence = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ReportSubscriptionCadence enum.
+func (e ReportSubscriptionCadence) Valid() bool {
+	switch e {
+	case ReportSubscriptionMonthly:
+		return true
+	case ReportSubscriptionNone:
+		return true
+	case ReportSubscriptionWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReportTargetMetric.
 const (
 	ReportTargetMetricFirstReplyMedian ReportTargetMetric = "first_reply_median"
@@ -24463,6 +24484,31 @@ type ReportSlaTarget struct {
 	Met      int64 `json:"met"`
 }
 
+// ReportSubscription defines model for ReportSubscription.
+type ReportSubscription struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; empty for every inbox the member sees.
+	InboxIds []uuid.UUID `json:"inbox_ids"`
+
+	// LastSentAt When the last scheduled summary went out.
+	LastSentAt *time.Time `json:"last_sent_at,omitempty"`
+
+	// UpdatedAt Absent until the member chose.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// ReportSubscriptionCadence defines model for ReportSubscriptionCadence.
+type ReportSubscriptionCadence string
+
+// ReportSubscriptionUpdate defines model for ReportSubscriptionUpdate.
+type ReportSubscriptionUpdate struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; absent or empty for every inbox the member sees.
+	InboxIds *[]uuid.UUID `json:"inbox_ids,omitempty"`
+}
+
 // ReportTarget defines model for ReportTarget.
 type ReportTarget struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -31500,6 +31546,24 @@ type SetInboxNotificationsParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetReportSubscriptionParams defines parameters for GetReportSubscription.
+type GetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportSubscriptionParams defines parameters for SetReportSubscription.
+type SetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendReportSummaryParams defines parameters for SendReportSummary.
+type SendReportSummaryParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMySignaturesParams defines parameters for ListMySignatures.
 type ListMySignaturesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33840,6 +33904,9 @@ type FinishPasskeyRegistrationJSONRequestBody = PasskeyRegistration
 
 // CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
 type CreatePushSubscriptionJSONRequestBody = PushSubscriptionCreate
+
+// SetReportSubscriptionJSONRequestBody defines body for SetReportSubscription for application/json ContentType.
+type SetReportSubscriptionJSONRequestBody = ReportSubscriptionUpdate
 
 // SetMySignatureJSONRequestBody defines body for SetMySignature for application/json ContentType.
 type SetMySignatureJSONRequestBody = MemberSignatureUpdate
@@ -48042,6 +48109,60 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/me/push-subscriptions/{pushSubscriptionId}/test (the `TestPushSubscription` operationId).
 	TestPushSubscription(ctx context.Context, pushSubscriptionId PushSubscriptionId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReportSubscription Get my report summary e-mail
+	//
+	// The calling member's summary of the support reports by e-mail: `none` until they choose.
+	// Member session only; nobody sees another member's subscription.
+	//
+	// Corresponds with GET /v1/me/report-subscription (the `GetReportSubscription` operationId).
+	GetReportSubscription(ctx context.Context, params *GetReportSubscriptionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetReportSubscriptionWithBody Choose my report summary e-mail
+	//
+	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+	// monthly ones on the 1st from 08:00 about the month before, both in the member's
+	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// first one is about the first period that ends after the change. A summary holds counts,
+	// median times, the SLA met share and the targets against what was reached, in total and
+	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+	// never a conversation's subject, a contact's name or address, or any message text. Plain
+	// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+	//
+	// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+	SetReportSubscriptionWithBody(ctx context.Context, params *SetReportSubscriptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetReportSubscription Choose my report summary e-mail
+	//
+	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+	// monthly ones on the 1st from 08:00 about the month before, both in the member's
+	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// first one is about the first period that ends after the change. A summary holds counts,
+	// median times, the SLA met share and the targets against what was reached, in total and
+	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+	// never a conversation's subject, a contact's name or address, or any message text. Plain
+	// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+	//
+	// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+	SetReportSubscription(ctx context.Context, params *SetReportSubscriptionParams, body SetReportSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendReportSummary Send me a report summary now
+	//
+	// Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+	// last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+	// is none), so they see what it looks like. Five an hour per member (`429`). Member session
+	// only.
+	//
+	// Corresponds with POST /v1/me/report-subscription/send (the `SendReportSummary` operationId).
+	SendReportSummary(ctx context.Context, params *SendReportSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOtherSessions Sign out everywhere else
 	//
@@ -66770,6 +66891,100 @@ func (c *Client) DeletePushSubscription(ctx context.Context, pushSubscriptionId 
 // Corresponds with POST /v1/me/push-subscriptions/{pushSubscriptionId}/test (the `TestPushSubscription` operationId).
 func (c *Client) TestPushSubscription(ctx context.Context, pushSubscriptionId PushSubscriptionId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestPushSubscriptionRequest(c.Server, pushSubscriptionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetReportSubscription Get my report summary e-mail
+//
+// The calling member's summary of the support reports by e-mail: `none` until they choose.
+// Member session only; nobody sees another member's subscription.
+//
+// Corresponds with GET /v1/me/report-subscription (the `GetReportSubscription` operationId).
+func (c *Client) GetReportSubscription(ctx context.Context, params *GetReportSubscriptionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReportSubscriptionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetReportSubscriptionWithBody Choose my report summary e-mail
+//
+// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+// monthly ones on the 1st from 08:00 about the month before, both in the member's
+// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// first one is about the first period that ends after the change. A summary holds counts,
+// median times, the SLA met share and the targets against what was reached, in total and
+// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+// never a conversation's subject, a contact's name or address, or any message text. Plain
+// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+//
+// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+func (c *Client) SetReportSubscriptionWithBody(ctx context.Context, params *SetReportSubscriptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetReportSubscriptionRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetReportSubscription Choose my report summary e-mail
+//
+// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+// monthly ones on the 1st from 08:00 about the month before, both in the member's
+// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// first one is about the first period that ends after the change. A summary holds counts,
+// median times, the SLA met share and the targets against what was reached, in total and
+// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+// never a conversation's subject, a contact's name or address, or any message text. Plain
+// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+//
+// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+func (c *Client) SetReportSubscription(ctx context.Context, params *SetReportSubscriptionParams, body SetReportSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetReportSubscriptionRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendReportSummary Send me a report summary now
+//
+// Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+// last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+// is none), so they see what it looks like. Five an hour per member (`429`). Member session
+// only.
+//
+// Corresponds with POST /v1/me/report-subscription/send (the `SendReportSummary` operationId).
+func (c *Client) SendReportSummary(ctx context.Context, params *SendReportSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendReportSummaryRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -99398,6 +99613,145 @@ func NewTestPushSubscriptionRequest(server string, pushSubscriptionId PushSubscr
 	return req, nil
 }
 
+// NewGetReportSubscriptionRequest constructs an http.Request for the GetReportSubscription method
+func NewGetReportSubscriptionRequest(server string, params *GetReportSubscriptionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/report-subscription")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetReportSubscriptionRequest calls the generic SetReportSubscription builder with application/json body
+func NewSetReportSubscriptionRequest(server string, params *SetReportSubscriptionParams, body SetReportSubscriptionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetReportSubscriptionRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSetReportSubscriptionRequestWithBody constructs an http.Request for the SetReportSubscription method, with any body, and a specified content type
+func NewSetReportSubscriptionRequestWithBody(server string, params *SetReportSubscriptionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/report-subscription")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSendReportSummaryRequest constructs an http.Request for the SendReportSummary method
+func NewSendReportSummaryRequest(server string, params *SendReportSummaryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/report-subscription/send")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewDeleteOtherSessionsRequest constructs an http.Request for the DeleteOtherSessions method
 func NewDeleteOtherSessionsRequest(server string) (*http.Request, error) {
 	var err error
@@ -119241,6 +119595,64 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/me/push-subscriptions/{pushSubscriptionId}/test (the `TestPushSubscription` operationId).
 	TestPushSubscriptionWithResponse(ctx context.Context, pushSubscriptionId PushSubscriptionId, reqEditors ...RequestEditorFn) (*TestPushSubscriptionResponse, error)
+
+	// GetReportSubscriptionWithResponse Get my report summary e-mail
+	//
+	// The calling member's summary of the support reports by e-mail: `none` until they choose.
+	// Member session only; nobody sees another member's subscription.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/report-subscription (the `GetReportSubscription` operationId).
+	GetReportSubscriptionWithResponse(ctx context.Context, params *GetReportSubscriptionParams, reqEditors ...RequestEditorFn) (*GetReportSubscriptionResponse, error)
+
+	// SetReportSubscriptionWithBodyWithResponse Choose my report summary e-mail
+	//
+	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+	// monthly ones on the 1st from 08:00 about the month before, both in the member's
+	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// first one is about the first period that ends after the change. A summary holds counts,
+	// median times, the SLA met share and the targets against what was reached, in total and
+	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+	// never a conversation's subject, a contact's name or address, or any message text. Plain
+	// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+	//
+	// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+	SetReportSubscriptionWithBodyWithResponse(ctx context.Context, params *SetReportSubscriptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetReportSubscriptionResponse, error)
+
+	// SetReportSubscriptionWithResponse Choose my report summary e-mail
+	//
+	// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+	// monthly ones on the 1st from 08:00 about the month before, both in the member's
+	// `time_zone` (UTC without one), in the member's language, to the member's address. The
+	// first one is about the first period that ends after the change. A summary holds counts,
+	// median times, the SLA met share and the targets against what was reached, in total and
+	// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+	// never a conversation's subject, a contact's name or address, or any message text. Plain
+	// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+	//
+	// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+	SetReportSubscriptionWithResponse(ctx context.Context, params *SetReportSubscriptionParams, body SetReportSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetReportSubscriptionResponse, error)
+
+	// SendReportSummaryWithResponse Send me a report summary now
+	//
+	// Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+	// last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+	// is none), so they see what it looks like. Five an hour per member (`429`). Member session
+	// only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/report-subscription/send (the `SendReportSummary` operationId).
+	SendReportSummaryWithResponse(ctx context.Context, params *SendReportSummaryParams, reqEditors ...RequestEditorFn) (*SendReportSummaryResponse, error)
 
 	// DeleteOtherSessionsWithResponse Sign out everywhere else
 	//
@@ -151610,6 +152022,185 @@ func (r TestPushSubscriptionResponse) ContentType() string {
 	return ""
 }
 
+type GetReportSubscriptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportSubscription
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReportSubscriptionResponse) GetJSON200() *ReportSubscription {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetReportSubscriptionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetReportSubscriptionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReportSubscriptionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReportSubscriptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReportSubscriptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReportSubscriptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetReportSubscriptionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportSubscription
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetReportSubscriptionResponse) GetJSON200() *ReportSubscription {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetReportSubscriptionResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetReportSubscriptionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetReportSubscriptionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetReportSubscriptionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r SetReportSubscriptionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetReportSubscriptionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetReportSubscriptionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetReportSubscriptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendReportSummaryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SendReportSummaryResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SendReportSummaryResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SendReportSummaryResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SendReportSummaryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendReportSummaryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendReportSummaryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendReportSummaryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteOtherSessionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -175689,6 +176280,88 @@ func (c *ClientWithResponses) TestPushSubscriptionWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseTestPushSubscriptionResponse(rsp)
+}
+
+// GetReportSubscriptionWithResponse Get my report summary e-mail
+//
+// The calling member's summary of the support reports by e-mail: `none` until they choose.
+// Member session only; nobody sees another member's subscription.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/report-subscription (the `GetReportSubscription` operationId).
+func (c *ClientWithResponses) GetReportSubscriptionWithResponse(ctx context.Context, params *GetReportSubscriptionParams, reqEditors ...RequestEditorFn) (*GetReportSubscriptionResponse, error) {
+	rsp, err := c.GetReportSubscription(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReportSubscriptionResponse(rsp)
+}
+
+// SetReportSubscriptionWithBodyWithResponse Choose my report summary e-mail
+//
+// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+// monthly ones on the 1st from 08:00 about the month before, both in the member's
+// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// first one is about the first period that ends after the change. A summary holds counts,
+// median times, the SLA met share and the targets against what was reached, in total and
+// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+// never a conversation's subject, a contact's name or address, or any message text. Plain
+// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+//
+// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+func (c *ClientWithResponses) SetReportSubscriptionWithBodyWithResponse(ctx context.Context, params *SetReportSubscriptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetReportSubscriptionResponse, error) {
+	rsp, err := c.SetReportSubscriptionWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetReportSubscriptionResponse(rsp)
+}
+
+// SetReportSubscriptionWithResponse Choose my report summary e-mail
+//
+// Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+// monthly ones on the 1st from 08:00 about the month before, both in the member's
+// `time_zone` (UTC without one), in the member's language, to the member's address. The
+// first one is about the first period that ends after the change. A summary holds counts,
+// median times, the SLA met share and the targets against what was reached, in total and
+// per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+// never a conversation's subject, a contact's name or address, or any message text. Plain
+// numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+//
+// Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/me/report-subscription (the `SetReportSubscription` operationId).
+func (c *ClientWithResponses) SetReportSubscriptionWithResponse(ctx context.Context, params *SetReportSubscriptionParams, body SetReportSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetReportSubscriptionResponse, error) {
+	rsp, err := c.SetReportSubscription(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetReportSubscriptionResponse(rsp)
+}
+
+// SendReportSummaryWithResponse Send me a report summary now
+//
+// Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+// last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+// is none), so they see what it looks like. Five an hour per member (`429`). Member session
+// only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/report-subscription/send (the `SendReportSummary` operationId).
+func (c *ClientWithResponses) SendReportSummaryWithResponse(ctx context.Context, params *SendReportSummaryParams, reqEditors ...RequestEditorFn) (*SendReportSummaryResponse, error) {
+	rsp, err := c.SendReportSummary(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendReportSummaryResponse(rsp)
 }
 
 // DeleteOtherSessionsWithResponse Sign out everywhere else
@@ -203240,6 +203913,143 @@ func ParseTestPushSubscriptionResponse(rsp *http.Response) (*TestPushSubscriptio
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReportSubscriptionResponse parses an HTTP response from a GetReportSubscriptionWithResponse call
+func ParseGetReportSubscriptionResponse(rsp *http.Response) (*GetReportSubscriptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReportSubscriptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportSubscription
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetReportSubscriptionResponse parses an HTTP response from a SetReportSubscriptionWithResponse call
+func ParseSetReportSubscriptionResponse(rsp *http.Response) (*SetReportSubscriptionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetReportSubscriptionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportSubscription
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendReportSummaryResponse parses an HTTP response from a SendReportSummaryWithResponse call
+func ParseSendReportSummaryResponse(rsp *http.Response) (*SendReportSummaryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendReportSummaryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 202:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 
