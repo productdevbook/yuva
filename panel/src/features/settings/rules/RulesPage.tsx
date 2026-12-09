@@ -29,6 +29,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useCannedReplies, useInboxes } from "@/lib/workspace"
+import { FailingCard, failing, RunFigures } from "@/features/settings/rules/RunFigures"
 
 const LIST = "/settings/automation"
 
@@ -87,6 +88,7 @@ export function RulesPage() {
           const ids = rows.map((x) => x.id)
           const held = rows.find((r) => authority.problem(r, replies))
           const problem = held && authority.problem(held, replies)
+          const failed = failing(rows)[0]
           return (
             <CardStack>
               {held && problem && (
@@ -114,6 +116,16 @@ export function RulesPage() {
                       to={problem.reply ? "/settings/canned-replies" : `${LIST}/${held.id}`}
                     >
                       <Trans>Review the reply</Trans>
+                    </LinkButton>
+                  }
+                />
+              )}
+              {failed && (
+                <FailingCard
+                  rule={failed}
+                  action={
+                    <LinkButton variant="outline" size="sm" className="max-sm:h-10" to={`${LIST}/${failed.id}#runs`}>
+                      <Trans>See the log</Trans>
                     </LinkButton>
                   }
                 />
@@ -170,6 +182,7 @@ export function RulesPage() {
                                     </span>
                                     <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
                                   </span>
+                                  <RunFigures rule={r} />
                                   {stuck && (
                                     <Badge variant="outline" className="border-warn/40 text-warn">
                                       <TriangleAlertIcon />

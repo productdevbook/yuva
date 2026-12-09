@@ -11,6 +11,7 @@ import { useAutomationText } from "@/features/settings/rules/text"
 import { api, ApiError, unwrap, type AutomationRule, type Inbox, type MailFilterSuggestion } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+import { TryPast } from "@/features/settings/rules/TryPast"
 
 function Line({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -88,6 +89,7 @@ export function FilterEditor({
       submit={rule ? undefined : <Trans>Create filter</Trans>}
       onCancel={onClose}
       onSave={() => save.mutate(undefined, { onSuccess: onClose })}
+      preview={<TryPast inboxId={inbox.id} trigger="mail_received" conditions={body.conditions ?? []} />}
       remove={
         rule && (
           <ConfirmButton

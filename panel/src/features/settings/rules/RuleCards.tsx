@@ -7,6 +7,7 @@ import { TextField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
 import { fromRule, idleValid, isComplete, sanitize, toBody, type Draft } from "@/features/settings/rules/draft"
 import { isPersonal } from "@/features/settings/rules/mail"
+import { canTry, TryPast } from "@/features/settings/rules/TryPast"
 import { ActionFields, ConditionFields, WhenFields } from "@/features/settings/rules/RuleParts"
 import { api, ApiError, unwrap, type AutomationRule, type AutomationRuleUpdate } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -134,6 +135,11 @@ export function ConditionsCard({ rule }: { rule: AutomationRule }) {
       error={apiError(patch.error)}
       onCancel={d.reset}
       onSave={() => patch.mutate({ conditions: body.conditions })}
+      preview={
+        canTry(d.draft.trigger, d.draft.inboxId) && (
+          <TryPast inboxId={d.draft.inboxId} trigger={d.draft.trigger} conditions={body.conditions ?? []} />
+        )
+      }
     >
       <ConditionFields {...d} />
     </SaveCard>

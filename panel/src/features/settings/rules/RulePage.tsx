@@ -22,6 +22,8 @@ import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+import { LastRun } from "@/features/settings/rules/RunFigures"
+import { canTry, TryPast } from "@/features/settings/rules/TryPast"
 import {
   apiError,
   useDraft,
@@ -72,6 +74,7 @@ function Summary({ rule }: { rule: AutomationRule }) {
               </div>
             ))}
         </dl>
+        <LastRun rule={rule} />
       </CardBody>
     </Card>
   )
@@ -163,6 +166,11 @@ function NewRule() {
           saving={save.isPending}
           error={apiError(save.error)}
           submit={<Trans>Create rule</Trans>}
+          preview={
+            canTry(d.draft.trigger, d.draft.inboxId) && (
+              <TryPast inboxId={d.draft.inboxId} trigger={d.draft.trigger} conditions={body.conditions ?? []} />
+            )
+          }
           onCancel={() => void navigate(LIST)}
           onSave={() =>
             save.mutate(undefined, { onSuccess: (r) => void navigate(`${LIST}/${r.id}`, { replace: true }) })

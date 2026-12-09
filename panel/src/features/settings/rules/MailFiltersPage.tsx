@@ -27,6 +27,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
+import { FailingCard, failing, RunFigures } from "@/features/settings/rules/RunFigures"
 
 const byPosition = (a: AutomationRule, b: AutomationRule) => a.position - b.position
 
@@ -92,6 +93,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
   const ids = rows.map((x) => x.id)
   const summary = (r: AutomationRule) => r.actions.map((a) => text.action[a.type]).join(", ")
   const logName = logging?.name ?? ""
+  const failed = failing(rows)[0]
   return (
     <Page
       title={<Trans>Filters</Trans>}
@@ -121,6 +123,22 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
           </div>
         )}
         <ErrorAlert error={messageId && suggestion.error} />
+        {failed && (
+          <FailingCard
+            mail
+            rule={failed}
+            action={
+              <>
+                <Button variant="outline" size="sm" className="max-sm:h-10" onClick={() => setLogging(failed)}>
+                  <Trans>See the log</Trans>
+                </Button>
+                <Button variant="outline" size="sm" className="max-sm:h-10" onClick={() => setEditing(failed.id)}>
+                  <Trans>Fix the filter</Trans>
+                </Button>
+              </>
+            }
+          />
+        )}
         <Card bare>
           <CardBody>
             <CardHeading
@@ -169,6 +187,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
                               </span>
                               <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
                             </button>
+                            <RunFigures rule={r} />
                             <Switch
                               aria-label={t`On: ${name}`}
                               checked={r.enabled}
