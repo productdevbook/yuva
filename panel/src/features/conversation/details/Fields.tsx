@@ -12,13 +12,16 @@ import { FieldInput } from "@/features/fields/FieldInput"
 import { byPosition, isSet, type FieldValue } from "@/features/fields/value"
 import { ApiError } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
+import { offeredIn } from "@/lib/offered"
 import { useCustomFields } from "@/lib/workspace"
 
 export function Fields() {
   const errorText = useErrorText()
   const { c } = useCurrent()
   const uid = useId()
-  const fields = (useCustomFields("conversation").data ?? []).toSorted(byPosition)
+  const fields = (useCustomFields("conversation").data ?? [])
+    .filter((f) => offeredIn(f, c.inbox_id))
+    .toSorted(byPosition)
   const update = useUpdateConversation(c.id)
   const [filling, setFilling] = useState<string[]>([])
   const [failure, setFailure] = useState<{ key: string; error: unknown } | null>(null)

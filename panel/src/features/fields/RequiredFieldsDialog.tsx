@@ -10,6 +10,7 @@ import { FieldInput } from "@/features/fields/FieldInput"
 import { byPosition, isSet, type FieldValue } from "@/features/fields/value"
 import { ApiError } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
+import { offeredIn } from "@/lib/offered"
 import { useCustomFields } from "@/lib/workspace"
 
 export type RequiredRequest = { conversationId: string; field?: string; resolve: (done: boolean) => void }
@@ -32,7 +33,11 @@ export function RequiredFieldsDialog({
     conversation && definitions
       ? definitions
           .toSorted(byPosition)
-          .filter((f) => (f.required_on_close && !isSet(conversation.fields?.[f.key])) || f.key === request.field)
+          .filter(
+            (f) =>
+              (f.required_on_close && offeredIn(f, conversation.inbox_id) && !isSet(conversation.fields?.[f.key])) ||
+              f.key === request.field
+          )
       : undefined
   const nothing = missing?.length === 0
   useEffect(() => {
@@ -47,7 +52,7 @@ export function RequiredFieldsDialog({
   return (
     <PanelDialog
       title={<Trans>Fill in before closing</Trans>}
-      description={<Trans>Your workspace asks for these fields on every conversation it closes.</Trans>}
+      description={<Trans>This inbox asks for these fields before a conversation is closed.</Trans>}
       onClose={() => onDone(false)}
     >
       <form
