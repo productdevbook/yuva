@@ -106,6 +106,7 @@ function loadedWith(pages: string[], graph: ModuleGraph) {
   for (let next = open.pop(); next; next = open.pop()) {
     if (found.has(next)) continue
     found.add(next)
+    if (next.includes("/node_modules/lucide-react/")) continue
     open.push(...(graph.getModuleInfo(next)?.importedIds ?? []))
   }
   return found
