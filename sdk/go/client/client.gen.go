@@ -16622,12 +16622,17 @@ type Direction string
 // Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 // opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 // moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-// `following` on `/client/v1` only (false without a token).
+// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+// without a token).
 type Discussion struct {
 	// AnswerPostId The accepted answer; absent while there is none.
 	AnswerPostId *uuid.UUID `json:"answer_post_id,omitempty"`
 	AnsweredAt   *time.Time `json:"answered_at,omitempty"`
+
+	// AssigneeId The member who watches the thread: a published reader post in it adds a
+	// `discussion_post` item to their feed. Absent while nobody is assigned.
+	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
 	// Author Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
 	// the reader deleted their account; `name` is then absent. `member_id` and `contact_id` are
@@ -16666,9 +16671,17 @@ type Discussion struct {
 	Kind           DiscussionKind `json:"kind"`
 	LastActivityAt time.Time      `json:"last_activity_at"`
 
+	// LinkedContacts `idea` only, in `/v1` lists, for callers with `contacts:read`: up to three contacts of
+	// the linked feedback, most recently linked first, only contacts the caller sees.
+	// `linked_count` is the total.
+	LinkedContacts *[]DiscussionLinkedContact `json:"linked_contacts,omitempty"`
+
 	// LinkedCount `idea` only, on `/v1`: feedback conversations linked to it.
 	LinkedCount *int32 `json:"linked_count,omitempty"`
 	Locked      bool   `json:"locked"`
+
+	// MergedIntoId `idea` only: the idea this one was merged into; the merged idea is hidden and locked.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Mine The caller started it.
 	Mine          *bool     `json:"mine,omitempty"`
@@ -16703,6 +16716,15 @@ type Discussion struct {
 // DiscussionAnswer defines model for DiscussionAnswer.
 type DiscussionAnswer struct {
 	PostId uuid.UUID `json:"post_id"`
+}
+
+// DiscussionArticleCreate defines model for DiscussionArticleCreate.
+type DiscussionArticleCreate struct {
+	// CenterId A help center of the thread's inbox.
+	CenterId uuid.UUID `json:"center_id"`
+
+	// CollectionId A collection of that center.
+	CollectionId *uuid.UUID `json:"collection_id,omitempty"`
 }
 
 // DiscussionAuthor Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
@@ -16769,8 +16791,9 @@ type DiscussionDetail struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Posts The replies, the accepted answer first, then oldest first; not the opening post.
@@ -16800,8 +16823,9 @@ type DiscussionEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post The post the event is about; absent for changes to the thread alone.
@@ -16829,6 +16853,20 @@ type DiscussionFromConversation struct {
 // DiscussionKind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
 // to no page and has a `stage`.
 type DiscussionKind string
+
+// DiscussionLinkedContact defines model for DiscussionLinkedContact.
+type DiscussionLinkedContact struct {
+	Id uuid.UUID `json:"id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name string `json:"name"`
+}
+
+// DiscussionMerge defines model for DiscussionMerge.
+type DiscussionMerge struct {
+	// TargetId The idea that stays, on the same board.
+	TargetId uuid.UUID `json:"target_id"`
+}
 
 // DiscussionMode Discussions on the channel's documentation pages. `off`: none. `moderated` (default): a
 // reader's posts wait for a member until one of theirs in the workspace was approved;
@@ -16890,8 +16928,9 @@ type DiscussionPostItem struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post One post of a thread: the opening post (`opening`), a reply to the thread, or a reply to a
@@ -16941,8 +16980,9 @@ type DiscussionStageEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// From Where an idea stands. `ideas`: suggested or under consideration. `planned`, `in_progress`
@@ -16970,8 +17010,29 @@ type DiscussionTeamSort string
 
 // DiscussionUpdate defines model for DiscussionUpdate.
 type DiscussionUpdate struct {
-	Locked *bool   `json:"locked,omitempty"`
-	Title  *string `json:"title,omitempty"`
+	// AssigneeId A member with access to the thread's inbox (`400 validation_failed` otherwise); `null` unassigns.
+	AssigneeId nullable.Nullable[uuid.UUID] `json:"assignee_id,omitempty"`
+	Locked     *bool                        `json:"locked,omitempty"`
+	Title      *string                      `json:"title,omitempty"`
+}
+
+// DiscussionVoter defines model for DiscussionVoter.
+type DiscussionVoter struct {
+	ContactId uuid.UUID `json:"contact_id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name    string    `json:"name"`
+	VotedAt time.Time `json:"voted_at"`
+}
+
+// DiscussionVoterPage defines model for DiscussionVoterPage.
+type DiscussionVoterPage struct {
+	Items      []DiscussionVoter `json:"items"`
+	NextCursor *string           `json:"next_cursor,omitempty"`
+
+	// Others Votes not listed: readers whose contact the caller does not see and members. Counted,
+	// never named. The same on every page.
+	Others int32 `json:"others"`
 }
 
 // DkimKeyCreate defines model for DkimKeyCreate.
@@ -24790,8 +24851,9 @@ type RoadmapStageMoveResult struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 }
 
@@ -30287,8 +30349,11 @@ type ListDiscussionsParams struct {
 	Locked   *bool            `form:"locked,omitempty" json:"locked,omitempty"`
 
 	// Pending `true`: only threads with posts waiting for a member.
-	Pending *bool               `form:"pending,omitempty" json:"pending,omitempty"`
-	Sort    *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
+	Pending *bool `form:"pending,omitempty" json:"pending,omitempty"`
+
+	// Assignee `me` or a member id: only threads assigned to that member. API keys have no `me`.
+	Assignee *string             `form:"assignee,omitempty" json:"assignee,omitempty"`
+	Sort     *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -30338,6 +30403,15 @@ type ClearDiscussionAnswerParams struct {
 
 // AcceptDiscussionAnswerParams defines parameters for AcceptDiscussionAnswer.
 type AcceptDiscussionAnswerParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateDiscussionArticleParams defines parameters for CreateDiscussionArticle.
+type CreateDiscussionArticleParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -30396,6 +30470,15 @@ type GetIdeaLinkedReplyParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeDiscussionParams defines parameters for MergeDiscussion.
+type MergeDiscussionParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CreateDiscussionPostParams defines parameters for CreateDiscussionPost.
 type CreateDiscussionPostParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -30416,6 +30499,18 @@ type MoveIdeaStageParams struct {
 
 // ListIdeaStageChangesParams defines parameters for ListIdeaStageChanges.
 type ListIdeaStageChangesParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListDiscussionVotersParams defines parameters for ListDiscussionVoters.
+type ListDiscussionVotersParams struct {
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -33722,11 +33817,17 @@ type UpdateDiscussionJSONRequestBody = DiscussionUpdate
 // AcceptDiscussionAnswerJSONRequestBody defines body for AcceptDiscussionAnswer for application/json ContentType.
 type AcceptDiscussionAnswerJSONRequestBody = DiscussionAnswer
 
+// CreateDiscussionArticleJSONRequestBody defines body for CreateDiscussionArticle for application/json ContentType.
+type CreateDiscussionArticleJSONRequestBody = DiscussionArticleCreate
+
 // LinkIdeaIssueJSONRequestBody defines body for LinkIdeaIssue for application/json ContentType.
 type LinkIdeaIssueJSONRequestBody = IssueLinkCreate
 
 // ReplyToIdeaConversationsJSONRequestBody defines body for ReplyToIdeaConversations for application/json ContentType.
 type ReplyToIdeaConversationsJSONRequestBody = LinkedReplyCreate
+
+// MergeDiscussionJSONRequestBody defines body for MergeDiscussion for application/json ContentType.
+type MergeDiscussionJSONRequestBody = DiscussionMerge
 
 // CreateDiscussionPostJSONRequestBody defines body for CreateDiscussionPost for application/json ContentType.
 type CreateDiscussionPostJSONRequestBody = DiscussionPostCreate
@@ -44771,8 +44872,11 @@ type ClientInterface interface {
 	//
 	// `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
 	// votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-	// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+	// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+	// `assignee=me` the caller's threads and `assignee=<member id>` that member's.
 	// `next_cursor` belongs to the sort and filters it was returned for.
+	//
+	// With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
 	//
 	// Scope: `conversations:read`.
 	//
@@ -44867,20 +44971,32 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/discussions/{discussionId} (the `GetDiscussion` operationId).
 	GetDiscussion(ctx context.Context, discussionId DiscussionId, params *GetDiscussionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateDiscussionWithBody Edit the title, lock or unlock
+	// UpdateDiscussionWithBody Edit the title, lock, unlock or assign
 	//
 	// Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-	// edits, votes or answers from readers; members still may. Member sessions only.
+	// edits, votes or answers from readers; members still may. `assignee_id` names the member
+	// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+	// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+	// that member's feed, one unread item per thread at a time. There is no list of members
+	// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+	// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+	// Member sessions only.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/discussions/{discussionId} (the `UpdateDiscussion` operationId).
 	UpdateDiscussionWithBody(ctx context.Context, discussionId DiscussionId, params *UpdateDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateDiscussion Edit the title, lock or unlock
+	// UpdateDiscussion Edit the title, lock, unlock or assign
 	//
 	// Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-	// edits, votes or answers from readers; members still may. Member sessions only.
+	// edits, votes or answers from readers; members still may. `assignee_id` names the member
+	// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+	// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+	// that member's feed, one unread item per thread at a time. There is no list of members
+	// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+	// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+	// Member sessions only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44923,6 +45039,40 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/discussions/{discussionId}/answer (the `AcceptDiscussionAnswer` operationId).
 	AcceptDiscussionAnswer(ctx context.Context, discussionId DiscussionId, params *AcceptDiscussionAnswerParams, body AcceptDiscussionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDiscussionArticleWithBody Draft a help article from a thread
+	//
+	// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+	// in the center's default language: the title is the thread's title (its slug made from the
+	// title as for any new article; the article's number keeps its address unique), the body the
+	// published accepted answer, else the opening post when that is published. A pending, hidden
+	// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+	// published and no reader's name is copied: a member reviews and publishes the draft.
+	// `collection_id` files it in a collection of that center.
+	//
+	// Members and API keys. Scopes: `help:write` and `conversations:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+	CreateDiscussionArticleWithBody(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDiscussionArticle Draft a help article from a thread
+	//
+	// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+	// in the center's default language: the title is the thread's title (its slug made from the
+	// title as for any new article; the article's number keeps its address unique), the body the
+	// published accepted answer, else the opening post when that is published. A pending, hidden
+	// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+	// published and no reader's name is copied: a member reviews and publishes the draft.
+	// `collection_id` files it in a collection of that center.
+	//
+	// Members and API keys. Scopes: `help:write` and `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+	CreateDiscussionArticle(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, body CreateDiscussionArticleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UnlinkIdeaConversation Unlink feedback from an idea
 	//
@@ -45052,6 +45202,48 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/discussions/{discussionId}/linked-replies/{replyId} (the `GetIdeaLinkedReply` operationId).
 	GetIdeaLinkedReply(ctx context.Context, discussionId DiscussionId, replyId StatusReplyId, params *GetIdeaLinkedReplyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MergeDiscussionWithBody Merge a duplicate idea into another
+	//
+	// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+	// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+	// idea itself). Votes move to the target once per voter (a voter who already voted for the
+	// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+	// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+	// when the target has no issue link, the issue links move. The merged idea gets a member
+	// note linking the target, which gives its followers with a reader account an in-app notice
+	// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+	// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+	// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+	// unlocking). Both ideas send `discussion.updated`.
+	//
+	// Owners, admins and API keys. Scope: `roadmap:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+	MergeDiscussionWithBody(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MergeDiscussion Merge a duplicate idea into another
+	//
+	// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+	// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+	// idea itself). Votes move to the target once per voter (a voter who already voted for the
+	// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+	// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+	// when the target has no issue link, the issue links move. The merged idea gets a member
+	// note linking the target, which gives its followers with a reader account an in-app notice
+	// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+	// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+	// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+	// unlocking). Both ideas send `discussion.updated`.
+	//
+	// Owners, admins and API keys. Scope: `roadmap:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+	MergeDiscussion(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, body MergeDiscussionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateDiscussionPostWithBody Reply as a member
 	//
 	// A reply to the thread (`parent_post_id` absent) or to one of its replies, published at once,
@@ -45154,6 +45346,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/discussions/{discussionId}/stage-changes (the `ListIdeaStageChanges` operationId).
 	ListIdeaStageChanges(ctx context.Context, discussionId DiscussionId, params *ListIdeaStageChangesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDiscussionVoters Who voted for an idea
+	//
+	// The idea's voters who are contacts the caller sees, newest vote first, with their name.
+	// Every other vote (a reader whose contact the caller does not see, a member) is counted in
+	// `others` and never named. A page thread answers `409 not_an_idea`.
+	//
+	// Scopes: `contacts:read` and `roadmap:read`.
+	//
+	// Corresponds with GET /v1/discussions/{discussionId}/voters (the `ListDiscussionVoters` operationId).
+	ListDiscussionVoters(ctx context.Context, discussionId DiscussionId, params *ListDiscussionVotersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDocsPage One documentation page
 	//
@@ -61292,8 +61495,11 @@ func (c *Client) VoteDiscussionPost(ctx context.Context, postId DiscussionPostId
 //
 // `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
 // votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+// `assignee=me` the caller's threads and `assignee=<member id>` that member's.
 // `next_cursor` belongs to the sort and filters it was returned for.
+//
+// With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
 //
 // Scope: `conversations:read`.
 //
@@ -61448,10 +61654,16 @@ func (c *Client) GetDiscussion(ctx context.Context, discussionId DiscussionId, p
 	return c.Client.Do(req)
 }
 
-// UpdateDiscussionWithBody Edit the title, lock or unlock
+// UpdateDiscussionWithBody Edit the title, lock, unlock or assign
 //
 // Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-// edits, votes or answers from readers; members still may. Member sessions only.
+// edits, votes or answers from readers; members still may. `assignee_id` names the member
+// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+// that member's feed, one unread item per thread at a time. There is no list of members
+// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+// Member sessions only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -61468,10 +61680,16 @@ func (c *Client) UpdateDiscussionWithBody(ctx context.Context, discussionId Disc
 	return c.Client.Do(req)
 }
 
-// UpdateDiscussion Edit the title, lock or unlock
+// UpdateDiscussion Edit the title, lock, unlock or assign
 //
 // Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-// edits, votes or answers from readers; members still may. Member sessions only.
+// edits, votes or answers from readers; members still may. `assignee_id` names the member
+// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+// that member's feed, one unread item per thread at a time. There is no list of members
+// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+// Member sessions only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -61545,6 +61763,60 @@ func (c *Client) AcceptDiscussionAnswerWithBody(ctx context.Context, discussionI
 // Corresponds with PUT /v1/discussions/{discussionId}/answer (the `AcceptDiscussionAnswer` operationId).
 func (c *Client) AcceptDiscussionAnswer(ctx context.Context, discussionId DiscussionId, params *AcceptDiscussionAnswerParams, body AcceptDiscussionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAcceptDiscussionAnswerRequest(c.Server, discussionId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDiscussionArticleWithBody Draft a help article from a thread
+//
+// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+// in the center's default language: the title is the thread's title (its slug made from the
+// title as for any new article; the article's number keeps its address unique), the body the
+// published accepted answer, else the opening post when that is published. A pending, hidden
+// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+// published and no reader's name is copied: a member reviews and publishes the draft.
+// `collection_id` files it in a collection of that center.
+//
+// Members and API keys. Scopes: `help:write` and `conversations:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+func (c *Client) CreateDiscussionArticleWithBody(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDiscussionArticleRequestWithBody(c.Server, discussionId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDiscussionArticle Draft a help article from a thread
+//
+// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+// in the center's default language: the title is the thread's title (its slug made from the
+// title as for any new article; the article's number keeps its address unique), the body the
+// published accepted answer, else the opening post when that is published. A pending, hidden
+// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+// published and no reader's name is copied: a member reviews and publishes the draft.
+// `collection_id` files it in a collection of that center.
+//
+// Members and API keys. Scopes: `help:write` and `conversations:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+func (c *Client) CreateDiscussionArticle(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, body CreateDiscussionArticleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDiscussionArticleRequest(c.Server, discussionId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -61773,6 +62045,68 @@ func (c *Client) GetIdeaLinkedReply(ctx context.Context, discussionId Discussion
 	return c.Client.Do(req)
 }
 
+// MergeDiscussionWithBody Merge a duplicate idea into another
+//
+// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+// idea itself). Votes move to the target once per voter (a voter who already voted for the
+// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+// when the target has no issue link, the issue links move. The merged idea gets a member
+// note linking the target, which gives its followers with a reader account an in-app notice
+// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+// unlocking). Both ideas send `discussion.updated`.
+//
+// Owners, admins and API keys. Scope: `roadmap:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+func (c *Client) MergeDiscussionWithBody(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeDiscussionRequestWithBody(c.Server, discussionId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MergeDiscussion Merge a duplicate idea into another
+//
+// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+// idea itself). Votes move to the target once per voter (a voter who already voted for the
+// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+// when the target has no issue link, the issue links move. The merged idea gets a member
+// note linking the target, which gives its followers with a reader account an in-app notice
+// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+// unlocking). Both ideas send `discussion.updated`.
+//
+// Owners, admins and API keys. Scope: `roadmap:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+func (c *Client) MergeDiscussion(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, body MergeDiscussionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeDiscussionRequest(c.Server, discussionId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateDiscussionPostWithBody Reply as a member
 //
 // A reply to the thread (`parent_post_id` absent) or to one of its replies, published at once,
@@ -61916,6 +62250,27 @@ func (c *Client) MoveIdeaStage(ctx context.Context, discussionId DiscussionId, p
 // Corresponds with GET /v1/discussions/{discussionId}/stage-changes (the `ListIdeaStageChanges` operationId).
 func (c *Client) ListIdeaStageChanges(ctx context.Context, discussionId DiscussionId, params *ListIdeaStageChangesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListIdeaStageChangesRequest(c.Server, discussionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDiscussionVoters Who voted for an idea
+//
+// The idea's voters who are contacts the caller sees, newest vote first, with their name.
+// Every other vote (a reader whose contact the caller does not see, a member) is counted in
+// `others` and never named. A page thread answers `409 not_an_idea`.
+//
+// Scopes: `contacts:read` and `roadmap:read`.
+//
+// Corresponds with GET /v1/discussions/{discussionId}/voters (the `ListDiscussionVoters` operationId).
+func (c *Client) ListDiscussionVoters(ctx context.Context, discussionId DiscussionId, params *ListDiscussionVotersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDiscussionVotersRequest(c.Server, discussionId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -89141,6 +89496,18 @@ func NewListDiscussionsRequest(server string, params *ListDiscussionsParams) (*h
 
 		}
 
+		if params.Assignee != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee", *params.Assignee, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sort != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -89553,6 +89920,79 @@ func NewAcceptDiscussionAnswerRequestWithBody(server string, discussionId Discus
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateDiscussionArticleRequest calls the generic CreateDiscussionArticle builder with application/json body
+func NewCreateDiscussionArticleRequest(server string, discussionId DiscussionId, params *CreateDiscussionArticleParams, body CreateDiscussionArticleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDiscussionArticleRequestWithBody(server, discussionId, params, "application/json", bodyReader)
+}
+
+// NewCreateDiscussionArticleRequestWithBody constructs an http.Request for the CreateDiscussionArticle method, with any body, and a specified content type
+func NewCreateDiscussionArticleRequestWithBody(server string, discussionId DiscussionId, params *CreateDiscussionArticleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "discussionId", discussionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/discussions/%s/article", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -90018,6 +90458,79 @@ func NewGetIdeaLinkedReplyRequest(server string, discussionId DiscussionId, repl
 	return req, nil
 }
 
+// NewMergeDiscussionRequest calls the generic MergeDiscussion builder with application/json body
+func NewMergeDiscussionRequest(server string, discussionId DiscussionId, params *MergeDiscussionParams, body MergeDiscussionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMergeDiscussionRequestWithBody(server, discussionId, params, "application/json", bodyReader)
+}
+
+// NewMergeDiscussionRequestWithBody constructs an http.Request for the MergeDiscussion method, with any body, and a specified content type
+func NewMergeDiscussionRequestWithBody(server string, discussionId DiscussionId, params *MergeDiscussionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "discussionId", discussionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/discussions/%s/merge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateDiscussionPostRequest calls the generic CreateDiscussionPost builder with application/json body
 func NewCreateDiscussionPostRequest(server string, discussionId DiscussionId, params *CreateDiscussionPostParams, body CreateDiscussionPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -90181,6 +90694,94 @@ func NewListIdeaStageChangesRequest(server string, discussionId DiscussionId, pa
 	}
 
 	operationPath := fmt.Sprintf("/v1/discussions/%s/stage-changes", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListDiscussionVotersRequest constructs an http.Request for the ListDiscussionVoters method
+func NewListDiscussionVotersRequest(server string, discussionId DiscussionId, params *ListDiscussionVotersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "discussionId", discussionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/discussions/%s/voters", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -116055,8 +116656,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
 	// votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-	// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+	// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+	// `assignee=me` the caller's threads and `assignee=<member id>` that member's.
 	// `next_cursor` belongs to the sort and filters it was returned for.
+	//
+	// With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
 	//
 	// Scope: `conversations:read`.
 	//
@@ -116155,20 +116759,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/discussions/{discussionId} (the `GetDiscussion` operationId).
 	GetDiscussionWithResponse(ctx context.Context, discussionId DiscussionId, params *GetDiscussionParams, reqEditors ...RequestEditorFn) (*GetDiscussionResponse, error)
 
-	// UpdateDiscussionWithBodyWithResponse Edit the title, lock or unlock
+	// UpdateDiscussionWithBodyWithResponse Edit the title, lock, unlock or assign
 	//
 	// Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-	// edits, votes or answers from readers; members still may. Member sessions only.
+	// edits, votes or answers from readers; members still may. `assignee_id` names the member
+	// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+	// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+	// that member's feed, one unread item per thread at a time. There is no list of members
+	// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+	// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+	// Member sessions only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/discussions/{discussionId} (the `UpdateDiscussion` operationId).
 	UpdateDiscussionWithBodyWithResponse(ctx context.Context, discussionId DiscussionId, params *UpdateDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDiscussionResponse, error)
 
-	// UpdateDiscussionWithResponse Edit the title, lock or unlock
+	// UpdateDiscussionWithResponse Edit the title, lock, unlock or assign
 	//
 	// Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-	// edits, votes or answers from readers; members still may. Member sessions only.
+	// edits, votes or answers from readers; members still may. `assignee_id` names the member
+	// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+	// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+	// that member's feed, one unread item per thread at a time. There is no list of members
+	// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+	// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+	// Member sessions only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -116213,6 +116829,40 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/discussions/{discussionId}/answer (the `AcceptDiscussionAnswer` operationId).
 	AcceptDiscussionAnswerWithResponse(ctx context.Context, discussionId DiscussionId, params *AcceptDiscussionAnswerParams, body AcceptDiscussionAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptDiscussionAnswerResponse, error)
+
+	// CreateDiscussionArticleWithBodyWithResponse Draft a help article from a thread
+	//
+	// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+	// in the center's default language: the title is the thread's title (its slug made from the
+	// title as for any new article; the article's number keeps its address unique), the body the
+	// published accepted answer, else the opening post when that is published. A pending, hidden
+	// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+	// published and no reader's name is copied: a member reviews and publishes the draft.
+	// `collection_id` files it in a collection of that center.
+	//
+	// Members and API keys. Scopes: `help:write` and `conversations:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+	CreateDiscussionArticleWithBodyWithResponse(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDiscussionArticleResponse, error)
+
+	// CreateDiscussionArticleWithResponse Draft a help article from a thread
+	//
+	// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+	// in the center's default language: the title is the thread's title (its slug made from the
+	// title as for any new article; the article's number keeps its address unique), the body the
+	// published accepted answer, else the opening post when that is published. A pending, hidden
+	// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+	// published and no reader's name is copied: a member reviews and publishes the draft.
+	// `collection_id` files it in a collection of that center.
+	//
+	// Members and API keys. Scopes: `help:write` and `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+	CreateDiscussionArticleWithResponse(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, body CreateDiscussionArticleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDiscussionArticleResponse, error)
 
 	// UnlinkIdeaConversationWithResponse Unlink feedback from an idea
 	//
@@ -116352,6 +117002,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/discussions/{discussionId}/linked-replies/{replyId} (the `GetIdeaLinkedReply` operationId).
 	GetIdeaLinkedReplyWithResponse(ctx context.Context, discussionId DiscussionId, replyId StatusReplyId, params *GetIdeaLinkedReplyParams, reqEditors ...RequestEditorFn) (*GetIdeaLinkedReplyResponse, error)
 
+	// MergeDiscussionWithBodyWithResponse Merge a duplicate idea into another
+	//
+	// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+	// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+	// idea itself). Votes move to the target once per voter (a voter who already voted for the
+	// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+	// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+	// when the target has no issue link, the issue links move. The merged idea gets a member
+	// note linking the target, which gives its followers with a reader account an in-app notice
+	// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+	// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+	// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+	// unlocking). Both ideas send `discussion.updated`.
+	//
+	// Owners, admins and API keys. Scope: `roadmap:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+	MergeDiscussionWithBodyWithResponse(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeDiscussionResponse, error)
+
+	// MergeDiscussionWithResponse Merge a duplicate idea into another
+	//
+	// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+	// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+	// idea itself). Votes move to the target once per voter (a voter who already voted for the
+	// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+	// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+	// when the target has no issue link, the issue links move. The merged idea gets a member
+	// note linking the target, which gives its followers with a reader account an in-app notice
+	// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+	// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+	// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+	// unlocking). Both ideas send `discussion.updated`.
+	//
+	// Owners, admins and API keys. Scope: `roadmap:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+	MergeDiscussionWithResponse(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, body MergeDiscussionJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeDiscussionResponse, error)
+
 	// CreateDiscussionPostWithBodyWithResponse Reply as a member
 	//
 	// A reply to the thread (`parent_post_id` absent) or to one of its replies, published at once,
@@ -116456,6 +117148,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/discussions/{discussionId}/stage-changes (the `ListIdeaStageChanges` operationId).
 	ListIdeaStageChangesWithResponse(ctx context.Context, discussionId DiscussionId, params *ListIdeaStageChangesParams, reqEditors ...RequestEditorFn) (*ListIdeaStageChangesResponse, error)
+
+	// ListDiscussionVotersWithResponse Who voted for an idea
+	//
+	// The idea's voters who are contacts the caller sees, newest vote first, with their name.
+	// Every other vote (a reader whose contact the caller does not see, a member) is counted in
+	// `others` and never named. A page thread answers `409 not_an_idea`.
+	//
+	// Scopes: `contacts:read` and `roadmap:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/discussions/{discussionId}/voters (the `ListDiscussionVoters` operationId).
+	ListDiscussionVotersWithResponse(ctx context.Context, discussionId DiscussionId, params *ListDiscussionVotersParams, reqEditors ...RequestEditorFn) (*ListDiscussionVotersResponse, error)
 
 	// GetDocsPageWithResponse One documentation page
 	//
@@ -141352,6 +142057,89 @@ func (r AcceptDiscussionAnswerResponse) ContentType() string {
 	return ""
 }
 
+type CreateDiscussionArticleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *HelpArticle
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDiscussionArticleResponse) GetJSON201() *HelpArticle {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateDiscussionArticleResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDiscussionArticleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDiscussionArticleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDiscussionArticleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDiscussionArticleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UnlinkIdeaConversationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -141835,6 +142623,89 @@ func (r GetIdeaLinkedReplyResponse) ContentType() string {
 	return ""
 }
 
+type MergeDiscussionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Discussion
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MergeDiscussionResponse) GetJSON200() *Discussion {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r MergeDiscussionResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r MergeDiscussionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MergeDiscussionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MergeDiscussionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MergeDiscussionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateDiscussionPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -142043,6 +142914,82 @@ func (r ListIdeaStageChangesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListIdeaStageChangesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDiscussionVotersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DiscussionVoterPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDiscussionVotersResponse) GetJSON200() *DiscussionVoterPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListDiscussionVotersResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListDiscussionVotersResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListDiscussionVotersResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListDiscussionVotersResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ListDiscussionVotersResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDiscussionVotersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDiscussionVotersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDiscussionVotersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDiscussionVotersResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -171379,8 +172326,11 @@ func (c *ClientWithResponses) VoteDiscussionPostWithResponse(ctx context.Context
 //
 // `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
 // votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+// unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+// `assignee=me` the caller's threads and `assignee=<member id>` that member's.
 // `next_cursor` belongs to the sort and filters it was returned for.
+//
+// With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
 //
 // Scope: `conversations:read`.
 //
@@ -171515,10 +172465,16 @@ func (c *ClientWithResponses) GetDiscussionWithResponse(ctx context.Context, dis
 	return ParseGetDiscussionResponse(rsp)
 }
 
-// UpdateDiscussionWithBodyWithResponse Edit the title, lock or unlock
+// UpdateDiscussionWithBodyWithResponse Edit the title, lock, unlock or assign
 //
 // Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-// edits, votes or answers from readers; members still may. Member sessions only.
+// edits, votes or answers from readers; members still may. `assignee_id` names the member
+// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+// that member's feed, one unread item per thread at a time. There is no list of members
+// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+// Member sessions only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -171531,10 +172487,16 @@ func (c *ClientWithResponses) UpdateDiscussionWithBodyWithResponse(ctx context.C
 	return ParseUpdateDiscussionResponse(rsp)
 }
 
-// UpdateDiscussionWithResponse Edit the title, lock or unlock
+// UpdateDiscussionWithResponse Edit the title, lock, unlock or assign
 //
 // Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-// edits, votes or answers from readers; members still may. Member sessions only.
+// edits, votes or answers from readers; members still may. `assignee_id` names the member
+// who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+// a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+// that member's feed, one unread item per thread at a time. There is no list of members
+// following a thread: the assignee is that member. Every change sends `discussion.updated`.
+// An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+// Member sessions only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -171602,6 +172564,52 @@ func (c *ClientWithResponses) AcceptDiscussionAnswerWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseAcceptDiscussionAnswerResponse(rsp)
+}
+
+// CreateDiscussionArticleWithBodyWithResponse Draft a help article from a thread
+//
+// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+// in the center's default language: the title is the thread's title (its slug made from the
+// title as for any new article; the article's number keeps its address unique), the body the
+// published accepted answer, else the opening post when that is published. A pending, hidden
+// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+// published and no reader's name is copied: a member reviews and publishes the draft.
+// `collection_id` files it in a collection of that center.
+//
+// Members and API keys. Scopes: `help:write` and `conversations:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+func (c *ClientWithResponses) CreateDiscussionArticleWithBodyWithResponse(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDiscussionArticleResponse, error) {
+	rsp, err := c.CreateDiscussionArticleWithBody(ctx, discussionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDiscussionArticleResponse(rsp)
+}
+
+// CreateDiscussionArticleWithResponse Draft a help article from a thread
+//
+// A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+// in the center's default language: the title is the thread's title (its slug made from the
+// title as for any new article; the article's number keeps its address unique), the body the
+// published accepted answer, else the opening post when that is published. A pending, hidden
+// or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+// published and no reader's name is copied: a member reviews and publishes the draft.
+// `collection_id` files it in a collection of that center.
+//
+// Members and API keys. Scopes: `help:write` and `conversations:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/discussions/{discussionId}/article (the `CreateDiscussionArticle` operationId).
+func (c *ClientWithResponses) CreateDiscussionArticleWithResponse(ctx context.Context, discussionId DiscussionId, params *CreateDiscussionArticleParams, body CreateDiscussionArticleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDiscussionArticleResponse, error) {
+	rsp, err := c.CreateDiscussionArticle(ctx, discussionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDiscussionArticleResponse(rsp)
 }
 
 // UnlinkIdeaConversationWithResponse Unlink feedback from an idea
@@ -171796,6 +172804,60 @@ func (c *ClientWithResponses) GetIdeaLinkedReplyWithResponse(ctx context.Context
 	return ParseGetIdeaLinkedReplyResponse(rsp)
 }
 
+// MergeDiscussionWithBodyWithResponse Merge a duplicate idea into another
+//
+// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+// idea itself). Votes move to the target once per voter (a voter who already voted for the
+// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+// when the target has no issue link, the issue links move. The merged idea gets a member
+// note linking the target, which gives its followers with a reader account an in-app notice
+// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+// unlocking). Both ideas send `discussion.updated`.
+//
+// Owners, admins and API keys. Scope: `roadmap:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+func (c *ClientWithResponses) MergeDiscussionWithBodyWithResponse(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeDiscussionResponse, error) {
+	rsp, err := c.MergeDiscussionWithBody(ctx, discussionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeDiscussionResponse(rsp)
+}
+
+// MergeDiscussionWithResponse Merge a duplicate idea into another
+//
+// Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+// page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+// idea itself). Votes move to the target once per voter (a voter who already voted for the
+// target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+// too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+// when the target has no issue link, the issue links move. The merged idea gets a member
+// note linking the target, which gives its followers with a reader account an in-app notice
+// and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+// to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+// later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+// unlocking). Both ideas send `discussion.updated`.
+//
+// Owners, admins and API keys. Scope: `roadmap:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/discussions/{discussionId}/merge (the `MergeDiscussion` operationId).
+func (c *ClientWithResponses) MergeDiscussionWithResponse(ctx context.Context, discussionId DiscussionId, params *MergeDiscussionParams, body MergeDiscussionJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeDiscussionResponse, error) {
+	rsp, err := c.MergeDiscussion(ctx, discussionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeDiscussionResponse(rsp)
+}
+
 // CreateDiscussionPostWithBodyWithResponse Reply as a member
 //
 // A reply to the thread (`parent_post_id` absent) or to one of its replies, published at once,
@@ -171929,6 +172991,25 @@ func (c *ClientWithResponses) ListIdeaStageChangesWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseListIdeaStageChangesResponse(rsp)
+}
+
+// ListDiscussionVotersWithResponse Who voted for an idea
+//
+// The idea's voters who are contacts the caller sees, newest vote first, with their name.
+// Every other vote (a reader whose contact the caller does not see, a member) is counted in
+// `others` and never named. A page thread answers `409 not_an_idea`.
+//
+// Scopes: `contacts:read` and `roadmap:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/discussions/{discussionId}/voters (the `ListDiscussionVoters` operationId).
+func (c *ClientWithResponses) ListDiscussionVotersWithResponse(ctx context.Context, discussionId DiscussionId, params *ListDiscussionVotersParams, reqEditors ...RequestEditorFn) (*ListDiscussionVotersResponse, error) {
+	rsp, err := c.ListDiscussionVoters(ctx, discussionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDiscussionVotersResponse(rsp)
 }
 
 // GetDocsPageWithResponse One documentation page
@@ -195517,6 +196598,74 @@ func ParseAcceptDiscussionAnswerResponse(rsp *http.Response) (*AcceptDiscussionA
 	return response, nil
 }
 
+// ParseCreateDiscussionArticleResponse parses an HTTP response from a CreateDiscussionArticleWithResponse call
+func ParseCreateDiscussionArticleResponse(rsp *http.Response) (*CreateDiscussionArticleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDiscussionArticleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest HelpArticle
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUnlinkIdeaConversationResponse parses an HTTP response from a UnlinkIdeaConversationWithResponse call
 func ParseUnlinkIdeaConversationResponse(rsp *http.Response) (*UnlinkIdeaConversationResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -195904,6 +197053,74 @@ func ParseGetIdeaLinkedReplyResponse(rsp *http.Response) (*GetIdeaLinkedReplyRes
 	return response, nil
 }
 
+// ParseMergeDiscussionResponse parses an HTTP response from a MergeDiscussionWithResponse call
+func ParseMergeDiscussionResponse(rsp *http.Response) (*MergeDiscussionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MergeDiscussionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Discussion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateDiscussionPostResponse parses an HTTP response from a CreateDiscussionPostWithResponse call
 func ParseCreateDiscussionPostResponse(rsp *http.Response) (*CreateDiscussionPostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -196067,6 +197284,67 @@ func ParseListIdeaStageChangesResponse(rsp *http.Response) (*ListIdeaStageChange
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDiscussionVotersResponse parses an HTTP response from a ListDiscussionVotersWithResponse call
+func ParseListDiscussionVotersResponse(rsp *http.Response) (*ListDiscussionVotersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDiscussionVotersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DiscussionVoterPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

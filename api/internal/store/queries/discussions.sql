@@ -217,6 +217,7 @@ WHERE d.workspace_id = @workspace_id AND d.kind = @kind::text
   AND (sqlc.narg(answered)::bool IS NULL OR (d.answer_post_id IS NOT NULL) = sqlc.narg(answered)::bool)
   AND (sqlc.narg(locked)::bool IS NULL OR (d.locked_at IS NOT NULL) = sqlc.narg(locked)::bool)
   AND (sqlc.narg(pending)::bool IS NULL OR (d.pending_posts > 0) = sqlc.narg(pending)::bool)
+  AND (sqlc.narg(assignee_id)::uuid IS NULL OR d.assignee_id = sqlc.narg(assignee_id)::uuid)
 ORDER BY
     CASE WHEN @sort::text = 'top' THEN (SELECT count(*) FROM discussion_votes v WHERE v.workspace_id = d.workspace_id AND v.post_id = d.opening_post_id) END DESC NULLS LAST,
     CASE WHEN @sort::text = 'votes' THEN d.vote_count END DESC NULLS LAST,
@@ -352,3 +353,66 @@ UPDATE people SET reader_email_notifications = @reader_email_notifications WHERE
 -- name: PersonIsMember :one
 SELECT EXISTS (SELECT 1 FROM members m JOIN workspaces w ON w.id = m.workspace_id AND w.deleted_at IS NULL
                WHERE m.person_id = @person_id)::bool;
+
+-- name: SetDiscussionAssignee :exec
+UPDATE discussions SET assignee_id = sqlc.narg(assignee_id) WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: SetDiscussionMerged :exec
+UPDATE discussions SET merged_into_id = @merged_into_id, locked_at = coalesce(locked_at, @now::timestamptz)
+WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: CopyDiscussionVotes :execrows
+INSERT INTO discussion_votes (workspace_id, post_id, contact_id, member_id, created_at)
+SELECT v.workspace_id, @to_post, v.contact_id, v.member_id, v.created_at FROM discussion_votes v
+WHERE v.workspace_id = @workspace_id AND v.post_id = @from_post
+  AND NOT EXISTS (SELECT 1 FROM discussion_posts op WHERE op.workspace_id = v.workspace_id AND op.id = @to_post
+                  AND (op.author_contact_id = v.contact_id OR op.author_member_id = v.member_id))
+ON CONFLICT DO NOTHING;
+
+-- name: DeletePostVotes :exec
+DELETE FROM discussion_votes WHERE workspace_id = @workspace_id AND post_id = @post_id;
+
+-- name: MoveDiscussionFollowsTo :exec
+WITH moved AS (
+    DELETE FROM discussion_follows f WHERE f.workspace_id = @workspace_id AND f.discussion_id = @from_discussion
+    RETURNING f.workspace_id, f.contact_id, f.created_at
+)
+INSERT INTO discussion_follows (workspace_id, discussion_id, contact_id, created_at, seen_through)
+SELECT m.workspace_id, @to_discussion::uuid, m.contact_id, m.created_at, @now::timestamptz FROM moved m
+ON CONFLICT DO NOTHING;
+
+-- name: ListDiscussionVoters :many
+SELECT s.contact_id, s.voted_at, s.name, s.visible FROM (
+SELECT v.contact_id::uuid AS contact_id, v.created_at AS voted_at,
+       coalesce(nullif(ct.name, ''), (SELECT e.email FROM contact_emails e WHERE e.workspace_id = ct.workspace_id AND e.contact_id = ct.id
+                                      ORDER BY e.position LIMIT 1), '')::text AS name,
+       count(*) OVER ()::int AS visible
+FROM discussion_votes v
+JOIN contacts ct ON ct.workspace_id = v.workspace_id AND ct.id = v.contact_id
+WHERE v.workspace_id = @workspace_id AND v.post_id = @post_id
+  AND (sqlc.narg(viewer_id)::uuid IS NULL OR (
+      EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
+              ON iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
+              WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id)
+   OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
+              ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
+              WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id)
+   OR (ct.created_by = sqlc.narg(viewer_id)::uuid
+       AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id)
+       AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id))))
+  AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                   WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id AND ci.personal)
+       OR EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                  WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id
+                    AND (NOT ci.personal OR EXISTS (
+                        SELECT 1 FROM inbox_viewers iv
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = @personal_viewer_id::uuid)))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id))
+) s
+WHERE sqlc.narg(cursor_at)::timestamptz IS NULL
+   OR (s.voted_at, s.contact_id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)
+ORDER BY s.voted_at DESC, s.contact_id DESC
+LIMIT @lim;
+
+-- name: CountPostVotes :one
+SELECT count(*)::int FROM discussion_votes WHERE workspace_id = @workspace_id AND post_id = @post_id;

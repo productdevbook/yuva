@@ -158,25 +158,26 @@ func (q *Queries) FeedCounts(ctx context.Context, arg FeedCountsParams) ([]FeedC
 }
 
 const insertFeedItems = `-- name: InsertFeedItems :exec
-INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
                          actor, created_at, sort_at, read_at)
-SELECT u.id, $1, u.member_id, $2, $3::uuid, $4, $5,
+SELECT u.id, $1, u.member_id, $2, $3::uuid, $4::uuid, $5, $6,
     (SELECT cs.policy_id FROM conversation_sla cs
-     WHERE $5::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
-    (SELECT CASE $5::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
+     WHERE $6::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    (SELECT CASE $6::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
                 WHEN 'resolution' THEN sp.resolution_minutes END
      FROM conversation_sla cs JOIN sla_policies sp ON sp.workspace_id = cs.workspace_id AND sp.id = cs.policy_id
-     WHERE $5::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
-    $6, $7, $7,
-    CASE WHEN $4::uuid IS NOT NULL AND r.last_read_at >= $7 THEN r.last_read_at END
-FROM (SELECT unnest($8::uuid[]) AS id, unnest($9::uuid[]) AS member_id) u
+     WHERE $6::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    $7, $8, $8,
+    CASE WHEN $5::uuid IS NOT NULL AND r.last_read_at >= $8 THEN r.last_read_at END
+FROM (SELECT unnest($9::uuid[]) AS id, unnest($10::uuid[]) AS member_id) u
 LEFT JOIN conversation_reads r
     ON r.workspace_id = $1 AND r.member_id = u.member_id AND r.conversation_id = $3::uuid
-WHERE $4::uuid IS NOT NULL OR NOT EXISTS (
+WHERE $5::uuid IS NOT NULL OR NOT EXISTS (
     SELECT 1 FROM member_feed x
-    WHERE x.workspace_id = $1 AND x.member_id = u.member_id AND x.conversation_id = $3::uuid
+    WHERE x.workspace_id = $1 AND x.member_id = u.member_id
+      AND (x.conversation_id = $3::uuid OR x.discussion_id = $4::uuid)
       AND x.event = $2 AND x.message_id IS NULL AND x.read_at IS NULL
-      AND x.sla_target IS NOT DISTINCT FROM $5::text
+      AND x.sla_target IS NOT DISTINCT FROM $6::text
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
 ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
 `
@@ -184,7 +185,8 @@ ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT
 type InsertFeedItemsParams struct {
 	WorkspaceID    uuid.UUID
 	Event          string
-	ConversationID uuid.UUID
+	ConversationID *uuid.UUID
+	DiscussionID   *uuid.UUID
 	MessageID      *uuid.UUID
 	SlaTarget      *string
 	Actor          string
@@ -198,6 +200,7 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 		arg.WorkspaceID,
 		arg.Event,
 		arg.ConversationID,
+		arg.DiscussionID,
 		arg.MessageID,
 		arg.SlaTarget,
 		arg.Actor,

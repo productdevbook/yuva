@@ -589,7 +589,7 @@ func (s *Server) feedbackSubject(p principal, id uuid.UUID) func(ctx context.Con
 	}
 }
 
-func (s *Server) ideaSubject(p principal, id uuid.UUID) func(ctx context.Context, q *store.Queries, lock bool) (issueSubject, error) {
+func (s *Server) ideaSubject(p principal, id uuid.UUID, linking bool) func(ctx context.Context, q *store.Queries, lock bool) (issueSubject, error) {
 	return func(ctx context.Context, q *store.Queries, lock bool) (issueSubject, error) {
 		t, err := teamThread(ctx, q, p, id, lock)
 		if err != nil {
@@ -597,6 +597,11 @@ func (s *Server) ideaSubject(p principal, id uuid.UUID) func(ctx context.Context
 		}
 		if t.d.Kind != kindIdea {
 			return issueSubject{}, errNotAnIdea
+		}
+		if linking {
+			if err := ideaWritable(t.d); err != nil {
+				return issueSubject{}, err
+			}
 		}
 		return issueSubject{idea: &t.d.ID, path: "/board/ideas/" + t.d.ID.String() + "?workspace_id=" + p.workspaceID.String()}, nil
 	}
@@ -619,7 +624,7 @@ func (s *Server) LinkIdeaIssue(ctx context.Context, req oas.LinkIdeaIssueRequest
 		return nil, err
 	}
 	p := principalFrom(ctx)
-	link, created, err := s.linkIssue(ctx, p, *req.Body, s.ideaSubject(p, req.DiscussionId))
+	link, created, err := s.linkIssue(ctx, p, *req.Body, s.ideaSubject(p, req.DiscussionId, true))
 	if err != nil {
 		return nil, err
 	}
@@ -848,7 +853,7 @@ func (s *Server) UnlinkIdeaIssue(ctx context.Context, req oas.UnlinkIdeaIssueReq
 		return nil, err
 	}
 	p := principalFrom(ctx)
-	if err := s.unlinkIssue(ctx, p, req.IssueLinkId, s.ideaSubject(p, req.DiscussionId)); err != nil {
+	if err := s.unlinkIssue(ctx, p, req.IssueLinkId, s.ideaSubject(p, req.DiscussionId, false)); err != nil {
 		return nil, err
 	}
 	return oas.UnlinkIdeaIssue204Response{}, nil

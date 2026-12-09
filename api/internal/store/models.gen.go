@@ -1087,6 +1087,8 @@ type Discussion struct {
 	StageChangedAt *time.Time
 	VoteCount      int32
 	Search         interface{}
+	AssigneeID     *uuid.UUID
+	MergedIntoID   *uuid.UUID
 }
 
 type DiscussionFollow struct {

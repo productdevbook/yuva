@@ -16576,12 +16576,17 @@ type Direction string
 // Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 // opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 // moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-// `following` on `/client/v1` only (false without a token).
+// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+// without a token).
 type Discussion struct {
 	// AnswerPostId The accepted answer; absent while there is none.
 	AnswerPostId *uuid.UUID `json:"answer_post_id,omitempty"`
 	AnsweredAt   *time.Time `json:"answered_at,omitempty"`
+
+	// AssigneeId The member who watches the thread: a published reader post in it adds a
+	// `discussion_post` item to their feed. Absent while nobody is assigned.
+	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
 	// Author Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
 	// the reader deleted their account; `name` is then absent. `member_id` and `contact_id` are
@@ -16620,9 +16625,17 @@ type Discussion struct {
 	Kind           DiscussionKind `json:"kind"`
 	LastActivityAt time.Time      `json:"last_activity_at"`
 
+	// LinkedContacts `idea` only, in `/v1` lists, for callers with `contacts:read`: up to three contacts of
+	// the linked feedback, most recently linked first, only contacts the caller sees.
+	// `linked_count` is the total.
+	LinkedContacts *[]DiscussionLinkedContact `json:"linked_contacts,omitempty"`
+
 	// LinkedCount `idea` only, on `/v1`: feedback conversations linked to it.
 	LinkedCount *int32 `json:"linked_count,omitempty"`
 	Locked      bool   `json:"locked"`
+
+	// MergedIntoId `idea` only: the idea this one was merged into; the merged idea is hidden and locked.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Mine The caller started it.
 	Mine          *bool     `json:"mine,omitempty"`
@@ -16657,6 +16670,15 @@ type Discussion struct {
 // DiscussionAnswer defines model for DiscussionAnswer.
 type DiscussionAnswer struct {
 	PostId uuid.UUID `json:"post_id"`
+}
+
+// DiscussionArticleCreate defines model for DiscussionArticleCreate.
+type DiscussionArticleCreate struct {
+	// CenterId A help center of the thread's inbox.
+	CenterId uuid.UUID `json:"center_id"`
+
+	// CollectionId A collection of that center.
+	CollectionId *uuid.UUID `json:"collection_id,omitempty"`
 }
 
 // DiscussionAuthor Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
@@ -16723,8 +16745,9 @@ type DiscussionDetail struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Posts The replies, the accepted answer first, then oldest first; not the opening post.
@@ -16754,8 +16777,9 @@ type DiscussionEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post The post the event is about; absent for changes to the thread alone.
@@ -16783,6 +16807,20 @@ type DiscussionFromConversation struct {
 // DiscussionKind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
 // to no page and has a `stage`.
 type DiscussionKind string
+
+// DiscussionLinkedContact defines model for DiscussionLinkedContact.
+type DiscussionLinkedContact struct {
+	Id uuid.UUID `json:"id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name string `json:"name"`
+}
+
+// DiscussionMerge defines model for DiscussionMerge.
+type DiscussionMerge struct {
+	// TargetId The idea that stays, on the same board.
+	TargetId uuid.UUID `json:"target_id"`
+}
 
 // DiscussionMode Discussions on the channel's documentation pages. `off`: none. `moderated` (default): a
 // reader's posts wait for a member until one of theirs in the workspace was approved;
@@ -16844,8 +16882,9 @@ type DiscussionPostItem struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post One post of a thread: the opening post (`opening`), a reply to the thread, or a reply to a
@@ -16895,8 +16934,9 @@ type DiscussionStageEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// From Where an idea stands. `ideas`: suggested or under consideration. `planned`, `in_progress`
@@ -16924,8 +16964,29 @@ type DiscussionTeamSort string
 
 // DiscussionUpdate defines model for DiscussionUpdate.
 type DiscussionUpdate struct {
-	Locked *bool   `json:"locked,omitempty"`
-	Title  *string `json:"title,omitempty"`
+	// AssigneeId A member with access to the thread's inbox (`400 validation_failed` otherwise); `null` unassigns.
+	AssigneeId nullable.Nullable[uuid.UUID] `json:"assignee_id,omitempty"`
+	Locked     *bool                        `json:"locked,omitempty"`
+	Title      *string                      `json:"title,omitempty"`
+}
+
+// DiscussionVoter defines model for DiscussionVoter.
+type DiscussionVoter struct {
+	ContactId uuid.UUID `json:"contact_id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name    string    `json:"name"`
+	VotedAt time.Time `json:"voted_at"`
+}
+
+// DiscussionVoterPage defines model for DiscussionVoterPage.
+type DiscussionVoterPage struct {
+	Items      []DiscussionVoter `json:"items"`
+	NextCursor *string           `json:"next_cursor,omitempty"`
+
+	// Others Votes not listed: readers whose contact the caller does not see and members. Counted,
+	// never named. The same on every page.
+	Others int32 `json:"others"`
 }
 
 // DkimKeyCreate defines model for DkimKeyCreate.
@@ -24744,8 +24805,9 @@ type RoadmapStageMoveResult struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 }
 
@@ -30187,8 +30249,11 @@ type ListDiscussionsParams struct {
 	Locked   *bool            `form:"locked,omitempty" json:"locked,omitempty"`
 
 	// Pending `true`: only threads with posts waiting for a member.
-	Pending *bool               `form:"pending,omitempty" json:"pending,omitempty"`
-	Sort    *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
+	Pending *bool `form:"pending,omitempty" json:"pending,omitempty"`
+
+	// Assignee `me` or a member id: only threads assigned to that member. API keys have no `me`.
+	Assignee *string             `form:"assignee,omitempty" json:"assignee,omitempty"`
+	Sort     *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -30238,6 +30303,15 @@ type ClearDiscussionAnswerParams struct {
 
 // AcceptDiscussionAnswerParams defines parameters for AcceptDiscussionAnswer.
 type AcceptDiscussionAnswerParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateDiscussionArticleParams defines parameters for CreateDiscussionArticle.
+type CreateDiscussionArticleParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -30296,6 +30370,15 @@ type GetIdeaLinkedReplyParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeDiscussionParams defines parameters for MergeDiscussion.
+type MergeDiscussionParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CreateDiscussionPostParams defines parameters for CreateDiscussionPost.
 type CreateDiscussionPostParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -30316,6 +30399,18 @@ type MoveIdeaStageParams struct {
 
 // ListIdeaStageChangesParams defines parameters for ListIdeaStageChanges.
 type ListIdeaStageChangesParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListDiscussionVotersParams defines parameters for ListDiscussionVoters.
+type ListDiscussionVotersParams struct {
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -33607,11 +33702,17 @@ type UpdateDiscussionJSONRequestBody = DiscussionUpdate
 // AcceptDiscussionAnswerJSONRequestBody defines body for AcceptDiscussionAnswer for application/json ContentType.
 type AcceptDiscussionAnswerJSONRequestBody = DiscussionAnswer
 
+// CreateDiscussionArticleJSONRequestBody defines body for CreateDiscussionArticle for application/json ContentType.
+type CreateDiscussionArticleJSONRequestBody = DiscussionArticleCreate
+
 // LinkIdeaIssueJSONRequestBody defines body for LinkIdeaIssue for application/json ContentType.
 type LinkIdeaIssueJSONRequestBody = IssueLinkCreate
 
 // ReplyToIdeaConversationsJSONRequestBody defines body for ReplyToIdeaConversations for application/json ContentType.
 type ReplyToIdeaConversationsJSONRequestBody = LinkedReplyCreate
+
+// MergeDiscussionJSONRequestBody defines body for MergeDiscussion for application/json ContentType.
+type MergeDiscussionJSONRequestBody = DiscussionMerge
 
 // CreateDiscussionPostJSONRequestBody defines body for CreateDiscussionPost for application/json ContentType.
 type CreateDiscussionPostJSONRequestBody = DiscussionPostCreate
@@ -39089,7 +39190,7 @@ type ServerInterface interface {
 	// GetDiscussion A thread with every post
 	// (GET /v1/discussions/{discussionId})
 	GetDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params GetDiscussionParams)
-	// UpdateDiscussion Edit the title, lock or unlock
+	// UpdateDiscussion Edit the title, lock, unlock or assign
 	// (PATCH /v1/discussions/{discussionId})
 	UpdateDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params UpdateDiscussionParams)
 	// ClearDiscussionAnswer Clear the accepted answer
@@ -39098,6 +39199,9 @@ type ServerInterface interface {
 	// AcceptDiscussionAnswer Mark the accepted answer
 	// (PUT /v1/discussions/{discussionId}/answer)
 	AcceptDiscussionAnswer(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params AcceptDiscussionAnswerParams)
+	// CreateDiscussionArticle Draft a help article from a thread
+	// (POST /v1/discussions/{discussionId}/article)
+	CreateDiscussionArticle(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionArticleParams)
 	// UnlinkIdeaConversation Unlink feedback from an idea
 	// (DELETE /v1/discussions/{discussionId}/conversations/{conversationId})
 	UnlinkIdeaConversation(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, conversationId ConversationId, params UnlinkIdeaConversationParams)
@@ -39119,6 +39223,9 @@ type ServerInterface interface {
 	// GetIdeaLinkedReply Get what became of a reply to an idea's linked feedback
 	// (GET /v1/discussions/{discussionId}/linked-replies/{replyId})
 	GetIdeaLinkedReply(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, replyId StatusReplyId, params GetIdeaLinkedReplyParams)
+	// MergeDiscussion Merge a duplicate idea into another
+	// (POST /v1/discussions/{discussionId}/merge)
+	MergeDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params MergeDiscussionParams)
 	// CreateDiscussionPost Reply as a member
 	// (POST /v1/discussions/{discussionId}/posts)
 	CreateDiscussionPost(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionPostParams)
@@ -39128,6 +39235,9 @@ type ServerInterface interface {
 	// ListIdeaStageChanges An idea's stage history
 	// (GET /v1/discussions/{discussionId}/stage-changes)
 	ListIdeaStageChanges(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListIdeaStageChangesParams)
+	// ListDiscussionVoters Who voted for an idea
+	// (GET /v1/discussions/{discussionId}/voters)
+	ListDiscussionVoters(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListDiscussionVotersParams)
 	// GetDocsPage One documentation page
 	// (GET /v1/docs/page)
 	GetDocsPage(w http.ResponseWriter, r *http.Request, params GetDocsPageParams)
@@ -54532,6 +54642,19 @@ func (siw *ServerInterfaceWrapper) ListDiscussions(w http.ResponseWriter, r *htt
 		return
 	}
 
+	// ------------- Optional query parameter "assignee" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "assignee", r.URL.Query(), &params.Assignee, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "assignee"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "assignee", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "sort" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "sort", r.URL.Query(), &params.Sort, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -54914,6 +55037,75 @@ func (siw *ServerInterfaceWrapper) AcceptDiscussionAnswer(w http.ResponseWriter,
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.AcceptDiscussionAnswer(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateDiscussionArticle operation middleware
+func (siw *ServerInterfaceWrapper) CreateDiscussionArticle(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateDiscussionArticleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateDiscussionArticle(w, r, discussionId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -55373,6 +55565,75 @@ func (siw *ServerInterfaceWrapper) GetIdeaLinkedReply(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// MergeDiscussion operation middleware
+func (siw *ServerInterfaceWrapper) MergeDiscussion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MergeDiscussionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MergeDiscussion(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CreateDiscussionPost operation middleware
 func (siw *ServerInterfaceWrapper) CreateDiscussionPost(w http.ResponseWriter, r *http.Request) {
 
@@ -55578,6 +55839,82 @@ func (siw *ServerInterfaceWrapper) ListIdeaStageChanges(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListIdeaStageChanges(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListDiscussionVoters operation middleware
+func (siw *ServerInterfaceWrapper) ListDiscussionVoters(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListDiscussionVotersParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListDiscussionVoters(w, r, discussionId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -73742,6 +74079,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/roadmap-boards/{boardId}/preview", wrapper.PreviewRoadmapBoard)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/stage", wrapper.MoveIdeaStage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/stage-changes", wrapper.ListIdeaStageChanges)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/merge", wrapper.MergeDiscussion)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/voters", wrapper.ListDiscussionVoters)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/article", wrapper.CreateDiscussionArticle)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/discussions/{discussionId}/conversations/{conversationId}", wrapper.UnlinkIdeaConversation)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/discussions/{discussionId}/conversations/{conversationId}", wrapper.LinkIdeaConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/issues", wrapper.ListIdeaIssues)
@@ -99113,6 +99453,116 @@ func (response AcceptDiscussionAnswer409ApplicationProblemPlusJSONResponse) Visi
 	return err
 }
 
+type CreateDiscussionArticleRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       CreateDiscussionArticleParams
+	Body         *CreateDiscussionArticleJSONRequestBody
+}
+
+type CreateDiscussionArticleResponseObject interface {
+	VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error
+}
+
+type CreateDiscussionArticle201JSONResponse HelpArticle
+
+func (response CreateDiscussionArticle201JSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateDiscussionArticle400ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle401ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle403ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle404ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle409ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle422ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle422ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UnlinkIdeaConversationRequestObject struct {
 	DiscussionId   DiscussionId   `json:"discussionId"`
 	ConversationId ConversationId `json:"conversationId"`
@@ -99710,6 +100160,116 @@ func (response GetIdeaLinkedReply404ApplicationProblemPlusJSONResponse) VisitGet
 	return err
 }
 
+type MergeDiscussionRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       MergeDiscussionParams
+	Body         *MergeDiscussionJSONRequestBody
+}
+
+type MergeDiscussionResponseObject interface {
+	VisitMergeDiscussionResponse(w http.ResponseWriter) error
+}
+
+type MergeDiscussion200JSONResponse Discussion
+
+func (response MergeDiscussion200JSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MergeDiscussion400ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion401ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion401ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion403ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion403ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion404ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion404ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion409ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion409ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion422ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion422ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CreateDiscussionPostRequestObject struct {
 	DiscussionId DiscussionId `json:"discussionId"`
 	Params       CreateDiscussionPostParams
@@ -99965,6 +100525,101 @@ func (response ListIdeaStageChanges404ApplicationProblemPlusJSONResponse) VisitL
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVotersRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       ListDiscussionVotersParams
+}
+
+type ListDiscussionVotersResponseObject interface {
+	VisitListDiscussionVotersResponse(w http.ResponseWriter) error
+}
+
+type ListDiscussionVoters200JSONResponse DiscussionVoterPage
+
+func (response ListDiscussionVoters200JSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListDiscussionVoters400ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters401ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters403ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters404ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters409ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters409ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -124864,7 +125519,7 @@ type StrictServerInterface interface {
 	// GetDiscussion A thread with every post
 	// (GET /v1/discussions/{discussionId})
 	GetDiscussion(ctx context.Context, request GetDiscussionRequestObject) (GetDiscussionResponseObject, error)
-	// UpdateDiscussion Edit the title, lock or unlock
+	// UpdateDiscussion Edit the title, lock, unlock or assign
 	// (PATCH /v1/discussions/{discussionId})
 	UpdateDiscussion(ctx context.Context, request UpdateDiscussionRequestObject) (UpdateDiscussionResponseObject, error)
 	// ClearDiscussionAnswer Clear the accepted answer
@@ -124873,6 +125528,9 @@ type StrictServerInterface interface {
 	// AcceptDiscussionAnswer Mark the accepted answer
 	// (PUT /v1/discussions/{discussionId}/answer)
 	AcceptDiscussionAnswer(ctx context.Context, request AcceptDiscussionAnswerRequestObject) (AcceptDiscussionAnswerResponseObject, error)
+	// CreateDiscussionArticle Draft a help article from a thread
+	// (POST /v1/discussions/{discussionId}/article)
+	CreateDiscussionArticle(ctx context.Context, request CreateDiscussionArticleRequestObject) (CreateDiscussionArticleResponseObject, error)
 	// UnlinkIdeaConversation Unlink feedback from an idea
 	// (DELETE /v1/discussions/{discussionId}/conversations/{conversationId})
 	UnlinkIdeaConversation(ctx context.Context, request UnlinkIdeaConversationRequestObject) (UnlinkIdeaConversationResponseObject, error)
@@ -124894,6 +125552,9 @@ type StrictServerInterface interface {
 	// GetIdeaLinkedReply Get what became of a reply to an idea's linked feedback
 	// (GET /v1/discussions/{discussionId}/linked-replies/{replyId})
 	GetIdeaLinkedReply(ctx context.Context, request GetIdeaLinkedReplyRequestObject) (GetIdeaLinkedReplyResponseObject, error)
+	// MergeDiscussion Merge a duplicate idea into another
+	// (POST /v1/discussions/{discussionId}/merge)
+	MergeDiscussion(ctx context.Context, request MergeDiscussionRequestObject) (MergeDiscussionResponseObject, error)
 	// CreateDiscussionPost Reply as a member
 	// (POST /v1/discussions/{discussionId}/posts)
 	CreateDiscussionPost(ctx context.Context, request CreateDiscussionPostRequestObject) (CreateDiscussionPostResponseObject, error)
@@ -124903,6 +125564,9 @@ type StrictServerInterface interface {
 	// ListIdeaStageChanges An idea's stage history
 	// (GET /v1/discussions/{discussionId}/stage-changes)
 	ListIdeaStageChanges(ctx context.Context, request ListIdeaStageChangesRequestObject) (ListIdeaStageChangesResponseObject, error)
+	// ListDiscussionVoters Who voted for an idea
+	// (GET /v1/discussions/{discussionId}/voters)
+	ListDiscussionVoters(ctx context.Context, request ListDiscussionVotersRequestObject) (ListDiscussionVotersResponseObject, error)
 	// GetDocsPage One documentation page
 	// (GET /v1/docs/page)
 	GetDocsPage(ctx context.Context, request GetDocsPageRequestObject) (GetDocsPageResponseObject, error)
@@ -133711,6 +134375,40 @@ func (sh *strictHandler) AcceptDiscussionAnswer(w http.ResponseWriter, r *http.R
 	}
 }
 
+// CreateDiscussionArticle operation middleware
+func (sh *strictHandler) CreateDiscussionArticle(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionArticleParams) {
+	var request CreateDiscussionArticleRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	var body CreateDiscussionArticleJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateDiscussionArticle(ctx, request.(CreateDiscussionArticleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateDiscussionArticle")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateDiscussionArticleResponseObject); ok {
+		if err := validResponse.VisitCreateDiscussionArticleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // UnlinkIdeaConversation operation middleware
 func (sh *strictHandler) UnlinkIdeaConversation(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, conversationId ConversationId, params UnlinkIdeaConversationParams) {
 	var request UnlinkIdeaConversationRequestObject
@@ -133918,6 +134616,40 @@ func (sh *strictHandler) GetIdeaLinkedReply(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// MergeDiscussion operation middleware
+func (sh *strictHandler) MergeDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params MergeDiscussionParams) {
+	var request MergeDiscussionRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	var body MergeDiscussionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MergeDiscussion(ctx, request.(MergeDiscussionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MergeDiscussion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MergeDiscussionResponseObject); ok {
+		if err := validResponse.VisitMergeDiscussionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CreateDiscussionPost operation middleware
 func (sh *strictHandler) CreateDiscussionPost(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionPostParams) {
 	var request CreateDiscussionPostRequestObject
@@ -134006,6 +134738,33 @@ func (sh *strictHandler) ListIdeaStageChanges(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListIdeaStageChangesResponseObject); ok {
 		if err := validResponse.VisitListIdeaStageChangesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListDiscussionVoters operation middleware
+func (sh *strictHandler) ListDiscussionVoters(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListDiscussionVotersParams) {
+	var request ListDiscussionVotersRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListDiscussionVoters(ctx, request.(ListDiscussionVotersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListDiscussionVoters")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListDiscussionVotersResponseObject); ok {
+		if err := validResponse.VisitListDiscussionVotersResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

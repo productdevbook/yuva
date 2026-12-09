@@ -25,13 +25,19 @@ var feedEventOf = map[notificationEvent]oas.FeedEvent{
 // reading the conversation past that message marks it read.
 func recordFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, conversation uuid.UUID, message *uuid.UUID, actor string, at time.Time) error {
 	return insertFeed(ctx, q, store.InsertFeedItemsParams{
-		WorkspaceID: ws, Event: string(ev), ConversationID: conversation, MessageID: message, Actor: actor, Now: at, MemberIds: members,
+		WorkspaceID: ws, Event: string(ev), ConversationID: &conversation, MessageID: message, Actor: actor, Now: at, MemberIds: members,
 	})
 }
 
 func recordSLAFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, members []uuid.UUID, conversation uuid.UUID, target string, at time.Time) error {
 	return insertFeed(ctx, q, store.InsertFeedItemsParams{
-		WorkspaceID: ws, Event: string(oas.FeedSlaBreached), ConversationID: conversation, SlaTarget: &target, Now: at, MemberIds: members,
+		WorkspaceID: ws, Event: string(oas.FeedSlaBreached), ConversationID: &conversation, SlaTarget: &target, Now: at, MemberIds: members,
+	})
+}
+
+func recordDiscussionFeed(ctx context.Context, q *store.Queries, ws, member, discussion uuid.UUID, actor string, at time.Time) error {
+	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+		WorkspaceID: ws, Event: string(oas.FeedDiscussionPost), DiscussionID: &discussion, Actor: actor, Now: at, MemberIds: []uuid.UUID{member},
 	})
 }
 

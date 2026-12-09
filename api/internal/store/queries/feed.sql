@@ -1,21 +1,22 @@
 -- name: InsertFeedItems :exec
-INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
                          actor, created_at, sort_at, read_at)
-SELECT u.id, @workspace_id, u.member_id, @event, @conversation_id::uuid, sqlc.narg(message_id), sqlc.narg(sla_target),
+SELECT u.id, @workspace_id, u.member_id, @event, sqlc.narg(conversation_id)::uuid, sqlc.narg(discussion_id)::uuid, sqlc.narg(message_id), sqlc.narg(sla_target),
     (SELECT cs.policy_id FROM conversation_sla cs
-     WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = @conversation_id::uuid),
+     WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = sqlc.narg(conversation_id)::uuid),
     (SELECT CASE sqlc.narg(sla_target)::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
                 WHEN 'resolution' THEN sp.resolution_minutes END
      FROM conversation_sla cs JOIN sla_policies sp ON sp.workspace_id = cs.workspace_id AND sp.id = cs.policy_id
-     WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = @conversation_id::uuid),
+     WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = sqlc.narg(conversation_id)::uuid),
     @actor, @now, @now,
     CASE WHEN sqlc.narg(message_id)::uuid IS NOT NULL AND r.last_read_at >= @now THEN r.last_read_at END
 FROM (SELECT unnest(@ids::uuid[]) AS id, unnest(@member_ids::uuid[]) AS member_id) u
 LEFT JOIN conversation_reads r
-    ON r.workspace_id = @workspace_id AND r.member_id = u.member_id AND r.conversation_id = @conversation_id::uuid
+    ON r.workspace_id = @workspace_id AND r.member_id = u.member_id AND r.conversation_id = sqlc.narg(conversation_id)::uuid
 WHERE sqlc.narg(message_id)::uuid IS NOT NULL OR NOT EXISTS (
     SELECT 1 FROM member_feed x
-    WHERE x.workspace_id = @workspace_id AND x.member_id = u.member_id AND x.conversation_id = @conversation_id::uuid
+    WHERE x.workspace_id = @workspace_id AND x.member_id = u.member_id
+      AND (x.conversation_id = sqlc.narg(conversation_id)::uuid OR x.discussion_id = sqlc.narg(discussion_id)::uuid)
       AND x.event = @event AND x.message_id IS NULL AND x.read_at IS NULL
       AND x.sla_target IS NOT DISTINCT FROM sqlc.narg(sla_target)::text
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)

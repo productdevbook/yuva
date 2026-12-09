@@ -150,6 +150,9 @@ func (s *Server) ListDiscussions(ctx context.Context, req oas.ListDiscussionsReq
 		st := string(*prm.State)
 		arg.State = &st
 	}
+	if arg.AssigneeID, err = discussionAssigneeFilter(p, prm.Assignee); err != nil {
+		return nil, err
+	}
 	if arg.Site, err = docsSite(prm.Site); err != nil {
 		return nil, err
 	}
@@ -173,11 +176,57 @@ func (s *Server) ListDiscussions(ctx context.Context, req oas.ListDiscussionsReq
 		c := encodePosition(string(sort), off+lim)
 		next = &c
 	}
-	items, err := discussionsBody(ctx, s.st.Queries, p.workspaceID, rows, &viewer{team: true})
+	v := viewer{team: true}
+	if kind == kindIdea && requireScope(p, oas.ContactsRead) == nil {
+		if err := fillLinkedContacts(ctx, s.st.Queries, p, &v, rows); err != nil {
+			return nil, err
+		}
+	}
+	items, err := discussionsBody(ctx, s.st.Queries, p.workspaceID, rows, &v)
 	if err != nil {
 		return nil, err
 	}
 	return oas.ListDiscussions200JSONResponse{Items: items, NextCursor: next}, nil
+}
+
+func discussionAssigneeFilter(p principal, v *string) (*uuid.UUID, error) {
+	if v == nil {
+		return nil, nil
+	}
+	if *v == "me" {
+		if p.memberID == uuid.Nil() {
+			return nil, onParam("assignee", errValidation("assignee=me needs a member"))
+		}
+		return &p.memberID, nil
+	}
+	id, err := uuid.Parse(*v)
+	if err != nil {
+		return nil, onParam("assignee", errValidation("assignee must be me or a member id"))
+	}
+	return &id, nil
+}
+
+// fillLinkedContacts names up to three contacts of each idea's linked feedback, from conversations
+// the caller sees.
+func fillLinkedContacts(ctx context.Context, q *store.Queries, p principal, v *viewer, rows []store.Discussion) error {
+	ids := make([]uuid.UUID, 0, len(rows))
+	for _, d := range rows {
+		ids = append(ids, d.ID)
+	}
+	v.contacts = make(map[uuid.UUID][]oas.DiscussionLinkedContact, len(rows))
+	for _, id := range ids {
+		v.contacts[id] = []oas.DiscussionLinkedContact{}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	found, err := q.ListIdeaLinkedContacts(ctx, store.ListIdeaLinkedContactsParams{
+		WorkspaceID: p.workspaceID, IdeaIds: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(),
+	})
+	for _, c := range found {
+		v.contacts[c.IdeaID] = append(v.contacts[c.IdeaID], oas.DiscussionLinkedContact{Id: c.ContactID, Name: c.Name})
+	}
+	return err
 }
 
 func (s *Server) CreateDiscussion(ctx context.Context, req oas.CreateDiscussionRequestObject) (oas.CreateDiscussionResponseObject, error) {
@@ -295,8 +344,8 @@ func (s *Server) GetDiscussion(ctx context.Context, req oas.GetDiscussionRequest
 func (s *Server) UpdateDiscussion(ctx context.Context, req oas.UpdateDiscussionRequestObject) (oas.UpdateDiscussionResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
-	if b.Title == nil && b.Locked == nil {
-		return nil, errValidation("send title or locked")
+	if b.Title == nil && b.Locked == nil && !b.AssigneeId.IsSpecified() {
+		return nil, errValidation("send title, locked or assignee_id")
 	}
 	var title string
 	if b.Title != nil {
@@ -312,6 +361,28 @@ func (s *Server) UpdateDiscussion(ctx context.Context, req oas.UpdateDiscussionR
 		}
 		if b.Title != nil {
 			if err := q.SetDiscussionTitle(ctx, store.SetDiscussionTitleParams{WorkspaceID: p.workspaceID, ID: t.d.ID, Title: title}); err != nil {
+				return err
+			}
+		}
+		if b.AssigneeId.IsSpecified() || (b.Locked != nil && !*b.Locked) {
+			if err := ideaWritable(t.d); err != nil {
+				return err
+			}
+		}
+		if b.AssigneeId.IsSpecified() {
+			arg := store.SetDiscussionAssigneeParams{WorkspaceID: p.workspaceID, ID: t.d.ID}
+			if !b.AssigneeId.IsNull() {
+				id := b.AssigneeId.MustGet()
+				ok, err := memberHasInbox(ctx, q, p.workspaceID, t.d.InboxID, id)
+				if err != nil {
+					return err
+				}
+				if !ok {
+					return errValidation("assignee_id must be a member with access to the inbox")
+				}
+				arg.AssigneeID = &id
+			}
+			if err := q.SetDiscussionAssignee(ctx, arg); err != nil {
 				return err
 			}
 		}

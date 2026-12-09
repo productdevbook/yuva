@@ -207,3 +207,31 @@ LIMIT @lim;
 SELECT count(*)::int FROM roadmap_idea_conversations l
 JOIN conversations c ON c.workspace_id = l.workspace_id AND c.id = l.conversation_id
 WHERE l.workspace_id = @workspace_id AND l.idea_id = @idea_id AND c.feedback_progress IS DISTINCT FROM @progress::text AND c.trashed_at IS NULL;
+
+-- name: MoveIdeaLinks :execrows
+UPDATE roadmap_idea_conversations SET idea_id = @to_idea
+WHERE workspace_id = @workspace_id AND idea_id = @from_idea;
+
+-- name: MoveIdeaIssueLinks :execrows
+UPDATE issue_links l SET idea_id = @to_idea
+WHERE l.workspace_id = @workspace_id AND l.idea_id = @from_idea
+  AND NOT EXISTS (SELECT 1 FROM issue_links t WHERE t.workspace_id = l.workspace_id AND t.idea_id = @to_idea);
+
+-- name: ListIdeaLinkedContacts :many
+SELECT x.idea_id, x.contact_id,
+       coalesce(nullif(ct.name, ''), (SELECT e.email FROM contact_emails e WHERE e.workspace_id = ct.workspace_id AND e.contact_id = ct.id
+                                      ORDER BY e.position LIMIT 1), '')::text AS name
+FROM (
+    SELECT l.idea_id, c.contact_id,
+           row_number() OVER (PARTITION BY l.idea_id ORDER BY max(l.linked_at) DESC, c.contact_id DESC) AS rn
+    FROM roadmap_idea_conversations l
+    JOIN conversations c ON c.workspace_id = l.workspace_id AND c.id = l.conversation_id
+    WHERE l.workspace_id = @workspace_id AND l.idea_id = ANY(@idea_ids::uuid[]) AND c.trashed_at IS NULL
+      AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv
+          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
+    GROUP BY l.idea_id, c.contact_id
+) x
+JOIN contacts ct ON ct.workspace_id = @workspace_id AND ct.id = x.contact_id
+WHERE x.rn <= 3
+ORDER BY x.idea_id, x.rn;

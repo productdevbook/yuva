@@ -721,7 +721,7 @@ func (q *Queries) LinkIdeaConversation(ctx context.Context, arg LinkIdeaConversa
 }
 
 const listBoardIdeas = `-- name: ListBoardIdeas :many
-SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search FROM discussions d
+SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search, d.assignee_id, d.merged_into_id FROM discussions d
 JOIN discussion_posts o ON o.workspace_id = d.workspace_id AND o.id = d.opening_post_id
 WHERE d.workspace_id = $1 AND d.board_id = $2 AND d.kind = 'idea' AND d.stage <> 'closed'
   AND (d.state = 'published'
@@ -791,6 +791,8 @@ func (q *Queries) ListBoardIdeas(ctx context.Context, arg ListBoardIdeasParams) 
 			&i.StageChangedAt,
 			&i.VoteCount,
 			&i.Search,
+			&i.AssigneeID,
+			&i.MergedIntoID,
 		); err != nil {
 			return nil, err
 		}
@@ -835,6 +837,64 @@ func (q *Queries) ListConversationIdeas(ctx context.Context, arg ListConversatio
 			&i.Title,
 			&i.Stage,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listIdeaLinkedContacts = `-- name: ListIdeaLinkedContacts :many
+SELECT x.idea_id, x.contact_id,
+       coalesce(nullif(ct.name, ''), (SELECT e.email FROM contact_emails e WHERE e.workspace_id = ct.workspace_id AND e.contact_id = ct.id
+                                      ORDER BY e.position LIMIT 1), '')::text AS name
+FROM (
+    SELECT l.idea_id, c.contact_id,
+           row_number() OVER (PARTITION BY l.idea_id ORDER BY max(l.linked_at) DESC, c.contact_id DESC) AS rn
+    FROM roadmap_idea_conversations l
+    JOIN conversations c ON c.workspace_id = l.workspace_id AND c.id = l.conversation_id
+    WHERE l.workspace_id = $1 AND l.idea_id = ANY($2::uuid[]) AND c.trashed_at IS NULL
+      AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv
+          WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $4::uuid))
+    GROUP BY l.idea_id, c.contact_id
+) x
+JOIN contacts ct ON ct.workspace_id = $1 AND ct.id = x.contact_id
+WHERE x.rn <= 3
+ORDER BY x.idea_id, x.rn
+`
+
+type ListIdeaLinkedContactsParams struct {
+	WorkspaceID uuid.UUID
+	IdeaIds     []uuid.UUID
+	AllInboxes  bool
+	ViewerID    uuid.UUID
+}
+
+type ListIdeaLinkedContactsRow struct {
+	IdeaID    uuid.UUID
+	ContactID uuid.UUID
+	Name      string
+}
+
+func (q *Queries) ListIdeaLinkedContacts(ctx context.Context, arg ListIdeaLinkedContactsParams) ([]ListIdeaLinkedContactsRow, error) {
+	rows, err := q.db.Query(ctx, listIdeaLinkedContacts,
+		arg.WorkspaceID,
+		arg.IdeaIds,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListIdeaLinkedContactsRow
+	for rows.Next() {
+		var i ListIdeaLinkedContactsRow
+		if err := rows.Scan(&i.IdeaID, &i.ContactID, &i.Name); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -1180,6 +1240,45 @@ func (q *Queries) MoveBoardIdeasToChannel(ctx context.Context, arg MoveBoardIdea
 	return err
 }
 
+const moveIdeaIssueLinks = `-- name: MoveIdeaIssueLinks :execrows
+UPDATE issue_links l SET idea_id = $1
+WHERE l.workspace_id = $2 AND l.idea_id = $3
+  AND NOT EXISTS (SELECT 1 FROM issue_links t WHERE t.workspace_id = l.workspace_id AND t.idea_id = $1)
+`
+
+type MoveIdeaIssueLinksParams struct {
+	ToIdea      *uuid.UUID
+	WorkspaceID uuid.UUID
+	FromIdea    *uuid.UUID
+}
+
+func (q *Queries) MoveIdeaIssueLinks(ctx context.Context, arg MoveIdeaIssueLinksParams) (int64, error) {
+	result, err := q.db.Exec(ctx, moveIdeaIssueLinks, arg.ToIdea, arg.WorkspaceID, arg.FromIdea)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const moveIdeaLinks = `-- name: MoveIdeaLinks :execrows
+UPDATE roadmap_idea_conversations SET idea_id = $1
+WHERE workspace_id = $2 AND idea_id = $3
+`
+
+type MoveIdeaLinksParams struct {
+	ToIdea      uuid.UUID
+	WorkspaceID uuid.UUID
+	FromIdea    uuid.UUID
+}
+
+func (q *Queries) MoveIdeaLinks(ctx context.Context, arg MoveIdeaLinksParams) (int64, error) {
+	result, err := q.db.Exec(ctx, moveIdeaLinks, arg.ToIdea, arg.WorkspaceID, arg.FromIdea)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const pruneRoadmapFormerSlugs = `-- name: PruneRoadmapFormerSlugs :exec
 DELETE FROM roadmap_board_slugs f
 WHERE f.workspace_id = $1 AND f.board_id = $2
@@ -1236,7 +1335,7 @@ func (q *Queries) RoadmapSlugTaken(ctx context.Context, arg RoadmapSlugTakenPara
 const setIdeaStage = `-- name: SetIdeaStage :one
 UPDATE discussions SET stage = $1, stage_changed_at = $2::timestamptz
 WHERE workspace_id = $3 AND id = $4 AND kind = 'idea'
-RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search
+RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id
 `
 
 type SetIdeaStageParams struct {
@@ -1279,6 +1378,8 @@ func (q *Queries) SetIdeaStage(ctx context.Context, arg SetIdeaStageParams) (Dis
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }

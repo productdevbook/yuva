@@ -9468,8 +9468,11 @@ paths:
 
         `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
         votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-        unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+        unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+        `assignee=me` the caller's threads and `assignee=<member id>` that member's.
         `next_cursor` belongs to the sort and filters it was returned for.
+
+        With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
 
         Scope: `conversations:read`.
       tags: [discussions]
@@ -9525,6 +9528,12 @@ paths:
           description: "`true`: only threads with posts waiting for a member."
           schema:
             type: boolean
+        - name: assignee
+          in: query
+          description: "`me` or a member id: only threads assigned to that member. API keys have no `me`."
+          schema:
+            type: string
+            maxLength: 36
         - name: sort
           in: query
           schema:
@@ -9657,10 +9666,16 @@ paths:
           $ref: "#/components/responses/Problem"
     patch:
       operationId: updateDiscussion
-      summary: Edit the title, lock or unlock
+      summary: Edit the title, lock, unlock or assign
       description: |
         Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-        edits, votes or answers from readers; members still may. Member sessions only.
+        edits, votes or answers from readers; members still may. `assignee_id` names the member
+        who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+        a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+        that member's feed, one unread item per thread at a time. There is no list of members
+        following a thread: the assignee is that member. Every change sends `discussion.updated`.
+        An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+        Member sessions only.
       tags: [discussions]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -10257,6 +10272,131 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "404":
+          $ref: "#/components/responses/Problem"
+  /v1/discussions/{discussionId}/merge:
+    post:
+      operationId: mergeDiscussion
+      summary: Merge a duplicate idea into another
+      description: |
+        Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+        page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+        idea itself). Votes move to the target once per voter (a voter who already voted for the
+        target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+        too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+        when the target has no issue link, the issue links move. The merged idea gets a member
+        note linking the target, which gives its followers with a reader account an in-app notice
+        and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+        to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+        later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+        unlocking). Both ideas send `discussion.updated`.
+
+        Owners, admins and API keys. Scope: `roadmap:write`.
+      tags: [roadmap]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/DiscussionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiscussionMerge"
+      responses:
+        "200":
+          description: The target idea.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Discussion"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
+  /v1/discussions/{discussionId}/voters:
+    get:
+      operationId: listDiscussionVoters
+      summary: Who voted for an idea
+      description: |
+        The idea's voters who are contacts the caller sees, newest vote first, with their name.
+        Every other vote (a reader whose contact the caller does not see, a member) is counted in
+        `others` and never named. A page thread answers `409 not_an_idea`.
+
+        Scopes: `contacts:read` and `roadmap:read`.
+      tags: [roadmap]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/DiscussionId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of voters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiscussionVoterPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/discussions/{discussionId}/article:
+    post:
+      operationId: createDiscussionArticle
+      summary: Draft a help article from a thread
+      description: |
+        A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+        in the center's default language: the title is the thread's title (its slug made from the
+        title as for any new article; the article's number keeps its address unique), the body the
+        published accepted answer, else the opening post when that is published. A pending, hidden
+        or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+        published and no reader's name is copied: a member reviews and publishes the draft.
+        `collection_id` files it in a collection of that center.
+
+        Members and API keys. Scopes: `help:write` and `conversations:read`.
+      tags: [discussions]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/DiscussionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiscussionArticleCreate"
+      responses:
+        "201":
+          description: The draft article.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HelpArticle"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
           $ref: "#/components/responses/Problem"
   /v1/discussions/{discussionId}/conversations/{conversationId}:
     put:
@@ -35777,8 +35917,9 @@ components:
         A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
         opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
         moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-        `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-        `following` on `/client/v1` only (false without a token).
+        `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+        are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+        without a token).
       required: [id, kind, page, title, opening_post_id, body, body_html, author, state, locked, votes, reply_count, created_at, last_activity_at]
       properties:
         id:
@@ -35787,6 +35928,16 @@ components:
         inbox_id:
           type: string
           format: uuid
+        assignee_id:
+          type: string
+          format: uuid
+          description: |
+            The member who watches the thread: a published reader post in it adds a
+            `discussion_post` item to their feed. Absent while nobody is assigned.
+        merged_into_id:
+          type: string
+          format: uuid
+          description: "`idea` only: the idea this one was merged into; the merged idea is hidden and locked."
         channel_id:
           type: string
           format: uuid
@@ -35808,6 +35959,15 @@ components:
           type: integer
           format: int32
           description: "`idea` only, on `/v1`: feedback conversations linked to it."
+        linked_contacts:
+          type: array
+          maxItems: 3
+          description: |
+            `idea` only, in `/v1` lists, for callers with `contacts:read`: up to three contacts of
+            the linked feedback, most recently linked first, only contacts the caller sees.
+            `linked_count` is the total.
+          items:
+            $ref: "#/components/schemas/DiscussionLinkedContact"
         issues:
           type: array
           description: "`idea` only, on `/v1` when reading one idea: the GitHub and Linear issues linked to it, oldest link first; absent when there are none."
@@ -36029,6 +36189,69 @@ components:
           maxLength: 200
         locked:
           type: boolean
+        assignee_id:
+          type: [string, "null"]
+          format: uuid
+          description: A member with access to the thread's inbox (`400 validation_failed` otherwise); `null` unassigns.
+    DiscussionLinkedContact:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: The contact's name, else their first address; empty when they have neither.
+    DiscussionMerge:
+      type: object
+      required: [target_id]
+      properties:
+        target_id:
+          type: string
+          format: uuid
+          description: The idea that stays, on the same board.
+    DiscussionVoter:
+      type: object
+      required: [contact_id, name, voted_at]
+      properties:
+        contact_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: The contact's name, else their first address; empty when they have neither.
+        voted_at:
+          type: string
+          format: date-time
+    DiscussionVoterPage:
+      type: object
+      required: [items, others]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DiscussionVoter"
+        others:
+          type: integer
+          format: int32
+          description: |
+            Votes not listed: readers whose contact the caller does not see and members. Counted,
+            never named. The same on every page.
+        next_cursor:
+          type: string
+    DiscussionArticleCreate:
+      type: object
+      required: [center_id]
+      properties:
+        center_id:
+          type: string
+          format: uuid
+          description: A help center of the thread's inbox.
+        collection_id:
+          type: string
+          format: uuid
+          description: A collection of that center.
     DiscussionPostCreate:
       type: object
       required: [body]

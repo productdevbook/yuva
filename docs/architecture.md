@@ -2739,12 +2739,13 @@ threads (`page`) from roadmap ideas (`idea`, M21); page queries and counts see p
 the list filter `assignee=me|<id>`; a published reader post in an assigned thread writes a `discussion_post`
 feed item for the assignee. `POST /v1/discussions/{id}/merge` folds an idea into another of the same board:
 votes move once per voter, followers, feedback links and, where the target has none, the issue link move; the
-source becomes hidden and locked with `merged_into_id` and a member reply linking the target. Owners, admins and
+source becomes hidden and locked with `merged_into_id` and a member note linking the target (an in-app notice
+to its followers, no e-mail); later writes to a merged idea answer `409 merged`. Owners, admins and
 keys with `roadmap:write`. `Discussion.linked_contacts` (up to 3, only with `contacts:read` and only contacts
 the caller sees) and `GET /v1/discussions/{id}/voters` (voters who are contacts here, plus a count of the
 others; `contacts:read` and `roadmap:read`) show who asked. `POST /v1/discussions/{id}/article` makes an
-unpublished help-article draft from the thread (the accepted answer, else the opening post; `help:write`, a
-center of the thread's inbox) and copies no reader's name. There is no members-following list: assigning
+unpublished help-article draft from the thread (the accepted answer, else the opening post; `help:write` and
+`conversations:read`, a center of the thread's inbox) and copies no reader's name. There is no members-following list: assigning
 replaces it.
 
 ### Broadcasts and e-mail designs (M13)

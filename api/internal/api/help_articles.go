@@ -384,58 +384,112 @@ func (s *Server) CreateHelpArticle(ctx context.Context, req oas.CreateHelpArticl
 		if err != nil {
 			return err
 		}
-		if err := offersLocale(c, b.Locale); err != nil {
-			return err
-		}
-		if err := helpCollectionOf(ctx, q, c, b.CollectionId); err != nil {
-			return err
-		}
-		if max := s.help.MaxArticles; max > 0 {
-			if err := q.LockHelpArticleQuota(ctx, p.workspaceID); err != nil {
-				return err
-			}
-			n, err := q.CountWorkspaceHelpArticles(ctx, p.workspaceID)
-			if err != nil {
-				return err
-			}
-			if int(n) >= max {
-				return errHostedLimit(oas.LimitHelpMaxArticles, "this workspace has as many help articles as the server allows ("+strconv.Itoa(max)+", YUVA_HELP_MAX_ARTICLES)")
-			}
-		}
-		number, err := q.TakeHelpArticleNumber(ctx, store.TakeHelpArticleNumberParams{WorkspaceID: c.WorkspaceID, ID: c.ID})
-		if err != nil {
-			return err
-		}
-		images, err := s.helpImages(ctx, q, p.workspaceID, d.body)
-		if err != nil {
-			return err
-		}
-		member, key := helpCreatedBy(p)
-		now := s.now()
-		a, err := q.CreateHelpArticle(ctx, store.CreateHelpArticleParams{
-			ID: newID(), WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: b.CollectionId, Number: number,
-			Position: int32OrZero(b.Position), Paths: paths, MemberID: member, ApiKeyID: key, Now: now,
-		})
-		if err != nil {
-			return err
-		}
-		t, err := q.CreateHelpTranslation(ctx, store.CreateHelpTranslationParams{
-			WorkspaceID: c.WorkspaceID, ArticleID: a.ID, Locale: b.Locale, Title: d.title, Body: d.body, Keywords: d.keywords, Slug: d.slug,
-			ImageIds: images.ids(), SearchConfig: helpSearchConfig(b.Locale), MemberID: member, ApiKeyID: key, Now: now,
-		})
-		if err != nil {
-			return err
-		}
-		if err := s.addHelpRevision(ctx, q, p, t, oas.HelpRevisionSave, t.Title, t.Body, t.Keywords); err != nil {
-			return err
-		}
-		out, err = s.helpArticleOut(ctx, q, c, a)
+		out, err = s.createHelpArticle(ctx, q, p, c, b, d, paths)
 		return err
 	})
 	if err != nil {
 		return nil, err
 	}
 	return oas.CreateHelpArticle201JSONResponse(out), nil
+}
+
+// createHelpArticle writes a new article with its first translation as a draft in a center the
+// caller sees, locked by the caller.
+func (s *Server) createHelpArticle(ctx context.Context, q *store.Queries, p principal, c store.HelpCenter, b *oas.HelpArticleCreate, d helpDraft, paths []string) (oas.HelpArticle, error) {
+	if err := offersLocale(c, b.Locale); err != nil {
+		return oas.HelpArticle{}, err
+	}
+	if err := helpCollectionOf(ctx, q, c, b.CollectionId); err != nil {
+		return oas.HelpArticle{}, err
+	}
+	if max := s.help.MaxArticles; max > 0 {
+		if err := q.LockHelpArticleQuota(ctx, p.workspaceID); err != nil {
+			return oas.HelpArticle{}, err
+		}
+		n, err := q.CountWorkspaceHelpArticles(ctx, p.workspaceID)
+		if err != nil {
+			return oas.HelpArticle{}, err
+		}
+		if int(n) >= max {
+			return oas.HelpArticle{}, errHostedLimit(oas.LimitHelpMaxArticles, "this workspace has as many help articles as the server allows ("+strconv.Itoa(max)+", YUVA_HELP_MAX_ARTICLES)")
+		}
+	}
+	number, err := q.TakeHelpArticleNumber(ctx, store.TakeHelpArticleNumberParams{WorkspaceID: c.WorkspaceID, ID: c.ID})
+	if err != nil {
+		return oas.HelpArticle{}, err
+	}
+	images, err := s.helpImages(ctx, q, p.workspaceID, d.body)
+	if err != nil {
+		return oas.HelpArticle{}, err
+	}
+	member, key := helpCreatedBy(p)
+	now := s.now()
+	a, err := q.CreateHelpArticle(ctx, store.CreateHelpArticleParams{
+		ID: newID(), WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: b.CollectionId, Number: number,
+		Position: int32OrZero(b.Position), Paths: paths, MemberID: member, ApiKeyID: key, Now: now,
+	})
+	if err != nil {
+		return oas.HelpArticle{}, err
+	}
+	t, err := q.CreateHelpTranslation(ctx, store.CreateHelpTranslationParams{
+		WorkspaceID: c.WorkspaceID, ArticleID: a.ID, Locale: b.Locale, Title: d.title, Body: d.body, Keywords: d.keywords, Slug: d.slug,
+		ImageIds: images.ids(), SearchConfig: helpSearchConfig(b.Locale), MemberID: member, ApiKeyID: key, Now: now,
+	})
+	if err != nil {
+		return oas.HelpArticle{}, err
+	}
+	if err := s.addHelpRevision(ctx, q, p, t, oas.HelpRevisionSave, t.Title, t.Body, t.Keywords); err != nil {
+		return oas.HelpArticle{}, err
+	}
+	return s.helpArticleOut(ctx, q, c, a)
+}
+
+var errNoPublishedText = problem(http.StatusConflict, "no_published_text", "the thread has no published accepted answer or opening post to copy")
+
+// CreateDiscussionArticle drafts an article from a thread: its title, and the accepted answer or
+// else the opening post as the body. Authors are not named, and nothing is published.
+func (s *Server) CreateDiscussionArticle(ctx context.Context, req oas.CreateDiscussionArticleRequestObject) (oas.CreateDiscussionArticleResponseObject, error) {
+	if err := s.helpOn(); err != nil {
+		return nil, err
+	}
+	p := principalFrom(ctx)
+	var out oas.HelpArticle
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, _ *eventBatch) error {
+		t, err := teamThread(ctx, q, p, req.DiscussionId, false)
+		if err != nil {
+			return err
+		}
+		c, err := visibleHelpCenter(ctx, q, p, req.Body.CenterId, true)
+		if err != nil {
+			return err
+		}
+		if c.InboxID != t.d.InboxID {
+			return errHelpCenterGone
+		}
+		usable := func(p store.DiscussionPostView) bool {
+			return p.State == statePublished && p.DeletedAt == nil && strings.TrimSpace(p.Body) != ""
+		}
+		src := t.opening()
+		if t.d.AnswerPostID != nil {
+			if a, ok := t.post(*t.d.AnswerPostID); ok && usable(a) {
+				src = a
+			}
+		}
+		if !usable(src) {
+			return errNoPublishedText
+		}
+		b := &oas.HelpArticleCreate{Locale: c.DefaultLocale, Title: t.d.Title, Body: &src.Body, CollectionId: req.Body.CollectionId}
+		d, err := helpDraftFields(b.Title, b.Body, nil, nil)
+		if err != nil {
+			return err
+		}
+		out, err = s.createHelpArticle(ctx, q, p, c, b, d, []string{})
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	return oas.CreateDiscussionArticle201JSONResponse(out), nil
 }
 
 func (s *Server) GetHelpArticle(ctx context.Context, req oas.GetHelpArticleRequestObject) (oas.GetHelpArticleResponseObject, error) {

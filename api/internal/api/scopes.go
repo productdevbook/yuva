@@ -442,6 +442,9 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UnlinkIdeaConversation":   {oas.RoadmapWrite, oas.ConversationsRead},
 	"ReplyToIdeaConversations": {oas.RoadmapWrite, oas.MessagesWrite},
 	"GetIdeaLinkedReply":       {oas.RoadmapRead, oas.ConversationsRead},
+	"MergeDiscussion":          {oas.RoadmapWrite},
+	"ListDiscussionVoters":     {oas.ContactsRead, oas.RoadmapRead},
+	"CreateDiscussionArticle":  {oas.HelpWrite, oas.ConversationsRead},
 
 	"ListChangelogs":                  {oas.ChangelogRead},
 	"GetChangelog":                    {oas.ChangelogRead},
