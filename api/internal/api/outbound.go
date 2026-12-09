@@ -375,6 +375,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &slaNotifyWorker{s: s})
 	river.AddWorker(workers, &slaSweepWorker{s: s})
 	river.AddWorker(workers, &snoozeWakeWorker{s: s})
+	river.AddWorker(workers, &feedWakeWorker{s: s})
 	river.AddWorker(workers, &automationRunWorker{s: s})
 	river.AddWorker(workers, &automationIdleSweepWorker{s: s})
 	river.AddWorker(workers, &autoAssignWorker{s: s})

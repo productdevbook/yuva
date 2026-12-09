@@ -418,6 +418,12 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	if err != nil {
 		return err
 	}
+	if m.Kind == string(oas.MessageKindMessage) && m.AuthorType == string(oas.AuthorTypeContact) {
+		now := s.now()
+		if _, err := s.st.WakeFeedOnReply(ctx, store.WakeFeedOnReplyParams{Now: &now, WorkspaceID: ws, ConversationID: c.ID}); err != nil {
+			return err
+		}
+	}
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
 		return err

@@ -4082,18 +4082,24 @@ func (e EventType) Valid() bool {
 
 // Defines values for FeedEvent.
 const (
-	FeedAssignedToMe        FeedEvent = "assigned_to_me"
-	FeedForwardAnswer       FeedEvent = "forward_answer"
-	FeedMailForwarded       FeedEvent = "mail_forwarded"
-	FeedMentioned           FeedEvent = "mentioned"
-	FeedScheduledSendFailed FeedEvent = "scheduled_send_failed"
-	FeedSlaBreached         FeedEvent = "sla_breached"
+	FeedAssignedToMe               FeedEvent = "assigned_to_me"
+	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
+	FeedDiscussionPost             FeedEvent = "discussion_post"
+	FeedForwardAnswer              FeedEvent = "forward_answer"
+	FeedMailForwarded              FeedEvent = "mail_forwarded"
+	FeedMentioned                  FeedEvent = "mentioned"
+	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
+	FeedSlaBreached                FeedEvent = "sla_breached"
 )
 
 // Valid indicates whether the value is a known member of the FeedEvent enum.
 func (e FeedEvent) Valid() bool {
 	switch e {
 	case FeedAssignedToMe:
+		return true
+	case FeedBroadcastApprovalRequested:
+		return true
+	case FeedDiscussionPost:
 		return true
 	case FeedForwardAnswer:
 		return true
@@ -4104,6 +4110,27 @@ func (e FeedEvent) Valid() bool {
 	case FeedScheduledSendFailed:
 		return true
 	case FeedSlaBreached:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedState.
+const (
+	FeedStateDone    FeedState = "done"
+	FeedStateInbox   FeedState = "inbox"
+	FeedStateSnoozed FeedState = "snoozed"
+)
+
+// Valid indicates whether the value is a known member of the FeedState enum.
+func (e FeedState) Valid() bool {
+	switch e {
+	case FeedStateDone:
+		return true
+	case FeedStateInbox:
+		return true
+	case FeedStateSnoozed:
 		return true
 	default:
 		return false
@@ -18129,23 +18156,100 @@ type ExternalId struct {
 	Verified *bool `json:"verified,omitempty"`
 }
 
+// FeedBroadcast defines model for FeedBroadcast.
+type FeedBroadcast struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+// FeedCounts defines model for FeedCounts.
+type FeedCounts struct {
+	Done    int64            `json:"done"`
+	Events  []FeedEventCount `json:"events"`
+	Inboxes []FeedInboxCount `json:"inboxes"`
+	Snoozed int64            `json:"snoozed"`
+
+	// Unread Unread items in `inbox`.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDiscussion defines model for FeedDiscussion.
+type FeedDiscussion struct {
+	Id uuid.UUID `json:"id"`
+
+	// Kind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
+	// to no page and has a `stage`.
+	Kind  DiscussionKind `json:"kind"`
+	Title string         `json:"title"`
+}
+
+// FeedDone defines model for FeedDone.
+type FeedDone struct {
+	// Changed Items whose state the call changed.
+	Changed int64 `json:"changed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDoneRequest defines model for FeedDoneRequest.
+type FeedDoneRequest struct {
+	All            *bool      `json:"all,omitempty"`
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Done `false` undoes it.
+	Done bool         `json:"done"`
+	Ids  *[]uuid.UUID `json:"ids,omitempty"`
+}
+
 // FeedEvent defines model for FeedEvent.
 type FeedEvent string
 
-// FeedItem defines model for FeedItem.
+// FeedEventCount defines model for FeedEventCount.
+type FeedEventCount struct {
+	Event  FeedEvent `json:"event"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedInboxCount defines model for FeedInboxCount.
+type FeedInboxCount struct {
+	Id     uuid.UUID `json:"id"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
 	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
-	Actor *string `json:"actor,omitempty"`
+	Actor     *string        `json:"actor,omitempty"`
+	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
 
 	// Conversation Enough of a conversation to show where an item belongs.
-	Conversation ConversationSummary `json:"conversation"`
-	CreatedAt    time.Time           `json:"created_at"`
-	Event        FeedEvent           `json:"event"`
-	Id           uuid.UUID           `json:"id"`
+	Conversation *ConversationSummary `json:"conversation,omitempty"`
+	CreatedAt    time.Time            `json:"created_at"`
+	Discussion   *FeedDiscussion      `json:"discussion,omitempty"`
+	Event        FeedEvent            `json:"event"`
+	Id           uuid.UUID            `json:"id"`
 
 	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
+
+	// ReturnedAt When the item last came back from a snooze.
+	ReturnedAt *time.Time `json:"returned_at,omitempty"`
+
+	// Sla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+	// (its current name) and that policy's minutes for the target then; absent when the policy is
+	// gone.
+	Sla *FeedSla `json:"sla,omitempty"`
+
+	// SnoozeUntilReply `true` while the item waits for the contact's reply.
+	SnoozeUntilReply *bool `json:"snooze_until_reply,omitempty"`
+
+	// SnoozedUntil When a snoozed item comes back; absent for one waiting for a reply and outside `snoozed`.
+	SnoozedUntil *time.Time `json:"snoozed_until,omitempty"`
+
+	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+	State FeedState `json:"state"`
 
 	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
@@ -18158,7 +18262,10 @@ type FeedPage struct {
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
-	// Unread Unread items over all pages.
+	// Total Items over all pages under the same filters.
+	Total int64 `json:"total"`
+
+	// Unread Unread items in `inbox` over all pages, whatever the filters.
 	Unread int64 `json:"unread"`
 }
 
@@ -18177,6 +18284,45 @@ type FeedReadRequest struct {
 	ConversationId *uuid.UUID   `json:"conversation_id,omitempty"`
 	Ids            *[]uuid.UUID `json:"ids,omitempty"`
 }
+
+// FeedSla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+// (its current name) and that policy's minutes for the target then; absent when the policy is
+// gone.
+type FeedSla struct {
+	PolicyId   uuid.UUID `json:"policy_id"`
+	PolicyName string    `json:"policy_name"`
+
+	// Target `first_reply`: from the contact's first message to the first public reply of a member or
+	// bot. `next_reply`: from a contact message that follows a reply to the next reply.
+	// `resolution`: from the conversation's creation to its first close.
+	Target SlaTargetName `json:"target"`
+
+	// TargetMinutes The policy's minutes for this target when it was missed.
+	TargetMinutes *int32 `json:"target_minutes,omitempty"`
+}
+
+// FeedSnooze defines model for FeedSnooze.
+type FeedSnooze struct {
+	// Snoozed Items snoozed by the call.
+	Snoozed int64 `json:"snoozed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedSnoozeRequest defines model for FeedSnoozeRequest.
+type FeedSnoozeRequest struct {
+	Ids []uuid.UUID `json:"ids"`
+
+	// Until 1 minute to 366 days ahead.
+	Until *time.Time `json:"until,omitempty"`
+
+	// UntilReply `true`: until the contact writes in the item's conversation.
+	UntilReply *bool `json:"until_reply,omitempty"`
+}
+
+// FeedState `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+type FeedState string
 
 // Feedback What a `feedback` conversation was sent with. Absent fields were not sent.
 type Feedback struct {
@@ -30866,6 +31012,18 @@ type ListFeedParams struct {
 	// Event Only items of these events.
 	Event *[]FeedEvent `form:"event,omitempty" json:"event,omitempty"`
 
+	// State Which list; `inbox` when absent.
+	State *FeedState `form:"state,omitempty" json:"state,omitempty"`
+
+	// InboxId Only items whose subject is in this inbox (`404` when the caller cannot see it).
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -30876,8 +31034,32 @@ type ListFeedParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetFeedCountsParams defines parameters for GetFeedCounts.
+type GetFeedCountsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// MarkFeedDoneParams defines parameters for MarkFeedDone.
+type MarkFeedDoneParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // MarkFeedReadParams defines parameters for MarkFeedRead.
 type MarkFeedReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SnoozeFeedParams defines parameters for SnoozeFeed.
+type SnoozeFeedParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -33241,8 +33423,14 @@ type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 // SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
 type SetMyAvatarMultipartRequestBody = AvatarUpload
 
+// MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
+type MarkFeedDoneJSONRequestBody = FeedDoneRequest
+
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
+
+// SnoozeFeedJSONRequestBody defines body for SnoozeFeed for application/json ContentType.
+type SnoozeFeedJSONRequestBody = FeedSnoozeRequest
 
 // LeaveWorkspaceJSONRequestBody defines body for LeaveWorkspace for application/json ContentType.
 type LeaveWorkspaceJSONRequestBody = MemberRemoval
@@ -46830,7 +47018,15 @@ type ClientInterface interface {
 	// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
 	// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
-	// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+	// panel. An item is about exactly one subject: a conversation, a broadcast
+	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+	// (`discussion_post`, shown to members who can see its inbox).
+	//
+	// Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+	// picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+	// waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+	// marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+	// under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
 	//
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -46839,6 +47035,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 	ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetFeedCounts Notification counts
+	//
+	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
+	// listed). Member sessions only.
+	//
+	// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
+	GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkFeedDoneWithBody Mark notifications done
+	//
+	// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+	// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+	MarkFeedDoneWithBody(ctx context.Context, params *MarkFeedDoneParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkFeedDone Mark notifications done
+	//
+	// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+	// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+	MarkFeedDone(ctx context.Context, params *MarkFeedDoneParams, body MarkFeedDoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarkFeedReadWithBody Mark notifications read
 	//
@@ -46865,6 +47099,40 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
 	MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SnoozeFeedWithBody Snooze notifications
+	//
+	// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+	// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+	// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+	// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+	// item takes it out of `done`.
+	//
+	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+	// job checks every minute. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+	SnoozeFeedWithBody(ctx context.Context, params *SnoozeFeedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SnoozeFeed Snooze notifications
+	//
+	// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+	// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+	// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+	// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+	// item takes it out of `done`.
+	//
+	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+	// job checks every minute. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+	SnoozeFeed(ctx context.Context, params *SnoozeFeedParams, body SnoozeFeedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMyInvites Invites waiting for the signed-in person
 	//
@@ -64853,7 +65121,15 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
 // (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
-// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+// panel. An item is about exactly one subject: a conversation, a broadcast
+// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+// (`discussion_post`, shown to members who can see its inbox).
+//
+// Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+// picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+// waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+// marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+// under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
 //
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -64863,6 +65139,74 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListFeedRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetFeedCounts Notification counts
+//
+// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+// items in `inbox` per event and per inbox (only events and inboxes with unread items are
+// listed). Member sessions only.
+//
+// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
+func (c *Client) GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFeedCountsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkFeedDoneWithBody Mark notifications done
+//
+// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+func (c *Client) MarkFeedDoneWithBody(ctx context.Context, params *MarkFeedDoneParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkFeedDoneRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkFeedDone Mark notifications done
+//
+// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+func (c *Client) MarkFeedDone(ctx context.Context, params *MarkFeedDoneParams, body MarkFeedDoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkFeedDoneRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -64909,6 +65253,60 @@ func (c *Client) MarkFeedReadWithBody(ctx context.Context, params *MarkFeedReadP
 // Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
 func (c *Client) MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarkFeedReadRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SnoozeFeedWithBody Snooze notifications
+//
+// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+// item takes it out of `done`.
+//
+// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+// job checks every minute. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+func (c *Client) SnoozeFeedWithBody(ctx context.Context, params *SnoozeFeedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSnoozeFeedRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SnoozeFeed Snooze notifications
+//
+// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+// item takes it out of `done`.
+//
+// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+// job checks every minute. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+func (c *Client) SnoozeFeed(ctx context.Context, params *SnoozeFeedParams, body SnoozeFeedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSnoozeFeedRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -96509,6 +96907,42 @@ func NewListFeedRequest(server string, params *ListFeedParams) (*http.Request, e
 
 		}
 
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", *params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -96562,6 +96996,114 @@ func NewListFeedRequest(server string, params *ListFeedParams) (*http.Request, e
 	return req, nil
 }
 
+// NewGetFeedCountsRequest constructs an http.Request for the GetFeedCounts method
+func NewGetFeedCountsRequest(server string, params *GetFeedCountsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/feed/counts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewMarkFeedDoneRequest calls the generic MarkFeedDone builder with application/json body
+func NewMarkFeedDoneRequest(server string, params *MarkFeedDoneParams, body MarkFeedDoneJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarkFeedDoneRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewMarkFeedDoneRequestWithBody constructs an http.Request for the MarkFeedDone method, with any body, and a specified content type
+func NewMarkFeedDoneRequestWithBody(server string, params *MarkFeedDoneParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/feed/done")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewMarkFeedReadRequest calls the generic MarkFeedRead builder with application/json body
 func NewMarkFeedReadRequest(server string, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -96583,6 +97125,72 @@ func NewMarkFeedReadRequestWithBody(server string, params *MarkFeedReadParams, c
 	}
 
 	operationPath := fmt.Sprintf("/v1/me/feed/read")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSnoozeFeedRequest calls the generic SnoozeFeed builder with application/json body
+func NewSnoozeFeedRequest(server string, params *SnoozeFeedParams, body SnoozeFeedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSnoozeFeedRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSnoozeFeedRequestWithBody constructs an http.Request for the SnoozeFeed method, with any body, and a specified content type
+func NewSnoozeFeedRequestWithBody(server string, params *SnoozeFeedParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/feed/snooze")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -116602,7 +117210,15 @@ type ClientWithResponsesInterface interface {
 	// theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
 	// (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
-	// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+	// panel. An item is about exactly one subject: a conversation, a broadcast
+	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+	// (`discussion_post`, shown to members who can see its inbox).
+	//
+	// Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+	// picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+	// waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+	// marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+	// under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
 	//
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -116613,6 +117229,46 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 	ListFeedWithResponse(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*ListFeedResponse, error)
+
+	// GetFeedCountsWithResponse Notification counts
+	//
+	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
+	// listed). Member sessions only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
+	GetFeedCountsWithResponse(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*GetFeedCountsResponse, error)
+
+	// MarkFeedDoneWithBodyWithResponse Mark notifications done
+	//
+	// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+	// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+	MarkFeedDoneWithBodyWithResponse(ctx context.Context, params *MarkFeedDoneParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkFeedDoneResponse, error)
+
+	// MarkFeedDoneWithResponse Mark notifications done
+	//
+	// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+	// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+	MarkFeedDoneWithResponse(ctx context.Context, params *MarkFeedDoneParams, body MarkFeedDoneJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedDoneResponse, error)
 
 	// MarkFeedReadWithBodyWithResponse Mark notifications read
 	//
@@ -116639,6 +117295,40 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
 	MarkFeedReadWithResponse(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error)
+
+	// SnoozeFeedWithBodyWithResponse Snooze notifications
+	//
+	// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+	// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+	// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+	// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+	// item takes it out of `done`.
+	//
+	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+	// job checks every minute. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+	SnoozeFeedWithBodyWithResponse(ctx context.Context, params *SnoozeFeedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SnoozeFeedResponse, error)
+
+	// SnoozeFeedWithResponse Snooze notifications
+	//
+	// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+	// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+	// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+	// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+	// item takes it out of `done`.
+	//
+	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+	// job checks every minute. Ids of items that are not the member's are ignored. Member
+	// sessions only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+	SnoozeFeedWithResponse(ctx context.Context, params *SnoozeFeedParams, body SnoozeFeedJSONRequestBody, reqEditors ...RequestEditorFn) (*SnoozeFeedResponse, error)
 
 	// ListMyInvitesWithResponse Invites waiting for the signed-in person
 	//
@@ -147529,6 +148219,123 @@ func (r ListFeedResponse) ContentType() string {
 	return ""
 }
 
+type GetFeedCountsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedCounts
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetFeedCountsResponse) GetJSON200() *FeedCounts {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetFeedCountsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetFeedCountsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetFeedCountsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFeedCountsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFeedCountsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetFeedCountsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarkFeedDoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedDone
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarkFeedDoneResponse) GetJSON200() *FeedDone {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r MarkFeedDoneResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r MarkFeedDoneResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r MarkFeedDoneResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r MarkFeedDoneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkFeedDoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkFeedDoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarkFeedDoneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MarkFeedReadResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -147585,6 +148392,68 @@ func (r MarkFeedReadResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarkFeedReadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SnoozeFeedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedSnooze
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SnoozeFeedResponse) GetJSON200() *FeedSnooze {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SnoozeFeedResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SnoozeFeedResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SnoozeFeedResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r SnoozeFeedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SnoozeFeedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SnoozeFeedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SnoozeFeedResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -171877,7 +172746,15 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
 // (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
-// panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+// panel. An item is about exactly one subject: a conversation, a broadcast
+// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+// (`discussion_post`, shown to members who can see its inbox).
+//
+// Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+// picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+// waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+// marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+// under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
 //
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -171893,6 +172770,64 @@ func (c *ClientWithResponses) ListFeedWithResponse(ctx context.Context, params *
 		return nil, err
 	}
 	return ParseListFeedResponse(rsp)
+}
+
+// GetFeedCountsWithResponse Notification counts
+//
+// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+// items in `inbox` per event and per inbox (only events and inboxes with unread items are
+// listed). Member sessions only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
+func (c *ClientWithResponses) GetFeedCountsWithResponse(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*GetFeedCountsResponse, error) {
+	rsp, err := c.GetFeedCounts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFeedCountsResponse(rsp)
+}
+
+// MarkFeedDoneWithBodyWithResponse Mark notifications done
+//
+// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+func (c *ClientWithResponses) MarkFeedDoneWithBodyWithResponse(ctx context.Context, params *MarkFeedDoneParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkFeedDoneResponse, error) {
+	rsp, err := c.MarkFeedDoneWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkFeedDoneResponse(rsp)
+}
+
+// MarkFeedDoneWithResponse Mark notifications done
+//
+// With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+// one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/done (the `MarkFeedDone` operationId).
+func (c *ClientWithResponses) MarkFeedDoneWithResponse(ctx context.Context, params *MarkFeedDoneParams, body MarkFeedDoneJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedDoneResponse, error) {
+	rsp, err := c.MarkFeedDone(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkFeedDoneResponse(rsp)
 }
 
 // MarkFeedReadWithBodyWithResponse Mark notifications read
@@ -171931,6 +172866,52 @@ func (c *ClientWithResponses) MarkFeedReadWithResponse(ctx context.Context, para
 		return nil, err
 	}
 	return ParseMarkFeedReadResponse(rsp)
+}
+
+// SnoozeFeedWithBodyWithResponse Snooze notifications
+//
+// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+// item takes it out of `done`.
+//
+// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+// job checks every minute. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+func (c *ClientWithResponses) SnoozeFeedWithBodyWithResponse(ctx context.Context, params *SnoozeFeedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SnoozeFeedResponse, error) {
+	rsp, err := c.SnoozeFeedWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSnoozeFeedResponse(rsp)
+}
+
+// SnoozeFeedWithResponse Snooze notifications
+//
+// Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+// ahead) or, with `until_reply: true`, until the contact next writes in the item's
+// conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+// must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+// item takes it out of `done`.
+//
+// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+// job checks every minute. Ids of items that are not the member's are ignored. Member
+// sessions only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/feed/snooze (the `SnoozeFeed` operationId).
+func (c *ClientWithResponses) SnoozeFeedWithResponse(ctx context.Context, params *SnoozeFeedParams, body SnoozeFeedJSONRequestBody, reqEditors ...RequestEditorFn) (*SnoozeFeedResponse, error) {
+	rsp, err := c.SnoozeFeed(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSnoozeFeedResponse(rsp)
 }
 
 // ListMyInvitesWithResponse Invites waiting for the signed-in person
@@ -198543,6 +199524,93 @@ func ParseListFeedResponse(rsp *http.Response) (*ListFeedResponse, error) {
 	return response, nil
 }
 
+// ParseGetFeedCountsResponse parses an HTTP response from a GetFeedCountsWithResponse call
+func ParseGetFeedCountsResponse(rsp *http.Response) (*GetFeedCountsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFeedCountsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedCounts
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarkFeedDoneResponse parses an HTTP response from a MarkFeedDoneWithResponse call
+func ParseMarkFeedDoneResponse(rsp *http.Response) (*MarkFeedDoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkFeedDoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedDone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMarkFeedReadResponse parses an HTTP response from a MarkFeedReadWithResponse call
 func ParseMarkFeedReadResponse(rsp *http.Response) (*MarkFeedReadResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -198559,6 +199627,53 @@ func ParseMarkFeedReadResponse(rsp *http.Response) (*MarkFeedReadResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest FeedRead
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSnoozeFeedResponse parses an HTTP response from a SnoozeFeedWithResponse call
+func ParseSnoozeFeedResponse(rsp *http.Response) (*SnoozeFeedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SnoozeFeedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedSnooze
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -12,13 +12,62 @@ import (
 	"uuid"
 )
 
+const countFeed = `-- name: CountFeed :one
+SELECT count(*) FROM member_feed f
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
+WHERE f.workspace_id = $1 AND f.member_id = $2
+  AND (NOT $3::bool OR f.read_at IS NULL)
+  AND (cardinality($4::text[]) = 0 OR f.event = ANY($4::text[]))
+  AND CASE $5::text
+      WHEN 'done' THEN f.done_at IS NOT NULL
+      WHEN 'snoozed' THEN f.done_at IS NULL AND (f.snoozed_until IS NOT NULL OR f.snooze_until_reply)
+      ELSE f.done_at IS NULL AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply END
+  AND ($6::uuid IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = $6::uuid)
+  AND ($7::uuid[] IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = ANY($7::uuid[]))
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($8::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+`
+
+type CountFeedParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	OnlyUnread  bool
+	Events      []string
+	State       string
+	InboxID     *uuid.UUID
+	InboxIds    []uuid.UUID
+	AllInboxes  bool
+}
+
+func (q *Queries) CountFeed(ctx context.Context, arg CountFeedParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countFeed,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.OnlyUnread,
+		arg.Events,
+		arg.State,
+		arg.InboxID,
+		arg.InboxIds,
+		arg.AllInboxes,
+	)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countUnreadFeed = `-- name: CountUnreadFeed :one
 SELECT count(*) FROM member_feed f
-JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
 WHERE f.workspace_id = $1 AND f.member_id = $2 AND f.read_at IS NULL
-  AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND f.done_at IS NULL AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $2))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
 `
 
 type CountUnreadFeedParams struct {
@@ -35,7 +84,8 @@ func (q *Queries) CountUnreadFeed(ctx context.Context, arg CountUnreadFeedParams
 }
 
 const deleteOldFeed = `-- name: DeleteOldFeed :execrows
-DELETE FROM member_feed WHERE workspace_id = $1 AND created_at < $2
+DELETE FROM member_feed
+WHERE workspace_id = $1 AND sort_at < $2 AND snoozed_until IS NULL AND NOT snooze_until_reply
 `
 
 type DeleteOldFeedParams struct {
@@ -51,17 +101,83 @@ func (q *Queries) DeleteOldFeed(ctx context.Context, arg DeleteOldFeedParams) (i
 	return result.RowsAffected(), nil
 }
 
+const feedCounts = `-- name: FeedCounts :many
+SELECT CASE WHEN f.done_at IS NOT NULL THEN 'done'
+            WHEN f.snoozed_until IS NOT NULL OR f.snooze_until_reply THEN 'snoozed'
+            ELSE 'inbox' END::text AS state,
+       f.event, coalesce(c.inbox_id, b.inbox_id, d.inbox_id)::uuid AS inbox_id, (f.read_at IS NULL)::bool AS unread, count(*) AS n
+FROM member_feed f
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
+WHERE f.workspace_id = $1 AND f.member_id = $2
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+GROUP BY 1, 2, 3, 4
+`
+
+type FeedCountsParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	AllInboxes  bool
+}
+
+type FeedCountsRow struct {
+	State   string
+	Event   string
+	InboxID uuid.UUID
+	Unread  bool
+	N       int64
+}
+
+func (q *Queries) FeedCounts(ctx context.Context, arg FeedCountsParams) ([]FeedCountsRow, error) {
+	rows, err := q.db.Query(ctx, feedCounts, arg.WorkspaceID, arg.MemberID, arg.AllInboxes)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []FeedCountsRow
+	for rows.Next() {
+		var i FeedCountsRow
+		if err := rows.Scan(
+			&i.State,
+			&i.Event,
+			&i.InboxID,
+			&i.Unread,
+			&i.N,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const insertFeedItems = `-- name: InsertFeedItems :exec
-INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, read_at)
-SELECT u.id, $1, u.member_id, $2, $3, $4, $5, $6,
-    CASE WHEN $4::uuid IS NOT NULL AND r.last_read_at >= $6 THEN r.last_read_at END
-FROM (SELECT unnest($7::uuid[]) AS id, unnest($8::uuid[]) AS member_id) u
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
+                         actor, created_at, sort_at, read_at)
+SELECT u.id, $1, u.member_id, $2, $3::uuid, $4, $5,
+    (SELECT cs.policy_id FROM conversation_sla cs
+     WHERE $5::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    (SELECT CASE $5::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
+                WHEN 'resolution' THEN sp.resolution_minutes END
+     FROM conversation_sla cs JOIN sla_policies sp ON sp.workspace_id = cs.workspace_id AND sp.id = cs.policy_id
+     WHERE $5::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    $6, $7, $7,
+    CASE WHEN $4::uuid IS NOT NULL AND r.last_read_at >= $7 THEN r.last_read_at END
+FROM (SELECT unnest($8::uuid[]) AS id, unnest($9::uuid[]) AS member_id) u
 LEFT JOIN conversation_reads r
-    ON r.workspace_id = $1 AND r.member_id = u.member_id AND r.conversation_id = $3
+    ON r.workspace_id = $1 AND r.member_id = u.member_id AND r.conversation_id = $3::uuid
 WHERE $4::uuid IS NOT NULL OR NOT EXISTS (
     SELECT 1 FROM member_feed x
-    WHERE x.workspace_id = $1 AND x.member_id = u.member_id AND x.conversation_id = $3
-      AND x.event = $2 AND x.message_id IS NULL AND x.read_at IS NULL)
+    WHERE x.workspace_id = $1 AND x.member_id = u.member_id AND x.conversation_id = $3::uuid
+      AND x.event = $2 AND x.message_id IS NULL AND x.read_at IS NULL
+      AND x.sla_target IS NOT DISTINCT FROM $5::text
+      AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
 ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
 `
 
@@ -70,6 +186,7 @@ type InsertFeedItemsParams struct {
 	Event          string
 	ConversationID uuid.UUID
 	MessageID      *uuid.UUID
+	SlaTarget      *string
 	Actor          string
 	Now            time.Time
 	Ids            []uuid.UUID
@@ -82,6 +199,7 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 		arg.Event,
 		arg.ConversationID,
 		arg.MessageID,
+		arg.SlaTarget,
 		arg.Actor,
 		arg.Now,
 		arg.Ids,
@@ -91,21 +209,33 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 }
 
 const listFeed = `-- name: ListFeed :many
-SELECT f.id, f.event, f.conversation_id, f.message_id, f.actor, f.created_at, (f.read_at IS NOT NULL)::bool AS read,
-       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.kind, '')::text AS message_kind
+SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
+       (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
+       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.kind, '')::text AS message_kind,
+       coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
+       f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes
 FROM member_feed f
-JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
 LEFT JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id AND m.redacted_at IS NULL
+LEFT JOIN sla_policies sp ON sp.workspace_id = f.workspace_id AND sp.id = f.sla_policy_id
 WHERE f.workspace_id = $1 AND f.member_id = $2
   AND (NOT $3::bool OR f.read_at IS NULL)
   AND (cardinality($4::text[]) = 0 OR f.event = ANY($4::text[]))
-  AND (($5::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND CASE $5::text
+      WHEN 'done' THEN f.done_at IS NOT NULL
+      WHEN 'snoozed' THEN f.done_at IS NULL AND (f.snoozed_until IS NOT NULL OR f.snooze_until_reply)
+      ELSE f.done_at IS NULL AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply END
+  AND ($6::uuid IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = $6::uuid)
+  AND ($7::uuid[] IS NULL OR coalesce(c.inbox_id, b.inbox_id, d.inbox_id) = ANY($7::uuid[]))
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL AND (($8::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $2))
-  AND ($6::timestamptz IS NULL
-       OR (f.created_at, f.id) < ($6::timestamptz, $7::uuid))
-ORDER BY f.created_at DESC, f.id DESC
-LIMIT $8
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = $2))
+  AND ($9::timestamptz IS NULL
+       OR (f.sort_at, f.id) < ($9::timestamptz, $10::uuid))
+ORDER BY f.sort_at DESC, f.id DESC
+LIMIT $11
 `
 
 type ListFeedParams struct {
@@ -113,6 +243,9 @@ type ListFeedParams struct {
 	MemberID    uuid.UUID
 	OnlyUnread  bool
 	Events      []string
+	State       string
+	InboxID     *uuid.UUID
+	InboxIds    []uuid.UUID
 	AllInboxes  bool
 	CursorAt    *time.Time
 	CursorID    *uuid.UUID
@@ -120,15 +253,29 @@ type ListFeedParams struct {
 }
 
 type ListFeedRow struct {
-	ID             uuid.UUID
-	Event          string
-	ConversationID uuid.UUID
-	MessageID      *uuid.UUID
-	Actor          string
-	CreatedAt      time.Time
-	Read           bool
-	Body           string
-	MessageKind    string
+	ID               uuid.UUID
+	Event            string
+	ConversationID   *uuid.UUID
+	BroadcastID      *uuid.UUID
+	DiscussionID     *uuid.UUID
+	MessageID        *uuid.UUID
+	Actor            string
+	CreatedAt        time.Time
+	Read             bool
+	DoneAt           *time.Time
+	SnoozedUntil     *time.Time
+	SnoozeUntilReply bool
+	ReturnedAt       *time.Time
+	SortAt           time.Time
+	Body             string
+	MessageKind      string
+	BroadcastName    string
+	DiscussionTitle  string
+	DiscussionKind   string
+	SlaTarget        *string
+	SlaPolicyID      *uuid.UUID
+	SlaPolicyName    string
+	SlaTargetMinutes *int32
 }
 
 func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedRow, error) {
@@ -137,6 +284,9 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 		arg.MemberID,
 		arg.OnlyUnread,
 		arg.Events,
+		arg.State,
+		arg.InboxID,
+		arg.InboxIds,
 		arg.AllInboxes,
 		arg.CursorAt,
 		arg.CursorID,
@@ -153,12 +303,26 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 			&i.ID,
 			&i.Event,
 			&i.ConversationID,
+			&i.BroadcastID,
+			&i.DiscussionID,
 			&i.MessageID,
 			&i.Actor,
 			&i.CreatedAt,
 			&i.Read,
+			&i.DoneAt,
+			&i.SnoozedUntil,
+			&i.SnoozeUntilReply,
+			&i.ReturnedAt,
+			&i.SortAt,
 			&i.Body,
 			&i.MessageKind,
+			&i.BroadcastName,
+			&i.DiscussionTitle,
+			&i.DiscussionKind,
+			&i.SlaTarget,
+			&i.SlaPolicyID,
+			&i.SlaPolicyName,
+			&i.SlaTargetMinutes,
 		); err != nil {
 			return nil, err
 		}
@@ -168,6 +332,37 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 		return nil, err
 	}
 	return items, nil
+}
+
+const markFeedDone = `-- name: MarkFeedDone :execrows
+UPDATE member_feed f SET done_at = $1, snoozed_until = NULL, snooze_until_reply = false
+WHERE f.workspace_id = $2 AND f.member_id = $3 AND f.done_at IS NULL
+  AND (($4::bool AND f.snoozed_until IS NULL AND NOT f.snooze_until_reply)
+       OR f.id = ANY($5::uuid[]) OR f.conversation_id = $6::uuid)
+`
+
+type MarkFeedDoneParams struct {
+	Now            *time.Time
+	WorkspaceID    uuid.UUID
+	MemberID       uuid.UUID
+	Every          bool
+	Ids            []uuid.UUID
+	ConversationID *uuid.UUID
+}
+
+func (q *Queries) MarkFeedDone(ctx context.Context, arg MarkFeedDoneParams) (int64, error) {
+	result, err := q.db.Exec(ctx, markFeedDone,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Every,
+		arg.Ids,
+		arg.ConversationID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const markFeedRead = `-- name: MarkFeedRead :execrows
@@ -202,7 +397,7 @@ func (q *Queries) MarkFeedRead(ctx context.Context, arg MarkFeedReadParams) (int
 
 const markFeedReadUpTo = `-- name: MarkFeedReadUpTo :exec
 UPDATE member_feed SET read_at = $1
-WHERE workspace_id = $2 AND member_id = $3 AND conversation_id = $4
+WHERE workspace_id = $2 AND member_id = $3 AND conversation_id = $4::uuid
   AND read_at IS NULL AND (created_at <= $5 OR message_id IS NULL OR event = 'scheduled_send_failed')
 `
 
@@ -223,4 +418,103 @@ func (q *Queries) MarkFeedReadUpTo(ctx context.Context, arg MarkFeedReadUpToPara
 		arg.UpTo,
 	)
 	return err
+}
+
+const snoozeFeed = `-- name: SnoozeFeed :execrows
+UPDATE member_feed SET snoozed_until = $1, snooze_until_reply = $2::bool, done_at = NULL
+WHERE workspace_id = $3 AND member_id = $4 AND id = ANY($5::uuid[])
+  AND (NOT $2::bool OR conversation_id IS NOT NULL)
+`
+
+type SnoozeFeedParams struct {
+	Until       *time.Time
+	UntilReply  bool
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Ids         []uuid.UUID
+}
+
+func (q *Queries) SnoozeFeed(ctx context.Context, arg SnoozeFeedParams) (int64, error) {
+	result, err := q.db.Exec(ctx, snoozeFeed,
+		arg.Until,
+		arg.UntilReply,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Ids,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const undoFeedDone = `-- name: UndoFeedDone :execrows
+UPDATE member_feed f SET done_at = NULL
+WHERE f.workspace_id = $1 AND f.member_id = $2 AND f.done_at IS NOT NULL
+  AND ($3::bool OR f.id = ANY($4::uuid[]) OR f.conversation_id = $5::uuid)
+`
+
+type UndoFeedDoneParams struct {
+	WorkspaceID    uuid.UUID
+	MemberID       uuid.UUID
+	Every          bool
+	Ids            []uuid.UUID
+	ConversationID *uuid.UUID
+}
+
+func (q *Queries) UndoFeedDone(ctx context.Context, arg UndoFeedDoneParams) (int64, error) {
+	result, err := q.db.Exec(ctx, undoFeedDone,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Every,
+		arg.Ids,
+		arg.ConversationID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const wakeDueFeed = `-- name: WakeDueFeed :execrows
+UPDATE member_feed f SET snoozed_until = NULL, returned_at = $1, sort_at = $1, read_at = NULL
+WHERE f.workspace_id = $2 AND f.id IN (
+    SELECT x.id FROM member_feed x
+    WHERE x.workspace_id = $2 AND x.snoozed_until <= $1 AND x.done_at IS NULL
+    ORDER BY x.snoozed_until
+    LIMIT $3
+    FOR UPDATE SKIP LOCKED)
+`
+
+type WakeDueFeedParams struct {
+	Now         *time.Time
+	WorkspaceID uuid.UUID
+	Lim         int32
+}
+
+func (q *Queries) WakeDueFeed(ctx context.Context, arg WakeDueFeedParams) (int64, error) {
+	result, err := q.db.Exec(ctx, wakeDueFeed, arg.Now, arg.WorkspaceID, arg.Lim)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const wakeFeedOnReply = `-- name: WakeFeedOnReply :execrows
+UPDATE member_feed SET snooze_until_reply = false, returned_at = $1, sort_at = $1, read_at = NULL
+WHERE workspace_id = $2 AND conversation_id = $3::uuid AND snooze_until_reply AND done_at IS NULL
+`
+
+type WakeFeedOnReplyParams struct {
+	Now            *time.Time
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) WakeFeedOnReply(ctx context.Context, arg WakeFeedOnReplyParams) (int64, error) {
+	result, err := q.db.Exec(ctx, wakeFeedOnReply, arg.Now, arg.WorkspaceID, arg.ConversationID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }

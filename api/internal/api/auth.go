@@ -87,6 +87,9 @@ var operationAccess = map[string]access{
 	"MarkMentionsSeen":       accessMember,
 	"ListFeed":               accessMember,
 	"MarkFeedRead":           accessMember,
+	"SnoozeFeed":             accessMember,
+	"MarkFeedDone":           accessMember,
+	"GetFeedCounts":          accessMember,
 
 	"UpdateSlack":        accessMember,
 	"DisconnectSlack":    accessMember,

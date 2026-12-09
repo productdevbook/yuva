@@ -120,7 +120,7 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 				to = append(to, r.ID)
 			}
 		}
-		if err := recordFeed(ctx, s.st.Queries, ws, oas.FeedSlaBreached, to, c.ID, nil, "", now); err != nil {
+		if err := recordSLAFeed(ctx, s.st.Queries, ws, to, c.ID, a.Target, now); err != nil {
 			return err
 		}
 	}

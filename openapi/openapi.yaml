@@ -1915,7 +1915,15 @@ paths:
         theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
         (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
         but an item is kept whatever the member's notification settings, availability or open
-        panel. The page carries `unread`, the number of unread items over all pages, for a badge.
+        panel. An item is about exactly one subject: a conversation, a broadcast
+        (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
+        (`discussion_post`, shown to members who can see its inbox).
+
+        Items are ordered by when they arrived or last came back from a snooze, newest first. `state`
+        picks the list: `inbox` (the default) holds items neither done nor snoozed, `snoozed` those
+        waiting for their time or for the contact's reply (`POST /v1/me/feed/snooze`), `done` those
+        marked done (`POST /v1/me/feed/done`). The page carries `total`, the items over all pages
+        under the same filters, and `unread`, the unread items in `inbox` over all pages, for a badge.
 
         An item is read once the member reads its conversation past it (`POST
         /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
@@ -1938,6 +1946,18 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/FeedEvent"
+        - name: state
+          in: query
+          description: Which list; `inbox` when absent.
+          schema:
+            $ref: "#/components/schemas/FeedState"
+        - name: inbox_id
+          in: query
+          description: Only items whose subject is in this inbox (`404` when the caller cannot see it).
+          schema:
+            type: string
+            format: uuid
+        - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/Cursor"
         - $ref: "#/components/parameters/Limit"
       responses:
@@ -1982,6 +2002,100 @@ paths:
                 $ref: "#/components/schemas/FeedRead"
         "400":
           $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/me/feed/snooze:
+    post:
+      operationId: snoozeFeed
+      summary: Snooze notifications
+      description: |
+        Moves the calling member's items in `ids` to `snoozed` until `until` (1 minute to 366 days
+        ahead) or, with `until_reply: true`, until the contact next writes in the item's
+        conversation; a note does not wake it. Exactly one of the two. An item waiting for a reply
+        must be about a conversation; other items in `ids` are left as they are. Snoozing a done
+        item takes it out of `done`.
+
+        When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
+        job checks every minute. Ids of items that are not the member's are ignored. Member
+        sessions only.
+      tags: [notifications]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedSnoozeRequest"
+      responses:
+        "200":
+          description: How many were snoozed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedSnooze"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/me/feed/done:
+    post:
+      operationId: markFeedDone
+      summary: Mark notifications done
+      description: |
+        With `done: true` moves the calling member's items to `done`: the ones in `ids`, those of
+        one conversation (`conversation_id`), or, with `all: true`, every item in `inbox`. A
+        snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
+        back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
+        `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
+        sessions only.
+      tags: [notifications]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedDoneRequest"
+      responses:
+        "200":
+          description: How many changed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedDone"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/me/feed/counts:
+    get:
+      operationId: getFeedCounts
+      summary: Notification counts
+      description: |
+        The calling member's counts over the items `GET /v1/me/feed` would list without filters:
+        unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
+        items in `inbox` per event and per inbox (only events and inboxes with unread items are
+        listed). Member sessions only.
+      tags: [notifications]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The counts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedCounts"
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -28204,11 +28318,17 @@ components:
           description: Unseen mentions over all pages.
     FeedEvent:
       type: string
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded]
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost]
+    FeedState:
+      type: string
+      description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
+      enum: [inbox, snoozed, done]
+      x-enum-varnames: [FeedStateInbox, FeedStateSnoozed, FeedStateDone]
     FeedItem:
       type: object
-      required: [id, event, conversation, created_at, read]
+      description: Exactly one of `conversation`, `broadcast` and `discussion` is present.
+      required: [id, event, created_at, read, state]
       properties:
         id:
           type: string
@@ -28217,6 +28337,10 @@ components:
           $ref: "#/components/schemas/FeedEvent"
         conversation:
           $ref: "#/components/schemas/ConversationSummary"
+        broadcast:
+          $ref: "#/components/schemas/FeedBroadcast"
+        discussion:
+          $ref: "#/components/schemas/FeedDiscussion"
         message_id:
           type: string
           format: uuid
@@ -28227,14 +28351,68 @@ components:
         text:
           type: string
           description: For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+        sla:
+          $ref: "#/components/schemas/FeedSla"
         created_at:
           type: string
           format: date-time
         read:
           type: boolean
+        state:
+          $ref: "#/components/schemas/FeedState"
+        snoozed_until:
+          type: string
+          format: date-time
+          description: When a snoozed item comes back; absent for one waiting for a reply and outside `snoozed`.
+        snooze_until_reply:
+          type: boolean
+          description: "`true` while the item waits for the contact's reply."
+        returned_at:
+          type: string
+          format: date-time
+          description: When the item last came back from a snooze.
+    FeedBroadcast:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    FeedDiscussion:
+      type: object
+      required: [id, title, kind]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        kind:
+          $ref: "#/components/schemas/DiscussionKind"
+    FeedSla:
+      type: object
+      description: |
+        For `sla_breached`, the target that was missed, the policy that applied when it was missed
+        (its current name) and that policy's minutes for the target then; absent when the policy is
+        gone.
+      required: [target, policy_id, policy_name]
+      properties:
+        target:
+          $ref: "#/components/schemas/SlaTargetName"
+        policy_id:
+          type: string
+          format: uuid
+        policy_name:
+          type: string
+        target_minutes:
+          type: integer
+          format: int32
+          description: The policy's minutes for this target when it was missed.
     FeedPage:
       type: object
-      required: [items, unread]
+      required: [items, total, unread]
       properties:
         items:
           type: array
@@ -28243,10 +28421,14 @@ components:
         next_cursor:
           type: string
           description: Absent on the last page.
+        total:
+          type: integer
+          format: int64
+          description: Items over all pages under the same filters.
         unread:
           type: integer
           format: int64
-          description: Unread items over all pages.
+          description: Unread items in `inbox` over all pages, whatever the filters.
     FeedReadRequest:
       type: object
       properties:
@@ -28273,6 +28455,107 @@ components:
           type: integer
           format: int64
           description: Unread items left over all pages.
+    FeedSnoozeRequest:
+      type: object
+      required: [ids]
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: string
+            format: uuid
+        until:
+          type: string
+          format: date-time
+          description: 1 minute to 366 days ahead.
+        until_reply:
+          type: boolean
+          description: "`true`: until the contact writes in the item's conversation."
+    FeedSnooze:
+      type: object
+      required: [snoozed, unread]
+      properties:
+        snoozed:
+          type: integer
+          format: int64
+          description: Items snoozed by the call.
+        unread:
+          type: integer
+          format: int64
+          description: Unread items in `inbox` over all pages.
+    FeedDoneRequest:
+      type: object
+      required: [done]
+      properties:
+        ids:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+            format: uuid
+        conversation_id:
+          type: string
+          format: uuid
+        all:
+          type: boolean
+        done:
+          type: boolean
+          description: "`false` undoes it."
+    FeedDone:
+      type: object
+      required: [changed, unread]
+      properties:
+        changed:
+          type: integer
+          format: int64
+          description: Items whose state the call changed.
+        unread:
+          type: integer
+          format: int64
+          description: Unread items in `inbox` over all pages.
+    FeedCounts:
+      type: object
+      required: [unread, snoozed, done, events, inboxes]
+      properties:
+        unread:
+          type: integer
+          format: int64
+          description: Unread items in `inbox`.
+        snoozed:
+          type: integer
+          format: int64
+        done:
+          type: integer
+          format: int64
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeedEventCount"
+        inboxes:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeedInboxCount"
+    FeedEventCount:
+      type: object
+      required: [event, unread]
+      properties:
+        event:
+          $ref: "#/components/schemas/FeedEvent"
+        unread:
+          type: integer
+          format: int64
+    FeedInboxCount:
+      type: object
+      required: [id, unread]
+      properties:
+        id:
+          type: string
+          format: uuid
+        unread:
+          type: integer
+          format: int64
     MentionsSeen:
       type: object
       required: [marked, unseen]

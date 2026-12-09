@@ -1762,15 +1762,25 @@ type MemberAddress struct {
 }
 
 type MemberFeed struct {
-	ID             uuid.UUID
-	WorkspaceID    uuid.UUID
-	MemberID       uuid.UUID
-	Event          string
-	ConversationID uuid.UUID
-	MessageID      *uuid.UUID
-	Actor          string
-	CreatedAt      time.Time
-	ReadAt         *time.Time
+	ID               uuid.UUID
+	WorkspaceID      uuid.UUID
+	MemberID         uuid.UUID
+	Event            string
+	ConversationID   *uuid.UUID
+	MessageID        *uuid.UUID
+	Actor            string
+	CreatedAt        time.Time
+	ReadAt           *time.Time
+	BroadcastID      *uuid.UUID
+	DiscussionID     *uuid.UUID
+	SlaTarget        *string
+	SlaPolicyID      *uuid.UUID
+	SlaTargetMinutes *int32
+	DoneAt           *time.Time
+	SnoozedUntil     *time.Time
+	SnoozeUntilReply bool
+	ReturnedAt       *time.Time
+	SortAt           time.Time
 }
 
 type MemberInboxAccess struct {

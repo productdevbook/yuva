@@ -54,6 +54,7 @@ const (
 	IssueSweepInterval          = 15 * time.Minute
 	SnoozeWakeInterval          = time.Minute
 	AvailabilityWakeInterval    = time.Minute
+	FeedWakeInterval            = time.Minute
 	SLASweepInterval            = time.Minute
 	AutomationIdleInterval      = 5 * time.Minute
 	AssignSweepInterval         = time.Minute
@@ -194,6 +195,9 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(AvailabilityWakeInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return AvailabilityWakeArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "availability_wake", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(FeedWakeInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return FeedWakeArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "feed_wake", RunOnStart: true}),
 		river.NewPeriodicJob(river.PeriodicInterval(SLASweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SLASweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "sla_sweep", RunOnStart: true}),
@@ -411,6 +415,18 @@ type AvailabilityWakeArgs struct{}
 func (AvailabilityWakeArgs) Kind() string { return "availability_wake" }
 
 func (AvailabilityWakeArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
+		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
+	}}}
+}
+
+// FeedWakeArgs is worked by the api package: it brings back the notification feed items whose
+// snoozed_until passed.
+type FeedWakeArgs struct{}
+
+func (FeedWakeArgs) Kind() string { return "feed_wake" }
+
+func (FeedWakeArgs) InsertOpts() river.InsertOpts {
 	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
 		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
 	}}}

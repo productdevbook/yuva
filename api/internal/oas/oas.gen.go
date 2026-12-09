@@ -4084,18 +4084,24 @@ func (e EventType) Valid() bool {
 
 // Defines values for FeedEvent.
 const (
-	FeedAssignedToMe        FeedEvent = "assigned_to_me"
-	FeedForwardAnswer       FeedEvent = "forward_answer"
-	FeedMailForwarded       FeedEvent = "mail_forwarded"
-	FeedMentioned           FeedEvent = "mentioned"
-	FeedScheduledSendFailed FeedEvent = "scheduled_send_failed"
-	FeedSlaBreached         FeedEvent = "sla_breached"
+	FeedAssignedToMe               FeedEvent = "assigned_to_me"
+	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
+	FeedDiscussionPost             FeedEvent = "discussion_post"
+	FeedForwardAnswer              FeedEvent = "forward_answer"
+	FeedMailForwarded              FeedEvent = "mail_forwarded"
+	FeedMentioned                  FeedEvent = "mentioned"
+	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
+	FeedSlaBreached                FeedEvent = "sla_breached"
 )
 
 // Valid indicates whether the value is a known member of the FeedEvent enum.
 func (e FeedEvent) Valid() bool {
 	switch e {
 	case FeedAssignedToMe:
+		return true
+	case FeedBroadcastApprovalRequested:
+		return true
+	case FeedDiscussionPost:
 		return true
 	case FeedForwardAnswer:
 		return true
@@ -4106,6 +4112,27 @@ func (e FeedEvent) Valid() bool {
 	case FeedScheduledSendFailed:
 		return true
 	case FeedSlaBreached:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedState.
+const (
+	FeedStateDone    FeedState = "done"
+	FeedStateInbox   FeedState = "inbox"
+	FeedStateSnoozed FeedState = "snoozed"
+)
+
+// Valid indicates whether the value is a known member of the FeedState enum.
+func (e FeedState) Valid() bool {
+	switch e {
+	case FeedStateDone:
+		return true
+	case FeedStateInbox:
+		return true
+	case FeedStateSnoozed:
 		return true
 	default:
 		return false
@@ -18083,23 +18110,100 @@ type ExternalId struct {
 	Verified *bool `json:"verified,omitempty"`
 }
 
+// FeedBroadcast defines model for FeedBroadcast.
+type FeedBroadcast struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+// FeedCounts defines model for FeedCounts.
+type FeedCounts struct {
+	Done    int64            `json:"done"`
+	Events  []FeedEventCount `json:"events"`
+	Inboxes []FeedInboxCount `json:"inboxes"`
+	Snoozed int64            `json:"snoozed"`
+
+	// Unread Unread items in `inbox`.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDiscussion defines model for FeedDiscussion.
+type FeedDiscussion struct {
+	Id uuid.UUID `json:"id"`
+
+	// Kind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
+	// to no page and has a `stage`.
+	Kind  DiscussionKind `json:"kind"`
+	Title string         `json:"title"`
+}
+
+// FeedDone defines model for FeedDone.
+type FeedDone struct {
+	// Changed Items whose state the call changed.
+	Changed int64 `json:"changed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDoneRequest defines model for FeedDoneRequest.
+type FeedDoneRequest struct {
+	All            *bool      `json:"all,omitempty"`
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Done `false` undoes it.
+	Done bool         `json:"done"`
+	Ids  *[]uuid.UUID `json:"ids,omitempty"`
+}
+
 // FeedEvent defines model for FeedEvent.
 type FeedEvent string
 
-// FeedItem defines model for FeedItem.
+// FeedEventCount defines model for FeedEventCount.
+type FeedEventCount struct {
+	Event  FeedEvent `json:"event"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedInboxCount defines model for FeedInboxCount.
+type FeedInboxCount struct {
+	Id     uuid.UUID `json:"id"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
 	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
-	Actor *string `json:"actor,omitempty"`
+	Actor     *string        `json:"actor,omitempty"`
+	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
 
 	// Conversation Enough of a conversation to show where an item belongs.
-	Conversation ConversationSummary `json:"conversation"`
-	CreatedAt    time.Time           `json:"created_at"`
-	Event        FeedEvent           `json:"event"`
-	Id           uuid.UUID           `json:"id"`
+	Conversation *ConversationSummary `json:"conversation,omitempty"`
+	CreatedAt    time.Time            `json:"created_at"`
+	Discussion   *FeedDiscussion      `json:"discussion,omitempty"`
+	Event        FeedEvent            `json:"event"`
+	Id           uuid.UUID            `json:"id"`
 
 	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
+
+	// ReturnedAt When the item last came back from a snooze.
+	ReturnedAt *time.Time `json:"returned_at,omitempty"`
+
+	// Sla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+	// (its current name) and that policy's minutes for the target then; absent when the policy is
+	// gone.
+	Sla *FeedSla `json:"sla,omitempty"`
+
+	// SnoozeUntilReply `true` while the item waits for the contact's reply.
+	SnoozeUntilReply *bool `json:"snooze_until_reply,omitempty"`
+
+	// SnoozedUntil When a snoozed item comes back; absent for one waiting for a reply and outside `snoozed`.
+	SnoozedUntil *time.Time `json:"snoozed_until,omitempty"`
+
+	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+	State FeedState `json:"state"`
 
 	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
@@ -18112,7 +18216,10 @@ type FeedPage struct {
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
-	// Unread Unread items over all pages.
+	// Total Items over all pages under the same filters.
+	Total int64 `json:"total"`
+
+	// Unread Unread items in `inbox` over all pages, whatever the filters.
 	Unread int64 `json:"unread"`
 }
 
@@ -18131,6 +18238,45 @@ type FeedReadRequest struct {
 	ConversationId *uuid.UUID   `json:"conversation_id,omitempty"`
 	Ids            *[]uuid.UUID `json:"ids,omitempty"`
 }
+
+// FeedSla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+// (its current name) and that policy's minutes for the target then; absent when the policy is
+// gone.
+type FeedSla struct {
+	PolicyId   uuid.UUID `json:"policy_id"`
+	PolicyName string    `json:"policy_name"`
+
+	// Target `first_reply`: from the contact's first message to the first public reply of a member or
+	// bot. `next_reply`: from a contact message that follows a reply to the next reply.
+	// `resolution`: from the conversation's creation to its first close.
+	Target SlaTargetName `json:"target"`
+
+	// TargetMinutes The policy's minutes for this target when it was missed.
+	TargetMinutes *int32 `json:"target_minutes,omitempty"`
+}
+
+// FeedSnooze defines model for FeedSnooze.
+type FeedSnooze struct {
+	// Snoozed Items snoozed by the call.
+	Snoozed int64 `json:"snoozed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedSnoozeRequest defines model for FeedSnoozeRequest.
+type FeedSnoozeRequest struct {
+	Ids []uuid.UUID `json:"ids"`
+
+	// Until 1 minute to 366 days ahead.
+	Until *time.Time `json:"until,omitempty"`
+
+	// UntilReply `true`: until the contact writes in the item's conversation.
+	UntilReply *bool `json:"until_reply,omitempty"`
+}
+
+// FeedState `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+type FeedState string
 
 // Feedback What a `feedback` conversation was sent with. Absent fields were not sent.
 type Feedback struct {
@@ -30766,6 +30912,18 @@ type ListFeedParams struct {
 	// Event Only items of these events.
 	Event *[]FeedEvent `form:"event,omitempty" json:"event,omitempty"`
 
+	// State Which list; `inbox` when absent.
+	State *FeedState `form:"state,omitempty" json:"state,omitempty"`
+
+	// InboxId Only items whose subject is in this inbox (`404` when the caller cannot see it).
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -30776,8 +30934,32 @@ type ListFeedParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetFeedCountsParams defines parameters for GetFeedCounts.
+type GetFeedCountsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// MarkFeedDoneParams defines parameters for MarkFeedDone.
+type MarkFeedDoneParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // MarkFeedReadParams defines parameters for MarkFeedRead.
 type MarkFeedReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SnoozeFeedParams defines parameters for SnoozeFeed.
+type SnoozeFeedParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -33126,8 +33308,14 @@ type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 // SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
 type SetMyAvatarMultipartRequestBody = AvatarUpload
 
+// MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
+type MarkFeedDoneJSONRequestBody = FeedDoneRequest
+
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
+
+// SnoozeFeedJSONRequestBody defines body for SnoozeFeed for application/json ContentType.
+type SnoozeFeedJSONRequestBody = FeedSnoozeRequest
 
 // LeaveWorkspaceJSONRequestBody defines body for LeaveWorkspace for application/json ContentType.
 type LeaveWorkspaceJSONRequestBody = MemberRemoval
@@ -38783,9 +38971,18 @@ type ServerInterface interface {
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
+	// GetFeedCounts Notification counts
+	// (GET /v1/me/feed/counts)
+	GetFeedCounts(w http.ResponseWriter, r *http.Request, params GetFeedCountsParams)
+	// MarkFeedDone Mark notifications done
+	// (POST /v1/me/feed/done)
+	MarkFeedDone(w http.ResponseWriter, r *http.Request, params MarkFeedDoneParams)
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams)
+	// SnoozeFeed Snooze notifications
+	// (POST /v1/me/feed/snooze)
+	SnoozeFeed(w http.ResponseWriter, r *http.Request, params SnoozeFeedParams)
 	// ListMyInvites Invites waiting for the signed-in person
 	// (GET /v1/me/invites)
 	ListMyInvites(w http.ResponseWriter, r *http.Request)
@@ -62155,6 +62352,45 @@ func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "cursor" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -62204,6 +62440,107 @@ func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListFeed(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFeedCounts operation middleware
+func (siw *ServerInterfaceWrapper) GetFeedCounts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetFeedCountsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFeedCounts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MarkFeedDone operation middleware
+func (siw *ServerInterfaceWrapper) MarkFeedDone(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MarkFeedDoneParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MarkFeedDone(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -62264,6 +62601,66 @@ func (siw *ServerInterfaceWrapper) MarkFeedRead(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.MarkFeedRead(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SnoozeFeed operation middleware
+func (siw *ServerInterfaceWrapper) SnoozeFeed(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SnoozeFeedParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SnoozeFeed(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -72098,6 +72495,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/mentions/{noteId}/seen", wrapper.MarkMentionSeen)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/feed", wrapper.ListFeed)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/read", wrapper.MarkFeedRead)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/snooze", wrapper.SnoozeFeed)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/done", wrapper.MarkFeedDone)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/feed/counts", wrapper.GetFeedCounts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/account", wrapper.GetReaderAccount)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/account", wrapper.UpdateReaderAccount)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/account/reader-tokens", wrapper.CreateReaderToken)
@@ -108409,6 +108809,125 @@ func (response ListFeed403ApplicationProblemPlusJSONResponse) VisitListFeedRespo
 	return err
 }
 
+type GetFeedCountsRequestObject struct {
+	Params GetFeedCountsParams
+}
+
+type GetFeedCountsResponseObject interface {
+	VisitGetFeedCountsResponse(w http.ResponseWriter) error
+}
+
+type GetFeedCounts200JSONResponse FeedCounts
+
+func (response GetFeedCounts200JSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFeedCounts401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetFeedCounts401ApplicationProblemPlusJSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFeedCounts403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetFeedCounts403ApplicationProblemPlusJSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDoneRequestObject struct {
+	Params MarkFeedDoneParams
+	Body   *MarkFeedDoneJSONRequestBody
+}
+
+type MarkFeedDoneResponseObject interface {
+	VisitMarkFeedDoneResponse(w http.ResponseWriter) error
+}
+
+type MarkFeedDone200JSONResponse FeedDone
+
+func (response MarkFeedDone200JSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MarkFeedDone400ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone401ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedDone401ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone403ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedDone403ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type MarkFeedReadRequestObject struct {
 	Params MarkFeedReadParams
 	Body   *MarkFeedReadJSONRequestBody
@@ -108465,6 +108984,73 @@ func (response MarkFeedRead401ApplicationProblemPlusJSONResponse) VisitMarkFeedR
 type MarkFeedRead403ApplicationProblemPlusJSONResponse Problem
 
 func (response MarkFeedRead403ApplicationProblemPlusJSONResponse) VisitMarkFeedReadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeedRequestObject struct {
+	Params SnoozeFeedParams
+	Body   *SnoozeFeedJSONRequestBody
+}
+
+type SnoozeFeedResponseObject interface {
+	VisitSnoozeFeedResponse(w http.ResponseWriter) error
+}
+
+type SnoozeFeed200JSONResponse FeedSnooze
+
+func (response SnoozeFeed200JSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SnoozeFeed400ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed401ApplicationProblemPlusJSONResponse Problem
+
+func (response SnoozeFeed401ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed403ApplicationProblemPlusJSONResponse Problem
+
+func (response SnoozeFeed403ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -122913,9 +123499,18 @@ type StrictServerInterface interface {
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
+	// GetFeedCounts Notification counts
+	// (GET /v1/me/feed/counts)
+	GetFeedCounts(ctx context.Context, request GetFeedCountsRequestObject) (GetFeedCountsResponseObject, error)
+	// MarkFeedDone Mark notifications done
+	// (POST /v1/me/feed/done)
+	MarkFeedDone(ctx context.Context, request MarkFeedDoneRequestObject) (MarkFeedDoneResponseObject, error)
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(ctx context.Context, request MarkFeedReadRequestObject) (MarkFeedReadResponseObject, error)
+	// SnoozeFeed Snooze notifications
+	// (POST /v1/me/feed/snooze)
+	SnoozeFeed(ctx context.Context, request SnoozeFeedRequestObject) (SnoozeFeedResponseObject, error)
 	// ListMyInvites Invites waiting for the signed-in person
 	// (GET /v1/me/invites)
 	ListMyInvites(ctx context.Context, request ListMyInvitesRequestObject) (ListMyInvitesResponseObject, error)
@@ -135206,6 +135801,65 @@ func (sh *strictHandler) ListFeed(w http.ResponseWriter, r *http.Request, params
 	}
 }
 
+// GetFeedCounts operation middleware
+func (sh *strictHandler) GetFeedCounts(w http.ResponseWriter, r *http.Request, params GetFeedCountsParams) {
+	var request GetFeedCountsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetFeedCounts(ctx, request.(GetFeedCountsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetFeedCounts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetFeedCountsResponseObject); ok {
+		if err := validResponse.VisitGetFeedCountsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// MarkFeedDone operation middleware
+func (sh *strictHandler) MarkFeedDone(w http.ResponseWriter, r *http.Request, params MarkFeedDoneParams) {
+	var request MarkFeedDoneRequestObject
+
+	request.Params = params
+
+	var body MarkFeedDoneJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MarkFeedDone(ctx, request.(MarkFeedDoneRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MarkFeedDone")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MarkFeedDoneResponseObject); ok {
+		if err := validResponse.VisitMarkFeedDoneResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // MarkFeedRead operation middleware
 func (sh *strictHandler) MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams) {
 	var request MarkFeedReadRequestObject
@@ -135232,6 +135886,39 @@ func (sh *strictHandler) MarkFeedRead(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(MarkFeedReadResponseObject); ok {
 		if err := validResponse.VisitMarkFeedReadResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SnoozeFeed operation middleware
+func (sh *strictHandler) SnoozeFeed(w http.ResponseWriter, r *http.Request, params SnoozeFeedParams) {
+	var request SnoozeFeedRequestObject
+
+	request.Params = params
+
+	var body SnoozeFeedJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SnoozeFeed(ctx, request.(SnoozeFeedRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SnoozeFeed")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SnoozeFeedResponseObject); ok {
+		if err := validResponse.VisitSnoozeFeedResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
