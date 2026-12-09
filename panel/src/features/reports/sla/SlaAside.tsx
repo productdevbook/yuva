@@ -5,6 +5,8 @@ import { Fragment } from "react"
 import { Link } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
+import { useReport } from "@/features/reports/data"
+import { slaCounts } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
 import { api, unwrap, type SlaState } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -58,6 +60,9 @@ export function SlaAside({ period }: { period: ReportPeriod }) {
           unit: m >= 60 ? "hour" : "minute",
           unitDisplay: "short",
         }).format(m >= 60 ? Math.round((m / 60) * 10) / 10 : m)
+  const byPolicy = useReport({ ...period.query, group_by: ["sla_policy"], metrics: ["sla"] }, period.valid).data?.groups
+  const outcome = (id: string) => slaCounts(byPolicy?.find((g) => g.key === id)?.totals)
+  const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
   const breachedN = count(breached)
   const soonN = count(soon)
   return (
@@ -94,6 +99,9 @@ export function SlaAside({ period }: { period: ReportPeriod }) {
               const first = minutes(p.first_reply_minutes)
               const next = minutes(p.next_reply_minutes)
               const done = minutes(p.resolution_minutes)
+              const { met, breached: missed } = outcome(p.id)
+              const metN = number.format(met)
+              const missedN = number.format(missed)
               return (
                 <li key={p.id} className="flex gap-2.5 text-sm">
                   <span className="grid size-5 shrink-0 place-items-center rounded border text-xs text-muted-foreground tabular-nums">
@@ -101,7 +109,12 @@ export function SlaAside({ period }: { period: ReportPeriod }) {
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="flex items-center gap-2 font-medium">
-                      <span className="truncate">{p.name}</span>
+                      <span className="flex-1 truncate">{p.name}</span>
+                      {met + missed > 0 && (
+                        <span className={missed > met ? "text-late tabular-nums" : "tabular-nums"}>
+                          {percent.format(met / (met + missed))}
+                        </span>
+                      )}
                       {!p.enabled && (
                         <span className="rounded-full border px-1.5 text-xs font-normal text-muted-foreground">
                           <Trans>Off</Trans>
@@ -129,6 +142,13 @@ export function SlaAside({ period }: { period: ReportPeriod }) {
                         .filter(Boolean)
                         .flatMap((x, n) => (n ? [", ", x] : [x]))}
                     </span>
+                    {met + missed > 0 && (
+                      <span className="text-[13px] text-muted-foreground">
+                        <Trans>
+                          {metN} met, {missedN} breached
+                        </Trans>
+                      </span>
+                    )}
                   </span>
                 </li>
               )

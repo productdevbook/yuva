@@ -15,6 +15,8 @@ import { SlaConversations } from "@/features/reports/sla/SlaConversations"
 import { SlaDaily } from "@/features/reports/sla/SlaDaily"
 import { SlaWhere } from "@/features/reports/sla/SlaWhere"
 import { DataNote } from "@/features/reports/SupportSummary"
+import { GoalNote } from "@/features/reports/targets/GoalNote"
+import type { ReportTarget } from "@/features/reports/targets/targets"
 import type { ReportValues } from "@/lib/api"
 
 type ReportSlaTarget = NonNullable<ReportValues["sla"]>["first_reply"]
@@ -30,11 +32,13 @@ function Targets({
   before,
   built,
   open,
+  targets,
 }: {
   now: ReportValues
   before?: ReportValues
   built?: string
   open: boolean
+  targets?: ReportTarget[]
 }) {
   const { t, i18n } = useLingui()
   const number = new Intl.NumberFormat(i18n.locale)
@@ -89,6 +93,7 @@ function Targets({
               shown: breachedText,
             },
           ]}
+          after={<GoalNote targets={targets} metric="sla_met_share" actual={rate} />}
         />
       </div>
       <Flush>
@@ -149,6 +154,7 @@ export function SlaReport({ period }: { period: ReportPeriod }) {
         before={before.data?.totals}
         built={data.built_until}
         open={period.range.to >= period.today}
+        targets={data.targets}
       />
       <SlaDaily period={period} />
       <SlaWhere period={period} />

@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRightIcon, CheckIcon, ClockAlertIcon } from "lucide-react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { Link } from "react-router"
 
@@ -10,28 +11,63 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/features/reports/Card"
-import { addDays, useRecentConversations } from "@/features/reports/data"
+import { addDays } from "@/features/reports/data"
 import type { ReportPeriod } from "@/features/reports/period"
 import { useNow } from "@/hooks/use-now"
-import type { ConversationListItem } from "@/lib/api"
+import { api, unwrap, type ConversationListItem, type ConversationSlaTarget } from "@/lib/api"
+import { keys } from "@/lib/keys"
+import { useSession } from "@/lib/session"
 import { useEnumText } from "@/lib/enums"
 import { formatShort, formatSpan } from "@/lib/format"
 import { memberName, useInboxes, useMemberMap, useSlaPolicies } from "@/lib/workspace"
 
 const SHOWN = 7
+const PAGES = 10
 
-type Late = { c: ConversationListItem; target: "first_reply" | "next_reply" | "resolution"; at: string; met?: string }
+type SlaTarget = ConversationSlaTarget["target"]
+
+type Late = { c: ConversationListItem; target?: SlaTarget; at: string; met?: string }
+
+export function breachRange(period: ReportPeriod) {
+  return {
+    sla_breached_after: new Date(`${period.range.from}T00:00:00`).toISOString(),
+    sla_breached_before: new Date(`${addDays(period.range.to, 1)}T00:00:00`).toISOString(),
+  }
+}
 
 function useLate(period: ReportPeriod) {
-  const since = new Date(`${period.range.from}T00:00:00`).toISOString()
-  const until = new Date(`${addDays(period.range.to, 1)}T00:00:00`).toISOString()
-  const recent = useRecentConversations(since, period.product)
-  const items: Late[] = (recent.data?.items ?? []).flatMap((c) => {
-    const hit = (c.sla?.targets ?? []).find((x) => x.breached_at && x.breached_at >= since && x.breached_at < until)
-    return hit ? [{ c, target: hit.target, at: hit.breached_at!, met: hit.met_at }] : []
+  const { workspaceId: ws } = useSession()
+  const range = breachRange(period)
+  const product = period.product || undefined
+  const list = useQuery({
+    queryKey: [...keys.stats(ws), "breached", range, product],
+    queryFn: async () => {
+      const items: ConversationListItem[] = []
+      let cursor: string | undefined
+      for (let i = 0; i < PAGES; i++) {
+        const page = await unwrap(
+          api.GET("/v1/conversations", {
+            params: { query: { ...range, product_inbox_id: product, cursor, limit: 100 } },
+          })
+        )
+        items.push(...page.items)
+        cursor = page.next_cursor
+        if (!cursor) return { items, complete: true }
+      }
+      return { items, complete: false }
+    },
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
+    enabled: period.valid,
+  })
+  const { sla_breached_after: since, sla_breached_before: until } = range
+  const items: Late[] = (list.data?.items ?? []).map((c) => {
+    const breached = (c.sla?.targets ?? []).filter((x) => x.breached_at)
+    const hit = breached.find((x) => x.breached_at! >= since && x.breached_at! < until) ?? breached[0]
+    return { c, target: hit?.target, at: hit?.breached_at ?? c.last_activity_at ?? since, met: hit?.met_at }
   })
   items.sort((a, b) => Number(!!a.met) - Number(!!b.met) || b.at.localeCompare(a.at))
-  return { items, loading: recent.isPending }
+  return { items, loading: list.isPending, complete: list.data?.complete ?? true }
 }
 
 function Row({ late, now }: { late: Late; now: number }) {
@@ -44,7 +80,11 @@ function Row({ late, now }: { late: Late; now: number }) {
   const product = inboxes.find((i) => i.id === c.inbox_id)?.name
   const policy = policies.find((p) => p.id === c.sla?.policy_id)?.name
   const who = c.assignee_id ? members.get(c.assignee_id) : undefined
-  const targets = { first_reply: t`First reply`, next_reply: t`Next reply`, resolution: t`Resolution` }
+  const targets: Record<SlaTarget, string> = {
+    first_reply: t`First reply`,
+    next_reply: t`Next reply`,
+    resolution: t`Resolution`,
+  }
   const by = formatSpan(Math.max(60, ((met ? Date.parse(met) : now) - Date.parse(at)) / 1000), i18n.locale)
   return (
     <li className="border-t">
@@ -69,7 +109,7 @@ function Row({ late, now }: { late: Late; now: number }) {
         </span>
         <span className="flex flex-col text-[13px] max-md:hidden">
           <span className="truncate">{policy}</span>
-          <span className="truncate text-muted-foreground">{targets[target]}</span>
+          <span className="truncate text-muted-foreground">{target && targets[target]}</span>
         </span>
         <span className={met ? "text-[13px]" : "text-[13px] font-medium text-late"}>
           {met ? <Trans>answered {by} late</Trans> : <Trans>{by} over</Trans>}
@@ -84,7 +124,8 @@ function Row({ late, now }: { late: Late; now: number }) {
 export function SlaConversations({ period }: { period: ReportPeriod }) {
   const { t, i18n } = useLingui()
   const now = useNow(60_000)
-  const { items, loading } = useLate(period)
+  const { items, loading, complete } = useLate(period)
+  const inbox = `/inbox?${new URLSearchParams({ view: "all", ...breachRange(period), ...(period.product ? { product: period.product } : {}) }).toString()}`
   const [show, setShow] = useState<"all" | "late" | "met">("all")
   const [q, setQ] = useState("")
   const [all, setAll] = useState(false)
@@ -104,9 +145,9 @@ export function SlaConversations({ period }: { period: ReportPeriod }) {
   return (
     <Card
       title={<Trans>Conversations over target</Trans>}
-      note={!loading && number.format(items.length)}
+      note={!loading && `${number.format(items.length)}${complete ? "" : "+"}`}
       actions={
-        <LinkButton variant="link" size="sm" className="text-primary" to="/inbox?view=all&sla_state=breached">
+        <LinkButton variant="link" size="sm" className="text-primary" to={inbox}>
           <Trans>Open in the inbox</Trans>
           <ArrowRightIcon data-icon="inline-end" />
         </LinkButton>

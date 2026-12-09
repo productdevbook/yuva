@@ -9,9 +9,11 @@ import { GROUPS, useGroups } from "@/features/reports/GroupTable"
 import type { ReportPeriod } from "@/features/reports/period"
 import type { ReportGroupBy } from "@/lib/api"
 
+const WHERE: ReportGroupBy[] = [...GROUPS, "sla_policy"]
+
 export function SlaWhere({ period }: { period: ReportPeriod }) {
   const { t, i18n } = useLingui()
-  const by = GROUPS.find((g) => g === period.get("where")) ?? (period.product ? "channel" : "inbox")
+  const by = WHERE.find((g) => g === period.get("where")) ?? (period.product ? "channel" : "inbox")
   const now = useGroups(period, by)
   const before = useGroups({ ...period, query: { ...period.previous, granularity: period.query.granularity } }, by)
   const totals = useReport(period.query, period.valid).data?.totals
@@ -40,7 +42,7 @@ export function SlaWhere({ period }: { period: ReportPeriod }) {
           size="sm"
           label={t`Group by`}
           value={by}
-          options={GROUPS.map((g) => [g, names[g]] as const)}
+          options={WHERE.map((g) => [g, names[g]] as const)}
           onChange={(g) => period.set({ where: g === "inbox" ? "" : g })}
         />
       }
