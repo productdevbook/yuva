@@ -797,6 +797,9 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       refreshCounts(qc, ctx.ws)
       return
     }
+    case "channel.origin_seen":
+      void qc.invalidateQueries({ queryKey: keys.channel(ctx.ws, event.data.channel_id) })
+      return
     case "inbox_access.changed":
       void qc.invalidateQueries({ queryKey: keys.inboxMembers(ctx.ws, event.data.inbox_id) })
       void qc.invalidateQueries({ queryKey: keys.delegates(ctx.ws, event.data.inbox_id) })

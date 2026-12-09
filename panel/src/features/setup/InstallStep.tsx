@@ -15,6 +15,7 @@ import { KindIcon, useKindText } from "@/features/setup/kinds"
 import { ProductRow } from "@/features/setup/ProductRow"
 import { DoneRow, NextSteps, SetupFrame, StepBox } from "@/features/setup/SetupFrame"
 import { siteHost } from "@/features/setup/SetupPreview"
+import { SiteCheck } from "@/features/setup/SiteCheck"
 import { SitePreview } from "@/features/setup/SitePreview"
 import type { Channel, Inbox } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
@@ -29,6 +30,7 @@ function Verify({ channel, onTry }: { channel: Channel; onTry?: () => void }) {
       title={<Trans>Check the installation</Trans>}
       text={<Trans>Leave this page open; the steps tick themselves.</Trans>}
     >
+      {channel.chat && <SiteCheck channel={channel} />}
       <div className="flex items-center gap-3 rounded-lg border p-3">
         {first ? (
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-good/10 text-good">
