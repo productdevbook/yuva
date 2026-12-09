@@ -105,7 +105,8 @@ export interface paths {
         /**
          * Request a sign-in code
          * @description Sends a one-time code to the address when it belongs to a person (a member, a former member
-         *     or a reader) or has a pending invite, or to any address with `reader: true` or when the
+         *     or a reader), has a pending invite or is of a verified domain whose workspace lets its
+         *     people join (`SsoDomain.join`), or to any address with `reader: true` or when the
          *     server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
          *     workspace, on verification. The answer is the same either way and takes the same
          *     time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -132,9 +133,11 @@ export interface paths {
          * @description Exchanges a valid code for a member session. Each code accepts five attempts. After 20
          *     wrong codes for an address within 24 hours, codes for it are refused
          *     (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-         *     e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-         *     address that is not yet a person becomes one when it has an invite, when the code was
-         *     requested with `reader: true`, or when the server's sign-up is `open`.
+         *     e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+         *     when the address's domain is verified by a workspace with `join` on that does not require
+         *     single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+         *     becomes one when it has an invite or such a domain, when the code was requested with
+         *     `reader: true`, or when the server's sign-up is `open`.
          */
         post: operations["verifySignInCode"];
         delete?: never;
@@ -1283,11 +1286,67 @@ export interface paths {
          * Update the workspace
          * @description `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
          *     `broadcasts_by_keys`: owners and admins with a member session (`403
-         *     member_session_required` for a key).
+         *     member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+         *     `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+         *     owners with a member session.
          *
          *     Scope: `workspace:manage`.
          */
         patch: operations["updateWorkspace"];
+        trace?: never;
+    };
+    "/v1/workspace/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload the workspace's logo
+         * @description One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+         *     pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+         *     cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+         *     replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+         *     10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+         *
+         *     Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+         */
+        put: operations["setWorkspaceLogo"];
+        post?: never;
+        /**
+         * Remove the workspace's logo
+         * @description Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+         *     with a member session or an OAuth token. Scope: `workspace:manage`.
+         */
+        delete: operations["deleteWorkspaceLogo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspaceId}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A workspace's logo
+         * @description The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+         *     through single sign-on, only that workspace); `404` for any other workspace and when there
+         *     is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+         *     answer is then `Cache-Control: private, max-age=31536000, immutable`.
+         */
+        get: operations["getWorkspaceLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/workspace/broadcast-approval": {
@@ -1341,6 +1400,35 @@ export interface paths {
          *     Scope: `audit:read`.
          */
         get: operations["listAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/audit-log/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export the audit log as CSV
+         * @description Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+         *     streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+         *     `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+         *     cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+         *     leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+         *     request started are left out. When reading a later page fails, the connection is cut, so
+         *     a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+         *     the last row is written.
+         *
+         *     Owners only, as the list. Scope: `audit:read`.
+         */
+        get: operations["exportAuditLog"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1514,7 +1602,20 @@ export interface paths {
         delete: operations["deleteSsoDomain"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Let people of a domain join
+         * @description `join: true` on a verified domain: a person whose address is exactly of this domain and
+         *     who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+         *     default, never `owner`) when they are not one yet, in the same step as pending invites;
+         *     the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+         *     an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+         *     join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+         *     (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+         *     Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+         *     verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+         *     `sso_domain.join_changed`.
+         */
+        patch: operations["updateSsoDomain"];
         trace?: never;
     };
     "/v1/sso/domains/{ssoDomainId}/verify": {
@@ -3887,9 +3988,10 @@ export interface paths {
         get: operations["getReportSubscription"];
         /**
          * Choose my report summary e-mail
-         * @description Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
-         *     monthly ones on the 1st from 08:00 about the month before, both in the member's
-         *     `time_zone` (UTC without one), in the member's language, to the member's address. The
+         * @description Weekly summaries go out on the first day of the workspace's week (`week_start`, Monday
+         *     by default) from 08:00 about the week before, monthly ones on the 1st from 08:00 about
+         *     the month before, both in the member's `time_zone`, else the workspace's `timezone`, else
+         *     UTC; in the member's language, to the member's address. The
          *     first one is about the first period that ends after the change. A summary holds counts,
          *     median times, the SLA met share and the targets against what was reached, in total and
          *     per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
@@ -8340,6 +8442,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/migrations/{migrationId}/notify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * E-mail me when the copy ends or needs attention
+         * @description Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+         *     or `completed` for an export file) and each time the migration stops in `needs_attention`
+         *     with a new problem (a repeat of the same problem without a change in between is not mailed
+         *     again). On by default for the member who created the migration
+         *     and the member who started it, until they choose. The mail goes to the member's sign-in
+         *     address in their language and holds the mailbox address, the counts and a link to the
+         *     migration, never a subject or an address from the imported mail.
+         *
+         *     `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+         *     `removed`. `422 notify_address_is_source` when the member's address is the migration's
+         *     `source_address` (the mail would land in the mailbox being copied).
+         *
+         *     Owners and admins, with a member session only (`403 member_session_required` for API keys
+         *     and OAuth tokens).
+         */
+        put: operations["setMigrationNotify"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/migrations/{migrationId}/remove-history": {
         parameters: {
             query?: never;
@@ -9098,7 +9233,10 @@ export interface paths {
         /**
          * The last 30 minutes
          * @description Visitors and page views of the last 30 minutes, per minute, with the top pages, sources and
-         *     countries. Cached for ten seconds.
+         *     countries, the goal completions of those 30 minutes and, when the property has an inbox, the
+         *     inbox's open live chats right now. Cached for ten seconds. The goal numbers are best-effort:
+         *     when counting them exceeds the query time limit, `goal_conversions` and `goals` are left out
+         *     and the rest answers.
          *
          *     Scope: `analytics:read`.
          */
@@ -9372,6 +9510,11 @@ export interface paths {
          *     window (`422 needs_raw_window`) and span at most 90 days, or 31 when the property counted
          *     more than 10 million events over the last 30 days (`422 range_too_large`). Answers are
          *     cached for ten minutes.
+         *
+         *     `compare=previous` adds `previous`, the same steps over the range of the same length just
+         *     before; it is left out when that range starts before the raw window. `breakdown=device`
+         *     adds `devices`, the steps per device class: a visitor's progress of a day counts on the
+         *     device of the visit where it got furthest, so per step the devices add up to the totals.
          *
          *     Scope: `analytics:read`.
          */
@@ -12900,6 +13043,8 @@ export interface paths {
          * A shared property's last 30 minutes
          * @description `getAnalyticsRealtime` for a share link with the `realtime` view (`403 view_not_shared`
          *     otherwise). A link with a password needs its access token (`401 share_password_required`).
+         *     `open_chats` is never included; `goal_conversions` and `goals` only when the link also has
+         *     the `goals` view.
          */
         get: operations["getSharedAnalyticsRealtime"];
         put?: never;
@@ -14605,6 +14750,16 @@ export interface components {
             id: string;
             name: string;
             /**
+             * @description `/v1/workspaces/{workspaceId}/logo?v=<version>`, a 512×512 PNG served to the workspace's
+             *     members; absent without a logo.
+             */
+            logo_url?: string;
+            /** @description The workspace's time zone, which the panel's reports start from. Absent until it is set. */
+            timezone?: components["schemas"]["TimeZone"];
+            /** @description The first day of a week, which the panel passes to reports as `week_start`. */
+            week_start: components["schemas"]["ReportWeekStart"];
+            join_role: components["schemas"]["JoinRole"];
+            /**
              * Format: int32
              * @description Closed conversations untouched for this many days are deleted with their messages and attachments, and raw e-mails older than this are deleted. Absent when everything is kept.
              */
@@ -14622,6 +14777,13 @@ export interface components {
             created_at: string;
         };
         /**
+         * @description The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+         *     never `owner`.
+         * @default agent
+         * @enum {string}
+         */
+        JoinRole: "admin" | "agent";
+        /**
          * @description What the workspace is for, as its owner answered: `support` (support inboxes), `mail`
          *     (team mail inboxes) or `both`. The panel orders the setup cards and the rail by it. Absent
          *     until it is set: a new workspace has not been asked yet. Workspaces made before it existed
@@ -14634,6 +14796,14 @@ export interface components {
         };
         /** @description Only the fields sent change; at least one is required. */
         WorkspaceUpdate: {
+            /** @description Owners and admins, with a member session or an OAuth token. Recorded as `workspace.renamed`. */
+            name?: string;
+            /** @description Owners, admins, and API keys with `workspace:manage`. It cannot be cleared once set. */
+            timezone?: components["schemas"]["TimeZone"];
+            /** @description Owners, admins, and API keys with `workspace:manage`. */
+            week_start?: components["schemas"]["ReportWeekStart"];
+            /** @description Owners only, with a member session. Recorded as `workspace.join_role_changed`. */
+            join_role?: components["schemas"]["JoinRole"];
             /**
              * Format: int32
              * @description `null` keeps everything. Owners, or an API key with `workspace:manage`.
@@ -14676,7 +14846,9 @@ export interface components {
         };
         /**
          * @description The action; the part before the dot is the target's type. `details` by action:
-         *     - `member.joined`: `role`; the actor is the member who accepted an invite.
+         *     - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+         *       by signing in with a code from a verified domain with `join` on (`via: domain` and
+         *       `domain`).
          *     - `member.role_changed`: `from`, `to`.
          *     - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
          *       `self: true` when they left the workspace.
@@ -14728,6 +14900,9 @@ export interface components {
          *     - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
          *       (booleans).
          *     - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+         *     - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+         *     - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+         *       The target is the workspace.
          *     - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
          *       `workspace.broadcasts_denied`: `reason` when the operator gave one.
          *       `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -14760,6 +14935,7 @@ export interface components {
          *       is the member when the person is one, else `system`. Requests refused with
          *       `sso_required` are not recorded.
          *     - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+         *       `sso_domain.join_changed`: `domain`, `from`, `to`.
          *     - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
          *       missed the TXT record) and `sso_required_off` (`true` when it was the last verified
          *       domain and the rule turned off).
@@ -14786,12 +14962,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported";
         /**
-         * @description `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+         * @description `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -14815,6 +14991,11 @@ export interface components {
         };
         AuditEntryPage: {
             items: components["schemas"]["AuditEntry"][];
+            /**
+             * Format: int32
+             * @description How many days entries are kept (`YUVA_AUDIT_DAYS` on the server).
+             */
+            retention_days: number;
             /** @description Absent on the last page. */
             next_cursor?: string;
         };
@@ -14955,6 +15136,12 @@ export interface components {
             id: string;
             domain: string;
             state: components["schemas"]["SsoDomainState"];
+            /**
+             * @description Whether a person with an address of this domain who signs in with a code joins the
+             *     workspace as `Workspace.join_role` (never owner); see `PATCH /v1/sso/domains/{id}`.
+             *     Only a verified domain has it on; it turns off when the claim lapses.
+             */
+            join: boolean;
             /** @description The record's name, `_yuva-sso.<domain>`. */
             txt_name: string;
             txt_value: string;
@@ -14969,6 +15156,9 @@ export interface components {
             verified_at?: string;
             /** Format: date-time */
             created_at: string;
+        };
+        SsoDomainUpdate: {
+            join: boolean;
         };
         SsoDomainInput: {
             /** @description An e-mail domain such as `example.com`; only that exact domain, not its subdomains. */
@@ -15060,6 +15250,14 @@ export interface components {
             online: boolean;
             /** @description The person's `avatar_url`; absent without an avatar. */
             avatar_url?: string;
+            /**
+             * Format: date-time
+             * @description When the member last used the workspace (a request with their session or one of the
+             *     member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+             *     and admins with a member session see it; absent for everyone else, for API keys and
+             *     OAuth tokens, and for a member not seen since it was first kept.
+             */
+            last_active_at?: string;
             /** Format: date-time */
             created_at: string;
         };
@@ -20025,6 +20223,37 @@ export interface components {
              * @description Bytes read from the source.
              */
             bytes: number;
+            /**
+             * @description The conversations to import (help desks: tickets) by the calendar month (UTC) of their
+             *     newest message, newest month first; months with none are left out. The copy goes newest
+             *     first, so months fill from the newest back. Recounted with the other counts, at most
+             *     every 30 seconds while copying and whenever the copy starts, pauses, stops or ends;
+             *     absent until a dry run planned the copy.
+             */
+            months?: components["schemas"]["MigrationMonth"][];
+        };
+        /**
+         * @description A month is ready when `done` equals `conversations` and `failed` is 0: every conversation
+         *     whose newest message falls in it is in Yuva.
+         */
+        MigrationMonth: {
+            /** @example 2025-11 */
+            month: string;
+            /**
+             * Format: int64
+             * @description Conversations to import whose newest message falls in the month.
+             */
+            conversations: number;
+            /**
+             * Format: int64
+             * @description Of those, the ones whose every message was handled (imported, already in Yuva, skipped or failed).
+             */
+            done: number;
+            /**
+             * Format: int64
+             * @description Of those, the ones with a failed message; "Retry failed items" plans them again.
+             */
+            failed: number;
         };
         /**
          * @description A team address and the member its mail is imported as; without `member_id`, its own name
@@ -20259,6 +20488,13 @@ export interface components {
              *     already team addresses.
              */
             team_suggestions?: components["schemas"]["MigrationTeamSuggestion"][];
+            /**
+             * @description The members who get an e-mail when the copy ends or needs attention
+             *     (`PUT /v1/migrations/{migrationId}/notify`); members who are no longer owners or
+             *     admins are left out. Carried by a single migration (its `GET`, the answers of its
+             *     actions and `migration.updated`), not by the list.
+             */
+            notify_member_ids?: string[];
         };
         MigrationTeamSuggestion: {
             /** @description Lowercased. */
@@ -20290,6 +20526,9 @@ export interface components {
         MigrationFinish: {
             /** @description Finish although delivery to Yuva was never verified. */
             force?: boolean;
+        };
+        MigrationNotify: {
+            notify: boolean;
         };
         MigrationRemoveHistory: {
             /**
@@ -21184,6 +21423,12 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            /**
+             * @description A mention handle: the composer turns `@handle` into the ids of the team's members who
+             *     see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+             *     workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+             */
+            handle?: string;
             description: string;
             /** @description The team's pool, for conversations given to the team without a member. */
             assignment_mode: components["schemas"]["AssignmentMode"];
@@ -21204,6 +21449,11 @@ export interface components {
         TeamCreate: {
             /** @description Unique in the workspace (`409 team_taken`). */
             name: string;
+            /**
+             * @description See `Team.handle`; upper case is turned to lower case first, anything else outside
+             *     `^[a-z0-9][a-z0-9_-]{1,31}$` is refused.
+             */
+            handle?: string;
             description?: string;
             /** @description Defaults to `off`. */
             assignment_mode?: components["schemas"]["AssignmentMode"];
@@ -21212,6 +21462,8 @@ export interface components {
         TeamUpdate: {
             /** @description Unique in the workspace (`409 team_taken`). */
             name?: string;
+            /** @description See `TeamCreate.handle`; `null` removes it. */
+            handle?: string | null;
             description?: string;
             assignment_mode?: components["schemas"]["AssignmentMode"];
             /**
@@ -25795,6 +26047,38 @@ export interface components {
             /** @description The ten sources with the most visitors (empty is direct). */
             sources: components["schemas"]["AnalyticsTopValue"][];
             countries: components["schemas"]["AnalyticsTopValue"][];
+            /**
+             * Format: int64
+             * @description Open live chat conversations of the property's inbox right now, however old, counted as
+             *     the inbox counts them (not spam, trashed or private drafts). A count only, linked to no
+             *     visitor. Absent when the property has no inbox, and on share links.
+             */
+            open_chats?: number;
+            /**
+             * Format: int64
+             * @description Goal completions (events, not visitors) in the last 30 minutes, all goals added up.
+             */
+            goal_conversions?: number;
+            /**
+             * @description The (at most ten) goals completed at least once in the last 30 minutes, most completions
+             *     first, then by name. Absent when the property has no goals; empty when none was completed.
+             */
+            goals?: components["schemas"]["AnalyticsRealtimeGoal"][];
+        };
+        AnalyticsRealtimeGoal: {
+            /** Format: uuid */
+            goal_id: string;
+            name: string;
+            /**
+             * Format: int64
+             * @description Completions in the last 30 minutes.
+             */
+            conversions: number;
+            /**
+             * Format: int64
+             * @description Distinct visitors who completed it in the last 30 minutes.
+             */
+            visitors: number;
         };
         AnalyticsDropCounts: {
             /**
@@ -26155,6 +26439,57 @@ export interface components {
             steps: components["schemas"]["AnalyticsFunnelStep"][];
             /** Format: date */
             raw_window_from: string;
+            previous?: components["schemas"]["AnalyticsFunnelPrevious"];
+            /**
+             * @description With `breakdown=device`: the devices whose first step has visitors, the most first-step
+             *     visitors first. Visitors with a persistent id are not broken down.
+             */
+            devices?: components["schemas"]["AnalyticsFunnelDevice"][];
+        };
+        /**
+         * @description With `compare=previous`: the same steps over the range of the same length just before
+         *     `from`. Absent when that range starts before the raw window.
+         */
+        AnalyticsFunnelPrevious: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            steps: components["schemas"]["AnalyticsFunnelStep"][];
+        };
+        AnalyticsFunnelDevice: {
+            /**
+             * @description `other` is a visit without a known device, such as an app or a server.
+             * @enum {string}
+             */
+            device: "desktop" | "mobile" | "tablet" | "other";
+            steps: components["schemas"]["AnalyticsFunnelDeviceStep"][];
+        };
+        AnalyticsFunnelDeviceStep: {
+            /** Format: uuid */
+            goal_id: string;
+            /**
+             * Format: int64
+             * @description The device's visitors who reached this step after all before it within a visit, added up per day.
+             */
+            visitors: number;
+            /** Format: int64 */
+            visits: number;
+            /**
+             * Format: int64
+             * @description The device's visitors of the step before who did not reach this one; 0 for the first step.
+             */
+            dropoff: number;
+            /**
+             * Format: double
+             * @description Percent of the device's first-step visitors.
+             */
+            conversion_rate: number;
+            /**
+             * Format: double
+             * @description Percent of the device's visitors of the step before; 100 for the first step.
+             */
+            step_rate: number;
         };
         AnalyticsSegment: {
             /** Format: uuid */
@@ -32587,6 +32922,91 @@ export interface operations {
             403: components["responses"]["Problem"];
         };
     };
+    setWorkspaceLogo: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["AvatarUpload"];
+            };
+        };
+        responses: {
+            /** @description The workspace with its new logo. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workspace"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    deleteWorkspaceLogo: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    getWorkspaceLogo: {
+        parameters: {
+            query?: {
+                /** @description The logo's version, from `logo_url`. */
+                v?: number;
+            };
+            header?: never;
+            path: {
+                workspaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The logo. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
     requestBroadcastApproval: {
         parameters: {
             query?: never;
@@ -32660,6 +33080,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditEntryPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    exportAuditLog: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Only entries by this member, API key or connected app (`actor.id`). A member's id also
+                 *     matches what they did through connected apps (`actor.member_id`).
+                 */
+                actor_id?: string;
+                /** @description Only entries by this kind of actor. */
+                actor_kind?: components["schemas"]["AuditActorKind"];
+                /**
+                 * @description Only these actions. Repeat the parameter (`action=api_key.created&action=api_key.revoked`)
+                 *     or give a comma-separated list.
+                 */
+                action?: components["schemas"]["AuditAction"][];
+                /** @description Only entries at or after this time. */
+                since?: string;
+                /** @description Only entries before this time. */
+                until?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The entries. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
             400: components["responses"]["Problem"];
@@ -32886,6 +33350,40 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    updateSsoDomain: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                ssoDomainId: components["parameters"]["SsoDomainId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SsoDomainUpdate"];
+            };
+        };
+        responses: {
+            /** @description The domain. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SsoDomain"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
         };
     };
     verifySsoDomain: {
@@ -42353,6 +42851,41 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    setMigrationNotify: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                migrationId: components["parameters"]["MigrationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MigrationNotify"];
+            };
+        };
+        responses: {
+            /** @description The migration. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Migration"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
     removeMigrationHistory: {
         parameters: {
             query?: never;
@@ -43854,6 +44387,10 @@ export interface operations {
                 period?: "today" | "yesterday" | "7d" | "28d" | "30d" | "90d" | "month" | "last_month";
                 from?: string;
                 to?: string;
+                /** @description `previous` adds the steps of the range of the same length just before. */
+                compare?: "previous";
+                /** @description `device` adds the steps per device class. */
+                breakdown?: "device";
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
