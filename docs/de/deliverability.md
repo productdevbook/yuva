@@ -185,7 +185,7 @@ Eine neue Absenderdomain hat keine Reputation, und ein großer erster Versand si
 | Endpoint | Zweck |
 |---|---|
 | `POST /v1/channels/{channelId}/deliverability-check` | Startet eine Prüfung (`202`). Höchstens sechs pro Stunde und Kanal (`429 rate_limited`); `409 email_channel_required`, wenn der Kanal nicht senden kann. |
-| `GET /v1/channels/{channelId}/deliverability` | Die letzte Prüfung: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. `404`, wenn nie geprüft. |
+| `GET /v1/channels/{channelId}/deliverability` | Die letzte Prüfung: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. `204` ohne Inhalt, wenn nie geprüft. |
 | `POST /v1/channels/{channelId}/dkim-key` | Legt den Schlüssel aus einem `selector` an; die Antwort enthält `dns_name` und `dns_value` zum Veröffentlichen. `409 dkim_exists`, wenn es schon einen gibt. |
 | `PATCH /v1/channels/{channelId}` | `email.dkim.enabled: true` schaltet das Signieren ein, sobald das DNS antwortet (`409 dkim_dns_missing`); `false` schaltet es aus. |
 | `DELETE /v1/channels/{channelId}/dkim-key` | Entfernt den Schlüssel. |

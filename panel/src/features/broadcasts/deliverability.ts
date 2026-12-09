@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { api, ApiError, unwrap, type DeliverabilityCheck } from "@/lib/api"
+import { api, unwrap, type DeliverabilityCheck } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
@@ -16,14 +16,10 @@ export function deliverabilityQuery(ws: string, channelId: string | undefined) {
   return {
     queryKey: keys.deliverability(ws, channelId ?? ""),
     queryFn: async () => {
-      try {
-        return await unwrap(
-          api.GET("/v1/channels/{channelId}/deliverability", { params: { path: { channelId: channelId! } } })
-        )
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 404 && err.code === "not_found") return null
-        throw err
-      }
+      const check = await unwrap(
+        api.GET("/v1/channels/{channelId}/deliverability", { params: { path: { channelId: channelId! } } })
+      )
+      return check ?? null
     },
     enabled: !!channelId,
     retry: false,

@@ -36,7 +36,6 @@ const (
 )
 
 var (
-	errNeverChecked    = problem(http.StatusNotFound, "not_found", "the channel's deliverability was never checked")
 	errNotEmailChannel = problem(http.StatusConflict, "email_channel_required", "only an e-mail channel that can send has a deliverability check and a DKIM key")
 	errDkimExists      = problem(http.StatusConflict, "dkim_exists", "the channel has a DKIM key; remove it before creating another")
 	errDkimDNSMissing  = problem(http.StatusConflict, "dkim_dns_missing", "DNS has no TXT record with the channel's DKIM public key at its dns_name yet; publish it and try again")
@@ -317,7 +316,7 @@ func (s *Server) GetDeliverability(ctx context.Context, req oas.GetDeliverabilit
 	}
 	row, err := s.st.GetDeliverabilityCheck(ctx, store.GetDeliverabilityCheckParams{WorkspaceID: p.workspaceID, ChannelID: c.ID})
 	if store.IsNotFound(err) {
-		return nil, errNeverChecked
+		return oas.GetDeliverability204Response{}, nil
 	}
 	if err != nil {
 		return nil, err

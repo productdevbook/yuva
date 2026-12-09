@@ -44219,7 +44219,7 @@ type ClientInterface interface {
 
 	// GetDeliverability Get the last deliverability check of an e-mail channel
 	//
-	// The last check and what it found. `404 not_found` when the channel was never checked. The
+	// The last check and what it found. `204` with no body when the channel was never checked. The
 	// broadcast review reads it: a warning when the channel was never checked, the check did not
 	// finish or found no DMARC record, blocking when it found no passing DKIM signature.
 	//
@@ -60206,7 +60206,7 @@ func (c *Client) UpdateChannel(ctx context.Context, channelId ChannelId, params 
 
 // GetDeliverability Get the last deliverability check of an e-mail channel
 //
-// The last check and what it found. `404 not_found` when the channel was never checked. The
+// The last check and what it found. `204` with no body when the channel was never checked. The
 // broadcast review reads it: a warning when the channel was never checked, the check did not
 // finish or found no DMARC record, blocking when it found no passing DKIM signature.
 //
@@ -117775,7 +117775,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDeliverabilityWithResponse Get the last deliverability check of an e-mail channel
 	//
-	// The last check and what it found. `404 not_found` when the channel was never checked. The
+	// The last check and what it found. `204` with no body when the channel was never checked. The
 	// broadcast review reads it: a warning when the channel was never checked, the check did not
 	// finish or found no DMARC record, blocking when it found no passing DKIM signature.
 	//
@@ -174117,7 +174117,7 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 
 // GetDeliverabilityWithResponse Get the last deliverability check of an e-mail channel
 //
-// The last check and what it found. `404 not_found` when the channel was never checked. The
+// The last check and what it found. `204` with no body when the channel was never checked. The
 // broadcast review reads it: a warning when the channel was never checked, the check did not
 // finish or found no DMARC record, blocking when it found no passing DKIM signature.
 //
@@ -197183,6 +197183,9 @@ func ParseGetDeliverabilityResponse(rsp *http.Response) (*GetDeliverabilityRespo
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Problem

@@ -180,7 +180,7 @@ A new sending domain has no reputation, and a big first send is what looks like 
 | Endpoint | Use |
 |---|---|
 | `POST /v1/channels/{channelId}/deliverability-check` | Start a check (`202`). At most six an hour per channel (`429 rate_limited`); `409 email_channel_required` when the channel cannot send. |
-| `GET /v1/channels/{channelId}/deliverability` | The last check: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. `404` when never checked. |
+| `GET /v1/channels/{channelId}/deliverability` | The last check: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. `204` with no body when never checked. |
 | `POST /v1/channels/{channelId}/dkim-key` | Create the key from a `selector`; the answer has the `dns_name` and `dns_value` to publish. `409 dkim_exists` when there is one. |
 | `PATCH /v1/channels/{channelId}` | `email.dkim.enabled: true` turns signing on once DNS answers (`409 dkim_dns_missing`); `false` turns it off. |
 | `DELETE /v1/channels/{channelId}/dkim-key` | Remove the key. |

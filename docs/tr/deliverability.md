@@ -179,7 +179,7 @@ Yeni bir gönderen alan adının itibarı yoktur ve büyük bir ilk gönderim ta
 | Uç nokta | Kullanım |
 |---|---|
 | `POST /v1/channels/{channelId}/deliverability-check` | Denetim başlatır (`202`). Kanal başına saatte en fazla altı (`429 rate_limited`); kanal gönderemiyorsa `409 email_channel_required`. |
-| `GET /v1/channels/{channelId}/deliverability` | Son denetim: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. Hiç denetlenmediyse `404`. |
+| `GET /v1/channels/{channelId}/deliverability` | Son denetim: `state`, `spf`, `dkim`, `dmarc`, `mx`, `yuva_dkim`. Hiç denetlenmediyse gövdesiz `204`. |
 | `POST /v1/channels/{channelId}/dkim-key` | Bir `selector` ile anahtar oluşturur; yanıtta eklenecek `dns_name` ve `dns_value` vardır. Zaten varsa `409 dkim_exists`. |
 | `PATCH /v1/channels/{channelId}` | `email.dkim.enabled: true`, DNS yanıt verince imzalamayı açar (`409 dkim_dns_missing`); `false` kapatır. |
 | `DELETE /v1/channels/{channelId}/dkim-key` | Anahtarı kaldırır. |

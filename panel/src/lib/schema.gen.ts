@@ -2792,7 +2792,7 @@ export interface paths {
         };
         /**
          * Get the last deliverability check of an e-mail channel
-         * @description The last check and what it found. `404 not_found` when the channel was never checked. The
+         * @description The last check and what it found. `204` with no body when the channel was never checked. The
          *     broadcast review reads it: a warning when the channel was never checked, the check did not
          *     finish or found no DMARC record, blocking when it found no passing DKIM signature.
          *
@@ -36056,6 +36056,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DeliverabilityCheck"];
                 };
+            };
+            /** @description The channel was never checked. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];

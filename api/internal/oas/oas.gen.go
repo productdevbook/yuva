@@ -95028,6 +95028,14 @@ func (response GetDeliverability200JSONResponse) VisitGetDeliverabilityResponse(
 	return err
 }
 
+type GetDeliverability204Response struct {
+}
+
+func (response GetDeliverability204Response) VisitGetDeliverabilityResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
 type GetDeliverability401ApplicationProblemPlusJSONResponse struct {
 	ProblemApplicationProblemPlusJSONResponse
 }

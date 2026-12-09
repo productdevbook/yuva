@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"mime/multipart"
 	"net/http"
 	"reflect"
@@ -135,11 +134,11 @@ func (c *mcpCall) deliverability(ctx context.Context, in deliverabilityIn) (mcpD
 		check, out.Checked = oas.DeliverabilityCheck(res.(oas.CheckDeliverability202JSONResponse)), true
 	} else {
 		res, err := c.s.GetDeliverability(ctx, oas.GetDeliverabilityRequestObject{ChannelId: in.ChannelID})
-		if err != nil && !errors.Is(err, errNeverChecked) {
+		if err != nil {
 			return out, err
 		}
-		if err == nil {
-			check, out.Checked = oas.DeliverabilityCheck(res.(oas.GetDeliverability200JSONResponse)), true
+		if r, ok := res.(oas.GetDeliverability200JSONResponse); ok {
+			check, out.Checked = oas.DeliverabilityCheck(r), true
 		}
 	}
 	if d := ch.Email.Dkim; d != nil {
