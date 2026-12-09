@@ -7,6 +7,8 @@ import { useLocation, useNavigate } from "react-router"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { AuthLayout, Pair } from "@/features/auth/AuthLayout"
 import { DraftPreview } from "@/features/oauth/DraftPreview"
@@ -52,7 +54,9 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
   const offered = offeredBy(req, workspaceId)
   const asked = defaultScopes(req, offered)
   const [scopes, setScopes] = useState(() => asked)
+  const [draftsOnly, setDraftsOnly] = useState(false)
   const mayAsk = offered.some((s) => s === "messages:write" || s === "drafts:send")
+  const maySend = !!workspace?.may_send && !draftsOnly
   const unavailable = (req.requested_scopes ?? []).filter((s) => !offered.includes(s as ApiKeyScope)).join(", ")
   const clientName = req.client.name
   const host = req.redirect_host
@@ -64,7 +68,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
       unwrap(
         api.POST("/v1/oauth/requests/{oauthRequestId}/approve", {
           params: { path },
-          body: { workspace_id: workspaceId, scopes, drafts_only: false },
+          body: { workspace_id: workspaceId, scopes, drafts_only: draftsOnly },
         })
       ),
     onSuccess,
@@ -107,7 +111,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
           access you allow below.
         </Trans>
       }
-      band={workspace && mayAsk && !workspace.may_send && <DraftPreview client={clientName} />}
+      band={workspace && mayAsk && !maySend && <DraftPreview client={clientName} />}
       actions={
         req.workspaces.length > 0 && (
           <>
@@ -189,14 +193,33 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
                 ? [
                     [
                       t`Messages to customers`,
-                      workspace.may_send
+                      maySend
                         ? t`It can send e-mails and chat replies to customers as you, without review.`
-                        : t`It can write drafts only. A member reviews and sends them; this workspace does not let assistants send.`,
+                        : workspace.may_send
+                          ? t`It can write drafts only. You or your team review and send them.`
+                          : t`It can write drafts only. A member reviews and sends them; this workspace does not let assistants send.`,
                     ] as [string, string],
                   ]
                 : []),
             ]}
           />
+          {workspace && mayAsk && workspace.may_send && (
+            <Field orientation="horizontal" className="mt-3 items-start border-t pt-3">
+              <Checkbox
+                id="consent-drafts-only"
+                checked={draftsOnly}
+                onCheckedChange={(on) => setDraftsOnly(on === true)}
+              />
+              <span className="flex flex-col gap-0.5">
+                <FieldLabel htmlFor="consent-drafts-only">
+                  <Trans>This connection only writes drafts</Trans>
+                </FieldLabel>
+                <span className="text-sm text-muted-foreground">
+                  <Trans>Its sending tools stay off; you or your team send what {clientName} writes.</Trans>
+                </span>
+              </span>
+            </Field>
+          )}
         </div>
         {req.workspaces.length === 0 ? (
           <div className="flex flex-col gap-3">
@@ -214,6 +237,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
               options={req.workspaces.map((w) => [w.workspace_id, `${w.name} (${text.role[w.role]})`] as const)}
               onChange={(id) => {
                 setWorkspaceId(id)
+                setDraftsOnly(false)
                 setScopes(defaultScopes(req, offeredBy(req, id)))
               }}
             />
