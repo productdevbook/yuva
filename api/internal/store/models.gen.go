@@ -586,6 +586,7 @@ type Broadcast struct {
 	ServiceConfirmedBy    *uuid.UUID
 	ServiceConfirmedByKey *uuid.UUID
 	ServiceConfirmedAt    *time.Time
+	GoalID                *uuid.UUID
 }
 
 type BroadcastActivity struct {

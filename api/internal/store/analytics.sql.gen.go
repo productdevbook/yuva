@@ -743,6 +743,38 @@ func (q *Queries) GetAnalyticsGoal(ctx context.Context, arg GetAnalyticsGoalPara
 	return i, err
 }
 
+const getAnalyticsGoalByID = `-- name: GetAnalyticsGoalByID :one
+SELECT id, workspace_id, property_id, name, kind, path_pattern, event_name, prop_key, prop_value, scroll_pct, version, counts_from, created_by, created_at, updated_at FROM analytics_goals WHERE workspace_id = $1 AND id = $2
+`
+
+type GetAnalyticsGoalByIDParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetAnalyticsGoalByID(ctx context.Context, arg GetAnalyticsGoalByIDParams) (AnalyticsGoal, error) {
+	row := q.db.QueryRow(ctx, getAnalyticsGoalByID, arg.WorkspaceID, arg.ID)
+	var i AnalyticsGoal
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.PropertyID,
+		&i.Name,
+		&i.Kind,
+		&i.PathPattern,
+		&i.EventName,
+		&i.PropKey,
+		&i.PropValue,
+		&i.ScrollPct,
+		&i.Version,
+		&i.CountsFrom,
+		&i.CreatedBy,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getAnalyticsProperty = `-- name: GetAnalyticsProperty :one
 SELECT id, workspace_id, inbox_id, name, public_key, previous_key, previous_key_until, domains, platforms, timezone, currency, collection, consent_features, audience, excluded_paths, excluded_ips, path_rules, tracked_props, retention_months, visitor_key, rollup_version, first_event_at, last_event_at, created_by, created_at, updated_at, deleted_at, goals_version, cohorts_built_at FROM analytics_properties WHERE workspace_id = $1 AND id = $2 AND deleted_at IS NULL
 `

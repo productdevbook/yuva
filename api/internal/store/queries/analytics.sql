@@ -162,6 +162,9 @@ SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id
 -- name: GetAnalyticsGoal :one
 SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id = @property_id AND id = @id;
 
+-- name: GetAnalyticsGoalByID :one
+SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND id = @id;
+
 -- name: CountAnalyticsGoals :one
 SELECT count(*) FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id = @property_id;
 

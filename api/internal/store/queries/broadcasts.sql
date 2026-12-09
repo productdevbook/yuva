@@ -2,11 +2,12 @@
 INSERT INTO broadcasts (id, workspace_id, inbox_id, channel_id, name, subject, preheader, translations, design_id, audience,
                         click_tracking, utm, utm_campaign, created_by, pace_per_hour, pace_per_day, pace_per_month,
                         timezone, send_window_start, send_window_end, changelog_entry_id, kind, trigger, delay_minutes,
-                        basis, backfill_days, created_at, updated_at)
+                        basis, backfill_days, goal_id, created_at, updated_at)
 VALUES (@id, @workspace_id, @inbox_id, sqlc.narg(channel_id), @name, @subject, @preheader, @translations, sqlc.narg(design_id), @audience,
         @click_tracking, @utm, @utm_campaign, sqlc.narg(created_by), sqlc.narg(pace_per_hour), sqlc.narg(pace_per_day),
         sqlc.narg(pace_per_month), @timezone, sqlc.narg(send_window_start), sqlc.narg(send_window_end),
-        sqlc.narg(changelog_entry_id), @kind, sqlc.narg(trigger), sqlc.narg(delay_minutes), sqlc.narg(basis), @backfill_days, @now, @now)
+        sqlc.narg(changelog_entry_id), @kind, sqlc.narg(trigger), sqlc.narg(delay_minutes), sqlc.narg(basis), @backfill_days,
+        sqlc.narg(goal_id), @now, @now)
 RETURNING *;
 
 -- name: GetBroadcast :one
@@ -219,6 +220,77 @@ WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id AND locale I
   AND (sqlc.narg(locale)::text IS NULL OR locale = sqlc.narg(locale)::text)
 GROUP BY locale
 ORDER BY recipients DESC, locale;
+
+-- name: SetBroadcastGoal :one
+UPDATE broadcasts SET goal_id = sqlc.narg(goal_id), updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: RecountBroadcastByList :many
+SELECT l.id AS list_id, l.inbox_id AS list_inbox_id, l.name AS list_name, l.kind AS list_kind,
+       count(*)::bigint AS recipients,
+       count(*) FILTER (WHERE d.state = 'queued')::bigint AS queued,
+       count(*) FILTER (WHERE d.sent_at IS NOT NULL)::bigint AS sent,
+       count(*) FILTER (WHERE d.state = 'failed')::bigint AS failed,
+       count(*) FILTER (WHERE d.state = 'bounced')::bigint AS bounced,
+       count(*) FILTER (WHERE d.complained_at IS NOT NULL)::bigint AS complained,
+       count(*) FILTER (WHERE d.unsubscribed_at IS NOT NULL)::bigint AS unsubscribed,
+       count(*) FILTER (WHERE d.replied_at IS NOT NULL)::bigint AS replied,
+       count(*) FILTER (WHERE d.auto_replied_at IS NOT NULL)::bigint AS auto_replied,
+       count(*) FILTER (WHERE d.clicked_at IS NOT NULL)::bigint AS clicked,
+       count(*) FILTER (WHERE d.skip_reason = 'suppressed')::bigint AS skipped_suppressed,
+       count(*) FILTER (WHERE d.skip_reason = 'opted_out')::bigint AS skipped_opted_out,
+       count(*) FILTER (WHERE d.skip_reason = 'unsubscribed')::bigint AS skipped_unsubscribed,
+       count(*) FILTER (WHERE d.skip_reason = 'cancelled')::bigint AS skipped_cancelled,
+       count(*) FILTER (WHERE d.skip_reason = 'stopped')::bigint AS skipped_stopped
+FROM broadcast_deliveries d
+LEFT JOIN mailing_lists l ON l.workspace_id = d.workspace_id AND l.id = d.list_id
+WHERE d.workspace_id = @workspace_id AND d.broadcast_id = @broadcast_id
+GROUP BY l.id, l.inbox_id, l.name, l.kind
+ORDER BY recipients DESC, l.name NULLS LAST;
+
+-- Per triggered e-mail the caller sees and UTC day a mail was sent (or refused as a bounce), what
+-- happened to those mails since.
+-- name: TriggeredReportDays :many
+SELECT (coalesce(d.sent_at, d.bounced_at) AT TIME ZONE 'UTC')::date AS day, b.id AS broadcast_id, b.click_tracking,
+       count(*) FILTER (WHERE d.sent_at IS NOT NULL)::bigint AS sent,
+       count(*) FILTER (WHERE d.sent_at IS NULL)::bigint AS refused,
+       count(*) FILTER (WHERE d.state = 'bounced')::bigint AS bounced,
+       count(*) FILTER (WHERE d.complained_at IS NOT NULL)::bigint AS complained,
+       count(*) FILTER (WHERE d.unsubscribed_at IS NOT NULL)::bigint AS unsubscribed,
+       count(*) FILTER (WHERE d.replied_at IS NOT NULL)::bigint AS replied,
+       count(*) FILTER (WHERE d.clicked_at IS NOT NULL)::bigint AS clicked
+FROM broadcasts b
+JOIN broadcast_deliveries d ON d.workspace_id = b.workspace_id AND d.broadcast_id = b.id
+WHERE b.workspace_id = @workspace_id AND b.kind = 'triggered'
+  AND (sqlc.narg(inbox_id)::uuid IS NULL OR b.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(broadcast_id)::uuid IS NULL OR b.id = sqlc.narg(broadcast_id)::uuid)
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = @viewer_id))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND (d.sent_at IS NOT NULL OR d.bounced_at IS NOT NULL)
+  AND coalesce(d.sent_at, d.bounced_at) >= @since::timestamptz AND coalesce(d.sent_at, d.bounced_at) < @until::timestamptz
+GROUP BY 1, b.id, b.click_tracking;
+
+-- The newest 501 in the window, oldest first: one more than is shown tells that some were left out.
+-- name: TriggeredReportMarkers :many
+SELECT m.created_at, m.kind, m.reason, m.broadcast_id, m.broadcast_name FROM (
+SELECT a.id, a.created_at, a.kind, coalesce(a.detail->>'reason', '')::text AS reason, b.id AS broadcast_id, b.name AS broadcast_name
+FROM broadcast_activity a
+JOIN broadcasts b ON b.workspace_id = a.workspace_id AND b.id = a.broadcast_id
+WHERE a.workspace_id = @workspace_id AND a.kind IN ('scheduled', 'paused', 'resumed', 'cancelled')
+  AND a.created_at >= @since::timestamptz AND a.created_at < @until::timestamptz
+  AND b.kind = 'triggered'
+  AND (sqlc.narg(inbox_id)::uuid IS NULL OR b.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(broadcast_id)::uuid IS NULL OR b.id = sqlc.narg(broadcast_id)::uuid)
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = @viewer_id))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+ORDER BY a.created_at DESC, a.id DESC
+LIMIT 501) m
+ORDER BY m.created_at, m.id;
 
 -- SES reports name only our Message-ID, so the delivery is found before the workspace is known
 -- (see "Hosting for others later" in docs/architecture.md).

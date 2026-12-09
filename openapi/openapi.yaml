@@ -12498,6 +12498,61 @@ paths:
           $ref: "#/components/responses/Problem"
         "403":
           $ref: "#/components/responses/Problem"
+  /v1/broadcasts/triggered-report:
+    get:
+      operationId: getTriggeredReport
+      summary: Triggered e-mails over 30 or 90 days
+      description: |
+        Every triggered e-mail the caller can see (or one with `broadcast_id`, or those of one
+        inbox with `inbox_id`) summed over the last `days` UTC days up to today, next to the
+        `days` before them. Each mail counts under the UTC day it was sent (a bounce refused at
+        sending under the day it was refused), with everything that happened to it since: a
+        cohort, so today's and last week's columns fill in as clicks, replies and complaints
+        arrive. Summed over one e-mail and the same days, the figures equal its own report's
+        counts of the mails sent on those days. The click rate is over `click_base`, the mails of
+        the e-mails with click tracking (`click_tracking_emails` of them sent in the window).
+        The bounce rate is over the mails tried: those sent and those refused at sending as a
+        bounce, as the automatic pause counts them. `markers` are the starts, pauses, resumes and
+        cancels in the window from the broadcasts' activity (none before it was kept): the newest
+        500, oldest first, with `markers_truncated` when older ones were left out.
+
+        `broadcast_id` of a one-off broadcast is `400 validation_failed`; of an inbox the caller
+        cannot see, `404`. Owners, admins, agents of the inboxes and API keys. Scope:
+        `broadcasts:read`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: days
+          in: query
+          schema:
+            type: integer
+            enum: [30, 90]
+            default: 30
+        - name: inbox_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: broadcast_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The sums.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriggeredReport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/broadcasts/{broadcastId}:
     get:
       operationId: getBroadcast
@@ -12549,6 +12604,9 @@ paths:
 
         `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
         shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+
+        `goal_id` changes in every state, alone or with the fields the state allows: it only
+        measures. A goal the caller cannot read is `404 goal_not_found`.
 
         Owners, admins and API keys. Scope: `broadcasts:write`.
       tags: [broadcasts]
@@ -13219,6 +13277,10 @@ paths:
         recipients who got it, without `locales`. Per-version figures come from the deliveries,
         kept 400 days. A `locale` that is not a version of the broadcast is
         `400 validation_failed`.
+
+        `lists` breaks the counts down per list the recipients were taken from; each recipient
+        counts once, so the lists add up to the totals. With a `goal_id`, `goal` counts the
+        campaign's visits that reached the Analytics goal (visits, not people).
 
         Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
       tags: [broadcasts]
@@ -37935,6 +37997,13 @@ components:
           description: The What's new entry it was made from with `broadcastChangelogEntry`; absent otherwise or once the entry is deleted.
         signoff:
           $ref: "#/components/schemas/BroadcastSignoffSummary"
+        goal_id:
+          type: string
+          format: uuid
+          description: |
+            The Analytics goal its report measures; absent without one or once the goal is deleted.
+            Everyone who can read the broadcast sees it; the report's `goal` block appears only for a
+            caller who can read the goal (`analytics:read` and its property).
         created_at:
           type: string
           format: date-time
@@ -38008,6 +38077,12 @@ components:
           description: The inbox's time zone when absent.
         send_window:
           $ref: "#/components/schemas/BroadcastSendWindow"
+        goal_id:
+          type: string
+          format: uuid
+          description: |
+            An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
+            caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
     BroadcastUpdate:
       type: object
       minProperties: 1
@@ -38064,6 +38139,13 @@ components:
             - $ref: "#/components/schemas/BroadcastSendWindow"
             - type: "null"
           description: "`null` removes the window."
+        goal_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The Analytics goal the report measures, in any state (it changes no mail); `null` removes
+            it. A goal of a property the caller sees, with the scope `analytics:read`; otherwise
+            `404 goal_not_found`.
     BroadcastTranslation:
       type: object
       additionalProperties: false
@@ -38585,6 +38667,18 @@ components:
           type: integer
           format: int64
           description: Recipients who opened it.
+        block_id:
+          type: string
+          description: |
+            The design block the link sits in, found by rendering the broadcast's frozen design
+            (the base version, or the version of `locale`) the way sending finds its links; render
+            that design with `annotate_blocks` to place the counts. Absent for a link in the
+            required footer and for a URL that is not in that version. A row summed over language
+            versions has it only when every version draws that URL in the same single block, and
+            `label` only when that text is also the same everywhere.
+        label:
+          type: string
+          description: The link's text, a button's label or an image's alt text, at most 80 characters.
     BroadcastReportReply:
       type: object
       required: [conversation_id, contact, at]
@@ -38889,6 +38983,182 @@ components:
             properties with any. Absent with `locale`.
           items:
             $ref: "#/components/schemas/BroadcastCampaignVisits"
+        lists:
+          type: array
+          description: |
+            Whole report of a broadcast with lists: counts and rates per list, largest first, from the
+            deliveries (kept 400 days). Each recipient counts once, under the list it was taken from:
+            the first list of the broadcast's audience it was subscribed to. A recipient on several
+            of the lists is therefore not counted under the others, and the rows add up to the
+            report's `recipients`, `sent`, `bounced`, `complained`, `unsubscribed`, `replied`,
+            `clicked` and skips. One row without `list` holds the recipients whose list was deleted
+            since or who were not taken from a list. Absent with `locale`, and when the broadcast has
+            no lists and none of its mails came from a list.
+          items:
+            $ref: "#/components/schemas/BroadcastListReport"
+        goal:
+          $ref: "#/components/schemas/BroadcastGoalReport"
+    BroadcastListReport:
+      type: object
+      required: [counts, rates]
+      properties:
+        list:
+          $ref: "#/components/schemas/MailingListRef"
+          description: Absent for recipients whose list was deleted.
+        counts:
+          $ref: "#/components/schemas/BroadcastCounts"
+        rates:
+          $ref: "#/components/schemas/BroadcastRates"
+    BroadcastGoalReport:
+      type: object
+      description: |
+        With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+        once sending started; absent with `locale`. Counted from Analytics visits whose
+        `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+        zone) or the first day raw visits are still kept, whichever is later, to today. These are
+        visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+        is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+        goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+      required: [goal_id, name, property_id, property_name, from, to, visitors, visits, reached, conversion_rate]
+      properties:
+        goal_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        property_id:
+          type: string
+          format: uuid
+        property_name:
+          type: string
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        visitors:
+          type: integer
+          format: int64
+          description: The campaign's daily visitors.
+        visits:
+          type: integer
+          format: int64
+        reached:
+          type: integer
+          format: int64
+          description: Daily visitors of the campaign who completed the goal.
+        conversion_rate:
+          type: number
+          format: double
+          description: "`reached` over `visitors`, 0 to 1."
+    TriggeredReport:
+      type: object
+      required: [days, from, to, current, previous, series, click_tracking_emails, markers, markers_truncated]
+      properties:
+        days:
+          type: integer
+          enum: [30, 90]
+        from:
+          type: string
+          format: date
+          description: The window's first UTC day.
+        to:
+          type: string
+          format: date
+          description: The window's last UTC day, today.
+        current:
+          $ref: "#/components/schemas/TriggeredWindow"
+        previous:
+          $ref: "#/components/schemas/TriggeredWindow"
+          description: The `days` UTC days before `from`.
+        series:
+          type: array
+          description: One point per UTC day of the window, oldest first, days without mail included.
+          items:
+            $ref: "#/components/schemas/TriggeredReportPoint"
+        click_tracking_emails:
+          type: integer
+          format: int64
+          description: How many triggered e-mails with click tracking sent mail in the window.
+        markers:
+          type: array
+          items:
+            $ref: "#/components/schemas/TriggeredReportMarker"
+        markers_truncated:
+          type: boolean
+          description: More than 500 markers fell in the window; only the newest 500 are listed.
+    TriggeredWindow:
+      type: object
+      required: [sent, bounced, complained, unsubscribed, replied, clicked, click_base, rates]
+      properties:
+        sent:
+          type: integer
+          format: int64
+        bounced:
+          type: integer
+          format: int64
+        complained:
+          type: integer
+          format: int64
+        unsubscribed:
+          type: integer
+          format: int64
+        replied:
+          type: integer
+          format: int64
+        clicked:
+          type: integer
+          format: int64
+        click_base:
+          type: integer
+          format: int64
+          description: Mails sent by e-mails that count clicks; the click rate's base.
+        rates:
+          $ref: "#/components/schemas/BroadcastRates"
+          description: |
+            Shares of `sent`; `bounced` of the mails tried (`sent` and those refused at sending), and
+            `clicked` of `click_base`.
+    TriggeredReportPoint:
+      type: object
+      required: [day, sent, bounced, complained, unsubscribed, replied, clicked]
+      properties:
+        day:
+          type: string
+          format: date
+        sent:
+          type: integer
+          format: int64
+        bounced:
+          type: integer
+          format: int64
+        complained:
+          type: integer
+          format: int64
+        unsubscribed:
+          type: integer
+          format: int64
+        replied:
+          type: integer
+          format: int64
+        clicked:
+          type: integer
+          format: int64
+    TriggeredReportMarker:
+      type: object
+      required: [at, kind, broadcast]
+      properties:
+        at:
+          type: string
+          format: date-time
+        kind:
+          type: string
+          enum: [scheduled, paused, resumed, cancelled]
+        reason:
+          $ref: "#/components/schemas/BroadcastPauseReason"
+          description: "`paused` only."
+        broadcast:
+          $ref: "#/components/schemas/BroadcastRef"
     BroadcastLocaleReport:
       type: object
       required: [locale, counts, rates]
@@ -47243,6 +47513,13 @@ components:
             the contact's.
         dark:
           type: boolean
+        annotate_blocks:
+          type: boolean
+          default: false
+          description: |
+            Mark each block's row with `data-yuva-block="<block id>"`, for a preview that puts a
+            report's clicks on the blocks. `size_bytes` and `warnings` are those of the mail without
+            them; mail that is sent never carries them.
     EmailDesignRender:
       type: object
       required: [html, text, size_bytes, warnings]

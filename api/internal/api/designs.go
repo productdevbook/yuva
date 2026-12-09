@@ -151,6 +151,7 @@ type renderScope struct {
 	subject     string
 	pre         string
 	dark        bool
+	annotate    bool
 	version     string
 	message     *design.MessageSlot
 	footer      design.Footer
@@ -162,7 +163,7 @@ func (s *Server) renderDesign(ctx context.Context, q *store.Queries, ws uuid.UUI
 	if sc.version != "" {
 		doc = d.Localized(sc.version)
 	}
-	in := design.Input{Doc: doc, Subject: sc.subject, Preheader: doc.Preheader, Lang: "en", Dark: sc.dark, Icon: s.iconURL}
+	in := design.Input{Doc: doc, Subject: sc.subject, Preheader: doc.Preheader, Lang: "en", Dark: sc.dark, Icon: s.iconURL, AnnotateBlocks: sc.annotate}
 	if sc.pre != "" {
 		in.Preheader = sc.pre
 	}
@@ -902,7 +903,7 @@ func (s *Server) RenderEmailDesign(ctx context.Context, req oas.RenderEmailDesig
 	if err != nil {
 		return nil, err
 	}
-	sc := renderScope{dark: boolOr(b.Dark, false)}
+	sc := renderScope{dark: boolOr(b.Dark, false), annotate: boolOr(b.AnnotateBlocks, false)}
 	if b.Subject != nil {
 		sc.subject = *b.Subject
 	}

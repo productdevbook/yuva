@@ -375,6 +375,7 @@ type mcpBroadcast struct {
 	Conditions       []mcpBroadcastCondition   `json:"conditions" jsonschema:"contact attribute conditions every recipient meets"`
 	Locales          []string                  `json:"locales" jsonschema:"only contacts with these languages; everyone when empty"`
 	ClickTracking    bool                      `json:"click_tracking"`
+	GoalID           *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"the Analytics goal its report measures"`
 	Kind             string                    `json:"kind" jsonschema:"once, or triggered: sent to each contact once, a set time after the trigger"`
 	Trigger          *oas.BroadcastTrigger     `json:"trigger,omitempty" jsonschema:"a triggered e-mail's event, delay in minutes, consent basis and back-fill days"`
 	ServiceConfirmed *time.Time                `json:"service_confirmed_at,omitempty" jsonschema:"when starting a service triggered e-mail was confirmed as being about using the product"`
@@ -405,7 +406,7 @@ func (c *mcpCall) broadcastOut(b oas.Broadcast) mcpBroadcast {
 		ClickTracking: b.ClickTracking, State: string(b.State), StateDetail: deref(b.StateDetail), ScheduledAt: b.ScheduledAt,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Pace: b.Pace, PaceNextAt: b.PaceNextAt,
 		Counts: broadcastCountsOut(b.Counts), CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
-		Timezone: b.Timezone, SendWindow: b.SendWindow, WindowOpens: b.WindowOpensAt, Kind: string(b.Kind), Trigger: b.Trigger,
+		Timezone: b.Timezone, SendWindow: b.SendWindow, WindowOpens: b.WindowOpensAt, Kind: string(b.Kind), Trigger: b.Trigger, GoalID: b.GoalId,
 	}
 	if b.ServiceConfirmed != nil {
 		out.ServiceConfirmed = &b.ServiceConfirmed.At
@@ -638,6 +639,8 @@ type updateBroadcastIn struct {
 	Delay         *int32                    `json:"delay,omitempty" jsonschema:"triggered e-mails: the new delay in delay_unit; moves the due time of everyone waiting"`
 	DelayUnit     string                    `json:"delay_unit,omitempty" jsonschema:"minutes, hours or days, with delay"`
 	BackfillDays  *int32                    `json:"backfill_days,omitempty" jsonschema:"triggered e-mails before they start: back-fill days, 0 to 30"`
+	GoalID        *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"an Analytics goal (list_goals) whose visits from this mail's campaign the report counts; changes in any state"`
+	RemoveGoal    bool                      `json:"remove_goal,omitempty" jsonschema:"stop measuring a goal in the report"`
 }
 
 var errNothingToUpdate = problem(http.StatusBadRequest, "invalid_request", "name at least one field to change")
@@ -654,6 +657,11 @@ func (in updateBroadcastIn) body() (oas.BroadcastUpdate, *apiError) {
 	}
 	if in.DesignID != nil {
 		body.DesignId = nullable.NewNullableWithValue(*in.DesignID)
+	}
+	if in.GoalID != nil {
+		body.GoalId = nullable.NewNullableWithValue(*in.GoalID)
+	} else if in.RemoveGoal {
+		body.GoalId = nullable.NewNullNullable[uuid.UUID]()
 	}
 	if in.Translations != nil {
 		body.Translations = broadcastTranslationsIn(in.Translations)
@@ -738,6 +746,7 @@ type createTriggeredIn struct {
 	Timezone      string                    `json:"timezone,omitempty" jsonschema:"an IANA time zone for the sending hours; the inbox's when absent"`
 	WindowStart   string                    `json:"send_window_start,omitempty" jsonschema:"HH:MM, 24-hour, in the time zone; mails go out only between send_window_start and send_window_end"`
 	WindowEnd     string                    `json:"send_window_end,omitempty" jsonschema:"HH:MM, 24-hour (24:00 for the end of the day), at least 30 minutes after send_window_start"`
+	GoalID        *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"an Analytics goal (list_goals) whose visits from this mail's campaign the report counts"`
 }
 
 func delayMinutes(n int32, unit string) (int32, error) {
@@ -836,6 +845,70 @@ type mcpReport struct {
 	Timeline    []mcpReportPoint   `json:"timeline" jsonschema:"hourly for the first 72 hours, then daily"`
 	Links       []mcpReportLink    `json:"links,omitempty" jsonschema:"clicks per link, with click tracking"`
 	Replies     []mcpReportReply   `json:"replies" jsonschema:"conversations opened by replies"`
+	Lists       []mcpListReport    `json:"lists,omitempty" jsonschema:"counts and rates per list; each recipient counts once, under the first list of the audience it was on, so the lists add up to the totals"`
+	Goal        *mcpGoalReport     `json:"goal,omitempty" jsonschema:"with a goal: the campaign's visits and the daily visitors among them who reached it; visits, never people"`
+}
+
+type mcpListReport struct {
+	ListID   *uuid.UUID         `json:"list_id,omitempty" jsonschema:"absent for recipients whose list was deleted"`
+	ListName string             `json:"list_name,omitempty"`
+	Counts   mcpBroadcastCounts `json:"counts"`
+	Rates    map[string]float64 `json:"rates"`
+}
+
+type mcpGoalReport struct {
+	GoalID         uuid.UUID `json:"goal_id"`
+	Name           string    `json:"name"`
+	PropertyID     uuid.UUID `json:"property_id"`
+	PropertyName   string    `json:"property_name"`
+	From           string    `json:"from" jsonschema:"first day counted, YYYY-MM-DD"`
+	To             string    `json:"to" jsonschema:"last day counted, YYYY-MM-DD"`
+	Visitors       int64     `json:"visitors" jsonschema:"the campaign's daily visitors"`
+	Visits         int64     `json:"visits"`
+	Reached        int64     `json:"reached" jsonschema:"daily visitors of the campaign who completed the goal"`
+	ConversionRate float64   `json:"conversion_rate" jsonschema:"reached over visitors, 0 to 1"`
+}
+
+type triggeredReportIn struct {
+	Days        int32      `json:"days,omitempty" jsonschema:"30 (default) or 90"`
+	InboxID     *uuid.UUID `json:"inbox_id,omitempty"`
+	BroadcastID *uuid.UUID `json:"broadcast_id,omitempty" jsonschema:"only this triggered e-mail"`
+}
+
+type mcpTriggeredWindow struct {
+	Sent         int64              `json:"sent"`
+	Bounced      int64              `json:"bounced"`
+	Complained   int64              `json:"complained"`
+	Unsubscribed int64              `json:"unsubscribed"`
+	Replied      int64              `json:"replied"`
+	Clicked      int64              `json:"clicked"`
+	ClickBase    int64              `json:"click_base" jsonschema:"mails sent by e-mails that count clicks; the click rate's base"`
+	Rates        map[string]float64 `json:"rates"`
+}
+
+type mcpTriggeredMarker struct {
+	At            time.Time `json:"at"`
+	Kind          string    `json:"kind" jsonschema:"scheduled, paused, resumed or cancelled"`
+	Reason        string    `json:"reason,omitempty"`
+	BroadcastID   uuid.UUID `json:"broadcast_id"`
+	BroadcastName string    `json:"broadcast_name"`
+}
+
+type mcpTriggeredReport struct {
+	Days                int                  `json:"days"`
+	From                string               `json:"from"`
+	To                  string               `json:"to"`
+	Current             mcpTriggeredWindow   `json:"current"`
+	Previous            mcpTriggeredWindow   `json:"previous" jsonschema:"the same number of days before from"`
+	Series              []mcpReportPoint     `json:"series" jsonschema:"one point per UTC day, by the day the mails were sent"`
+	ClickTrackingEmails int64                `json:"click_tracking_emails"`
+	Markers             []mcpTriggeredMarker `json:"markers"`
+	MarkersTruncated    bool                 `json:"markers_truncated,omitempty" jsonschema:"only the newest 500 markers are listed"`
+}
+
+func triggeredWindowOut(w oas.TriggeredWindow) mcpTriggeredWindow {
+	return mcpTriggeredWindow{Sent: w.Sent, Bounced: w.Bounced, Complained: w.Complained, Unsubscribed: w.Unsubscribed, Replied: w.Replied,
+		Clicked: w.Clicked, ClickBase: w.ClickBase, Rates: ratesOut(w.Rates)}
 }
 
 func scheduleProblem(err error) error {
@@ -1181,7 +1254,7 @@ var mcpBroadcastTools = []mcpTool{
 			return c.broadcastOut(oas.Broadcast(res.(oas.CreateBroadcast201JSONResponse))), nil
 		}),
 	defineTool("update_broadcast", "Change a draft broadcast",
-		"Changes the fields you pass on a draft: name, subject, preheader, the e-mail channel (the sender), the design, the audience (list_ids with optional locales and conditions, replacing the whole audience), click tracking, UTM tags, the pace (the pace fields replace the whole pace; remove_pace drops it), the time zone and the sending hours (remove_send_window drops them), and a triggered e-mail's delay and back-fill days. While a broadcast is scheduled or sending only the pace, time zone and sending hours can change; a started triggered e-mail also takes a new delay, and while paused its design, subjects and conditions (with the same list_ids). Returns the broadcast with the review again, so you see what still blocks it. Nothing is sent. Owners, admins and keys only. Maps to PATCH /v1/broadcasts/{id}.",
+		"Changes the fields you pass on a draft: name, subject, preheader, the e-mail channel (the sender), the design, the audience (list_ids with optional locales and conditions, replacing the whole audience), click tracking, UTM tags, the Analytics goal the report counts (any state; remove_goal drops it), the pace (the pace fields replace the whole pace; remove_pace drops it), the time zone and the sending hours (remove_send_window drops them), and a triggered e-mail's delay and back-fill days. While a broadcast is scheduled or sending only the pace, time zone and sending hours can change; a started triggered e-mail also takes a new delay, and while paused its design, subjects and conditions (with the same list_ids). Returns the broadcast with the review again, so you see what still blocks it. Nothing is sent. Owners, admins and keys only. Maps to PATCH /v1/broadcasts/{id}.",
 		idempotent, map[string][]any{"conditions.op": conditionOps, "delay_unit": delayUnits},
 		mcpTool{ops: []string{"UpdateBroadcast", "GetBroadcast", "ReviewBroadcast", "CountBroadcastAudience"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
 		func(ctx context.Context, c *mcpCall, in updateBroadcastIn) (getBroadcastOut, error) {
@@ -1248,7 +1321,7 @@ var mcpBroadcastTools = []mcpTool{
 			kind, event, basis := oas.KindTriggered, oas.BroadcastTriggerEvent(in.Event), oas.BroadcastBasis(in.Basis)
 			body := oas.BroadcastCreate{
 				InboxId: in.InboxID, ChannelId: in.ChannelID, Name: in.Name, Subject: &in.Subject, DesignId: in.DesignID,
-				Audience: &aud, ClickTracking: &in.ClickTracking, Kind: &kind,
+				Audience: &aud, ClickTracking: &in.ClickTracking, Kind: &kind, GoalId: in.GoalID,
 				Trigger: &oas.BroadcastTriggerInput{Event: &event, ListId: in.TriggerList, DelayMinutes: &delay, Basis: &basis},
 			}
 			if in.TriggerCond != nil {
@@ -1328,7 +1401,7 @@ var mcpBroadcastTools = []mcpTool{
 			}, nil
 		}),
 	defineTool("get_broadcast_report", "Get a broadcast's report",
-		"Reports a broadcast: counts, rates of sent mail, a timeline, clicks per link with click tracking, and the conversations replies opened; for a design with language versions also counts and rates per version, and with locale the report of one version. Maps to GET /v1/broadcasts/{id}/report.",
+		"Reports a broadcast: counts, rates of sent mail, a timeline, clicks per link with click tracking, the conversations replies opened, counts per list and, with a goal, the campaign's visits that reached it; for a design with language versions also counts and rates per version, and with locale the report of one version. Maps to GET /v1/broadcasts/{id}/report.",
 		readOnly, nil, mcpTool{ops: []string{"GetBroadcastReport"}},
 		func(ctx context.Context, c *mcpCall, in broadcastReportIn) (mcpReport, error) {
 			params := oas.GetBroadcastReportParams{}
@@ -1362,6 +1435,49 @@ var mcpBroadcastTools = []mcpTool{
 				out.Replies = append(out.Replies, mcpReportReply{
 					ConversationID: rp.ConversationId, ContactID: rp.Contact.Id, At: rp.At, CustomerContent: mcpReplyContent{ContactName: rp.Contact.Name},
 				})
+			}
+			if r.Lists != nil {
+				for _, l := range *r.Lists {
+					lr := mcpListReport{Counts: broadcastCountsOut(l.Counts), Rates: ratesOut(l.Rates)}
+					if l.List != nil {
+						lr.ListID, lr.ListName = &l.List.Id, l.List.Name
+					}
+					out.Lists = append(out.Lists, lr)
+				}
+			}
+			if g := r.Goal; g != nil {
+				out.Goal = &mcpGoalReport{GoalID: g.GoalId, Name: g.Name, PropertyID: g.PropertyId, PropertyName: g.PropertyName,
+					From: g.From.Format(time.DateOnly), To: g.To.Format(time.DateOnly), Visitors: g.Visitors, Visits: g.Visits, Reached: g.Reached,
+					ConversionRate: g.ConversionRate}
+			}
+			return out, nil
+		}),
+	defineTool("get_triggered_report", "Get the triggered e-mails' report",
+		"Sums every triggered e-mail you can see (or one, or those of an inbox) over the last 30 or 90 UTC days against the days before: sent, bounced, complaints, unsubscribes, replies and clicks, with rates, a daily series and the starts, pauses, resumes and cancels in the window. Each mail counts under the day it was sent, so recent days fill in as answers arrive. The click rate is over the mails of e-mails with click tracking (click_base). Maps to GET /v1/broadcasts/triggered-report.",
+		readOnly, map[string][]any{"days": {30, 90}}, mcpTool{ops: []string{"GetTriggeredReport"}},
+		func(ctx context.Context, c *mcpCall, in triggeredReportIn) (mcpTriggeredReport, error) {
+			params := oas.GetTriggeredReportParams{InboxId: in.InboxID, BroadcastId: in.BroadcastID}
+			if in.Days != 0 {
+				params.Days = new(oas.GetTriggeredReportParamsDays(in.Days))
+			}
+			res, err := c.s.GetTriggeredReport(ctx, oas.GetTriggeredReportRequestObject{Params: params})
+			if err != nil {
+				return mcpTriggeredReport{}, err
+			}
+			r := oas.TriggeredReport(res.(oas.GetTriggeredReport200JSONResponse))
+			out := mcpTriggeredReport{Days: int(r.Days), From: r.From.Format(time.DateOnly), To: r.To.Format(time.DateOnly),
+				Current: triggeredWindowOut(r.Current), Previous: triggeredWindowOut(r.Previous), Series: []mcpReportPoint{},
+				ClickTrackingEmails: r.ClickTrackingEmails, Markers: []mcpTriggeredMarker{}, MarkersTruncated: r.MarkersTruncated}
+			for _, pt := range r.Series {
+				out.Series = append(out.Series, mcpReportPoint{At: pt.Day.Time, Sent: pt.Sent, Bounced: pt.Bounced, Complained: pt.Complained,
+					Unsubscribed: pt.Unsubscribed, Replied: pt.Replied, Clicked: pt.Clicked})
+			}
+			for _, m := range r.Markers {
+				mk := mcpTriggeredMarker{At: m.At, Kind: string(m.Kind), BroadcastID: m.Broadcast.Id, BroadcastName: m.Broadcast.Name}
+				if m.Reason != nil {
+					mk.Reason = string(*m.Reason)
+				}
+				out.Markers = append(out.Markers, mk)
 			}
 			return out, nil
 		}),

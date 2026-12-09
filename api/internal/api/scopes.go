@@ -271,6 +271,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"CountBroadcastAudience":   {oas.BroadcastsRead},
 	"ReviewBroadcast":          {oas.BroadcastsRead},
 	"GetBroadcastReport":       {oas.BroadcastsRead},
+	"GetTriggeredReport":       {oas.BroadcastsRead},
 	"ListBroadcastDeliveries":  {oas.BroadcastsRead, oas.ContactsRead},
 	"ListBroadcastEnrollments": {oas.BroadcastsRead, oas.ContactsRead},
 	"ListBroadcastActivity":    {oas.BroadcastsRead},

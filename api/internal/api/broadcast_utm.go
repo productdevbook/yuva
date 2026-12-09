@@ -9,6 +9,8 @@ import (
 	"time"
 	"uuid"
 
+	openapi_types "github.com/oapi-codegen/runtime/types"
+
 	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/mail/design"
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -148,5 +150,44 @@ func (s *Server) campaignVisits(ctx context.Context, p principal, b store.Broadc
 		}
 		out = append(out, oas.BroadcastCampaignVisits{PropertyId: prop.ID, PropertyName: prop.Name, Visitors: t.Visitors, Visits: t.Visits, Pageviews: t.Views})
 	}
+	return out, nil
+}
+
+// goalVisits counts the campaign's visits and the daily visitors among them who reached the
+// broadcast's goal, from the day sending started or the first day raw visits are kept.
+func (s *Server) goalVisits(ctx context.Context, p principal, b store.Broadcast) (*oas.BroadcastGoalReport, error) {
+	if b.GoalID == nil || !b.Utm || b.UtmCampaign == "" || b.StartedAt == nil {
+		return nil, nil
+	}
+	g, prop, err := s.readableGoal(ctx, s.st.Queries, p, *b.GoalID)
+	if err == errGoalNotFound {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	loc := propertyLocation(prop.Timezone)
+	from, to := analytics.LocalDay(*b.StartedAt, loc), analytics.LocalDay(s.now(), loc)
+	if raw := s.rawFrom(); from.Before(raw) {
+		from = raw
+	}
+	if to.Sub(from) >= maxAnalyticsRange*24*time.Hour {
+		from = to.AddDate(0, 0, 1-maxAnalyticsRange)
+	}
+	out := &oas.BroadcastGoalReport{GoalId: g.ID, Name: g.Name, PropertyId: prop.ID, PropertyName: prop.Name,
+		From: openapi_types.Date{Time: from}, To: openapi_types.Date{Time: to}}
+	if from.After(to) {
+		out.From = out.To
+		return out, nil
+	}
+	q := analytics.Query{WorkspaceID: prop.WorkspaceID, PropertyID: prop.ID, Timezone: prop.Timezone, From: from, To: to, RawFrom: s.rawFrom(),
+		Metrics: []string{"visitors", "visits", "conversions"}, Goal: goalDef(g),
+		Filters: []analytics.Filter{{Dimension: "utm_campaign", Op: "is", Values: []string{b.UtmCampaign}}}}
+	ans, err := s.runAnalyticsQuery(ctx, prop, q, nil)
+	if err != nil {
+		return nil, err
+	}
+	t := ans.result.Totals
+	out.Visitors, out.Visits, out.Reached, out.ConversionRate = t.Visitors, t.Visits, t.Conversions, rate(t.Conversions, t.Visitors)
 	return out, nil
 }

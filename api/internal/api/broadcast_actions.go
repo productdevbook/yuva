@@ -1048,13 +1048,28 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	}
 	if b.ClickTracking {
 		list := []oas.BroadcastReportLink{}
+		places := map[string]*linkPlaces{}
+		place := func(tag string) (*linkPlaces, error) {
+			if lp, ok := places[tag]; ok {
+				return lp, nil
+			}
+			lp, err := s.linkPlacesOf(ctx, b, tag)
+			places[tag] = lp
+			return lp, err
+		}
 		if len(versions) > 0 && locale == nil {
 			links, err := s.st.ListBroadcastLinksByURL(ctx, store.ListBroadcastLinksByURLParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID})
 			if err != nil {
 				return nil, err
 			}
+			all := make([]*linkPlaces, len(versions))
+			for i, tag := range versions {
+				if all[i], err = place(tag); err != nil {
+					return nil, err
+				}
+			}
 			for _, l := range links {
-				list = append(list, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks})
+				list = append(list, sharedPlace(all, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks}))
 			}
 		} else {
 			links, err := s.st.ListBroadcastLinks(ctx, store.ListBroadcastLinksParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID, Locale: locale})
@@ -1062,7 +1077,11 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 				return nil, err
 			}
 			for _, l := range links {
-				list = append(list, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks})
+				lp, err := place(l.Locale)
+				if err != nil {
+					return nil, err
+				}
+				list = append(list, lp.link(oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks}, int(l.Position)))
 			}
 		}
 		out.Links = &list
@@ -1079,6 +1098,21 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	if locale != nil {
 		return out, nil
 	}
+	rows, err := s.st.RecountBroadcastByList(ctx, store.RecountBroadcastByListParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID})
+	if err != nil {
+		return nil, err
+	}
+	if len(parseAudience(b.Audience).ListIDs) > 0 || slices.ContainsFunc(rows, func(r store.RecountBroadcastByListRow) bool { return r.ListID != nil }) {
+		lists := make([]oas.BroadcastListReport, len(rows))
+		for i, r := range rows {
+			lc := listCounts(r)
+			lists[i] = oas.BroadcastListReport{Counts: lc.body(b.State, b.Kind == bcTriggered), Rates: lc.rates()}
+			if r.ListID != nil && r.ListName != nil {
+				lists[i].List = &oas.MailingListRef{Id: *r.ListID, InboxId: *r.ListInboxID, Name: *r.ListName, Kind: oas.MailingListKind(*r.ListKind)}
+			}
+		}
+		out.Lists = &lists
+	}
 	visits, err := s.campaignVisits(ctx, p, b)
 	if err != nil {
 		return nil, err
@@ -1086,7 +1120,100 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	if visits != nil {
 		out.CampaignVisits = &visits
 	}
+	if out.Goal, err = s.goalVisits(ctx, p, b); err != nil {
+		return nil, err
+	}
 	return out, nil
+}
+
+// linkPlaces are the links of one version of a broadcast's frozen design as sending renders it:
+// each href's URL and the block and label it has.
+type linkPlaces struct {
+	hrefs []string
+	links []design.Link
+}
+
+func (s *Server) linkPlacesOf(ctx context.Context, b store.Broadcast, tag string) (*linkPlaces, error) {
+	if b.Document == nil {
+		return nil, nil
+	}
+	doc, issues, err := design.Parse(b.Document)
+	if err != nil || len(issues) > 0 {
+		return nil, nil
+	}
+	r, err := s.newBroadcastRenderer(ctx, s.st.Queries, b, doc, nil)
+	if err != nil {
+		return nil, err
+	}
+	out, err := r.render(r.sample(false), r.firstList(), tag)
+	if err != nil || out.Links == nil {
+		return nil, nil
+	}
+	lp := &linkPlaces{links: out.Links}
+	for _, m := range hrefAttr.FindAllStringSubmatch(out.HTML, -1) {
+		lp.hrefs = append(lp.hrefs, html.UnescapeString(m[1]))
+	}
+	if len(lp.hrefs) != len(lp.links) {
+		return nil, nil
+	}
+	return lp, nil
+}
+
+// sharedPlace adds the block of a URL summed over versions only when every version draws it in one
+// and the same block, and the label only when that is the same everywhere too.
+func sharedPlace(all []*linkPlaces, l oas.BroadcastReportLink) oas.BroadcastReportLink {
+	var at *design.Link
+	sameLabel := true
+	for _, lp := range all {
+		if lp == nil {
+			return l
+		}
+		for i, u := range lp.hrefs {
+			if u != l.Url {
+				continue
+			}
+			here := lp.links[i]
+			if at == nil {
+				at = &here
+				continue
+			}
+			if here.Block != at.Block {
+				return l
+			}
+			sameLabel = sameLabel && here.Label == at.Label
+		}
+	}
+	if at == nil || at.Block == "" {
+		return l
+	}
+	l.BlockId = new(at.Block)
+	if sameLabel && at.Label != "" {
+		l.Label = new(at.Label)
+	}
+	return l
+}
+
+// link adds the block and label of the link at position i, when it is that URL.
+func (lp *linkPlaces) link(l oas.BroadcastReportLink, i int) oas.BroadcastReportLink {
+	if lp == nil || i < 0 || i >= len(lp.hrefs) || lp.hrefs[i] != l.Url {
+		return l
+	}
+	if at := lp.links[i]; at.Block != "" {
+		l.BlockId = new(at.Block)
+	}
+	if at := lp.links[i]; at.Label != "" {
+		l.Label = new(at.Label)
+	}
+	return l
+}
+
+func listCounts(r store.RecountBroadcastByListRow) bcCounts {
+	return bcCounts{
+		Recipients: r.Recipients, Queued: r.Queued, Sent: r.Sent, Failed: r.Failed, Bounced: r.Bounced, Complained: r.Complained,
+		Unsubscribed: r.Unsubscribed, Replied: r.Replied, AutoReplied: r.AutoReplied, Clicked: r.Clicked,
+		SkippedSuppressed: r.SkippedSuppressed, SkippedOptedOut: r.SkippedOptedOut, SkippedUnsubscribed: r.SkippedUnsubscribed,
+		SkippedCancelled: r.SkippedCancelled, SkippedStopped: r.SkippedStopped,
+	}
 }
 
 func (c bcCounts) rates() oas.BroadcastRates {

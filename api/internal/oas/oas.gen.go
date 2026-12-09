@@ -8291,6 +8291,48 @@ func (e TriggeredEnrollmentState) Valid() bool {
 	}
 }
 
+// Defines values for TriggeredReportDays.
+const (
+	TriggeredReportDaysN30 TriggeredReportDays = 30
+	TriggeredReportDaysN90 TriggeredReportDays = 90
+)
+
+// Valid indicates whether the value is a known member of the TriggeredReportDays enum.
+func (e TriggeredReportDays) Valid() bool {
+	switch e {
+	case TriggeredReportDaysN30:
+		return true
+	case TriggeredReportDaysN90:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TriggeredReportMarkerKind.
+const (
+	TriggeredReportMarkerKindCancelled TriggeredReportMarkerKind = "cancelled"
+	TriggeredReportMarkerKindPaused    TriggeredReportMarkerKind = "paused"
+	TriggeredReportMarkerKindResumed   TriggeredReportMarkerKind = "resumed"
+	TriggeredReportMarkerKindScheduled TriggeredReportMarkerKind = "scheduled"
+)
+
+// Valid indicates whether the value is a known member of the TriggeredReportMarkerKind enum.
+func (e TriggeredReportMarkerKind) Valid() bool {
+	switch e {
+	case TriggeredReportMarkerKindCancelled:
+		return true
+	case TriggeredReportMarkerKindPaused:
+		return true
+	case TriggeredReportMarkerKindResumed:
+		return true
+	case TriggeredReportMarkerKindScheduled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TriggeredSkipReason.
 const (
 	TriggeredSkipReasonBlocked       TriggeredSkipReason = "blocked"
@@ -8873,6 +8915,24 @@ func (e ListBroadcastsParamsSignoff) Valid() bool {
 	}
 }
 
+// Defines values for GetTriggeredReportParamsDays.
+const (
+	GetTriggeredReportParamsDaysN30 GetTriggeredReportParamsDays = 30
+	GetTriggeredReportParamsDaysN90 GetTriggeredReportParamsDays = 90
+)
+
+// Valid indicates whether the value is a known member of the GetTriggeredReportParamsDays enum.
+func (e GetTriggeredReportParamsDays) Valid() bool {
+	switch e {
+	case GetTriggeredReportParamsDaysN30:
+		return true
+	case GetTriggeredReportParamsDaysN90:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListChangelogEntriesParamsState.
 const (
 	ListChangelogEntriesParamsStateChanged   ListChangelogEntriesParamsState = "changed"
@@ -9157,16 +9217,16 @@ func (e ExportListConsentParamsFormat) Valid() bool {
 
 // Defines values for GetMailingListGrowthParamsDays.
 const (
-	N30 GetMailingListGrowthParamsDays = 30
-	N90 GetMailingListGrowthParamsDays = 90
+	GetMailingListGrowthParamsDaysN30 GetMailingListGrowthParamsDays = 30
+	GetMailingListGrowthParamsDaysN90 GetMailingListGrowthParamsDays = 90
 )
 
 // Valid indicates whether the value is a known member of the GetMailingListGrowthParamsDays enum.
 func (e GetMailingListGrowthParamsDays) Valid() bool {
 	switch e {
-	case N30:
+	case GetMailingListGrowthParamsDaysN30:
 		return true
-	case N90:
+	case GetMailingListGrowthParamsDaysN90:
 		return true
 	default:
 		return false
@@ -12075,8 +12135,13 @@ type Broadcast struct {
 	// DesignVersion The design's version frozen when it was scheduled; later edits to the design do not change it.
 	DesignVersion *int32     `json:"design_version,omitempty"`
 	FinishedAt    *time.Time `json:"finished_at,omitempty"`
-	Id            uuid.UUID  `json:"id"`
-	InboxId       uuid.UUID  `json:"inbox_id"`
+
+	// GoalId The Analytics goal its report measures; absent without one or once the goal is deleted.
+	// Everyone who can read the broadcast sees it; the report's `goal` block appears only for a
+	// caller who can read the goal (`analytics:read` and its property).
+	GoalId  *uuid.UUID `json:"goal_id,omitempty"`
+	Id      uuid.UUID  `json:"id"`
+	InboxId uuid.UUID  `json:"inbox_id"`
 
 	// Kind `once`: sent once to the audience taken when sending starts. `triggered`: sent to each
 	// contact of the inbox once, `trigger.delay_minutes` after its trigger happened.
@@ -12435,7 +12500,11 @@ type BroadcastCreate struct {
 	ChannelId     *uuid.UUID              `json:"channel_id,omitempty"`
 	ClickTracking *bool                   `json:"click_tracking,omitempty"`
 	DesignId      *uuid.UUID              `json:"design_id,omitempty"`
-	InboxId       uuid.UUID               `json:"inbox_id"`
+
+	// GoalId An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
+	// caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+	GoalId  *uuid.UUID `json:"goal_id,omitempty"`
+	InboxId uuid.UUID  `json:"inbox_id"`
 
 	// Kind `once` when absent; `triggered` needs `trigger`.
 	Kind *BroadcastKind `json:"kind,omitempty"`
@@ -12569,6 +12638,31 @@ type BroadcastEventData struct {
 	PreviousState *BroadcastState `json:"previous_state,omitempty"`
 }
 
+// BroadcastGoalReport With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+// once sending started; absent with `locale`. Counted from Analytics visits whose
+// `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+// zone) or the first day raw visits are still kept, whichever is later, to today. These are
+// visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+// is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+// goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+type BroadcastGoalReport struct {
+	// ConversionRate `reached` over `visitors`, 0 to 1.
+	ConversionRate float64            `json:"conversion_rate"`
+	From           openapi_types.Date `json:"from"`
+	GoalId         uuid.UUID          `json:"goal_id"`
+	Name           string             `json:"name"`
+	PropertyId     uuid.UUID          `json:"property_id"`
+	PropertyName   string             `json:"property_name"`
+
+	// Reached Daily visitors of the campaign who completed the goal.
+	Reached int64              `json:"reached"`
+	To      openapi_types.Date `json:"to"`
+
+	// Visitors The campaign's daily visitors.
+	Visitors int64 `json:"visitors"`
+	Visits   int64 `json:"visits"`
+}
+
 // BroadcastKind `once`: sent once to the audience taken when sending starts. `triggered`: sent to each
 // contact of the inbox once, `trigger.delay_minutes` after its trigger happened.
 type BroadcastKind string
@@ -12577,6 +12671,25 @@ type BroadcastKind string
 type BroadcastListCount struct {
 	ListId     uuid.UUID `json:"list_id"`
 	Recipients int64     `json:"recipients"`
+}
+
+// BroadcastListReport defines model for BroadcastListReport.
+type BroadcastListReport struct {
+	// Counts `recipients` is the audience taken when sending started; `queued` the mails still to go
+	// out. `sent` counts mails the SMTP server accepted; `failed` those it refused for good
+	// without naming a bad address. `bounced` and `complained` count recipients whose mail
+	// bounced or who reported it as spam, `unsubscribed` those who left a list through this
+	// broadcast's links, `replied` those who answered (a conversation), `auto_replied` the
+	// automatic answers (out of office), `clicked` recipients who opened a link (click tracking
+	// only). For a triggered e-mail `recipients` counts the mails made so far for contacts whose
+	// time came (kept 400 days), and `enrolled` and `waiting` count its enrollments.
+	Counts BroadcastCounts `json:"counts"`
+
+	// List Absent for recipients whose list was deleted.
+	List *MailingListRef `json:"list,omitempty"`
+
+	// Rates Shares of `sent`, from 0 to 1; all 0 before anything was sent.
+	Rates BroadcastRates `json:"rates"`
 }
 
 // BroadcastLocaleCount defines model for BroadcastLocaleCount.
@@ -12786,9 +12899,28 @@ type BroadcastReport struct {
 	// time came (kept 400 days), and `enrolled` and `waiting` count its enrollments.
 	Counts BroadcastCounts `json:"counts"`
 
+	// Goal With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+	// once sending started; absent with `locale`. Counted from Analytics visits whose
+	// `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+	// zone) or the first day raw visits are still kept, whichever is later, to today. These are
+	// visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+	// is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+	// goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+	Goal *BroadcastGoalReport `json:"goal,omitempty"`
+
 	// Links Click tracking only, most clicked first. With versions and no `locale`: one row per URL,
 	// counting the recipients who opened it in any version.
 	Links *[]BroadcastReportLink `json:"links,omitempty"`
+
+	// Lists Whole report of a broadcast with lists: counts and rates per list, largest first, from the
+	// deliveries (kept 400 days). Each recipient counts once, under the list it was taken from:
+	// the first list of the broadcast's audience it was subscribed to. A recipient on several
+	// of the lists is therefore not counted under the others, and the rows add up to the
+	// report's `recipients`, `sent`, `bounced`, `complained`, `unsubscribed`, `replied`,
+	// `clicked` and skips. One row without `list` holds the recipients whose list was deleted
+	// since or who were not taken from a list. Absent with `locale`, and when the broadcast has
+	// no lists and none of its mails came from a list.
+	Lists *[]BroadcastListReport `json:"lists,omitempty"`
 
 	// Locale The version this report is narrowed to; absent for the whole report.
 	//
@@ -12811,9 +12943,20 @@ type BroadcastReport struct {
 
 // BroadcastReportLink defines model for BroadcastReportLink.
 type BroadcastReportLink struct {
+	// BlockId The design block the link sits in, found by rendering the broadcast's frozen design
+	// (the base version, or the version of `locale`) the way sending finds its links; render
+	// that design with `annotate_blocks` to place the counts. Absent for a link in the
+	// required footer and for a URL that is not in that version. A row summed over language
+	// versions has it only when every version draws that URL in the same single block, and
+	// `label` only when that text is also the same everywhere.
+	BlockId *string `json:"block_id,omitempty"`
+
 	// Clicks Recipients who opened it.
-	Clicks int64  `json:"clicks"`
-	Url    string `json:"url"`
+	Clicks int64 `json:"clicks"`
+
+	// Label The link's text, a button's label or an image's alt text, at most 80 characters.
+	Label *string `json:"label,omitempty"`
+	Url   string  `json:"url"`
 }
 
 // BroadcastReportPoint defines model for BroadcastReportPoint.
@@ -13235,7 +13378,12 @@ type BroadcastUpdate struct {
 	ChannelId     nullable.Nullable[uuid.UUID] `json:"channel_id,omitempty"`
 	ClickTracking *bool                        `json:"click_tracking,omitempty"`
 	DesignId      nullable.Nullable[uuid.UUID] `json:"design_id,omitempty"`
-	Name          *string                      `json:"name,omitempty"`
+
+	// GoalId The Analytics goal the report measures, in any state (it changes no mail); `null` removes
+	// it. A goal of a property the caller sees, with the scope `analytics:read`; otherwise
+	// `404 goal_not_found`.
+	GoalId nullable.Nullable[uuid.UUID] `json:"goal_id,omitempty"`
+	Name   *string                      `json:"name,omitempty"`
 
 	// Pace Replaces the whole pace; `{}` removes it.
 	Pace      *BroadcastPace `json:"pace,omitempty"`
@@ -18112,8 +18260,12 @@ type EmailDesignRender struct {
 
 // EmailDesignRenderRequest defines model for EmailDesignRenderRequest.
 type EmailDesignRenderRequest struct {
-	ContactId *uuid.UUID `json:"contact_id,omitempty"`
-	Dark      *bool      `json:"dark,omitempty"`
+	// AnnotateBlocks Mark each block's row with `data-yuva-block="<block id>"`, for a preview that puts a
+	// report's clicks on the blocks. `size_bytes` and `warnings` are those of the mail without
+	// them; mail that is sent never carries them.
+	AnnotateBlocks *bool      `json:"annotate_blocks,omitempty"`
+	ContactId      *uuid.UUID `json:"contact_id,omitempty"`
+	Dark           *bool      `json:"dark,omitempty"`
 
 	// Document An e-mail design: a theme and up to 200 blocks (counting nested ones) in at most 300 KiB of
 	// JSON without `translations` and 1 MiB with them. Nesting is section › columns › blocks at
@@ -27891,6 +28043,57 @@ type TriggeredEnrollmentSource string
 // while it waited.
 type TriggeredEnrollmentState string
 
+// TriggeredReport defines model for TriggeredReport.
+type TriggeredReport struct {
+	// ClickTrackingEmails How many triggered e-mails with click tracking sent mail in the window.
+	ClickTrackingEmails int64               `json:"click_tracking_emails"`
+	Current             TriggeredWindow     `json:"current"`
+	Days                TriggeredReportDays `json:"days"`
+
+	// From The window's first UTC day.
+	From    openapi_types.Date      `json:"from"`
+	Markers []TriggeredReportMarker `json:"markers"`
+
+	// MarkersTruncated More than 500 markers fell in the window; only the newest 500 are listed.
+	MarkersTruncated bool `json:"markers_truncated"`
+
+	// Previous The `days` UTC days before `from`.
+	Previous TriggeredWindow `json:"previous"`
+
+	// Series One point per UTC day of the window, oldest first, days without mail included.
+	Series []TriggeredReportPoint `json:"series"`
+
+	// To The window's last UTC day, today.
+	To openapi_types.Date `json:"to"`
+}
+
+// TriggeredReportDays defines model for TriggeredReport.Days.
+type TriggeredReportDays int
+
+// TriggeredReportMarker defines model for TriggeredReportMarker.
+type TriggeredReportMarker struct {
+	At        time.Time                 `json:"at"`
+	Broadcast BroadcastRef              `json:"broadcast"`
+	Kind      TriggeredReportMarkerKind `json:"kind"`
+
+	// Reason `paused` only.
+	Reason *BroadcastPauseReason `json:"reason,omitempty"`
+}
+
+// TriggeredReportMarkerKind defines model for TriggeredReportMarker.Kind.
+type TriggeredReportMarkerKind string
+
+// TriggeredReportPoint defines model for TriggeredReportPoint.
+type TriggeredReportPoint struct {
+	Bounced      int64              `json:"bounced"`
+	Clicked      int64              `json:"clicked"`
+	Complained   int64              `json:"complained"`
+	Day          openapi_types.Date `json:"day"`
+	Replied      int64              `json:"replied"`
+	Sent         int64              `json:"sent"`
+	Unsubscribed int64              `json:"unsubscribed"`
+}
+
 // TriggeredSkipReason Why a contact was not mailed at its due time: `no_address`, `blocked`, `late` (due more than
 // 7 days before it could be processed, after a long pause or the daily limit), `suppressed`
 // (the address bounced or complained), `opted_out` (objected to all mail from the
@@ -27898,6 +28101,23 @@ type TriggeredEnrollmentState string
 // (marketing: on none of the lists), `not_matching` (a condition or language does not
 // match), `removed` (taken off the waiting list).
 type TriggeredSkipReason string
+
+// TriggeredWindow defines model for TriggeredWindow.
+type TriggeredWindow struct {
+	Bounced int64 `json:"bounced"`
+
+	// ClickBase Mails sent by e-mails that count clicks; the click rate's base.
+	ClickBase  int64 `json:"click_base"`
+	Clicked    int64 `json:"clicked"`
+	Complained int64 `json:"complained"`
+
+	// Rates Shares of `sent`; `bounced` of the mails tried (`sent` and those refused at sending), and
+	// `clicked` of `click_base`.
+	Rates        BroadcastRates `json:"rates"`
+	Replied      int64          `json:"replied"`
+	Sent         int64          `json:"sent"`
+	Unsubscribed int64          `json:"unsubscribed"`
+}
 
 // Typing defines model for Typing.
 type Typing struct {
@@ -29869,6 +30089,19 @@ type BulkChangeBroadcastsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// GetTriggeredReportParams defines parameters for GetTriggeredReport.
+type GetTriggeredReportParams struct {
+	Days        *GetTriggeredReportParamsDays `form:"days,omitempty" json:"days,omitempty"`
+	InboxId     *uuid.UUID                    `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+	BroadcastId *uuid.UUID                    `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetTriggeredReportParamsDays defines parameters for GetTriggeredReport.
+type GetTriggeredReportParamsDays int
 
 // DeleteBroadcastParams defines parameters for DeleteBroadcast.
 type DeleteBroadcastParams struct {
@@ -39787,6 +40020,9 @@ type ServerInterface interface {
 	// BulkChangeBroadcasts Change several broadcasts at once
 	// (POST /v1/broadcasts/bulk)
 	BulkChangeBroadcasts(w http.ResponseWriter, r *http.Request, params BulkChangeBroadcastsParams)
+	// GetTriggeredReport Triggered e-mails over 30 or 90 days
+	// (GET /v1/broadcasts/triggered-report)
+	GetTriggeredReport(w http.ResponseWriter, r *http.Request, params GetTriggeredReportParams)
 	// DeleteBroadcast Delete a broadcast
 	// (DELETE /v1/broadcasts/{broadcastId})
 	DeleteBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DeleteBroadcastParams)
@@ -47260,6 +47496,86 @@ func (siw *ServerInterfaceWrapper) BulkChangeBroadcasts(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.BulkChangeBroadcasts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetTriggeredReport operation middleware
+func (siw *ServerInterfaceWrapper) GetTriggeredReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetTriggeredReportParams
+
+	// ------------- Optional query parameter "days" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "days", r.URL.Query(), &params.Days, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "days"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "days", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "broadcast_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "broadcast_id", r.URL.Query(), &params.BroadcastId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "broadcast_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcast_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTriggeredReport(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -75930,6 +76246,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts", wrapper.ListBroadcasts)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts", wrapper.CreateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/bulk", wrapper.BulkChangeBroadcasts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/triggered-report", wrapper.GetTriggeredReport)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.DeleteBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.GetBroadcast)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.UpdateBroadcast)
@@ -90281,6 +90598,86 @@ func (response BulkChangeBroadcasts403ApplicationProblemPlusJSONResponse) VisitB
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReportRequestObject struct {
+	Params GetTriggeredReportParams
+}
+
+type GetTriggeredReportResponseObject interface {
+	VisitGetTriggeredReportResponse(w http.ResponseWriter) error
+}
+
+type GetTriggeredReport200JSONResponse TriggeredReport
+
+func (response GetTriggeredReport200JSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetTriggeredReport400ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport401ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport403ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport404ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -127927,6 +128324,9 @@ type StrictServerInterface interface {
 	// BulkChangeBroadcasts Change several broadcasts at once
 	// (POST /v1/broadcasts/bulk)
 	BulkChangeBroadcasts(ctx context.Context, request BulkChangeBroadcastsRequestObject) (BulkChangeBroadcastsResponseObject, error)
+	// GetTriggeredReport Triggered e-mails over 30 or 90 days
+	// (GET /v1/broadcasts/triggered-report)
+	GetTriggeredReport(ctx context.Context, request GetTriggeredReportRequestObject) (GetTriggeredReportResponseObject, error)
 	// DeleteBroadcast Delete a broadcast
 	// (DELETE /v1/broadcasts/{broadcastId})
 	DeleteBroadcast(ctx context.Context, request DeleteBroadcastRequestObject) (DeleteBroadcastResponseObject, error)
@@ -133208,6 +133608,32 @@ func (sh *strictHandler) BulkChangeBroadcasts(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(BulkChangeBroadcastsResponseObject); ok {
 		if err := validResponse.VisitBulkChangeBroadcastsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetTriggeredReport operation middleware
+func (sh *strictHandler) GetTriggeredReport(w http.ResponseWriter, r *http.Request, params GetTriggeredReportParams) {
+	var request GetTriggeredReportRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetTriggeredReport(ctx, request.(GetTriggeredReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetTriggeredReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetTriggeredReportResponseObject); ok {
+		if err := validResponse.VisitGetTriggeredReportResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
