@@ -48,6 +48,12 @@ export function useContactPresence(id: string | undefined) {
   return useQuery(contactPresenceQuery(ws, id))
 }
 
+export function useCachedOnline(id: string, listed: boolean | undefined) {
+  const { workspaceId: ws } = useSession()
+  const cached = useQuery({ ...contactPresenceQuery(ws, id), enabled: false }).data
+  return cached?.online ?? listed ?? false
+}
+
 export function useContactSearch(q: string, enabled: boolean) {
   const { workspaceId: ws } = useSession()
   return useQuery({

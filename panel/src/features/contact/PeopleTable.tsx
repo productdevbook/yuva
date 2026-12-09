@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { planOf } from "@/features/contact/directory"
 import { useListNames } from "@/features/contact/peopleQueries"
 import { usePersonName } from "@/features/contact/name"
+import { useCachedOnline } from "@/features/contact/queries"
 import type { Selection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
 import { formatRelative } from "@/lib/format"
@@ -32,7 +33,7 @@ function Products({ contact }: { contact: Contact }) {
   )
 }
 
-function Person({ contact, to, below }: { contact: Contact; to: string; below?: string }) {
+function Person({ contact, to, below }: { contact: Contact; to: string; below?: React.ReactNode }) {
   const name = usePersonName()(contact)
   const other = contact.emails[0] ?? contact.external_ids[0]?.external_id
   return (
@@ -81,6 +82,20 @@ function Lists({ ids, names }: { ids: string[]; names: Map<string, string> }) {
   )
 }
 
+function Seen({ contact, now }: { contact: Contact & { online?: boolean }; now: number }) {
+  const { i18n } = useLingui()
+  const online = useCachedOnline(contact.id, contact.online)
+  const seen = contact.activity?.last_seen_at
+  if (online)
+    return (
+      <span className="inline-flex items-center gap-1.5 text-good">
+        <span aria-hidden className="size-2 rounded-full bg-good" />
+        <Trans>Online now</Trans>
+      </span>
+    )
+  return seen ? formatRelative(seen, i18n.locale, now) : null
+}
+
 export type PeopleSort = "created" | "last_seen"
 
 function SortHead({
@@ -127,7 +142,7 @@ export function PeopleTable({
 }: {
   head?: React.ReactNode
   foot?: React.ReactNode
-  people: Contact[]
+  people: (Contact & { online?: boolean })[]
   selection?: Selection
   cursorId: string | null
   search: string
@@ -183,7 +198,7 @@ export function PeopleTable({
           </TableHeader>
           <TableBody>
             {people.map((c) => {
-              const { open_conversations: open = 0, conversations = 0, last_seen_at: seen } = c.activity ?? {}
+              const { open_conversations: open = 0, conversations = 0 } = c.activity ?? {}
               const person = name(c)
               const waiting = number.format(open)
               return (
@@ -208,9 +223,12 @@ export function PeopleTable({
                     <Person
                       contact={c}
                       to={`/contacts/${c.id}${search}`}
-                      below={[open > 0 ? t`${waiting} open` : "", seen ? formatRelative(seen, i18n.locale, now) : ""]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      below={
+                        <>
+                          {open > 0 && `${t`${waiting} open`} · `}
+                          <Seen contact={c} now={now} />
+                        </>
+                      }
                     />
                   </TableCell>
                   {many && (
@@ -234,7 +252,7 @@ export function PeopleTable({
                     {number.format(conversations)}
                   </TableCell>
                   <TableCell className="hidden text-end text-muted-foreground sm:table-cell">
-                    {seen && formatRelative(seen, i18n.locale, now)}
+                    <Seen contact={c} now={now} />
                   </TableCell>
                   <TableCell className="hidden text-end text-muted-foreground 2xl:table-cell">
                     {formatRelative(c.created_at, i18n.locale, now)}
