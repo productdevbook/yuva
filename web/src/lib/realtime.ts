@@ -153,6 +153,7 @@ export function useRealtime(ws: string, memberId: string) {
           return
         }
         if (msg.type === "help.article.updated") return
+        if (msg.type === "feed.changed") return
         if (msg.type === "help.import.updated" || msg.type === "help.import.progress") {
           applyEvent(qc, ctx, { type: msg.type, data: msg.data } as LiveEvent)
           return

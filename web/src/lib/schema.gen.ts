@@ -2860,7 +2860,7 @@ export interface paths {
          *     With `sort=last_seen`, a contact who becomes active while you page moves above the pages
          *     already read and does not appear on the later ones; no contact appears twice.
          *     Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
-         *     with `lists:read`, `list_ids`.
+         *     with `lists:read`, `list_ids`, and `online`.
          *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
          *     belong to it; `inbox_id` stays one inbox.
          *
@@ -7372,6 +7372,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/broadcasts/triggered-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Triggered e-mails over 30 or 90 days
+         * @description Every triggered e-mail the caller can see (or one with `broadcast_id`, or those of one
+         *     inbox with `inbox_id`) summed over the last `days` UTC days up to today, next to the
+         *     `days` before them. Each mail counts under the UTC day it was sent (a bounce refused at
+         *     sending under the day it was refused), with everything that happened to it since: a
+         *     cohort, so today's and last week's columns fill in as clicks, replies and complaints
+         *     arrive. Summed over one e-mail and the same days, the figures equal its own report's
+         *     counts of the mails sent on those days. The click rate is over `click_base`, the mails of
+         *     the e-mails with click tracking (`click_tracking_emails` of them sent in the window).
+         *     The bounce rate is over the mails tried: those sent and those refused at sending as a
+         *     bounce, as the automatic pause counts them. `markers` are the starts, pauses, resumes and
+         *     cancels in the window from the broadcasts' activity (none before it was kept): the newest
+         *     500, oldest first, with `markers_truncated` when older ones were left out.
+         *
+         *     `broadcast_id` of a one-off broadcast is `400 validation_failed`; of an inbox the caller
+         *     cannot see, `404`. Owners, admins, agents of the inboxes and API keys. Scope:
+         *     `broadcasts:read`.
+         */
+        get: operations["getTriggeredReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/broadcasts/{broadcastId}": {
         parameters: {
             query?: never;
@@ -7424,6 +7459,9 @@ export interface paths {
          *
          *     `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
          *     shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+         *
+         *     `goal_id` changes in every state, alone or with the fields the state allows: it only
+         *     measures. A goal the caller cannot read is `404 goal_not_found`.
          *
          *     Owners, admins and API keys. Scope: `broadcasts:write`.
          */
@@ -7882,6 +7920,10 @@ export interface paths {
          *     recipients who got it, without `locales`. Per-version figures come from the deliveries,
          *     kept 400 days. A `locale` that is not a version of the broadcast is
          *     `400 validation_failed`.
+         *
+         *     `lists` breaks the counts down per list the recipients were taken from; each recipient
+         *     counts once, so the lists add up to the totals. With a `goal_id`, `goal` counts the
+         *     campaign's visits that reached the Analytics goal (visits, not people).
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -10109,7 +10151,8 @@ export interface paths {
          *     does the `conversation.updated` a star change sends (it carries `starred`). `typing` (a contact or another member typing) has no
          *     `id`, is not stored and is not replayed. `member.presence` (a member of the workspace opened
          *     or closed the panel or changed `availability`) reaches member sessions only, also has no
-         *     `id` and is not replayed; so does `viewing` (another member opened or left a conversation),
+         *     `id` and is not replayed; `feed.changed` (the member's own feed changed) is sent to that
+         *     member's connections only, with no `id`, and is not replayed; so does `viewing` (another member opened or left a conversation),
          *     which follows inbox access like conversation events. `contact.presence` (a contact
          *     connected to or disconnected from `/client/v1/realtime`) follows contact events, also has no
          *     `id` and is not replayed. `contact.read` (the contact read the conversation up to a
@@ -15520,6 +15563,24 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ContactPresence"];
         };
+        /**
+         * @description The member's feed changed: an item arrived, came back from a snooze, or was read, done,
+         *     snoozed or restored from another tab or device. Sent to the connections of that member only;
+         *     reload `/v1/feed` and `/v1/feed/counts`. Not stored: it has no `id`, is not replayed, reaches
+         *     no webhook, and is sent after the change committed.
+         */
+        FeedChangedEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "feed.changed";
+            /** Format: uuid */
+            workspace_id: string;
+            /** Format: date-time */
+            created_at: string;
+            data: Record<string, never>;
+        };
         MemberList: {
             items: components["schemas"]["Member"][];
         };
@@ -17478,8 +17539,12 @@ export interface components {
             /** @description A `ListImportMappingUpdate` as JSON. */
             mapping?: string;
         };
+        ContactListItem: components["schemas"]["Contact"] & {
+            /** @description A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`. */
+            online: boolean;
+        };
         ContactPage: {
-            items: components["schemas"]["Contact"][];
+            items: components["schemas"]["ContactListItem"][];
             /** @description Absent on the last page. */
             next_cursor?: string;
         };
@@ -18077,6 +18142,18 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            /**
+             * Format: uuid
+             * @description The broadcast's inbox (product).
+             */
+            inbox_id: string;
+            /**
+             * Format: date-time
+             * @description The time an open sign-off request asks for, or else the broadcast's scheduled time while
+             *     it is scheduled. Absent when neither applies, for example for a request "for when it is
+             *     approved".
+             */
+            send_at?: string;
         };
         FeedDiscussion: {
             /** Format: uuid */
@@ -22323,7 +22400,7 @@ export interface components {
             id: number;
         };
         /** @description One server message on `/v1/realtime`, told apart by `type`. */
-        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
+        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["FeedChangedEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
         /**
          * @description `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
          *     hours. `away`: never shown as available.
@@ -23742,6 +23819,13 @@ export interface components {
              */
             changelog_entry_id?: string;
             signoff?: components["schemas"]["BroadcastSignoffSummary"];
+            /**
+             * Format: uuid
+             * @description The Analytics goal its report measures; absent without one or once the goal is deleted.
+             *     Everyone who can read the broadcast sees it; the report's `goal` block appears only for a
+             *     caller who can read the goal (`analytics:read` and its property).
+             */
+            goal_id?: string;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -23782,6 +23866,12 @@ export interface components {
             /** @description The inbox's time zone when absent. */
             timezone?: components["schemas"]["TimeZone"];
             send_window?: components["schemas"]["BroadcastSendWindow"];
+            /**
+             * Format: uuid
+             * @description An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
+             *     caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+             */
+            goal_id?: string;
         };
         BroadcastUpdate: {
             trigger?: components["schemas"]["BroadcastTriggerInput"];
@@ -23811,6 +23901,13 @@ export interface components {
             timezone?: components["schemas"]["TimeZone"];
             /** @description `null` removes the window. */
             send_window?: components["schemas"]["BroadcastSendWindow"] | null;
+            /**
+             * Format: uuid
+             * @description The Analytics goal the report measures, in any state (it changes no mail); `null` removes
+             *     it. A goal of a property the caller sees, with the scope `analytics:read`; otherwise
+             *     `404 goal_not_found`.
+             */
+            goal_id?: string | null;
         };
         BroadcastTranslation: {
             /** @description May hold merge fields. */
@@ -24185,6 +24282,17 @@ export interface components {
              * @description Recipients who opened it.
              */
             clicks: number;
+            /**
+             * @description The design block the link sits in, found by rendering the broadcast's frozen design
+             *     (the base version, or the version of `locale`) the way sending finds its links; render
+             *     that design with `annotate_blocks` to place the counts. Absent for a link in the
+             *     required footer and for a URL that is not in that version. A row summed over language
+             *     versions has it only when every version draws that URL in the same single block, and
+             *     `label` only when that text is also the same everywhere.
+             */
+            block_id?: string;
+            /** @description The link's text, a button's label or an image's alt text, at most 80 characters. */
+            label?: string;
         };
         BroadcastReportReply: {
             /** Format: uuid */
@@ -24390,6 +24498,138 @@ export interface components {
              *     properties with any. Absent with `locale`.
              */
             campaign_visits?: components["schemas"]["BroadcastCampaignVisits"][];
+            /**
+             * @description Whole report of a broadcast with lists: counts and rates per list, largest first, from the
+             *     deliveries (kept 400 days). Each recipient counts once, under the list it was taken from:
+             *     the first list of the broadcast's audience it was subscribed to. A recipient on several
+             *     of the lists is therefore not counted under the others, and the rows add up to the
+             *     report's `recipients`, `sent`, `bounced`, `complained`, `unsubscribed`, `replied`,
+             *     `clicked` and skips. One row without `list` holds the recipients whose list was deleted
+             *     since or who were not taken from a list. Absent with `locale`, and when the broadcast has
+             *     no lists and none of its mails came from a list.
+             */
+            lists?: components["schemas"]["BroadcastListReport"][];
+            goal?: components["schemas"]["BroadcastGoalReport"];
+        };
+        BroadcastListReport: {
+            /** @description Absent for recipients whose list was deleted. */
+            list?: components["schemas"]["MailingListRef"];
+            counts: components["schemas"]["BroadcastCounts"];
+            rates: components["schemas"]["BroadcastRates"];
+        };
+        /**
+         * @description With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+         *     once sending started; absent with `locale`. Counted from Analytics visits whose
+         *     `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+         *     zone) or the first day raw visits are still kept, whichever is later, to today. These are
+         *     visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+         *     is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+         *     goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+         */
+        BroadcastGoalReport: {
+            /** Format: uuid */
+            goal_id: string;
+            name: string;
+            /** Format: uuid */
+            property_id: string;
+            property_name: string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /**
+             * Format: int64
+             * @description The campaign's daily visitors.
+             */
+            visitors: number;
+            /** Format: int64 */
+            visits: number;
+            /**
+             * Format: int64
+             * @description Daily visitors of the campaign who completed the goal.
+             */
+            reached: number;
+            /**
+             * Format: double
+             * @description `reached` over `visitors`, 0 to 1.
+             */
+            conversion_rate: number;
+        };
+        TriggeredReport: {
+            /** @enum {integer} */
+            days: 30 | 90;
+            /**
+             * Format: date
+             * @description The window's first UTC day.
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description The window's last UTC day, today.
+             */
+            to: string;
+            current: components["schemas"]["TriggeredWindow"];
+            /** @description The `days` UTC days before `from`. */
+            previous: components["schemas"]["TriggeredWindow"];
+            /** @description One point per UTC day of the window, oldest first, days without mail included. */
+            series: components["schemas"]["TriggeredReportPoint"][];
+            /**
+             * Format: int64
+             * @description How many triggered e-mails with click tracking sent mail in the window.
+             */
+            click_tracking_emails: number;
+            markers: components["schemas"]["TriggeredReportMarker"][];
+            /** @description More than 500 markers fell in the window; only the newest 500 are listed. */
+            markers_truncated: boolean;
+        };
+        TriggeredWindow: {
+            /** Format: int64 */
+            sent: number;
+            /** Format: int64 */
+            bounced: number;
+            /** Format: int64 */
+            complained: number;
+            /** Format: int64 */
+            unsubscribed: number;
+            /** Format: int64 */
+            replied: number;
+            /** Format: int64 */
+            clicked: number;
+            /**
+             * Format: int64
+             * @description Mails sent by e-mails that count clicks; the click rate's base.
+             */
+            click_base: number;
+            /**
+             * @description Shares of `sent`; `bounced` of the mails tried (`sent` and those refused at sending), and
+             *     `clicked` of `click_base`.
+             */
+            rates: components["schemas"]["BroadcastRates"];
+        };
+        TriggeredReportPoint: {
+            /** Format: date */
+            day: string;
+            /** Format: int64 */
+            sent: number;
+            /** Format: int64 */
+            bounced: number;
+            /** Format: int64 */
+            complained: number;
+            /** Format: int64 */
+            unsubscribed: number;
+            /** Format: int64 */
+            replied: number;
+            /** Format: int64 */
+            clicked: number;
+        };
+        TriggeredReportMarker: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            kind: "scheduled" | "paused" | "resumed" | "cancelled";
+            /** @description `paused` only. */
+            reason?: components["schemas"]["BroadcastPauseReason"];
+            broadcast: components["schemas"]["BroadcastRef"];
         };
         BroadcastLocaleReport: {
             locale: components["schemas"]["LanguageTag"];
@@ -29853,6 +30093,13 @@ export interface components {
              */
             locale?: components["schemas"]["LanguageTag"];
             dark?: boolean;
+            /**
+             * @description Mark each block's row with `data-yuva-block="<block id>"`, for a preview that puts a
+             *     report's clicks on the blocks. `size_bytes` and `warnings` are those of the mail without
+             *     them; mail that is sent never carries them.
+             * @default false
+             */
+            annotate_blocks: boolean;
         };
         EmailDesignRender: {
             /** @description The version rendered; absent for a design without versions. */
@@ -42148,6 +42395,37 @@ export interface operations {
             400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
+        };
+    };
+    getTriggeredReport: {
+        parameters: {
+            query?: {
+                days?: 30 | 90;
+                inbox_id?: string;
+                broadcast_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sums. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TriggeredReport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     getBroadcast: {
