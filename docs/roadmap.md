@@ -841,6 +841,7 @@ Status: in progress. Spec `docs/specs/new-panel.md`; the server ships `panel/` (
 - **M45.25 Migration notify (MIG-2):** `PUT /v1/migrations/{id}/notify`, `migration_copied` and `migration_attention` mails. Accept: one mail per member and event, none for keys, no imported content in the body.
 - **M45.26 Copy step (MIG-3):** the panel's months bar and checkbox. Accept: the bar shows since when everything is in Yuva; the checkbox sets the member's choice.
 - **M45.27 Migration guides (MIG-4):** the guides in en, tr and de. Accept: they describe the months bar and the notify option and match the contract.
+- **M45.28 Feed details, feed signal, contacts online (core Q):** `FeedBroadcast.inbox_id` and `send_at`, the member-only `feed.changed` realtime event, `online` on contact list items. Accept: only the member concerned hears `feed.changed`, and only after commit; `online` matches `GET /v1/contacts/{id}/presence`.
 
 Accept: §6 of the spec; the feed lists assignments, mentions, forward answers, SLA misses, failed
 scheduled sends and filter forwards, without the caller's own actions, and reading the conversation
@@ -848,7 +849,7 @@ reads its items.
 
 ## M46 — Campaigns API for the new panel
 
-Status: planned. Plan `docs/specs/panel-api-broadcasts.md`. The new panel's Campaigns boards need data the API
+Status: built, not released. Plan `docs/specs/panel-api-broadcasts.md`. The new panel's Campaigns boards need data the API
 did not have; nothing here changes consent, the no-open-rates rule, member-only test sends or the pause
 limits.
 

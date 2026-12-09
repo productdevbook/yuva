@@ -15,6 +15,12 @@ later milestone; the sign-off policy also covers scheduling by keys; no server-s
 only); bots, MCP and keys never answer a sign-off; the 0.1% complaint rate is shown as a target, no action.
 Migration: "e-mail me when done" is on by default for whoever creates or starts the import; months are UTC
 calendar months.
+After wave 2 (2026-12-09): package Q closes the last board gaps the API could serve (broadcast details on
+feed items, a member-only `feed.changed` signal, `online` on contact list items). "Reads, 30 days" stays
+empty for documentation sites and status pages: documentation pages live on the product's own site, and a
+status page loads no analytics script, so an outage page stays as light as it can be. The People board's
+bulk "Add to list" stays unbuilt (consent is recorded per import with an attestation), and the contact
+Activity has no host-app events.
 
 Migration numbers: core B 00151, C 00152, D 00153, E 00154, F 00155, G 00156, H 00157, I 00158, J 00159,
 K 00160, M 00161, N 00162; migration MIG-2 00163; analytics A 00164; broadcasts P1 00165, P2 00166, P3 00167,
@@ -676,6 +682,20 @@ page's sender, nothing stored or sent. Scope `status:read` for the summary, `sta
 the preview.
 
 Tests: 30d has 30 buckets with uptime; preview stores no update and sends no mail.
+
+### Q. Feed details, feed signal, contacts online (S, no migration)
+
+- `FeedBroadcast` gains `inbox_id` and `send_at` (the open sign-off request's time, else the scheduled
+  time, else absent), read in the `ListFeed` joins.
+- `feed.changed` (data `{}`) reaches only the member whose feed changed and is never stored: new items,
+  items returned from snooze, the member's own read, done and snooze changes, and other members' items a
+  sign-off removes or marks read; it is sent after the transaction commits. Removal by retention sends
+  none.
+- `GET /v1/contacts` items carry `online`, with the rule of `GET /v1/contacts/{id}/presence`, one query
+  per page.
+
+Tests: only the member concerned hears `feed.changed`, a rolled-back transaction sends nothing; `online`
+follows a fresh connection and never another workspace's.
 
 ## 3. Sharing a conversation by link: not built
 
