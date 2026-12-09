@@ -1190,96 +1190,101 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
-	AuditAnalyticsExportCreated              AuditAction = "analytics_export.created"
-	AuditApiKeyCreated                       AuditAction = "api_key.created"
-	AuditApiKeyRevoked                       AuditAction = "api_key.revoked"
-	AuditAuditLogExported                    AuditAction = "audit_log.exported"
-	AuditAutomationRuleCreated               AuditAction = "automation_rule.created"
-	AuditAutomationRuleDeleted               AuditAction = "automation_rule.deleted"
-	AuditAutomationRuleUpdated               AuditAction = "automation_rule.updated"
-	AuditBroadcastScheduled                  AuditAction = "broadcast.scheduled"
-	AuditChannelAddressLost                  AuditAction = "channel.address_lost"
-	AuditChannelAddressProven                AuditAction = "channel.address_proven"
-	AuditChannelAddressVerified              AuditAction = "channel.address_verified"
-	AuditChannelCredentialsChanged           AuditAction = "channel.credentials_changed"
-	AuditChannelDkimKeyCreated               AuditAction = "channel.dkim_key_created"
-	AuditChannelDkimKeyDeleted               AuditAction = "channel.dkim_key_deleted"
-	AuditChannelForwardingAddressRotated     AuditAction = "channel.forwarding_address_rotated"
-	AuditChannelKeyRotated                   AuditAction = "channel.key_rotated"
-	AuditContactConsentExported              AuditAction = "contact.consent_exported"
-	AuditContactDeleted                      AuditAction = "contact.deleted"
-	AuditContactMerged                       AuditAction = "contact.merged"
-	AuditConversationDeleted                 AuditAction = "conversation.deleted"
-	AuditConversationMerged                  AuditAction = "conversation.merged"
-	AuditConversationRestored                AuditAction = "conversation.restored"
-	AuditConversationTrashed                 AuditAction = "conversation.trashed"
-	AuditConversationsDeleted                AuditAction = "conversations.deleted"
-	AuditEmailDesignUpdated                  AuditAction = "email_design.updated"
-	AuditInboxCreated                        AuditAction = "inbox.created"
-	AuditInboxDeleted                        AuditAction = "inbox.deleted"
-	AuditInboxIdentitySecretRotated          AuditAction = "inbox.identity_secret_rotated"
-	AuditInboxPurposeChanged                 AuditAction = "inbox.purpose_changed"
-	AuditInviteCreated                       AuditAction = "invite.created"
-	AuditInviteDeclined                      AuditAction = "invite.declined"
-	AuditInviteDeleted                       AuditAction = "invite.deleted"
-	AuditIssueIntegrationConnected           AuditAction = "issue_integration.connected"
-	AuditIssueIntegrationDisconnected        AuditAction = "issue_integration.disconnected"
-	AuditIssueIntegrationSecretRotated       AuditAction = "issue_integration.secret_rotated"
-	AuditIssueIntegrationUpdated             AuditAction = "issue_integration.updated"
-	AuditListConsentExported                 AuditAction = "list.consent_exported"
-	AuditMailboxDelegateGranted              AuditAction = "mailbox.delegate_granted"
-	AuditMailboxDelegateRevoked              AuditAction = "mailbox.delegate_revoked"
-	AuditMailboxDeletedOnLeave               AuditAction = "mailbox.deleted_on_leave"
-	AuditMailboxHandedOver                   AuditAction = "mailbox.handed_over"
-	AuditMailboxOrphaned                     AuditAction = "mailbox.orphaned"
-	AuditMemberAddressAdded                  AuditAction = "member_address.added"
-	AuditMemberAddressRemoved                AuditAction = "member_address.removed"
-	AuditMemberAddressVerified               AuditAction = "member_address.verified"
-	AuditMemberInboxAccessGranted            AuditAction = "member.inbox_access_granted"
-	AuditMemberInboxAccessRevoked            AuditAction = "member.inbox_access_revoked"
-	AuditMemberJoined                        AuditAction = "member.joined"
-	AuditMemberRemoved                       AuditAction = "member.removed"
-	AuditMemberRoleChanged                   AuditAction = "member.role_changed"
-	AuditMemberSlackLinked                   AuditAction = "member.slack_linked"
-	AuditMemberSlackUnlinked                 AuditAction = "member.slack_unlinked"
-	AuditMessageRedacted                     AuditAction = "message.redacted"
-	AuditOAuthGrantCreated                   AuditAction = "oauth_grant.created"
-	AuditOAuthGrantRevoked                   AuditAction = "oauth_grant.revoked"
-	AuditSsoDomainAdded                      AuditAction = "sso_domain.added"
-	AuditSsoDomainDeleted                    AuditAction = "sso_domain.deleted"
-	AuditSsoDomainJoinChanged                AuditAction = "sso_domain.join_changed"
-	AuditSsoDomainLapsed                     AuditAction = "sso_domain.lapsed"
-	AuditSsoDomainVerified                   AuditAction = "sso_domain.verified"
-	AuditSsoProviderCreated                  AuditAction = "sso.provider_created"
-	AuditSsoProviderDeleted                  AuditAction = "sso.provider_deleted"
-	AuditSsoProviderUpdated                  AuditAction = "sso.provider_updated"
-	AuditSsoSettingsChanged                  AuditAction = "sso.settings_changed"
-	AuditSsoSignInRefused                    AuditAction = "sso.sign_in_refused"
-	AuditSsoSignedIn                         AuditAction = "sso.signed_in"
-	AuditTeamCreated                         AuditAction = "team.created"
-	AuditTeamDeleted                         AuditAction = "team.deleted"
-	AuditTeamInboxAccessGranted              AuditAction = "team.inbox_access_granted"
-	AuditTeamInboxAccessRevoked              AuditAction = "team.inbox_access_revoked"
-	AuditTeamMemberAdded                     AuditAction = "team.member_added"
-	AuditTeamMemberRemoved                   AuditAction = "team.member_removed"
-	AuditTrashEmptied                        AuditAction = "trash.emptied"
-	AuditWebhookCreated                      AuditAction = "webhook.created"
-	AuditWebhookDeleted                      AuditAction = "webhook.deleted"
-	AuditWebhookSecretRotated                AuditAction = "webhook.secret_rotated"
-	AuditWebhookUpdated                      AuditAction = "webhook.updated"
-	AuditWorkspaceBotsMaySendChanged         AuditAction = "workspace.bots_may_send_changed"
-	AuditWorkspaceBroadcastApprovalRequested AuditAction = "workspace.broadcast_approval_requested"
-	AuditWorkspaceBroadcastLimitChanged      AuditAction = "workspace.broadcast_limit_changed"
-	AuditWorkspaceBroadcastsApproved         AuditAction = "workspace.broadcasts_approved"
-	AuditWorkspaceBroadcastsByKeysChanged    AuditAction = "workspace.broadcasts_by_keys_changed"
-	AuditWorkspaceBroadcastsDenied           AuditAction = "workspace.broadcasts_denied"
-	AuditWorkspaceBroadcastsSuspended        AuditAction = "workspace.broadcasts_suspended"
-	AuditWorkspaceFocusChanged               AuditAction = "workspace.focus_changed"
-	AuditWorkspaceJoinRoleChanged            AuditAction = "workspace.join_role_changed"
-	AuditWorkspaceRenamed                    AuditAction = "workspace.renamed"
-	AuditWorkspaceRetentionChanged           AuditAction = "workspace.retention_changed"
-	AuditWorkspaceSlackConnected             AuditAction = "workspace.slack_connected"
-	AuditWorkspaceSlackDisconnected          AuditAction = "workspace.slack_disconnected"
+	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
+	AuditApiKeyCreated                           AuditAction = "api_key.created"
+	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
+	AuditAuditLogExported                        AuditAction = "audit_log.exported"
+	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
+	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
+	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
+	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
+	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
+	AuditBroadcastSignoffRequested               AuditAction = "broadcast.signoff_requested"
+	AuditBroadcastSignoffWithdrawn               AuditAction = "broadcast.signoff_withdrawn"
+	AuditChannelAddressLost                      AuditAction = "channel.address_lost"
+	AuditChannelAddressProven                    AuditAction = "channel.address_proven"
+	AuditChannelAddressVerified                  AuditAction = "channel.address_verified"
+	AuditChannelCredentialsChanged               AuditAction = "channel.credentials_changed"
+	AuditChannelDkimKeyCreated                   AuditAction = "channel.dkim_key_created"
+	AuditChannelDkimKeyDeleted                   AuditAction = "channel.dkim_key_deleted"
+	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
+	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
+	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
+	AuditContactDeleted                          AuditAction = "contact.deleted"
+	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationMerged                      AuditAction = "conversation.merged"
+	AuditConversationRestored                    AuditAction = "conversation.restored"
+	AuditConversationTrashed                     AuditAction = "conversation.trashed"
+	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
+	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditInboxCreated                            AuditAction = "inbox.created"
+	AuditInboxDeleted                            AuditAction = "inbox.deleted"
+	AuditInboxIdentitySecretRotated              AuditAction = "inbox.identity_secret_rotated"
+	AuditInboxPurposeChanged                     AuditAction = "inbox.purpose_changed"
+	AuditInviteCreated                           AuditAction = "invite.created"
+	AuditInviteDeclined                          AuditAction = "invite.declined"
+	AuditInviteDeleted                           AuditAction = "invite.deleted"
+	AuditIssueIntegrationConnected               AuditAction = "issue_integration.connected"
+	AuditIssueIntegrationDisconnected            AuditAction = "issue_integration.disconnected"
+	AuditIssueIntegrationSecretRotated           AuditAction = "issue_integration.secret_rotated"
+	AuditIssueIntegrationUpdated                 AuditAction = "issue_integration.updated"
+	AuditListConsentExported                     AuditAction = "list.consent_exported"
+	AuditMailboxDelegateGranted                  AuditAction = "mailbox.delegate_granted"
+	AuditMailboxDelegateRevoked                  AuditAction = "mailbox.delegate_revoked"
+	AuditMailboxDeletedOnLeave                   AuditAction = "mailbox.deleted_on_leave"
+	AuditMailboxHandedOver                       AuditAction = "mailbox.handed_over"
+	AuditMailboxOrphaned                         AuditAction = "mailbox.orphaned"
+	AuditMemberAddressAdded                      AuditAction = "member_address.added"
+	AuditMemberAddressRemoved                    AuditAction = "member_address.removed"
+	AuditMemberAddressVerified                   AuditAction = "member_address.verified"
+	AuditMemberInboxAccessGranted                AuditAction = "member.inbox_access_granted"
+	AuditMemberInboxAccessRevoked                AuditAction = "member.inbox_access_revoked"
+	AuditMemberJoined                            AuditAction = "member.joined"
+	AuditMemberRemoved                           AuditAction = "member.removed"
+	AuditMemberRoleChanged                       AuditAction = "member.role_changed"
+	AuditMemberSlackLinked                       AuditAction = "member.slack_linked"
+	AuditMemberSlackUnlinked                     AuditAction = "member.slack_unlinked"
+	AuditMessageRedacted                         AuditAction = "message.redacted"
+	AuditOAuthGrantCreated                       AuditAction = "oauth_grant.created"
+	AuditOAuthGrantRevoked                       AuditAction = "oauth_grant.revoked"
+	AuditSsoDomainAdded                          AuditAction = "sso_domain.added"
+	AuditSsoDomainDeleted                        AuditAction = "sso_domain.deleted"
+	AuditSsoDomainJoinChanged                    AuditAction = "sso_domain.join_changed"
+	AuditSsoDomainLapsed                         AuditAction = "sso_domain.lapsed"
+	AuditSsoDomainVerified                       AuditAction = "sso_domain.verified"
+	AuditSsoProviderCreated                      AuditAction = "sso.provider_created"
+	AuditSsoProviderDeleted                      AuditAction = "sso.provider_deleted"
+	AuditSsoProviderUpdated                      AuditAction = "sso.provider_updated"
+	AuditSsoSettingsChanged                      AuditAction = "sso.settings_changed"
+	AuditSsoSignInRefused                        AuditAction = "sso.sign_in_refused"
+	AuditSsoSignedIn                             AuditAction = "sso.signed_in"
+	AuditTeamCreated                             AuditAction = "team.created"
+	AuditTeamDeleted                             AuditAction = "team.deleted"
+	AuditTeamInboxAccessGranted                  AuditAction = "team.inbox_access_granted"
+	AuditTeamInboxAccessRevoked                  AuditAction = "team.inbox_access_revoked"
+	AuditTeamMemberAdded                         AuditAction = "team.member_added"
+	AuditTeamMemberRemoved                       AuditAction = "team.member_removed"
+	AuditTrashEmptied                            AuditAction = "trash.emptied"
+	AuditWebhookCreated                          AuditAction = "webhook.created"
+	AuditWebhookDeleted                          AuditAction = "webhook.deleted"
+	AuditWebhookSecretRotated                    AuditAction = "webhook.secret_rotated"
+	AuditWebhookUpdated                          AuditAction = "webhook.updated"
+	AuditWorkspaceBotsMaySendChanged             AuditAction = "workspace.bots_may_send_changed"
+	AuditWorkspaceBroadcastApprovalRequested     AuditAction = "workspace.broadcast_approval_requested"
+	AuditWorkspaceBroadcastLimitChanged          AuditAction = "workspace.broadcast_limit_changed"
+	AuditWorkspaceBroadcastsApproved             AuditAction = "workspace.broadcasts_approved"
+	AuditWorkspaceBroadcastsByKeysChanged        AuditAction = "workspace.broadcasts_by_keys_changed"
+	AuditWorkspaceBroadcastsDenied               AuditAction = "workspace.broadcasts_denied"
+	AuditWorkspaceBroadcastsSignoffPolicyChanged AuditAction = "workspace.broadcasts_signoff_policy_changed"
+	AuditWorkspaceBroadcastsSuspended            AuditAction = "workspace.broadcasts_suspended"
+	AuditWorkspaceFocusChanged                   AuditAction = "workspace.focus_changed"
+	AuditWorkspaceJoinRoleChanged                AuditAction = "workspace.join_role_changed"
+	AuditWorkspaceRenamed                        AuditAction = "workspace.renamed"
+	AuditWorkspaceRetentionChanged               AuditAction = "workspace.retention_changed"
+	AuditWorkspaceSlackConnected                 AuditAction = "workspace.slack_connected"
+	AuditWorkspaceSlackDisconnected              AuditAction = "workspace.slack_disconnected"
 )
 
 // Valid indicates whether the value is a known member of the AuditAction enum.
@@ -1300,6 +1305,14 @@ func (e AuditAction) Valid() bool {
 	case AuditAutomationRuleUpdated:
 		return true
 	case AuditBroadcastScheduled:
+		return true
+	case AuditBroadcastSignoffApproved:
+		return true
+	case AuditBroadcastSignoffChangesRequested:
+		return true
+	case AuditBroadcastSignoffRequested:
+		return true
+	case AuditBroadcastSignoffWithdrawn:
 		return true
 	case AuditChannelAddressLost:
 		return true
@@ -1450,6 +1463,8 @@ func (e AuditAction) Valid() bool {
 	case AuditWorkspaceBroadcastsByKeysChanged:
 		return true
 	case AuditWorkspaceBroadcastsDenied:
+		return true
+	case AuditWorkspaceBroadcastsSignoffPolicyChanged:
 		return true
 	case AuditWorkspaceBroadcastsSuspended:
 		return true
@@ -2185,6 +2200,7 @@ const (
 	BroadcastReviewKeySenderIdentity   BroadcastReviewKey = "sender_identity"
 	BroadcastReviewKeySenderReady      BroadcastReviewKey = "sender_ready"
 	BroadcastReviewKeySesTenant        BroadcastReviewKey = "ses_tenant"
+	BroadcastReviewKeySignoff          BroadcastReviewKey = "signoff"
 	BroadcastReviewKeySubject          BroadcastReviewKey = "subject"
 	BroadcastReviewKeyTestSent         BroadcastReviewKey = "test_sent"
 	BroadcastReviewKeyTranslations     BroadcastReviewKey = "translations"
@@ -2228,6 +2244,8 @@ func (e BroadcastReviewKey) Valid() bool {
 		return true
 	case BroadcastReviewKeySesTenant:
 		return true
+	case BroadcastReviewKeySignoff:
+		return true
 	case BroadcastReviewKeySubject:
 		return true
 	case BroadcastReviewKeyTestSent:
@@ -2256,6 +2274,90 @@ func (e BroadcastReviewStatus) Valid() bool {
 	case ReviewOk:
 		return true
 	case ReviewWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffDecision.
+const (
+	SignoffApprove        BroadcastSignoffDecision = "approve"
+	SignoffRequestChanges BroadcastSignoffDecision = "request_changes"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffDecision enum.
+func (e BroadcastSignoffDecision) Valid() bool {
+	switch e {
+	case SignoffApprove:
+		return true
+	case SignoffRequestChanges:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffField.
+const (
+	BroadcastSignoffFieldAudience      BroadcastSignoffField = "audience"
+	BroadcastSignoffFieldChannel       BroadcastSignoffField = "channel"
+	BroadcastSignoffFieldClickTracking BroadcastSignoffField = "click_tracking"
+	BroadcastSignoffFieldDesign        BroadcastSignoffField = "design"
+	BroadcastSignoffFieldPace          BroadcastSignoffField = "pace"
+	BroadcastSignoffFieldPreheader     BroadcastSignoffField = "preheader"
+	BroadcastSignoffFieldSendAt        BroadcastSignoffField = "send_at"
+	BroadcastSignoffFieldSendWindow    BroadcastSignoffField = "send_window"
+	BroadcastSignoffFieldSubject       BroadcastSignoffField = "subject"
+	BroadcastSignoffFieldTranslations  BroadcastSignoffField = "translations"
+	BroadcastSignoffFieldUtm           BroadcastSignoffField = "utm"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffField enum.
+func (e BroadcastSignoffField) Valid() bool {
+	switch e {
+	case BroadcastSignoffFieldAudience:
+		return true
+	case BroadcastSignoffFieldChannel:
+		return true
+	case BroadcastSignoffFieldClickTracking:
+		return true
+	case BroadcastSignoffFieldDesign:
+		return true
+	case BroadcastSignoffFieldPace:
+		return true
+	case BroadcastSignoffFieldPreheader:
+		return true
+	case BroadcastSignoffFieldSendAt:
+		return true
+	case BroadcastSignoffFieldSendWindow:
+		return true
+	case BroadcastSignoffFieldSubject:
+		return true
+	case BroadcastSignoffFieldTranslations:
+		return true
+	case BroadcastSignoffFieldUtm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffState.
+const (
+	SignoffStateChangesRequested BroadcastSignoffState = "changes_requested"
+	SignoffStateNone             BroadcastSignoffState = "none"
+	SignoffStateRequested        BroadcastSignoffState = "requested"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffState enum.
+func (e BroadcastSignoffState) Valid() bool {
+	switch e {
+	case SignoffStateChangesRequested:
+		return true
+	case SignoffStateNone:
+		return true
+	case SignoffStateRequested:
 		return true
 	default:
 		return false
@@ -4213,6 +4315,8 @@ func (e EventType) Valid() bool {
 const (
 	FeedAssignedToMe               FeedEvent = "assigned_to_me"
 	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
+	FeedBroadcastApproved          FeedEvent = "broadcast_approved"
+	FeedBroadcastChangesRequested  FeedEvent = "broadcast_changes_requested"
 	FeedDiscussionPost             FeedEvent = "discussion_post"
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
@@ -4227,6 +4331,10 @@ func (e FeedEvent) Valid() bool {
 	case FeedAssignedToMe:
 		return true
 	case FeedBroadcastApprovalRequested:
+		return true
+	case FeedBroadcastApproved:
+		return true
+	case FeedBroadcastChangesRequested:
 		return true
 	case FeedDiscussionPost:
 		return true
@@ -8793,6 +8901,24 @@ func (e GetAnalyticsRetentionParamsGrain) Valid() bool {
 	}
 }
 
+// Defines values for ListBroadcastsParamsSignoff.
+const (
+	ListBroadcastsParamsSignoffChangesRequested ListBroadcastsParamsSignoff = "changes_requested"
+	ListBroadcastsParamsSignoffRequested        ListBroadcastsParamsSignoff = "requested"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastsParamsSignoff enum.
+func (e ListBroadcastsParamsSignoff) Valid() bool {
+	switch e {
+	case ListBroadcastsParamsSignoffChangesRequested:
+		return true
+	case ListBroadcastsParamsSignoffRequested:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListChangelogEntriesParamsState.
 const (
 	ListChangelogEntriesParamsStateChanged   ListChangelogEntriesParamsState = "changed"
@@ -11363,6 +11489,10 @@ type Attributes map[string]interface{}
 //   - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 //     `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 //     by the actor). One-off broadcasts are not recorded.
+//   - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+//     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+//     `reviewer_id` when one was named, `recipients` when approved.
+//   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -11515,6 +11645,10 @@ type AuditEntry struct {
 	// - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 	//   `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 	//   by the actor). One-off broadcasts are not recorded.
+	// - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+	//   `reviewer_id` when one was named, `recipients` when approved.
+	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -12040,7 +12174,10 @@ type Broadcast struct {
 
 	// ServiceConfirmed Who confirmed, when it was started, that a `service` triggered e-mail is about using the product.
 	ServiceConfirmed *BroadcastServiceConfirmed `json:"service_confirmed,omitempty"`
-	StartedAt        *time.Time                 `json:"started_at,omitempty"`
+
+	// Signoff An open sign-off of a draft; absent without one.
+	Signoff   *BroadcastSignoffSummary `json:"signoff,omitempty"`
+	StartedAt *time.Time               `json:"started_at,omitempty"`
 
 	// State `draft` → `scheduled` (until `scheduled_at`) → `preparing` (taking the audience) →
 	// `sending` → `sent`. `paused` stops sending until resumed; `cancelled` ends it for good;
@@ -12095,13 +12232,15 @@ type Broadcast struct {
 type BroadcastActivity struct {
 	Actor BroadcastActivityActor `json:"actor"`
 
-	// Body A comment's text, plain.
+	// Body A comment's text, the author's note to a sign-off request or the reviewer's comment on the answer, plain.
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
 	// Detail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
 	// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-	// pause, `detail`.
+	// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+	// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+	// `recipients`.
 	Detail *BroadcastActivityDetail `json:"detail,omitempty"`
 
 	// Id For `created`, the broadcast's id.
@@ -12138,7 +12277,9 @@ type BroadcastActivityActorKind string
 
 // BroadcastActivityDetail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
 // audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-// pause, `detail`.
+// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+// `recipients`.
 type BroadcastActivityDetail struct {
 	Detail    *string      `json:"detail,omitempty"`
 	MemberIds *[]uuid.UUID `json:"member_ids,omitempty"`
@@ -12535,6 +12676,9 @@ type BroadcastPace struct {
 type BroadcastPage struct {
 	Items      []Broadcast `json:"items"`
 	NextCursor *string     `json:"next_cursor,omitempty"`
+
+	// SignoffRequested Drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
+	SignoffRequested int64 `json:"signoff_requested"`
 }
 
 // BroadcastPauseReason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
@@ -12586,6 +12730,9 @@ type BroadcastProblem struct {
 
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
+
+	// Revision `changed_since_review` only: the draft's revision now.
+	Revision *string `json:"revision,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -12761,7 +12908,9 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 	// `warning` naming what service mail may be about, never advertising), and
 	// `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12777,7 +12926,9 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 // `warning` naming what service mail may be about, never advertising), and
 // `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12836,6 +12987,116 @@ type BroadcastServiceConfirmed struct {
 	// By The member; absent when an API key confirmed or the member left.
 	By       *uuid.UUID `json:"by,omitempty"`
 	ByApiKey *uuid.UUID `json:"by_api_key,omitempty"`
+}
+
+// BroadcastSignoff defines model for BroadcastSignoff.
+type BroadcastSignoff struct {
+	// CanAnswer The caller may answer now (a member session of an eligible owner or admin, with a request waiting).
+	CanAnswer    bool                     `json:"can_answer"`
+	ChangesSince *BroadcastSignoffChanges `json:"changes_since,omitempty"`
+
+	// Comment `changes_requested`: what the reviewer asked to change.
+	Comment *string `json:"comment,omitempty"`
+
+	// Eligible The owners and admins who may answer, without the requester (for a request made through an API key, the member who created the key).
+	Eligible []BroadcastSignoffMember `json:"eligible"`
+
+	// Note The author's note to the reviewer.
+	Note        *string                 `json:"note,omitempty"`
+	RequestedAt *time.Time              `json:"requested_at,omitempty"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// Required The workspace's `broadcasts.require_signoff` applies to this broadcast.
+	Required bool                    `json:"required"`
+	Reviewer *BroadcastSignoffMember `json:"reviewer,omitempty"`
+
+	// Revision The draft's current revision: a hash of the subject, preheader, translations, channel,
+	// design and its version, audience, pace, time zone, send window, click tracking, UTM
+	// settings and the time asked for. Not the name.
+	Revision string `json:"revision"`
+
+	// SendAt The time the author wants it to go out; absent for when it is approved.
+	SendAt *time.Time `json:"send_at,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for; `false` for `none`.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
+}
+
+// BroadcastSignoffAnswer At most one of `send_at` and `send_at_local`, for `approve` only.
+type BroadcastSignoffAnswer struct {
+	// Comment Required for `request_changes`; with `approve`, an optional word to the author.
+	Comment *string `json:"comment,omitempty"`
+
+	// ConfirmRecipients Required for `approve`; the audience count the reviewer saw.
+	ConfirmRecipients *int64                   `json:"confirm_recipients,omitempty"`
+	Decision          BroadcastSignoffDecision `json:"decision"`
+
+	// Revision The `revision` the reviewer saw.
+	Revision    string     `json:"revision"`
+	SendAt      *time.Time `json:"send_at,omitempty"`
+	SendAtLocal *string    `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffChange defines model for BroadcastSignoffChange.
+type BroadcastSignoffChange struct {
+	After string `json:"after"`
+
+	// Before Shown in words, such as the design as `News · version 4` and the audience as list names; empty for none.
+	Before string `json:"before"`
+
+	// Field What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+	Field BroadcastSignoffField `json:"field"`
+}
+
+// BroadcastSignoffChanges defines model for BroadcastSignoffChanges.
+type BroadcastSignoffChanges struct {
+	// At When the draft was as `before` shows: the last change request, else the request.
+	At    time.Time                `json:"at"`
+	By    BroadcastActivityActor   `json:"by"`
+	Items []BroadcastSignoffChange `json:"items"`
+}
+
+// BroadcastSignoffDecision defines model for BroadcastSignoffDecision.
+type BroadcastSignoffDecision string
+
+// BroadcastSignoffField What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+type BroadcastSignoffField string
+
+// BroadcastSignoffMember defines model for BroadcastSignoffMember.
+type BroadcastSignoffMember struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+// BroadcastSignoffRequest At most one of `send_at` and `send_at_local`.
+type BroadcastSignoffRequest struct {
+	Note       *string    `json:"note,omitempty"`
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+	SendAt     *time.Time `json:"send_at,omitempty"`
+
+	// SendAtLocal A wall-clock time in the broadcast's `timezone`.
+	SendAtLocal *string `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffState `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+type BroadcastSignoffState string
+
+// BroadcastSignoffSummary An open sign-off of a draft; absent without one.
+type BroadcastSignoffSummary struct {
+	RequestedAt time.Time               `json:"requested_at"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// ReviewerId The reviewer the author named; absent when every owner and admin was asked.
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
 }
 
 // BroadcastSkipReason `stopped`: a `service` triggered e-mail's recipient stopped the inbox's mail like this before it went out.
@@ -18853,11 +19114,16 @@ type FeedDoneRequest struct {
 	Ids  *[]uuid.UUID `json:"ids,omitempty"`
 }
 
-// FeedEvent defines model for FeedEvent.
+// FeedEvent `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+// request. The three carry `broadcast`.
 type FeedEvent string
 
 // FeedEventCount defines model for FeedEventCount.
 type FeedEventCount struct {
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
 	Event  FeedEvent `json:"event"`
 	Unread int64     `json:"unread"`
 }
@@ -18870,7 +19136,9 @@ type FeedInboxCount struct {
 
 // FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
-	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+	// contact, for `broadcast_approval_requested` the member or API key that asked, for
+	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
 	Actor     *string        `json:"actor,omitempty"`
 	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
 
@@ -18878,8 +19146,12 @@ type FeedItem struct {
 	Conversation *ConversationSummary `json:"conversation,omitempty"`
 	CreatedAt    time.Time            `json:"created_at"`
 	Discussion   *FeedDiscussion      `json:"discussion,omitempty"`
-	Event        FeedEvent            `json:"event"`
-	Id           uuid.UUID            `json:"id"`
+
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
+	Event FeedEvent `json:"event"`
+	Id    uuid.UUID `json:"id"`
 
 	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
@@ -18902,7 +19174,9 @@ type FeedItem struct {
 	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
 	State FeedState `json:"state"`
 
-	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+	// Text For `mentioned` and `forward_answer`, the message's plain text on one line; for
+	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
+	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
 }
 
@@ -28415,8 +28689,13 @@ type WorkspaceBroadcasts struct {
 	Mode BroadcastsMode `json:"mode"`
 
 	// Reason The operator's or the server's reason for the status.
-	Reason    *string `json:"reason,omitempty"`
-	SentToday int64   `json:"sent_today"`
+	Reason *string `json:"reason,omitempty"`
+
+	// RequireSignoff One-off broadcasts go out only after a sign-off: an owner or admin who did not ask
+	// approves, which schedules them; nobody, member or key, schedules one directly. Off by
+	// default.
+	RequireSignoff bool  `json:"require_signoff"`
+	SentToday      int64 `json:"sent_today"`
 
 	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
 	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
@@ -28449,6 +28728,11 @@ type WorkspaceUpdate struct {
 
 	// BroadcastsByKeys Whether API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Owners and admins, with a member session.
 	BroadcastsByKeys *bool `json:"broadcasts_by_keys,omitempty"`
+
+	// BroadcastsRequireSignoff Whether one-off broadcasts need a sign-off, with a member session. Owners and admins turn it
+	// on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); only an
+	// owner turns it off (`403 forbidden` for an admin). Every change is in the audit log.
+	BroadcastsRequireSignoff *bool `json:"broadcasts_require_signoff,omitempty"`
 
 	// Focus Owners and admins, with a member session. It cannot be cleared once set.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
@@ -29540,9 +29824,10 @@ type ListAutomationRunsParams struct {
 
 // ListBroadcastsParams defines parameters for ListBroadcasts.
 type ListBroadcastsParams struct {
-	InboxId *uuid.UUID        `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
-	Kind    *BroadcastKind    `form:"kind,omitempty" json:"kind,omitempty"`
-	State   *[]BroadcastState `form:"state,omitempty" json:"state,omitempty"`
+	InboxId *uuid.UUID                   `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+	Kind    *BroadcastKind               `form:"kind,omitempty" json:"kind,omitempty"`
+	State   *[]BroadcastState            `form:"state,omitempty" json:"state,omitempty"`
+	Signoff *ListBroadcastsParamsSignoff `form:"signoff,omitempty" json:"signoff,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -29553,6 +29838,9 @@ type ListBroadcastsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// ListBroadcastsParamsSignoff defines parameters for ListBroadcasts.
+type ListBroadcastsParamsSignoff string
 
 // CreateBroadcastParams defines parameters for CreateBroadcast.
 type CreateBroadcastParams struct {
@@ -29703,6 +29991,36 @@ type ReviewBroadcastParams struct {
 
 // ScheduleBroadcastParams defines parameters for ScheduleBroadcast.
 type ScheduleBroadcastParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// WithdrawBroadcastSignoffParams defines parameters for WithdrawBroadcastSignoff.
+type WithdrawBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastSignoffParams defines parameters for GetBroadcastSignoff.
+type GetBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RequestBroadcastSignoffParams defines parameters for RequestBroadcastSignoff.
+type RequestBroadcastSignoffParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// AnswerBroadcastSignoffParams defines parameters for AnswerBroadcastSignoff.
+type AnswerBroadcastSignoffParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -34216,6 +34534,12 @@ type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
+
+// RequestBroadcastSignoffJSONRequestBody defines body for RequestBroadcastSignoff for application/json ContentType.
+type RequestBroadcastSignoffJSONRequestBody = BroadcastSignoffRequest
+
+// AnswerBroadcastSignoffJSONRequestBody defines body for AnswerBroadcastSignoff for application/json ContentType.
+type AnswerBroadcastSignoffJSONRequestBody = BroadcastSignoffAnswer
 
 // SendBroadcastTestJSONRequestBody defines body for SendBroadcastTest for application/json ContentType.
 type SendBroadcastTestJSONRequestBody = BroadcastTest
@@ -42197,7 +42521,9 @@ type ClientInterface interface {
 	// ListBroadcasts List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-	// one-off broadcasts or triggered e-mails.
+	// one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+	// (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+	// drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
 	//
 	// Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
 	// `broadcasts:read`.
@@ -42323,7 +42649,12 @@ type ClientInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`.
+	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+	//
+	// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+	// reviewer approves the new `revision`.
 	//
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -42353,7 +42684,12 @@ type ClientInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`.
+	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+	//
+	// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+	// reviewer approves the new `revision`.
 	//
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -42546,7 +42882,9 @@ type ClientInterface interface {
 	// (warning: versions of the design without their own subject, with block texts missing or
 	// with an English footer, and subjects for languages the design does not have). With
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-	// worst decides and `detail` names it.
+	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+	// which schedules the broadcast.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -42577,7 +42915,10 @@ type ClientInterface interface {
 	// `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 	// (the server's operator has not approved the workspace yet),
 	// `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-	// while the workspace's `broadcasts.by_keys` is off).
+	// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+	// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+	// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+	// sign-off ends the sign-off.
 	//
 	// Owners, admins and API keys. Scope: `broadcasts:send`.
 	//
@@ -42610,7 +42951,10 @@ type ClientInterface interface {
 	// `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 	// (the server's operator has not approved the workspace yet),
 	// `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-	// while the workspace's `broadcasts.by_keys` is off).
+	// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+	// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+	// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+	// sign-off ends the sign-off.
 	//
 	// Owners, admins and API keys. Scope: `broadcasts:send`.
 	//
@@ -42618,6 +42962,131 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/broadcasts/{broadcastId}/schedule (the `ScheduleBroadcast` operationId).
 	ScheduleBroadcast(ctx context.Context, broadcastId BroadcastId, params *ScheduleBroadcastParams, body ScheduleBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WithdrawBroadcastSignoff Withdraw a sign-off request
+	//
+	// Ends an open sign-off and removes the reviewers' unread feed items about it
+	// (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+	//
+	// The requester (the member or API key that asked), or any owner or admin. Scope:
+	// `broadcasts:write`.
+	//
+	// Corresponds with DELETE /v1/broadcasts/{broadcastId}/signoff (the `WithdrawBroadcastSignoff` operationId).
+	WithdrawBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *WithdrawBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBroadcastSignoff A draft's sign-off
+	//
+	// Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+	// `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+	// broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+	// one asked about. `changes_since` compares the draft with the last change request, else with
+	// the request. `eligible` lists the owners and admins who may answer, without the requester;
+	// `can_answer` is the caller's own right to answer now.
+	//
+	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/signoff (the `GetBroadcastSignoff` operationId).
+	GetBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *GetBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestBroadcastSignoffWithBody Ask for a sign-off
+	//
+	// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+	// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+	// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+	// absent: when approved). The review must have no blocking item but `signoff`
+	// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+	// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+	// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+	// Emits `broadcast.updated`.
+	//
+	// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+	// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+	// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+	RequestBroadcastSignoffWithBody(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestBroadcastSignoff Ask for a sign-off
+	//
+	// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+	// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+	// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+	// absent: when approved). The review must have no blocking item but `signoff`
+	// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+	// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+	// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+	// Emits `broadcast.updated`.
+	//
+	// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+	// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+	// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+	RequestBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, body RequestBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerBroadcastSignoffWithBody Answer a sign-off
+	//
+	// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+	// `revision` must be the draft's current one, which `GET .../signoff` shows
+	// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+	// what the reviewer saw.
+	//
+	// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+	// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+	// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+	// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+	// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+	// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+	// future). The author
+	// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+	// for everyone and emits `broadcast.updated`.
+	//
+	// A member session of an owner or admin who did not ask: `403 member_session_required` for
+	// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+	// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+	// who created the key). Also `409 review_failed`,
+	// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+	AnswerBroadcastSignoffWithBody(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerBroadcastSignoff Answer a sign-off
+	//
+	// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+	// `revision` must be the draft's current one, which `GET .../signoff` shows
+	// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+	// what the reviewer saw.
+	//
+	// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+	// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+	// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+	// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+	// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+	// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+	// future). The author
+	// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+	// for everyone and emits `broadcast.updated`.
+	//
+	// A member session of an owner or admin who did not ask: `403 member_session_required` for
+	// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+	// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+	// who created the key). Also `409 review_failed`,
+	// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+	AnswerBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, body AnswerBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SendBroadcastTestWithBody Send a test
 	//
@@ -57246,7 +57715,9 @@ func (c *Client) ListAutomationRuns(ctx context.Context, automationRuleId Automa
 // ListBroadcasts List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-// one-off broadcasts or triggered e-mails.
+// one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+// (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+// drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
 //
 // Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
 // `broadcasts:read`.
@@ -57442,7 +57913,12 @@ func (c *Client) GetBroadcast(ctx context.Context, broadcastId BroadcastId, para
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`.
+// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+//
+// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+// reviewer approves the new `revision`.
 //
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -57482,7 +57958,12 @@ func (c *Client) UpdateBroadcastWithBody(ctx context.Context, broadcastId Broadc
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`.
+// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+//
+// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+// reviewer approves the new `revision`.
 //
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -57805,7 +58286,9 @@ func (c *Client) ResumeBroadcast(ctx context.Context, broadcastId BroadcastId, p
 // (warning: versions of the design without their own subject, with block texts missing or
 // with an English footer, and subjects for languages the design does not have). With
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-// worst decides and `detail` names it.
+// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+// which schedules the broadcast.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -57846,7 +58329,10 @@ func (c *Client) ReviewBroadcast(ctx context.Context, broadcastId BroadcastId, p
 // `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 // (the server's operator has not approved the workspace yet),
 // `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-// while the workspace's `broadcasts.by_keys` is off).
+// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+// sign-off ends the sign-off.
 //
 // Owners, admins and API keys. Scope: `broadcasts:send`.
 //
@@ -57889,7 +58375,10 @@ func (c *Client) ScheduleBroadcastWithBody(ctx context.Context, broadcastId Broa
 // `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 // (the server's operator has not approved the workspace yet),
 // `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-// while the workspace's `broadcasts.by_keys` is off).
+// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+// sign-off ends the sign-off.
 //
 // Owners, admins and API keys. Scope: `broadcasts:send`.
 //
@@ -57898,6 +58387,191 @@ func (c *Client) ScheduleBroadcastWithBody(ctx context.Context, broadcastId Broa
 // Corresponds with POST /v1/broadcasts/{broadcastId}/schedule (the `ScheduleBroadcast` operationId).
 func (c *Client) ScheduleBroadcast(ctx context.Context, broadcastId BroadcastId, params *ScheduleBroadcastParams, body ScheduleBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewScheduleBroadcastRequest(c.Server, broadcastId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// WithdrawBroadcastSignoff Withdraw a sign-off request
+//
+// Ends an open sign-off and removes the reviewers' unread feed items about it
+// (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+//
+// The requester (the member or API key that asked), or any owner or admin. Scope:
+// `broadcasts:write`.
+//
+// Corresponds with DELETE /v1/broadcasts/{broadcastId}/signoff (the `WithdrawBroadcastSignoff` operationId).
+func (c *Client) WithdrawBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *WithdrawBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWithdrawBroadcastSignoffRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBroadcastSignoff A draft's sign-off
+//
+// Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+// `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+// broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+// one asked about. `changes_since` compares the draft with the last change request, else with
+// the request. `eligible` lists the owners and admins who may answer, without the requester;
+// `can_answer` is the caller's own right to answer now.
+//
+// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/signoff (the `GetBroadcastSignoff` operationId).
+func (c *Client) GetBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *GetBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBroadcastSignoffRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RequestBroadcastSignoffWithBody Ask for a sign-off
+//
+// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+// absent: when approved). The review must have no blocking item but `signoff`
+// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+// Emits `broadcast.updated`.
+//
+// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+func (c *Client) RequestBroadcastSignoffWithBody(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestBroadcastSignoffRequestWithBody(c.Server, broadcastId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RequestBroadcastSignoff Ask for a sign-off
+//
+// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+// absent: when approved). The review must have no blocking item but `signoff`
+// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+// Emits `broadcast.updated`.
+//
+// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+func (c *Client) RequestBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, body RequestBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestBroadcastSignoffRequest(c.Server, broadcastId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerBroadcastSignoffWithBody Answer a sign-off
+//
+// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+// `revision` must be the draft's current one, which `GET .../signoff` shows
+// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+// what the reviewer saw.
+//
+// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+// future). The author
+// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+// for everyone and emits `broadcast.updated`.
+//
+// A member session of an owner or admin who did not ask: `403 member_session_required` for
+// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+// who created the key). Also `409 review_failed`,
+// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+func (c *Client) AnswerBroadcastSignoffWithBody(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerBroadcastSignoffRequestWithBody(c.Server, broadcastId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerBroadcastSignoff Answer a sign-off
+//
+// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+// `revision` must be the draft's current one, which `GET .../signoff` shows
+// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+// what the reviewer saw.
+//
+// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+// future). The author
+// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+// for everyone and emits `broadcast.updated`.
+//
+// A member session of an owner or admin who did not ask: `403 member_session_required` for
+// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+// who created the key). Also `409 review_failed`,
+// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+func (c *Client) AnswerBroadcastSignoff(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, body AnswerBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerBroadcastSignoffRequest(c.Server, broadcastId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -81532,6 +82206,18 @@ func NewListBroadcastsRequest(server string, params *ListBroadcastsParams) (*htt
 
 		}
 
+		if params.Signoff != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "signoff", *params.Signoff, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -82768,6 +83454,250 @@ func NewScheduleBroadcastRequestWithBody(server string, broadcastId BroadcastId,
 	}
 
 	operationPath := fmt.Sprintf("/v1/broadcasts/%s/schedule", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewWithdrawBroadcastSignoffRequest constructs an http.Request for the WithdrawBroadcastSignoff method
+func NewWithdrawBroadcastSignoffRequest(server string, broadcastId BroadcastId, params *WithdrawBroadcastSignoffParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/signoff", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetBroadcastSignoffRequest constructs an http.Request for the GetBroadcastSignoff method
+func NewGetBroadcastSignoffRequest(server string, broadcastId BroadcastId, params *GetBroadcastSignoffParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/signoff", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRequestBroadcastSignoffRequest calls the generic RequestBroadcastSignoff builder with application/json body
+func NewRequestBroadcastSignoffRequest(server string, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, body RequestBroadcastSignoffJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRequestBroadcastSignoffRequestWithBody(server, broadcastId, params, "application/json", bodyReader)
+}
+
+// NewRequestBroadcastSignoffRequestWithBody constructs an http.Request for the RequestBroadcastSignoff method, with any body, and a specified content type
+func NewRequestBroadcastSignoffRequestWithBody(server string, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/signoff", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAnswerBroadcastSignoffRequest calls the generic AnswerBroadcastSignoff builder with application/json body
+func NewAnswerBroadcastSignoffRequest(server string, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, body AnswerBroadcastSignoffJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAnswerBroadcastSignoffRequestWithBody(server, broadcastId, params, "application/json", bodyReader)
+}
+
+// NewAnswerBroadcastSignoffRequestWithBody constructs an http.Request for the AnswerBroadcastSignoff method, with any body, and a specified content type
+func NewAnswerBroadcastSignoffRequestWithBody(server string, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/signoff/answer", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -114872,7 +115802,9 @@ type ClientWithResponsesInterface interface {
 	// ListBroadcastsWithResponse List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-	// one-off broadcasts or triggered e-mails.
+	// one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+	// (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+	// drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
 	//
 	// Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
 	// `broadcasts:read`.
@@ -115004,7 +115936,12 @@ type ClientWithResponsesInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`.
+	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+	//
+	// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+	// reviewer approves the new `revision`.
 	//
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -115034,7 +115971,12 @@ type ClientWithResponsesInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`.
+	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+	//
+	// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+	// reviewer approves the new `revision`.
 	//
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -115247,7 +116189,9 @@ type ClientWithResponsesInterface interface {
 	// (warning: versions of the design without their own subject, with block texts missing or
 	// with an English footer, and subjects for languages the design does not have). With
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-	// worst decides and `detail` names it.
+	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+	// which schedules the broadcast.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -115280,7 +116224,10 @@ type ClientWithResponsesInterface interface {
 	// `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 	// (the server's operator has not approved the workspace yet),
 	// `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-	// while the workspace's `broadcasts.by_keys` is off).
+	// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+	// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+	// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+	// sign-off ends the sign-off.
 	//
 	// Owners, admins and API keys. Scope: `broadcasts:send`.
 	//
@@ -115313,7 +116260,10 @@ type ClientWithResponsesInterface interface {
 	// `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 	// (the server's operator has not approved the workspace yet),
 	// `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-	// while the workspace's `broadcasts.by_keys` is off).
+	// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+	// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+	// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+	// sign-off ends the sign-off.
 	//
 	// Owners, admins and API keys. Scope: `broadcasts:send`.
 	//
@@ -115321,6 +116271,135 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/broadcasts/{broadcastId}/schedule (the `ScheduleBroadcast` operationId).
 	ScheduleBroadcastWithResponse(ctx context.Context, broadcastId BroadcastId, params *ScheduleBroadcastParams, body ScheduleBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*ScheduleBroadcastResponse, error)
+
+	// WithdrawBroadcastSignoffWithResponse Withdraw a sign-off request
+	//
+	// Ends an open sign-off and removes the reviewers' unread feed items about it
+	// (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+	//
+	// The requester (the member or API key that asked), or any owner or admin. Scope:
+	// `broadcasts:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/broadcasts/{broadcastId}/signoff (the `WithdrawBroadcastSignoff` operationId).
+	WithdrawBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *WithdrawBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*WithdrawBroadcastSignoffResponse, error)
+
+	// GetBroadcastSignoffWithResponse A draft's sign-off
+	//
+	// Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+	// `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+	// broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+	// one asked about. `changes_since` compares the draft with the last change request, else with
+	// the request. `eligible` lists the owners and admins who may answer, without the requester;
+	// `can_answer` is the caller's own right to answer now.
+	//
+	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/signoff (the `GetBroadcastSignoff` operationId).
+	GetBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *GetBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*GetBroadcastSignoffResponse, error)
+
+	// RequestBroadcastSignoffWithBodyWithResponse Ask for a sign-off
+	//
+	// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+	// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+	// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+	// absent: when approved). The review must have no blocking item but `signoff`
+	// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+	// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+	// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+	// Emits `broadcast.updated`.
+	//
+	// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+	// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+	// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+	RequestBroadcastSignoffWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestBroadcastSignoffResponse, error)
+
+	// RequestBroadcastSignoffWithResponse Ask for a sign-off
+	//
+	// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+	// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+	// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+	// absent: when approved). The review must have no blocking item but `signoff`
+	// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+	// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+	// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+	// Emits `broadcast.updated`.
+	//
+	// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+	// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+	// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+	RequestBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, body RequestBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestBroadcastSignoffResponse, error)
+
+	// AnswerBroadcastSignoffWithBodyWithResponse Answer a sign-off
+	//
+	// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+	// `revision` must be the draft's current one, which `GET .../signoff` shows
+	// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+	// what the reviewer saw.
+	//
+	// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+	// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+	// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+	// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+	// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+	// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+	// future). The author
+	// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+	// for everyone and emits `broadcast.updated`.
+	//
+	// A member session of an owner or admin who did not ask: `403 member_session_required` for
+	// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+	// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+	// who created the key). Also `409 review_failed`,
+	// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+	AnswerBroadcastSignoffWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerBroadcastSignoffResponse, error)
+
+	// AnswerBroadcastSignoffWithResponse Answer a sign-off
+	//
+	// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+	// `revision` must be the draft's current one, which `GET .../signoff` shows
+	// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+	// what the reviewer saw.
+	//
+	// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+	// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+	// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+	// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+	// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+	// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+	// future). The author
+	// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+	// for everyone and emits `broadcast.updated`.
+	//
+	// A member session of an owner or admin who did not ask: `403 member_session_required` for
+	// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+	// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+	// who created the key). Also `409 review_failed`,
+	// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+	AnswerBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, body AnswerBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerBroadcastSignoffResponse, error)
 
 	// SendBroadcastTestWithBodyWithResponse Send a test
 	//
@@ -135765,6 +136844,289 @@ func (r ScheduleBroadcastResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ScheduleBroadcastResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WithdrawBroadcastSignoffResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r WithdrawBroadcastSignoffResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r WithdrawBroadcastSignoffResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r WithdrawBroadcastSignoffResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r WithdrawBroadcastSignoffResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r WithdrawBroadcastSignoffResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r WithdrawBroadcastSignoffResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WithdrawBroadcastSignoffResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WithdrawBroadcastSignoffResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBroadcastSignoffResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BroadcastSignoff
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBroadcastSignoffResponse) GetJSON200() *BroadcastSignoff {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetBroadcastSignoffResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetBroadcastSignoffResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetBroadcastSignoffResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBroadcastSignoffResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBroadcastSignoffResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBroadcastSignoffResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBroadcastSignoffResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RequestBroadcastSignoffResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BroadcastSignoff
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *BroadcastProblem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RequestBroadcastSignoffResponse) GetJSON200() *BroadcastSignoff {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON409() *BroadcastProblem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r RequestBroadcastSignoffResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r RequestBroadcastSignoffResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RequestBroadcastSignoffResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RequestBroadcastSignoffResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RequestBroadcastSignoffResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AnswerBroadcastSignoffResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Broadcast
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *BroadcastProblem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AnswerBroadcastSignoffResponse) GetJSON200() *Broadcast {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r AnswerBroadcastSignoffResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r AnswerBroadcastSignoffResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r AnswerBroadcastSignoffResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r AnswerBroadcastSignoffResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r AnswerBroadcastSignoffResponse) GetApplicationproblemJSON409() *BroadcastProblem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r AnswerBroadcastSignoffResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AnswerBroadcastSignoffResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AnswerBroadcastSignoffResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AnswerBroadcastSignoffResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -170214,7 +171576,9 @@ func (c *ClientWithResponses) ListAutomationRunsWithResponse(ctx context.Context
 // ListBroadcastsWithResponse List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-// one-off broadcasts or triggered e-mails.
+// one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+// (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+// drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
 //
 // Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
 // `broadcasts:read`.
@@ -170388,7 +171752,12 @@ func (c *ClientWithResponses) GetBroadcastWithResponse(ctx context.Context, broa
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`.
+// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+//
+// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+// reviewer approves the new `revision`.
 //
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -170424,7 +171793,12 @@ func (c *ClientWithResponses) UpdateBroadcastWithBodyWithResponse(ctx context.Co
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`.
+// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// is on, a scheduled one-off broadcast that has not started keeps what was approved:
+// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+//
+// A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+// reviewer approves the new `revision`.
 //
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -170715,7 +172089,9 @@ func (c *ClientWithResponses) ResumeBroadcastWithResponse(ctx context.Context, b
 // (warning: versions of the design without their own subject, with block texts missing or
 // with an English footer, and subjects for languages the design does not have). With
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-// worst decides and `detail` names it.
+// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+// which schedules the broadcast.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -170754,7 +172130,10 @@ func (c *ClientWithResponses) ReviewBroadcastWithResponse(ctx context.Context, b
 // `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 // (the server's operator has not approved the workspace yet),
 // `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-// while the workspace's `broadcasts.by_keys` is off).
+// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+// sign-off ends the sign-off.
 //
 // Owners, admins and API keys. Scope: `broadcasts:send`.
 //
@@ -170793,7 +172172,10 @@ func (c *ClientWithResponses) ScheduleBroadcastWithBodyWithResponse(ctx context.
 // `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
 // (the server's operator has not approved the workspace yet),
 // `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-// while the workspace's `broadcasts.by_keys` is off).
+// while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+// broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+// alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+// sign-off ends the sign-off.
 //
 // Owners, admins and API keys. Scope: `broadcasts:send`.
 //
@@ -170806,6 +172188,171 @@ func (c *ClientWithResponses) ScheduleBroadcastWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseScheduleBroadcastResponse(rsp)
+}
+
+// WithdrawBroadcastSignoffWithResponse Withdraw a sign-off request
+//
+// Ends an open sign-off and removes the reviewers' unread feed items about it
+// (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+//
+// The requester (the member or API key that asked), or any owner or admin. Scope:
+// `broadcasts:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/broadcasts/{broadcastId}/signoff (the `WithdrawBroadcastSignoff` operationId).
+func (c *ClientWithResponses) WithdrawBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *WithdrawBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*WithdrawBroadcastSignoffResponse, error) {
+	rsp, err := c.WithdrawBroadcastSignoff(ctx, broadcastId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWithdrawBroadcastSignoffResponse(rsp)
+}
+
+// GetBroadcastSignoffWithResponse A draft's sign-off
+//
+// Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+// `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+// broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+// one asked about. `changes_since` compares the draft with the last change request, else with
+// the request. `eligible` lists the owners and admins who may answer, without the requester;
+// `can_answer` is the caller's own right to answer now.
+//
+// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/signoff (the `GetBroadcastSignoff` operationId).
+func (c *ClientWithResponses) GetBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *GetBroadcastSignoffParams, reqEditors ...RequestEditorFn) (*GetBroadcastSignoffResponse, error) {
+	rsp, err := c.GetBroadcastSignoff(ctx, broadcastId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBroadcastSignoffResponse(rsp)
+}
+
+// RequestBroadcastSignoffWithBodyWithResponse Ask for a sign-off
+//
+// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+// absent: when approved). The review must have no blocking item but `signoff`
+// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+// Emits `broadcast.updated`.
+//
+// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+func (c *ClientWithResponses) RequestBroadcastSignoffWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestBroadcastSignoffResponse, error) {
+	rsp, err := c.RequestBroadcastSignoffWithBody(ctx, broadcastId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestBroadcastSignoffResponse(rsp)
+}
+
+// RequestBroadcastSignoffWithResponse Ask for a sign-off
+//
+// Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+// sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+// or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+// absent: when approved). The review must have no blocking item but `signoff`
+// (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+// revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+// `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+// Emits `broadcast.updated`.
+//
+// Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+// else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+// requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff (the `RequestBroadcastSignoff` operationId).
+func (c *ClientWithResponses) RequestBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *RequestBroadcastSignoffParams, body RequestBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestBroadcastSignoffResponse, error) {
+	rsp, err := c.RequestBroadcastSignoff(ctx, broadcastId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestBroadcastSignoffResponse(rsp)
+}
+
+// AnswerBroadcastSignoffWithBodyWithResponse Answer a sign-off
+//
+// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+// `revision` must be the draft's current one, which `GET .../signoff` shows
+// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+// what the reviewer saw.
+//
+// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+// future). The author
+// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+// for everyone and emits `broadcast.updated`.
+//
+// A member session of an owner or admin who did not ask: `403 member_session_required` for
+// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+// who created the key). Also `409 review_failed`,
+// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+func (c *ClientWithResponses) AnswerBroadcastSignoffWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerBroadcastSignoffResponse, error) {
+	rsp, err := c.AnswerBroadcastSignoffWithBody(ctx, broadcastId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerBroadcastSignoffResponse(rsp)
+}
+
+// AnswerBroadcastSignoffWithResponse Answer a sign-off
+//
+// A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+// `revision` must be the draft's current one, which `GET .../signoff` shows
+// (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+// what the reviewer saw.
+//
+// `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+// who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+// and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+// `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+// `send_at` or `send_at_local` when given, else the time the author asked for, else now
+// (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+// future). The author
+// gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+// for everyone and emits `broadcast.updated`.
+//
+// A member session of an owner or admin who did not ask: `403 member_session_required` for
+// API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+// `409 signoff_own_request` for the requester (for a request made through an API key, the member
+// who created the key). Also `409 review_failed`,
+// `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/signoff/answer (the `AnswerBroadcastSignoff` operationId).
+func (c *ClientWithResponses) AnswerBroadcastSignoffWithResponse(ctx context.Context, broadcastId BroadcastId, params *AnswerBroadcastSignoffParams, body AnswerBroadcastSignoffJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerBroadcastSignoffResponse, error) {
+	rsp, err := c.AnswerBroadcastSignoff(ctx, broadcastId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerBroadcastSignoffResponse(rsp)
 }
 
 // SendBroadcastTestWithBodyWithResponse Send a test
@@ -192755,6 +194302,232 @@ func ParseScheduleBroadcastResponse(rsp *http.Response) (*ScheduleBroadcastRespo
 	}
 
 	response := &ScheduleBroadcastResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Broadcast
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest BroadcastProblem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWithdrawBroadcastSignoffResponse parses an HTTP response from a WithdrawBroadcastSignoffWithResponse call
+func ParseWithdrawBroadcastSignoffResponse(rsp *http.Response) (*WithdrawBroadcastSignoffResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WithdrawBroadcastSignoffResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBroadcastSignoffResponse parses an HTTP response from a GetBroadcastSignoffWithResponse call
+func ParseGetBroadcastSignoffResponse(rsp *http.Response) (*GetBroadcastSignoffResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBroadcastSignoffResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BroadcastSignoff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRequestBroadcastSignoffResponse parses an HTTP response from a RequestBroadcastSignoffWithResponse call
+func ParseRequestBroadcastSignoffResponse(rsp *http.Response) (*RequestBroadcastSignoffResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RequestBroadcastSignoffResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BroadcastSignoff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest BroadcastProblem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAnswerBroadcastSignoffResponse parses an HTTP response from a AnswerBroadcastSignoffWithResponse call
+func ParseAnswerBroadcastSignoffResponse(rsp *http.Response) (*AnswerBroadcastSignoffResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AnswerBroadcastSignoffResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

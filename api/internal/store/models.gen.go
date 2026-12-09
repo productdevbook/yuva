@@ -653,6 +653,24 @@ type BroadcastSendingDay struct {
 	Complained  int32
 }
 
+type BroadcastSignoff struct {
+	WorkspaceID       uuid.UUID
+	BroadcastID       uuid.UUID
+	State             string
+	RequestedBy       *uuid.UUID
+	RequestedByKey    *uuid.UUID
+	RequestedAt       time.Time
+	ReviewerID        *uuid.UUID
+	Note              string
+	SendAt            *time.Time
+	RequestedRevision string
+	Snapshot          []byte
+	DecidedBy         *uuid.UUID
+	DecidedAt         *time.Time
+	DecidedComment    string
+	DecidedSnapshot   []byte
+}
+
 type CannedReply struct {
 	ID              uuid.UUID
 	WorkspaceID     uuid.UUID
@@ -1816,6 +1834,7 @@ type MemberFeed struct {
 	SnoozeUntilReply bool
 	ReturnedAt       *time.Time
 	SortAt           time.Time
+	Body             string
 }
 
 type MemberInboxAccess struct {
@@ -3043,26 +3062,27 @@ type WebhookEndpoint struct {
 }
 
 type Workspace struct {
-	ID                     uuid.UUID
-	Name                   string
-	CreatedAt              time.Time
-	RetentionDays          *int32
-	DeletedAt              *time.Time
-	BotsMaySend            bool
-	CreatedBy              *uuid.UUID
-	CreatedIp              *string
-	BroadcastsStatus       string
-	BroadcastsStatusReason *string
-	BroadcastsStatusAt     *time.Time
-	BroadcastDailyLimit    *int32
-	BroadcastsByKeys       bool
-	AnalyticsMonthlyEvents *int64
-	Focus                  *string
-	Timezone               *string
-	WeekStart              string
-	LogoKey                *string
-	LogoVersion            int32
-	JoinRole               string
+	ID                       uuid.UUID
+	Name                     string
+	CreatedAt                time.Time
+	RetentionDays            *int32
+	DeletedAt                *time.Time
+	BotsMaySend              bool
+	CreatedBy                *uuid.UUID
+	CreatedIp                *string
+	BroadcastsStatus         string
+	BroadcastsStatusReason   *string
+	BroadcastsStatusAt       *time.Time
+	BroadcastDailyLimit      *int32
+	BroadcastsByKeys         bool
+	AnalyticsMonthlyEvents   *int64
+	Focus                    *string
+	Timezone                 *string
+	WeekStart                string
+	LogoKey                  *string
+	LogoVersion              int32
+	JoinRole                 string
+	BroadcastsRequireSignoff bool
 }
 
 type WorkspaceKey struct {

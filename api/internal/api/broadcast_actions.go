@@ -88,6 +88,13 @@ func (s *Server) reviewBroadcast(ctx context.Context, q *store.Queries, b store.
 	default:
 		l.add(oas.BroadcastReviewKeyApproval, oas.ReviewOk, "")
 	}
+	if w.BroadcastsRequireSignoff && b.Kind == bcOnce {
+		if b.State == bcDraft {
+			l.add(oas.BroadcastReviewKeySignoff, oas.ReviewBlocking, "the workspace needs a sign-off: ask an owner or admin, whose approval schedules it")
+		} else {
+			l.add(oas.BroadcastReviewKeySignoff, oas.ReviewOk, "")
+		}
+	}
 	doc, row, err := s.broadcastDocument(ctx, q, b)
 	if err != nil {
 		return out, err
@@ -538,23 +545,36 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 	if err := s.sendGate(p, w); err != nil {
 		return nil, err
 	}
-	review, err := s.reviewBroadcast(ctx, s.st.Queries, b)
+	if w.BroadcastsRequireSignoff && b.Kind == bcOnce {
+		return nil, errSignoffRequired
+	}
+	out, err := s.scheduleBroadcastDraft(ctx, p, b, sendAt, confirm, nil)
 	if err != nil {
 		return nil, err
 	}
-	var blocking []oas.BroadcastReviewItem
-	for _, it := range review.Items {
-		if it.Status == oas.ReviewBlocking {
-			blocking = append(blocking, it)
-		}
+	return oas.ScheduleBroadcast200JSONResponse(s.broadcastBody(out)), nil
+}
+
+// scheduleBroadcastDraft reviews draft b and schedules it for sendAt as p. Without signoff, a one-off
+// broadcast of a workspace that requires sign-offs is refused; with it, signoff runs in the
+// transaction on the locked draft before it changes and the review leaves out its signoff item.
+// Either way the draft's sign-off ends.
+func (s *Server) scheduleBroadcastDraft(ctx context.Context, p principal, b store.Broadcast, sendAt time.Time, confirm *int64, signoff func(q *store.Queries, cur store.Broadcast, recipients int64) error) (store.Broadcast, error) {
+	review, err := s.reviewBroadcast(ctx, s.st.Queries, b)
+	if err != nil {
+		return store.Broadcast{}, err
 	}
-	if len(blocking) > 0 {
-		return nil, reviewFailed(blocking)
+	skip := oas.BroadcastReviewKey("")
+	if signoff != nil {
+		skip = oas.BroadcastReviewKeySignoff
+	}
+	if blocking := blockingBut(review.Items, skip); len(blocking) > 0 {
+		return store.Broadcast{}, reviewFailed(blocking)
 	}
 	if confirm != nil && *confirm != review.Recipients {
 		e := problem(http.StatusConflict, "audience_changed", "the audience is not the size that was confirmed; review it again")
 		e.Extra = map[string]any{"recipients": review.Recipients}
-		return nil, e
+		return store.Broadcast{}, e
 	}
 	var out store.Broadcast
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
@@ -567,6 +587,26 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		}
 		if !cur.UpdatedAt.Equal(b.UpdatedAt) {
 			return problem(http.StatusConflict, "broadcast_changed", "the draft changed while it was reviewed; review it again")
+		}
+		if signoff == nil && cur.Kind == bcOnce {
+			w, err := q.GetWorkspace(ctx, p.workspaceID)
+			if err != nil {
+				return err
+			}
+			if w.BroadcastsRequireSignoff {
+				return errSignoffRequired
+			}
+		}
+		if signoff != nil {
+			if err := signoff(q, cur, review.Recipients); err != nil {
+				return err
+			}
+		}
+		if _, err := q.DeleteBroadcastSignoff(ctx, store.DeleteBroadcastSignoffParams{WorkspaceID: p.workspaceID, BroadcastID: cur.ID}); err != nil {
+			return err
+		}
+		if err := q.MarkBroadcastFeedRead(ctx, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+			return err
 		}
 		if err := s.freezeDesign(ctx, q, p, &cur); err != nil {
 			return err
@@ -611,10 +651,7 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		s.queueBroadcastStart(events, out, sendAt)
 		return nil
 	})
-	if err != nil {
-		return nil, err
-	}
-	return oas.ScheduleBroadcast200JSONResponse(s.broadcastBody(out)), nil
+	return out, err
 }
 
 func (s *Server) freezeDesign(ctx context.Context, q *store.Queries, p principal, b *store.Broadcast) error {

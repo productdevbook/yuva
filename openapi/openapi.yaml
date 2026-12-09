@@ -12352,7 +12352,9 @@ paths:
       summary: List broadcasts
       description: |
         Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
-        one-off broadcasts or triggered e-mails.
+        one-off broadcasts or triggered e-mails; `signoff` keeps drafts waiting for a reviewer
+        (`requested`) or back with the author (`changes_requested`). `signoff_requested` counts the
+        drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
 
         Owners, admins, agents (the broadcasts of their inboxes, read only) and API keys. Scope:
         `broadcasts:read`.
@@ -12377,6 +12379,11 @@ paths:
             maxItems: 8
             items:
               $ref: "#/components/schemas/BroadcastState"
+        - name: signoff
+          in: query
+          schema:
+            type: string
+            enum: [requested, changes_requested]
         - $ref: "#/components/parameters/Cursor"
         - $ref: "#/components/parameters/Limit"
       responses:
@@ -12516,7 +12523,12 @@ paths:
         `409 invalid_state` once it finished); a change applies to the next mail, and
         `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
         change under which the mail still to go out would take more than 365 days. Changing
-        `timezone` never moves `scheduled_at`.
+        `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+        is on, a scheduled one-off broadcast that has not started keeps what was approved:
+        `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
+
+        A draft with a sign-off keeps it when it changes; the sign-off becomes `stale` and the
+        reviewer approves the new `revision`.
 
         A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
         (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
@@ -12629,7 +12641,9 @@ paths:
         (warning: versions of the design without their own subject, with block texts missing or
         with an English footer, and subjects for languages the design does not have). With
         versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
-        worst decides and `detail` names it.
+        worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
+        `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
+        which schedules the broadcast.
 
         Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
       tags: [broadcasts]
@@ -12816,7 +12830,10 @@ paths:
         `403 broadcasts_disabled` (`YUVA_BROADCASTS=off`), `403 broadcasts_approval_required`
         (the server's operator has not approved the workspace yet),
         `403 broadcasts_suspended`, `403 broadcasts_by_keys_disabled` (API keys and OAuth tokens
-        while the workspace's `broadcasts.by_keys` is off).
+        while the workspace's `broadcasts.by_keys` is off); `409 signoff_required` for a one-off
+        broadcast while the workspace's `broadcasts.require_signoff` is on, for members and keys
+        alike: a reviewer schedules it by approving its sign-off. Scheduling a draft with a
+        sign-off ends the sign-off.
 
         Owners, admins and API keys. Scope: `broadcasts:send`.
       tags: [broadcasts]
@@ -12832,6 +12849,160 @@ paths:
       responses:
         "200":
           description: The scheduled broadcast.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Broadcast"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/BroadcastProblem"
+  /v1/broadcasts/{broadcastId}/signoff:
+    get:
+      operationId: getBroadcastSignoff
+      summary: A draft's sign-off
+      description: |
+        Whether the draft waits for a reviewer, what changed since, and who may answer. `state`
+        `none` when nobody asked (an approved sign-off leaves none: approving scheduled the
+        broadcast). `revision` is always the draft's current one; `stale` says it differs from the
+        one asked about. `changes_since` compares the draft with the last change request, else with
+        the request. `eligible` lists the owners and admins who may answer, without the requester;
+        `can_answer` is the caller's own right to answer now.
+
+        Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      responses:
+        "200":
+          description: The sign-off.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BroadcastSignoff"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: requestBroadcastSignoff
+      summary: Ask for a sign-off
+      description: |
+        Puts a draft one-off broadcast to a reviewer: `reviewer_id` names one owner or admin who
+        sees the inbox and is not the caller, else every such owner and admin is asked. `send_at`
+        or `send_at_local` is the time the author wants (not in the past, at most 90 days ahead;
+        absent: when approved). The review must have no blocking item but `signoff`
+        (`409 review_failed` with `items`). Asking again while a sign-off is open replaces it: new
+        revision, note, reviewer and time, and the reviewers are told again. Reviewers get a
+        `broadcast_approval_requested` item in their feed; there is no push or e-mail for it.
+        Emits `broadcast.updated`.
+
+        Refusals: `409 not_draft`; `400 signoff_not_for_triggered`; `409 personal_mailbox` (nobody
+        else sees a personal mailbox); `400 validation_failed` (the reviewer, the time); at most 20
+        requests an hour per broadcast (`429 rate_limited`); `403 broadcasts_disabled`.
+
+        Owners, admins and API keys. Scope: `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastSignoffRequest"
+      responses:
+        "200":
+          description: The sign-off.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BroadcastSignoff"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/BroadcastProblem"
+        "429":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: withdrawBroadcastSignoff
+      summary: Withdraw a sign-off request
+      description: |
+        Ends an open sign-off and removes the reviewers' unread feed items about it
+        (`409 signoff_not_requested` without one). Emits `broadcast.updated`.
+
+        The requester (the member or API key that asked), or any owner or admin. Scope:
+        `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      responses:
+        "204":
+          description: Withdrawn.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/signoff/answer:
+    post:
+      operationId: answerBroadcastSignoff
+      summary: Answer a sign-off
+      description: |
+        A reviewer answers a draft waiting for a sign-off (`409 signoff_not_requested` otherwise).
+        `revision` must be the draft's current one, which `GET .../signoff` shows
+        (`409 changed_since_review` with the current `revision`): an answer always covers exactly
+        what the reviewer saw.
+
+        `request_changes` needs a `comment`; the draft stays as it is and goes back to the author,
+        who gets a `broadcast_changes_requested` feed item. `approve` needs `confirm_recipients`
+        and is the schedule call itself, made as the reviewer: the review, the workspace's gates,
+        `409 audience_changed`, the design freeze; `scheduled_by` is the reviewer. It schedules for
+        `send_at` or `send_at_local` when given, else the time the author asked for, else now
+        (`409 send_at_passed` when the time given, or the author's when none is given, is not in the
+        future). The author
+        gets a `broadcast_approved` feed item. Either answer marks the request's feed items read
+        for everyone and emits `broadcast.updated`.
+
+        A member session of an owner or admin who did not ask: `403 member_session_required` for
+        API keys and OAuth tokens (assistants never answer), `403 forbidden` for agents,
+        `409 signoff_own_request` for the requester (for a request made through an API key, the member
+        who created the key). Also `409 review_failed`,
+        `403 broadcasts_disabled`, `403 broadcasts_approval_required`, `403 broadcasts_suspended`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastSignoffAnswer"
+      responses:
+        "200":
+          description: The broadcast, scheduled when approved.
           content:
             application/json:
               schema:
@@ -24778,6 +24949,12 @@ components:
         broadcasts_by_keys:
           type: boolean
           description: Whether API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Owners and admins, with a member session.
+        broadcasts_require_signoff:
+          type: boolean
+          description: |
+            Whether one-off broadcasts need a sign-off, with a member session. Owners and admins turn it
+            on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); only an
+            owner turns it off (`403 forbidden` for an admin). Every change is in the audit log.
         focus:
           allOf:
             - $ref: "#/components/schemas/WorkspaceFocus"
@@ -24925,6 +25102,10 @@ components:
         - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
           `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
           by the actor). One-off broadcasts are not recorded.
+        - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+          `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+          `reviewer_id` when one was named, `recipients` when approved.
+        - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 
         Details never make an action fail: when they would be too long, lists are replaced by
         `<name>_count` and `truncated` is `true`.
@@ -25023,7 +25204,12 @@ components:
         - workspace.renamed
         - workspace.join_role_changed
         - audit_log.exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported]
+        - broadcast.signoff_requested
+        - broadcast.signoff_approved
+        - broadcast.signoff_changes_requested
+        - broadcast.signoff_withdrawn
+        - workspace.broadcasts_signoff_policy_changed
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's."
@@ -29329,8 +29515,12 @@ components:
           description: Unseen mentions over all pages.
     FeedEvent:
       type: string
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost]
+      description: |
+        `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+        `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+        request. The three carry `broadcast`.
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved]
     FeedState:
       type: string
       description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
@@ -29358,10 +29548,16 @@ components:
           description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
         actor:
           type: string
-          description: Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+          description: |
+            Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+            contact, for `broadcast_approval_requested` the member or API key that asked, for
+            `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
         text:
           type: string
-          description: For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+          description: |
+            For `mentioned` and `forward_answer`, the message's plain text on one line; for
+            `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
+            and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
         sla:
           $ref: "#/components/schemas/FeedSla"
         created_at:
@@ -37728,6 +37924,8 @@ components:
           type: string
           format: uuid
           description: The What's new entry it was made from with `broadcastChangelogEntry`; absent otherwise or once the entry is deleted.
+        signoff:
+          $ref: "#/components/schemas/BroadcastSignoffSummary"
         created_at:
           type: string
           format: date-time
@@ -37926,7 +38124,7 @@ components:
           description: Any 30 days, not a calendar month.
     BroadcastPage:
       type: object
-      required: [items]
+      required: [items, signoff_requested]
       properties:
         items:
           type: array
@@ -37934,6 +38132,10 @@ components:
             $ref: "#/components/schemas/Broadcast"
         next_cursor:
           type: string
+        signoff_requested:
+          type: integer
+          format: int64
+          description: Drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
     BroadcastAudienceExcluded:
       type: object
       description: |
@@ -38025,8 +38227,10 @@ components:
           format: int64
     BroadcastReviewKey:
       type: string
-      enum: [sender_identity, sender_ready, approval, design, audience_nonempty, merge_fields, html_size, images_alt, links, subject, deliverability, daily_cap, pace, send_window, test_sent, click_tracking, ses_tenant, translations, message_block, trigger, basis]
+      enum: [sender_identity, sender_ready, approval, design, audience_nonempty, merge_fields, html_size, images_alt, links, subject, deliverability, daily_cap, pace, send_window, test_sent, click_tracking, ses_tenant, translations, message_block, trigger, basis, signoff]
       description: |
+        `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+        listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
         Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
         a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
         `warning` naming what service mail may be about, never advertising), and
@@ -38102,6 +38306,9 @@ components:
               type: integer
               format: int64
               description: "`audience_changed` only: the audience count now."
+            revision:
+              type: string
+              description: "`changed_since_review` only: the draft's revision now."
     BroadcastTest:
       type: object
       properties:
@@ -38417,7 +38624,9 @@ components:
       description: |
         By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
         audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-        pause, `detail`.
+        pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+        a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+        `recipients`.
       properties:
         member_ids:
           type: array
@@ -38448,12 +38657,165 @@ components:
           $ref: "#/components/schemas/BroadcastActivityActor"
         body:
           type: string
-          description: A comment's text, plain.
+          description: A comment's text, the author's note to a sign-off request or the reviewer's comment on the answer, plain.
         detail:
           $ref: "#/components/schemas/BroadcastActivityDetail"
         created_at:
           type: string
           format: date-time
+    BroadcastSignoffState:
+      type: string
+      description: "`none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author."
+      enum: [none, requested, changes_requested]
+      x-enum-varnames: [SignoffStateNone, SignoffStateRequested, SignoffStateChangesRequested]
+    BroadcastSignoffMember:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    BroadcastSignoffField:
+      type: string
+      description: What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+      enum: [subject, preheader, translations, design, send_at, audience, channel, pace, send_window, click_tracking, utm]
+    BroadcastSignoffChange:
+      type: object
+      required: [field, before, after]
+      properties:
+        field:
+          $ref: "#/components/schemas/BroadcastSignoffField"
+        before:
+          type: string
+          description: Shown in words, such as the design as `News · version 4` and the audience as list names; empty for none.
+        after:
+          type: string
+    BroadcastSignoffChanges:
+      type: object
+      required: [at, by, items]
+      properties:
+        at:
+          type: string
+          format: date-time
+          description: "When the draft was as `before` shows: the last change request, else the request."
+        by:
+          $ref: "#/components/schemas/BroadcastActivityActor"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/BroadcastSignoffChange"
+    BroadcastSignoffSummary:
+      type: object
+      description: An open sign-off of a draft; absent without one.
+      required: [state, requested_at, stale]
+      properties:
+        state:
+          $ref: "#/components/schemas/BroadcastSignoffState"
+        requested_by:
+          $ref: "#/components/schemas/BroadcastActivityActor"
+        requested_at:
+          type: string
+          format: date-time
+        reviewer_id:
+          type: string
+          format: uuid
+          description: The reviewer the author named; absent when every owner and admin was asked.
+        stale:
+          type: boolean
+          description: The draft changed since the sign-off was asked for.
+    BroadcastSignoff:
+      type: object
+      required: [state, required, revision, stale, eligible, can_answer]
+      properties:
+        state:
+          $ref: "#/components/schemas/BroadcastSignoffState"
+        required:
+          type: boolean
+          description: The workspace's `broadcasts.require_signoff` applies to this broadcast.
+        requested_by:
+          $ref: "#/components/schemas/BroadcastActivityActor"
+        requested_at:
+          type: string
+          format: date-time
+        reviewer:
+          $ref: "#/components/schemas/BroadcastSignoffMember"
+        note:
+          type: string
+          description: The author's note to the reviewer.
+        send_at:
+          type: string
+          format: date-time
+          description: The time the author wants it to go out; absent for when it is approved.
+        comment:
+          type: string
+          description: "`changes_requested`: what the reviewer asked to change."
+        revision:
+          type: string
+          description: |
+            The draft's current revision: a hash of the subject, preheader, translations, channel,
+            design and its version, audience, pace, time zone, send window, click tracking, UTM
+            settings and the time asked for. Not the name.
+        stale:
+          type: boolean
+          description: The draft changed since the sign-off was asked for; `false` for `none`.
+        changes_since:
+          $ref: "#/components/schemas/BroadcastSignoffChanges"
+        eligible:
+          type: array
+          description: The owners and admins who may answer, without the requester (for a request made through an API key, the member who created the key).
+          items:
+            $ref: "#/components/schemas/BroadcastSignoffMember"
+        can_answer:
+          type: boolean
+          description: The caller may answer now (a member session of an eligible owner or admin, with a request waiting).
+    BroadcastSignoffRequest:
+      type: object
+      description: At most one of `send_at` and `send_at_local`.
+      properties:
+        note:
+          type: string
+          maxLength: 1000
+        reviewer_id:
+          type: string
+          format: uuid
+        send_at:
+          type: string
+          format: date-time
+        send_at_local:
+          type: string
+          pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]$"
+          description: A wall-clock time in the broadcast's `timezone`.
+    BroadcastSignoffDecision:
+      type: string
+      enum: [approve, request_changes]
+      x-enum-varnames: [SignoffApprove, SignoffRequestChanges]
+    BroadcastSignoffAnswer:
+      type: object
+      description: At most one of `send_at` and `send_at_local`, for `approve` only.
+      required: [decision, revision]
+      properties:
+        decision:
+          $ref: "#/components/schemas/BroadcastSignoffDecision"
+        revision:
+          type: string
+          description: The `revision` the reviewer saw.
+        comment:
+          type: string
+          maxLength: 1000
+          description: Required for `request_changes`; with `approve`, an optional word to the author.
+        confirm_recipients:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Required for `approve`; the audience count the reviewer saw.
+        send_at:
+          type: string
+          format: date-time
+        send_at_local:
+          type: string
+          pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]$"
     BroadcastActivityPage:
       type: object
       required: [items]
@@ -38658,7 +39020,7 @@ components:
       enum: [allowed, approval_required, approval_requested, suspended]
     WorkspaceBroadcasts:
       type: object
-      required: [mode, status, sent_today, by_keys]
+      required: [mode, status, sent_today, by_keys, require_signoff]
       properties:
         mode:
           $ref: "#/components/schemas/BroadcastsMode"
@@ -38680,6 +39042,12 @@ components:
         by_keys:
           type: boolean
           description: API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Off by default.
+        require_signoff:
+          type: boolean
+          description: |
+            One-off broadcasts go out only after a sign-off: an owner or admin who did not ask
+            approves, which schedules them; nobody, member or key, schedules one directly. Off by
+            default.
     WorkspaceBroadcastRateLimits:
       type: object
       description: Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.

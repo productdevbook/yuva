@@ -274,6 +274,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"ListBroadcastDeliveries":  {oas.BroadcastsRead, oas.ContactsRead},
 	"ListBroadcastEnrollments": {oas.BroadcastsRead, oas.ContactsRead},
 	"ListBroadcastActivity":    {oas.BroadcastsRead},
+	"GetBroadcastSignoff":      {oas.BroadcastsRead},
 
 	"CreateBroadcast":           {oas.BroadcastsWrite},
 	"UpdateBroadcast":           {oas.BroadcastsWrite},
@@ -283,12 +284,15 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"RemoveBroadcastEnrollment": {oas.BroadcastsWrite},
 	"CreateBroadcastComment":    {oas.BroadcastsWrite},
 	"DeleteBroadcastComment":    {oas.BroadcastsWrite},
+	"RequestBroadcastSignoff":   {oas.BroadcastsWrite},
+	"WithdrawBroadcastSignoff":  {oas.BroadcastsWrite},
 
-	"ScheduleBroadcast":   {oas.BroadcastsSend},
-	"UnscheduleBroadcast": {oas.BroadcastsSend},
-	"PauseBroadcast":      {oas.BroadcastsSend},
-	"ResumeBroadcast":     {oas.BroadcastsSend},
-	"CancelBroadcast":     {oas.BroadcastsSend},
+	"ScheduleBroadcast":      {oas.BroadcastsSend},
+	"AnswerBroadcastSignoff": {oas.BroadcastsSend},
+	"UnscheduleBroadcast":    {oas.BroadcastsSend},
+	"PauseBroadcast":         {oas.BroadcastsSend},
+	"ResumeBroadcast":        {oas.BroadcastsSend},
+	"CancelBroadcast":        {oas.BroadcastsSend},
 
 	"ListMigrationPresets":    {oas.MigrationsManage},
 	"DetectMigrationSource":   {oas.MigrationsManage},

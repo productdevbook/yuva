@@ -1377,14 +1377,16 @@ WHERE b.workspace_id = $1
   AND ($2::uuid IS NULL OR b.inbox_id = $2::uuid)
   AND ($3::text[] IS NULL OR b.state = ANY($3::text[]))
   AND ($4::text IS NULL OR b.kind = $4::text)
-  AND (($5::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
+  AND ($5::text IS NULL OR EXISTS (
+      SELECT 1 FROM broadcast_signoffs so WHERE so.workspace_id = b.workspace_id AND so.broadcast_id = b.id AND so.state = $5::text))
+  AND (($6::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = $6))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $6::uuid)
-  AND ($7::timestamptz IS NULL
-       OR (b.created_at, b.id) < ($7::timestamptz, $8::uuid))
+      WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = $7))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $7::uuid)
+  AND ($8::timestamptz IS NULL
+       OR (b.created_at, b.id) < ($8::timestamptz, $9::uuid))
 ORDER BY b.created_at DESC, b.id DESC
-LIMIT $9
+LIMIT $10
 `
 
 type ListBroadcastsParams struct {
@@ -1392,6 +1394,7 @@ type ListBroadcastsParams struct {
 	InboxID     *uuid.UUID
 	States      []string
 	Kind        *string
+	Signoff     *string
 	AllInboxes  bool
 	ViewerID    uuid.UUID
 	CursorAt    *time.Time
@@ -1405,6 +1408,7 @@ func (q *Queries) ListBroadcasts(ctx context.Context, arg ListBroadcastsParams) 
 		arg.InboxID,
 		arg.States,
 		arg.Kind,
+		arg.Signoff,
 		arg.AllInboxes,
 		arg.ViewerID,
 		arg.CursorAt,
@@ -2638,7 +2642,7 @@ func (q *Queries) SetConversationBroadcast(ctx context.Context, arg SetConversat
 }
 
 const setWorkspaceBroadcastDailyLimit = `-- name: SetWorkspaceBroadcastDailyLimit :one
-UPDATE workspaces SET broadcast_daily_limit = $1 WHERE id = $2 RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role
+UPDATE workspaces SET broadcast_daily_limit = $1 WHERE id = $2 RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceBroadcastDailyLimitParams struct {
@@ -2670,12 +2674,13 @@ func (q *Queries) SetWorkspaceBroadcastDailyLimit(ctx context.Context, arg SetWo
 		&i.LogoKey,
 		&i.LogoVersion,
 		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
 
 const setWorkspaceBroadcastsByKeys = `-- name: SetWorkspaceBroadcastsByKeys :one
-UPDATE workspaces SET broadcasts_by_keys = $1 WHERE id = $2 RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role
+UPDATE workspaces SET broadcasts_by_keys = $1 WHERE id = $2 RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceBroadcastsByKeysParams struct {
@@ -2707,6 +2712,7 @@ func (q *Queries) SetWorkspaceBroadcastsByKeys(ctx context.Context, arg SetWorks
 		&i.LogoKey,
 		&i.LogoVersion,
 		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
@@ -2714,7 +2720,7 @@ func (q *Queries) SetWorkspaceBroadcastsByKeys(ctx context.Context, arg SetWorks
 const setWorkspaceBroadcastsStatus = `-- name: SetWorkspaceBroadcastsStatus :one
 UPDATE workspaces SET broadcasts_status = $1, broadcasts_status_reason = $2, broadcasts_status_at = $3::timestamptz
 WHERE id = $4
-RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceBroadcastsStatusParams struct {
@@ -2753,6 +2759,7 @@ func (q *Queries) SetWorkspaceBroadcastsStatus(ctx context.Context, arg SetWorks
 		&i.LogoKey,
 		&i.LogoVersion,
 		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }

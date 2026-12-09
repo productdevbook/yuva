@@ -417,11 +417,14 @@ const membershipUnreadFeed = `-- name: MembershipUnreadFeed :many
 SELECT m.workspace_id, count(f.id)::int AS unread
 FROM members m
 JOIN member_feed f ON f.workspace_id = m.workspace_id AND f.member_id = m.id AND f.read_at IS NULL
-JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
 WHERE m.person_id = $1
-  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL
+  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = m.id))
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = m.id))
 GROUP BY m.workspace_id
 `
 

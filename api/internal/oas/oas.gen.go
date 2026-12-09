@@ -1192,96 +1192,101 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
-	AuditAnalyticsExportCreated              AuditAction = "analytics_export.created"
-	AuditApiKeyCreated                       AuditAction = "api_key.created"
-	AuditApiKeyRevoked                       AuditAction = "api_key.revoked"
-	AuditAuditLogExported                    AuditAction = "audit_log.exported"
-	AuditAutomationRuleCreated               AuditAction = "automation_rule.created"
-	AuditAutomationRuleDeleted               AuditAction = "automation_rule.deleted"
-	AuditAutomationRuleUpdated               AuditAction = "automation_rule.updated"
-	AuditBroadcastScheduled                  AuditAction = "broadcast.scheduled"
-	AuditChannelAddressLost                  AuditAction = "channel.address_lost"
-	AuditChannelAddressProven                AuditAction = "channel.address_proven"
-	AuditChannelAddressVerified              AuditAction = "channel.address_verified"
-	AuditChannelCredentialsChanged           AuditAction = "channel.credentials_changed"
-	AuditChannelDkimKeyCreated               AuditAction = "channel.dkim_key_created"
-	AuditChannelDkimKeyDeleted               AuditAction = "channel.dkim_key_deleted"
-	AuditChannelForwardingAddressRotated     AuditAction = "channel.forwarding_address_rotated"
-	AuditChannelKeyRotated                   AuditAction = "channel.key_rotated"
-	AuditContactConsentExported              AuditAction = "contact.consent_exported"
-	AuditContactDeleted                      AuditAction = "contact.deleted"
-	AuditContactMerged                       AuditAction = "contact.merged"
-	AuditConversationDeleted                 AuditAction = "conversation.deleted"
-	AuditConversationMerged                  AuditAction = "conversation.merged"
-	AuditConversationRestored                AuditAction = "conversation.restored"
-	AuditConversationTrashed                 AuditAction = "conversation.trashed"
-	AuditConversationsDeleted                AuditAction = "conversations.deleted"
-	AuditEmailDesignUpdated                  AuditAction = "email_design.updated"
-	AuditInboxCreated                        AuditAction = "inbox.created"
-	AuditInboxDeleted                        AuditAction = "inbox.deleted"
-	AuditInboxIdentitySecretRotated          AuditAction = "inbox.identity_secret_rotated"
-	AuditInboxPurposeChanged                 AuditAction = "inbox.purpose_changed"
-	AuditInviteCreated                       AuditAction = "invite.created"
-	AuditInviteDeclined                      AuditAction = "invite.declined"
-	AuditInviteDeleted                       AuditAction = "invite.deleted"
-	AuditIssueIntegrationConnected           AuditAction = "issue_integration.connected"
-	AuditIssueIntegrationDisconnected        AuditAction = "issue_integration.disconnected"
-	AuditIssueIntegrationSecretRotated       AuditAction = "issue_integration.secret_rotated"
-	AuditIssueIntegrationUpdated             AuditAction = "issue_integration.updated"
-	AuditListConsentExported                 AuditAction = "list.consent_exported"
-	AuditMailboxDelegateGranted              AuditAction = "mailbox.delegate_granted"
-	AuditMailboxDelegateRevoked              AuditAction = "mailbox.delegate_revoked"
-	AuditMailboxDeletedOnLeave               AuditAction = "mailbox.deleted_on_leave"
-	AuditMailboxHandedOver                   AuditAction = "mailbox.handed_over"
-	AuditMailboxOrphaned                     AuditAction = "mailbox.orphaned"
-	AuditMemberAddressAdded                  AuditAction = "member_address.added"
-	AuditMemberAddressRemoved                AuditAction = "member_address.removed"
-	AuditMemberAddressVerified               AuditAction = "member_address.verified"
-	AuditMemberInboxAccessGranted            AuditAction = "member.inbox_access_granted"
-	AuditMemberInboxAccessRevoked            AuditAction = "member.inbox_access_revoked"
-	AuditMemberJoined                        AuditAction = "member.joined"
-	AuditMemberRemoved                       AuditAction = "member.removed"
-	AuditMemberRoleChanged                   AuditAction = "member.role_changed"
-	AuditMemberSlackLinked                   AuditAction = "member.slack_linked"
-	AuditMemberSlackUnlinked                 AuditAction = "member.slack_unlinked"
-	AuditMessageRedacted                     AuditAction = "message.redacted"
-	AuditOAuthGrantCreated                   AuditAction = "oauth_grant.created"
-	AuditOAuthGrantRevoked                   AuditAction = "oauth_grant.revoked"
-	AuditSsoDomainAdded                      AuditAction = "sso_domain.added"
-	AuditSsoDomainDeleted                    AuditAction = "sso_domain.deleted"
-	AuditSsoDomainJoinChanged                AuditAction = "sso_domain.join_changed"
-	AuditSsoDomainLapsed                     AuditAction = "sso_domain.lapsed"
-	AuditSsoDomainVerified                   AuditAction = "sso_domain.verified"
-	AuditSsoProviderCreated                  AuditAction = "sso.provider_created"
-	AuditSsoProviderDeleted                  AuditAction = "sso.provider_deleted"
-	AuditSsoProviderUpdated                  AuditAction = "sso.provider_updated"
-	AuditSsoSettingsChanged                  AuditAction = "sso.settings_changed"
-	AuditSsoSignInRefused                    AuditAction = "sso.sign_in_refused"
-	AuditSsoSignedIn                         AuditAction = "sso.signed_in"
-	AuditTeamCreated                         AuditAction = "team.created"
-	AuditTeamDeleted                         AuditAction = "team.deleted"
-	AuditTeamInboxAccessGranted              AuditAction = "team.inbox_access_granted"
-	AuditTeamInboxAccessRevoked              AuditAction = "team.inbox_access_revoked"
-	AuditTeamMemberAdded                     AuditAction = "team.member_added"
-	AuditTeamMemberRemoved                   AuditAction = "team.member_removed"
-	AuditTrashEmptied                        AuditAction = "trash.emptied"
-	AuditWebhookCreated                      AuditAction = "webhook.created"
-	AuditWebhookDeleted                      AuditAction = "webhook.deleted"
-	AuditWebhookSecretRotated                AuditAction = "webhook.secret_rotated"
-	AuditWebhookUpdated                      AuditAction = "webhook.updated"
-	AuditWorkspaceBotsMaySendChanged         AuditAction = "workspace.bots_may_send_changed"
-	AuditWorkspaceBroadcastApprovalRequested AuditAction = "workspace.broadcast_approval_requested"
-	AuditWorkspaceBroadcastLimitChanged      AuditAction = "workspace.broadcast_limit_changed"
-	AuditWorkspaceBroadcastsApproved         AuditAction = "workspace.broadcasts_approved"
-	AuditWorkspaceBroadcastsByKeysChanged    AuditAction = "workspace.broadcasts_by_keys_changed"
-	AuditWorkspaceBroadcastsDenied           AuditAction = "workspace.broadcasts_denied"
-	AuditWorkspaceBroadcastsSuspended        AuditAction = "workspace.broadcasts_suspended"
-	AuditWorkspaceFocusChanged               AuditAction = "workspace.focus_changed"
-	AuditWorkspaceJoinRoleChanged            AuditAction = "workspace.join_role_changed"
-	AuditWorkspaceRenamed                    AuditAction = "workspace.renamed"
-	AuditWorkspaceRetentionChanged           AuditAction = "workspace.retention_changed"
-	AuditWorkspaceSlackConnected             AuditAction = "workspace.slack_connected"
-	AuditWorkspaceSlackDisconnected          AuditAction = "workspace.slack_disconnected"
+	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
+	AuditApiKeyCreated                           AuditAction = "api_key.created"
+	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
+	AuditAuditLogExported                        AuditAction = "audit_log.exported"
+	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
+	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
+	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
+	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
+	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
+	AuditBroadcastSignoffRequested               AuditAction = "broadcast.signoff_requested"
+	AuditBroadcastSignoffWithdrawn               AuditAction = "broadcast.signoff_withdrawn"
+	AuditChannelAddressLost                      AuditAction = "channel.address_lost"
+	AuditChannelAddressProven                    AuditAction = "channel.address_proven"
+	AuditChannelAddressVerified                  AuditAction = "channel.address_verified"
+	AuditChannelCredentialsChanged               AuditAction = "channel.credentials_changed"
+	AuditChannelDkimKeyCreated                   AuditAction = "channel.dkim_key_created"
+	AuditChannelDkimKeyDeleted                   AuditAction = "channel.dkim_key_deleted"
+	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
+	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
+	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
+	AuditContactDeleted                          AuditAction = "contact.deleted"
+	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationMerged                      AuditAction = "conversation.merged"
+	AuditConversationRestored                    AuditAction = "conversation.restored"
+	AuditConversationTrashed                     AuditAction = "conversation.trashed"
+	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
+	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditInboxCreated                            AuditAction = "inbox.created"
+	AuditInboxDeleted                            AuditAction = "inbox.deleted"
+	AuditInboxIdentitySecretRotated              AuditAction = "inbox.identity_secret_rotated"
+	AuditInboxPurposeChanged                     AuditAction = "inbox.purpose_changed"
+	AuditInviteCreated                           AuditAction = "invite.created"
+	AuditInviteDeclined                          AuditAction = "invite.declined"
+	AuditInviteDeleted                           AuditAction = "invite.deleted"
+	AuditIssueIntegrationConnected               AuditAction = "issue_integration.connected"
+	AuditIssueIntegrationDisconnected            AuditAction = "issue_integration.disconnected"
+	AuditIssueIntegrationSecretRotated           AuditAction = "issue_integration.secret_rotated"
+	AuditIssueIntegrationUpdated                 AuditAction = "issue_integration.updated"
+	AuditListConsentExported                     AuditAction = "list.consent_exported"
+	AuditMailboxDelegateGranted                  AuditAction = "mailbox.delegate_granted"
+	AuditMailboxDelegateRevoked                  AuditAction = "mailbox.delegate_revoked"
+	AuditMailboxDeletedOnLeave                   AuditAction = "mailbox.deleted_on_leave"
+	AuditMailboxHandedOver                       AuditAction = "mailbox.handed_over"
+	AuditMailboxOrphaned                         AuditAction = "mailbox.orphaned"
+	AuditMemberAddressAdded                      AuditAction = "member_address.added"
+	AuditMemberAddressRemoved                    AuditAction = "member_address.removed"
+	AuditMemberAddressVerified                   AuditAction = "member_address.verified"
+	AuditMemberInboxAccessGranted                AuditAction = "member.inbox_access_granted"
+	AuditMemberInboxAccessRevoked                AuditAction = "member.inbox_access_revoked"
+	AuditMemberJoined                            AuditAction = "member.joined"
+	AuditMemberRemoved                           AuditAction = "member.removed"
+	AuditMemberRoleChanged                       AuditAction = "member.role_changed"
+	AuditMemberSlackLinked                       AuditAction = "member.slack_linked"
+	AuditMemberSlackUnlinked                     AuditAction = "member.slack_unlinked"
+	AuditMessageRedacted                         AuditAction = "message.redacted"
+	AuditOAuthGrantCreated                       AuditAction = "oauth_grant.created"
+	AuditOAuthGrantRevoked                       AuditAction = "oauth_grant.revoked"
+	AuditSsoDomainAdded                          AuditAction = "sso_domain.added"
+	AuditSsoDomainDeleted                        AuditAction = "sso_domain.deleted"
+	AuditSsoDomainJoinChanged                    AuditAction = "sso_domain.join_changed"
+	AuditSsoDomainLapsed                         AuditAction = "sso_domain.lapsed"
+	AuditSsoDomainVerified                       AuditAction = "sso_domain.verified"
+	AuditSsoProviderCreated                      AuditAction = "sso.provider_created"
+	AuditSsoProviderDeleted                      AuditAction = "sso.provider_deleted"
+	AuditSsoProviderUpdated                      AuditAction = "sso.provider_updated"
+	AuditSsoSettingsChanged                      AuditAction = "sso.settings_changed"
+	AuditSsoSignInRefused                        AuditAction = "sso.sign_in_refused"
+	AuditSsoSignedIn                             AuditAction = "sso.signed_in"
+	AuditTeamCreated                             AuditAction = "team.created"
+	AuditTeamDeleted                             AuditAction = "team.deleted"
+	AuditTeamInboxAccessGranted                  AuditAction = "team.inbox_access_granted"
+	AuditTeamInboxAccessRevoked                  AuditAction = "team.inbox_access_revoked"
+	AuditTeamMemberAdded                         AuditAction = "team.member_added"
+	AuditTeamMemberRemoved                       AuditAction = "team.member_removed"
+	AuditTrashEmptied                            AuditAction = "trash.emptied"
+	AuditWebhookCreated                          AuditAction = "webhook.created"
+	AuditWebhookDeleted                          AuditAction = "webhook.deleted"
+	AuditWebhookSecretRotated                    AuditAction = "webhook.secret_rotated"
+	AuditWebhookUpdated                          AuditAction = "webhook.updated"
+	AuditWorkspaceBotsMaySendChanged             AuditAction = "workspace.bots_may_send_changed"
+	AuditWorkspaceBroadcastApprovalRequested     AuditAction = "workspace.broadcast_approval_requested"
+	AuditWorkspaceBroadcastLimitChanged          AuditAction = "workspace.broadcast_limit_changed"
+	AuditWorkspaceBroadcastsApproved             AuditAction = "workspace.broadcasts_approved"
+	AuditWorkspaceBroadcastsByKeysChanged        AuditAction = "workspace.broadcasts_by_keys_changed"
+	AuditWorkspaceBroadcastsDenied               AuditAction = "workspace.broadcasts_denied"
+	AuditWorkspaceBroadcastsSignoffPolicyChanged AuditAction = "workspace.broadcasts_signoff_policy_changed"
+	AuditWorkspaceBroadcastsSuspended            AuditAction = "workspace.broadcasts_suspended"
+	AuditWorkspaceFocusChanged                   AuditAction = "workspace.focus_changed"
+	AuditWorkspaceJoinRoleChanged                AuditAction = "workspace.join_role_changed"
+	AuditWorkspaceRenamed                        AuditAction = "workspace.renamed"
+	AuditWorkspaceRetentionChanged               AuditAction = "workspace.retention_changed"
+	AuditWorkspaceSlackConnected                 AuditAction = "workspace.slack_connected"
+	AuditWorkspaceSlackDisconnected              AuditAction = "workspace.slack_disconnected"
 )
 
 // Valid indicates whether the value is a known member of the AuditAction enum.
@@ -1302,6 +1307,14 @@ func (e AuditAction) Valid() bool {
 	case AuditAutomationRuleUpdated:
 		return true
 	case AuditBroadcastScheduled:
+		return true
+	case AuditBroadcastSignoffApproved:
+		return true
+	case AuditBroadcastSignoffChangesRequested:
+		return true
+	case AuditBroadcastSignoffRequested:
+		return true
+	case AuditBroadcastSignoffWithdrawn:
 		return true
 	case AuditChannelAddressLost:
 		return true
@@ -1452,6 +1465,8 @@ func (e AuditAction) Valid() bool {
 	case AuditWorkspaceBroadcastsByKeysChanged:
 		return true
 	case AuditWorkspaceBroadcastsDenied:
+		return true
+	case AuditWorkspaceBroadcastsSignoffPolicyChanged:
 		return true
 	case AuditWorkspaceBroadcastsSuspended:
 		return true
@@ -2187,6 +2202,7 @@ const (
 	BroadcastReviewKeySenderIdentity   BroadcastReviewKey = "sender_identity"
 	BroadcastReviewKeySenderReady      BroadcastReviewKey = "sender_ready"
 	BroadcastReviewKeySesTenant        BroadcastReviewKey = "ses_tenant"
+	BroadcastReviewKeySignoff          BroadcastReviewKey = "signoff"
 	BroadcastReviewKeySubject          BroadcastReviewKey = "subject"
 	BroadcastReviewKeyTestSent         BroadcastReviewKey = "test_sent"
 	BroadcastReviewKeyTranslations     BroadcastReviewKey = "translations"
@@ -2230,6 +2246,8 @@ func (e BroadcastReviewKey) Valid() bool {
 		return true
 	case BroadcastReviewKeySesTenant:
 		return true
+	case BroadcastReviewKeySignoff:
+		return true
 	case BroadcastReviewKeySubject:
 		return true
 	case BroadcastReviewKeyTestSent:
@@ -2258,6 +2276,90 @@ func (e BroadcastReviewStatus) Valid() bool {
 	case ReviewOk:
 		return true
 	case ReviewWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffDecision.
+const (
+	SignoffApprove        BroadcastSignoffDecision = "approve"
+	SignoffRequestChanges BroadcastSignoffDecision = "request_changes"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffDecision enum.
+func (e BroadcastSignoffDecision) Valid() bool {
+	switch e {
+	case SignoffApprove:
+		return true
+	case SignoffRequestChanges:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffField.
+const (
+	BroadcastSignoffFieldAudience      BroadcastSignoffField = "audience"
+	BroadcastSignoffFieldChannel       BroadcastSignoffField = "channel"
+	BroadcastSignoffFieldClickTracking BroadcastSignoffField = "click_tracking"
+	BroadcastSignoffFieldDesign        BroadcastSignoffField = "design"
+	BroadcastSignoffFieldPace          BroadcastSignoffField = "pace"
+	BroadcastSignoffFieldPreheader     BroadcastSignoffField = "preheader"
+	BroadcastSignoffFieldSendAt        BroadcastSignoffField = "send_at"
+	BroadcastSignoffFieldSendWindow    BroadcastSignoffField = "send_window"
+	BroadcastSignoffFieldSubject       BroadcastSignoffField = "subject"
+	BroadcastSignoffFieldTranslations  BroadcastSignoffField = "translations"
+	BroadcastSignoffFieldUtm           BroadcastSignoffField = "utm"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffField enum.
+func (e BroadcastSignoffField) Valid() bool {
+	switch e {
+	case BroadcastSignoffFieldAudience:
+		return true
+	case BroadcastSignoffFieldChannel:
+		return true
+	case BroadcastSignoffFieldClickTracking:
+		return true
+	case BroadcastSignoffFieldDesign:
+		return true
+	case BroadcastSignoffFieldPace:
+		return true
+	case BroadcastSignoffFieldPreheader:
+		return true
+	case BroadcastSignoffFieldSendAt:
+		return true
+	case BroadcastSignoffFieldSendWindow:
+		return true
+	case BroadcastSignoffFieldSubject:
+		return true
+	case BroadcastSignoffFieldTranslations:
+		return true
+	case BroadcastSignoffFieldUtm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffState.
+const (
+	SignoffStateChangesRequested BroadcastSignoffState = "changes_requested"
+	SignoffStateNone             BroadcastSignoffState = "none"
+	SignoffStateRequested        BroadcastSignoffState = "requested"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffState enum.
+func (e BroadcastSignoffState) Valid() bool {
+	switch e {
+	case SignoffStateChangesRequested:
+		return true
+	case SignoffStateNone:
+		return true
+	case SignoffStateRequested:
 		return true
 	default:
 		return false
@@ -4215,6 +4317,8 @@ func (e EventType) Valid() bool {
 const (
 	FeedAssignedToMe               FeedEvent = "assigned_to_me"
 	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
+	FeedBroadcastApproved          FeedEvent = "broadcast_approved"
+	FeedBroadcastChangesRequested  FeedEvent = "broadcast_changes_requested"
 	FeedDiscussionPost             FeedEvent = "discussion_post"
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
@@ -4229,6 +4333,10 @@ func (e FeedEvent) Valid() bool {
 	case FeedAssignedToMe:
 		return true
 	case FeedBroadcastApprovalRequested:
+		return true
+	case FeedBroadcastApproved:
+		return true
+	case FeedBroadcastChangesRequested:
 		return true
 	case FeedDiscussionPost:
 		return true
@@ -8747,6 +8855,24 @@ func (e GetAnalyticsRetentionParamsGrain) Valid() bool {
 	}
 }
 
+// Defines values for ListBroadcastsParamsSignoff.
+const (
+	ListBroadcastsParamsSignoffChangesRequested ListBroadcastsParamsSignoff = "changes_requested"
+	ListBroadcastsParamsSignoffRequested        ListBroadcastsParamsSignoff = "requested"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastsParamsSignoff enum.
+func (e ListBroadcastsParamsSignoff) Valid() bool {
+	switch e {
+	case ListBroadcastsParamsSignoffChangesRequested:
+		return true
+	case ListBroadcastsParamsSignoffRequested:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListChangelogEntriesParamsState.
 const (
 	ListChangelogEntriesParamsStateChanged   ListChangelogEntriesParamsState = "changed"
@@ -11317,6 +11443,10 @@ type Attributes map[string]interface{}
 //   - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 //     `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 //     by the actor). One-off broadcasts are not recorded.
+//   - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+//     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+//     `reviewer_id` when one was named, `recipients` when approved.
+//   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -11469,6 +11599,10 @@ type AuditEntry struct {
 	// - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 	//   `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 	//   by the actor). One-off broadcasts are not recorded.
+	// - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+	//   `reviewer_id` when one was named, `recipients` when approved.
+	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -11994,7 +12128,10 @@ type Broadcast struct {
 
 	// ServiceConfirmed Who confirmed, when it was started, that a `service` triggered e-mail is about using the product.
 	ServiceConfirmed *BroadcastServiceConfirmed `json:"service_confirmed,omitempty"`
-	StartedAt        *time.Time                 `json:"started_at,omitempty"`
+
+	// Signoff An open sign-off of a draft; absent without one.
+	Signoff   *BroadcastSignoffSummary `json:"signoff,omitempty"`
+	StartedAt *time.Time               `json:"started_at,omitempty"`
 
 	// State `draft` → `scheduled` (until `scheduled_at`) → `preparing` (taking the audience) →
 	// `sending` → `sent`. `paused` stops sending until resumed; `cancelled` ends it for good;
@@ -12049,13 +12186,15 @@ type Broadcast struct {
 type BroadcastActivity struct {
 	Actor BroadcastActivityActor `json:"actor"`
 
-	// Body A comment's text, plain.
+	// Body A comment's text, the author's note to a sign-off request or the reviewer's comment on the answer, plain.
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
 	// Detail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
 	// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-	// pause, `detail`.
+	// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+	// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+	// `recipients`.
 	Detail *BroadcastActivityDetail `json:"detail,omitempty"`
 
 	// Id For `created`, the broadcast's id.
@@ -12092,7 +12231,9 @@ type BroadcastActivityActorKind string
 
 // BroadcastActivityDetail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
 // audience counted when it was scheduled); `paused` has `reason` and, for an automatic
-// pause, `detail`.
+// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+// `recipients`.
 type BroadcastActivityDetail struct {
 	Detail    *string      `json:"detail,omitempty"`
 	MemberIds *[]uuid.UUID `json:"member_ids,omitempty"`
@@ -12489,6 +12630,9 @@ type BroadcastPace struct {
 type BroadcastPage struct {
 	Items      []Broadcast `json:"items"`
 	NextCursor *string     `json:"next_cursor,omitempty"`
+
+	// SignoffRequested Drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
+	SignoffRequested int64 `json:"signoff_requested"`
 }
 
 // BroadcastPauseReason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
@@ -12540,6 +12684,9 @@ type BroadcastProblem struct {
 
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
+
+	// Revision `changed_since_review` only: the draft's revision now.
+	Revision *string `json:"revision,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -12715,7 +12862,9 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 	// `warning` naming what service mail may be about, never advertising), and
 	// `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12731,7 +12880,9 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 // `warning` naming what service mail may be about, never advertising), and
 // `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12790,6 +12941,116 @@ type BroadcastServiceConfirmed struct {
 	// By The member; absent when an API key confirmed or the member left.
 	By       *uuid.UUID `json:"by,omitempty"`
 	ByApiKey *uuid.UUID `json:"by_api_key,omitempty"`
+}
+
+// BroadcastSignoff defines model for BroadcastSignoff.
+type BroadcastSignoff struct {
+	// CanAnswer The caller may answer now (a member session of an eligible owner or admin, with a request waiting).
+	CanAnswer    bool                     `json:"can_answer"`
+	ChangesSince *BroadcastSignoffChanges `json:"changes_since,omitempty"`
+
+	// Comment `changes_requested`: what the reviewer asked to change.
+	Comment *string `json:"comment,omitempty"`
+
+	// Eligible The owners and admins who may answer, without the requester (for a request made through an API key, the member who created the key).
+	Eligible []BroadcastSignoffMember `json:"eligible"`
+
+	// Note The author's note to the reviewer.
+	Note        *string                 `json:"note,omitempty"`
+	RequestedAt *time.Time              `json:"requested_at,omitempty"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// Required The workspace's `broadcasts.require_signoff` applies to this broadcast.
+	Required bool                    `json:"required"`
+	Reviewer *BroadcastSignoffMember `json:"reviewer,omitempty"`
+
+	// Revision The draft's current revision: a hash of the subject, preheader, translations, channel,
+	// design and its version, audience, pace, time zone, send window, click tracking, UTM
+	// settings and the time asked for. Not the name.
+	Revision string `json:"revision"`
+
+	// SendAt The time the author wants it to go out; absent for when it is approved.
+	SendAt *time.Time `json:"send_at,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for; `false` for `none`.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
+}
+
+// BroadcastSignoffAnswer At most one of `send_at` and `send_at_local`, for `approve` only.
+type BroadcastSignoffAnswer struct {
+	// Comment Required for `request_changes`; with `approve`, an optional word to the author.
+	Comment *string `json:"comment,omitempty"`
+
+	// ConfirmRecipients Required for `approve`; the audience count the reviewer saw.
+	ConfirmRecipients *int64                   `json:"confirm_recipients,omitempty"`
+	Decision          BroadcastSignoffDecision `json:"decision"`
+
+	// Revision The `revision` the reviewer saw.
+	Revision    string     `json:"revision"`
+	SendAt      *time.Time `json:"send_at,omitempty"`
+	SendAtLocal *string    `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffChange defines model for BroadcastSignoffChange.
+type BroadcastSignoffChange struct {
+	After string `json:"after"`
+
+	// Before Shown in words, such as the design as `News · version 4` and the audience as list names; empty for none.
+	Before string `json:"before"`
+
+	// Field What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+	Field BroadcastSignoffField `json:"field"`
+}
+
+// BroadcastSignoffChanges defines model for BroadcastSignoffChanges.
+type BroadcastSignoffChanges struct {
+	// At When the draft was as `before` shows: the last change request, else the request.
+	At    time.Time                `json:"at"`
+	By    BroadcastActivityActor   `json:"by"`
+	Items []BroadcastSignoffChange `json:"items"`
+}
+
+// BroadcastSignoffDecision defines model for BroadcastSignoffDecision.
+type BroadcastSignoffDecision string
+
+// BroadcastSignoffField What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+type BroadcastSignoffField string
+
+// BroadcastSignoffMember defines model for BroadcastSignoffMember.
+type BroadcastSignoffMember struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+// BroadcastSignoffRequest At most one of `send_at` and `send_at_local`.
+type BroadcastSignoffRequest struct {
+	Note       *string    `json:"note,omitempty"`
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+	SendAt     *time.Time `json:"send_at,omitempty"`
+
+	// SendAtLocal A wall-clock time in the broadcast's `timezone`.
+	SendAtLocal *string `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffState `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+type BroadcastSignoffState string
+
+// BroadcastSignoffSummary An open sign-off of a draft; absent without one.
+type BroadcastSignoffSummary struct {
+	RequestedAt time.Time               `json:"requested_at"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// ReviewerId The reviewer the author named; absent when every owner and admin was asked.
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
 }
 
 // BroadcastSkipReason `stopped`: a `service` triggered e-mail's recipient stopped the inbox's mail like this before it went out.
@@ -18807,11 +19068,16 @@ type FeedDoneRequest struct {
 	Ids  *[]uuid.UUID `json:"ids,omitempty"`
 }
 
-// FeedEvent defines model for FeedEvent.
+// FeedEvent `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+// request. The three carry `broadcast`.
 type FeedEvent string
 
 // FeedEventCount defines model for FeedEventCount.
 type FeedEventCount struct {
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
 	Event  FeedEvent `json:"event"`
 	Unread int64     `json:"unread"`
 }
@@ -18824,7 +19090,9 @@ type FeedInboxCount struct {
 
 // FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
-	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
+	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+	// contact, for `broadcast_approval_requested` the member or API key that asked, for
+	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
 	Actor     *string        `json:"actor,omitempty"`
 	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
 
@@ -18832,8 +19100,12 @@ type FeedItem struct {
 	Conversation *ConversationSummary `json:"conversation,omitempty"`
 	CreatedAt    time.Time            `json:"created_at"`
 	Discussion   *FeedDiscussion      `json:"discussion,omitempty"`
-	Event        FeedEvent            `json:"event"`
-	Id           uuid.UUID            `json:"id"`
+
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
+	Event FeedEvent `json:"event"`
+	Id    uuid.UUID `json:"id"`
 
 	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
@@ -18856,7 +19128,9 @@ type FeedItem struct {
 	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
 	State FeedState `json:"state"`
 
-	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+	// Text For `mentioned` and `forward_answer`, the message's plain text on one line; for
+	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
+	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
 }
 
@@ -28369,8 +28643,13 @@ type WorkspaceBroadcasts struct {
 	Mode BroadcastsMode `json:"mode"`
 
 	// Reason The operator's or the server's reason for the status.
-	Reason    *string `json:"reason,omitempty"`
-	SentToday int64   `json:"sent_today"`
+	Reason *string `json:"reason,omitempty"`
+
+	// RequireSignoff One-off broadcasts go out only after a sign-off: an owner or admin who did not ask
+	// approves, which schedules them; nobody, member or key, schedules one directly. Off by
+	// default.
+	RequireSignoff bool  `json:"require_signoff"`
+	SentToday      int64 `json:"sent_today"`
 
 	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
 	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
@@ -28403,6 +28682,11 @@ type WorkspaceUpdate struct {
 
 	// BroadcastsByKeys Whether API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Owners and admins, with a member session.
 	BroadcastsByKeys *bool `json:"broadcasts_by_keys,omitempty"`
+
+	// BroadcastsRequireSignoff Whether one-off broadcasts need a sign-off, with a member session. Owners and admins turn it
+	// on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); only an
+	// owner turns it off (`403 forbidden` for an admin). Every change is in the audit log.
+	BroadcastsRequireSignoff *bool `json:"broadcasts_require_signoff,omitempty"`
 
 	// Focus Owners and admins, with a member session. It cannot be cleared once set.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
@@ -29440,9 +29724,10 @@ type ListAutomationRunsParams struct {
 
 // ListBroadcastsParams defines parameters for ListBroadcasts.
 type ListBroadcastsParams struct {
-	InboxId *uuid.UUID        `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
-	Kind    *BroadcastKind    `form:"kind,omitempty" json:"kind,omitempty"`
-	State   *[]BroadcastState `form:"state,omitempty" json:"state,omitempty"`
+	InboxId *uuid.UUID                   `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+	Kind    *BroadcastKind               `form:"kind,omitempty" json:"kind,omitempty"`
+	State   *[]BroadcastState            `form:"state,omitempty" json:"state,omitempty"`
+	Signoff *ListBroadcastsParamsSignoff `form:"signoff,omitempty" json:"signoff,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -29453,6 +29738,9 @@ type ListBroadcastsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// ListBroadcastsParamsSignoff defines parameters for ListBroadcasts.
+type ListBroadcastsParamsSignoff string
 
 // CreateBroadcastParams defines parameters for CreateBroadcast.
 type CreateBroadcastParams struct {
@@ -29603,6 +29891,36 @@ type ReviewBroadcastParams struct {
 
 // ScheduleBroadcastParams defines parameters for ScheduleBroadcast.
 type ScheduleBroadcastParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// WithdrawBroadcastSignoffParams defines parameters for WithdrawBroadcastSignoff.
+type WithdrawBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastSignoffParams defines parameters for GetBroadcastSignoff.
+type GetBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RequestBroadcastSignoffParams defines parameters for RequestBroadcastSignoff.
+type RequestBroadcastSignoffParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// AnswerBroadcastSignoffParams defines parameters for AnswerBroadcastSignoff.
+type AnswerBroadcastSignoffParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -34101,6 +34419,12 @@ type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
+
+// RequestBroadcastSignoffJSONRequestBody defines body for RequestBroadcastSignoff for application/json ContentType.
+type RequestBroadcastSignoffJSONRequestBody = BroadcastSignoffRequest
+
+// AnswerBroadcastSignoffJSONRequestBody defines body for AnswerBroadcastSignoff for application/json ContentType.
+type AnswerBroadcastSignoffJSONRequestBody = BroadcastSignoffAnswer
 
 // SendBroadcastTestJSONRequestBody defines body for SendBroadcastTest for application/json ContentType.
 type SendBroadcastTestJSONRequestBody = BroadcastTest
@@ -39401,6 +39725,18 @@ type ServerInterface interface {
 	// ScheduleBroadcast Schedule or send now
 	// (POST /v1/broadcasts/{broadcastId}/schedule)
 	ScheduleBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ScheduleBroadcastParams)
+	// WithdrawBroadcastSignoff Withdraw a sign-off request
+	// (DELETE /v1/broadcasts/{broadcastId}/signoff)
+	WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params WithdrawBroadcastSignoffParams)
+	// GetBroadcastSignoff A draft's sign-off
+	// (GET /v1/broadcasts/{broadcastId}/signoff)
+	GetBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params GetBroadcastSignoffParams)
+	// RequestBroadcastSignoff Ask for a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff)
+	RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params RequestBroadcastSignoffParams)
+	// AnswerBroadcastSignoff Answer a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff/answer)
+	AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params AnswerBroadcastSignoffParams)
 	// SendBroadcastTest Send a test
 	// (POST /v1/broadcasts/{broadcastId}/test)
 	SendBroadcastTest(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params SendBroadcastTestParams)
@@ -46632,6 +46968,19 @@ func (siw *ServerInterfaceWrapper) ListBroadcasts(w http.ResponseWriter, r *http
 		return
 	}
 
+	// ------------- Optional query parameter "signoff" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "signoff", r.URL.Query(), &params.Signoff, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "signoff"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "signoff", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "cursor" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -47870,6 +48219,244 @@ func (siw *ServerInterfaceWrapper) ScheduleBroadcast(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ScheduleBroadcast(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// WithdrawBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params WithdrawBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.WithdrawBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) GetBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RequestBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RequestBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RequestBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnswerBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AnswerBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnswerBroadcastSignoff(w, r, broadcastId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -75243,6 +75830,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/comments/{activityId}", wrapper.DeleteBroadcastComment)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/test", wrapper.SendBroadcastTest)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/schedule", wrapper.ScheduleBroadcast)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.WithdrawBroadcastSignoff)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.GetBroadcastSignoff)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.RequestBroadcastSignoff)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff/answer", wrapper.AnswerBroadcastSignoff)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/unschedule", wrapper.UnscheduleBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/pause", wrapper.PauseBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/resume", wrapper.ResumeBroadcast)
@@ -90858,6 +91449,358 @@ type ScheduleBroadcast409ApplicationProblemPlusJSONResponse struct {
 }
 
 func (response ScheduleBroadcast409ApplicationProblemPlusJSONResponse) VisitScheduleBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      WithdrawBroadcastSignoffParams
+}
+
+type WithdrawBroadcastSignoffResponseObject interface {
+	VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type WithdrawBroadcastSignoff204Response struct {
+}
+
+func (response WithdrawBroadcastSignoff204Response) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type WithdrawBroadcastSignoff401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response WithdrawBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff409ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      GetBroadcastSignoffParams
+}
+
+type GetBroadcastSignoffResponseObject interface {
+	VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type GetBroadcastSignoff200JSONResponse BroadcastSignoff
+
+func (response GetBroadcastSignoff200JSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      RequestBroadcastSignoffParams
+	Body        *RequestBroadcastSignoffJSONRequestBody
+}
+
+type RequestBroadcastSignoffResponseObject interface {
+	VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type RequestBroadcastSignoff200JSONResponse BroadcastSignoff
+
+func (response RequestBroadcastSignoff200JSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RequestBroadcastSignoff400ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff401ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff409ApplicationProblemPlusJSONResponse struct {
+	BroadcastProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RequestBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff429ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff429ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      AnswerBroadcastSignoffParams
+	Body        *AnswerBroadcastSignoffJSONRequestBody
+}
+
+type AnswerBroadcastSignoffResponseObject interface {
+	VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type AnswerBroadcastSignoff200JSONResponse Broadcast
+
+func (response AnswerBroadcastSignoff200JSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AnswerBroadcastSignoff400ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff401ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff409ApplicationProblemPlusJSONResponse struct {
+	BroadcastProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AnswerBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -126922,6 +127865,18 @@ type StrictServerInterface interface {
 	// ScheduleBroadcast Schedule or send now
 	// (POST /v1/broadcasts/{broadcastId}/schedule)
 	ScheduleBroadcast(ctx context.Context, request ScheduleBroadcastRequestObject) (ScheduleBroadcastResponseObject, error)
+	// WithdrawBroadcastSignoff Withdraw a sign-off request
+	// (DELETE /v1/broadcasts/{broadcastId}/signoff)
+	WithdrawBroadcastSignoff(ctx context.Context, request WithdrawBroadcastSignoffRequestObject) (WithdrawBroadcastSignoffResponseObject, error)
+	// GetBroadcastSignoff A draft's sign-off
+	// (GET /v1/broadcasts/{broadcastId}/signoff)
+	GetBroadcastSignoff(ctx context.Context, request GetBroadcastSignoffRequestObject) (GetBroadcastSignoffResponseObject, error)
+	// RequestBroadcastSignoff Ask for a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff)
+	RequestBroadcastSignoff(ctx context.Context, request RequestBroadcastSignoffRequestObject) (RequestBroadcastSignoffResponseObject, error)
+	// AnswerBroadcastSignoff Answer a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff/answer)
+	AnswerBroadcastSignoff(ctx context.Context, request AnswerBroadcastSignoffRequestObject) (AnswerBroadcastSignoffResponseObject, error)
 	// SendBroadcastTest Send a test
 	// (POST /v1/broadcasts/{broadcastId}/test)
 	SendBroadcastTest(ctx context.Context, request SendBroadcastTestRequestObject) (SendBroadcastTestResponseObject, error)
@@ -132601,6 +133556,131 @@ func (sh *strictHandler) ScheduleBroadcast(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ScheduleBroadcastResponseObject); ok {
 		if err := validResponse.VisitScheduleBroadcastResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// WithdrawBroadcastSignoff operation middleware
+func (sh *strictHandler) WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params WithdrawBroadcastSignoffParams) {
+	var request WithdrawBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.WithdrawBroadcastSignoff(ctx, request.(WithdrawBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "WithdrawBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(WithdrawBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitWithdrawBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBroadcastSignoff operation middleware
+func (sh *strictHandler) GetBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params GetBroadcastSignoffParams) {
+	var request GetBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBroadcastSignoff(ctx, request.(GetBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitGetBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RequestBroadcastSignoff operation middleware
+func (sh *strictHandler) RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params RequestBroadcastSignoffParams) {
+	var request RequestBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body RequestBroadcastSignoffJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RequestBroadcastSignoff(ctx, request.(RequestBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RequestBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RequestBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitRequestBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AnswerBroadcastSignoff operation middleware
+func (sh *strictHandler) AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params AnswerBroadcastSignoffParams) {
+	var request AnswerBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body AnswerBroadcastSignoffJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AnswerBroadcastSignoff(ctx, request.(AnswerBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AnswerBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AnswerBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitAnswerBroadcastSignoffResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

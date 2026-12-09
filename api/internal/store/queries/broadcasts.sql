@@ -65,6 +65,8 @@ WHERE b.workspace_id = @workspace_id
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR b.inbox_id = sqlc.narg(inbox_id)::uuid)
   AND (sqlc.narg(states)::text[] IS NULL OR b.state = ANY(sqlc.narg(states)::text[]))
   AND (sqlc.narg(kind)::text IS NULL OR b.kind = sqlc.narg(kind)::text)
+  AND (sqlc.narg(signoff)::text IS NULL OR EXISTS (
+      SELECT 1 FROM broadcast_signoffs so WHERE so.workspace_id = b.workspace_id AND so.broadcast_id = b.id AND so.state = sqlc.narg(signoff)::text))
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = @viewer_id))

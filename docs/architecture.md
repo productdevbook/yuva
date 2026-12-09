@@ -2384,7 +2384,9 @@ message wakes the items snoozed until a reply, a note does not. An item's subjec
 conversation, a broadcast (`broadcast_approval_requested` and the sign-off outcomes, written by the
 broadcast sign-off) or a discussion (`discussion_post`, for its assignee); a broadcast item needs member
 access to its inbox. All of it needs a member session; the feed holds ids and event kinds, never message
-text beyond what an item showed before.
+text beyond what an item showed before. The one exception is a broadcast sign-off item, which keeps the
+team's own words it shows (the author's note or the reviewer's comment, at most 300 characters,
+`member_feed.body`), never customer text.
 
 Web Push follows RFC 8030, 8291 and 8292 through `webpush-go`, with the server's VAPID keys
 (`YUVA_VAPID_PUBLIC_KEY`, `YUVA_VAPID_PRIVATE_KEY`, `YUVA_VAPID_SUBJECT`; `yuva vapid-keys` makes
@@ -3082,7 +3084,9 @@ Decisions:
   since the revision the reviewer saw. Keys, OAuth tokens and MCP request, comment and read, never answer.
   `workspaces.broadcasts_require_signoff` (owners and admins; needs two of them) makes it mandatory for
   one-off broadcasts: `scheduleBroadcast` answers `409 signoff_required` to members and also to keys, so a
-  key is no way round it, and the review lists `signoff`. Triggered e-mails keep `confirm_service`. The API
+  key is no way round it, and the review lists `signoff`. Only an owner can switch the policy off, and every
+  change is audited. A request made through a key counts as asked by the member who created the key, who
+  cannot answer it. Triggered e-mails keep `confirm_service`. The API
   says "sign-off" because "approval" is the operator's gate (`YUVA_BROADCASTS=approval`). Requests and
   outcomes reach members as feed items (`broadcast_approval_requested`, `broadcast_changes_requested`,
   `broadcast_approved`; `member_feed.broadcast_id`); there is no push or e-mail for them yet. A change

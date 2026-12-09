@@ -41,6 +41,18 @@ func recordDiscussionFeed(ctx context.Context, q *store.Queries, ws, member, dis
 	})
 }
 
+const maxFeedText = 300
+
+// recordBroadcastFeed keeps a notification about a broadcast for each member; one stays while it is unread.
+func recordBroadcastFeed(ctx context.Context, q *store.Queries, ws uuid.UUID, ev oas.FeedEvent, members []uuid.UUID, broadcast uuid.UUID, actor, text string, at time.Time) error {
+	if r := []rune(text); len(r) > maxFeedText {
+		text = string(r[:maxFeedText])
+	}
+	return insertFeed(ctx, q, store.InsertFeedItemsParams{
+		WorkspaceID: ws, Event: string(ev), BroadcastID: &broadcast, Actor: actor, Body: text, Now: at, MemberIds: members,
+	})
+}
+
 func insertFeed(ctx context.Context, q *store.Queries, arg store.InsertFeedItemsParams) error {
 	if len(arg.MemberIds) == 0 {
 		return nil
@@ -203,6 +215,10 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 		}
 		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer) && r.Body != "" {
 			t := previewText(r.Body)
+			it.Text = &t
+		}
+		if (ev == oas.FeedBroadcastApprovalRequested || ev == oas.FeedBroadcastChangesRequested || ev == oas.FeedBroadcastApproved) && r.FeedText != "" {
+			t := previewText(r.FeedText)
 			it.Text = &t
 		}
 		items[i] = it

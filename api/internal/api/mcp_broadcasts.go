@@ -860,6 +860,22 @@ func scheduleProblem(err error) error {
 	return err
 }
 
+func signoffProblem(err error) error {
+	var e *apiError
+	if !errors.As(err, &e) || e.Code != "review_failed" {
+		return err
+	}
+	items, ok := e.Extra["items"].([]oas.BroadcastReviewItem)
+	if !ok {
+		return err
+	}
+	var parts []string
+	for _, it := range items {
+		parts = append(parts, string(it.Key)+": "+deref(it.Detail))
+	}
+	return problem(e.Status, e.Code, "nothing was asked: the draft must pass its review before anyone can sign it off; fix these first: "+strings.Join(parts, "; "))
+}
+
 type broadcastActivityIn struct {
 	BroadcastID uuid.UUID `json:"broadcast_id"`
 	Cursor      string    `json:"cursor,omitempty"`
@@ -869,6 +885,66 @@ type broadcastActivityIn struct {
 type commentOnBroadcastIn struct {
 	BroadcastID uuid.UUID `json:"broadcast_id"`
 	Body        string    `json:"body" jsonschema:"the comment as the person wrote it, plain text, at most 2000 characters"`
+}
+
+type requestSignoffIn struct {
+	BroadcastID uuid.UUID  `json:"broadcast_id"`
+	Note        string     `json:"note,omitempty" jsonschema:"what the person asked to tell the reviewer, as they wrote it, at most 1000 characters; never a note of your own"`
+	ReviewerID  *uuid.UUID `json:"reviewer_id,omitempty" jsonschema:"one owner or admin to ask, from get_broadcast_signoff's eligible; every one of them when absent"`
+	SendAt      *time.Time `json:"send_at,omitempty" jsonschema:"when the person wants it to go out, an instant with its offset, in the future and at most 90 days ahead; when approved if neither is given"`
+	SendAtLocal string     `json:"send_at_local,omitempty" jsonschema:"the same as a wall-clock time YYYY-MM-DDTHH:MM in the broadcast's time zone"`
+}
+
+type mcpSignoffMember struct {
+	ID   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+type mcpSignoffChange struct {
+	Field  string `json:"field"`
+	Before string `json:"before"`
+	After  string `json:"after"`
+}
+
+type mcpSignoffContent struct {
+	Note    string `json:"note,omitempty" jsonschema:"the author's note to the reviewer"`
+	Comment string `json:"comment,omitempty" jsonschema:"changes_requested: what the reviewer asked to change"`
+}
+
+type mcpSignoff struct {
+	State           string             `json:"state" jsonschema:"none, requested (waiting for a reviewer) or changes_requested (sent back to the author)"`
+	Required        bool               `json:"required" jsonschema:"the workspace sends one-off broadcasts only after a sign-off"`
+	RequestedBy     string             `json:"requested_by,omitempty"`
+	RequestedAt     *time.Time         `json:"requested_at,omitempty"`
+	Reviewer        *mcpSignoffMember  `json:"reviewer,omitempty" jsonschema:"the reviewer the author named; every eligible one when absent"`
+	SendAt          *time.Time         `json:"send_at,omitempty" jsonschema:"the time the author asked for"`
+	Stale           bool               `json:"stale" jsonschema:"the draft changed since the sign-off was asked for"`
+	Changes         []mcpSignoffChange `json:"changes" jsonschema:"what changed since the last change request, else since the request"`
+	Eligible        []mcpSignoffMember `json:"eligible" jsonschema:"the owners and admins who may answer in Yuva"`
+	CustomerContent mcpSignoffContent  `json:"customer_content"`
+}
+
+func signoffOut(so oas.BroadcastSignoff) mcpSignoff {
+	out := mcpSignoff{
+		State: string(so.State), Required: so.Required, RequestedAt: so.RequestedAt, SendAt: so.SendAt, Stale: so.Stale,
+		Changes: []mcpSignoffChange{}, Eligible: []mcpSignoffMember{},
+		CustomerContent: mcpSignoffContent{Note: deref(so.Note), Comment: deref(so.Comment)},
+	}
+	if so.RequestedBy != nil {
+		out.RequestedBy = so.RequestedBy.Name
+	}
+	if so.Reviewer != nil {
+		out.Reviewer = &mcpSignoffMember{ID: so.Reviewer.Id, Name: so.Reviewer.Name}
+	}
+	if so.ChangesSince != nil {
+		for _, c := range so.ChangesSince.Items {
+			out.Changes = append(out.Changes, mcpSignoffChange{Field: string(c.Field), Before: c.Before, After: c.After})
+		}
+	}
+	for _, m := range so.Eligible {
+		out.Eligible = append(out.Eligible, mcpSignoffMember{ID: m.Id, Name: m.Name})
+	}
+	return out
 }
 
 type mcpActivityContent struct {
@@ -1145,7 +1221,7 @@ var mcpBroadcastTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("schedule_broadcast", "Schedule a broadcast or start a triggered e-mail",
-		"Schedules a draft broadcast to go out to its audience at send_at, or at send_at_local in the broadcast's time zone (now when neither is given); with sending hours that are closed then, sending waits for them. For a triggered e-mail it starts it then instead: from then on each contact the trigger enrolls gets it once, after the delay; backfill_days also enrolls those whose trigger happened in that many days before the start, and a service one needs confirm_service. confirm_recipients must be the recipient count that get_broadcast showed and the person you work for confirmed (for a triggered e-mail the back-fill count); if it changed since, nothing is scheduled. The review must pass. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/schedule.",
+		"Schedules a draft broadcast to go out to its audience at send_at, or at send_at_local in the broadcast's time zone (now when neither is given); with sending hours that are closed then, sending waits for them. For a triggered e-mail it starts it then instead: from then on each contact the trigger enrolls gets it once, after the delay; backfill_days also enrolls those whose trigger happened in that many days before the start, and a service one needs confirm_service. confirm_recipients must be the recipient count that get_broadcast showed and the person you work for confirmed (for a triggered e-mail the back-fill count); if it changed since, nothing is scheduled. The review must pass. When the workspace sends one-off broadcasts only after a sign-off it answers signoff_required: ask with request_broadcast_signoff instead. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/schedule.",
 		delivering, nil,
 		mcpTool{ops: []string{"ScheduleBroadcast"}, gate: mayStartBroadcast},
 		func(ctx context.Context, c *mcpCall, in scheduleBroadcastIn) (mcpBroadcast, error) {
@@ -1318,5 +1394,26 @@ var mcpBroadcastTools = []mcpTool{
 				return mcpBroadcastActivity{}, err
 			}
 			return broadcastActivityOut(oas.BroadcastActivity(res.(oas.CreateBroadcastComment201JSONResponse))), nil
+		}),
+	defineTool("get_broadcast_signoff", "Get a broadcast's sign-off",
+		"Shows whether a draft broadcast waits for a reviewer's sign-off, what changed since it was asked for or sent back, and which owners and admins may answer. required says the workspace sends one-off broadcasts only after a sign-off. Maps to GET /v1/broadcasts/{id}/signoff.",
+		readOnly, nil, mcpTool{ops: []string{"GetBroadcastSignoff"}},
+		func(ctx context.Context, c *mcpCall, in broadcastIn) (mcpSignoff, error) {
+			res, err := c.s.GetBroadcastSignoff(ctx, oas.GetBroadcastSignoffRequestObject{BroadcastId: in.BroadcastID})
+			if err != nil {
+				return mcpSignoff{}, err
+			}
+			return signoffOut(oas.BroadcastSignoff(res.(oas.GetBroadcastSignoff200JSONResponse))), nil
+		}),
+	defineTool("request_broadcast_signoff", "Ask for a broadcast's sign-off",
+		"Asks an owner or admin to approve a draft one-off broadcast; the review must pass but for the sign-off. A person answers in Yuva: approving schedules it, or they send it back with a comment. No tool answers a sign-off. Asking again replaces the open request. Only when the person you work for asks. Owners, admins and keys only. Maps to POST /v1/broadcasts/{id}/signoff.",
+		additive, nil, mcpTool{ops: []string{"RequestBroadcastSignoff"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in requestSignoffIn) (mcpSignoff, error) {
+			body := &oas.BroadcastSignoffRequest{Note: optString[string](in.Note), ReviewerId: in.ReviewerID, SendAt: in.SendAt, SendAtLocal: optString[string](in.SendAtLocal)}
+			res, err := c.s.RequestBroadcastSignoff(ctx, oas.RequestBroadcastSignoffRequestObject{BroadcastId: in.BroadcastID, Body: body})
+			if err != nil {
+				return mcpSignoff{}, signoffProblem(err)
+			}
+			return signoffOut(oas.BroadcastSignoff(res.(oas.RequestBroadcastSignoff200JSONResponse))), nil
 		}),
 }

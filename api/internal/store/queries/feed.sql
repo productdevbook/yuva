@@ -1,14 +1,15 @@
 -- name: InsertFeedItems :exec
-INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
-                         actor, created_at, sort_at, read_at)
-SELECT u.id, @workspace_id, u.member_id, @event, sqlc.narg(conversation_id)::uuid, sqlc.narg(discussion_id)::uuid, sqlc.narg(message_id), sqlc.narg(sla_target),
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, broadcast_id, message_id, sla_target, sla_policy_id,
+                         sla_target_minutes, actor, body, created_at, sort_at, read_at)
+SELECT u.id, @workspace_id, u.member_id, @event, sqlc.narg(conversation_id)::uuid, sqlc.narg(discussion_id)::uuid, sqlc.narg(broadcast_id)::uuid,
+    sqlc.narg(message_id), sqlc.narg(sla_target),
     (SELECT cs.policy_id FROM conversation_sla cs
      WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = sqlc.narg(conversation_id)::uuid),
     (SELECT CASE sqlc.narg(sla_target)::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
                 WHEN 'resolution' THEN sp.resolution_minutes END
      FROM conversation_sla cs JOIN sla_policies sp ON sp.workspace_id = cs.workspace_id AND sp.id = cs.policy_id
      WHERE sqlc.narg(sla_target)::text IS NOT NULL AND cs.workspace_id = @workspace_id AND cs.conversation_id = sqlc.narg(conversation_id)::uuid),
-    @actor, @now, @now,
+    @actor, @body, @now, @now,
     CASE WHEN sqlc.narg(message_id)::uuid IS NOT NULL AND r.last_read_at >= @now THEN r.last_read_at END
 FROM (SELECT unnest(@ids::uuid[]) AS id, unnest(@member_ids::uuid[]) AS member_id) u
 LEFT JOIN conversation_reads r
@@ -16,7 +17,8 @@ LEFT JOIN conversation_reads r
 WHERE sqlc.narg(message_id)::uuid IS NOT NULL OR NOT EXISTS (
     SELECT 1 FROM member_feed x
     WHERE x.workspace_id = @workspace_id AND x.member_id = u.member_id
-      AND (x.conversation_id = sqlc.narg(conversation_id)::uuid OR x.discussion_id = sqlc.narg(discussion_id)::uuid)
+      AND (x.conversation_id = sqlc.narg(conversation_id)::uuid OR x.discussion_id = sqlc.narg(discussion_id)::uuid
+           OR x.broadcast_id = sqlc.narg(broadcast_id)::uuid)
       AND x.event = @event AND x.message_id IS NULL AND x.read_at IS NULL
       AND x.sla_target IS NOT DISTINCT FROM sqlc.narg(sla_target)::text
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
@@ -25,7 +27,7 @@ ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT
 -- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
-       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.kind, '')::text AS message_kind,
+       coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
        f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes
 FROM member_feed f
@@ -137,3 +139,11 @@ WHERE f.workspace_id = @workspace_id AND f.id IN (
 -- name: WakeFeedOnReply :execrows
 UPDATE member_feed SET snooze_until_reply = false, returned_at = @now, sort_at = @now, read_at = NULL
 WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id::uuid AND snooze_until_reply AND done_at IS NULL;
+
+-- name: MarkBroadcastFeedRead :exec
+UPDATE member_feed SET read_at = @now
+WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL;
+
+-- name: DeleteUnreadBroadcastFeed :exec
+DELETE FROM member_feed
+WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL;

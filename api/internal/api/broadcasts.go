@@ -646,8 +646,15 @@ func (s *Server) ListBroadcasts(ctx context.Context, req oas.ListBroadcastsReque
 		}
 		kind = new(string(*req.Params.Kind))
 	}
+	var signoff *string
+	if req.Params.Signoff != nil {
+		if !req.Params.Signoff.Valid() {
+			return nil, errValidation("signoff must be requested or changes_requested")
+		}
+		signoff = new(string(*req.Params.Signoff))
+	}
 	rows, err := s.st.ListBroadcasts(ctx, store.ListBroadcastsParams{
-		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, States: states, Kind: kind, AllInboxes: p.seesAllInboxes(),
+		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, States: states, Kind: kind, Signoff: signoff, AllInboxes: p.seesAllInboxes(),
 		ViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	})
 	if err != nil {
@@ -659,9 +666,16 @@ func (s *Server) ListBroadcasts(ctx context.Context, req oas.ListBroadcastsReque
 		c := encodeCursor(rows[lim-1].CreatedAt, rows[lim-1].ID)
 		next = &c
 	}
-	out := oas.ListBroadcasts200JSONResponse{Items: make([]oas.Broadcast, len(rows)), NextCursor: next}
+	waiting, err := s.st.CountSignoffRequested(ctx, store.CountSignoffRequestedParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	if err != nil {
+		return nil, err
+	}
+	out := oas.ListBroadcasts200JSONResponse{Items: make([]oas.Broadcast, len(rows)), NextCursor: next, SignoffRequested: waiting}
 	for i, r := range rows {
 		out.Items[i] = s.broadcastBody(r)
+	}
+	if err := s.withSignoffs(ctx, s.st.Queries, p.workspaceID, rows, out.Items); err != nil {
+		return nil, err
 	}
 	return out, nil
 }
@@ -822,7 +836,11 @@ func (s *Server) GetBroadcast(ctx context.Context, req oas.GetBroadcastRequestOb
 	if err != nil {
 		return nil, err
 	}
-	return oas.GetBroadcast200JSONResponse(s.broadcastBody(b)), nil
+	out, err := s.broadcastBodyWithSignoff(ctx, s.st.Queries, b)
+	if err != nil {
+		return nil, err
+	}
+	return oas.GetBroadcast200JSONResponse(out), nil
 }
 
 // saveBroadcast writes every column of a broadcast that Go changes; counts change only through
@@ -866,6 +884,15 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			}
 			if !activeBroadcast(b.State) {
 				return errBroadcastState
+			}
+			if b.State == bcScheduled {
+				w, err := q.GetWorkspace(ctx, p.workspaceID)
+				if err != nil {
+					return err
+				}
+				if w.BroadcastsRequireSignoff {
+					return errSignoffKeepsWhat
+				}
 			}
 			next, err := sendTimeUpdate(b, body)
 			if err != nil {
@@ -973,7 +1000,11 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 	if err != nil {
 		return nil, err
 	}
-	return oas.UpdateBroadcast200JSONResponse(s.broadcastBody(out)), nil
+	resp, err := s.broadcastBodyWithSignoff(ctx, s.st.Queries, out)
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateBroadcast200JSONResponse(resp), nil
 }
 
 // sendTimeUpdate is the broadcast with the time zone and send window of an update applied.
@@ -1355,7 +1386,7 @@ func (s *Server) workspaceBodyQ(ctx context.Context, q *store.Queries, w store.W
 	}
 	out.Broadcasts = oas.WorkspaceBroadcasts{
 		Mode: oas.BroadcastsMode(s.broadcastMode()), Status: oas.BroadcastsStatus(w.BroadcastsStatus), Reason: w.BroadcastsStatusReason,
-		StatusAt: w.BroadcastsStatusAt, ByKeys: w.BroadcastsByKeys,
+		StatusAt: w.BroadcastsStatusAt, ByKeys: w.BroadcastsByKeys, RequireSignoff: w.BroadcastsRequireSignoff,
 	}
 	limit, sent, err := s.dailyAllowance(ctx, q, w)
 	if err != nil {

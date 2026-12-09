@@ -101,6 +101,22 @@ func (q *Queries) DeleteOldFeed(ctx context.Context, arg DeleteOldFeedParams) (i
 	return result.RowsAffected(), nil
 }
 
+const deleteUnreadBroadcastFeed = `-- name: DeleteUnreadBroadcastFeed :exec
+DELETE FROM member_feed
+WHERE workspace_id = $1 AND broadcast_id = $2::uuid AND event = $3 AND read_at IS NULL
+`
+
+type DeleteUnreadBroadcastFeedParams struct {
+	WorkspaceID uuid.UUID
+	BroadcastID uuid.UUID
+	Event       string
+}
+
+func (q *Queries) DeleteUnreadBroadcastFeed(ctx context.Context, arg DeleteUnreadBroadcastFeedParams) error {
+	_, err := q.db.Exec(ctx, deleteUnreadBroadcastFeed, arg.WorkspaceID, arg.BroadcastID, arg.Event)
+	return err
+}
+
 const feedCounts = `-- name: FeedCounts :many
 SELECT CASE WHEN f.done_at IS NOT NULL THEN 'done'
             WHEN f.snoozed_until IS NOT NULL OR f.snooze_until_reply THEN 'snoozed'
@@ -158,26 +174,28 @@ func (q *Queries) FeedCounts(ctx context.Context, arg FeedCountsParams) ([]FeedC
 }
 
 const insertFeedItems = `-- name: InsertFeedItems :exec
-INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, message_id, sla_target, sla_policy_id, sla_target_minutes,
-                         actor, created_at, sort_at, read_at)
-SELECT u.id, $1, u.member_id, $2, $3::uuid, $4::uuid, $5, $6,
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, discussion_id, broadcast_id, message_id, sla_target, sla_policy_id,
+                         sla_target_minutes, actor, body, created_at, sort_at, read_at)
+SELECT u.id, $1, u.member_id, $2, $3::uuid, $4::uuid, $5::uuid,
+    $6, $7,
     (SELECT cs.policy_id FROM conversation_sla cs
-     WHERE $6::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
-    (SELECT CASE $6::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
+     WHERE $7::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    (SELECT CASE $7::text WHEN 'first_reply' THEN sp.first_reply_minutes WHEN 'next_reply' THEN sp.next_reply_minutes
                 WHEN 'resolution' THEN sp.resolution_minutes END
      FROM conversation_sla cs JOIN sla_policies sp ON sp.workspace_id = cs.workspace_id AND sp.id = cs.policy_id
-     WHERE $6::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
-    $7, $8, $8,
-    CASE WHEN $5::uuid IS NOT NULL AND r.last_read_at >= $8 THEN r.last_read_at END
-FROM (SELECT unnest($9::uuid[]) AS id, unnest($10::uuid[]) AS member_id) u
+     WHERE $7::text IS NOT NULL AND cs.workspace_id = $1 AND cs.conversation_id = $3::uuid),
+    $8, $9, $10, $10,
+    CASE WHEN $6::uuid IS NOT NULL AND r.last_read_at >= $10 THEN r.last_read_at END
+FROM (SELECT unnest($11::uuid[]) AS id, unnest($12::uuid[]) AS member_id) u
 LEFT JOIN conversation_reads r
     ON r.workspace_id = $1 AND r.member_id = u.member_id AND r.conversation_id = $3::uuid
-WHERE $5::uuid IS NOT NULL OR NOT EXISTS (
+WHERE $6::uuid IS NOT NULL OR NOT EXISTS (
     SELECT 1 FROM member_feed x
     WHERE x.workspace_id = $1 AND x.member_id = u.member_id
-      AND (x.conversation_id = $3::uuid OR x.discussion_id = $4::uuid)
+      AND (x.conversation_id = $3::uuid OR x.discussion_id = $4::uuid
+           OR x.broadcast_id = $5::uuid)
       AND x.event = $2 AND x.message_id IS NULL AND x.read_at IS NULL
-      AND x.sla_target IS NOT DISTINCT FROM $6::text
+      AND x.sla_target IS NOT DISTINCT FROM $7::text
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
 ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
 `
@@ -187,9 +205,11 @@ type InsertFeedItemsParams struct {
 	Event          string
 	ConversationID *uuid.UUID
 	DiscussionID   *uuid.UUID
+	BroadcastID    *uuid.UUID
 	MessageID      *uuid.UUID
 	SlaTarget      *string
 	Actor          string
+	Body           string
 	Now            time.Time
 	Ids            []uuid.UUID
 	MemberIds      []uuid.UUID
@@ -201,9 +221,11 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 		arg.Event,
 		arg.ConversationID,
 		arg.DiscussionID,
+		arg.BroadcastID,
 		arg.MessageID,
 		arg.SlaTarget,
 		arg.Actor,
+		arg.Body,
 		arg.Now,
 		arg.Ids,
 		arg.MemberIds,
@@ -214,7 +236,7 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 const listFeed = `-- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
-       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.kind, '')::text AS message_kind,
+       coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
        f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes
 FROM member_feed f
@@ -271,6 +293,7 @@ type ListFeedRow struct {
 	ReturnedAt       *time.Time
 	SortAt           time.Time
 	Body             string
+	FeedText         string
 	MessageKind      string
 	BroadcastName    string
 	DiscussionTitle  string
@@ -318,6 +341,7 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 			&i.ReturnedAt,
 			&i.SortAt,
 			&i.Body,
+			&i.FeedText,
 			&i.MessageKind,
 			&i.BroadcastName,
 			&i.DiscussionTitle,
@@ -335,6 +359,28 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 		return nil, err
 	}
 	return items, nil
+}
+
+const markBroadcastFeedRead = `-- name: MarkBroadcastFeedRead :exec
+UPDATE member_feed SET read_at = $1
+WHERE workspace_id = $2 AND broadcast_id = $3::uuid AND event = $4 AND read_at IS NULL
+`
+
+type MarkBroadcastFeedReadParams struct {
+	Now         *time.Time
+	WorkspaceID uuid.UUID
+	BroadcastID uuid.UUID
+	Event       string
+}
+
+func (q *Queries) MarkBroadcastFeedRead(ctx context.Context, arg MarkBroadcastFeedReadParams) error {
+	_, err := q.db.Exec(ctx, markBroadcastFeedRead,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.BroadcastID,
+		arg.Event,
+	)
+	return err
 }
 
 const markFeedDone = `-- name: MarkFeedDone :execrows
