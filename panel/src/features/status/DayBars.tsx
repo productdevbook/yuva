@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils"
 type Day = components["schemas"]["PublicStatusDay"]
 
 const TONE: Record<StatusComponentStateValue, string> = {
-  operational: "h-1/2 bg-good/50",
-  degraded: "h-3/4 bg-warn",
-  partial_outage: "h-3/4 bg-warn",
-  major_outage: "h-full bg-late",
-  maintenance: "h-3/4 bg-muted-foreground/60",
+  operational: "bg-good/70",
+  degraded: "bg-warn",
+  partial_outage: "bg-warn",
+  major_outage: "bg-late",
+  maintenance: "bg-muted-foreground/60",
 }
 
 export function usePercent() {
@@ -37,7 +37,7 @@ export function DayBars({ days, count, label }: { days: Day[]; count: number; la
   const known = new Map(days.map((d) => [d.date, d]))
   const length = Math.max(count, days.length)
   return (
-    <span role="img" aria-label={label} className="flex h-6 items-end gap-px">
+    <span role="img" aria-label={label} className="flex h-6 gap-0.5">
       {Array.from({ length }, (_, i) => shift(last, i - length + 1)).map((date) => {
         const day = known.get(date)
         const said = day?.uptime === undefined ? day && text.component[day.state] : percent(day.uptime)
@@ -46,8 +46,8 @@ export function DayBars({ days, count, label }: { days: Day[]; count: number; la
             key={date}
             title={[formatDate(date, i18n.locale), said].filter(Boolean).join(" · ")}
             className={cn(
-              "min-w-px flex-1 rounded-full",
-              day?.uptime === undefined ? "h-1/2 bg-muted" : TONE[day.state]
+              "min-w-0.5 flex-1 rounded-[2px]",
+              day?.uptime === undefined ? "bg-muted-foreground/15" : TONE[day.state]
             )}
           />
         )
