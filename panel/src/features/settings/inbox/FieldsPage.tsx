@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { byPosition, useFieldTypeText } from "@/features/fields/value"
 import { FieldEditor } from "@/features/settings/inbox/FieldEditor"
+import { useScopeText } from "@/features/settings/inbox/InboxScope"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SortRow, SortRows } from "@/components/SortRows"
@@ -36,6 +37,7 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const types = useFieldTypeText()
+  const scopeText = useScopeText()
   const moves = useMoveActions()
   const [open, setOpen] = useState<string | null>(null)
   const move = useChange(
@@ -90,7 +92,14 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
           {(shown) =>
             shown.map((f) =>
               open === f.id ? (
-                <FieldEditor key={f.id} object={object} field={f} position={f.position} onClose={() => setOpen(null)} />
+                <FieldEditor
+                  key={f.id}
+                  object={object}
+                  field={f}
+                  fields={fields}
+                  position={f.position}
+                  onClose={() => setOpen(null)}
+                />
               ) : (
                 <SortRow key={f.id} id={f.id} ids={ids} name={f.name} onOrder={move.mutate} disabled={move.isPending}>
                   {(handle) => (
@@ -105,6 +114,7 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
                               <Trans>Required to close</Trans>
                             </Badge>
                           )}
+                          {f.inbox_ids.length > 0 && <Badge variant="secondary">{scopeText(f.inbox_ids)}</Badge>}
                         </span>
                         <span className="text-[13px] text-muted-foreground">
                           {types[f.type]}
@@ -146,7 +156,9 @@ function Fields({ object, fields }: { object: CustomFieldObject; fields: CustomF
           <Trans>No fields yet.</Trans>
         </CardRow>
       )}
-      {open === "new" && <FieldEditor object={object} position={position} onClose={() => setOpen(null)} />}
+      {open === "new" && (
+        <FieldEditor object={object} fields={fields} position={position} onClose={() => setOpen(null)} />
+      )}
       {move.error ? (
         <CardBody>
           <ErrorAlert error={move.error} />

@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MessageSquareTextIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import {
   AttentionCard,
@@ -18,6 +18,15 @@ import { Button } from "@/components/ui/button"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
+import { InboxScopeField, useScopeInboxes, useScopeText } from "@/features/settings/inbox/InboxScope"
+import {
+  fillVariables,
+  insertAt,
+  unknownVariables,
+  useReplyVariables,
+  useSampleValues,
+  VariableMenu,
+} from "@/features/settings/inbox/replyVariables"
 import { useAuthorText } from "@/features/settings/rules/authorText"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/rules/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -33,11 +42,22 @@ function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
   const [title, setTitle] = useState(reply?.title ?? "")
   const [typed, setTyped] = useState(reply?.shortcut)
   const [body, setBody] = useState(reply?.body ?? "")
+  const [inboxIds, setInboxIds] = useState(reply?.inbox_ids ?? [])
+  const area = useRef<HTMLTextAreaElement>(null)
+  const inboxes = useScopeInboxes()
+  const variables = useReplyVariables().data
+  const sample = useSampleValues(inboxes.find((i) => inboxIds.length === 0 || inboxIds.includes(i.id))?.name)
+  const unknown = variables
+    ? unknownVariables(
+        body,
+        variables.map((v) => v.key)
+      )
+    : []
   const shortcut = typed ?? slugify(title)
   const valid = SHORTCUT.test(shortcut)
   const taken = others.some((r) => r.shortcut === shortcut && r.id !== reply?.id)
   const save = useChange((): Promise<unknown> => {
-    const values = { title: title.trim(), shortcut, body }
+    const values = { title: title.trim(), shortcut, body, inbox_ids: inboxIds }
     return reply
       ? unwrap(
           api.PATCH("/v1/canned-replies/{cannedReplyId}", {
@@ -47,7 +67,12 @@ function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
         )
       : unwrap(api.POST("/v1/canned-replies", { body: values }))
   }, keys.cannedReplies(ws))
-  const changed = !reply || title.trim() !== reply.title || shortcut !== reply.shortcut || body !== reply.body
+  const changed =
+    !reply ||
+    title.trim() !== reply.title ||
+    shortcut !== reply.shortcut ||
+    body !== reply.body ||
+    inboxIds.join() !== reply.inbox_ids.join()
   const fields = (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -76,12 +101,28 @@ function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
           }
         />
       </div>
-      <AreaField
-        id={`${reply?.id ?? "new"}-body`}
-        label={<Trans>Text</Trans>}
-        rows={5}
-        value={body}
-        onChange={setBody}
+      <div className="flex flex-col gap-1">
+        <div className="-mb-1 flex justify-end">
+          <VariableMenu onPick={(token) => setBody(insertAt(area.current, body, token))} />
+        </div>
+        <AreaField
+          ref={area}
+          id={`${reply?.id ?? "new"}-body`}
+          label={<Trans>Text</Trans>}
+          rows={5}
+          value={body}
+          onChange={setBody}
+          hint={
+            <Trans>Variables are filled with the contact's and the agent's names when the reply is inserted.</Trans>
+          }
+          error={unknown.length > 0 && <Trans>Unknown variable: {unknown[0]}</Trans>}
+        />
+      </div>
+      <InboxScopeField
+        id={`${reply?.id ?? "new"}-inboxes`}
+        value={inboxIds}
+        onChange={setInboxIds}
+        hint={<Trans>The reply is offered only in these inboxes' conversations; left empty, in all of them.</Trans>}
       />
     </>
   )
@@ -90,12 +131,23 @@ function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
       icon={<MessageSquareTextIcon />}
       label={<Trans>What lands in the composer when an agent types /{shortcut}</Trans>}
     >
-      <div className="rounded-lg border bg-card p-3 text-sm whitespace-pre-wrap" dir="auto">
-        {body}
+      <div className="flex flex-col gap-2 rounded-lg border bg-card p-3 text-sm">
+        <p className="text-[13px] text-muted-foreground">
+          <Trans>To</Trans> <span className="text-foreground">{sample["contact.name"]}</span>
+        </p>
+        <p className="whitespace-pre-wrap" dir="auto">
+          {fillVariables(body, sample)}
+        </p>
       </div>
     </CardPreview>
   )
-  return { save, changed, ready: changed && !!title.trim() && !!body.trim() && valid && !taken, fields, preview }
+  return {
+    save,
+    changed,
+    ready: changed && !!title.trim() && !!body.trim() && valid && !taken && unknown.length === 0,
+    fields,
+    preview,
+  }
 }
 
 function NewReply({ others, onClose }: { others: CannedReply[]; onClose: () => void }) {
@@ -168,6 +220,7 @@ export function SavedRepliesPage() {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const replies = useCannedReplies()
+  const scopeText = useScopeText()
   const authority = useAuthorityCheck()
   const rules = useAutomationRules(undefined, canManage).data ?? []
   const [open, setOpen] = useState<string | null>(null)
@@ -260,6 +313,11 @@ export function SavedRepliesPage() {
                           </span>
                         )}
                       </div>
+                      {r.inbox_ids.length > 0 && (
+                        <span className="hidden max-w-40 shrink-0 truncate text-[13px] text-muted-foreground md:block">
+                          {scopeText(r.inbox_ids)}
+                        </span>
+                      )}
                       <code className="hidden shrink-0 text-xs text-muted-foreground sm:block">/{r.shortcut}</code>
                       {canManage && (
                         <RowButton aria-label={t`Edit ${r.title}`} onClick={() => setOpen(r.id)}>

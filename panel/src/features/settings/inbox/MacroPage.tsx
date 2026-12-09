@@ -1,11 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { WandSparklesIcon } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
-import { Card, CardBody, CardFoot, CardHeading, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
+import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
 import { ConfirmButton, RadioList } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
+import { InboxScopeField } from "@/features/settings/inbox/InboxScope"
+import { insertAt, unknownVariables, useReplyVariables, VariableMenu } from "@/features/settings/inbox/replyVariables"
+import { MacroPreview } from "@/features/settings/inbox/MacroPreview"
 import { MacroActionsCard } from "@/features/settings/inbox/MacroActions"
 import { Summary, useMacroSummary } from "@/features/settings/inbox/macroSummary"
 import { AreaField, TextField } from "@/features/settings/inputs"
@@ -24,7 +27,7 @@ import { useMacros } from "@/lib/workspace"
 function usePatch(macro: Macro) {
   const { workspaceId: ws } = useSession()
   return useChange(
-    (body: { name?: string; shortcut?: string; body?: string | null }) =>
+    (body: { name?: string; shortcut?: string; body?: string | null; inbox_ids?: string[] }) =>
       unwrap(api.PATCH("/v1/macros/{macroId}", { params: { path: { macroId: macro.id } }, body })),
     keys.macros(ws)
   )
@@ -75,6 +78,14 @@ function NameCard({ macro, others }: { macro: Macro; others: Macro[] }) {
 
 function BodyCard({ macro }: { macro: Macro }) {
   const [body, setBody] = useState(macro.body ?? "")
+  const area = useRef<HTMLTextAreaElement>(null)
+  const variables = useReplyVariables().data
+  const unknown = variables
+    ? unknownVariables(
+        body,
+        variables.map((v) => v.key)
+      )
+    : []
   const patch = usePatch(macro)
   const written = body.trim() ? body : null
   const hasActions = Object.keys(macro.actions).length > 0
@@ -84,18 +95,68 @@ function BodyCard({ macro }: { macro: Macro }) {
       text={<Trans>Fills the composer when the macro is picked; the agent can change it before sending.</Trans>}
       note={<Trans>Optional; left empty, the macro only applies its actions.</Trans>}
       changed={(written ?? "") !== (macro.body ?? "")}
-      ready={!!written || hasActions}
+      ready={(!!written || hasActions) && unknown.length === 0}
       saving={patch.isPending}
       error={patch.error}
       onCancel={() => setBody(macro.body ?? "")}
       onSave={() => patch.mutate({ body: written })}
     >
-      <AreaField
-        id="macro-body"
-        label={<span className="sr-only">{<Trans>Reply text</Trans>}</span>}
-        rows={4}
-        value={body}
-        onChange={setBody}
+      <div className="flex flex-col gap-1">
+        <div className="-mb-1 flex justify-end">
+          <VariableMenu onPick={(token) => setBody(insertAt(area.current, body, token))} />
+        </div>
+        <AreaField
+          ref={area}
+          id="macro-body"
+          label={<span className="sr-only">{<Trans>Reply text</Trans>}</span>}
+          rows={4}
+          value={body}
+          onChange={setBody}
+          error={unknown.length > 0 && <Trans>Unknown variable: {unknown[0]}</Trans>}
+        />
+      </div>
+    </SaveCard>
+  )
+}
+
+function ScopeCard({ macro }: { macro: Macro }) {
+  const { t } = useLingui()
+  const [inboxIds, setInboxIds] = useState(macro.inbox_ids)
+  const patch = usePatch(macro)
+  return (
+    <SaveCard
+      title={<Trans>Who can use it and where</Trans>}
+      note={<Trans>Everyone or only me is chosen when the macro is created and cannot be changed.</Trans>}
+      changed={inboxIds.join() !== macro.inbox_ids.join()}
+      saving={patch.isPending}
+      error={patch.error}
+      onCancel={() => setInboxIds(macro.inbox_ids)}
+      onSave={() => patch.mutate({ inbox_ids: inboxIds })}
+    >
+      <RadioList
+        id="macro-visibility"
+        label={t`Who can use it`}
+        value={macro.visibility}
+        disabled
+        onChange={() => undefined}
+        options={[
+          {
+            value: "shared",
+            title: <Trans>Everyone</Trans>,
+            hint: <Trans>All members use it; owners and admins change it.</Trans>,
+          },
+          {
+            value: "personal",
+            title: <Trans>Only me</Trans>,
+            hint: <Trans>A shared macro cannot be made personal later.</Trans>,
+          },
+        ]}
+      />
+      <InboxScopeField
+        id="macro-inboxes"
+        value={inboxIds}
+        onChange={setInboxIds}
+        hint={<Trans>The macro is offered only in these inboxes' conversations; left empty, in all of them.</Trans>}
       />
     </SaveCard>
   )
@@ -151,36 +212,14 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
             </p>
             <Summary parts={summary(macro)} />
           </CardBody>
+          <MacroPreview macro={macro} />
         </Card>
         {editable ? (
           <>
             <NameCard macro={macro} others={all} />
             <BodyCard macro={macro} />
             <MacroActionsCard macro={macro} />
-            <Card bare>
-              <CardBody>
-                <CardHeading
-                  title={<Trans>Who can use it</Trans>}
-                  text={<Trans>Chosen when the macro was created.</Trans>}
-                />
-                <RadioList
-                  id="macro-visibility"
-                  label={t`Who can use it`}
-                  value={macro.visibility}
-                  disabled
-                  onChange={() => undefined}
-                  options={[
-                    {
-                      value: "shared",
-                      title: <Trans>Everyone</Trans>,
-                      hint: <Trans>All members use it; owners and admins change it.</Trans>,
-                    },
-                    { value: "personal", title: <Trans>Only me</Trans>, hint: <Trans>Nobody else sees it.</Trans> },
-                  ]}
-                />
-              </CardBody>
-              <CardFoot note={<Trans>Everyone or only me cannot be changed after the macro is created.</Trans>} />
-            </Card>
+            <ScopeCard macro={macro} />
             <DangerCard
               title={<Trans>Delete the macro</Trans>}
               text={removal.description}

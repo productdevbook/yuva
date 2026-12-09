@@ -3,6 +3,8 @@ import { useState } from "react"
 
 import { CheckLine, ConfirmButton, EditorRow } from "@/components/SettingsBlocks"
 import { useFieldTypeText } from "@/features/fields/value"
+import { FieldPreview } from "@/features/settings/inbox/FieldPreview"
+import { InboxScopeField } from "@/features/settings/inbox/InboxScope"
 import { AreaField, PickField, TextField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
 import { slugify } from "@/features/settings/slugify"
@@ -24,11 +26,13 @@ export function FieldEditor({
   field,
   object,
   position,
+  fields,
   onClose,
 }: {
   field?: CustomField
   object: CustomFieldObject
   position: number
+  fields: CustomField[]
   onClose: () => void
 }) {
   const { t } = useLingui()
@@ -39,6 +43,7 @@ export function FieldEditor({
   const [type, setType] = useState<CustomFieldType>(field?.type ?? "text")
   const [options, setOptions] = useState((field?.options ?? []).join("\n"))
   const [required, setRequired] = useState(field?.required_on_close ?? false)
+  const [inboxIds, setInboxIds] = useState(field?.inbox_ids ?? [])
   const key = typed ?? keyOf(name)
   const list = options
     .split("\n")
@@ -55,7 +60,7 @@ export function FieldEditor({
               body: {
                 name: name.trim(),
                 ...(type === "select" ? { options: list } : {}),
-                ...(onClosing ? { required_on_close: required } : {}),
+                ...(onClosing ? { required_on_close: required, inbox_ids: inboxIds } : {}),
               },
             })
           )
@@ -68,6 +73,7 @@ export function FieldEditor({
                 type,
                 ...(type === "select" ? { options: list } : {}),
                 required_on_close: onClosing && required,
+                ...(onClosing ? { inbox_ids: inboxIds } : {}),
                 position,
               },
             })
@@ -83,7 +89,8 @@ export function FieldEditor({
     !field ||
     name.trim() !== field.name ||
     (type === "select" && list.join("\n") !== field.options.join("\n")) ||
-    (onClosing && required !== field.required_on_close)
+    (onClosing && required !== field.required_on_close) ||
+    (onClosing && inboxIds.join() !== field.inbox_ids.join())
   const optionsOk = type !== "select" || (list.length >= 1 && list.length <= 100 && new Set(list).size === list.length)
   return (
     <EditorRow
@@ -110,6 +117,7 @@ export function FieldEditor({
       submit={field ? undefined : <Trans>Create field</Trans>}
       onCancel={onClose}
       onSave={() => save.mutate(undefined, { onSuccess: onClose })}
+      preview={onClosing && <FieldPreview fields={fields} field={{ id: field?.id, name, type, inboxIds }} />}
       remove={
         field && (
           <ConfirmButton
@@ -191,6 +199,18 @@ export function FieldEditor({
           />
         )}
       </div>
+      {onClosing && (
+        <InboxScopeField
+          id={`${object}-field-inboxes`}
+          value={inboxIds}
+          onChange={setInboxIds}
+          hint={
+            <Trans>
+              The field shows, and blocks closing, only in these inboxes' conversations; left empty, in all of them.
+            </Trans>
+          }
+        />
+      )}
       {onClosing && (
         <CheckLine
           id={`${object}-field-required`}
