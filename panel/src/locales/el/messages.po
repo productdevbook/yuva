@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {Μπορεί να αφαιρεθεί # εισα
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {μαζί έκαναν # αίτημα αυτόν τον μήνα.} other {μαζί έκαναν # αιτήματα αυτόν τον μήνα.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# προϊόν} other {# προϊόντα}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {και # ακόμη σελίδα} other {και # ακόμη σελίδες}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {και # ακόμη} other {και # ακόμη}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Όλα τα άτομα"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Κανένα προϊόν"
 msgid "No product matches."
 msgstr "Κανένα προϊόν δεν ταιριάζει."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Δεν έμεινε κανένα προϊόν, οπότε αυτή η εφαρμογή δεν βλέπει τίποτα."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Μόνο το ίδιο το άτομο μπορεί να εγγραφε�
 msgid "Only the team sees this"
 msgstr "Το βλέπει μόνο η ομάδα"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Μόνο αυτά τα προϊόντα"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Μόνο όσοι απάντησαν"
@@ -14861,6 +14878,10 @@ msgstr "Αυτό το όνομα το βλέπει μόνο η ομάδα σας
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Το βλέπει μόνο η ομάδα σας. Πληκτρολογήστε @ για να αναφέρετε κάποιον."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Μόνο:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Backend παραγωγής"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Οι διευθύνσεις που μπορεί να επιλέξει ο
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Η εγγραφή εφαρμογής που δημιουργήσατε για το Yuva δεν χρειάζεται πια ούτε αυτή: διαγράψτε την στο Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Η εφαρμογή βλέπει μόνο συνομιλίες και άτομα των επιλεγμένων προϊόντων και δεν μπορεί να διαχειριστεί τον χώρο εργασίας."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Το άρθρο «{title}» δημοσιεύτηκε"
@@ -22873,6 +22899,10 @@ msgstr "Αυτή η διεύθυνση διαγράφηκε από τη λίστ
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Αυτό σας αφαιρεί επίσης από κάθε χώρο εργασίας στον οποίο ανήκετε. Οι αναρτήσεις σας παραμένουν, εμφανιζόμενες ως από διαγραμμένο αναγνώστη."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Αυτή η εφαρμογή ζητά να διαχειρίζεται τον χώρο εργασίας, οπότε δεν μπορεί να περιοριστεί σε ορισμένα προϊόντα: βλέπει κάθε προϊόν που βλέπετε."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Αυτή η μαζική αποστολή δεν είναι πια πρόχειρο, οπότε δεν μπορεί να αλλάξει."
@@ -23514,6 +23544,10 @@ msgstr "Το Thunderbird, το Apple Mail και οι περισσότερες �
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Πέμπτη"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Επιλέξτε τουλάχιστον ένα προϊόν ή Όλα τα προϊόντα."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Η δική σας παρακολούθηση στέλνει την κα
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Οι προσωπικές σας μακροεντολές"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "το προσωπικό σας γραμματοκιβώτιο"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

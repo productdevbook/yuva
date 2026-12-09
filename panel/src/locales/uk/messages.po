@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {Можна видалити # імпортов�
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {разом вони зробили # запит цього місяця.} few {разом вони зробили # запити цього місяця.} many {разом вони зробили # запитів цього місяця.} other {разом вони зробили # запиту цього місяця.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# продукт} few {# продукти} many {# продуктів} other {# продукту}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {і ще # сторінка} few {і ще # сторінки} many {і ще # сторінок} other {і ще # сторінки}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {і ще #} few {і ще #} many {і ще #} other {і ще #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Усі люди"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Без продукту"
 msgid "No product matches."
 msgstr "Немає відповідних продуктів."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Продуктів не залишилося, тож цей застосунок нічого не бачить."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Підписатися знову може лише сама людин�
 msgid "Only the team sees this"
 msgstr "Це бачить лише команда"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Лише ці продукти"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Лише ті, хто відповів"
@@ -14861,6 +14878,10 @@ msgstr "Цю назву бачить лише ваша команда."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Це бачить лише ваша команда. Введіть @, щоб згадати когось."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Лише:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Робочий бекенд"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Адреси, які {first} може вибрати в полі «Ві�
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Реєстрація застосунку, створена для Yuva, теж більше не потрібна: видаліть її в Microsoft Entra › Реєстрація застосунків."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Застосунок бачить лише розмови та людей позначених продуктів і не може керувати робочим простором."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Статтю «{title}» опубліковано"
@@ -22873,6 +22899,10 @@ msgstr "Ця адреса відписалася від цього списку.
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Це також видаляє вас з кожного робочого простору, до якого ви належите. Ваші повідомлення залишаються, як від видаленого читача."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Цей застосунок просить керувати робочим простором, тому його не можна обмежити частиною продуктів: він бачить усі продукти, які бачите ви."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Ця розсилка більше не чернетка, тож її не можна змінити."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail і більшість поштових заст�
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Четвер"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Позначте принаймні один продукт або виберіть Усі продукти."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Ваш моніторинг надсилає свій стан, зокр
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Ваші особисті макроси"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "ваша особиста скринька"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

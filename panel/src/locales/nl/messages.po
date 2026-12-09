@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# geïmporteerd gesprek waarin sindsdien nieman
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {samen deden ze # verzoek deze maand.} other {samen deden ze # verzoeken deze maand.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# product} other {# producten}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {en # pagina meer} other {en # pagina’s meer}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {en # meer} other {en # meer}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Alle personen"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Geen product"
 msgid "No product matches."
 msgstr "Geen product komt overeen."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Geen producten meer over, dus deze app ziet niets."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Alleen de persoon zelf kan zich weer aanmelden, door een mail te bevesti
 msgid "Only the team sees this"
 msgstr "Alleen het team ziet dit"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Alleen deze producten"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Alleen wie heeft geantwoord"
@@ -14861,6 +14878,10 @@ msgstr "Deze naam ziet alleen je team."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Alleen je team ziet dit. Typ @ om iemand te noemen."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Alleen:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Productiebackend"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "De adressen die {first} in het Van-veld kan kiezen."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "De app-registratie die je voor Yuva hebt gemaakt, is ook niet meer nodig: verwijder hem in Microsoft Entra › App-registraties."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "De app ziet alleen gesprekken en mensen van de aangevinkte producten en kan de workspace niet beheren."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Het artikel “{title}” is gepubliceerd"
@@ -22873,6 +22899,10 @@ msgstr "Dit adres heeft zich van deze lijst afgemeld. Alleen de persoon kan teru
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Dit verwijdert je ook uit elke werkruimte waartoe je behoort. Je berichten blijven, getoond als van een verwijderde lezer."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Deze app vraagt om de workspace te beheren, dus hij kan niet tot enkele producten worden beperkt: hij ziet elk product dat jij ziet."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Deze mailing is geen concept meer, dus hij kan niet worden gewijzigd."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail en de meeste mailapps exporteren een map als .mb
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Donderdag"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Vink minstens één product aan of kies Alle producten."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Je eigen monitoring stuurt zijn status, ook alerts van Alertmanager en G
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Je persoonlijke macro's"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "je persoonlijke postvak"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

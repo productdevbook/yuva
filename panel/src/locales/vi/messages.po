@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, other {# cuộc trò chuyện đã nhập mà từ �
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, other {tổng cộng họ đã gửi # yêu cầu trong tháng này.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, other {# sản phẩm}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, other {và # trang nữa}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, other {và # nữa}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Tất cả mọi người"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Không có sản phẩm"
 msgid "No product matches."
 msgstr "Không có sản phẩm nào khớp."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Không còn sản phẩm nào, nên ứng dụng này không thấy gì."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Chỉ chính người đó mới đăng ký lại được, bằng cách
 msgid "Only the team sees this"
 msgstr "Chỉ nhóm thấy mục này"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Chỉ các sản phẩm này"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Chỉ những người đã trả lời"
@@ -14861,6 +14878,10 @@ msgstr "Chỉ nhóm của bạn thấy tên này."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Chỉ nhóm của bạn thấy mục này. Gõ @ để nhắc đến ai đó."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Chỉ:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Backend production"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Ứng dụng đã đăng ký bạn tạo cho Yuva cũng không còn cần nữa: hãy xóa nó trong Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Ứng dụng chỉ thấy các cuộc trò chuyện và người của những sản phẩm đã chọn, và không thể quản lý không gian làm việc."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Bài viết “{title}” đã được xuất bản"
@@ -22873,6 +22899,10 @@ msgstr "Địa chỉ này đã hủy đăng ký khỏi danh sách. Chỉ chính 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Việc này cũng gỡ bạn khỏi mọi không gian làm việc bạn thuộc về. Bài đăng của bạn vẫn còn, hiển thị như từ một người đọc đã xóa."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Ứng dụng này yêu cầu quản lý không gian làm việc nên không thể giới hạn ở một số sản phẩm: nó thấy mọi sản phẩm bạn thấy."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Thư hàng loạt này không còn là bản nháp, nên không thể thay đổi."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail và hầu hết ứng dụng thư xuất một t
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Thứ Năm"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Chọn ít nhất một sản phẩm, hoặc chọn Tất cả sản phẩm."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Hệ thống giám sát riêng của bạn gửi trạng thái, kể c�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Macro cá nhân của bạn"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "hộp thư cá nhân của bạn"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# importerad konversation där ingen har skrivi
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {tillsammans gjorde de # förfrågan den här månaden.} other {tillsammans gjorde de # förfrågningar den här månaden.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# produkt} other {# produkter}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {och # sida till} other {och # sidor till}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {och # till} other {och # till}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Alla personer"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Ingen produkt"
 msgid "No product matches."
 msgstr "Ingen produkt matchar."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Inga produkter kvar, så den här appen ser ingenting."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Bara personen själv kan prenumerera igen, genom att bekräfta ett mejl.
 msgid "Only the team sees this"
 msgstr "Bara teamet ser detta"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Bara de här produkterna"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Bara de som svarade"
@@ -14861,6 +14878,10 @@ msgstr "Bara ditt team ser det här namnet."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Bara ditt team ser detta. Skriv @ för att nämna någon."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Bara:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Produktionsbackend"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "De adresser {first} kan välja i Från-fältet."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Appregistreringen du skapade för Yuva behövs inte längre heller: radera den i Microsoft Entra › Appregistreringar."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Appen ser bara konversationer och personer från de ikryssade produkterna och kan inte hantera arbetsytan."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Artikeln ”{title}” publicerades"
@@ -22873,6 +22899,10 @@ msgstr "Den här adressen avregistrerade sig från den här listan. Bara persone
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Detta tar också bort dig från varje arbetsyta du tillhör. Dina inlägg finns kvar, visade som från en raderad läsare."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Den här appen ber om att hantera arbetsytan, så den kan inte begränsas till vissa produkter: den ser alla produkter som du ser."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Det här utskicket är inte längre ett utkast, så det kan inte ändras."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail och de flesta e-postappar exporterar en mapp som
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Torsdag"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Kryssa i minst en produkt eller välj Alla produkter."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Din egen övervakning skickar sitt tillstånd, inklusive larm från Aler
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Dina personliga makron"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "din personliga brevlåda"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, other {이후 아무도 답하지 않은 가져온 �
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, other {합쳐서 이번 달에 #건을 요청했습니다.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, other {제품 #개}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, other {외 #페이지}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, other {외 #개}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "모든 사람"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "제품 없음"
 msgid "No product matches."
 msgstr "일치하는 제품이 없습니다."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "남은 제품이 없어 이 앱은 아무것도 볼 수 없습니다."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "본인만 메일을 확인해 다시 구독할 수 있습니다."
 msgid "Only the team sees this"
 msgstr "팀만 볼 수 있음"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "이 제품만"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "답한 사람만"
@@ -14861,6 +14878,10 @@ msgstr "팀만 이 이름을 볼 수 있습니다."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "팀만 볼 수 있습니다. @를 입력해 멘션하세요."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "다음만:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "프로덕션 백엔드"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "{first}이(가) 보낸 사람 필드에서 선택할 수 있는 주소�
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Yuva용으로 만든 앱 등록도 더 이상 필요하지 않습니다. Microsoft Entra › 앱 등록에서 삭제하세요."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "앱은 선택한 제품의 대화와 사람만 볼 수 있으며 워크스페이스는 관리할 수 없습니다."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "문서 “{title}”을(를) 게시했습니다"
@@ -22873,6 +22899,10 @@ msgstr "이 주소는 이 리스트의 구독을 취소했습니다. 본인만 �
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "내가 속한 모든 워크스페이스에서도 나가게 됩니다. 내 게시물은 남으며 삭제된 독자가 쓴 것으로 표시됩니다."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "이 앱은 워크스페이스 관리 권한을 요청하므로 일부 제품으로 제한할 수 없습니다. 회원님이 보는 모든 제품을 볼 수 있습니다."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "이 일괄 발송은 더 이상 초안이 아니므로 변경할 수 없습니다."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail 및 대부분의 메일 앱은 폴더를 .mbox �
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "목요일"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "제품을 하나 이상 선택하거나 모든 제품을 선택하세요."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "자체 모니터링 도구가 상태를 보냅니다. Alertmanager와 Gr
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "내 개인 매크로"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "내 개인 메일함"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

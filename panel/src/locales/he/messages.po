@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {שיחה מיובאת # שאיש לא כתב ב
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {יחד הן ביצעו בקשה # החודש.} other {יחד הן ביצעו # בקשות החודש.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {מוצר #} two {# מוצרים} other {# מוצרים}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {ועוד דף #} two {ועוד # דפים} other {ועוד # דפים}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {ועוד #} two {ועוד #} other {ועוד #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "כל האנשים"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "ללא מוצר"
 msgid "No product matches."
 msgstr "אין מוצר תואם."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "לא נשארו מוצרים, ולכן האפליקציה הזו לא רואה כלום."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "רק האדם יכול להירשם שוב, באישור אימייל."
 msgid "Only the team sees this"
 msgstr "רק הצוות רואה את זה"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "רק המוצרים האלה"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "רק מי שהשיבו"
@@ -14861,6 +14878,10 @@ msgstr "רק הצוות שלכם רואה את השם הזה."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "רק הצוות שלך רואה זאת. הקלידו @ כדי לתייג מישהו."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "רק:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "צד שרת של הייצור"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "הכתובות ש-{first} יכול לבחור בשדה ״מאת״."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "גם רישום האפליקציה שיצרת עבור Yuva כבר לא נחוץ: מחק אותו ב-Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "האפליקציה רואה רק שיחות ואנשים של המוצרים המסומנים, ואינה יכולה לנהל את סביבת העבודה."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "המאמר “{title}” פורסם"
@@ -22873,6 +22899,10 @@ msgstr "הכתובת הזאת הסירה את עצמה מהרשימה הזאת. 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "זה מסיר אותך גם מכל סביבת עבודה ששייכת אליה. הפוסטים שלך נשארים, ומוצגים כאילו מקורא שנמחק."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "האפליקציה הזו מבקשת לנהל את סביבת העבודה, ולכן אי אפשר להגביל אותה לחלק מהמוצרים: היא רואה כל מוצר שאתם רואים."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "השליחה ההמונית הזאת כבר לא טיוטה, ולכן אי אפשר לשנות אותה."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail ורוב אפליקציות הדואר מייצ�
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "יום חמישי"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "סמנו לפחות מוצר אחד, או בחרו כל המוצרים."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "מערכת הניטור שלכם שולחת את מצבה, כולל הת
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "המאקרו האישיים שלכם"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "התיבה האישית שלכם"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

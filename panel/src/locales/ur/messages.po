@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# درآمد شدہ گفتگو جس میں اس
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {مجموعی طور پر اس مہینے انہوں نے # درخواست کی۔} other {مجموعی طور پر اس مہینے انہوں نے # درخواستیں کیں۔}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# پروڈکٹ} other {# پروڈکٹس}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {اور # صفحہ} other {اور # صفحات}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {اور # مزید} other {اور # مزید}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "تمام لوگ"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "کوئی پروڈکٹ نہیں"
 msgid "No product matches."
 msgstr "کوئی پروڈکٹ میل نہیں کھاتی۔"
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "کوئی پروڈکٹ باقی نہیں، اس لیے یہ ایپ کچھ نہیں دیکھتی۔"
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "صرف وہ شخص دوبارہ سبسکرائب کر سکتا ہے، م
 msgid "Only the team sees this"
 msgstr "صرف ٹیم دیکھتی ہے"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "صرف یہ پروڈکٹس"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "صرف جنہوں نے جواب دیا"
@@ -14861,6 +14878,10 @@ msgstr "یہ نام صرف آپ کی ٹیم دیکھتی ہے۔"
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "اسے صرف آپ کی ٹیم دیکھتی ہے۔ کسی کا ذکر کرنے کے لیے @ لکھیں۔"
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "صرف:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "پروڈکشن بیک اینڈ"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "وہ ایڈریس جو {first} From فیلڈ میں منتخب کر سک
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "جو ایپ رجسٹریشن آپ نے Yuva کے لیے بنائی اس کی بھی اب ضرورت نہیں: اسے Microsoft Entra › App registrations میں حذف کریں۔"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "ایپ صرف منتخب پروڈکٹس کی گفتگو اور لوگوں کو دیکھتی ہے اور ورک اسپیس کا انتظام نہیں کر سکتی۔"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "مضمون “{title}” شائع کر دیا گیا"
@@ -22873,6 +22899,10 @@ msgstr "اس پتے نے اس لسٹ سے ان سبسکرائب کیا۔ صرف 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "اس سے آپ ہر اس ورک اسپیس سے بھی ہٹ جاتے ہیں جس کے آپ رکن ہیں۔ آپ کی پوسٹس رہتی ہیں، حذف شدہ قاری کی طرف سے دکھائی جاتی ہیں۔"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "یہ ایپ ورک اسپیس کا انتظام کرنے کی اجازت مانگتی ہے، اس لیے اسے کچھ پروڈکٹس تک محدود نہیں کیا جا سکتا: آپ جو بھی پروڈکٹ دیکھتے ہیں، یہ وہ سب دیکھتی ہے۔"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "یہ براڈکاسٹ اب مسودہ نہیں، اس لیے اسے بدلا نہیں جا سکتا۔"
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird، Apple Mail اور زیادہ تر میل ایپس فولڈ
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "جمعرات"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "کم از کم ایک پروڈکٹ منتخب کریں، یا تمام پروڈکٹس چنیں۔"
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "آپ کی اپنی نگرانی اپنی حالت بھیجتی ہے، ب
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "آپ کے ذاتی میکروز"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "آپ کا ذاتی میل باکس"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

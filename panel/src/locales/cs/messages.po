@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# importovanou konverzaci, do které od té dob
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {dohromady provedli # požadavek tento měsíc.} few {dohromady provedli # požadavky tento měsíc.} many {dohromady provedli # požadavku tento měsíc.} other {dohromady provedli # požadavků tento měsíc.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# produkt} few {# produkty} many {# produktu} other {# produktů}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {a # další stránka} few {a # další stránky} many {a # další stránky} other {a # dalších stránek}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {a # další} few {a # další} many {a # dalšího} other {a # dalších}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Všechny lidi"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Žádný produkt"
 msgid "No product matches."
 msgstr "Žádný produkt neodpovídá."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Nezbyl žádný produkt, takže tato aplikace nic nevidí."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Znovu se k odběru může přihlásit jen sama osoba potvrzením zprávy
 msgid "Only the team sees this"
 msgstr "Vidí to jen tým"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Jen tyto produkty"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Jen ti, kdo odpověděli"
@@ -14861,6 +14878,10 @@ msgstr "Tento název vidí jen váš tým."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Vidí to jen váš tým. Zadáním @ někoho zmíníte."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Jen:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Produkční backend"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Adresy, které může {first} vybrat v poli Od."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Registrace aplikace, kterou jste pro Yuvu vytvořili, už také není potřeba: smažte ji v Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Aplikace vidí jen konverzace a lidi u zaškrtnutých produktů a nemůže spravovat pracovní prostor."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Článek „{title}“ byl zveřejněn"
@@ -22873,6 +22899,10 @@ msgstr "Tato adresa se odhlásila z této skupiny. Vrátit se může jen sama os
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tím vás také odebereme ze všech pracovních prostorů, do kterých patříte. Vaše příspěvky zůstanou, zobrazené jako od smazaného čtenáře."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Tato aplikace žádá o správu pracovního prostoru, proto ji nelze omezit na některé produkty: vidí každý produkt, který vidíte vy."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Tato hromadná zpráva už není koncept, takže ji nelze změnit."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail a většina poštovních aplikací exportuje slo
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Čtvrtek"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Zaškrtněte alespoň jeden produkt, nebo zvolte Všechny produkty."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Vaše monitorování posílá svůj stav, včetně výstrah Alertmanager
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Vaše osobní makra"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "vaše osobní schránka"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

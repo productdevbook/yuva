@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# uvožen pogovor, v katerega od takrat nihče 
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {skupaj so ta mesec naredili # zahtevek.} two {skupaj so ta mesec naredili # zahtevka.} few {skupaj so ta mesec naredili # zahtevke.} other {skupaj so ta mesec naredili # zahtevkov.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# izdelek} two {# izdelka} few {# izdelki} other {# izdelkov}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {in še # stran} two {in še # strani} few {in še # strani} other {in še # strani}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {in še #} two {in še #} few {in še #} other {in še #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Vse osebe"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Brez izdelka"
 msgid "No product matches."
 msgstr "Noben izdelek ne ustreza."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Ni ostalo nobenega izdelka, zato ta aplikacija ne vidi ničesar."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Znova se lahko naroči samo oseba sama s potrditvijo sporočila."
 msgid "Only the team sees this"
 msgstr "To vidi samo ekipa"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Samo ti izdelki"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Samo tisti, ki so odgovorili"
@@ -14861,6 +14878,10 @@ msgstr "To ime vidi samo vaša ekipa."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "To vidi samo vaša ekipa. Natipkajte @, da koga omenite."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Samo:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Produkcijsko zaledje"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Naslovi, ki jih {first} lahko izbere v polju Od."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Registracija aplikacije, ki ste jo ustvarili za Yuvo, tudi ni več potrebna: izbrišite jo v Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Aplikacija vidi samo pogovore in osebe označenih izdelkov in ne more upravljati delovnega prostora."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Članek „{title}“ je bil objavljen"
@@ -22873,6 +22899,10 @@ msgstr "Ta naslov se je odjavil s tega seznama. Vrniti se lahko samo oseba sama:
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "S tem vas odstranimo tudi iz vseh delovnih prostorov, v katerih ste. Vaše objave ostanejo, prikazane kot od izbrisanega bralca."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Ta aplikacija zahteva upravljanje delovnega prostora, zato je ni mogoče omejiti na nekatere izdelke: vidi vsak izdelek, ki ga vidite vi."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "To množično sporočilo ni več osnutek, zato ga ni mogoče spremeniti."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail in večina poštnih aplikacij izvozi mapo kot da
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Četrtek"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Označite vsaj en izdelek ali izberite Vsi izdelki."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Vaše spremljanje pošilja svoje stanje, tudi opozorila Alertmanagerja i
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Vaši osebni makri"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "vaš osebni predal"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

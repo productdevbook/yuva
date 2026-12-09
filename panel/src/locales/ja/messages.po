@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, other {その後誰も書き込んでいないイン
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, other {合計で今月 # 件のリクエストがありました。}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, other {#件の製品}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, other {ほか # ページ}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, other {ほか#件}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "すべての人"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "製品なし"
 msgid "No product matches."
 msgstr "一致する製品はありません。"
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "製品が残っていないため、このアプリは何も見られません。"
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "本人が、メールを確認して再登録する場合のみ可能で
 msgid "Only the team sees this"
 msgstr "チームのみ閲覧可"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "これらの製品のみ"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "返信した人のみ"
@@ -14861,6 +14878,10 @@ msgstr "この名前はチームのみに表示されます。"
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "チームだけが閲覧できます。@ でメンションできます。"
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "対象:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "本番バックエンド"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "{first} さんが From 欄で選べるアドレス。"
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Yuva 用に作成したアプリの登録ももう必要ありません。Microsoft Entra › アプリの登録 で削除してください。"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "アプリはチェックした製品の会話と人物だけを見ることができ、ワークスペースは管理できません。"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "記事「{title}」を公開しました"
@@ -22873,6 +22899,10 @@ msgstr "このアドレスはこのリストを配信停止しました。戻れ
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "所属しているすべてのワークスペースからも退出します。あなたの投稿は残り、削除された閲覧者からのものとして表示されます。"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "このアプリはワークスペースの管理を求めているため、一部の製品に制限できません。あなたが見られるすべての製品が見えます。"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "この一斉配信はドラフトではなくなったため、変更できません。"
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird、Apple Mail、ほとんどのメールアプリでは、フ
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "木曜日"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "製品を1つ以上チェックするか、すべてのプロダクトを選んでください。"
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "自社の監視ツールが状態を送ります。Alertmanager や Graf
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "個人用マクロ"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "あなたの個人用メールボックス"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

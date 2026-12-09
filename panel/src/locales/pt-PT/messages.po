@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {# conversa importada em que ninguém escreveu d
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {juntos fizeram # pedido neste mês.} other {juntos fizeram # pedidos neste mês.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# produto} other {# produtos}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {e mais # página} other {e mais # páginas}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {e mais #} other {e mais #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Todas as pessoas"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Nenhum produto"
 msgid "No product matches."
 msgstr "Nenhum produto corresponde."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Não resta nenhum produto, por isso esta aplicação não vê nada."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Só a própria pessoa pode se subscrever de novo, confirmando um e-mail.
 msgid "Only the team sees this"
 msgstr "Só a equipa vê isto"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Apenas estes produtos"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Só quem respondeu"
@@ -14861,6 +14878,10 @@ msgstr "Só a sua equipa vê este nome."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Só a sua equipa vê isto. Escreva @ para mencionar alguém."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Apenas:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Backend de produção"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Os endereços que {first} pode escolher no campo De."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "O registo de aplicação que você criou para o Yuva também não é mais necessário: elimine-o no Microsoft Entra › Registos de aplicações."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "A aplicação vê apenas as conversas e as pessoas dos produtos assinalados e não pode gerir o workspace."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "O artigo “{title}” foi publicado"
@@ -22873,6 +22899,10 @@ msgstr "Este endereço cancelou a subscrição nesta lista. Só a própria pesso
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Isso também remove você de todos os espaços de trabalho de que participa. Suas publicações permanecem, mostradas como de um leitor eliminado."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Esta aplicação pede para gerir o workspace, por isso não pode ser limitada a alguns produtos: vê todos os produtos que vê."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Este envio não é mais um rascunho, então não pode ser alterado."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail e a maioria dos apps de e-mail exportam uma past
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Quinta-feira"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Assinale pelo menos um produto ou escolha Todos os produtos."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "A sua própria monitorização envia o estado, incluindo alertas do Aler
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "As suas macros pessoais"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "a sua caixa pessoal"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

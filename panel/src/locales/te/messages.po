@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {ఆ తర్వాత ఎవరూ రాయ�
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {అవి కలిసి ఈ నెల # అభ్యర్థన చేశాయి.} other {అవి కలిసి ఈ నెల # అభ్యర్థనలు చేశాయి.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# ఉత్పత్తి} other {# ఉత్పత్తులు}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {మరియు మరో # పేజీ} other {మరియు మరో # పేజీలు}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {మరో #} other {మరో #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "అందరు వ్యక్తులు"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "ఉత్పత్తి లేదు"
 msgid "No product matches."
 msgstr "ఏ ఉత్పత్తీ సరిపోలలేదు."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "ఉత్పత్తులు ఏవీ మిగలలేదు, కాబట్టి ఈ యాప్‌కు ఏమీ కనిపించదు."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "వ్యక్తి మాత్రమే మళ్లీ సబ్‌
 msgid "Only the team sees this"
 msgstr "బృందం మాత్రమే దీన్ని చూస్తుంది"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "ఈ ఉత్పత్తులు మాత్రమే"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "జవాబిచ్చిన వారు మాత్రమే"
@@ -14861,6 +14878,10 @@ msgstr "మీ బృందం మాత్రమే ఈ పేరును చ�
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "మీ టీమ్ మాత్రమే దీన్ని చూస్తుంది. ఎవరినైనా ప్రస్తావించడానికి @ టైప్ చేయండి."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "మాత్రమే:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "ప్రొడక్షన్ బ్యాకెండ్"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "{first} From ఫీల్డ్‌లో ఎంచుకోగల చి
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "మీరు Yuva కోసం సృష్టించిన యాప్ నమోదు కూడా ఇకపై అవసరం లేదు: Microsoft Entra › App registrations లో దాన్ని తొలగించండి."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "యాప్ టిక్ చేసిన ఉత్పత్తుల సంభాషణలు మరియు వ్యక్తులను మాత్రమే చూస్తుంది, వర్క్‌స్పేస్‌ను నిర్వహించలేదు."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "“{title}” కథనం ప్రచురించబడింది"
@@ -22873,6 +22899,10 @@ msgstr "ఈ చిరునామా ఈ లిస్ట్ నుండి అ�
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "ఇది మీరు సభ్యులుగా ఉన్న ప్రతి వర్క్‌స్పేస్ నుండి కూడా మిమ్మల్ని తొలగిస్తుంది. మీ పోస్ట్‌లు ఉంటాయి, తొలగించిన పాఠకుని నుండి అన్నట్లు చూపబడతాయి."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "ఈ యాప్ వర్క్‌స్పేస్‌ను నిర్వహించడానికి అనుమతి కోరుతోంది, కాబట్టి దీన్ని కొన్ని ఉత్పత్తులకే పరిమితం చేయలేము: మీరు చూసే ప్రతి ఉత్పత్తిని ఇది చూస్తుంది."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "ఈ బ్రాడ్‌కాస్ట్ ఇకపై డ్రాఫ్ట్ కాదు, కాబట్టి దాన్ని మార్చలేము."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail మరియు చాలా మెయిల్ 
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "గురువారం"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "కనీసం ఒక ఉత్పత్తిని టిక్ చేయండి, లేదా అన్ని ఉత్పత్తులు ఎంచుకోండి."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "మీ స్వంత పర్యవేక్షణ తన స్థ�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "మీ వ్యక్తిగత మాక్రోలు"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "మీ వ్యక్తిగత మెయిల్‌బాక్స్"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

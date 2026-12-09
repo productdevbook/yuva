@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, other {可以移除 # 个此后无人回复的导入
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, other {它们本月共发出 # 次请求。}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, other {# 个产品}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, other {另有 # 个页面}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, other {以及另外 # 个}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "所有人"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "无产品"
 msgid "No product matches."
 msgstr "没有匹配的产品。"
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "没有剩余的产品，此应用什么都看不到。"
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "只有本人可以通过确认邮件重新订阅。"
 msgid "Only the team sees this"
 msgstr "仅团队可见"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "仅限这些产品"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "仅回复过的人"
@@ -14861,6 +14878,10 @@ msgstr "只有你的团队能看到此名称。"
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "仅团队可见。输入 @ 可提及他人。"
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "仅限："
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "生产环境后端"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "{first}可在发件人字段中选择的地址。"
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "你为 Yuva 创建的应用注册也不再需要:请在 Microsoft Entra › 应用注册 中删除它。"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "应用只能看到已勾选产品的对话和人员，且无法管理工作区。"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "文章“{title}”已发布"
@@ -22873,6 +22899,10 @@ msgstr "此地址已退订此列表。只有本人才能回来:选择“给他�
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "这也会把你从所属的所有工作区中移除。你的帖子会保留,显示为已删除读者发布。"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "此应用请求管理工作区，因此无法限制在部分产品内：它能看到你能看到的所有产品。"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "此群发已不是草稿,因此无法更改。"
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird、Apple Mail 和大多数邮件应用都能把文件夹导�
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "星期四"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "请至少勾选一个产品，或选择所有产品。"
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "你自己的监控系统发送其状态，包括 Alertmanager 和 Grafan
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "你的个人宏"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "你的个人邮箱"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

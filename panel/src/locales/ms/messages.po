@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, other {# perbualan diimport yang tiada sesiapa tulis
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, other {bersama-sama mereka membuat # permintaan bulan ini.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, other {# produk}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, other {dan # halaman lagi}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, other {dan # lagi}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "Semua orang"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "Tiada produk"
 msgid "No product matches."
 msgstr "Tiada produk yang sepadan."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "Tiada produk tinggal, jadi apl ini tidak melihat apa-apa."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "Hanya orang itu boleh melanggan semula, dengan mengesahkan mel."
 msgid "Only the team sees this"
 msgstr "Hanya pasukan melihat ini"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "Hanya produk ini"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Hanya yang membalas"
@@ -14861,6 +14878,10 @@ msgstr "Hanya pasukan anda yang melihat nama ini."
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "Hanya pasukan anda melihat ini. Taip @ untuk menyebut seseorang."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "Hanya:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "Bahagian belakang pengeluaran"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "Alamat yang boleh dipilih {first} dalam medan Daripada."
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "Pendaftaran apl yang anda cipta untuk Yuva juga tidak diperlukan lagi: padam dalam Microsoft Entra › App registrations."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "Apl hanya melihat perbualan dan orang bagi produk yang ditandakan, dan tidak boleh mengurus ruang kerja."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "Artikel “{title}” telah diterbitkan"
@@ -22873,6 +22899,10 @@ msgstr "Alamat ini menyahlanggan daripada senarai ini. Hanya orang itu boleh kem
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Ini juga mengalih keluar anda daripada setiap ruang kerja yang anda sertai. Siaran anda kekal, ditunjukkan sebagai daripada pembaca yang dipadam."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "Apl ini meminta untuk mengurus ruang kerja, jadi ia tidak boleh dihadkan kepada beberapa produk: ia melihat setiap produk yang anda lihat."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Siaran ini tidak lagi draf, jadi ia tidak boleh diubah."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail dan kebanyakan apl mel mengeksport folder sebaga
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "Khamis"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "Tandakan sekurang-kurangnya satu produk, atau pilih Semua produk."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "Pemantauan anda sendiri menghantar statusnya, termasuk amaran Alertmanag
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "Makro peribadi anda"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "peti mel peribadi anda"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."

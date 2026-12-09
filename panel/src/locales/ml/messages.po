@@ -1676,9 +1676,17 @@ msgstr "{removable, plural, one {അതിനുശേഷം ആരും എഴ
 msgid "{requests, plural, one {together they made # request this month.} other {together they made # requests this month.}}"
 msgstr "{requests, plural, one {ഒരുമിച്ച് ഈ മാസം # അഭ്യർത്ഥന നടത്തി.} other {ഒരുമിച്ച് ഈ മാസം # അഭ്യർത്ഥനകൾ നടത്തി.}}"
 
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {# product} other {# products}}"
+msgstr "{rest, plural, one {# ഉൽപ്പന്നം} other {# ഉൽപ്പന്നങ്ങൾ}}"
+
 #: src/features/contact/PersonVisits.tsx
 msgid "{rest, plural, one {and # more page} other {and # more pages}}"
 msgstr "{rest, plural, one {ഒപ്പം # പേജ് കൂടി} other {ഒപ്പം # പേജുകൾ കൂടി}}"
+
+#: src/components/GrantProducts.tsx
+msgid "{rest, plural, one {and # more} other {and # more}}"
+msgstr "{rest, plural, one {ഇനിയും #} other {ഇനിയും #}}"
 
 #: src/features/reports/WhyFirstReply.tsx
 msgid "{restN} other pairs"
@@ -3479,6 +3487,7 @@ msgstr "എല്ലാ ആളുകളും"
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ReportPage.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -13478,6 +13487,10 @@ msgstr "ഉൽപ്പന്നമില്ല"
 msgid "No product matches."
 msgstr "ഒരു ഉൽപ്പന്നവും യോജിക്കുന്നില്ല."
 
+#: src/components/GrantProducts.tsx
+msgid "No products left, this app sees nothing."
+msgstr "ഉൽപ്പന്നങ്ങളൊന്നും ശേഷിക്കുന്നില്ല, അതിനാൽ ഈ ആപ്പിന് ഒന്നും കാണാനാകില്ല."
+
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
@@ -14818,6 +14831,10 @@ msgstr "ഒരു മെയിൽ സ്ഥിരീകരിച്ച് വ്
 msgid "Only the team sees this"
 msgstr "ടീമിന് മാത്രം കാണാം"
 
+#: src/features/oauth/ProductScope.tsx
+msgid "Only these products"
+msgstr "ഈ ഉൽപ്പന്നങ്ങൾ മാത്രം"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "മറുപടി നൽകിയവർ മാത്രം"
@@ -14861,6 +14878,10 @@ msgstr "നിങ്ങളുടെ ടീം മാത്രം ഈ പേര�
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Only your team sees this. Type @ to mention someone."
 msgstr "നിങ്ങളുടെ ടീം മാത്രം ഇത് കാണുന്നു. ഒരാളെ പരാമർശിക്കാൻ @ ടൈപ്പ് ചെയ്യുക."
+
+#: src/components/GrantProducts.tsx
+msgid "Only:"
+msgstr "മാത്രം:"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -16314,6 +16335,7 @@ msgstr "പ്രൊഡക്ഷൻ ബാക്കെൻഡ്"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
 #: src/features/notifications/FeedNav.tsx
+#: src/features/oauth/ProductScope.tsx
 #: src/features/overview/ProductList.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -21206,6 +21228,10 @@ msgstr "From ഫീൽഡിൽ {first}-ന് തിരഞ്ഞെടുക്
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
 msgstr "നിങ്ങൾ Yuva-യ്ക്കായി ഉണ്ടാക്കിയ ആപ്പ് രജിസ്ട്രേഷനും ഇനി ആവശ്യമില്ല: Microsoft Entra › App registrations-ൽ അത് ഇല്ലാതാക്കുക."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
+msgstr "ആപ്പിന് ടിക്ക് ചെയ്ത ഉൽപ്പന്നങ്ങളുടെ സംഭാഷണങ്ങളും ആളുകളെയും മാത്രമേ കാണാനാകൂ, വർക്ക്‌സ്‌പേസ് നിയന്ത്രിക്കാനാകില്ല."
+
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
 msgstr "“{title}” ലേഖനം പ്രസിദ്ധീകരിച്ചു"
@@ -22873,6 +22899,10 @@ msgstr "ഈ വിലാസം ഈ ലിസ്റ്റിൽ നിന്ന�
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "ഇത് നിങ്ങൾ ഉൾപ്പെട്ട എല്ലാ വർക്ക്സ്പേസിൽ നിന്നും നിങ്ങളെ നീക്കം ചെയ്യുന്നു. നിങ്ങളുടെ പോസ്റ്റുകൾ നിലനിൽക്കും, ഇല്ലാതാക്കിയ വായനക്കാരനിൽ നിന്നുള്ളതായി കാണിക്കും."
 
+#: src/features/oauth/ProductScope.tsx
+msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
+msgstr "ഈ ആപ്പ് വർക്ക്‌സ്‌പേസ് നിയന്ത്രിക്കാൻ അനുമതി ചോദിക്കുന്നു, അതിനാൽ ചില ഉൽപ്പന്നങ്ങളിലേക്ക് പരിമിതപ്പെടുത്താനാകില്ല: നിങ്ങൾ കാണുന്ന എല്ലാ ഉൽപ്പന്നവും ഇത് കാണുന്നു."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "ഈ ബ്രോഡ്കാസ്റ്റ് ഇനി ഡ്രാഫ്റ്റല്ല, അതിനാൽ മാറ്റാൻ കഴിയില്ല."
@@ -23514,6 +23544,10 @@ msgstr "Thunderbird, Apple Mail, മിക്ക മെയിൽ ആപ്പു
 #: src/lib/enums.ts
 msgid "Thursday"
 msgstr "വ്യാഴാഴ്ച"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "Tick at least one product, or choose All products."
+msgstr "കുറഞ്ഞത് ഒരു ഉൽപ്പന്നമെങ്കിലും ടിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ എല്ലാ ഉൽപ്പന്നങ്ങളും തിരഞ്ഞെടുക്കുക."
 
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Tick the addresses your team writes from, so their mail is not imported as mail from customers."
@@ -26220,6 +26254,10 @@ msgstr "നിങ്ങളുടെ സ്വന്തം നിരീക്ഷ�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Your personal macros"
 msgstr "നിങ്ങളുടെ സ്വകാര്യ മാക്രോകൾ"
+
+#: src/features/oauth/ProductScope.tsx
+msgid "your personal mailbox"
+msgstr "നിങ്ങളുടെ വ്യക്തിഗത മെയിൽബോക്സ്"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Your phone and computer stay silent in these hours; what you missed waits in the panel."
