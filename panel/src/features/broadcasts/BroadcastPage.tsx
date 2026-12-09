@@ -6,6 +6,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { BackToList } from "@/features/broadcasts/BackToList"
+import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
@@ -148,6 +149,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
       {tab === "report" && <Report b={b} />}
       {tab === "recipients" && <Recipients b={b} />}
       {tab === "broadcast" && <Details b={b} without={ASIDE_KEYS} />}
+      <Activity b={b} />
       <Suspense fallback={null}>
         {dialog === "pace" && <PaceDialog b={b} rate={rate} onClose={() => setDialog(null)} />}
         {dialog === "hours" && <HoursDialog b={b} inboxZone={inboxZone} onClose={() => setDialog(null)} />}

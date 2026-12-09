@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Activity } from "@/features/broadcasts/Activity"
 import { AudienceFields } from "@/features/broadcasts/AudienceFields"
 import { AudienceSummary } from "@/features/broadcasts/AudienceSummary"
 import { BackToList } from "@/features/broadcasts/BackToList"
@@ -270,6 +271,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             </div>
           </Box>
           {mine.length > 0 && <TestBox b={b} onOpen={() => start("test")} />}
+          <Activity b={b} />
         </div>
       </div>
       {open === "test" && (
