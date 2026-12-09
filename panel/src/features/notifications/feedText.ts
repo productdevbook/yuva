@@ -23,7 +23,7 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   mentions: ["mentioned"],
   forwards: ["forward_answer", "mail_forwarded"],
   problems: ["sla_breached", "scheduled_send_failed"],
-  approvals: ["broadcast_approval_requested"],
+  approvals: ["broadcast_approval_requested", "broadcast_changes_requested", "broadcast_approved"],
   discussions: ["discussion_post"],
 }
 
@@ -44,6 +44,8 @@ export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   sla_breached: ClockAlertIcon,
   scheduled_send_failed: MailWarningIcon,
   broadcast_approval_requested: MailCheckIcon,
+  broadcast_changes_requested: MailWarningIcon,
+  broadcast_approved: MailCheckIcon,
   discussion_post: MessagesSquareIcon,
 }
 
@@ -129,6 +131,14 @@ export function useFeedTitle() {
       case "broadcast_approval_requested": {
         const name = item.broadcast?.name ?? ""
         return who ? t`${who} asks you to approve ${name}` : t`${name} is waiting for your approval`
+      }
+      case "broadcast_changes_requested": {
+        const name = item.broadcast?.name ?? ""
+        return who ? t`${who} asks for changes to ${name}` : t`Changes were asked for in ${name}`
+      }
+      case "broadcast_approved": {
+        const name = item.broadcast?.name ?? ""
+        return who ? t`${who} approved ${name}` : t`${name} was approved`
       }
       case "discussion_post": {
         const title = item.discussion?.title ?? ""

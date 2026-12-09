@@ -4,7 +4,7 @@ import { FINISHED, isActive } from "@/features/broadcasts/broadcastQueries"
 import type { Broadcast } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 
-export const VIEWS = ["all", "drafts", "scheduled", "sending", "sent"] as const
+export const VIEWS = ["all", "drafts", "approval", "scheduled", "sending", "sent"] as const
 export type BroadcastView = (typeof VIEWS)[number]
 
 export function inView(v: BroadcastView, b: Broadcast) {
@@ -12,6 +12,7 @@ export function inView(v: BroadcastView, b: Broadcast) {
   if (v === "sending") return isActive(b)
   if (v === "scheduled") return b.state === "scheduled"
   if (v === "drafts") return b.state === "draft"
+  if (v === "approval") return b.signoff?.state === "requested"
   return true
 }
 

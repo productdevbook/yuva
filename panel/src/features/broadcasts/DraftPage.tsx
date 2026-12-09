@@ -25,6 +25,8 @@ import type { Spot } from "@/features/broadcasts/review"
 import { addressOf } from "@/features/broadcasts/sender"
 import { SaveLine } from "@/features/broadcasts/SaveLine"
 import { SenderPart } from "@/features/broadcasts/SenderField"
+import { useSignoff, useWithdrawSignoff } from "@/features/broadcasts/signoff/queries"
+import { SignoffBox } from "@/features/broadcasts/signoff/SignoffBox"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { TestForm } from "@/features/broadcasts/TestForm"
 import { BasisChoice, DelayField, TriggerEvent } from "@/features/broadcasts/TriggerFields"
@@ -40,6 +42,9 @@ import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useInboxes } from "@/lib/workspace"
 
 const MailPreview = lazy(() => import("@/features/broadcasts/MailPreview").then((m) => ({ default: m.MailPreview })))
+const AnswerDialog = lazy(() =>
+  import("@/features/broadcasts/signoff/AnswerDialog").then((m) => ({ default: m.AnswerDialog }))
+)
 const ReviewDialog = lazy(() => import("@/features/broadcasts/ReviewDialog").then((m) => ({ default: m.ReviewDialog })))
 
 function show(spot: Spot) {
@@ -64,7 +69,11 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const [tab, setTab] = useState<string | null>(null)
   const version = tab && doc && versions(doc).indexOf(tab) > 0 ? tab : null
   const own = version ? d.translations[version] : undefined
-  const [open, setOpen] = useState<"test" | "review" | null>(null)
+  const [open, setOpen] = useState<"test" | "review" | "answer" | null>(null)
+  const signoff = useSignoff(b, draft && !triggered).data
+  const withdraw = useWithdrawSignoff(b.id)
+  const pending = !!signoff && signoff.state !== "none"
+  const answering = !!signoff?.can_answer && signoff.state === "requested"
   const [askDelete, deletion] = useDeletion(b)
   const start = (what: "test" | "review") => {
     auto.flush()
@@ -86,6 +95,14 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const remove: PageAction[] =
     readOnly || !draft ? [] : [{ id: "broadcast-delete", label: t`Delete draft`, run: askDelete, destructive: true }]
   const reviewName = triggered ? t`Review and start` : t`Review and send`
+  const signoffActions: PageAction[] = [
+    ...(answering
+      ? [{ id: "broadcast-signoff-answer", label: t`Review the sign-off`, keys: "v", run: () => setOpen("answer") }]
+      : []),
+    ...(pending && !readOnly
+      ? [{ id: "broadcast-signoff-withdraw", label: t`Withdraw the sign-off`, keys: "w", run: () => withdraw.mutate() }]
+      : []),
+  ]
   usePageActions({
     title: triggered ? t`Triggered e-mail` : t`Broadcast`,
     actions: [
@@ -93,6 +110,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         ? [{ id: "broadcast-review", label: reviewName, keys: "s", run: () => start("review") }]
         : []),
       ...mine,
+      ...signoffActions,
       ...design,
       ...remove,
     ],
@@ -249,6 +267,9 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           </Part>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0">
+          {signoff && pending && (
+            <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => setOpen("answer")} />
+          )}
           {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
           <Box title={<Trans>Preview</Trans>}>
             <div className="p-4">
@@ -290,6 +311,11 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             onFix={fix}
             onClose={() => setOpen(null)}
           />
+        </Suspense>
+      )}
+      {open === "answer" && signoff && (
+        <Suspense fallback={null}>
+          <AnswerDialog b={b} signoff={signoff} review={review} onClose={() => setOpen(null)} />
         </Suspense>
       )}
       {deletion}

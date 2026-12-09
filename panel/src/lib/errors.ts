@@ -132,6 +132,16 @@ export function useErrorText() {
     if (err.code === "ses_tenant_blocked")
       return t`Amazon SES paused this inbox's tenant, or its channel lost tenant isolation, so the broadcast cannot resume. The server's operator has to fix it first.`
     if (err.code === "review_failed") return t`The review found something that blocks sending. Fix the red items first.`
+    if (err.code === "signoff_required")
+      return t`This workspace needs another owner or admin to sign off a broadcast before it is scheduled. Ask for a sign-off.`
+    if (err.code === "signoff_own_request") return t`You asked for this sign-off, so someone else has to answer it.`
+    if (err.code === "signoff_not_requested") return t`There is no sign-off waiting for an answer any more.`
+    if (err.code === "signoff_needs_two_managers")
+      return t`A sign-off needs a second owner or admin. Invite one in the team settings first.`
+    if (err.code === "changed_since_review")
+      return t`The broadcast changed after you opened it. Look at the changes again, then answer.`
+    if (err.code === "send_at_passed") return t`The time the author asked for has passed. Pick a new time.`
+    if (err.code === "member_session_required") return t`Only a signed-in member can answer a sign-off.`
     if (err.code === "audience_changed")
       return t`The number of recipients changed since you looked. Check the new count and confirm again.`
     if (err.code === "broadcasts_disabled") return t`Broadcasts are turned off on this server.`

@@ -168,6 +168,8 @@ export const keys = {
   suppressions: (ws: string, list: string, reason: string, q: string) =>
     ["ws", ws, "suppressions", list, reason, q] as const,
   broadcastRates: (ws: string) => ["ws", ws, "broadcast-rates"] as const,
+  broadcastSignoff: (ws: string, id: string, version: string) =>
+    ["ws", ws, "broadcasts", "signoff", id, version] as const,
   broadcastReview: (ws: string, id: string) => ["ws", ws, "broadcasts", "review", id] as const,
   broadcastAudience: (ws: string, id: string, audience: string) =>
     ["ws", ws, "broadcasts", "audience", id, audience] as const,

@@ -11,6 +11,9 @@ import { ConfirmSend, ConfirmTitle } from "@/features/broadcasts/ConfirmSend"
 import type { Spot } from "@/features/broadcasts/review"
 import { useSendAt } from "@/features/broadcasts/sendAt"
 import { SendWhen } from "@/features/broadcasts/SendWhen"
+import { ANYONE, RequestFields } from "@/features/broadcasts/signoff/RequestFields"
+import { useRequestSignoff } from "@/features/broadcasts/signoff/queries"
+import { useSignoff } from "@/features/broadcasts/signoff/queries"
 import { StartFields } from "@/features/broadcasts/StartFields"
 import type { Broadcast } from "@/lib/api"
 import { useInboxes } from "@/lib/workspace"
@@ -43,6 +46,11 @@ export function ReviewDialog({
   const schedule = useSchedule(b.id)
   const update = useUpdateBroadcast(b.id)
   const { mutate: save } = update
+  const policy = !!review?.items.some((i) => i.key === "signoff")
+  const signoff = useSignoff(b, policy)
+  const request = useRequestSignoff(b.id)
+  const [note, setNote] = useState("")
+  const [reviewer, setReviewer] = useState(ANYONE)
   const [confirming, setConfirming] = useState(false)
   const [confirmed, setConfirmed] = useState<number | null>(null)
   const [days, setDays] = useState(String(stored))
@@ -59,6 +67,16 @@ export function ReviewDialog({
     return () => clearTimeout(timer)
   }, [backfill, daysValid, days, stored, save])
 
+  const ready = !!review && (review.ready || review.items.every((i) => i.status !== "blocking" || i.key === "signoff"))
+  const ask = () =>
+    request.mutate(
+      {
+        note: note.trim() || undefined,
+        reviewer_id: reviewer === ANYONE ? undefined : reviewer,
+        send_at_local: send.local,
+      },
+      { onSuccess: onClose }
+    )
   const submit = () =>
     schedule.mutate(
       {
@@ -93,7 +111,15 @@ export function ReviewDialog({
     )
   return (
     <PanelDialog
-      title={triggered ? <Trans>Review and start</Trans> : <Trans>Review and send</Trans>}
+      title={
+        triggered ? (
+          <Trans>Review and start</Trans>
+        ) : policy ? (
+          <Trans>Ask for a sign-off</Trans>
+        ) : (
+          <Trans>Review and send</Trans>
+        )
+      }
       className="sm:max-w-xl"
       onClose={onClose}
     >
@@ -101,6 +127,7 @@ export function ReviewDialog({
         className="flex flex-col gap-5"
         onSubmit={(e) => {
           e.preventDefault()
+          if (policy) return ask()
           schedule.reset()
           setConfirmed(null)
           setConfirming(true)
@@ -133,11 +160,26 @@ export function ReviewDialog({
             />
           )}
           <SendWhen b={b} send={send} update={update} />
-          <ErrorAlert error={saveError ?? update.error} />
+          {policy && (
+            <>
+              <p className="text-sm text-muted-foreground">
+                <Trans>With “Send now” it goes out as soon as someone approves it.</Trans>
+              </p>
+              <RequestFields
+                signoff={signoff.data}
+                note={note}
+                reviewer={reviewer}
+                onNote={setNote}
+                onReviewer={setReviewer}
+              />
+            </>
+          )}
+          <ErrorAlert error={saveError ?? update.error ?? request.error} />
         </div>
         <SubmitRow
-          submit={<Trans>Continue</Trans>}
-          ready={!!review?.ready && send.valid && synced && allowed}
+          submit={policy ? <Trans>Ask for sign-off</Trans> : <Trans>Continue</Trans>}
+          busy={request.isPending}
+          ready={(policy ? ready : !!review?.ready) && send.valid && synced && allowed}
           onCancel={onClose}
         />
       </form>

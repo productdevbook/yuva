@@ -48,6 +48,7 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
     sender_ready: t`Sending channel`,
     deliverability: t`Deliverability`,
     approval: t`Permission to send`,
+    signoff: t`Sign-off`,
     design: t`Design`,
     audience_nonempty: t`Recipients`,
     merge_fields: t`Merge fields`,
@@ -117,6 +118,8 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
           : status?.status === "approval_requested"
             ? t`The server’s operator has not answered the request yet.`
             : t`The server’s operator has to approve broadcasts for this workspace first.`
+      case "signoff":
+        return t`Another owner or admin has to approve this broadcast before it goes out. Ask for a sign-off.`
       case "design":
         return t`Pick a design that renders without errors.`
       case "audience_nonempty":

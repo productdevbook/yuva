@@ -106,9 +106,11 @@ function Retention() {
 
 function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
   const { t, i18n } = useLingui()
-  const { canManage } = useSession()
+  const { canManage, isOwner } = useSession()
   const save = useSaveWorkspace()
   const [on, setOn] = useState(b.by_keys)
+  const [signoff, setSignoff] = useState(b.require_signoff)
+  const locked = b.require_signoff && !isOwner
   const num = new Intl.NumberFormat(i18n.locale)
   const state = {
     allowed: <Dot tone="good">{t`Can send`}</Dot>,
@@ -122,10 +124,15 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
       title={<Trans>Broadcast sending</Trans>}
       text={<Trans>The server’s operator sets the status and the daily limit; a day starts at UTC midnight.</Trans>}
       note={<Trans>Owners and admins change this setting.</Trans>}
-      changed={on !== b.by_keys}
+      changed={on !== b.by_keys || signoff !== b.require_signoff}
       saving={save.isPending}
       error={save.error}
-      onSave={() => save.mutate({ broadcasts_by_keys: on })}
+      onSave={() =>
+        save.mutate({
+          broadcasts_by_keys: on,
+          ...(signoff !== b.require_signoff && { broadcasts_require_signoff: signoff }),
+        })
+      }
     >
       <StatusNotice />
       {b.mode !== "off" && (
@@ -174,6 +181,28 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
               }
               checked={on}
               onChange={setOn}
+            />
+          )}
+          {canManage && (
+            <CheckLine
+              id="broadcasts-require-signoff"
+              title={<Trans>Broadcasts need a sign-off</Trans>}
+              hint={
+                locked ? (
+                  <Trans>
+                    Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn
+                    this off again.
+                  </Trans>
+                ) : (
+                  <Trans>
+                    Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two
+                    owners or admins, and only an owner can turn it off again.
+                  </Trans>
+                )
+              }
+              checked={signoff}
+              disabled={locked}
+              onChange={setSignoff}
             />
           )}
         </>

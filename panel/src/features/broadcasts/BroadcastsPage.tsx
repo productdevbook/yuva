@@ -10,6 +10,7 @@ import { inView, VIEWS, whenOf, type BroadcastView } from "@/features/broadcasts
 import { useListNames } from "@/features/broadcasts/trigger"
 import type { Broadcast } from "@/lib/api"
 import { formatDateTime, formatShort } from "@/lib/format"
+import { useSession } from "@/lib/session"
 import { productOf, useProducts } from "@/lib/products"
 
 function About({ b }: { b: Broadcast }) {
@@ -32,10 +33,12 @@ export function BroadcastsPage() {
   const names: Record<BroadcastView, string> = {
     all: t`All`,
     drafts: t`Drafts`,
+    approval: t`Awaiting sign-off`,
     scheduled: t`Scheduled`,
     sending: t`Sending`,
     sent: t({ message: "Sent", context: "broadcast state" }),
   }
+  const signoffOn = !!useSession().membership.workspace.broadcasts?.require_signoff
   const sent = (b: Broadcast) => b.counts.sent > 0
   return (
     <BroadcastListPage
@@ -45,7 +48,7 @@ export function BroadcastsPage() {
       create={t`New broadcast`}
       search={t`Search broadcasts`}
       empty={{ icon: <MegaphoneIcon />, title: <Trans>No broadcasts yet</Trans> }}
-      views={VIEWS.map((v) => [v, names[v]])}
+      views={VIEWS.filter((v) => v !== "approval" || signoffOn).map((v) => [v, names[v]])}
       matches={inView}
       about={About}
       note={
