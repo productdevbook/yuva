@@ -26,7 +26,7 @@ const PAGES = 10
 
 type SlaTarget = ConversationSlaTarget["target"]
 
-type Late = { c: ConversationListItem; target?: SlaTarget; at: string; met?: string }
+type Late = { c: ConversationListItem; target: SlaTarget; at?: string; met?: string; answered: boolean }
 
 export function breachRange(period: ReportPeriod) {
   return {
@@ -62,11 +62,11 @@ function useLate(period: ReportPeriod) {
   })
   const { sla_breached_after: since, sla_breached_before: until } = range
   const items: Late[] = (list.data?.items ?? []).map((c) => {
-    const breached = (c.sla?.targets ?? []).filter((x) => x.breached_at)
-    const hit = breached.find((x) => x.breached_at! >= since && x.breached_at! < until) ?? breached[0]
-    return { c, target: hit?.target, at: hit?.breached_at ?? c.last_activity_at ?? since, met: hit?.met_at }
+    const hit = c.sla?.targets.find((x) => x.breached_at && x.breached_at >= since && x.breached_at < until)
+    if (hit) return { c, target: hit.target, at: hit.breached_at, met: hit.met_at, answered: !!hit.met_at }
+    return { c, target: "next_reply", answered: true }
   })
-  items.sort((a, b) => Number(!!a.met) - Number(!!b.met) || b.at.localeCompare(a.at))
+  items.sort((a, b) => Number(a.answered) - Number(b.answered) || (b.at ?? since).localeCompare(a.at ?? since))
   return { items, loading: list.isPending, complete: list.data?.complete ?? true }
 }
 
@@ -76,7 +76,7 @@ function Row({ late, now }: { late: Late; now: number }) {
   const members = useMemberMap()
   const inboxes = useInboxes().data ?? []
   const policies = useSlaPolicies().data ?? []
-  const { c, target, at, met } = late
+  const { c, target, at, met, answered } = late
   const product = inboxes.find((i) => i.id === c.inbox_id)?.name
   const policy = policies.find((p) => p.id === c.sla?.policy_id)?.name
   const who = c.assignee_id ? members.get(c.assignee_id) : undefined
@@ -85,14 +85,14 @@ function Row({ late, now }: { late: Late; now: number }) {
     next_reply: t`Next reply`,
     resolution: t`Resolution`,
   }
-  const by = formatSpan(Math.max(60, ((met ? Date.parse(met) : now) - Date.parse(at)) / 1000), i18n.locale)
+  const by = at && formatSpan(Math.max(60, ((met ? Date.parse(met) : now) - Date.parse(at)) / 1000), i18n.locale)
   return (
     <li className="border-t">
       <Link
         to={`/inbox/${c.id}`}
         className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted sm:px-[18px] md:grid-cols-[1rem_minmax(0,1fr)_10rem_10rem_1.75rem_5rem]"
       >
-        {met ? (
+        {answered ? (
           <CheckIcon aria-label={t`Answered late`} className="size-4 text-muted-foreground" />
         ) : (
           <ClockAlertIcon aria-label={t`Still late`} className="size-4 text-late" />
@@ -109,13 +109,15 @@ function Row({ late, now }: { late: Late; now: number }) {
         </span>
         <span className="flex flex-col text-[13px] max-md:hidden">
           <span className="truncate">{policy}</span>
-          <span className="truncate text-muted-foreground">{target && targets[target]}</span>
+          <span className="truncate text-muted-foreground">{targets[target]}</span>
         </span>
-        <span className={met ? "text-[13px]" : "text-[13px] font-medium text-late"}>
-          {met ? <Trans>answered {by} late</Trans> : <Trans>{by} over</Trans>}
+        <span className={answered ? "text-[13px]" : "text-[13px] font-medium text-late"}>
+          {!by ? <Trans>answered late</Trans> : met ? <Trans>answered {by} late</Trans> : <Trans>{by} over</Trans>}
         </span>
         <span className="max-md:hidden">{who && <PersonAvatar name={memberName(who)} size="sm" />}</span>
-        <span className="text-end text-[13px] text-muted-foreground max-md:hidden">{formatShort(at, i18n.locale)}</span>
+        <span className="text-end text-[13px] text-muted-foreground max-md:hidden">
+          {at ? formatShort(at, i18n.locale) : "—"}
+        </span>
       </Link>
     </li>
   )
@@ -130,10 +132,10 @@ export function SlaConversations({ period }: { period: ReportPeriod }) {
   const [q, setQ] = useState("")
   const [all, setAll] = useState(false)
   const number = new Intl.NumberFormat(i18n.locale)
-  const late = items.filter((x) => !x.met).length
+  const late = items.filter((x) => !x.answered).length
   const needle = q.trim().toLocaleLowerCase(i18n.locale)
   const shown = items
-    .filter((x) => show === "all" || (show === "late" ? !x.met : !!x.met))
+    .filter((x) => show === "all" || (show === "late" ? !x.answered : x.answered))
     .filter(
       (x) =>
         !needle ||
