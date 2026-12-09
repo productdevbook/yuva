@@ -52,7 +52,7 @@ export function Toasts() {
   return (
     <ToastProvider toastManager={toast}>
       <ToastPortal>
-        <ToastViewport aria-label={t`Notifications`}>
+        <ToastViewport aria-label={t`Notifications`} className="bottom-[calc(1rem+var(--tab-inset))]">
           <List />
         </ToastViewport>
       </ToastPortal>

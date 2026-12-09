@@ -37,7 +37,7 @@ export function DayBars({ days, count, label }: { days: Day[]; count: number; la
   const known = new Map(days.map((d) => [d.date, d]))
   const length = Math.max(count, days.length)
   return (
-    <span role="img" aria-label={label} className="flex h-6 gap-0.5">
+    <span role="img" aria-label={label} className="flex h-6 w-full max-w-56 justify-end gap-0.5 overflow-hidden">
       {Array.from({ length }, (_, i) => shift(last, i - length + 1)).map((date) => {
         const day = known.get(date)
         const said = day?.uptime === undefined ? day && text.component[day.state] : percent(day.uptime)
@@ -46,7 +46,7 @@ export function DayBars({ days, count, label }: { days: Day[]; count: number; la
             key={date}
             title={[formatDate(date, i18n.locale), said].filter(Boolean).join(" · ")}
             className={cn(
-              "min-w-0.5 flex-1 rounded-[2px]",
+              "w-1.5 shrink-0 rounded-[2px]",
               day?.uptime === undefined ? "bg-muted-foreground/15" : TONE[day.state]
             )}
           />
