@@ -2,6 +2,7 @@ import { keepPreviousData, useQueries, useQuery } from "@tanstack/react-query"
 
 import {
   api,
+  joinArrays,
   unwrap,
   type ChannelKind,
   type ConversationListItem,
@@ -117,7 +118,7 @@ function reportQuery(ws: string, q: ReportQuery, zone: ReportZone) {
   const query = reportParams(q, zone)
   return {
     queryKey: [...keys.stats(ws), "report", query],
-    queryFn: () => unwrap(api.GET("/v1/reports", { params: { query } })),
+    queryFn: () => unwrap(api.GET("/v1/reports", { params: { query }, querySerializer: joinArrays("group_by") })),
     staleTime: 60_000,
     placeholderData: keepPreviousData,
   }
@@ -137,7 +138,11 @@ export function useProductReports(productIds: string[], q: ReportQuery) {
 
 export function downloadReport(q: ReportQuery, zone: ReportZone) {
   return saveDownload(
-    api.GET("/v1/reports/export", { params: { query: reportParams(q, zone) }, parseAs: "blob" }),
+    api.GET("/v1/reports/export", {
+      params: { query: reportParams(q, zone) },
+      querySerializer: joinArrays("group_by"),
+      parseAs: "blob",
+    }),
     `yuva-report-${q.from}-${q.to}.csv`
   )
 }

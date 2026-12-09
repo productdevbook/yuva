@@ -437,6 +437,19 @@ export function currentWorkspace() {
 
 export const api = createClient<paths>({ baseUrl: window.location.origin, credentials: "same-origin" })
 
+export function joinArrays(...names: string[]) {
+  return (query: Record<string, unknown>) => {
+    const out = new URLSearchParams()
+    for (const [key, value] of Object.entries(query)) {
+      if (value === undefined || value === null) continue
+      if (!Array.isArray(value)) out.append(key, String(value))
+      else if (names.includes(key)) out.append(key, value.join(","))
+      else for (const v of value) out.append(key, String(v))
+    }
+    return out.toString()
+  }
+}
+
 api.use({
   onRequest({ request }) {
     if (workspaceId && !request.headers.has("Yuva-Workspace")) {

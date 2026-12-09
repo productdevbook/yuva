@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { api, unwrap } from "@/lib/api"
+import { api, joinArrays, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import type { components } from "@/lib/schema.gen"
 import { useSession } from "@/lib/session"
@@ -28,6 +28,7 @@ export function useFeed({ events, unread, state, product }: FeedFilter) {
               limit: 50,
             },
           },
+          querySerializer: joinArrays("event"),
         })
       ),
     initialPageParam: undefined as string | undefined,

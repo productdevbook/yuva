@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { contactQuery, type Attributes } from "@/features/contact/queries"
-import { api, unwrap, type SavedView } from "@/lib/api"
+import { api, joinArrays, unwrap, type SavedView } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import type { components } from "@/lib/schema.gen"
 import { useSession } from "@/lib/session"
@@ -37,6 +37,7 @@ export function useContactTimeline(id: string, kinds: TimelineKind[]) {
             path: { contactId: id },
             query: { kinds: kinds.length > 0 ? kinds : undefined, cursor: pageParam, limit: 25 },
           },
+          querySerializer: joinArrays("kinds"),
         })
       ),
     initialPageParam: undefined as string | undefined,
