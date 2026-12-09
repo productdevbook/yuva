@@ -11,14 +11,17 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { IssueDialog } from "@/features/linking/IssueDialog"
+import { AssigneeSide } from "@/features/discussions/AssigneeSide"
+import { Voters } from "@/features/roadmap/Voters"
 import { StageIcon } from "@/features/roadmap/StageIcon"
 import { useStageChanges, useUnlinkIssue, type Board } from "@/features/roadmap/queries"
 import type { Discussion, IdeaStage } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
+import { useAltKey } from "@/hooks/use-alt-key"
 import { formatDate, formatDateTime } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { usePageActions } from "@/lib/pageActions"
-import { SHORTCUTS } from "@/lib/shortcuts"
+import { alt, SHORTCUTS } from "@/lib/shortcuts"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
 function Issues({ idea }: { idea: Discussion }) {
@@ -146,6 +149,18 @@ export function StageBadge({ stage }: { stage: IdeaStage }) {
 export function IdeaAside({ idea, board }: { idea: Discussion; board?: Board }) {
   const { t, i18n } = useLingui()
   const product = productOf(useProducts(), board?.inbox_id ?? idea.inbox_id ?? null)
+  const [voters, setVoters] = useState(false)
+  useAltKey("KeyV", () => idea.votes > 0 && setVoters(true))
+  usePageActions(
+    {
+      title: t`Votes`,
+      actions:
+        idea.votes > 0
+          ? [{ id: "idea-voters", label: t`Who voted`, keys: `${alt} v`, run: () => setVoters(true) }]
+          : [],
+    },
+    false
+  )
   const address = board?.public && idea.state === "published" ? `${board.url}/ideas/${idea.id}` : ""
   return (
     <>
@@ -169,7 +184,13 @@ export function IdeaAside({ idea, board }: { idea: Discussion; board?: Board }) 
           {new Intl.NumberFormat(i18n.locale).format(idea.votes)}{" "}
           <span className="text-sm font-normal text-muted-foreground">{t`votes`}</span>
         </p>
+        {idea.votes > 0 && (
+          <Button variant="outline" size="sm" className="self-start" title={`${alt} V`} onClick={() => setVoters(true)}>
+            <Trans>Who voted</Trans>
+          </Button>
+        )}
       </Side>
+      <AssigneeSide d={idea} />
       {product && board && (
         <Side title={<Trans>Product</Trans>}>
           <span className="flex items-center gap-2">
@@ -181,6 +202,7 @@ export function IdeaAside({ idea, board }: { idea: Discussion; board?: Board }) 
       )}
       <Issues idea={idea} />
       <History idea={idea} />
+      {voters && <Voters id={idea.id} onClose={() => setVoters(false)} />}
       {address && (
         <Side title={<Trans>Public address</Trans>}>
           <span className="rounded-md bg-muted px-2 py-1.5 font-mono text-xs" dir="ltr">

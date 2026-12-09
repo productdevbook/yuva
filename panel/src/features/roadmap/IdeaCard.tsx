@@ -50,6 +50,10 @@ export function IdeaCard({
   const linked = idea.linked_count ?? 0
   const pending = idea.pending_posts ?? 0
   const issue = idea.issues?.[0]
+  const names = (idea.linked_contacts ?? [])
+    .map((c) => c.name)
+    .filter(Boolean)
+    .join(", ")
   const product = inboxId && (products?.length ?? 0) > 1 ? productOf(products, inboxId) : undefined
   return (
     <Item
@@ -90,6 +94,11 @@ export function IdeaCard({
             {title}
           </Link>
         </ItemTitle>
+        {names && (
+          <span className="truncate text-xs text-muted-foreground" dir="auto">
+            {names}
+          </span>
+        )}
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {product && <ProductMark inbox={product.inbox} size="sm" />}
           {linked > 0 ? (
