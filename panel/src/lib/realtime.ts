@@ -72,6 +72,7 @@ export function useRealtime(ws: string, memberId: string) {
     let timer: ReturnType<typeof setTimeout> | undefined
     let stopped = false
     let hidden = false
+    let wasLive = false
     const ctx = { ws, memberId }
 
     const connect = () => {
@@ -95,6 +96,8 @@ export function useRealtime(ws: string, memberId: string) {
             void qc.refetchQueries({ predicate: (q) => q.state.status === "error", type: "active" })
             void qc.invalidateQueries({ queryKey: [...keys.status(ws), "notices"] })
           }
+          if (wasLive) void qc.invalidateQueries({ queryKey: keys.feed(ws) })
+          wasLive = true
           attempt = 0
           setStatus(ws, "live")
           viewingSocket = s
