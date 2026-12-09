@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, FileSpreadsheetIcon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Link } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
@@ -14,6 +14,7 @@ import { Side } from "@/components/Side"
 import { listLink, useLists } from "@/features/broadcasts/listQueries"
 import { useAddress } from "@/hooks/use-address"
 import type { MailingList } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { productOf, useProduct, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 

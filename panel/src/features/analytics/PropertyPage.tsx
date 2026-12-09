@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Navigate, Outlet, useLocation, useNavigate, useParams } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
@@ -17,6 +17,7 @@ import { useAnalyticsText } from "@/features/analytics/text"
 import { useScopedProperties, useViewNames, viewLink, VIEWS, type ViewKey } from "@/features/analytics/views"
 import { ReportPage } from "@/features/reports/ReportPage"
 import type { AnalyticsProperty } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const Filters = lazy(() => import("@/features/analytics/Filters").then((m) => ({ default: m.Filters })))

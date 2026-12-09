@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 
 import { AppHeader } from "@/app/AppHeader"
@@ -12,6 +12,7 @@ import { useInboxLink } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useAppBadge } from "@/lib/badge"
+import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useRegisterPushOnStart } from "@/lib/push"
 import { useRealtime } from "@/lib/realtime"

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { LockIcon, SendIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { Page } from "@/components/Page"
@@ -34,6 +34,7 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { designLink, useDesign } from "@/features/designs/designQueries"
 import { versions } from "@/features/designs/versions"
 import type { Broadcast } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useInboxes } from "@/lib/workspace"
 

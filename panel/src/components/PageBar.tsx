@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, EllipsisIcon } from "lucide-react"
-import { lazy } from "react"
 import { Link } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 
 const BarMenuItems = lazy(() => import("@/components/BarMenuItems").then((m) => ({ default: m.BarMenuItems })))
 

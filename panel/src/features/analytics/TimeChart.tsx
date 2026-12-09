@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { StickyNoteIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { Choices } from "@/components/Choices"
 import { ChartBlock } from "@/components/ChartBlock"
@@ -14,6 +14,7 @@ import { QueryProblem } from "@/features/analytics/QueryProblem"
 import { useAnalytics, useAnnotations, useShare } from "@/features/analytics/queries"
 import { grainFor, grainsFor, type Grain, pickGrain, scopeOf, useView } from "@/features/analytics/state"
 import { formatMetric, isFractional, num, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
+import { lazy } from "@/lib/lazy"
 import { openBucket } from "@/lib/openBucket"
 
 const NoteDialog = lazy(() => import("@/features/analytics/NoteDialog").then((m) => ({ default: m.NoteDialog })))

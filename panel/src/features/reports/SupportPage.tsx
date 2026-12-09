@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Navigate, useLocation, useParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -8,6 +8,7 @@ import { useReportPeriod, type ReportPeriod } from "@/features/reports/period"
 import { ReportChips, ReportFilter, ReportPeriodPicker } from "@/features/reports/ReportFilters"
 import { Compared, ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { SupportOverview } from "@/features/reports/SupportOverview"
+import { lazy } from "@/lib/lazy"
 
 const SlaReport = lazy(() => import("@/features/reports/sla/SlaReport").then((m) => ({ default: m.SlaReport })))
 const TeamReport = lazy(() => import("@/features/reports/team/TeamReport").then((m) => ({ default: m.TeamReport })))

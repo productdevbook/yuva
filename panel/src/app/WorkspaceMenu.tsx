@@ -1,8 +1,8 @@
 import { ChevronDownIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"

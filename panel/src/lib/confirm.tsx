@@ -1,6 +1,7 @@
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import type { ConfirmRequest } from "@/components/ConfirmDialog"
+import { lazy } from "@/lib/lazy"
 
 const ConfirmDialog = lazy(() => import("@/components/ConfirmDialog").then((m) => ({ default: m.ConfirmDialog })))
 

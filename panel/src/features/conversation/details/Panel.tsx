@@ -1,9 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import type { usePanel } from "@/features/conversation/details/usePanel"
 import type { Open } from "@/features/conversation/open"
 import type { Message } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const SheetPage = lazy(() => import("@/components/SheetPage").then((m) => ({ default: m.SheetPage })))
 const Details = lazy(() => import("@/features/conversation/details/Details").then((m) => ({ default: m.Details })))

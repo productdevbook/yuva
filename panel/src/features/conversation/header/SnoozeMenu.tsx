@@ -1,11 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ClockIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
 import { formatWhen } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
 const PickTimeDialog = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.PickTimeDialog })))

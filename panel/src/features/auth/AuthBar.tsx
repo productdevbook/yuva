@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { GlobeIcon, MoonIcon, SunIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { locales, type Locale } from "@/i18n"
+import { lazy } from "@/lib/lazy"
 import { setTheme, useTheme } from "@/lib/theme"
 
 const LanguageItems = lazy(() => import("@/features/auth/LanguageItems").then((m) => ({ default: m.LanguageItems })))

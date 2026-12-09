@@ -1,8 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { Skeleton } from "@/components/ui/skeleton"
 import type { Home } from "@/features/overview/data"
+import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
 const ActivityChart = lazy(() =>

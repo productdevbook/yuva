@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BanIcon, DownloadIcon, GitMergeIcon, Trash2Icon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { useNavigate } from "react-router"
 
 import { SelectionBar } from "@/components/SelectionBar"
@@ -11,6 +11,7 @@ import { useBlockContacts } from "@/features/contact/queries"
 import type { Selection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
+import { lazy } from "@/lib/lazy"
 import { toast } from "@/lib/toast"
 
 const DeletePeople = lazy(() => import("@/features/contact/DeletePeople").then((m) => ({ default: m.DeletePeople })))

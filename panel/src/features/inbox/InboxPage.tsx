@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { PanelLeftIcon } from "lucide-react"
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
+import { Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { IconButton } from "@/components/IconButton"
@@ -13,6 +13,7 @@ import { useViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
 import { autoOpen, useAutoOpened } from "@/lib/autoOpen"
+import { lazy } from "@/lib/lazy"
 import { useViewing } from "@/lib/realtime"
 
 const DraftList = lazy(() => import("@/features/inbox/DraftList").then((m) => ({ default: m.DraftList })))

@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Link } from "react-router"
 
 import { Change } from "@/components/Change"
@@ -8,6 +8,7 @@ import { Spark } from "@/components/Spark"
 import { Skeleton } from "@/components/ui/skeleton"
 import { change, present, rate, type Home } from "@/features/overview/data"
 import { formatSpan } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 
 const ActivityChart = lazy(() =>
   import("@/features/overview/ActivityChart").then((m) => ({ default: m.ActivityChart }))

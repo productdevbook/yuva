@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArchiveIcon, FileUpIcon, MailWarningIcon, PlusIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
@@ -23,6 +23,7 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useAddress } from "@/hooks/use-address"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { MailingList } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import type { NewThing } from "@/app/NewItems"
@@ -8,6 +8,7 @@ import { scoped } from "@/app/places"
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useInboxLink } from "@/features/inbox/address"
+import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 

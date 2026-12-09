@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ListError } from "@/components/ListError"
@@ -17,6 +17,7 @@ import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import { autoOpen } from "@/lib/autoOpen"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 

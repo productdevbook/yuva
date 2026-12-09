@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { LayoutTemplateIcon, PaperclipIcon, SmileIcon, ZapIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { PopoverButton } from "@/components/PopoverButton"
 import { InputGroupButton } from "@/components/ui/input-group"
 import type { ReplyChoice } from "@/features/conversation/composer/choices"
 import type { Reply } from "@/features/conversation/composer/useReply"
+import { lazy } from "@/lib/lazy"
 import { alt, SHORTCUTS } from "@/lib/shortcuts"
 
 const EmojiPanel = lazy(() => import("@/features/conversation/composer/EmojiPanel"))

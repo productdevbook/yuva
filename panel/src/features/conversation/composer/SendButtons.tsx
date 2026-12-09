@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, SendIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { useLaterTime } from "@/components/useLaterTime"
@@ -8,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import type { Reply } from "@/features/conversation/composer/useReply"
 import { useCurrent } from "@/features/conversation/current"
+import { lazy } from "@/lib/lazy"
 import { alt, mod } from "@/lib/shortcuts"
 
 const SendItems = lazy(() =>

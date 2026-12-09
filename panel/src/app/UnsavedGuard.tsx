@@ -1,7 +1,8 @@
 import { Trans } from "@lingui/react/macro"
-import { lazy, Suspense, useEffect } from "react"
+import { Suspense, useEffect } from "react"
 import { useBlocker } from "react-router"
 
+import { lazy } from "@/lib/lazy"
 import { useHasUnsaved } from "@/lib/unsaved"
 
 const ConfirmDialog = lazy(() => import("@/components/ConfirmDialog").then((m) => ({ default: m.ConfirmDialog })))

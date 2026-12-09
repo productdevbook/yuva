@@ -1,10 +1,11 @@
 import { Trans } from "@lingui/react/macro"
 import { Trash2Icon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { Button } from "@/components/ui/button"
 import { SendWhen } from "@/features/compose/SendWhen"
 import type { DesignPick } from "@/features/conversation/design"
+import { lazy } from "@/lib/lazy"
 
 const DesignCard = lazy(() => import("@/features/compose/DesignCard").then((m) => ({ default: m.DesignCard })))
 

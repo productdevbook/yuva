@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { Checkbox } from "@/components/ui/checkbox"
 import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { StatusTabs } from "@/features/inbox/StatusTabs"
 import type { Selection } from "@/hooks/use-selection"
+import { lazy } from "@/lib/lazy"
 
 const BandFilters = lazy(() => import("@/features/inbox/BandFilters").then((m) => ({ default: m.BandFilters })))
 

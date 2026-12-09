@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { isSet, type FieldValue } from "@/features/fields/value"
 import { useResetState } from "@/hooks/use-reset-state"
 import type { CustomField } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const FieldSelect = lazy(() => import("@/features/fields/FieldSelect").then((m) => ({ default: m.FieldSelect })))
 

@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { EllipsisIcon } from "lucide-react"
-import { lazy, useState } from "react"
+import { useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { lazy } from "@/lib/lazy"
 import type { PageAction } from "@/lib/pageActions"
 import { SHORTCUTS } from "@/lib/shortcuts"
 

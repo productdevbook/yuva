@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
 import { EllipsisIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import type { LetterActions } from "@/features/conversation/messages/MessageItems"
 import type { Message } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const MessageItems = lazy(() =>
   import("@/features/conversation/messages/MessageItems").then((m) => ({ default: m.MessageItems }))

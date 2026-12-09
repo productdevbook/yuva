@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { lazy } from "react"
 import { Link } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
@@ -10,6 +9,7 @@ import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { useInboxNavGroups, useInboxNavKey } from "@/features/inbox/InboxNav"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
+import { lazy } from "@/lib/lazy"
 import { useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 

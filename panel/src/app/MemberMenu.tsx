@@ -1,8 +1,7 @@
-import { lazy } from "react"
-
 import { MenuButton } from "@/components/MenuButton"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const MemberItems = lazy(() => import("@/app/MemberItems").then((m) => ({ default: m.MemberItems })))

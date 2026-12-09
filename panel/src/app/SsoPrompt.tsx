@@ -1,5 +1,6 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
+import { lazy } from "@/lib/lazy"
 import { useSsoPrompt } from "@/lib/sso"
 
 const SsoDialog = lazy(() => import("@/app/SsoDialog").then((m) => ({ default: m.SsoDialog })))

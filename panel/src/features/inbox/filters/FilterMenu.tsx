@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
 import { ListFilterIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { InputGroupButton } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
 import type { Choice } from "@/features/inbox/filters/useChoices"
+import { lazy } from "@/lib/lazy"
 
 const FilterItems = lazy(() => import("@/features/inbox/filters/FilterItems").then((m) => ({ default: m.FilterItems })))
 

@@ -1,7 +1,7 @@
 import { DndContext, DragOverlay } from "@dnd-kit/core"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
-import { lazy, Suspense, useRef, useState } from "react"
+import { Suspense, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -34,6 +34,7 @@ import { versions } from "@/features/designs/versions"
 import { useAddress } from "@/hooks/use-address"
 import { useIsMobile } from "@/hooks/use-mobile"
 import type { EmailDesign, EmailDesignIssue } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 

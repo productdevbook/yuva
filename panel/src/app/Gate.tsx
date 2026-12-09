@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { lazy, useCallback, useEffect } from "react"
+import { useCallback, useEffect } from "react"
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { activate, i18n } from "@/i18n"
 import { useVersion } from "@/lib/api"
 import { chosenPath } from "@/lib/autoOpen"
+import { lazy } from "@/lib/lazy"
 import { signInPath } from "@/lib/next"
 import { pickMembership, SessionProvider, useMe, useWorkspaceChoice } from "@/lib/session"
 

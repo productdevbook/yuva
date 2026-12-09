@@ -1,8 +1,9 @@
-import { lazy, Suspense, type ComponentType } from "react"
+import { Suspense, type ComponentType } from "react"
 import { Navigate, Route, Routes, useLocation } from "react-router"
 
 import { Gate } from "@/app/Gate"
 import { InboxRedirect, opensInbox } from "@/features/inbox/redirects"
+import { lazy } from "@/lib/lazy"
 
 function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
   return lazy(() => load().then((m) => ({ default: m[name] })))

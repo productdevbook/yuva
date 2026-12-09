@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Link, Navigate, useNavigate } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { useSettingsAreas, type SettingsArea } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsMobile } from "@/hooks/use-mobile"
+import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
 function SettingsNav({ part, areas }: { part: string; areas: SettingsArea[] }) {

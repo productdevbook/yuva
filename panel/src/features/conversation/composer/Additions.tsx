@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { InputGroupAddon } from "@/components/ui/input-group"
 import { ArticleChips } from "@/features/conversation/composer/ArticleChips"
@@ -6,6 +6,7 @@ import { AttachedFiles } from "@/features/conversation/composer/Attached"
 import { MacroChips } from "@/features/conversation/composer/MacroChips"
 import type { Reply } from "@/features/conversation/composer/useReply"
 import { useCurrent } from "@/features/conversation/current"
+import { lazy } from "@/lib/lazy"
 
 const DesignChip = lazy(() =>
   import("@/features/conversation/composer/DesignChip").then((m) => ({ default: m.DesignChip }))

@@ -1,17 +1,19 @@
 import { I18nProvider } from "@lingui/react"
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { lazy, StrictMode, Suspense } from "react"
+import { StrictMode, Suspense } from "react"
 import { createRoot } from "react-dom/client"
 import { createBrowserRouter, RouterProvider } from "react-router"
 
 import "./index.css"
 import { PageViews } from "@/app/PageViews"
+import { RouteError } from "@/app/RouteError"
 import { AppRoutes } from "@/app/routes"
 import { SsoPrompt } from "@/app/SsoPrompt"
 import { UnsavedGuard } from "@/app/UnsavedGuard"
 import { UpdateNotice } from "@/app/UpdateNotice"
 import { activate, i18n, initialLocale, setLocaleCookieDomain } from "@/i18n"
 import { ApiError, versionQuery } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { startPwa } from "@/lib/pwa"
 import { meKey } from "@/lib/session"
 import { noteSsoRequired } from "@/lib/sso"
@@ -63,7 +65,7 @@ function Root() {
   )
 }
 
-const router = createBrowserRouter([{ path: "*", element: <Root /> }])
+const router = createBrowserRouter([{ path: "*", element: <Root />, errorElement: <RouteError /> }])
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

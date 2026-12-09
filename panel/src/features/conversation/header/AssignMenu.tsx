@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { UserPlusIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { PopoverButton } from "@/components/PopoverButton"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
+import { lazy } from "@/lib/lazy"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { memberName, useMemberMap } from "@/lib/workspace"
 

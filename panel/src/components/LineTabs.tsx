@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { lazy, useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
 const MoreTabs = lazy(() => import("@/components/MoreTabs").then((m) => ({ default: m.MoreTabs })))

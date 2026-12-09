@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { MessageSquareIcon } from "lucide-react"
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
@@ -18,6 +18,7 @@ import { usePendingReplies } from "@/features/conversation/outbox"
 import type { ThreadData } from "@/features/conversation/useThread"
 import { useLatest } from "@/hooks/use-latest"
 import type { Message } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { sourceOf, useSourceText } from "@/lib/source"
 

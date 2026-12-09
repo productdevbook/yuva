@@ -13,7 +13,7 @@ import {
   UserRoundIcon,
   XIcon,
 } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { IconButton } from "@/components/IconButton"
 import { Button } from "@/components/ui/button"
@@ -33,6 +33,7 @@ import { useBulk } from "@/features/inbox/bulk/useBulk"
 import type { Selection } from "@/hooks/use-selection"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { ConversationListItem } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 

@@ -1,12 +1,12 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { lazy } from "react"
 import { useLocation, useNavigate } from "react-router"
 
 import { placeAt, scoped, usePlaces } from "@/app/places"
 import { MenuButton } from "@/components/MenuButton"
 import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 import { useProduct, useProducts } from "@/lib/products"
 
 const ProductItems = lazy(() => import("@/app/ProductItems").then((m) => ({ default: m.ProductItems })))

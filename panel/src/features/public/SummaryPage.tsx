@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, GlobeIcon, PlusIcon } from "lucide-react"
-import { lazy, Suspense, useRef, useState } from "react"
+import { Suspense, useRef, useState } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -21,6 +21,7 @@ import { isPublished, type PublicKind } from "@/features/public/usePublicPages"
 import { useSummary } from "@/features/public/useSummary"
 import { ViewTabs } from "@/features/public/ViewTabs"
 import { useAddress } from "@/hooks/use-address"
+import { lazy } from "@/lib/lazy"
 import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 

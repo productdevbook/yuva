@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { MenuIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { setNavSheet, useNavSheet } from "@/app/navSheet"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 
 const NavSheet = lazy(() => import("@/app/NavSheet").then((m) => ({ default: m.NavSheet })))
 

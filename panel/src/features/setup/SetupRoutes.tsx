@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react/macro"
-import { lazy } from "react"
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router"
 
 import { ListError } from "@/components/ListError"
@@ -11,6 +10,7 @@ import { AddChannelPage } from "@/features/setup/AddChannelPage"
 import { InstallStep } from "@/features/setup/InstallStep"
 import { kindOf } from "@/features/setup/kinds"
 import { TeamStep } from "@/features/setup/TeamStep"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const AppShell = lazy(() => import("@/app/AppShell").then((m) => ({ default: m.AppShell })))

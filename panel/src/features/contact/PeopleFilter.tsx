@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ListFilterIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { PopoverButton } from "@/components/PopoverButton"
 import { RemovableChip } from "@/components/RemovableChip"
@@ -8,6 +7,7 @@ import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { FILTERS, type Directory } from "@/features/contact/directory"
 import { useFilterNames } from "@/features/contact/filterNames"
+import { lazy } from "@/lib/lazy"
 
 const PeopleFilterFields = lazy(() =>
   import("@/features/contact/PeopleFilterFields").then((m) => ({ default: m.PeopleFilterFields }))

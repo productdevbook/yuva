@@ -1,9 +1,10 @@
-import { lazy, type ComponentType } from "react"
+import { type ComponentType } from "react"
 import { Navigate, Route, Routes, useParams } from "react-router"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { SettingsIndex } from "@/features/settings/SettingsPage"
+import { lazy } from "@/lib/lazy"
 
 function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
   return lazy(() => load().then((m) => ({ default: m[name] })))

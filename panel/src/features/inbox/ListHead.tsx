@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EllipsisIcon, ListFilterIcon, PencilIcon, PlusIcon, SearchIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { IconButton } from "@/components/IconButton"
@@ -15,6 +15,7 @@ import { Search } from "@/features/inbox/Search"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { lazy } from "@/lib/lazy"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { cn } from "@/lib/utils"
 

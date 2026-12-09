@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { GlobeIcon, ImageIcon, MailIcon, MessageCircleIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { Link } from "react-router"
 
 import { Side } from "@/components/Side"
@@ -15,6 +15,7 @@ import { Languages } from "@/features/public/writing/Languages"
 import { SlugField } from "@/features/public/writing/SlugField"
 import type { Writing } from "@/features/public/writing/useWriting"
 import type { Changelog, ChangelogEntry, ChangelogEntryTranslation } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const ImageLibrary = lazy(async () => {
   await import("@/features/designs/i18n")

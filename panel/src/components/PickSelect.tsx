@@ -1,6 +1,7 @@
 import { ChevronDownIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
+import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
 const OpenPickSelect = lazy(() => import("@/components/OpenPickSelect").then((m) => ({ default: m.OpenPickSelect })))

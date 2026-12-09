@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { SettingsIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { Route, Routes, useSearchParams } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
@@ -19,6 +19,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { PageTabs } from "@/features/settings/products/PageTabs"
 import { useAddress } from "@/hooks/use-address"
 import type { ReaderAccount } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSignOut } from "@/lib/session"
 
 const Gate = lazy(() => import("@/app/Gate").then((m) => ({ default: m.Gate })))
