@@ -377,8 +377,15 @@ class YuvaClient internal constructor(
                     body = Body(mapOf("platform" to "android", "token" to token, "app_id" to app)),
                 )
                 store.save(store.load().copy(pushDeviceId = device.id))
-                if (!pushDirty) return
-                pushDirty = false
+                val again = synchronized(pushLock) {
+                    if (pushDirty) {
+                        pushDirty = false
+                    } else {
+                        pushJob = null
+                    }
+                    pushJob != null
+                }
+                if (!again) return
                 attempt = 0
             } catch (error: CancellationException) {
                 throw error
