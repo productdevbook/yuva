@@ -95,3 +95,18 @@ discussions, schedule or resume broadcasts, or save an automation rule that send
 workspace allows for [bots](headless.md#bots-may-send). Refused calls answer `403 bot_sending_disabled`, and
 over MCP the sending tools are not offered. `GET /v1/oauth/grants` shows `drafts_only` for each connection;
 approving the same app again replaces the setting.
+
+## Limit an assistant to some products
+
+On the consent screen you can also limit an [assistant or app](mcp.md#oauth) to some products. The screen lists the inboxes
+you see in the workspace (owners and admins every shared inbox, and of personal mailboxes only their own); tick the ones the
+connection may use. A limited connection sees only those inboxes, over the REST API, events, realtime and MCP, and only
+while you still see them: an inbox you lose access to, or that is deleted, drops out at once, and a connection whose every
+inbox is gone sees nothing. It has no rights in your personal mailbox unless that mailbox is one you ticked. Choosing none is refused
+(`400 validation_failed`); leave the limit out to let the connection see what you see.
+
+A limited connection cannot hold the manager scopes (`inboxes:manage`, `webhooks:manage`, `workspace:manage`,
+`migrations:manage`, `analytics:manage`, `audit:read`, `integrations:manage`, `fields:manage`, `automations:manage`), and it cannot make
+workspace-wide changes an owner or admin otherwise could: contact merges and deletions, SLA policies, report targets and shared
+analytics segments. `GET /v1/oauth/grants` shows `inbox_ids` for each limited connection, the inboxes still in the limit (empty
+when all are gone); approving the same app again replaces the set.

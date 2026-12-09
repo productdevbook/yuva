@@ -312,6 +312,7 @@ Yuva kendi OAuth 2.1 sunucusudur (authorization code, PKCE `S256`, resource indi
 | Token'lar | Sizin adınıza, izin verilen yetkilerle daraltılmış olarak çalışır. Erişim token'ları bir saat geçerlidir ve 30 güne kadar yenilenir. |
 | Yönlendirme adresleri | `https`, loopback bir host üzerinde `http` ya da özel kullanımlı bir şema; birebir eşleşir. Loopback `http` adresinin portu farklı olabilir. |
 | İzinler | Ayarlar → Bağlı uygulamalar bunları listeler ve iptal eder. |
+| Ürünlerle sınırlı | Bir onay istemciyi bazı gelen kutularıyla sınırlayabilir. O zaman yalnızca bunları görür (REST, olaylar, gerçek zamanlı ve MCP), siz de görmeye devam ettiğiniz sürece; seçilmedikçe kişisel posta kutunuzda hakkı yoktur. Yönetici yetkileri sınırlanamaz. Bkz. [Hesap](account.md#bir-asistanı-bazı-ürünlerle-sınırlama). |
 | Yalnızca taslak | Bir onay istemciyi taslaklarla sınırlayabilir: çalışma alanı ne izin verirse versin hiçbir şey teslim etmez ve MCP üzerinden gönderme araçları sunulmaz (API'de `403 bot_sending_disabled`). `drafts_only` her izinde görünür. Bkz. [Hesap](account.md#bir-asistanı-yalnızca-taslak-için-bağlama). |
 
 ### Yerel istemciler

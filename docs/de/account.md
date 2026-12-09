@@ -101,3 +101,18 @@ keine Automatisierungsregel speichern, die Antworten sendet, was der Workspace [
 erlaubt. Abgelehnte Aufrufe liefern `403 bot_sending_disabled`, und über MCP werden die Sendewerkzeuge nicht
 angeboten. `GET /v1/oauth/grants` zeigt `drafts_only` für jede Verbindung; dieselbe App erneut freizugeben ersetzt
 die Einstellung.
+
+## Einen Assistenten auf einige Produkte beschränken
+
+Auf dem Zustimmungsbildschirm können Sie einen [Assistenten oder eine App](mcp.md#oauth) auch auf einige Produkte beschränken. Der Bildschirm listet die
+Posteingänge, die Sie im Workspace sehen (Owner und Admins jeden geteilten Posteingang, von den persönlichen Postfächern nur das eigene); haken Sie
+an, welche die Verbindung nutzen darf. Eine beschränkte Verbindung sieht nur diese Posteingänge, über die REST-API, Ereignisse, Echtzeit und MCP, und nur,
+solange Sie sie noch sehen: Ein Posteingang, auf den Sie den Zugriff verlieren oder der gelöscht wird, fällt sofort heraus, und eine Verbindung, deren
+Posteingänge alle weg sind, sieht nichts. In Ihrem persönlichen Postfach hat sie keine Rechte, außer Sie haben es angehakt. Keinen zu wählen wird abgelehnt
+(`400 validation_failed`); lassen Sie die Beschränkung weg, damit die Verbindung sieht, was Sie sehen.
+
+Eine beschränkte Verbindung darf die Manager-Scopes (`inboxes:manage`, `webhooks:manage`, `workspace:manage`, `migrations:manage`, `analytics:manage`,
+`audit:read`, `integrations:manage`, `fields:manage`, `automations:manage`) nicht halten und keine workspaceweiten Änderungen vornehmen, die ein Owner oder
+Admin sonst könnte: Kontakte zusammenführen und löschen, SLA-Richtlinien, Berichtsziele und geteilte Analytics-Segmente. `GET /v1/oauth/grants` zeigt für
+jede beschränkte Verbindung `inbox_ids`, die Posteingänge, die noch in der Beschränkung sind (leer, wenn alle weg sind); dieselbe App erneut freizugeben
+ersetzt die Menge.

@@ -316,6 +316,7 @@ Yuva ist sein eigener OAuth-2.1-Server (Authorization Code, PKCE `S256`, Resourc
 | Tokens | Handeln als Sie, eingeschränkt auf die erlaubten Scopes. Access Tokens gelten eine Stunde und lassen sich bis zu 30 Tage erneuern. |
 | Redirect-URIs | `https`, `http` auf einem Loopback-Host oder ein Private-Use-Schema, exakt verglichen; der Port einer Loopback-`http`-URI darf abweichen. |
 | Freigaben | Settings → Connected apps listet und widerruft sie. |
+| Auf Produkte beschränkt | Eine Freigabe kann den Client auf einige Posteingänge beschränken. Er sieht dann nur diese (REST, Ereignisse, Echtzeit und MCP), solange Sie sie noch sehen, und hat in Ihrem persönlichen Postfach keine Rechte, außer es ist gewählt. Manager-Scopes lassen sich nicht beschränken. Siehe [Konto](account.md#einen-assistenten-auf-einige-produkte-beschränken). |
 | Nur Entwürfe | Eine Freigabe kann den Client auf Entwürfe beschränken: Er stellt nichts zu, was der Workspace auch erlaubt, und über MCP werden die Sendewerkzeuge nicht angeboten (`403 bot_sending_disabled` in der API). `drafts_only` steht bei jeder Freigabe. Siehe [Konto](account.md#einen-assistenten-nur-für-entwürfe-verbinden). |
 
 ### Lokale Clients

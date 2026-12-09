@@ -345,6 +345,7 @@ Yuva is its own OAuth 2.1 server (authorization code, PKCE `S256`, resource indi
 | Redirect URIs | `https`, `http` on a loopback host, or a private-use scheme, matched exactly; the port of a loopback `http` URI may differ. |
 | Grants | Settings → Connected apps lists and revokes them. |
 | Drafts only | An approval can limit the client to drafts: it never delivers anything, whatever the workspace allows, and over MCP the sending tools are not offered (`403 bot_sending_disabled` on the API). `drafts_only` shows on each grant. See [Account](account.md#connect-an-assistant-for-drafts-only). |
+| Limited to products | An approval can limit the client to some inboxes. It then sees only those, over REST, events, realtime and MCP, while you still see them, and has no rights in your personal mailbox unless it is chosen. Manager scopes cannot be limited. See [Account](account.md#limit-an-assistant-to-some-products). |
 
 ### Local clients
 

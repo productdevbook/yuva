@@ -95,3 +95,18 @@ ne izin verirse versin taslak gönderemez, posta iletemez, tartışmalara yazama
 devam ettiremez, yanıt gönderen bir otomasyon kuralı kaydedemez. Reddedilen çağrılar `403 bot_sending_disabled`
 döner ve MCP üzerinden gönderme araçları sunulmaz. `GET /v1/oauth/grants` her bağlantı için `drafts_only` gösterir;
 aynı uygulamayı yeniden onaylamak ayarı değiştirir.
+
+## Bir asistanı bazı ürünlerle sınırlama
+
+Onay ekranında bir [asistanı veya uygulamayı](mcp.md#oauth) bazı ürünlerle de sınırlayabilirsiniz. Ekran, çalışma alanında gördüğünüz
+gelen kutularını listeler (sahipler ve yöneticiler her paylaşılan gelen kutusunu, kişisel posta kutularından yalnızca kendilerininkini);
+bağlantının kullanabileceklerini işaretleyin. Sınırlı bir bağlantı yalnızca bu gelen kutularını görür: REST API'de, olaylarda, gerçek zamanlıda
+ve MCP'de, üstelik yalnızca siz de görmeye devam ettiğiniz sürece. Erişimini kaybettiğiniz ya da silinen bir gelen kutusu hemen düşer ve bütün
+gelen kutuları kaybolmuş bir bağlantı hiçbir şey görmez. İşaretlemediyseniz kişisel posta kutunuzda hiçbir hakkı yoktur. Hiçbirini seçmemek
+reddedilir (`400 validation_failed`); bağlantının sizin gördüklerinizi görmesi için sınırı hiç vermeyin.
+
+Sınırlı bir bağlantı yönetici yetkilerini (`inboxes:manage`, `webhooks:manage`, `workspace:manage`, `migrations:manage`, `analytics:manage`,
+`audit:read`, `integrations:manage`, `fields:manage`, `automations:manage`) taşıyamaz ve bir sahibin ya da yöneticinin yapabileceği çalışma
+alanı çapındaki değişiklikleri yapamaz: kişi birleştirme ve silme, SLA ilkeleri, rapor hedefleri ve paylaşılan analiz bölümleri.
+`GET /v1/oauth/grants` her sınırlı bağlantı için `inbox_ids` gösterir: sınırda kalan gelen kutuları (hepsi gittiyse boş); aynı uygulamayı
+yeniden onaylamak kümeyi değiştirir.
