@@ -1,9 +1,35 @@
 package api_test
 
 import (
+	"context"
 	"net/http"
+	"strings"
 	"testing"
+	"time"
 )
+
+type spamMail struct {
+	t  *testing.T
+	h  *harness
+	et emailTeam
+}
+
+func (m spamMail) send(from, to, messageID string, headers map[string]string) string {
+	m.t.Helper()
+	if messageID == "" {
+		messageID = newMessageID()
+	}
+	r := m.h.ingest(to, buildMail(mailOpts{from: from, to: to, subject: unique("Alert"), messageID: messageID, body: "x", headers: headers}), nil)
+	if r.status != http.StatusAccepted {
+		m.t.Fatalf("ingest: %d %v", r.status, r.body)
+	}
+	return r.str("conversation_id")
+}
+
+func (m spamMail) spam(id string) any {
+	m.t.Helper()
+	return m.et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+id, nil).body["spam"]
+}
 
 func TestSpamAppliesToTheSender(t *testing.T) {
 	h := newHarness(t)
@@ -113,5 +139,117 @@ func TestAutomaticSpamDoesNotSpread(t *testing.T) {
 	r = et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+genuine, map[string]any{"spam": false})
 	if r.body["spam_spread"] != 1.0 || spamOf(forged) != true {
 		t.Fatalf("the undo brought back mail that failed DMARC: %s", r.raw)
+	}
+}
+
+func TestSenderSpamKeepsJoinedThreads(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	m := spamMail{t, h, et}
+	sender, first := unique("alerts")+"@example.net", newMessageID()
+	a := m.send(sender, et.address, first, nil)
+	et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+a, map[string]any{"spam": true})
+	if _, err := h.st.Pool.Exec(context.Background(), "UPDATE conversations SET spam = false, spam_sender = false WHERE workspace_id = $1 AND id = $2", et.ws, a); err != nil {
+		t.Fatal(err)
+	}
+	reply := m.send(sender, et.address, "", map[string]string{"In-Reply-To": "<" + first + ">", "References": "<" + first + ">"})
+	if reply != a || m.spam(a) != false {
+		t.Fatalf("a reply to the sender's thread that is not spam was split off or flagged: %s", reply)
+	}
+	if m.spam(m.send(sender, et.address, "", nil)) != true {
+		t.Fatal("a new conversation of a spam sender landed in the inbox")
+	}
+}
+
+func TestSenderSpamStaysInTheCallersInboxes(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	m := spamMail{t, h, et}
+	other := et.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Other", "slug": "other"}).body["inbox"].(map[string]any)["id"].(string)
+	otherAddr := unique("other") + "@example.com"
+	et.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+other+"/channels", map[string]any{
+		"kind": "email", "name": "Other mail",
+		"email": map[string]any{"address": otherAddr, "display_name": "Other", "smtp": map[string]any{"host": "smtp.example.com", "port": 2525, "username": "mailer", "password": "smtp-secret", "tls": "starttls"}},
+	})
+	et.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+et.inbox+"/members/"+et.agentID, nil)
+	sender := unique("alerts") + "@example.net"
+	a, b := m.send(sender, et.address, "", nil), m.send(sender, otherAddr, "", nil)
+
+	r := et.agent.expect(http.StatusOK, "PATCH", "/v1/conversations/"+a, map[string]any{"spam": true})
+	if r.body["spam_spread"] != 0.0 || m.spam(b) != false {
+		t.Fatalf("an agent's mark reached an inbox they cannot see: %s", r.raw)
+	}
+	if m.spam(m.send(sender, otherAddr, "", nil)) != false {
+		t.Fatal("an agent's mark routed mail of an inbox they cannot write")
+	}
+	if m.spam(m.send(sender, et.address, "", nil)) != true {
+		t.Fatal("mail to the agent's inbox was not routed to spam")
+	}
+
+	et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+b, map[string]any{"spam": true})
+	et.agent.expect(http.StatusOK, "PATCH", "/v1/conversations/"+a, map[string]any{"spam": false})
+	if m.spam(m.send(sender, otherAddr, "", nil)) != true {
+		t.Fatal("an agent's undo lifted the sender in an inbox they cannot write")
+	}
+	if m.spam(m.send(sender, et.address, "", nil)) != false {
+		t.Fatal("the agent's undo did not lift the sender in their inbox")
+	}
+}
+
+func TestSenderSpamSurvivesAContactMerge(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	m := spamMail{t, h, et}
+	sender := unique("alerts") + "@example.net"
+	a := m.send(sender, et.address, "", nil)
+	from := et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+a, map[string]any{"spam": true}).str("contact_id")
+	keep := et.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": "Alerts", "emails": []string{unique("keep") + "@example.net"}}).str("id")
+	et.owner.expect(http.StatusOK, "POST", "/v1/contacts/"+keep+"/merge", map[string]any{"source_id": from})
+	if n := h.count("SELECT count(*) FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2", et.ws, keep); n != 1 {
+		t.Fatalf("spam inboxes of the merged contact: %d", n)
+	}
+	if m.spam(m.send(sender, et.address, "", nil)) != true {
+		t.Fatal("after a merge the sender's mail landed in the inbox")
+	}
+}
+
+func TestSenderSpamRefusesAConversationThatChangedContact(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	m := spamMail{t, h, et}
+	a := m.send(unique("alerts")+"@example.net", et.address, "", nil)
+	from := et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+a, nil).str("contact_id")
+	to := et.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": "Other", "emails": []string{unique("other") + "@example.net"}}).str("id")
+
+	ctx := context.Background()
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback(ctx)
+	if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || $1::uuid::text || ':' || $2::uuid::text, 0))", et.ws, from); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tx.Exec(ctx, "UPDATE conversations SET contact_id = $3 WHERE workspace_id = $1 AND id = $2", et.ws, a, to); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan response, 1)
+	go func() { done <- et.owner.do("PATCH", "/v1/conversations/"+a, map[string]any{"spam": true}) }()
+	deadline := time.Now().Add(10 * time.Second)
+	for h.count("SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted") == 0 {
+		if time.Now().After(deadline) {
+			t.Fatal("the change never waited for the sender lock")
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	r := <-done
+	if r.status != http.StatusConflict || !strings.Contains(string(r.raw), "contact_changed") {
+		t.Fatalf("a conversation that changed contact: %d %s", r.status, r.raw)
+	}
+	if m.spam(a) != false || h.count("SELECT count(*) FROM spam_senders WHERE workspace_id = $1", et.ws) != 0 {
+		t.Fatal("a refused change left spam behind")
 	}
 }

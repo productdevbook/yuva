@@ -2637,6 +2637,7 @@ type SlackThread struct {
 type SpamSender struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	InboxID     uuid.UUID
 	CreatedAt   time.Time
 }
 

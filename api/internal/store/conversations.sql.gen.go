@@ -29,18 +29,26 @@ func (q *Queries) AddConversationLabel(ctx context.Context, arg AddConversationL
 }
 
 const addSpamSender = `-- name: AddSpamSender :exec
-INSERT INTO spam_senders (workspace_id, contact_id, created_at) VALUES ($1, $2, $3)
-ON CONFLICT (workspace_id, contact_id) DO NOTHING
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT i.workspace_id, $1::uuid, i.id, $2::timestamptz FROM inboxes i
+WHERE i.workspace_id = $3::uuid AND i.id = ANY($4::uuid[])
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING
 `
 
 type AddSpamSenderParams struct {
-	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
 	Now         time.Time
+	WorkspaceID uuid.UUID
+	InboxIds    []uuid.UUID
 }
 
 func (q *Queries) AddSpamSender(ctx context.Context, arg AddSpamSenderParams) error {
-	_, err := q.db.Exec(ctx, addSpamSender, arg.WorkspaceID, arg.ContactID, arg.Now)
+	_, err := q.db.Exec(ctx, addSpamSender,
+		arg.ContactID,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.InboxIds,
+	)
 	return err
 }
 
@@ -831,16 +839,17 @@ func (q *Queries) InboxChannelOfKind(ctx context.Context, arg InboxChannelOfKind
 }
 
 const isSpamSender = `-- name: IsSpamSender :one
-SELECT EXISTS (SELECT 1 FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2)
+SELECT EXISTS (SELECT 1 FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2 AND inbox_id = $3)
 `
 
 type IsSpamSenderParams struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	InboxID     uuid.UUID
 }
 
 func (q *Queries) IsSpamSender(ctx context.Context, arg IsSpamSenderParams) (bool, error) {
-	row := q.db.QueryRow(ctx, isSpamSender, arg.WorkspaceID, arg.ContactID)
+	row := q.db.QueryRow(ctx, isSpamSender, arg.WorkspaceID, arg.ContactID, arg.InboxID)
 	var exists bool
 	err := row.Scan(&exists)
 	return exists, err
@@ -2025,6 +2034,25 @@ func (q *Queries) MoveConversation(ctx context.Context, arg MoveConversationPara
 	return i, err
 }
 
+const moveSpamSenders = `-- name: MoveSpamSenders :exec
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT s.workspace_id, $1::uuid, s.inbox_id, s.created_at FROM spam_senders s
+WHERE s.workspace_id = $2::uuid AND s.contact_id = $3::uuid
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING
+`
+
+type MoveSpamSendersParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+// A merge keeps the merged contact's spam inboxes on the contact that stays.
+func (q *Queries) MoveSpamSenders(ctx context.Context, arg MoveSpamSendersParams) error {
+	_, err := q.db.Exec(ctx, moveSpamSenders, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const removeConversationLabel = `-- name: RemoveConversationLabel :exec
 DELETE FROM conversation_labels WHERE workspace_id = $1 AND conversation_id = $2 AND label_id = $3
 `
@@ -2041,16 +2069,17 @@ func (q *Queries) RemoveConversationLabel(ctx context.Context, arg RemoveConvers
 }
 
 const removeSpamSender = `-- name: RemoveSpamSender :exec
-DELETE FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2
+DELETE FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2 AND inbox_id = ANY($3::uuid[])
 `
 
 type RemoveSpamSenderParams struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	InboxIds    []uuid.UUID
 }
 
 func (q *Queries) RemoveSpamSender(ctx context.Context, arg RemoveSpamSenderParams) error {
-	_, err := q.db.Exec(ctx, removeSpamSender, arg.WorkspaceID, arg.ContactID)
+	_, err := q.db.Exec(ctx, removeSpamSender, arg.WorkspaceID, arg.ContactID, arg.InboxIds)
 	return err
 }
 

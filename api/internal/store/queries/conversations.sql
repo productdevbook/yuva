@@ -609,14 +609,23 @@ SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || sqlc.arg(wo
 SELECT pg_advisory_xact_lock_shared(hashtextextended('yuva_spam_sender:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
 
 -- name: IsSpamSender :one
-SELECT EXISTS (SELECT 1 FROM spam_senders WHERE workspace_id = @workspace_id AND contact_id = @contact_id);
+SELECT EXISTS (SELECT 1 FROM spam_senders WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND inbox_id = @inbox_id);
 
 -- name: AddSpamSender :exec
-INSERT INTO spam_senders (workspace_id, contact_id, created_at) VALUES (@workspace_id, @contact_id, @now)
-ON CONFLICT (workspace_id, contact_id) DO NOTHING;
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT i.workspace_id, sqlc.arg(contact_id)::uuid, i.id, sqlc.arg(now)::timestamptz FROM inboxes i
+WHERE i.workspace_id = sqlc.arg(workspace_id)::uuid AND i.id = ANY(sqlc.arg(inbox_ids)::uuid[])
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING;
 
 -- name: RemoveSpamSender :exec
-DELETE FROM spam_senders WHERE workspace_id = @workspace_id AND contact_id = @contact_id;
+DELETE FROM spam_senders WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND inbox_id = ANY(@inbox_ids::uuid[]);
+
+-- name: MoveSpamSenders :exec
+-- A merge keeps the merged contact's spam inboxes on the contact that stays.
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT s.workspace_id, sqlc.arg(to_contact)::uuid, s.inbox_id, s.created_at FROM spam_senders s
+WHERE s.workspace_id = sqlc.arg(workspace_id)::uuid AND s.contact_id = sqlc.arg(from_contact)::uuid
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING;
 
 -- name: SetConversationSpamSender :exec
 UPDATE conversations SET spam_sender = @spam_sender WHERE workspace_id = @workspace_id AND id = @id AND spam;

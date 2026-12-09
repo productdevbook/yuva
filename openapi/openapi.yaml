@@ -7262,11 +7262,14 @@ paths:
 
         `spam` applies to the sender: `true` flags every other conversation of the same contact
         that the caller can change (not in the trash) as spam too, and mail from the contact's
-        addresses starts new conversations in Spam; `false` undoes it, bringing back the
-        conversations flagged that way, and mail lands in the inbox again. Conversations flagged
-        by a failed DMARC check or an automation rule are not brought back by the undo, and such
-        flags never spread. The answer's `spam_spread` counts the other conversations that
-        changed; each sends its own `conversation.updated`.
+        addresses that starts a new conversation in an inbox the caller may write (every inbox
+        for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+        existing conversation keeps that conversation's state. `false` undoes it for the same
+        inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+        failed DMARC check or an automation rule are not brought back by the undo, and such flags
+        never spread. The answer's `spam_spread` counts the other conversations that changed;
+        each sends its own `conversation.updated`. A conversation that moved to another contact
+        (a merge) during the change answers `409 contact_changed`; send it again.
 
         Scope: `conversations:write`.
       tags: [conversations]
