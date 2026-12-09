@@ -813,7 +813,7 @@ Accept: §7 of the spec.
 
 ## M45 — New panel
 
-Status: in progress. Spec `docs/specs/new-panel.md`; the server ships `panel/` (embedded by `make build` and `deploy/Dockerfile`); `web/` stays in the repository as the old panel and is no longer shipped.
+Status: built, not released. Spec `docs/specs/new-panel.md`; the server ships `panel/` (embedded by `make build` and `deploy/Dockerfile`); `web/` stays in the repository as the old panel and is no longer shipped.
 
 - **M45.1** to **M45.5**: the steps of §6 of the spec.
 - **M45.6** All languages, notifications and the installed app; the server now ships `panel/`, and CI has a `panel` job.
