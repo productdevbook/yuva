@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRightIcon, BellIcon, ClockAlertIcon, ClockIcon, InfoIcon } from "lucide-react"
 import { useQuery } from "@tanstack/react-query"
+import { Fragment } from "react"
 import { Link } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
@@ -109,9 +110,21 @@ export function SlaAside({ period }: { period: ReportPeriod }) {
                     </span>
                     <span className="text-[13px] text-muted-foreground">
                       {[
-                        first && <Trans key="f">first reply {first}</Trans>,
-                        next && <Trans key="n">next reply {next}</Trans>,
-                        done && <Trans key="d">resolution {done}</Trans>,
+                        first && (
+                          <Fragment key="f">
+                            <Trans>first reply {first}</Trans>
+                          </Fragment>
+                        ),
+                        next && (
+                          <Fragment key="n">
+                            <Trans>next reply {next}</Trans>
+                          </Fragment>
+                        ),
+                        done && (
+                          <Fragment key="d">
+                            <Trans>resolution {done}</Trans>
+                          </Fragment>
+                        ),
                       ]
                         .filter(Boolean)
                         .flatMap((x, n) => (n ? [", ", x] : [x]))}
