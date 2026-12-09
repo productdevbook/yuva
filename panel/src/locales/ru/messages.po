@@ -887,6 +887,10 @@ msgstr "{done} из {total} строк"
 msgid "{done} unblocked"
 msgstr "разблокировано: {done}"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done}, плюс ещё {spread} от того же отправителя"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{doneParts} из {totalParts} частей"
@@ -1211,7 +1215,7 @@ msgstr "Распределено: {n}"
 msgid "{n} in 30 days"
 msgstr "{n} за 30 дней"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "Отмечено как не спам: {n}"
 
@@ -1219,7 +1223,7 @@ msgstr "Отмечено как не спам: {n}"
 msgid "{n} marked as read"
 msgstr "{n} отмечено как прочитанное"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "Отмечено как спам: {n}"
 
@@ -11926,7 +11930,7 @@ msgstr "Markdown поддерживается."
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "Пока не подписывает"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "Не спам"

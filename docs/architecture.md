@@ -5263,6 +5263,36 @@ they belong to no channel. (#136, migration 00095)
   `conversations:write`. The bulk change also takes `spam: true|false` (#198) as
   `PATCH` does, combinable with the other changes but not with `trashed`.
   Trashing or restoring twice answers the conversation unchanged, without an event or entry.
+- Spam applies to the sender (#214, migration 00171). A `spam` change through
+  `PATCH /v1/conversations/{id}` or `/v1/conversations/bulk` (and MCP `bulk_update`) always applies
+  to the conversation's contact; there is no "only this conversation" choice, the undo is the
+  opposite change. `spam_senders` is kept per workspace, contact and inbox: `true` adds a row for
+  every inbox the caller may write (owners, admins and keys without an inbox limit: every inbox
+  of the workspace, personal mailboxes included), `false` removes the rows of those inboxes only,
+  so a member limited to one inbox never changes how another inbox receives the contact's mail.
+  `true` also sets `conversations.spam_sender` on the conversation and flags every other
+  conversation of the contact as spam with `spam_sender`; `false` lifts every other conversation
+  with `spam_sender`; any change that clears `spam` clears `spam_sender`. The others are those the
+  caller could change through `PATCH` (visible, writable, not in the trash, not a member's unsent
+  new mail); one refused (another inbox, `field_required` on a closed one coming back) is left as
+  it is. Each goes through the same change as `PATCH`, so it records the same entries and sends
+  its own `conversation.updated` and webhook. The answer carries `spam_spread`, the number of
+  others that changed, so a client can offer the undo.
+  Ingress reads the row for the inbox of the channel: mail that starts a new conversation there
+  starts it in Spam with `spam_sender` (no automatic reply); mail that joins an existing
+  conversation keeps that conversation's state, so a sender's thread nobody flagged is never
+  split. Only a failed DMARC check splits a reply off a conversation that is not spam.
+  Automatic flags never spread and never come back with an undo: mail failing DMARC, automation
+  rules, macros and personal-mailbox filters write `spam` without `spam_sender`, and mail failing
+  DMARC from a spam sender starts in Spam without `spam_sender`. Merging contacts (the merge
+  endpoint and the widget's identity merge) moves the merged contact's rows to the contact that
+  stays before deleting it.
+  Concurrency: a transaction advisory lock per workspace and contact, taken exclusive by a sender
+  spam change and by a merge (both contacts, in id order), always before any contact or
+  conversation lock; ingress takes it shared before it finds or starts a conversation, so a mail
+  racing a mark is either flagged with the others or reads the sender as spam. A conversation
+  whose contact changed between that lock and its row lock answers `409 contact_changed` rather
+  than taking a second lock out of order.
 - Deleting for good (#198): `POST /v1/conversations/delete` takes up to 100 ids of trashed
   conversations and deletes them in one transaction through the trash purge's batch delete
   (workspace row locked, rows `FOR UPDATE`, stored files through `storage_delete`), with one

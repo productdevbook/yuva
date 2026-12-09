@@ -16282,9 +16282,15 @@ type Conversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -16722,9 +16728,15 @@ type ConversationListItem struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -17058,7 +17070,7 @@ type ConversationUpdate struct {
 	Priority    *Priority    `json:"priority,omitempty"`
 	SnoozeUntil *time.Time   `json:"snooze_until,omitempty"`
 
-	// Spam Flag or unflag as spam.
+	// Spam Flag or unflag as spam, for the sender: see `PATCH /v1/conversations/{conversationId}`.
 	Spam    *bool               `json:"spam,omitempty"`
 	Status  *ConversationStatus `json:"status,omitempty"`
 	Subject *string             `json:"subject,omitempty"`
@@ -26907,9 +26919,15 @@ type StatusIncidentConversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member

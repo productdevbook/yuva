@@ -16328,9 +16328,15 @@ type Conversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -16768,9 +16774,15 @@ type ConversationListItem struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -17104,7 +17116,7 @@ type ConversationUpdate struct {
 	Priority    *Priority    `json:"priority,omitempty"`
 	SnoozeUntil *time.Time   `json:"snooze_until,omitempty"`
 
-	// Spam Flag or unflag as spam.
+	// Spam Flag or unflag as spam, for the sender: see `PATCH /v1/conversations/{conversationId}`.
 	Spam    *bool               `json:"spam,omitempty"`
 	Status  *ConversationStatus `json:"status,omitempty"`
 	Subject *string             `json:"subject,omitempty"`
@@ -26953,9 +26965,15 @@ type StatusIncidentConversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC. Spam is left out of lists
-	// and counts unless asked for, and gets no automatic reply.
+	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
+	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// automatic reply.
 	Spam bool `json:"spam"`
+
+	// SpamSpread Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
+	// conversations of the same contact were flagged as spam (`spam: true`) or brought
+	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
+	SpamSpread *int `json:"spam_spread,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -44941,7 +44959,8 @@ type ClientInterface interface {
 	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 	// conversation is changed in its own transaction, records the same `event` messages and
 	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-	// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
 	// `validation_failed`; one that would close without a required custom field with
@@ -44977,7 +44996,8 @@ type ClientInterface interface {
 	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 	// conversation is changed in its own transaction, records the same `event` messages and
 	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-	// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
 	// `validation_failed`; one that would close without a required custom field with
@@ -45366,6 +45386,17 @@ type ClientInterface interface {
 	// after the change, answers `409 field_required` naming the first such field in `field`;
 	// this holds for bulk changes (per item), macros and `then` of a message too.
 	//
+	// `spam` applies to the sender: `true` flags every other conversation of the same contact
+	// that the caller can change (not in the trash) as spam too, and mail from the contact's
+	// addresses that starts a new conversation in an inbox the caller may write (every inbox
+	// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+	// existing conversation keeps that conversation's state. `false` undoes it for the same
+	// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+	// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+	// never spread. The answer's `spam_spread` counts the other conversations that changed;
+	// each sends its own `conversation.updated`. A conversation that moved to another contact
+	// (a merge) during the change answers `409 contact_changed`; send it again.
+	//
 	// Scope: `conversations:write`.
 	//
 	// Takes any type of body and a specified content type.
@@ -45384,6 +45415,17 @@ type ClientInterface interface {
 	// a conversation that is not spam while a field marked `required_on_close` has no value,
 	// after the change, answers `409 field_required` naming the first such field in `field`;
 	// this holds for bulk changes (per item), macros and `then` of a message too.
+	//
+	// `spam` applies to the sender: `true` flags every other conversation of the same contact
+	// that the caller can change (not in the trash) as spam too, and mail from the contact's
+	// addresses that starts a new conversation in an inbox the caller may write (every inbox
+	// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+	// existing conversation keeps that conversation's state. `false` undoes it for the same
+	// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+	// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+	// never spread. The answer's `spam_spread` counts the other conversations that changed;
+	// each sends its own `conversation.updated`. A conversation that moved to another contact
+	// (a merge) during the change answers `409 contact_changed`; send it again.
 	//
 	// Scope: `conversations:write`.
 	//
@@ -61438,7 +61480,8 @@ func (c *Client) CreateConversation(ctx context.Context, params *CreateConversat
 // `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 // conversation is changed in its own transaction, records the same `event` messages and
 // emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+// `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
 // `validation_failed`; one that would close without a required custom field with
@@ -61484,7 +61527,8 @@ func (c *Client) BulkUpdateConversationsWithBody(ctx context.Context, params *Bu
 // `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 // conversation is changed in its own transaction, records the same `event` messages and
 // emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+// `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
 // `validation_failed`; one that would close without a required custom field with
@@ -61973,6 +62017,17 @@ func (c *Client) GetConversation(ctx context.Context, conversationId Conversatio
 // after the change, answers `409 field_required` naming the first such field in `field`;
 // this holds for bulk changes (per item), macros and `then` of a message too.
 //
+// `spam` applies to the sender: `true` flags every other conversation of the same contact
+// that the caller can change (not in the trash) as spam too, and mail from the contact's
+// addresses that starts a new conversation in an inbox the caller may write (every inbox
+// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+// existing conversation keeps that conversation's state. `false` undoes it for the same
+// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+// never spread. The answer's `spam_spread` counts the other conversations that changed;
+// each sends its own `conversation.updated`. A conversation that moved to another contact
+// (a merge) during the change answers `409 contact_changed`; send it again.
+//
 // Scope: `conversations:write`.
 //
 // Takes any type of body and a specified content type.
@@ -62001,6 +62056,17 @@ func (c *Client) UpdateConversationWithBody(ctx context.Context, conversationId 
 // a conversation that is not spam while a field marked `required_on_close` has no value,
 // after the change, answers `409 field_required` naming the first such field in `field`;
 // this holds for bulk changes (per item), macros and `then` of a message too.
+//
+// `spam` applies to the sender: `true` flags every other conversation of the same contact
+// that the caller can change (not in the trash) as spam too, and mail from the contact's
+// addresses that starts a new conversation in an inbox the caller may write (every inbox
+// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+// existing conversation keeps that conversation's state. `false` undoes it for the same
+// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+// never spread. The answer's `spam_spread` counts the other conversations that changed;
+// each sends its own `conversation.updated`. A conversation that moved to another contact
+// (a merge) during the change answers `409 contact_changed`; send it again.
 //
 // Scope: `conversations:write`.
 //
@@ -118557,7 +118623,8 @@ type ClientWithResponsesInterface interface {
 	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 	// conversation is changed in its own transaction, records the same `event` messages and
 	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-	// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
 	// `validation_failed`; one that would close without a required custom field with
@@ -118593,7 +118660,8 @@ type ClientWithResponsesInterface interface {
 	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 	// conversation is changed in its own transaction, records the same `event` messages and
 	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-	// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
 	// `validation_failed`; one that would close without a required custom field with
@@ -118988,6 +119056,17 @@ type ClientWithResponsesInterface interface {
 	// after the change, answers `409 field_required` naming the first such field in `field`;
 	// this holds for bulk changes (per item), macros and `then` of a message too.
 	//
+	// `spam` applies to the sender: `true` flags every other conversation of the same contact
+	// that the caller can change (not in the trash) as spam too, and mail from the contact's
+	// addresses that starts a new conversation in an inbox the caller may write (every inbox
+	// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+	// existing conversation keeps that conversation's state. `false` undoes it for the same
+	// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+	// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+	// never spread. The answer's `spam_spread` counts the other conversations that changed;
+	// each sends its own `conversation.updated`. A conversation that moved to another contact
+	// (a merge) during the change answers `409 contact_changed`; send it again.
+	//
 	// Scope: `conversations:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -119006,6 +119085,17 @@ type ClientWithResponsesInterface interface {
 	// a conversation that is not spam while a field marked `required_on_close` has no value,
 	// after the change, answers `409 field_required` naming the first such field in `field`;
 	// this holds for bulk changes (per item), macros and `then` of a message too.
+	//
+	// `spam` applies to the sender: `true` flags every other conversation of the same contact
+	// that the caller can change (not in the trash) as spam too, and mail from the contact's
+	// addresses that starts a new conversation in an inbox the caller may write (every inbox
+	// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+	// existing conversation keeps that conversation's state. `false` undoes it for the same
+	// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+	// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+	// never spread. The answer's `spam_spread` counts the other conversations that changed;
+	// each sends its own `conversation.updated`. A conversation that moved to another contact
+	// (a merge) during the change answers `409 contact_changed`; send it again.
 	//
 	// Scope: `conversations:write`.
 	//
@@ -175205,7 +175295,8 @@ func (c *ClientWithResponses) CreateConversationWithResponse(ctx context.Context
 // `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 // conversation is changed in its own transaction, records the same `event` messages and
 // emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+// `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
 // `validation_failed`; one that would close without a required custom field with
@@ -175247,7 +175338,8 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithBodyWithResponse(ctx co
 // `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
 // conversation is changed in its own transaction, records the same `event` messages and
 // emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
-// `spam` flags or unflags them as spam (the Spam view's "Not spam").
+// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
+// `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
 // `validation_failed`; one that would close without a required custom field with
@@ -175702,6 +175794,17 @@ func (c *ClientWithResponses) GetConversationWithResponse(ctx context.Context, c
 // after the change, answers `409 field_required` naming the first such field in `field`;
 // this holds for bulk changes (per item), macros and `then` of a message too.
 //
+// `spam` applies to the sender: `true` flags every other conversation of the same contact
+// that the caller can change (not in the trash) as spam too, and mail from the contact's
+// addresses that starts a new conversation in an inbox the caller may write (every inbox
+// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+// existing conversation keeps that conversation's state. `false` undoes it for the same
+// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+// never spread. The answer's `spam_spread` counts the other conversations that changed;
+// each sends its own `conversation.updated`. A conversation that moved to another contact
+// (a merge) during the change answers `409 contact_changed`; send it again.
+//
 // Scope: `conversations:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -175726,6 +175829,17 @@ func (c *ClientWithResponses) UpdateConversationWithBodyWithResponse(ctx context
 // a conversation that is not spam while a field marked `required_on_close` has no value,
 // after the change, answers `409 field_required` naming the first such field in `field`;
 // this holds for bulk changes (per item), macros and `then` of a message too.
+//
+// `spam` applies to the sender: `true` flags every other conversation of the same contact
+// that the caller can change (not in the trash) as spam too, and mail from the contact's
+// addresses that starts a new conversation in an inbox the caller may write (every inbox
+// for owners, admins and keys without an inbox limit) starts it in Spam; mail that joins an
+// existing conversation keeps that conversation's state. `false` undoes it for the same
+// inboxes, bringing back the conversations flagged that way. Conversations flagged by a
+// failed DMARC check or an automation rule are not brought back by the undo, and such flags
+// never spread. The answer's `spam_spread` counts the other conversations that changed;
+// each sends its own `conversation.updated`. A conversation that moved to another contact
+// (a merge) during the change answers `409 contact_changed`; send it again.
 //
 // Scope: `conversations:write`.
 //

@@ -28,6 +28,7 @@ type mcpConversation struct {
 	AssignWaitingSince *time.Time             `json:"assign_waiting_since,omitempty" jsonschema:"automatic assignment found nobody eligible at this time and the conversation waits for an available member; absent otherwise"`
 	Labels             []uuid.UUID            `json:"labels" jsonschema:"label ids; names come from list_labels"`
 	Spam               bool                   `json:"spam"`
+	SpamSpread         *int                   `json:"spam_spread,omitempty" jsonschema:"after a spam change only: how many other conversations of the same contact changed with this one"`
 	Unread             *bool                  `json:"unread,omitempty" jsonschema:"whether the calling member has unread messages here"`
 	HasAttachments     *bool                  `json:"has_attachments,omitempty" jsonschema:"whether a message, forward or note here has an attachment; list results only"`
 	SnoozeUntil        *time.Time             `json:"snooze_until,omitempty"`
@@ -79,7 +80,7 @@ func conversationOut(c oas.Conversation) mcpConversation {
 	}
 	return mcpConversation{
 		IdeaID: idea, ID: c.Id, InboxID: c.InboxId, ContactID: c.ContactId, Kind: string(c.Kind), Status: string(c.Status),
-		Priority: string(c.Priority), AssigneeID: c.AssigneeId, TeamID: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: labels, Spam: c.Spam, SnoozeUntil: c.SnoozeUntil,
+		Priority: string(c.Priority), AssigneeID: c.AssigneeId, TeamID: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: labels, Spam: c.Spam, SpamSpread: c.SpamSpread, SnoozeUntil: c.SnoozeUntil,
 		FeedbackCategory: cat, FeedbackScore: score, FeedbackProgress: progress, CreatedAt: c.CreatedAt, LastActivityAt: c.LastActivityAt,
 		SLA: c.Sla, CustomerContent: mcpConversationContent{Subject: c.Subject, Feedback: fb, ClientInfo: c.ClientInfo}, Fields: c.Fields, ClientInfoAt: c.ClientInfoAt,
 	}

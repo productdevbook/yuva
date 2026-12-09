@@ -548,9 +548,21 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			convAddress = &recipient
 		}
 		verified := dmarc == email.DMARCPass
-		conv, isNew, err := s.threadFor(ctx, q, events, ch, m, contact.ID, sender, subject, spam, verified, convAddress, now)
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: ws, ContactID: contact.ID}); err != nil {
+			return err
+		}
+		senderSpam, err := q.IsSpamSender(ctx, store.IsSpamSenderParams{WorkspaceID: ws, ContactID: contact.ID, InboxID: ch.InboxID})
 		if err != nil {
 			return err
+		}
+		conv, isNew, err := s.threadFor(ctx, q, events, ch, m, contact.ID, sender, subject, spam, senderSpam, verified, convAddress, now)
+		if err != nil {
+			return err
+		}
+		if isNew && senderSpam && dmarc != email.DMARCFail {
+			if err := q.SetConversationSpamSender(ctx, store.SetConversationSpamSenderParams{WorkspaceID: ws, ID: conv.ID, SpamSender: true}); err != nil {
+				return err
+			}
 		}
 		forwardThread, err := s.forwardThread(ctx, q, events, conv, m, contact.ID, sender, now)
 		if err != nil {
@@ -620,7 +632,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			events.items[n].bounce = m.Bounce != nil && nullFrom
 		}
 		res = IngestResult{Status: IngestStored, ConversationID: &conv.ID, MessageID: &msg.ID}
-		if isNew && !auto && verified && ch.AutoReplyEnabled && !opts.noGreeting {
+		if isNew && !auto && !conv.Spam && verified && ch.AutoReplyEnabled && !opts.noGreeting {
 			return s.autoReply(ctx, q, events, ch, conv, contact.ID, now)
 		}
 		return nil
@@ -760,8 +772,9 @@ func (s *Server) contactForMail(ctx context.Context, q *store.Queries, ch store.
 // threadFor finds the conversation a reply belongs to (threadOf), or starts a new one. A thread
 // that belongs to another contact is joined only by mail that passed DMARC (verified) from one of
 // its active participants' addresses, and mail that fails DMARC never joins a conversation not
-// flagged spam: the sender gets its own conversation that points to it.
-func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventBatch, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID, sender, subject string, spam, verified bool, address *string, now time.Time) (store.Conversation, bool, error) {
+// flagged spam: the sender gets its own conversation that points to it. senderSpam starts a new
+// conversation in Spam; mail that joins one leaves its state alone.
+func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventBatch, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID, sender, subject string, spam, senderSpam, verified bool, address *string, now time.Time) (store.Conversation, bool, error) {
 	ws := ch.WorkspaceID
 	found, err := threadOf(ctx, q, ch, m, contactID)
 	if err != nil {
@@ -843,7 +856,7 @@ func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventB
 	}
 	c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 		ID: newID(), WorkspaceID: ws, InboxID: ch.InboxID, ContactID: contactID, ChannelID: &ch.ChannelID,
-		Subject: subject, Priority: string(oas.Normal), Spam: spam, RelatedConversationID: related,
+		Subject: subject, Priority: string(oas.Normal), Spam: spam || senderSpam, RelatedConversationID: related,
 		EmailAddress: address, Now: now,
 	})
 	if err != nil {

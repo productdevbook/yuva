@@ -81,6 +81,7 @@ export function useUpdateConversation(id: string) {
     mutationFn: (body: ConversationUpdate) => patchConversation(id, body),
     onSuccess: (data) => {
       applyEvent(qc, live, { type: "conversation.updated", data })
+      if (data.spam_spread) void qc.invalidateQueries({ queryKey: keys.conversationLists(live.ws) })
       if (!isLive(live.ws)) void qc.invalidateQueries({ queryKey: keys.messages(live.ws, id) })
     },
   })

@@ -887,6 +887,10 @@ msgstr "{done} / {total} 行"
 msgid "{done} unblocked"
 msgstr "已取消遮蔽 {done} 個"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done}，另有同一寄件者的 {spread} 個"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{doneParts} / {totalParts} 個部分"
@@ -1211,7 +1215,7 @@ msgstr "已分配 {n} 個"
 msgid "{n} in 30 days"
 msgstr "30 天內 {n} 個"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "已將 {n} 個標示為非垃圾郵件"
 
@@ -1219,7 +1223,7 @@ msgstr "已將 {n} 個標示為非垃圾郵件"
 msgid "{n} marked as read"
 msgstr "已將 {n} 個標為已讀"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "已將 {n} 個標示為垃圾郵件"
 
@@ -11926,7 +11930,7 @@ msgstr "支援 Markdown。"
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "尚未簽名"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "不是垃圾郵件"

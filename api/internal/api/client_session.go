@@ -326,6 +326,11 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 			return contactRow{}, err
 		}
 	}
+	if visitorContact != nil && *visitorContact != id {
+		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
+			return contactRow{}, err
+		}
+	}
 	cur, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
 	if err != nil {
 		return contactRow{}, err
@@ -467,6 +472,9 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 		return err
 	}
 	if err := mergeContactCopies(ctx, q, ws, from, to); err != nil {
+		return err
+	}
+	if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {

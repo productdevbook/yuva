@@ -1051,6 +1051,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 	}
 	var out oas.Contact
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := lockSpamSenders(ctx, q, p.workspaceID, to, from); err != nil {
+			return err
+		}
 		locked := map[uuid.UUID]store.LockContactRow{}
 		ids := []uuid.UUID{to, from}
 		slices.SortFunc(ids, func(a, b uuid.UUID) int { return a.Compare(b) })
@@ -1143,6 +1146,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 			return err
 		}
 		if err := mergeContactCopies(ctx, q, p.workspaceID, from, to); err != nil {
+			return err
+		}
+		if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
 			return err
 		}
 		if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: p.workspaceID, ID: from}); err != nil {

@@ -28,6 +28,30 @@ func (q *Queries) AddConversationLabel(ctx context.Context, arg AddConversationL
 	return err
 }
 
+const addSpamSender = `-- name: AddSpamSender :exec
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT i.workspace_id, $1::uuid, i.id, $2::timestamptz FROM inboxes i
+WHERE i.workspace_id = $3::uuid AND i.id = ANY($4::uuid[])
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING
+`
+
+type AddSpamSenderParams struct {
+	ContactID   uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	InboxIds    []uuid.UUID
+}
+
+func (q *Queries) AddSpamSender(ctx context.Context, arg AddSpamSenderParams) error {
+	_, err := q.db.Exec(ctx, addSpamSender,
+		arg.ContactID,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.InboxIds,
+	)
+	return err
+}
+
 const addTrashEmptyDeleted = `-- name: AddTrashEmptyDeleted :one
 UPDATE trash_empties SET deleted = deleted + $1::bigint
 WHERE workspace_id = $2 AND id = $3
@@ -435,7 +459,7 @@ VALUES ($1, $2, $3, $4, $5, $6, $7,
         $15, $16, $17,
         (SELECT ch.kind FROM channels ch WHERE ch.workspace_id = $2 AND ch.id = $5),
         $18, $18, $18)
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type CreateConversationParams struct {
@@ -532,6 +556,7 @@ func (q *Queries) CreateConversation(ctx context.Context, arg CreateConversation
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -672,7 +697,7 @@ func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyPara
 }
 
 const getConversation = `-- name: GetConversation :one
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at FROM conversations WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender FROM conversations WHERE workspace_id = $1 AND id = $2
 `
 
 type GetConversationParams struct {
@@ -734,6 +759,7 @@ func (q *Queries) GetConversation(ctx context.Context, arg GetConversationParams
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -810,6 +836,23 @@ func (q *Queries) InboxChannelOfKind(ctx context.Context, arg InboxChannelOfKind
 		&i.AttachmentTypes,
 	)
 	return i, err
+}
+
+const isSpamSender = `-- name: IsSpamSender :one
+SELECT EXISTS (SELECT 1 FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2 AND inbox_id = $3)
+`
+
+type IsSpamSenderParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) IsSpamSender(ctx context.Context, arg IsSpamSenderParams) (bool, error) {
+	row := q.db.QueryRow(ctx, isSpamSender, arg.WorkspaceID, arg.ContactID, arg.InboxID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
 }
 
 const listCcMatchConversations = `-- name: ListCcMatchConversations :many
@@ -967,7 +1010,7 @@ func (q *Queries) ListConversationPreviews(ctx context.Context, arg ListConversa
 }
 
 const listConversations = `-- name: ListConversations :many
-SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, sched.at AS next_scheduled_at FROM conversations c
+SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, sched.at AS next_scheduled_at FROM conversations c
 LEFT JOIN LATERAL (
     SELECT sm.scheduled_at AS at FROM messages sm
     WHERE $1::uuid IS NOT NULL AND sm.workspace_id = c.workspace_id
@@ -1403,6 +1446,7 @@ func (q *Queries) ListConversations(ctx context.Context, arg ListConversationsPa
 			&i.Conversation.DraftOf,
 			&i.Conversation.ClientInfo,
 			&i.Conversation.ClientInfoAt,
+			&i.Conversation.SpamSender,
 			&i.NextScheduledAt,
 		); err != nil {
 			return nil, err
@@ -1794,7 +1838,7 @@ func (q *Queries) ListWorkspacesWithExpiredTrash(ctx context.Context, at *time.T
 }
 
 const lockConversation = `-- name: LockConversation :one
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockConversationParams struct {
@@ -1856,6 +1900,7 @@ func (q *Queries) LockConversation(ctx context.Context, arg LockConversationPara
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -1889,12 +1934,27 @@ func (q *Queries) LockConversationIDs(ctx context.Context, arg LockConversationI
 	return items, nil
 }
 
+const lockSpamSender = `-- name: LockSpamSender :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || $1::uuid::text || ':' || $2::uuid::text, 0))
+`
+
+type LockSpamSenderParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+// Taken before any conversation lock by a change that marks or lifts a sender as spam.
+func (q *Queries) LockSpamSender(ctx context.Context, arg LockSpamSenderParams) error {
+	_, err := q.db.Exec(ctx, lockSpamSender, arg.WorkspaceID, arg.ContactID)
+	return err
+}
+
 const moveConversation = `-- name: MoveConversation :one
 UPDATE conversations SET inbox_id = $1, channel_id = $2, assignee_id = $3,
     team_id = $4, updated_at = $5,
     assign_waiting_since = CASE WHEN $3::uuid IS NOT NULL THEN NULL ELSE assign_waiting_since END
 WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type MoveConversationParams struct {
@@ -1969,8 +2029,28 @@ func (q *Queries) MoveConversation(ctx context.Context, arg MoveConversationPara
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
+}
+
+const moveSpamSenders = `-- name: MoveSpamSenders :exec
+INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at)
+SELECT s.workspace_id, $1::uuid, s.inbox_id, s.created_at FROM spam_senders s
+WHERE s.workspace_id = $2::uuid AND s.contact_id = $3::uuid
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO NOTHING
+`
+
+type MoveSpamSendersParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+// A merge keeps the merged contact's spam inboxes on the contact that stays.
+func (q *Queries) MoveSpamSenders(ctx context.Context, arg MoveSpamSendersParams) error {
+	_, err := q.db.Exec(ctx, moveSpamSenders, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
 }
 
 const removeConversationLabel = `-- name: RemoveConversationLabel :exec
@@ -1988,10 +2068,25 @@ func (q *Queries) RemoveConversationLabel(ctx context.Context, arg RemoveConvers
 	return err
 }
 
+const removeSpamSender = `-- name: RemoveSpamSender :exec
+DELETE FROM spam_senders WHERE workspace_id = $1 AND contact_id = $2 AND inbox_id = ANY($3::uuid[])
+`
+
+type RemoveSpamSenderParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	InboxIds    []uuid.UUID
+}
+
+func (q *Queries) RemoveSpamSender(ctx context.Context, arg RemoveSpamSenderParams) error {
+	_, err := q.db.Exec(ctx, removeSpamSender, arg.WorkspaceID, arg.ContactID, arg.InboxIds)
+	return err
+}
+
 const restoreConversation = `-- name: RestoreConversation :one
 UPDATE conversations SET trashed_at = NULL, trashed_by_member_id = NULL, trashed_by_api_key_id = NULL, updated_at = $1
 WHERE workspace_id = $2 AND id = $3 AND trashed_at > coalesce($4::timestamptz, clock_timestamp()) - interval '720 hours'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type RestoreConversationParams struct {
@@ -2060,14 +2155,57 @@ func (q *Queries) RestoreConversation(ctx context.Context, arg RestoreConversati
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
+}
+
+const senderSpamConversations = `-- name: SenderSpamConversations :many
+SELECT id FROM conversations
+WHERE workspace_id = $1 AND contact_id = $2 AND id <> $3
+  AND trashed_at IS NULL AND draft_of IS NULL
+  AND CASE WHEN $4::bool THEN NOT spam ELSE spam AND spam_sender END
+ORDER BY created_at, id
+`
+
+type SenderSpamConversationsParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	ExceptID    uuid.UUID
+	Spam        bool
+}
+
+// The contact's other conversations a sender spam change applies to: those not yet spam when
+// marking, those flagged for the sender when lifting.
+func (q *Queries) SenderSpamConversations(ctx context.Context, arg SenderSpamConversationsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, senderSpamConversations,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.ExceptID,
+		arg.Spam,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const setComposedConversation = `-- name: SetComposedConversation :one
 UPDATE conversations SET subject = $1, contact_id = $2, updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type SetComposedConversationParams struct {
@@ -2138,6 +2276,7 @@ func (q *Queries) SetComposedConversation(ctx context.Context, arg SetComposedCo
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -2157,10 +2296,25 @@ func (q *Queries) SetConversationDraftOf(ctx context.Context, arg SetConversatio
 	return err
 }
 
+const setConversationSpamSender = `-- name: SetConversationSpamSender :exec
+UPDATE conversations SET spam_sender = $1 WHERE workspace_id = $2 AND id = $3 AND spam
+`
+
+type SetConversationSpamSenderParams struct {
+	SpamSender  bool
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetConversationSpamSender(ctx context.Context, arg SetConversationSpamSenderParams) error {
+	_, err := q.db.Exec(ctx, setConversationSpamSender, arg.SpamSender, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const setConversationTeam = `-- name: SetConversationTeam :one
 UPDATE conversations SET team_id = $1, updated_at = $2
 WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type SetConversationTeamParams struct {
@@ -2229,6 +2383,7 @@ func (q *Queries) SetConversationTeam(ctx context.Context, arg SetConversationTe
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -2238,7 +2393,7 @@ UPDATE conversations c SET feedback = c.feedback || jsonb_build_object(
     'text', $1::text,
     'attachment_count', (SELECT count(*) FROM attachments a WHERE a.workspace_id = c.workspace_id AND a.message_id = $2::uuid))
 WHERE c.workspace_id = $3 AND c.id = $4 AND c.kind = 'feedback'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type SetFeedbackFirstMessageParams struct {
@@ -2307,8 +2462,25 @@ func (q *Queries) SetFeedbackFirstMessage(ctx context.Context, arg SetFeedbackFi
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
+}
+
+const shareLockSpamSender = `-- name: ShareLockSpamSender :exec
+SELECT pg_advisory_xact_lock_shared(hashtextextended('yuva_spam_sender:' || $1::uuid::text || ':' || $2::uuid::text, 0))
+`
+
+type ShareLockSpamSenderParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+// Taken by incoming mail before it finds or starts a conversation, so a sender marked as spam at
+// the same time either sees the new conversation or is seen by the mail.
+func (q *Queries) ShareLockSpamSender(ctx context.Context, arg ShareLockSpamSenderParams) error {
+	_, err := q.db.Exec(ctx, shareLockSpamSender, arg.WorkspaceID, arg.ContactID)
+	return err
 }
 
 const touchConversation = `-- name: TouchConversation :exec
@@ -2340,7 +2512,7 @@ const trashConversation = `-- name: TrashConversation :one
 UPDATE conversations SET trashed_at = coalesce($1::timestamptz, clock_timestamp()), trashed_by_member_id = $2, trashed_by_api_key_id = $3, updated_at = $4::timestamptz,
     assign_waiting_since = NULL, assign_after_rules = false
 WHERE workspace_id = $5 AND id = $6 AND trashed_at IS NULL
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type TrashConversationParams struct {
@@ -2414,6 +2586,7 @@ func (q *Queries) TrashConversation(ctx context.Context, arg TrashConversationPa
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
@@ -2439,9 +2612,10 @@ UPDATE conversations SET subject = $1, status = $2, snooze_until = $3,
     priority = $4, assignee_id = $5, spam = $6, feedback_progress = $7, updated_at = $8,
     closed_at = CASE WHEN $2 = 'closed' AND status <> 'closed' THEN $8 ELSE closed_at END,
     assign_waiting_since = CASE WHEN $2 <> 'open' OR $5::uuid IS NOT NULL OR $6::bool THEN NULL ELSE assign_waiting_since END,
-    assign_after_rules = assign_after_rules AND $2 = 'open' AND $5::uuid IS NULL AND NOT $6::bool
+    assign_after_rules = assign_after_rules AND $2 = 'open' AND $5::uuid IS NULL AND NOT $6::bool,
+    spam_sender = spam_sender AND $6::bool
 WHERE workspace_id = $9 AND id = $10
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
 `
 
 type UpdateConversationParams struct {
@@ -2522,6 +2696,7 @@ func (q *Queries) UpdateConversation(ctx context.Context, arg UpdateConversation
 		&i.DraftOf,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
+		&i.SpamSender,
 	)
 	return i, err
 }
