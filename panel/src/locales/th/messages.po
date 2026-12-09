@@ -887,6 +887,10 @@ msgstr "{done} จาก {total} แถว"
 msgid "{done} unblocked"
 msgstr "เลิกบล็อกแล้ว {done}"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done} และอีก {spread} รายการจากผู้ส่งเดียวกัน"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{doneParts} จาก {totalParts} ส่วน"
@@ -1211,7 +1215,7 @@ msgstr "กระจายแล้ว {n} รายการ"
 msgid "{n} in 30 days"
 msgstr "{n} ใน 30 วัน"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "ทำเครื่องหมาย {n} รายการว่าไม่ใช่สแปมแล้ว"
 
@@ -1219,7 +1223,7 @@ msgstr "ทำเครื่องหมาย {n} รายการว่า�
 msgid "{n} marked as read"
 msgstr "ทำเครื่องหมายว่าอ่านแล้ว {n} รายการ"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "ทำเครื่องหมาย {n} รายการว่าเป็นสแปมแล้ว"
 
@@ -11926,7 +11930,7 @@ msgstr "ใช้ Markdown ได้"
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "ยังไม่ลงนาม"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "ไม่ใช่สแปม"

@@ -11,6 +11,7 @@ import {
   useUpdateConversation,
 } from "@/features/conversation/queries"
 import { useListActions, usePinnedIds } from "@/features/inbox/memberState"
+import { spamDone } from "@/features/conversation/spamText"
 import { useStar } from "@/features/inbox/star"
 import type { Conversation, ConversationUpdate, Message } from "@/lib/api"
 import { useSession } from "@/lib/session"
@@ -33,15 +34,17 @@ export function useChanges(c: Conversation, onNext?: () => void) {
   const [confirm, dialog] = useConfirm()
   const mail = c.inbox_purpose === "mail"
   const fail = (err: unknown) => toast(errorText(err))
-  const undoOf = (body: ConversationUpdate): { done: string; revert: ConversationUpdate } | undefined => {
+  const undoOf = (
+    body: ConversationUpdate
+  ): { done: (spread: number) => string; revert: ConversationUpdate } | undefined => {
     if (body.priority) {
       const level = text.priority[body.priority]
-      return { done: t`Priority set to ${level}`, revert: { priority: c.priority } }
+      return { done: () => t`Priority set to ${level}`, revert: { priority: c.priority } }
     }
-    if (body.labels) return { done: t`Labels changed`, revert: { labels: c.labels } }
-    if (body.spam !== undefined) return { done: body.spam ? t`Marked as spam` : t`Not spam`, revert: { spam: c.spam } }
+    if (body.labels) return { done: () => t`Labels changed`, revert: { labels: c.labels } }
+    if (body.spam !== undefined) return { done: (spread) => spamDone(body.spam!, spread), revert: { spam: !body.spam } }
     if (body.status === "open" && (c.status === "closed" || c.status === "pending"))
-      return { done: t`Conversation reopened`, revert: { status: c.status } }
+      return { done: () => t`Conversation reopened`, revert: { status: c.status } }
     return undefined
   }
   const removable = (m: Message) =>
@@ -57,9 +60,9 @@ export function useChanges(c: Conversation, onNext?: () => void) {
     restoring: trasher.isPending,
     update: (body: ConversationUpdate) => {
       const undo = undoOf(body)
-      updater.mutateAsync(body).then(() => {
+      updater.mutateAsync(body).then((updated) => {
         if (body.spam) onNext?.()
-        if (undo) toast(undo.done, () => updater.mutateAsync(undo.revert).catch(fail))
+        if (undo) toast(undo.done(updated.spam_spread ?? 0), () => updater.mutateAsync(undo.revert).catch(fail))
       }, fail)
     },
     move: (inboxId: string) => {

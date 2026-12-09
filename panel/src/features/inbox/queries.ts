@@ -61,6 +61,8 @@ export function useBulkUpdateConversations() {
             ? "conversation.trashed"
             : "conversation.restored"
       for (const c of data.updated) applyEvent(qc, live, { type, data: c })
+      if (data.updated.some((c) => c.spam_spread))
+        void qc.invalidateQueries({ queryKey: keys.conversationLists(live.ws) })
       if (!isLive(live.ws)) {
         for (const c of data.updated) void qc.invalidateQueries({ queryKey: keys.messages(live.ws, c.id) })
       }

@@ -887,6 +887,10 @@ msgstr "{done} od {total} vrstic"
 msgid "{done} unblocked"
 msgstr "odblokirano: {done}"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done}, plus še {spread} od istega pošiljatelja"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{doneParts} od {totalParts} delov"
@@ -1211,7 +1215,7 @@ msgstr "Razdeljeno: {n}"
 msgid "{n} in 30 days"
 msgstr "{n} v 30 dneh"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "Označeno kot ni vsiljena pošta: {n}"
 
@@ -1219,7 +1223,7 @@ msgstr "Označeno kot ni vsiljena pošta: {n}"
 msgid "{n} marked as read"
 msgstr "{n} označeno kot prebrano"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "Označeno kot vsiljena pošta: {n}"
 
@@ -11926,7 +11930,7 @@ msgstr "Markdown deluje."
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "Še ne podpisuje"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "Ni vsiljena pošta"

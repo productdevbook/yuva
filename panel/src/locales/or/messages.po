@@ -887,6 +887,10 @@ msgstr "{total} ଧାଡ଼ି ମଧ୍ୟରୁ {done}"
 msgid "{done} unblocked"
 msgstr "{done} ଅନବ୍ଲକ୍ ହେଲା"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done}, ଏବଂ ସେହି ପ୍ରେରକଙ୍କର ଆଉ {spread}"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{totalParts} ଅଂଶ ମଧ୍ୟରୁ {doneParts}"
@@ -1211,7 +1215,7 @@ msgstr "{n} ବଣ୍ଟନ ହେଲା"
 msgid "{n} in 30 days"
 msgstr "30 ଦିନରେ {n}"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "{n}ଟି ସ୍ପାମ୍ ନୁହେଁ ଭାବେ ଚିହ୍ନିତ ହେଲା"
 
@@ -1219,7 +1223,7 @@ msgstr "{n}ଟି ସ୍ପାମ୍ ନୁହେଁ ଭାବେ ଚିହ୍�
 msgid "{n} marked as read"
 msgstr "{n} ପଢ଼ାଗଲା ଭାବେ ଚିହ୍ନିତ"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "{n}ଟି ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ ହେଲା"
 
@@ -11926,7 +11930,7 @@ msgstr "Markdown କାମ କରେ।"
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସାଇନ୍ କରୁନାହିଁ"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "ସ୍ପାମ୍ ନୁହେଁ"

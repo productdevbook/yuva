@@ -887,6 +887,10 @@ msgstr "{done} af {total} rækker"
 msgid "{done} unblocked"
 msgstr "{done} fjernet fra blokering"
 
+#: src/features/conversation/spamText.ts
+msgid "{done}, plus {spread} more from the same sender"
+msgstr "{done}, plus {spread} flere fra samme afsender"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "{doneParts} of {totalParts} parts"
 msgstr "{doneParts} af {totalParts} dele"
@@ -1211,7 +1215,7 @@ msgstr "{n} fordelt"
 msgid "{n} in 30 days"
 msgstr "{n} på 30 dage"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as not spam"
 msgstr "{n} markeret som ikke spam"
 
@@ -1219,7 +1223,7 @@ msgstr "{n} markeret som ikke spam"
 msgid "{n} marked as read"
 msgstr "{n} markeret som læst"
 
-#: src/features/inbox/bulk/useBulk.tsx
+#: src/features/conversation/spamText.ts
 msgid "{n} marked as spam"
 msgstr "{n} markeret som spam"
 
@@ -11926,7 +11930,7 @@ msgstr "Markdown virker."
 msgid "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and title."
 
-#: src/features/conversation/useChanges.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/discussions/useModeration.tsx
 #: src/features/docs/DiscussionBulk.tsx
 msgid "Marked as spam"
@@ -13984,8 +13988,8 @@ msgid "Not signing yet"
 msgstr "Signerer ikke endnu"
 
 #: src/features/conversation/Notices.tsx
+#: src/features/conversation/spamText.ts
 #: src/features/conversation/useActions.ts
-#: src/features/conversation/useChanges.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Not spam"
 msgstr "Ikke spam"
