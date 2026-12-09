@@ -1,0 +1,9 @@
+Import von support@example.com braucht Sie
+
+Der Import von support@example.com in Acme Support wurde angehalten. Das Postfach nimmt das Passwort nicht mehr an; verbinden Sie es neu und setzen Sie dann fort.
+
+Bisher: 4,210 Nachrichten importiert, 12 schon in Yuva, 88 übersprungen, 0 fehlgeschlagen.
+
+Import öffnen: https://yuva.example.com/migrations/1
+
+Sie erhalten diese E-Mail, weil Sie über diesen Import informiert werden wollten. Ändern: https://yuva.example.com/migrations/1

@@ -13954,6 +13954,54 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/migrations/{migrationId}/notify:
+    put:
+      operationId: setMigrationNotify
+      summary: E-mail me when the copy ends or needs attention
+      description: |
+        Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+        or `completed` for an export file) and each time the migration stops in `needs_attention`
+        with a new problem (a repeat of the same problem without a change in between is not mailed
+        again). On by default for the member who created the migration
+        and the member who started it, until they choose. The mail goes to the member's sign-in
+        address in their language and holds the mailbox address, the counts and a link to the
+        migration, never a subject or an address from the imported mail.
+
+        `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+        `removed`. `422 notify_address_is_source` when the member's address is the migration's
+        `source_address` (the mail would land in the mailbox being copied).
+
+        Owners and admins, with a member session only (`403 member_session_required` for API keys
+        and OAuth tokens).
+      tags: [migrations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MigrationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MigrationNotify"
+      responses:
+        "200":
+          description: The migration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Migration"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
   /v1/migrations/{migrationId}/remove-history:
     post:
       operationId: removeMigrationHistory
@@ -32589,6 +32637,39 @@ components:
           type: integer
           format: int64
           description: Bytes read from the source.
+        months:
+          type: array
+          description: |
+            The conversations to import (help desks: tickets) by the calendar month (UTC) of their
+            newest message, newest month first; months with none are left out. The copy goes newest
+            first, so months fill from the newest back. Recounted with the other counts, at most
+            every 30 seconds while copying and whenever the copy starts, pauses, stops or ends;
+            absent until a dry run planned the copy.
+          items:
+            $ref: "#/components/schemas/MigrationMonth"
+    MigrationMonth:
+      type: object
+      description: |
+        A month is ready when `done` equals `conversations` and `failed` is 0: every conversation
+        whose newest message falls in it is in Yuva.
+      required: [month, conversations, done, failed]
+      properties:
+        month:
+          type: string
+          pattern: "^[0-9]{4}-[0-9]{2}$"
+          examples: ["2025-11"]
+        conversations:
+          type: integer
+          format: int64
+          description: Conversations to import whose newest message falls in the month.
+        done:
+          type: integer
+          format: int64
+          description: Of those, the ones whose every message was handled (imported, already in Yuva, skipped or failed).
+        failed:
+          type: integer
+          format: int64
+          description: Of those, the ones with a failed message; "Retry failed items" plans them again.
     MigrationPerson:
       type: object
       description: |
@@ -32899,6 +32980,17 @@ components:
             already team addresses.
           items:
             $ref: "#/components/schemas/MigrationTeamSuggestion"
+        notify_member_ids:
+          type: array
+          maxItems: 200
+          description: |
+            The members who get an e-mail when the copy ends or needs attention
+            (`PUT /v1/migrations/{migrationId}/notify`); members who are no longer owners or
+            admins are left out. Carried by a single migration (its `GET`, the answers of its
+            actions and `migration.updated`), not by the list.
+          items:
+            type: string
+            format: uuid
     MigrationTeamSuggestion:
       type: object
       required: [address, messages]
@@ -32943,6 +33035,12 @@ components:
         force:
           type: boolean
           description: Finish although delivery to Yuva was never verified.
+    MigrationNotify:
+      type: object
+      required: [notify]
+      properties:
+        notify:
+          type: boolean
     MigrationRemoveHistory:
       type: object
       properties:

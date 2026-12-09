@@ -2063,6 +2063,17 @@ type MigrationItem struct {
 	InCopy      bool
 }
 
+type MigrationNotify struct {
+	WorkspaceID    uuid.UUID
+	MigrationID    uuid.UUID
+	MemberID       uuid.UUID
+	Notify         bool
+	MailedAt       *time.Time
+	MailedReason   string
+	CopiedMailedAt *time.Time
+	UpdatedAt      time.Time
+}
+
 type MigrationPlanName struct {
 	WorkspaceID uuid.UUID
 	MigrationID uuid.UUID

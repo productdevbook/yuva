@@ -172,3 +172,12 @@ func (x Sockets) Close(s Socket) bool { return x.c.close(s.s) }
 func SetAddressMatchCap(n int) { addressMatchCap.Store(int64(n)) }
 
 func (s *Server) WaitOrigins() { s.origins.wg.Wait() }
+
+func (s *Server) RefreshMigrationCounts(ctx context.Context, ws, id uuid.UUID, months bool) error {
+	m, err := s.st.GetMigration(ctx, store.GetMigrationParams{WorkspaceID: ws, ID: id})
+	if err != nil {
+		return err
+	}
+	_, _, err = s.refreshMigrationCounts(ctx, s.st.Queries, m, months)
+	return err
+}

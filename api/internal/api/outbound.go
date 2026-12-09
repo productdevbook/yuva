@@ -351,6 +351,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &migrationSyncWorker{s: s})
 	river.AddWorker(workers, &migrationRemoveWorker{s: s})
 	river.AddWorker(workers, &migrationProbeWorker{s: s})
+	river.AddWorker(workers, &migrationNotifyWorker{s: s})
 	river.AddWorker(workers, &statusMaintenanceWorker{s: s})
 	river.AddWorker(workers, &statusMonitorSweepWorker{s: s})
 	river.AddWorker(workers, &statusChecksCleanupWorker{s: s})

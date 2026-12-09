@@ -1,0 +1,5 @@
+{{template "heading" "Die Kopie ist abgeschlossen"}}
+<p style="margin:0 0 16px 0;">Der Verlauf von <strong>{{.Mailbox}}</strong> ist in <strong>{{.Inbox}}</strong> kopiert: {{.Imported}} Nachrichten importiert, {{.Duplicate}} schon in Yuva, {{.Skipped}} übersprungen{{if ne .Failed "0"}}, {{.Failed}} fehlgeschlagen{{end}}.</p>
+<p style="margin:0 0 16px 0;">{{if .Syncing}}Neue Mail, die im Postfach ankommt, wird weiter kopiert. Als Nächstes stellen Sie die Zustellung auf Yuva um und schließen den Umzug ab.{{else}}Der Umzug ist abgeschlossen.{{end}}</p>
+{{template "button" (button .URL "Import öffnen")}}
+{{define "migration_copied.footer"}}Sie erhalten diese E-Mail, weil Sie über diesen Import informiert werden wollten. <a href="{{.SettingsURL}}" target="_blank" style="color:#71717a;text-decoration:underline;">Ändern</a>{{end}}

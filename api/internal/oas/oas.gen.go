@@ -22460,8 +22460,14 @@ type Migration struct {
 	LiveFrom *time.Time `json:"live_from,omitempty"`
 
 	// MemberId The member who created it; absent for API keys or when the member left.
-	MemberId *uuid.UUID       `json:"member_id,omitempty"`
-	Options  MigrationOptions `json:"options"`
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// NotifyMemberIds The members who get an e-mail when the copy ends or needs attention
+	// (`PUT /v1/migrations/{migrationId}/notify`); members who are no longer owners or
+	// admins are left out. Carried by a single migration (its `GET`, the answers of its
+	// actions and `migration.updated`), not by the list.
+	NotifyMemberIds *[]uuid.UUID     `json:"notify_member_ids,omitempty"`
+	Options         MigrationOptions `json:"options"`
 
 	// Preset The provider of an `imap` mailbox: `gmail`, `google_workspace`, `microsoft` (Outlook.com
 	// and Microsoft 365, through "Sign in with Microsoft"), `yandex`, `icloud`, `zoho`, `yahoo`,
@@ -22602,6 +22608,13 @@ type MigrationCounts struct {
 	Duplicate int64 `json:"duplicate"`
 	Failed    int64 `json:"failed"`
 	Imported  int64 `json:"imported"`
+
+	// Months The conversations to import (help desks: tickets) by the calendar month (UTC) of their
+	// newest message, newest month first; months with none are left out. The copy goes newest
+	// first, so months fill from the newest back. Recounted with the other counts, at most
+	// every 30 seconds while copying and whenever the copy starts, pauses, stops or ends;
+	// absent until a dry run planned the copy.
+	Months *[]MigrationMonth `json:"months,omitempty"`
 
 	// Skipped Not imported: automatic or internal mail, outside the date range, from a blocked contact,
 	// too large, or gone from the mailbox.
@@ -23111,6 +23124,27 @@ type MigrationLabelMappingAction string
 // programs) takes one `>` off every `>…>From ` line; `mboxo` only off `>From `. The two read
 // alike except for lines of `>>From ` and more.
 type MigrationMboxFormat string
+
+// MigrationMonth A month is ready when `done` equals `conversations` and `failed` is 0: every conversation
+// whose newest message falls in it is in Yuva.
+type MigrationMonth struct {
+	// Conversations Conversations to import whose newest message falls in the month.
+	Conversations int64 `json:"conversations"`
+
+	// Done Of those, the ones whose every message was handled (imported, already in Yuva, skipped or failed).
+	Done int64 `json:"done"`
+
+	// Failed Of those, the ones with a failed message; "Retry failed items" plans them again.
+	Failed int64 `json:"failed"`
+
+	// Month Examples: 2025-11
+	Month string `json:"month"`
+}
+
+// MigrationNotify defines model for MigrationNotify.
+type MigrationNotify struct {
+	Notify bool `json:"notify"`
+}
 
 // MigrationOptions defines model for MigrationOptions.
 type MigrationOptions struct {
@@ -31937,6 +31971,12 @@ type ListMigrationFoldersParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// SetMigrationNotifyParams defines parameters for SetMigrationNotify.
+type SetMigrationNotifyParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // PauseMigrationParams defines parameters for PauseMigration.
 type PauseMigrationParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -34098,6 +34138,9 @@ type SetMigrationCredentialsJSONRequestBody = MigrationCredentialsInput
 
 // FinishMigrationJSONRequestBody defines body for FinishMigration for application/json ContentType.
 type FinishMigrationJSONRequestBody = MigrationFinish
+
+// SetMigrationNotifyJSONRequestBody defines body for SetMigrationNotify for application/json ContentType.
+type SetMigrationNotifyJSONRequestBody = MigrationNotify
 
 // RemoveMigrationHistoryJSONRequestBody defines body for RemoveMigrationHistory for application/json ContentType.
 type RemoveMigrationHistoryJSONRequestBody = MigrationRemoveHistory
@@ -39980,6 +40023,9 @@ type ServerInterface interface {
 	// ListMigrationFolders The mailbox's folders
 	// (GET /v1/migrations/{migrationId}/folders)
 	ListMigrationFolders(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params ListMigrationFoldersParams)
+	// SetMigrationNotify E-mail me when the copy ends or needs attention
+	// (PUT /v1/migrations/{migrationId}/notify)
+	SetMigrationNotify(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params SetMigrationNotifyParams)
 	// PauseMigration Pause copying
 	// (POST /v1/migrations/{migrationId}/pause)
 	PauseMigration(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params PauseMigrationParams)
@@ -66701,6 +66747,56 @@ func (siw *ServerInterfaceWrapper) ListMigrationFolders(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// SetMigrationNotify operation middleware
+func (siw *ServerInterfaceWrapper) SetMigrationNotify(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "migrationId" -------------
+	var migrationId MigrationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "migrationId", r.PathValue("migrationId"), &migrationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "migrationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetMigrationNotifyParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetMigrationNotify(w, r, migrationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // PauseMigration operation middleware
 func (siw *ServerInterfaceWrapper) PauseMigration(w http.ResponseWriter, r *http.Request) {
 
@@ -74646,6 +74742,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/retry", wrapper.RetryMigrationItems)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/probe", wrapper.SendMigrationProbe)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/finish", wrapper.FinishMigration)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/migrations/{migrationId}/notify", wrapper.SetMigrationNotify)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/remove-history", wrapper.RemoveMigrationHistory)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/migrations/{migrationId}/errors", wrapper.ListMigrationErrors)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/usage", wrapper.GetUsage)
@@ -115978,6 +116075,116 @@ func (response ListMigrationFolders404ApplicationProblemPlusJSONResponse) VisitL
 	return err
 }
 
+type SetMigrationNotifyRequestObject struct {
+	MigrationId MigrationId `json:"migrationId"`
+	Params      SetMigrationNotifyParams
+	Body        *SetMigrationNotifyJSONRequestBody
+}
+
+type SetMigrationNotifyResponseObject interface {
+	VisitSetMigrationNotifyResponse(w http.ResponseWriter) error
+}
+
+type SetMigrationNotify200JSONResponse Migration
+
+func (response SetMigrationNotify200JSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetMigrationNotify400ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify401ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify403ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify404ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify409ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify422ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify422ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type PauseMigrationRequestObject struct {
 	MigrationId MigrationId `json:"migrationId"`
 	Params      PauseMigrationParams
@@ -127011,6 +127218,9 @@ type StrictServerInterface interface {
 	// ListMigrationFolders The mailbox's folders
 	// (GET /v1/migrations/{migrationId}/folders)
 	ListMigrationFolders(ctx context.Context, request ListMigrationFoldersRequestObject) (ListMigrationFoldersResponseObject, error)
+	// SetMigrationNotify E-mail me when the copy ends or needs attention
+	// (PUT /v1/migrations/{migrationId}/notify)
+	SetMigrationNotify(ctx context.Context, request SetMigrationNotifyRequestObject) (SetMigrationNotifyResponseObject, error)
 	// PauseMigration Pause copying
 	// (POST /v1/migrations/{migrationId}/pause)
 	PauseMigration(ctx context.Context, request PauseMigrationRequestObject) (PauseMigrationResponseObject, error)
@@ -141206,6 +141416,40 @@ func (sh *strictHandler) ListMigrationFolders(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListMigrationFoldersResponseObject); ok {
 		if err := validResponse.VisitListMigrationFoldersResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetMigrationNotify operation middleware
+func (sh *strictHandler) SetMigrationNotify(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params SetMigrationNotifyParams) {
+	var request SetMigrationNotifyRequestObject
+
+	request.MigrationId = migrationId
+	request.Params = params
+
+	var body SetMigrationNotifyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetMigrationNotify(ctx, request.(SetMigrationNotifyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetMigrationNotify")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetMigrationNotifyResponseObject); ok {
+		if err := validResponse.VisitSetMigrationNotifyResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

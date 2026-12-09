@@ -1,0 +1,9 @@
+Import von {{.Mailbox}} braucht Sie
+
+Der Import von {{.Mailbox}} in {{.Inbox}} wurde angehalten. {{if eq .Reason "reconnect"}}Das Postfach nimmt das Passwort nicht mehr an; verbinden Sie es neu und setzen Sie dann fort.{{else if eq .Reason "sign_in"}}Microsoft nimmt die Anmeldung von Yuva am Postfach nicht mehr an; melden Sie sich erneut mit Microsoft an und setzen Sie dann fort.{{else if eq .Reason "imap_off"}}Das Postfach hat die Anmeldung von Yuva über IMAP abgelehnt, meist weil IMAP dafür ausgeschaltet ist; bitten Sie einen Admin, IMAP einzuschalten, und melden Sie sich dann erneut an.{{else if eq .Reason "unreachable"}}Der Mailserver antwortet seit einer Weile nicht; prüfen Sie ihn und setzen Sie dann fort.{{else if eq .Reason "refused"}}Yuva hat einen Befehl zurückgehalten, der das Postfach hätte ändern können; nichts wurde geändert. Informieren Sie den Betreiber des Servers.{{else}}Öffnen Sie den Import, um zu sehen, was er braucht.{{end}}
+
+Bisher: {{.Imported}} Nachrichten importiert, {{.Duplicate}} schon in Yuva, {{.Skipped}} übersprungen, {{.Failed}} fehlgeschlagen.
+
+Import öffnen: {{.URL}}
+
+Sie erhalten diese E-Mail, weil Sie über diesen Import informiert werden wollten. Ändern: {{.SettingsURL}}

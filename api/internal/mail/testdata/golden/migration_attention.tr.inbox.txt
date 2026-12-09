@@ -1,0 +1,9 @@
+support@example.com aktarımı sizi bekliyor
+
+support@example.com posta kutusunun Acme Support gelen kutusuna aktarımı durdu. Posta kutusu artık parolayı kabul etmiyor; yeniden bağlayın, sonra devam ettirin.
+
+Şimdiye kadar: 4,210 ileti aktarıldı, 12 ileti zaten Yuva'daydı, 88 ileti atlandı, 0 ileti aktarılamadı.
+
+Aktarımı aç: https://yuva.example.com/migrations/1
+
+Bu e-postayı bu aktarım hakkında bilgi almayı seçtiğiniz için alıyorsunuz. Değiştirin: https://yuva.example.com/migrations/1

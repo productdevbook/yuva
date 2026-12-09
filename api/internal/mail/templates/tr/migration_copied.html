@@ -1,0 +1,5 @@
+{{template "heading" "Kopyalama bitti"}}
+<p style="margin:0 0 16px 0;"><strong>{{.Mailbox}}</strong> geçmişi <strong>{{.Inbox}}</strong> gelen kutusuna kopyalandı: {{.Imported}} ileti aktarıldı, {{.Duplicate}} ileti zaten Yuva'daydı, {{.Skipped}} ileti atlandı{{if ne .Failed "0"}}, {{.Failed}} ileti aktarılamadı{{end}}.</p>
+<p style="margin:0 0 16px 0;">{{if .Syncing}}Posta kutusuna gelen yeni postalar kopyalanmaya devam ediyor. Sırada teslimatı Yuva'ya çevirmek ve taşımayı bitirmek var.{{else}}Taşıma tamamlandı.{{end}}</p>
+{{template "button" (button .URL "Aktarımı aç")}}
+{{define "migration_copied.footer"}}Bu e-postayı bu aktarım hakkında bilgi almayı seçtiğiniz için alıyorsunuz. <a href="{{.SettingsURL}}" target="_blank" style="color:#71717a;text-decoration:underline;">Değiştirin</a>{{end}}

@@ -713,7 +713,7 @@ func (r *migrationRun) copyHelpdesk(ctx context.Context) (MigrationSlice, bool, 
 			return MigrationSlice{}, false, err
 		}
 		if !ok {
-			_, _, err := s.refreshMigrationCounts(ctx, s.st.Queries, r.m)
+			_, _, err := s.refreshMigrationCounts(ctx, s.st.Queries, r.m, true)
 			return MigrationSlice{Done: true}, false, err
 		}
 		batch, err := s.st.NextMigrationItems(ctx, store.NextMigrationItemsParams{

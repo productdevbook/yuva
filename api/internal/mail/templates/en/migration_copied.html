@@ -1,0 +1,5 @@
+{{template "heading" "The copy is finished"}}
+<p style="margin:0 0 16px 0;">The history of <strong>{{.Mailbox}}</strong> is copied into <strong>{{.Inbox}}</strong>: {{.Imported}} messages imported, {{.Duplicate}} already in Yuva, {{.Skipped}} skipped{{if ne .Failed "0"}}, {{.Failed}} failed{{end}}.</p>
+<p style="margin:0 0 16px 0;">{{if .Syncing}}New mail that reaches the mailbox is still copied. Next, switch delivery to Yuva and finish the move.{{else}}The move is complete.{{end}}</p>
+{{template "button" (button .URL "Open the import")}}
+{{define "migration_copied.footer"}}You get this e-mail because you chose to be told about this import. <a href="{{.SettingsURL}}" target="_blank" style="color:#71717a;text-decoration:underline;">Change it</a>{{end}}

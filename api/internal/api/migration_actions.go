@@ -127,7 +127,7 @@ func (s *Server) StartMigration(ctx context.Context, req oas.StartMigrationReque
 		if _, err := q.MarkMigrationItemsInCopy(ctx, store.MarkMigrationItemsInCopyParams{WorkspaceID: cur.WorkspaceID, MigrationID: cur.ID}); err != nil {
 			return cur, err
 		}
-		counts, _, err := s.refreshMigrationCounts(ctx, q, cur)
+		counts, _, err := s.refreshMigrationCounts(ctx, q, cur, true)
 		if err != nil {
 			return cur, err
 		}
@@ -142,6 +142,9 @@ func (s *Server) StartMigration(ctx context.Context, req oas.StartMigrationReque
 			return m, err
 		}
 		if _, err := s.migrationAudit(ctx, q, p, m.ID, "started", map[string]any{"messages": counts.Total}); err != nil {
+			return m, err
+		}
+		if err := defaultMigrationNotify(ctx, q, p, m, s.now()); err != nil {
 			return m, err
 		}
 		events.job(migrationJob(m, 0), migrationJobOpts())
@@ -278,7 +281,7 @@ func (s *Server) RetryMigrationItems(ctx context.Context, req oas.RetryMigration
 		if err != nil || n == 0 {
 			return cur, err
 		}
-		counts, _, err := s.refreshMigrationCounts(ctx, q, cur)
+		counts, _, err := s.refreshMigrationCounts(ctx, q, cur, true)
 		if err != nil {
 			return cur, err
 		}

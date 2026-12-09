@@ -22506,8 +22506,14 @@ type Migration struct {
 	LiveFrom *time.Time `json:"live_from,omitempty"`
 
 	// MemberId The member who created it; absent for API keys or when the member left.
-	MemberId *uuid.UUID       `json:"member_id,omitempty"`
-	Options  MigrationOptions `json:"options"`
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// NotifyMemberIds The members who get an e-mail when the copy ends or needs attention
+	// (`PUT /v1/migrations/{migrationId}/notify`); members who are no longer owners or
+	// admins are left out. Carried by a single migration (its `GET`, the answers of its
+	// actions and `migration.updated`), not by the list.
+	NotifyMemberIds *[]uuid.UUID     `json:"notify_member_ids,omitempty"`
+	Options         MigrationOptions `json:"options"`
 
 	// Preset The provider of an `imap` mailbox: `gmail`, `google_workspace`, `microsoft` (Outlook.com
 	// and Microsoft 365, through "Sign in with Microsoft"), `yandex`, `icloud`, `zoho`, `yahoo`,
@@ -22648,6 +22654,13 @@ type MigrationCounts struct {
 	Duplicate int64 `json:"duplicate"`
 	Failed    int64 `json:"failed"`
 	Imported  int64 `json:"imported"`
+
+	// Months The conversations to import (help desks: tickets) by the calendar month (UTC) of their
+	// newest message, newest month first; months with none are left out. The copy goes newest
+	// first, so months fill from the newest back. Recounted with the other counts, at most
+	// every 30 seconds while copying and whenever the copy starts, pauses, stops or ends;
+	// absent until a dry run planned the copy.
+	Months *[]MigrationMonth `json:"months,omitempty"`
 
 	// Skipped Not imported: automatic or internal mail, outside the date range, from a blocked contact,
 	// too large, or gone from the mailbox.
@@ -23157,6 +23170,27 @@ type MigrationLabelMappingAction string
 // programs) takes one `>` off every `>…>From ` line; `mboxo` only off `>From `. The two read
 // alike except for lines of `>>From ` and more.
 type MigrationMboxFormat string
+
+// MigrationMonth A month is ready when `done` equals `conversations` and `failed` is 0: every conversation
+// whose newest message falls in it is in Yuva.
+type MigrationMonth struct {
+	// Conversations Conversations to import whose newest message falls in the month.
+	Conversations int64 `json:"conversations"`
+
+	// Done Of those, the ones whose every message was handled (imported, already in Yuva, skipped or failed).
+	Done int64 `json:"done"`
+
+	// Failed Of those, the ones with a failed message; "Retry failed items" plans them again.
+	Failed int64 `json:"failed"`
+
+	// Month Examples: 2025-11
+	Month string `json:"month"`
+}
+
+// MigrationNotify defines model for MigrationNotify.
+type MigrationNotify struct {
+	Notify bool `json:"notify"`
+}
 
 // MigrationOptions defines model for MigrationOptions.
 type MigrationOptions struct {
@@ -32037,6 +32071,12 @@ type ListMigrationFoldersParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// SetMigrationNotifyParams defines parameters for SetMigrationNotify.
+type SetMigrationNotifyParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // PauseMigrationParams defines parameters for PauseMigration.
 type PauseMigrationParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -34213,6 +34253,9 @@ type SetMigrationCredentialsJSONRequestBody = MigrationCredentialsInput
 
 // FinishMigrationJSONRequestBody defines body for FinishMigration for application/json ContentType.
 type FinishMigrationJSONRequestBody = MigrationFinish
+
+// SetMigrationNotifyJSONRequestBody defines body for SetMigrationNotify for application/json ContentType.
+type SetMigrationNotifyJSONRequestBody = MigrationNotify
 
 // RemoveMigrationHistoryJSONRequestBody defines body for RemoveMigrationHistory for application/json ContentType.
 type RemoveMigrationHistoryJSONRequestBody = MigrationRemoveHistory
@@ -49364,6 +49407,50 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/migrations/{migrationId}/folders (the `ListMigrationFolders` operationId).
 	ListMigrationFolders(ctx context.Context, migrationId MigrationId, params *ListMigrationFoldersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMigrationNotifyWithBody E-mail me when the copy ends or needs attention
+	//
+	// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+	// or `completed` for an export file) and each time the migration stops in `needs_attention`
+	// with a new problem (a repeat of the same problem without a change in between is not mailed
+	// again). On by default for the member who created the migration
+	// and the member who started it, until they choose. The mail goes to the member's sign-in
+	// address in their language and holds the mailbox address, the counts and a link to the
+	// migration, never a subject or an address from the imported mail.
+	//
+	// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+	// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+	// `source_address` (the mail would land in the mailbox being copied).
+	//
+	// Owners and admins, with a member session only (`403 member_session_required` for API keys
+	// and OAuth tokens).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+	SetMigrationNotifyWithBody(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMigrationNotify E-mail me when the copy ends or needs attention
+	//
+	// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+	// or `completed` for an export file) and each time the migration stops in `needs_attention`
+	// with a new problem (a repeat of the same problem without a change in between is not mailed
+	// again). On by default for the member who created the migration
+	// and the member who started it, until they choose. The mail goes to the member's sign-in
+	// address in their language and holds the mailbox address, the counts and a link to the
+	// migration, never a subject or an address from the imported mail.
+	//
+	// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+	// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+	// `source_address` (the mail would land in the mailbox being copied).
+	//
+	// Owners and admins, with a member session only (`403 member_session_required` for API keys
+	// and OAuth tokens).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+	SetMigrationNotify(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, body SetMigrationNotifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PauseMigration Pause copying
 	//
@@ -68923,6 +69010,70 @@ func (c *Client) FinishMigration(ctx context.Context, migrationId MigrationId, p
 // Corresponds with GET /v1/migrations/{migrationId}/folders (the `ListMigrationFolders` operationId).
 func (c *Client) ListMigrationFolders(ctx context.Context, migrationId MigrationId, params *ListMigrationFoldersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListMigrationFoldersRequest(c.Server, migrationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMigrationNotifyWithBody E-mail me when the copy ends or needs attention
+//
+// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+// or `completed` for an export file) and each time the migration stops in `needs_attention`
+// with a new problem (a repeat of the same problem without a change in between is not mailed
+// again). On by default for the member who created the migration
+// and the member who started it, until they choose. The mail goes to the member's sign-in
+// address in their language and holds the mailbox address, the counts and a link to the
+// migration, never a subject or an address from the imported mail.
+//
+// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+// `source_address` (the mail would land in the mailbox being copied).
+//
+// Owners and admins, with a member session only (`403 member_session_required` for API keys
+// and OAuth tokens).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+func (c *Client) SetMigrationNotifyWithBody(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMigrationNotifyRequestWithBody(c.Server, migrationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMigrationNotify E-mail me when the copy ends or needs attention
+//
+// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+// or `completed` for an export file) and each time the migration stops in `needs_attention`
+// with a new problem (a repeat of the same problem without a change in between is not mailed
+// again). On by default for the member who created the migration
+// and the member who started it, until they choose. The mail goes to the member's sign-in
+// address in their language and holds the mailbox address, the counts and a link to the
+// migration, never a subject or an address from the imported mail.
+//
+// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+// `source_address` (the mail would land in the mailbox being copied).
+//
+// Owners and admins, with a member session only (`403 member_session_required` for API keys
+// and OAuth tokens).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+func (c *Client) SetMigrationNotify(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, body SetMigrationNotifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMigrationNotifyRequest(c.Server, migrationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -102876,6 +103027,68 @@ func NewListMigrationFoldersRequest(server string, migrationId MigrationId, para
 	return req, nil
 }
 
+// NewSetMigrationNotifyRequest calls the generic SetMigrationNotify builder with application/json body
+func NewSetMigrationNotifyRequest(server string, migrationId MigrationId, params *SetMigrationNotifyParams, body SetMigrationNotifyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetMigrationNotifyRequestWithBody(server, migrationId, params, "application/json", bodyReader)
+}
+
+// NewSetMigrationNotifyRequestWithBody constructs an http.Request for the SetMigrationNotify method, with any body, and a specified content type
+func NewSetMigrationNotifyRequestWithBody(server string, migrationId MigrationId, params *SetMigrationNotifyParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "migrationId", migrationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/migrations/%s/notify", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewPauseMigrationRequest constructs an http.Request for the PauseMigration method
 func NewPauseMigrationRequest(server string, migrationId MigrationId, params *PauseMigrationParams) (*http.Request, error) {
 	var err error
@@ -121982,6 +122195,50 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/migrations/{migrationId}/folders (the `ListMigrationFolders` operationId).
 	ListMigrationFoldersWithResponse(ctx context.Context, migrationId MigrationId, params *ListMigrationFoldersParams, reqEditors ...RequestEditorFn) (*ListMigrationFoldersResponse, error)
+
+	// SetMigrationNotifyWithBodyWithResponse E-mail me when the copy ends or needs attention
+	//
+	// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+	// or `completed` for an export file) and each time the migration stops in `needs_attention`
+	// with a new problem (a repeat of the same problem without a change in between is not mailed
+	// again). On by default for the member who created the migration
+	// and the member who started it, until they choose. The mail goes to the member's sign-in
+	// address in their language and holds the mailbox address, the counts and a link to the
+	// migration, never a subject or an address from the imported mail.
+	//
+	// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+	// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+	// `source_address` (the mail would land in the mailbox being copied).
+	//
+	// Owners and admins, with a member session only (`403 member_session_required` for API keys
+	// and OAuth tokens).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+	SetMigrationNotifyWithBodyWithResponse(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMigrationNotifyResponse, error)
+
+	// SetMigrationNotifyWithResponse E-mail me when the copy ends or needs attention
+	//
+	// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+	// or `completed` for an export file) and each time the migration stops in `needs_attention`
+	// with a new problem (a repeat of the same problem without a change in between is not mailed
+	// again). On by default for the member who created the migration
+	// and the member who started it, until they choose. The mail goes to the member's sign-in
+	// address in their language and holds the mailbox address, the counts and a link to the
+	// migration, never a subject or an address from the imported mail.
+	//
+	// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+	// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+	// `source_address` (the mail would land in the mailbox being copied).
+	//
+	// Owners and admins, with a member session only (`403 member_session_required` for API keys
+	// and OAuth tokens).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+	SetMigrationNotifyWithResponse(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, body SetMigrationNotifyJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMigrationNotifyResponse, error)
 
 	// PauseMigrationWithResponse Pause copying
 	//
@@ -156470,6 +156727,89 @@ func (r ListMigrationFoldersResponse) ContentType() string {
 	return ""
 }
 
+type SetMigrationNotifyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Migration
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetMigrationNotifyResponse) GetJSON200() *Migration {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r SetMigrationNotifyResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SetMigrationNotifyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetMigrationNotifyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetMigrationNotifyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetMigrationNotifyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PauseMigrationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -179787,6 +180127,62 @@ func (c *ClientWithResponses) ListMigrationFoldersWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseListMigrationFoldersResponse(rsp)
+}
+
+// SetMigrationNotifyWithBodyWithResponse E-mail me when the copy ends or needs attention
+//
+// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+// or `completed` for an export file) and each time the migration stops in `needs_attention`
+// with a new problem (a repeat of the same problem without a change in between is not mailed
+// again). On by default for the member who created the migration
+// and the member who started it, until they choose. The mail goes to the member's sign-in
+// address in their language and holds the mailbox address, the counts and a link to the
+// migration, never a subject or an address from the imported mail.
+//
+// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+// `source_address` (the mail would land in the mailbox being copied).
+//
+// Owners and admins, with a member session only (`403 member_session_required` for API keys
+// and OAuth tokens).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+func (c *ClientWithResponses) SetMigrationNotifyWithBodyWithResponse(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMigrationNotifyResponse, error) {
+	rsp, err := c.SetMigrationNotifyWithBody(ctx, migrationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMigrationNotifyResponse(rsp)
+}
+
+// SetMigrationNotifyWithResponse E-mail me when the copy ends or needs attention
+//
+// Whether the calling member gets an e-mail when the copy ends (`copying` becomes `syncing`,
+// or `completed` for an export file) and each time the migration stops in `needs_attention`
+// with a new problem (a repeat of the same problem without a change in between is not mailed
+// again). On by default for the member who created the migration
+// and the member who started it, until they choose. The mail goes to the member's sign-in
+// address in their language and holds the mailbox address, the counts and a link to the
+// migration, never a subject or an address from the imported mail.
+//
+// `409 migration_state` once the migration is `completed`, `cancelled`, `removing` or
+// `removed`. `422 notify_address_is_source` when the member's address is the migration's
+// `source_address` (the mail would land in the mailbox being copied).
+//
+// Owners and admins, with a member session only (`403 member_session_required` for API keys
+// and OAuth tokens).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/migrations/{migrationId}/notify (the `SetMigrationNotify` operationId).
+func (c *ClientWithResponses) SetMigrationNotifyWithResponse(ctx context.Context, migrationId MigrationId, params *SetMigrationNotifyParams, body SetMigrationNotifyJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMigrationNotifyResponse, error) {
+	rsp, err := c.SetMigrationNotify(ctx, migrationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMigrationNotifyResponse(rsp)
 }
 
 // PauseMigrationWithResponse Pause copying
@@ -208596,6 +208992,74 @@ func ParseListMigrationFoldersResponse(rsp *http.Response) (*ListMigrationFolder
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetMigrationNotifyResponse parses an HTTP response from a SetMigrationNotifyWithResponse call
+func ParseSetMigrationNotifyResponse(rsp *http.Response) (*SetMigrationNotifyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetMigrationNotifyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Migration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
 
 	}
 

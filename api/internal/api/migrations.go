@@ -525,12 +525,23 @@ func (s *Server) oneMigration(ctx context.Context, q *store.Queries, m store.Mig
 	if err != nil {
 		return oas.Migration{}, err
 	}
+	ids, err := q.ListMigrationNotifyMemberIDs(ctx, store.ListMigrationNotifyMemberIDsParams{WorkspaceID: m.WorkspaceID, MigrationID: m.ID})
+	if err != nil {
+		return oas.Migration{}, err
+	}
+	if ids == nil {
+		ids = []uuid.UUID{}
+	}
+	out[0].NotifyMemberIds = &ids
 	return out[0], nil
 }
 
 func (s *Server) migrationChanged(ctx context.Context, q *store.Queries, events *eventBatch, m store.Migration, previous *string) error {
 	if previous != nil && *previous == m.State {
 		return nil
+	}
+	if previous != nil {
+		queueMigrationNotify(events, m, *previous)
 	}
 	return s.migrationEvent(ctx, q, events, m, previous)
 }
@@ -1026,6 +1037,9 @@ func (s *Server) CreateMigration(ctx context.Context, req oas.CreateMigrationReq
 			m.FollowsMigrationID = follows
 		}
 		if _, err := s.migrationAudit(ctx, q, p, m.ID, "created", map[string]any{"source": source, "preset": m.Preset}); err != nil {
+			return err
+		}
+		if err := defaultMigrationNotify(ctx, q, p, m, s.now()); err != nil {
 			return err
 		}
 		if out, err = s.oneMigration(ctx, q, m); err != nil {

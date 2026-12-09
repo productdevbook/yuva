@@ -152,19 +152,20 @@ func readThrottle(raw []byte) migrate.Throttle {
 }
 
 type migrationRun struct {
-	s         *Server
-	m         store.Migration
-	job       int64
-	deadline  time.Time
-	opts      oas.MigrationOptions
-	preset    migrate.Preset
-	throttle  migrate.Throttle
-	reader    *sourceReader
-	file      *uploadFile
-	deskSrc   helpdesk.Source
-	host      string
-	secrets   []string
-	lastFlush time.Time
+	s          *Server
+	m          store.Migration
+	job        int64
+	deadline   time.Time
+	opts       oas.MigrationOptions
+	preset     migrate.Preset
+	throttle   migrate.Throttle
+	reader     *sourceReader
+	file       *uploadFile
+	deskSrc    helpdesk.Source
+	host       string
+	secrets    []string
+	lastFlush  time.Time
+	lastMonths time.Time
 }
 
 // RunMigrationSlice works on a scanning, copying, syncing or removing migration for about budget,
@@ -399,6 +400,22 @@ const (
 	reasonMonthly     = "This workspace imported as much as the server allows this month; continuing next month."
 )
 
+// attentionMailReasons names, for the notify mail, what each needs_attention state reason asks;
+// any other reason is "other".
+var attentionMailReasons = map[string]string{
+	reasonReconnect: "reconnect", reasonSignIn: "sign_in", reasonIMAPOff: "imap_off", reasonRefused: "refused", reasonUnreachable: "unreachable",
+}
+
+func reconnectReason(code string) string {
+	switch code {
+	case migrate.CodeTokenRefreshFailed, migrate.CodeScopeTooBroad:
+		return reasonSignIn
+	case migrate.CodeXOAUTH2Failed:
+		return reasonIMAPOff
+	}
+	return reasonReconnect
+}
+
 // trouble handles a failure of the source: a needed reconnect stops the migration in
 // needs_attention, a limit or a network problem waits.
 func (r *migrationRun) trouble(ctx context.Context, err error) (MigrationSlice, error) {
@@ -415,14 +432,7 @@ func (r *migrationRun) trouble(ctx context.Context, err error) (MigrationSlice, 
 		r.s.log.ErrorContext(ctx, "migration source write refused", slog.String("migration_id", r.m.ID.String()), slog.String("command", detail))
 		return MigrationSlice{Done: true}, r.needsAttention(ctx, code, detail, reasonRefused)
 	case migrate.TroubleReconnect:
-		reason := reasonReconnect
-		switch code {
-		case migrate.CodeTokenRefreshFailed, migrate.CodeScopeTooBroad:
-			reason = reasonSignIn
-		case migrate.CodeXOAUTH2Failed:
-			reason = reasonIMAPOff
-		}
-		return MigrationSlice{Done: true}, r.needsAttention(ctx, code, detail, reason)
+		return MigrationSlice{Done: true}, r.needsAttention(ctx, code, detail, reconnectReason(code))
 	case migrate.TroubleDaily:
 		until, reason = r.throttle.WindowEnd(now), reasonDaily
 	case migrate.TroubleLimit:
@@ -454,7 +464,7 @@ func (r *migrationRun) trouble(ctx context.Context, err error) (MigrationSlice, 
 		return MigrationSlice{}, err
 	}
 	r.m = m
-	r.s.migrationProgress(ctx, r.m)
+	r.s.migrationProgress(ctx, r.m, false)
 	return MigrationSlice{Until: until}, nil
 }
 
@@ -492,8 +502,8 @@ func (s *Server) addMigrationError(ctx context.Context, m store.Migration, code,
 }
 
 // migrationCounts recounts the copy from its items and stores the counts on the folders and the
-// migration.
-func (s *Server) refreshMigrationCounts(ctx context.Context, q *store.Queries, m store.Migration) (oas.MigrationCounts, []oas.MigrationFolderProgress, error) {
+// migration; without months it keeps the months stored on m.
+func (s *Server) refreshMigrationCounts(ctx context.Context, q *store.Queries, m store.Migration, months bool) (oas.MigrationCounts, []oas.MigrationFolderProgress, error) {
 	rows, err := q.MigrationCopyCounts(ctx, store.MigrationCopyCountsParams{WorkspaceID: m.WorkspaceID, MigrationID: m.ID})
 	if err != nil {
 		return oas.MigrationCounts{}, nil, err
@@ -531,6 +541,19 @@ func (s *Server) refreshMigrationCounts(ctx context.Context, q *store.Queries, m
 			total.Bytes += r.Bytes
 			f.Bytes += r.Bytes
 		}
+	}
+	if months {
+		rows, err := q.MigrationMonthCounts(ctx, store.MigrationMonthCountsParams{WorkspaceID: m.WorkspaceID, MigrationID: m.ID})
+		if err != nil {
+			return total, nil, err
+		}
+		list := make([]oas.MigrationMonth, 0, len(rows))
+		for _, r := range rows {
+			list = append(list, oas.MigrationMonth{Month: r.Month, Conversations: r.Conversations, Done: r.Done, Failed: r.Failed})
+		}
+		total.Months = &list
+	} else {
+		total.Months = migrationCounts(m.Counts).Months
 	}
 	folders := make([]oas.MigrationFolderProgress, 0, len(order))
 	var ids, imported, duplicate, skipped, failed []int32
@@ -581,7 +604,11 @@ func (r *migrationRun) flush(ctx context.Context, force bool) error {
 		return nil
 	}
 	r.lastFlush = time.Now()
-	counts, _, err := r.s.refreshMigrationCounts(ctx, r.s.st.Queries, r.m)
+	months := force || time.Since(r.lastMonths) >= 30*time.Second
+	if months {
+		r.lastMonths = r.lastFlush
+	}
+	counts, _, err := r.s.refreshMigrationCounts(ctx, r.s.st.Queries, r.m, months)
 	if err != nil {
 		return err
 	}
@@ -596,18 +623,22 @@ func (r *migrationRun) flush(ctx context.Context, force bool) error {
 	if err := r.s.st.SetMigrationCheckpoint(ctx, store.SetMigrationCheckpointParams{WorkspaceID: r.m.WorkspaceID, ID: r.m.ID, Checkpoint: r.m.Checkpoint}); err != nil {
 		return err
 	}
-	r.s.migrationProgress(ctx, r.m)
+	r.s.migrationProgress(ctx, r.m, months)
 	return nil
 }
 
-// migrationProgress sends the migration.progress signal from the counts stored on the migration.
-func (s *Server) migrationProgress(ctx context.Context, m store.Migration) {
+// migrationProgress sends the migration.progress signal from the counts stored on the migration,
+// with the months only when they were just recounted.
+func (s *Server) migrationProgress(ctx context.Context, m store.Migration, months bool) {
 	folders, err := s.st.ListMigrationFolders(ctx, store.ListMigrationFoldersParams{WorkspaceID: m.WorkspaceID, MigrationID: m.ID})
 	if err != nil {
 		s.log.WarnContext(ctx, "migration progress", slog.Any("error", err))
 		return
 	}
 	counts := migrationCounts(m.Counts)
+	if !months {
+		counts.Months = nil
+	}
 	out := oas.MigrationProgress{Id: m.ID, State: oas.MigrationState(m.State), Counts: counts, Folders: []oas.MigrationFolderProgress{}, WaitingUntil: m.WaitingUntil}
 	out.RatePerMinute, out.SecondsLeft = migrationRate(readCheckpoint(m.Checkpoint), counts)
 	for _, f := range folders {
