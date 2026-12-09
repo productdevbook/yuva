@@ -60,6 +60,43 @@ eine Mitgliedssitzung) sowie `GET /v1/discussions/{discussionId}/stage-changes`.
 `idea`: Listen Sie sie mit `GET /v1/discussions?kind=idea`, gefiltert nach `board_id`, `stage`, `sort`
 (`votes`, `new`, `activity`) und `q`; legen Sie eine mit `POST /v1/discussions` und `kind: idea` an.
 
+### Eine Idee zuweisen
+
+Geben Sie einer Idee eine zuständige Person: `PATCH /v1/discussions/{discussionId}` mit `assignee_id`, einem Mitglied, das
+den Posteingang lesen kann (sonst `400 validation_failed`; `null` löscht). Es braucht eine Mitgliedssitzung.
+`GET /v1/discussions` nimmt `assignee=me` oder die ID eines Mitglieds (ein Schlüssel kann `me` nicht nutzen). Die
+zugewiesene Person erhält für jeden neuen Beitrag, den ein Leser zur Idee veröffentlicht, auch den ersten Beitrag und
+freigegebene Beiträge, eine [Benachrichtigung](account.md#der-benachrichtigungsfeed), solange sie den Posteingang lesen
+kann.
+
+### Duplikate zusammenführen
+
+`POST /v1/discussions/{discussionId}/merge` mit `target_id` führt eine doppelte Idee in eine andere Idee desselben Boards
+zusammen. Stimmen wandern einmal je Wähler (wer für beide gestimmt hat, behält eine), Follower und verknüpftes
+Feedback wandern, und die Issue-Verknüpfungen, wenn das Ziel keine hat. Die zusammengeführte Idee erhält eine
+Teamnotiz mit Link zum Ziel und wird dann ausgeblendet und gesperrt; ihre Follower erhalten eine In-App-Mitteilung und
+keine E-Mail. Beide Ideen senden `discussion.updated`. Eine bereits zusammengeführte Idee oder ein solches Ziel liefert
+`409 merged`, ebenso ein späteres Schreiben an eine zusammengeführte Idee; die Idee selbst ist `400`, ein
+Seiten-Thread `409 not_an_idea`, eine Idee eines anderen Boards `404`, und ein Ziel, das mehr als 5.000 Verknüpfungen
+hielte, `422 too_many_links`, ohne dass sich etwas ändert. Owner, Admins und Schlüssel mit `roadmap:write` dürfen
+zusammenführen. Eine Idee trägt `merged_into_id`.
+
+### Wähler und wer gefragt hat
+
+`GET /v1/discussions/{discussionId}/voters` listet die Kontakte, die abgestimmt haben, neueste Stimme zuerst, mit
+`contact_id`, `name` und `voted_at`, seitenweise mit `cursor` und `limit`. Stimmen von Lesern, deren Kontakt Sie nicht
+sehen, und von Mitgliedern werden nur in `others` gezählt. Es braucht `contacts:read` und `roadmap:read`. Mit
+`contacts:read` trägt eine Idee in einer Liste außerdem `linked_contacts`: bis zu drei Kontakte des mit ihr verknüpften
+Feedbacks, aus Unterhaltungen, die Sie sehen.
+
+### Aus einer Antwort einen Hilfeartikel machen
+
+`POST /v1/discussions/{discussionId}/article` mit einer `center_id` eines [Hilfecenters](help-center.md) im selben
+Posteingang (und optional `collection_id`) legt aus dem Thread einen Artikelentwurf an: Der Titel ist der des Threads,
+der Text seine akzeptierte Antwort oder sonst sein erster Beitrag, in der Standardsprache des Centers. Nichts wird
+veröffentlicht und kein Lesername kopiert; ein Mitglied prüft den Entwurf. Ein Thread ohne veröffentlichten Text liefert
+`409 no_published_text`. Es antwortet mit `201` und dem Artikel und braucht `help:write` und `conversations:read`.
+
 ## 3. Feedback verknüpfen
 
 Öffnen Sie eine Feedback-Konversation und wählen Sie Mit einer Idee verknüpfen (`b`): Suchen Sie auf dem Board

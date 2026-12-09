@@ -260,7 +260,8 @@ aufgelistet; ein Aufruf dennoch antwortet mit `insufficient_scope` und dem zu er
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (Inhaber, Admins, Schlüssel) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (Inhaber, Admins, Schlüssel) | `broadcasts:read` |
 | `list_designs` (andere Mitglieder und Verbindungen nur mit diesem Scope: die in Unterhaltungen angebotenen Designs) | `conversations:read` |
-| `duplicate_design`, `upload_email_image` (Inhaber, Admins, Schlüssel) | `broadcasts:write` |
+| `get_broadcast_activity` | `broadcasts:read` |
+| `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (Inhaber, Admins, Schlüssel) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (nur wenn der Workspace Keys und Assistenten das Senden von Broadcasts erlaubt) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (Inhaber, Admins, Schlüssel) | `status:manage` |
 | `create_help_collection` | `help:write` |
@@ -283,7 +284,7 @@ Mit `inbox_id` und ohne `channel_id` verwendet `create_migration` den E-Mail-Kan
 
 `list_custom_fields` liefert die [benutzerdefinierten Felder](custom-fields.md) des Workspace (`object`, `key`, `name`, `type`, `options`, `required_on_close`), optional für `object` `conversation` oder `contact`. `set_conversation_fields` nimmt `conversation_id` und `fields`, Werte nach Schlüssel (`null` leert einen); ein Wert, der nicht passt, antwortet mit `field_invalid`. `search_conversations` nimmt `fields`, ein Objekt aus Schlüssel und Wert, und Unterhaltungen tragen `fields`. Schließen mit `set_status` oder `bulk_update`, während ein Pflichtfeld leer ist, antwortet mit `field_required`. Kein Tool definiert Felder.
 
-`search_conversations` nimmt `sla_state` (`on_track`, `due_soon`, `breached`, `met` oder `paused`) und `sort` (`last_activity` oder `sla_due` für die früheste [SLA](sla.md)-Fälligkeit zuerst); Unterhaltungen tragen `sla`, wenn eine Richtlinie gilt. Kein Werkzeug verwaltet Richtlinien.
+`search_conversations` nimmt außerdem `sla_breached_after`, `sla_breached_before` und `sla_policy_id` für Unterhaltungen, die ein Ziel verfehlt haben; `bulk_update` nimmt `inbox_id` allein, um Unterhaltungen zu verschieben. `search_conversations` nimmt `sla_state` (`on_track`, `due_soon`, `breached`, `met` oder `paused`) und `sort` (`last_activity` oder `sla_due` für die früheste [SLA](sla.md)-Fälligkeit zuerst); Unterhaltungen tragen `sla`, wenn eine Richtlinie gilt. Kein Werkzeug verwaltet Richtlinien.
 
 ### Ressourcen und Prompts
 
@@ -313,6 +314,7 @@ Yuva ist sein eigener OAuth-2.1-Server (Authorization Code, PKCE `S256`, Resourc
 | Tokens | Handeln als Sie, eingeschränkt auf die erlaubten Scopes. Access Tokens gelten eine Stunde und lassen sich bis zu 30 Tage erneuern. |
 | Redirect-URIs | `https`, `http` auf einem Loopback-Host oder ein Private-Use-Schema, exakt verglichen; der Port einer Loopback-`http`-URI darf abweichen. |
 | Freigaben | Settings → Connected apps listet und widerruft sie. |
+| Nur Entwürfe | Eine Freigabe kann den Client auf Entwürfe beschränken: Er stellt nichts zu, was der Workspace auch erlaubt, und über MCP werden die Sendewerkzeuge nicht angeboten (`403 bot_sending_disabled` in der API). `drafts_only` steht bei jeder Freigabe. Siehe [Konto](account.md#einen-assistenten-nur-für-entwürfe-verbinden). |
 
 ### Lokale Clients
 

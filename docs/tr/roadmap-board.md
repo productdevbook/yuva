@@ -59,6 +59,40 @@ oturumu gerekir) ve `GET /v1/discussions/{discussionId}/stage-changes`. Fikirler
 `GET /v1/discussions?kind=idea` ile listeleyin; `board_id`, `stage`, `sort` (`votes`, `new`, `activity`) ve `q`
 ile süzün; `POST /v1/discussions` ve `kind: idea` ile birini başlatın.
 
+### Bir fikri atama
+
+Bir fikre sahip verin: `PATCH /v1/discussions/{discussionId}` ile `assignee_id`; gelen kutusunu okuyabilen bir üye
+(aksi hâlde `400 validation_failed`; `null` temizler). Üye oturumu ister. `GET /v1/discussions`, `assignee=me` veya bir
+üyenin kimliğini alır (anahtar `me` kullanamaz). Atanan kişi, bir okurun fikir üzerinde yayınladığı her yeni ileti için
+(açılış iletisi ve onaydan geçen iletiler dahil), gelen kutusunu okuyabildiği sürece bir
+[bildirim](account.md#bildirim-akışı) alır.
+
+### Kopyaları birleştirme
+
+`POST /v1/discussions/{discussionId}/merge` ile `target_id`, kopya bir fikri aynı panonun başka bir fikrine katar. Oylar
+oy veren başına bir kez taşınır (ikisine de oy veren bir oy tutar), takipçiler ve bağlı geri bildirimler taşınır, hedefin
+yoksa sorun bağlantıları da taşınır. Birleştirilen fikir, hedefe bağlantı veren bir ekip notu alır, sonra gizlenir ve
+kilitlenir; takipçileri uygulama içi bildirim alır, e-posta almaz. İki fikir de `discussion.updated` gönderir. Zaten
+birleştirilmiş bir fikir ya da hedef `409 merged` döner, birleştirilmiş bir fikre sonraki yazmalar da; fikrin kendisi
+`400`, bir sayfa konusu `409 not_an_idea`, başka bir panonun fikri `404`, 5.000'den fazla bağlantı tutacak hedef
+hiçbir şey değişmeden `422 too_many_links` döner. Sahipler, yöneticiler ve `roadmap:write` yetkili anahtarlar
+birleştirebilir. Bir fikir `merged_into_id` taşır.
+
+### Oy verenler ve kim istedi
+
+`GET /v1/discussions/{discussionId}/voters` oy veren kişileri, en yeni oy önce, `contact_id`, `name` ve `voted_at` ile
+listeler; `cursor` ve `limit` ile sayfalanır. Kişisini göremediğiniz okurların ve üyelerin oyları yalnızca `others`
+içinde sayılır. `contacts:read` ve `roadmap:read` ister. `contacts:read` ile bir listedeki fikir ayrıca `linked_contacts`
+taşır: kendisine bağlı geri bildirimlerin, görebildiğiniz konuşmalardan en çok üç kişisi.
+
+### Bir yanıtı yardım makalesine çevirme
+
+`POST /v1/discussions/{discussionId}/article`, aynı gelen kutusundaki bir [yardım merkezinin](help-center.md) `center_id`
+değeriyle (ve isteğe bağlı `collection_id`) konudan bir makale taslağı oluşturur: başlık konunun başlığıdır, gövde kabul
+edilen yanıtı ya da yoksa açılış iletisidir, merkezin varsayılan dilinde. Hiçbir şey yayınlanmaz ve hiçbir okur adı
+kopyalanmaz; taslağı bir üye gözden geçirir. Yayınlanmış metni olmayan konu `409 no_published_text` döner. `201` ile
+makaleyi yanıtlar ve `help:write` ile `conversations:read` ister.
+
 ## 3. Geri bildirimi bağlayın
 
 Bir geri bildirim konuşmasını açın ve Bir fikre bağla'yı seçin (`b`): gelen kutusunun panosunda arayın ya da

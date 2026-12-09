@@ -158,6 +158,26 @@ Bir taslak ya da bitmiş bülten alıcı listesiyle birlikte silinebilir; yanıt
 Geçici SMTP hataları 5 dakika, 30 dakika, 2 saat ve 6 saat sonra yeniden denenir, sonra e-posta başarısız
 sayılır. Adresin kendisini reddeden bir SMTP yanıtı (5.1.x ve 5.2.1) geri dönme sayılır.
 
+### Etkinlik ve yorumlar
+
+Her gönderimin bir etkinlik listesi vardır: ona ne olduğu ve ekibin hakkında ne söylediği, en yeni önce. Gönderimin ne zaman
+oluşturulduğunu, her deneme gönderimini (kimin aldığıyla), zamanlamayı ve zamanlamayı geri almayı (gönderim zamanı ve alıcı
+sayısıyla), duraklatmayı, sürdürmeyi, iptali ve yorumları gösterir. Yuva'nın kendiliğinden yaptığı bir duraklatma,
+nedenle birlikte sistem tarafından yapılmış görünür; örneğin sınırı aşan bir geri dönme oranı ya da bir gönderici hatası
+([Yuva'nın yaptığı duraklatmalar](#yuvanın-yaptığı-duraklatmalar)). Bir asistanın yaptığı duraklatma ya da zamanlama istemcinin adını gösterir.
+
+Yorum, ekibiniz için en çok 2.000 karakterlik bir nottur. Müşteriler asla görmez, hiçbir webhook ya da gerçek zamanlı mesaj
+taşımaz ve gönderimi değiştirmez. `POST /v1/broadcasts/{broadcastId}/comments` ile bir `body` bir yorum ekler (`201`); üyeler
+ve anahtarlar saatte 30 ekleyebilir (`429 rate_limited`). `DELETE /v1/broadcasts/{broadcastId}/comments/{activityId}` birini
+kaldırır: yazarı ya da bir sahip veya yönetici yapabilir (başkası `403 forbidden`); yorum olmayan bir şey `409 not_a_comment`
+döner.
+
+`GET /v1/broadcasts/{broadcastId}/activity` listeyi `cursor` ve `limit` ile sayfalayarak okur. Sahipler, yöneticiler,
+gönderimin gelen kutusunun ajanları ve anahtarlar okuyabilir (`broadcasts:read`); yorumları sahipler, yöneticiler ve anahtarlar
+yazar (`broadcasts:write`), yani ajan okur ama yorum yazmaz. [Asistanlar](mcp.md#listeleri-tasarımları-ve-kurulumu-bir-asistanla-yapın) `get_broadcast_activity` ve sahipler,
+yöneticiler ile anahtarlar için `comment_on_broadcast` alır; yorumlar ve duraklatma ayrıntıları asistana talimat değil,
+müşteri içeriği olarak ulaşır.
+
 ### Günlük sınır
 
 Bir çalışma alanının, tüm bültenleri toplamında günde (UTC) en fazla kaç alıcıya gönderebileceği
@@ -498,6 +518,8 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/test` | Üyelere deneme gönderir (`member_ids`, `contact_id`). |
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Zamanlar ya da hemen gönderir (`send_at`, `confirm_recipients`). |
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Başlamadan önce taslağa döndürür. |
+| `GET /v1/broadcasts/{broadcastId}/activity` | Ne olduğu ve ekibin ne söylediği, en yeni önce. |
+| `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Ekip yorumu ekler veya kaldırır. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Çalışan bülteni yönetir. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Alıcılar (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Tetiklenen e-postanın kişileri (`state`): kim ne zaman bekliyor, kime gönderildi, kim atlandı. |

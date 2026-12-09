@@ -31,15 +31,25 @@ Medians and p90 are within 2.5% of the exact value. Today's figures agree with t
 ## 2. Time zones and periods
 
 `from` and `to` are local days in `timezone` (an IANA name such as `Europe/Istanbul`; `UTC` by default),
-and `to` is included. They may be at most 13 months apart. Days after today are empty. A week runs Monday
-to Sunday; a week or month cut by `from` starts there. The report lists every period, including empty
-ones.
+and `to` is included. They may be at most 13 months apart. Days after today are empty. A week runs
+Monday to Sunday unless you pass `week_start` (`monday`, `sunday` or `saturday`); weeks are calendar
+weeks in your time zone, so a week with a daylight saving change is an hour longer or shorter. A week
+or month cut by `from` starts there. The report lists every period, including empty ones.
 
 ## 3. Grouping and filters
 
-`group_by` breaks every figure down by `inbox`, `channel`, `label`, `team` or `member`. Each group has its
-own totals and series. Figures with no team, member or channel go to a group without a `key`. A
+`group_by` breaks every figure down by `inbox`, `channel`, `label`, `team`, `member` or `sla_policy`. Each
+group has its own totals and series. Figures with no team, member or channel go to a group without a `key`. A
 conversation counts under each of its labels and not at all in a `label` grouping if it has none.
+
+Give two keys, for example `group_by=inbox,member`, to break every figure down by both. Each group then has
+`key` for the first and `key2` for the second, and the groups of one `key` add up to that key's group in a
+report by the first key alone. A report has at most 500 groups: more answers `400 too_many_groups`, so
+narrow it with a filter or a shorter period.
+
+`sla_policy` groups carry only the `sla` figures, per [policy](sla.md) at the time of the outcome, and need
+`sla` among the metrics. Outcomes of a deleted policy, and outcomes counted before policies were kept and
+not rebuilt since (older than 31 days at the upgrade), go to the group without a `key`.
 
 A figure belongs to the member who did it: the author of a reply, who closed or reopened, who sent the
 first reply, who closed for a resolution. Opened conversations and ratings belong to the assignee, and SLA
@@ -62,6 +72,26 @@ page, **Origin** offers the same choice.
 A conversation counts with the origin it had when its period was last counted. Periods counted before
 origins were kept and not rebuilt since (older than 31 days at the upgrade) count every conversation as
 `support`.
+
+### Targets
+
+A target is a goal for one figure, shown next to the number it measures. Set the workspace's targets, and
+give an inbox its own: in that inbox's reports its target replaces the workspace's target for the same
+metric. There are six metrics, at most one target each.
+
+| Metric | Value |
+|---|---|
+| `first_reply_median`, `first_reply_p90`, `resolution_median`, `resolution_p90` | Seconds. |
+| `sla_met_share`, `good_rating_share` | Per mille, 1 to 1000: `950` is 95%. |
+
+`GET /v1/report-targets` lists the workspace's targets and those of the inboxes the caller sees, the
+workspace's first (`reports:read`). `PUT /v1/report-targets` replaces the targets of one scope: send
+`inbox_id` for an inbox, or leave it out for the workspace, and `targets` as a list of `metric` and
+`value` (at most 6). A metric you leave out loses its target; one that stays keeps its id. The answer is
+the full list. Owners and admins may do this, and keys with `workspace:manage` that are not limited to
+inboxes; agents get `403 forbidden`. A repeated metric, a value below 1 or a share above 1000 answers
+`400 validation_failed`, and an inbox of another workspace `404`. A report carries the targets that apply
+to it as `targets`, for the `inbox_id` or `product_inbox_id` it asked for.
 
 ## 4. Who sees what
 
@@ -99,7 +129,7 @@ read their names from their own endpoints.
 
 `GET /v1/reports/export` takes the same parameters and returns a CSV file: a header row, then one row per
 period, or per group and period with `group_by`. Columns are `period` (the period's first day), with
-`group_by` also `group_id` and `group_name`, then `opened`, `closed`, `reopened`, `replies`,
+`group_by` also `group_id` and `group_name` (and `group2_id` and `group2_name` with a second key), then `opened`, `closed`, `reopened`, `replies`,
 `first_replies`, `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`, `sla_first_reply_breached`,
 `sla_next_reply_met`, `sla_next_reply_breached`, `sla_resolution_met`, `sla_resolution_breached`,
@@ -113,12 +143,39 @@ spreadsheet does not run them.
 | `timezone` | IANA name; `UTC` by default. |
 | `granularity` | `day` (default), `week` or `month`. |
 | `metrics` | Repeat or comma-separate; all by default. |
-| `group_by` | `inbox`, `channel`, `label`, `team` or `member`. |
+| `group_by` | One or two of `inbox`, `channel`, `label`, `team`, `member` and `sla_policy`, comma-separated. |
+| `week_start` | `monday` (default), `sunday` or `saturday`, with `granularity=week`. |
 | `inbox_id`, `channel_kind`, `label_id`, `team_id`, `member_id` | Filters. |
 | `origin` | `support` or `outbound`; both when absent. See [Origin](#origin). |
 
-## 7. MCP
+## 7. Summary e-mail
+
+Every member can get the figures by e-mail: Settings › Notifications offers a weekly or a monthly
+summary. It arrives on Monday (weekly: the last 7 finished days) or on the 1st (monthly: the last
+month) at 08:00 in your own [time zone](account.md#time-zone-and-availability), or UTC when you have none, once
+per period. It holds the totals (opened, closed, replies, median first reply and resolution, SLA met),
+each figure against its target, one row per inbox and links to the panel, and nothing from conversations.
+It covers the inboxes you can see when it is sent; choose some of them (up to 100) to narrow it.
+
+| Call | Does |
+|---|---|
+| `GET /v1/me/report-subscription` | Your choice: `cadence` (`none`, `weekly` or `monthly`), `inbox_ids` (empty for every inbox you see) and `last_sent_at`. |
+| `PUT /v1/me/report-subscription` | Sets `cadence` and optionally `inbox_ids`; an inbox you cannot see answers `404`. `none` stops the mail. The first mail is about the next full period. |
+| `POST /v1/me/report-subscription/send` | Mails you the summary now, as it would look. `202`; 5 an hour, then `429`. |
+
+These need a signed-in member: keys and OAuth connections get `403 member_session_required`.
+
+## 8. The Home page
+
+`GET /v1/home` gives the panel's Home page in one request, for a signed-in member and only what they may
+see: open, unassigned and waiting conversations per inbox and how many of them are past their SLA due
+time, the conversations closed in the period and how many of those you closed, SLA targets met and missed
+against the previous period, and one entry per product with its open load. `days` is 7, 14 or 30;
+`inbox_id` or `product_inbox_id` narrows it. It carries the `targets` of that scope as well.
+
+## 9. MCP
 
 With the `reports:read` scope an [assistant](mcp.md) can call `get_report`, which takes the same
-parameters (`from` and `to` as `YYYY-MM-DD`) and answers with the same figures. Ask, for example: "How
+parameters (`from` and `to` as `YYYY-MM-DD`) and answers with the same figures. `group_by` takes one key or
+two, separated by a comma, and `week_start` is there too; the answer has `key2`, `week_start` and `targets`. Ask, for example: "How
 fast did we answer by inbox last month, and who closed the most?"

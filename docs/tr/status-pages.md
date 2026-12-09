@@ -90,6 +90,13 @@ API ile: `POST /v1/status-pages/{pageId}/incidents` (taslağı atlamak için `"p
 `POST …/incidents/{incidentId}/updates` ve `PATCH …/updates/{updateId}`. Çözülmüş bir olay başka
 değişiklik almaz (`409 incident_closed`).
 
+Bir güncelleme yayınlamadan önce abonelerin alacağı e-postayı görün: panelin Bildir seçeneği bir önizleme gösterir ve
+`POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview` güncelleme yayınlamayla aynı gövdeyi alır, bildirimin
+`subject`, `html` ve `text` değerlerini sayfanın dilinde, göndericisi ve vurgu rengiyle döner. Olay, verdiğiniz
+`state` içinde (varsayılan olarak şimdiki durumu) yalnızca bu güncellemeyle görünür. Hiçbir şey saklanmaz ya da
+gönderilmez; altbilgideki yönetim bağlantısı sayfaya gider, çünkü önizlemenin aboneliği yoktur. `status:manage` ve
+yayınlamanın gerektirdiği erişimi ister, `409 incident_closed` dahil aynı hataları verir.
+
 ```sh
 curl -X POST https://support.example.com/v1/status-pages/$PAGE/incidents \
   -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
@@ -222,6 +229,11 @@ sekmesi son kontrolleri listeler; bunlar 30 gün saklanır. Bir çalışma alan�
 
 API ile: `/v1/status-pages/{pageId}/monitors`, yeni adres için `POST …/monitors/{monitorId}/token` ve
 `GET …/monitors/{monitorId}/checks`.
+
+`GET …/monitors/{monitorId}/checks/summary` bir izleyici sayfasının çizdiği çalışma süresini ve yanıt sürelerini verir:
+`range=24h` (varsayılan) 15 dakikalık dilimlerle, `7d` saatlik dilimlerle ya da `30d` UTC günü olan 30 günlük dilimle,
+bugün dahil. Çalışma süresi başarılı kontrollerin payıdır; yanıt süreleri, süre ölçen başarılı kontrollerin medyanı
+ve 95. yüzdelik değeridir (`http` ve `tcp` izleyicileri). Başka bir `range` `400` döner.
 
 ## 6. Widget'ta ve uygulamalarda durum
 

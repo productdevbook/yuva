@@ -144,6 +144,17 @@ kural çalıştığında hâlâ sahip ya da yönetici olan bir üye tarafından 
   bir sahip ya da yöneticinin yanıtı yeniden kaydetmesi gerekir.
 - API anahtarları ve bağlı uygulamalar, bir sahip yapmış olsa bile bot sayılır.
 
+### Yanıttaki değişkenler
+
+Bir hazır yanıt `{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}` ve
+`{{inbox.name}}` taşıyabilir; `GET /v1/canned-replies/variables` bunları listeler. Bir kural yanıtı gönderirken Yuva
+bunları doldurur: yanıtı bir üye göndermediği için `member.name` ve `member.first_name` gelen kutusunun adı olur ve
+kişinin sahip olmadığı bir değer (adı olmayan bir kişi) boş metin olur. Şablon sözdiziminden hiçbir şey müşteriye
+ulaşmaz. Başka bir `{{...}}` ya da başıboş bir `{{` veya `}}` içeren yanıtı kaydetmek `400 validation_failed` döner.
+
+Bir hazır yanıt yalnızca bazı gelen kutularında sunulabilir (`inbox_ids`). Yanıtı konuşmanın gelen kutusunda
+sunulmayan bir kural `canned_reply_inbox` ile başarısız olur.
+
 ## 7. Çalıştırma günlüğü
 
 Bir kural bir tetikleyici için her değerlendirildiğinde bir çalıştırma bırakır; 30 gün saklanır:
@@ -173,11 +184,39 @@ Sık görülen `error` değerleri:
 | `field_required` | Kapatmak için bir özel alan değeri gerekir. |
 | `team_access`, `validation_failed` | Ekibin gelen kutusuna erişimi yok ya da üyenin yok. |
 | `email_undeliverable`, `email_not_configured` | Yanıt e-postayla gönderilemedi. |
+| `canned_reply_inbox` | Hazır yanıt bu konuşmanın gelen kutusunda sunulmuyor. |
 | `label_gone`, `canned_reply_gone`, `webhook_unavailable` | Eylemin adını verdiği şey silindi ya da uç nokta kapalı veya başka bir gelen kutusuyla sınırlı. |
 
 Silinmiş bir etiketi, üyeyi, ekibi, hazır yanıtı ya da uç noktayı anan bir kural değiştirilmez: onu gerektiren
 eylemleri başarısız olur. Silinmiş bir etiket veya ekip üzerindeki koşul hiç eşleşmez (`in`) ya da her zaman eşleşir
 (`not_in`). Bir gelen kutusunu silmek onun kurallarını da siler.
+
+### Çalıştırma rakamları
+
+`GET /v1/automation-rules` her kurala `runs` ekler: `last_run_at`, `last_outcome`, `applied_30d` ve `failed_30d`;
+son 30 günün çalıştırmalarından. Panel bunu bir kuralın ne sıklıkla çalıştığını göstermek ve sürekli başarısız olan
+kuralı işaret etmek için kullanır. Çöpteki konuşmalar dışarıda kalır ve bir çağıran, günlükteki gibi yalnızca kendi
+gelen kutularındaki çalıştırmaları görür.
+
+### Koşulları geçmiş postada deneme
+
+`POST /v1/automation-rules/preview` bir kuralın neyi yakalayacağını gösterir. `inbox_id`, bir `trigger` ve
+`conditions` değerlerini kaydedeceğiniz gibi gönderin. Yuva koşulları kural motoruyla o gelen kutusunun son 30
+gününde, en yeni önce denetler ve `count`, `scanned` ile ilk 50 eşleşmeyi döner: `conversation_id`, `message_id`
+(`conversation_created` için yok) ve `at`. Yalnızca kimlikler döner, müşteri metni asla. Hiçbir şey yazılmaz ve hiçbir
+eylem çalışmaz.
+
+| Tetikleyici | Koşulların denendiği şey |
+|---|---|
+| `mail_received` | Gelen e-postalar. |
+| `message_received` | Kişilerin mesajları. |
+| `conversation_created` | Gelen kutusunda oluşturulan konuşmalar. |
+
+`status_changed` ve `idle` için geçmiş tetikleyici kalmaz; `400 validation_failed` döner. En çok 1000 tetikleyiciye
+bakılır; her biri konuşmanın şimdiki hâline göre, çalışma saatleri ise tetikleyici anına göre değerlendirilir.
+`automations:read` ve `conversations:read` ister; o gelen kutusunda kural oluşturmakla aynı erişim geçerlidir
+(sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar; kişisel bir posta kutusunda yalnızca sahibi,
+başkası `404` alır) ve dakikada 10 önizlemeye izin verir (`429`).
 
 ## 8. Webhook eylemi
 

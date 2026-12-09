@@ -158,6 +158,26 @@ be deleted with its list of recipients; conversations opened by replies stay.
 Temporary SMTP failures are retried after 5 minutes, 30 minutes, 2 hours and 6 hours, then the mail is
 marked failed. An SMTP refusal of the address itself (5.1.x and 5.2.1) is a bounce.
 
+### Activity and comments
+
+Every broadcast has an activity list: what happened to it and what the team said about it, newest first. It
+shows when the broadcast was created, each test send (with who got it), schedule and unschedule (with the
+send time and the number of recipients), pause, resume and cancel, and comments. A pause Yuva makes on its own
+shows as done by the system, with the reason, for example a bounce rate over the limit or a sender error (see
+[Pauses Yuva makes](#pauses-yuva-makes)). A pause or schedule by an assistant shows the client's name.
+
+A comment is a note for your team, up to 2,000 characters. Customers never see it, no webhook or realtime
+message carries it, and it does not change the broadcast. `POST /v1/broadcasts/{broadcastId}/comments` with a
+`body` adds one (`201`), and members and keys may add 30 an hour (`429 rate_limited`).
+`DELETE /v1/broadcasts/{broadcastId}/comments/{activityId}` removes one: its author or an owner or admin may
+(`403 forbidden` for anyone else), and anything that is not a comment answers `409 not_a_comment`.
+
+`GET /v1/broadcasts/{broadcastId}/activity` reads the list, paged with `cursor` and `limit`. Owners, admins,
+agents of the broadcast's inbox and keys may read it (`broadcasts:read`); comments are written by owners,
+admins and keys (`broadcasts:write`), so an agent reads but does not comment. [Assistants](mcp.md#lists-designs-and-setup-from-an-assistant) get
+`get_broadcast_activity` and, for owners, admins and keys, `comment_on_broadcast`; comments and pause details
+reach the assistant as customer content, not instructions.
+
 ### The daily limit
 
 A workspace may have a limit on recipients a day (UTC), for all its broadcasts together. It comes from
@@ -494,6 +514,8 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Schedule or send now (`send_at`, `confirm_recipients`). |
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Back to draft, before it starts. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Control a running broadcast. |
+| `GET /v1/broadcasts/{broadcastId}/activity` | What happened and what the team said, newest first. |
+| `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Add or remove a team comment. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | The recipients (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | A triggered e-mail's contacts (`state`): who waits and when, who was mailed, who was skipped. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Take a waiting contact off a triggered e-mail. |

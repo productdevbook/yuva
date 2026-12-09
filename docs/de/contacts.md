@@ -1,0 +1,104 @@
+# Kontakte
+
+Ein Kontakt ist eine Person, die Ihnen geschrieben, gechattet hat oder von Ihrer App oder einer Datei hinzugefügt
+wurde. Der Bereich Kontakte im Panel listet sie, und alles, was er tut, steht der API unter `/v1/contacts` offen.
+Diese Anleitung behandelt das Finden von Kontakten, Duplikate und Zusammenführen, die Zeitleiste eines Kontakts,
+gespeicherte Kontaktansichten und den Import von Kontakten aus einer CSV-Datei. Kundennachrichten und Notizen
+stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](lists.md).
+
+## 1. Kontakte finden
+
+`GET /v1/contacts` listet Kontakte, neueste zuerst, oder mit `sort=last_seen` zuletzt aktive zuerst. `q` durchsucht
+Namen, E-Mail-Adressen und externe IDs; `kind` ist `known` (eine E-Mail-Adresse oder eine externe ID) oder `visitor`
+(keines von beiden); `has_open` behält Kontakte mit oder ohne offene Unterhaltung, die Sie sehen können;
+`inbox_id` und `product_inbox_id` behalten die Kontakte eines Posteingangs oder Produkts. Es braucht
+`contacts:read`. Mit `lists:read` trägt jeder Kontakt außerdem `list_ids`, die Listen, auf denen er steht.
+
+Um nach dem zu filtern, was Ihre App per [Identität](identity.md) sendet, geben Sie `attribute.<key>=<value>` an, zum
+Beispiel `attribute.plan=pro`. Ein Kontakt passt, wenn dieses Attribut genau den Wert hält. Ein Schlüssel, der ein
+[Kontakt-Eigenfeld](custom-fields.md#3-kontakte) ist, wird nach seinem Typ verglichen (eine Zahl oder `true` und `false`);
+jeder andere Schlüssel passt auf den gespeicherten Text und auch auf eine Zahl oder einen Wahrheitswert, wenn der Wert
+so zu lesen ist. Nutzen Sie bis zu 10 Schlüssel, jeden einmal; alle müssen passen. Ein Schlüssel mit anderen Zeichen als
+Buchstaben, Ziffern, `_`, `.` und `-` (bis 64), ein wiederholter Schlüssel oder ein Wert, der nicht zum Feld passt,
+liefert `400 validation_failed` mit `field`.
+
+`GET /v1/contacts/counts` liefert die Zahlen hinter den Tabs unter denselben Filtern: `total`, `known`, `visitor` und
+`has_open`. Jede Zählung bricht nach einer Sekunde ab; eine unvollendete fehlt, und `count_unavailable` ist `true`.
+
+## 2. Duplikate und Zusammenführen
+
+`GET /v1/contacts/duplicates` listet Paare, die wahrscheinlich dieselbe Person sind, seitenweise (bis zu 50 pro
+Seite). Ein Paar hat den Grund `same_name` (die Namen stimmen nach Kleinschreibung, ohne Akzente und doppelte
+Leerzeichen überein, mindestens 3 Zeichen; ein Name aus einem Wort braucht zusätzlich eine E-Mail-Adresse derselben
+Domain, keine Freemail-Domain wie gmail.com) oder `same_external_id` (dieselbe externe ID in zwei Posteingängen und
+ein passender Name). Kontakte, die nur aus persönlichen Postfächern bekannt sind, die Sie nicht lesen, bleiben
+außen vor. Dauert die Suche länger als zwei Sekunden, ist die Seite leer mit `incomplete: true`.
+
+`PUT /v1/contacts/duplicates/dismissals` mit `a` und `b` blendet ein Paar aus, das kein Duplikat ist; `DELETE` mit `a`
+und `b` als Query-Parametern bringt es zurück. Eine Ablehnung entfällt, wenn einer der Kontakte gelöscht oder
+zusammengeführt wird.
+
+`POST /v1/contacts/{contactId}/merge` führt einen anderen Kontakt in diesen zusammen (`contacts:write`). Der Kontakt
+im Pfad behält seine ID und übernimmt E-Mail-Adressen, externe IDs, Attribute (bei einem Schlüssel, den beide haben,
+gilt sein eigener Wert), Namen und Sprache, wenn er keine hat, und jede Unterhaltung des anderen. Standardmäßig
+gewinnt der Kontakt, den Sie behalten; `prefer` nennt, was stattdessen den Wert des anderen übernimmt: `name`,
+`locale` oder `attributes.<key>`, jeweils nur wenn der andere einen Wert hat. Der andere Kontakt wird gelöscht;
+Identitäts-Token und eingehende Mails für seine Adressen finden den behaltenen. Ein Listenabo gehört zu einer Adresse;
+wer unter zwei Adressen auf derselben Liste steht, behält beide Abos, jedes mit seinem eigenen Einwilligungsverlauf.
+
+Duplikate finden und zusammenführen ist für Owner, Admins und Schlüssel ohne Posteingangsbeschränkung. Ein
+Zusammenführen steht im [Audit-Log](operations.md#audit-log) als `contact.merged`, und die Zeitleiste des Kontakts
+zeigt es.
+
+Eine externe ID trägt `verified`: `true`, wenn Ihre App sie über ein signiertes Identitäts-Token gesetzt hat, `false`,
+wenn sie über `/v1`, einen Listenimport oder vor dieser Erfassung kam. Verlassen Sie sich nicht auf eine
+unbestätigte ID, um zu belegen, wer jemand ist.
+
+## 3. Zeitleiste
+
+`GET /v1/contacts/{contactId}/timeline` zeigt, was mit einem Kontakt geschah, neueste zuerst, bis zu 50 Einträge
+pro Seite. Sie wird aus dem gelesen, was Yuva ohnehin speichert, nie aus Nachrichtentext oder Betreffzeilen:
+
+| Art | Braucht | Was |
+|---|---|---|
+| `conversation_started`, `conversation_closed`, `rated` | `conversations:read` | Die ID der Unterhaltung und die Bewertung. |
+| `visit` | `analytics:read` | Ein [Analytics-Besuch mit Einwilligung](analytics-consent.md). |
+| `subscribed`, `unsubscribed` | `lists:read` | Einwilligungsereignisse einer Liste. |
+| `bounced` | | Eine Adresse des Kontakts ist zurückgekommen oder wurde als Beschwerde gemeldet. |
+| `merged` | | Ein anderer Kontakt wurde in diesen zusammengeführt. |
+
+Eine Art, die Sie nicht lesen dürfen, entfällt; Unterhaltungen, Besuche und Listen sind die der Posteingänge, auf die
+Sie zugreifen können. `kinds` (kommagetrennt) behält nur die genannten.
+
+## 4. Gespeicherte Kontaktansichten
+
+[Gespeicherte Ansichten](headless.md#gespeicherte-ansichten) halten entweder Unterhaltungs- oder Kontaktfilter. Geben Sie beim
+Anlegen `object: "contact"` an: Seine `filters` sind die von `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
+`product_inbox_id`, `sort` und `attribute.<key>`) und werden ebenso geprüft. `object` wird beim Anlegen gesetzt und
+ändert sich nie; `GET /v1/views` listet jeweils die Ansichten einer `object`-Art. Ein Mitglied hält bis zu 50
+persönliche Ansichten je Art, der Workspace 50 und jedes Team 50. Eine Kontaktansicht zu schreiben braucht
+`contacts:read`.
+
+## 5. Kontakte importieren
+
+Laden Sie eine CSV-Datei mit Kontakten ohne Liste hoch: Niemand wird angemeldet, daher wird keine
+Einwilligungserklärung verlangt oder gespeichert. Es läuft wie der [Import von Abonnenten](importing.md): dieselben
+Dateiregeln und Grenzen, ein Import gleichzeitig pro Workspace und dieselben Schritte. Owner, Admins und Schlüssel
+dürfen importieren.
+
+| Aufruf | Wirkung |
+|---|---|
+| `POST /v1/contact-imports` | Lädt `file` als Multipart hoch (und optional `mapping` als JSON). `202`; der Import ist `validating`, dann `ready` mit `counts`, `columns` und `preview`. Braucht `contacts:write`. |
+| `GET /v1/contact-imports`, `GET /v1/contact-imports/{importId}` | Listet Importe, neueste zuerst, oder liest einen (`contacts:read`). |
+| `PATCH /v1/contact-imports/{importId}` | Ändert die Spaltenzuordnung, solange er `ready` ist; die Datei wird erneut geprüft. |
+| `POST /v1/contact-imports/{importId}/start` | Startet ihn. Braucht eine auf `email` abgebildete Spalte (`422 email_column_required`). Sonst `409 not_ready` oder `409 import_running`. |
+| `DELETE /v1/contact-imports/{importId}` | Bricht ihn ab und löscht die Datei. Bereits angelegte oder gefüllte Kontakte bleiben. |
+| `GET /v1/contact-imports/{importId}/errors` | Die abgelehnten Zeilen als CSV, bis 7 Tage nach Ende. |
+
+Zeilen werden über die E-Mail-Adresse gefunden. Eine Adresse, die zu einem Kontakt gehört, füllt nur dessen fehlenden
+Namen, Sprache und Attribute (`existing`); jede andere gültige Adresse legt einen Kontakt an. Ungültige, doppelte und
+Rollenadressen sowie Domains, die keine Mails annehmen, werden wie bei einem Listenimport abgelehnt; unterdrückte und
+ausgetragene Adressen nicht, da nichts gesendet wird. Eine Spalte `external_id` wird ignoriert, da eine externe ID zu
+einem Posteingang gehört. Kontakte werden zu 1.000 pro Transaktion geschrieben, ohne `contact.updated`-Ereignisse
+oder Webhooks je Zeile und ohne [ausgelöste E-Mails](broadcasts.md#8-ausgelöste-e-mails); fragen Sie den Import ab, um den Fortschritt
+zu sehen.

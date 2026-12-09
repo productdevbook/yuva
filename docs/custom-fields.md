@@ -86,6 +86,14 @@ clearing is done, creating a field with the same key answers `409 field_clearing
 Defining the key or option again stops the clearing. Contact attributes are kept when a contact field
 is deleted.
 
+## 6. Limit a field to some inboxes
+
+`inbox_ids` offers a field in some inboxes only (up to 100; `[]`, the default, means every inbox). Define it on
+create or change it with `PATCH`. `GET /v1/custom-fields?inbox_id=` lists the fields offered in one inbox. A
+conversation takes values only for fields offered in its inbox: another key answers `400 field_invalid`. A
+field with `required_on_close` blocks closing only in its inboxes. Deleting an inbox takes it out of the
+field, and deletes a field offered only there, with its values.
+
 ## Reference
 
 | Endpoint | Use |

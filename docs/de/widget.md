@@ -113,6 +113,23 @@ als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie t
 - **„Sign in to chat with us.“**: Der Kanal ist für anonyme Besucher geschlossen, und es wurde kein
   Token übergeben.
 
+## Websites, auf denen das Widget geladen wurde
+
+Prüfen Sie nach dem Einbetten, dass das Widget Ihre Website erreicht hat: Für einen Chat-Kanal listet
+`GET /v1/channels/{channelId}` (und `GET /v1/inboxes/{inboxId}/channels`) `origins_seen`, die Web-Origins, von denen das
+Widget geladen wurde, zuletzt gesehene zuerst, jeweils mit `origin`, `allowed`, `first_seen_at` und `last_seen_at`. Das
+Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, einen abgelehnten Origin zu erlauben.
+
+- Ein erlaubter Origin wird erfasst, wenn das Widget dort lädt oder einen Chat startet. Ein abgelehnter wird erfasst,
+  wenn eine Seite mit gültigem Kanalschlüssel abgewiesen wird: Tragen Sie ihn bei den erlaubten Origins ein, und er
+  wird erlaubt.
+- Nur `https`-Origins, die nicht Ihr eigener Server sind, werden erfasst, nie etwas über den Besucher. Ein Kanal behält
+  höchstens 20 abgelehnte Origins, und ein 90 Tage nicht gesehener Origin entfällt. `last_seen_at` rückt höchstens
+  einmal pro Stunde vor.
+- Owner, Admins und Schlüssel mit `inboxes:read` sehen die Liste. Eine Echtzeitnachricht vom Typ `channel.origin_seen`
+  kommt, wenn ein Origin zum ersten Mal gesehen wird und wenn er zwischen abgelehnt und erlaubt wechselt. Sie ist kein
+  Webhook.
+
 ## Referenz
 
 ### Attribute

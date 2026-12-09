@@ -146,6 +146,18 @@ Both carry `saved_by` (`type`, and `member_id` or `api_key_id`):
   while `bots_may_send` is off.
 - API keys and connected apps count as bots, even when an owner made them.
 
+### Variables in the reply
+
+A canned reply may hold `{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`,
+`{{member.first_name}}` and `{{inbox.name}}`; `GET /v1/canned-replies/variables` lists them. When a rule sends
+the reply, Yuva fills them in: no member sends it, so `member.name` and `member.first_name` become the
+inbox's name, and a value the contact does not have (a contact without a name) becomes empty text. Nothing
+of the template syntax ever reaches a customer. Saving a reply with any other `{{...}}`, or a stray `{{` or
+`}}`, answers `400 validation_failed`.
+
+A canned reply can be offered in some inboxes only (`inbox_ids`). A rule whose reply is not offered in the
+conversation's inbox fails with `canned_reply_inbox`.
+
 ## 7. The run log
 
 Each time a rule is looked at for a trigger, it leaves one run, kept 30 days:
@@ -176,11 +188,39 @@ Common `error` values:
 | `field_required` | Closing needs a custom field value. |
 | `team_access`, `validation_failed` | The team has no access to the inbox, or the member has none. |
 | `email_undeliverable`, `email_not_configured` | The reply could not be mailed. |
+| `canned_reply_inbox` | The canned reply is not offered in this conversation's inbox. |
 | `label_gone`, `canned_reply_gone`, `webhook_unavailable` | What the action names was deleted, or the endpoint is disabled or limited to another inbox. |
 
 A rule that names a deleted label, member, team, canned reply or endpoint is not changed: its actions
 that need it fail. A condition on a deleted label or team never matches (`in`) or always matches
 (`not_in`). Deleting an inbox deletes its inbox rules.
+
+### Run figures
+
+`GET /v1/automation-rules` adds `runs` to each rule: `last_run_at`, `last_outcome`, `applied_30d` and
+`failed_30d`, from the runs of the last 30 days. The panel uses it to show how often a rule works and to
+point at a rule that keeps failing. Trashed conversations are left out, and a caller sees only runs in
+their own inboxes, as in the log.
+
+### Try conditions on past mail
+
+`POST /v1/automation-rules/preview` shows what a rule would have caught. Send the `inbox_id`, a `trigger` and
+the `conditions`, as you would save them. Yuva checks the conditions with the rule engine on the last 30 days
+of that inbox, newest first, and answers with `count`, `scanned` and the first 50 matches: `conversation_id`,
+`message_id` (not for `conversation_created`) and `at`. Only ids come back, never customer text. Nothing is
+written and no action runs.
+
+| Trigger | Tries the conditions on |
+|---|---|
+| `mail_received` | E-mails that arrived. |
+| `message_received` | Messages from contacts. |
+| `conversation_created` | Conversations created in the inbox. |
+
+`status_changed` and `idle` leave no past triggers to try and answer `400 validation_failed`. At most 1000
+triggers are looked at; each is judged on the conversation as it is now, and business hours at the moment of
+the trigger. It needs `automations:read` and `conversations:read`, the same access as creating a rule in that
+inbox (owners, admins and keys not limited to inboxes; a personal mailbox only its owner, anyone else gets
+`404`), and allows 10 previews a minute (`429`).
 
 ## 8. Webhook action
 

@@ -31,15 +31,25 @@ Medyan ve p90 gerçek değerin %2,5'i içindedir. Bugünün rakamları panelin �
 ## 2. Saat dilimleri ve dönemler
 
 `from` ve `to`, `timezone` içindeki yerel günlerdir (`Europe/Istanbul` gibi bir IANA adı; varsayılan
-`UTC`) ve `to` dahildir. Aralarında en fazla 13 ay olabilir. Bugünden sonraki günler boştur. Hafta
-Pazartesi'den Pazar'a sürer; `from` ile kesilen bir hafta veya ay orada başlar. Rapor, boş olanlar dahil
-her dönemi listeler.
+`UTC`) ve `to` dahildir. Aralarında en fazla 13 ay olabilir. Bugünden sonraki günler boştur. Hafta,
+`week_start` (`monday`, `sunday` veya `saturday`) vermezseniz Pazartesi'den Pazar'a sürer; haftalar saat diliminizdeki
+takvim haftalarıdır, bu yüzden yaz saati değişen bir hafta bir saat uzun veya kısa olur. `from` ile kesilen bir hafta
+veya ay orada başlar. Rapor, boş olanlar dahil her dönemi listeler.
 
 ## 3. Gruplama ve süzgeçler
 
-`group_by`, her rakamı `inbox`, `channel`, `label`, `team` veya `member` olarak kırar. Her grubun kendi
-toplamları ve serisi vardır. Ekibi, üyesi veya kanalı olmayan rakamlar `key`'siz bir gruba gider. Bir
+`group_by`, her rakamı `inbox`, `channel`, `label`, `team`, `member` veya `sla_policy` olarak kırar. Her grubun
+kendi toplamları ve serisi vardır. Ekibi, üyesi veya kanalı olmayan rakamlar `key`'siz bir gruba gider. Bir
 konuşma her etiketinin altında sayılır; etiketi yoksa `label` gruplamasında hiç yer almaz.
+
+İki anahtar verirseniz, örneğin `group_by=inbox,member`, her rakam ikisine göre kırılır. Her grupta birincisi için `key`,
+ikincisi için `key2` olur; bir `key`'in grupları, yalnızca birinci anahtarla alınan raporda o `key`'in grubuna
+toplanır. Bir rapor en çok 500 grup taşır: fazlası `400 too_many_groups` döner; bir süzgeçle ya da daha kısa bir
+dönemle daraltın.
+
+`sla_policy` grupları yalnızca `sla` rakamlarını taşır, sonucun olduğu andaki [politikaya](sla.md) göre, ve
+metriklerde `sla` ister. Silinmiş bir politikanın sonuçları ve politikalar tutulmadan önce sayılıp sonra yeniden
+kurulmamış sonuçlar (yükseltmede 31 günden eski olanlar) `key`'siz gruba gider.
 
 Bir rakam, işi yapan üyeye aittir: yanıtın yazarı, kapatan veya yeniden açan, ilk yanıtı gönderen,
 çözüm için kapatan. Açılan konuşmalar ve puanlar atanan kişiye, SLA sonuçları ise konuşmanın sonuç
@@ -62,6 +72,26 @@ verilmezse ikisi de sayılır, eskisi gibi. Raporlar sayfasındaki **Köken** ay
 Bir konuşma, dönemi en son sayıldığında sahip olduğu kökenle sayılır. Kökenler tutulmadan önce sayılmış ve
 sonra yeniden kurulmamış dönemlerde (yükseltme sırasında 31 günden eski olanlar) her konuşma `support`
 sayılır.
+
+### Hedefler
+
+Hedef, bir rakam için konan ve ölçtüğü rakamın yanında gösterilen amaçtır. Çalışma alanının hedeflerini koyun, bir
+gelen kutusuna da kendi hedeflerini verin: o gelen kutusunun raporlarında hedefi, aynı metrik için çalışma alanının
+hedefinin yerine geçer. Altı metrik vardır, her birinin en çok bir hedefi olur.
+
+| Metrik | Değer |
+|---|---|
+| `first_reply_median`, `first_reply_p90`, `resolution_median`, `resolution_p90` | Saniye. |
+| `sla_met_share`, `good_rating_share` | Binde, 1–1000: `950`, %95 demektir. |
+
+`GET /v1/report-targets` çalışma alanının ve görebildiğiniz gelen kutularının hedeflerini, çalışma alanınınkiler önce
+olmak üzere listeler (`reports:read`). `PUT /v1/report-targets` tek bir kapsamın hedeflerini değiştirir: bir gelen
+kutusu için `inbox_id` gönderin, çalışma alanı için çıkarın; `targets` `metric` ve `value` listesidir (en çok 6).
+Çıkardığınız metrik hedefini kaybeder; kalan kimliğini korur. Yanıt tam listedir. Sahipler ve yöneticiler ile gelen
+kutularıyla sınırlanmamış `workspace:manage` anahtarları yapabilir; ajanlar `403 forbidden` alır. Tekrarlanan bir
+metrik, 1'den küçük bir değer veya 1000'i aşan bir oran `400 validation_failed`, başka bir çalışma alanının gelen
+kutusu `404` döner. Bir rapor, istediği `inbox_id` veya `product_inbox_id` için geçerli hedefleri `targets` olarak
+taşır.
 
 ## 4. Kim neyi görür
 
@@ -99,7 +129,7 @@ kimlik olarak görünür; adlarını kendi uç noktalarından okuyun.
 
 `GET /v1/reports/export` aynı parametreleri alır ve bir CSV dosyası döner: bir başlık satırı, sonra her
 dönem için bir satır; `group_by` ile her grup ve dönem için bir satır. Sütunlar `period` (dönemin ilk
-günü), `group_by` ile ayrıca `group_id` ve `group_name`, sonra `opened`, `closed`, `reopened`, `replies`,
+günü), `group_by` ile ayrıca `group_id` ve `group_name` (ikinci anahtarla ayrıca `group2_id` ve `group2_name`), sonra `opened`, `closed`, `reopened`, `replies`,
 `first_replies`, `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`, `sla_first_reply_breached`,
 `sla_next_reply_met`, `sla_next_reply_breached`, `sla_resolution_met`, `sla_resolution_breached`,
@@ -113,12 +143,38 @@ bir hesap tablosu onları çalıştırmaz.
 | `timezone` | IANA adı; varsayılan `UTC`. |
 | `granularity` | `day` (varsayılan), `week` veya `month`. |
 | `metrics` | Tekrarlayın veya virgülle ayırın; varsayılan hepsi. |
-| `group_by` | `inbox`, `channel`, `label`, `team` veya `member`. |
+| `group_by` | `inbox`, `channel`, `label`, `team`, `member` ve `sla_policy` içinden bir veya iki tanesi, virgülle ayrılmış. |
+| `week_start` | `granularity=week` ile `monday` (varsayılan), `sunday` veya `saturday`. |
 | `inbox_id`, `channel_kind`, `label_id`, `team_id`, `member_id` | Süzgeçler. |
 | `origin` | `support` veya `outbound`; verilmezse ikisi de. Bkz. [Köken](#köken). |
 
-## 7. MCP
+## 7. Özet e-postası
+
+Her üye rakamları e-postayla alabilir: Ayarlar › Bildirimler haftalık veya aylık bir özet sunar. Haftalık özet Pazartesi
+(son 7 tamamlanmış gün), aylık özet ayın 1'inde (geçen ay) kendi [saat diliminizde](account.md#saat-dilimi-ve-durum) 08:00'de,
+saat diliminiz yoksa UTC'de gelir; dönem başına bir kez. İçinde toplamlar (açılan, kapanan, yanıtlar, medyan ilk yanıt
+ve çözüm, karşılanan SLA), her rakam hedefine karşı, gelen kutusu başına bir satır ve panele bağlantılar vardır;
+konuşmalardan hiçbir şey yoktur. Gönderildiği anda görebildiğiniz gelen kutularını kapsar; daraltmak için bazılarını
+(en çok 100) seçin.
+
+| Çağrı | Ne yapar |
+|---|---|
+| `GET /v1/me/report-subscription` | Seçiminiz: `cadence` (`none`, `weekly` veya `monthly`), `inbox_ids` (görebildiğiniz her gelen kutusu için boş) ve `last_sent_at`. |
+| `PUT /v1/me/report-subscription` | `cadence` ve isteğe bağlı `inbox_ids` ayarlar; göremediğiniz bir gelen kutusu `404` döner. `none` e-postayı durdurur. İlk e-posta bir sonraki tam dönem hakkındadır. |
+| `POST /v1/me/report-subscription/send` | Özeti şimdi, nasıl görüneceğini göstermek için size gönderir. `202`; saatte 5, sonra `429`. |
+
+Bunlar oturum açmış bir üye ister: anahtarlar ve OAuth bağlantıları `403 member_session_required` alır.
+
+## 8. Ana sayfa
+
+`GET /v1/home` panelin Ana sayfasını tek istekte verir; oturum açmış bir üye için ve yalnızca görebildiği şeyleri:
+gelen kutusu başına açık, atanmamış ve bekleyen konuşmalar ve bunlardan kaçının SLA son zamanını geçtiği, dönemde
+kapanan konuşmalar ve bunlardan kaçını sizin kapattığınız, önceki dönemle karşılaştırılmış karşılanan ve kaçırılan
+SLA hedefleri ve açık yükü olan ürün başına bir giriş. `days` 7, 14 veya 30'dur; `inbox_id` veya `product_inbox_id`
+daraltır. O kapsamın `targets` değerlerini de taşır.
+
+## 9. MCP
 
 `reports:read` yetkisiyle bir [asistan](mcp.md) `get_report` aracını çağırabilir; araç aynı parametreleri
-alır (`from` ve `to` `YYYY-MM-DD` olarak) ve aynı rakamlarla yanıt verir. Örneğin sorun: "Geçen ay gelen
+alır (`from` ve `to` `YYYY-MM-DD` olarak) ve aynı rakamlarla yanıt verir. `group_by` bir veya virgülle ayrılmış iki anahtar alır, `week_start` de vardır; yanıtta `key2`, `week_start` ve `targets` bulunur. Örneğin sorun: "Geçen ay gelen
 kutusu bazında ne kadar hızlı yanıtladık ve en çok kim kapattı?"

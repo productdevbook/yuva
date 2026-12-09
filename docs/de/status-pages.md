@@ -92,6 +92,14 @@ Per API: `POST /v1/status-pages/{pageId}/incidents` (mit `"publish": true` ohne 
 `POST …/incidents/{incidentId}/updates` und `PATCH …/updates/{updateId}`. Ein gelöster Vorfall nimmt keine
 Änderungen mehr an (`409 incident_closed`).
 
+Sehen Sie vor dem Posten eines Updates die E-Mail, die Abonnenten bekommen: Die Option Benachrichtigen im Panel zeigt
+eine Vorschau, und `POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview` nimmt denselben Body wie das
+Posten eines Updates und liefert `subject`, `html` und `text` der Mitteilung in der Sprache der Seite, mit ihrem
+Absender und ihrer Akzentfarbe. Der Vorfall erscheint im angegebenen `state` (standardmäßig dem aktuellen) mit diesem
+Update allein. Nichts wird gespeichert oder gesendet, und der Verwaltungslink in der Fußzeile führt zur Seite, da eine
+Vorschau keinen Abonnenten hat. Es braucht `status:manage` und den Zugriff, den das Posten verlangt, und liefert
+dieselben Fehler, auch `409 incident_closed`.
+
 ```sh
 curl -X POST https://support.example.com/v1/status-pages/$PAGE/incidents \
   -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
@@ -226,6 +234,12 @@ nimmt 60 Aufrufe pro Minute an.
 
 Per API: `/v1/status-pages/{pageId}/monitors`, `POST …/monitors/{monitorId}/token` für eine neue Adresse und
 `GET …/monitors/{monitorId}/checks`.
+
+`GET …/monitors/{monitorId}/checks/summary` liefert Verfügbarkeit und Antwortzeiten, die die Seite eines Monitors
+zeichnet: `range=24h` (Standard) in 15-Minuten-Intervallen, `7d` in Stundenintervallen oder `30d` in 30 Tagesintervallen,
+die UTC-Tage sind, heute eingeschlossen. Die Verfügbarkeit ist der Anteil erfolgreicher Prüfungen; die Antwortzeiten
+sind Median und 95. Perzentil der erfolgreichen Prüfungen, die eine Zeit gemessen haben (`http`- und `tcp`-Monitore).
+Jeder andere `range` liefert `400`.
 
 ## 6. Status im Widget und in den Apps
 

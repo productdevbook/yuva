@@ -59,6 +59,40 @@ discussions of kind `idea`: list them with `GET /v1/discussions?kind=idea`, filt
 `stage`, `sort` (`votes`, `new`, `activity`) and `q`; start one with `POST /v1/discussions` and
 `kind: idea`.
 
+### Assign an idea
+
+Give an idea an owner: `PATCH /v1/discussions/{discussionId}` with `assignee_id`, a member who can read the inbox
+(`400 validation_failed` otherwise; `null` clears it). It needs a member session. `GET /v1/discussions` takes
+`assignee=me` or a member's id (a key cannot use `me`). The assignee gets a [notification](account.md#the-notification-feed)
+for each new post a reader publishes on the idea, including the opening post and posts that pass approval, as long as
+they can still read the inbox.
+
+### Merge duplicates
+
+`POST /v1/discussions/{discussionId}/merge` with `target_id` folds a duplicate idea into another idea of the same
+board. Votes move once per voter (someone who voted for both keeps one vote), followers and linked feedback
+move, and the issue links move when the target has none. The merged idea gets a team note that links the target,
+then is hidden and locked; its followers get an in-app notice and no e-mail. Both ideas send `discussion.updated`.
+An idea that is already merged, or a target that is, answers `409 merged`, as does a later write to a merged idea;
+the idea itself is `400`, a page thread `409 not_an_idea`, an idea of another board `404`, and a target that would
+hold more than 5,000 links `422 too_many_links` with nothing changed. Owners, admins and keys with
+`roadmap:write` may merge. An idea carries `merged_into_id`.
+
+### Voters and who asked
+
+`GET /v1/discussions/{discussionId}/voters` lists the contacts who voted, newest first, with `contact_id`, `name`
+and `voted_at`, paged by `cursor` and `limit`. Votes from readers whose contact you cannot see, and from members,
+are only counted in `others`. It needs `contacts:read` and `roadmap:read`. With `contacts:read` an idea in a list
+also carries `linked_contacts`, up to three contacts of the feedback linked to it, from conversations you can see.
+
+### Turn an answer into a help article
+
+`POST /v1/discussions/{discussionId}/article` with a `center_id` of a [help center](help-center.md) in the same inbox
+(and optionally `collection_id`) drafts an article from the thread: the title is the thread's, the body its
+accepted answer or else its opening post, in the center's default language. Nothing is published and no reader's
+name is copied; a member reviews the draft. A thread with no published text answers `409 no_published_text`.
+It answers `201` with the article and needs `help:write` and `conversations:read`.
+
 ## 3. Link feedback
 
 Open a feedback conversation and choose Link to an idea (`b`): search the inbox's board, or pick New idea

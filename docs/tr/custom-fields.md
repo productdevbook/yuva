@@ -87,6 +87,14 @@ anahtarla alan oluşturmak `409 field_clearing` döner; biraz sonra yeniden dene
 seçeneği yeniden tanımlamak temizliği durdurur. Bir kişi alanı silindiğinde kişi öznitelikleri
 korunur.
 
+## 6. Bir alanı bazı gelen kutularıyla sınırlama
+
+`inbox_ids` bir alanı yalnızca bazı gelen kutularında sunar (en çok 100; varsayılan `[]` her gelen kutusu demektir).
+Oluştururken tanımlayın ya da `PATCH` ile değiştirin. `GET /v1/custom-fields?inbox_id=` bir gelen kutusunda sunulan
+alanları listeler. Bir konuşma yalnızca gelen kutusunda sunulan alanlar için değer alır: başka bir anahtar
+`400 field_invalid` döner. `required_on_close` olan bir alan kapatmayı yalnızca kendi gelen kutularında engeller. Bir
+gelen kutusunu silmek onu alandan çıkarır, yalnızca orada sunulan alanı da siler.
+
 ## Başvuru
 
 | Uç nokta | Kullanım |

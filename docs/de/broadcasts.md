@@ -168,6 +168,26 @@ Vorübergehende SMTP-Fehler werden nach 5 Minuten, 30 Minuten, 2 Stunden und 6 S
 gilt die Mail als fehlgeschlagen. Eine SMTP-Ablehnung der Adresse selbst (5.1.x und 5.2.1) ist ein
 Bounce.
 
+### Aktivität und Kommentare
+
+Jeder Broadcast hat eine Aktivitätsliste: was mit ihm geschah und was das Team dazu sagte, neueste zuerst. Sie zeigt,
+wann der Broadcast angelegt wurde, jeden Testversand (mit den Empfängern), Planen und Zurücknehmen (mit Sendezeit und
+Zahl der Empfänger), Pausieren, Fortsetzen, Abbrechen und Kommentare. Eine Pause, die Yuva von selbst macht, erscheint als
+vom System ausgelöst, mit dem Grund, zum Beispiel eine zu hohe Bounce-Rate oder ein Absenderfehler
+([Pausen, die Yuva selbst macht](#pausen-die-yuva-selbst-macht)). Eine Pause oder Planung durch einen Assistenten zeigt den Namen des Clients.
+
+Ein Kommentar ist eine Notiz für Ihr Team, bis 2.000 Zeichen. Kunden sehen ihn nie, kein Webhook und keine
+Echtzeitnachricht trägt ihn, und er ändert den Broadcast nicht. `POST /v1/broadcasts/{broadcastId}/comments` mit einem
+`body` fügt einen hinzu (`201`); Mitglieder und Schlüssel dürfen 30 pro Stunde hinzufügen (`429 rate_limited`).
+`DELETE /v1/broadcasts/{broadcastId}/comments/{activityId}` entfernt einen: Sein Autor oder ein Owner oder Admin darf das
+(sonst `403 forbidden`); etwas, das kein Kommentar ist, liefert `409 not_a_comment`.
+
+`GET /v1/broadcasts/{broadcastId}/activity` liest die Liste, seitenweise mit `cursor` und `limit`. Owner, Admins, Agents
+des Posteingangs des Broadcasts und Schlüssel dürfen lesen (`broadcasts:read`); Kommentare schreiben Owner, Admins und
+Schlüssel (`broadcasts:write`), ein Agent liest also, kommentiert aber nicht. [Assistenten](mcp.md#listen-designs-und-einrichtung-über-einen-assistenten) erhalten
+`get_broadcast_activity` und, für Owner, Admins und Schlüssel, `comment_on_broadcast`; Kommentare und Pausendetails
+erreichen den Assistenten als Kundeninhalt, nicht als Anweisung.
+
 ### Das Tageslimit
 
 Ein Workspace kann ein Limit für Empfänger pro Tag (UTC) haben, für alle seine Broadcasts zusammen. Es
@@ -520,6 +540,8 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/test` | Einen Test an Mitglieder senden (`member_ids`, `contact_id`). |
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Planen oder sofort senden (`send_at`, `confirm_recipients`). |
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Zurück zum Entwurf, vor dem Start. |
+| `GET /v1/broadcasts/{broadcastId}/activity` | Was geschah und was das Team sagte, neueste zuerst. |
+| `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Teamkommentar hinzufügen oder entfernen. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Einen laufenden Broadcast steuern. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Die Empfänger (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Die Kontakte einer ausgelösten E-Mail (`state`): wer wann wartet, wer die Mail bekam, wer übersprungen wurde. |
