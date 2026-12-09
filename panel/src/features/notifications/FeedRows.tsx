@@ -10,7 +10,9 @@ import { FeedSnoozeMenu } from "@/features/notifications/FeedSnooze"
 import { FeedSwipe } from "@/features/notifications/FeedSwipe"
 import {
   EVENT_ICONS,
-  feedHref,
+  subjectInbox,
+  useFeedHref,
+  useSendAt,
   useContactName,
   useFeedTitle,
   useSlaText,
@@ -117,7 +119,8 @@ function End({ items, id, common }: { items: FeedItem[]; id: string; common: Row
 
 function Place({ item, about }: { item: FeedItem; about: (string | undefined)[] }) {
   const products = useProducts()
-  const product = item.conversation ? productOf(products, item.conversation.inbox_id) : undefined
+  const inbox = subjectInbox(item)
+  const product = inbox ? productOf(products, inbox) : undefined
   const parts = [product?.inbox.name, ...about].filter(Boolean).join(" · ")
   if (!parts) return null
   return (
@@ -143,9 +146,13 @@ export function ItemRow({ item, nested, ...common }: RowCommon & { item: FeedIte
   const { t } = useLingui()
   const title = useFeedTitle()
   const sla = useSlaText()
+  const sendAt = useSendAt()
+  const href = useFeedHref()(item)
   const Icon = EVENT_ICONS[item.event]
   const text = title(item)
-  const about = item.conversation ? item.conversation.subject || item.conversation.contact.name : item.discussion?.title
+  const about = item.conversation
+    ? item.conversation.subject || item.conversation.contact.name
+    : (item.discussion?.title ?? item.broadcast?.name)
   const row = (
     <div
       data-row-id={item.id}
@@ -161,19 +168,23 @@ export function ItemRow({ item, nested, ...common }: RowCommon & { item: FeedIte
       <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span>
-          <Link
-            to={feedHref(item)}
-            onClick={(e) => {
-              e.preventDefault()
-              common.onOpen([item])
-            }}
-            className={cn(
-              "outline-none after:absolute after:inset-0 focus-visible:underline",
-              !item.read && "font-medium"
-            )}
-          >
-            {text}
-          </Link>
+          {href ? (
+            <Link
+              to={href}
+              onClick={(e) => {
+                e.preventDefault()
+                common.onOpen([item])
+              }}
+              className={cn(
+                "outline-none after:absolute after:inset-0 focus-visible:underline",
+                !item.read && "font-medium"
+              )}
+            >
+              {text}
+            </Link>
+          ) : (
+            <span className={cn(!item.read && "font-medium")}>{text}</span>
+          )}
           {item.returned_at && item.state === "inbox" && <Returned />}
         </span>
         {item.text && (
@@ -187,7 +198,7 @@ export function ItemRow({ item, nested, ...common }: RowCommon & { item: FeedIte
             {item.event === "mentioned" ? item.text : `“${item.text}”`}
           </span>
         )}
-        <Place item={item} about={nested ? [sla(item)] : [about, sla(item)]} />
+        <Place item={item} about={nested ? [sla(item)] : [about, sla(item), sendAt(item)]} />
       </span>
       <End items={[item]} id={item.id} common={common} />
     </div>
@@ -212,6 +223,7 @@ export function GroupRow({ items, ...common }: RowCommon & { items: FeedItem[] }
   const unread = items.some((i) => !i.read)
   const title = subject(first)
   const count = items.length
+  const href = useFeedHref()
   const channel = conversation?.channel_kind ? sources[conversation.channel_kind] : undefined
   return (
     <li className={cn("border-t first:border-t-0", unread && "bg-unread")}>
@@ -223,7 +235,7 @@ export function GroupRow({ items, ...common }: RowCommon & { items: FeedItem[] }
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex min-w-0 flex-wrap items-center gap-2">
               <Link
-                to={feedHref(first)}
+                to={href(first) ?? ""}
                 dir="auto"
                 onClick={(e) => {
                   e.preventDefault()

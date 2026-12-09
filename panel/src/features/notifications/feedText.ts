@@ -11,8 +11,12 @@ import {
 } from "lucide-react"
 
 import type { FeedEvent, FeedItem } from "@/features/notifications/queries"
-import { formatSpan } from "@/lib/format"
+import { scoped } from "@/app/places"
+import { formatRelative, formatSpan } from "@/lib/format"
+import { productOf, useProducts } from "@/lib/products"
+import { useSession } from "@/lib/session"
 import { useMinute } from "@/lib/sla"
+import { zonedDateTime } from "@/lib/zones"
 
 export const REASONS = ["assigned", "mentions", "forwards", "problems", "approvals", "discussions"] as const
 
@@ -69,13 +73,36 @@ export function useReasonNames(): Record<Reason, string> {
   }
 }
 
-export function feedHref(item: FeedItem) {
-  if (item.broadcast) return `/broadcasts/${item.broadcast.id}`
-  if (item.discussion)
-    return item.discussion.kind === "idea"
-      ? `/board/ideas/${item.discussion.id}`
-      : `/docs/discussions/${item.discussion.id}`
-  return `/inbox/${item.conversation?.id ?? ""}`
+export function subjectInbox(item: FeedItem) {
+  return item.conversation?.inbox_id ?? item.broadcast?.inbox_id
+}
+
+export function useFeedHref() {
+  const products = useProducts()
+  return (item: FeedItem): string | null => {
+    if (item.broadcast)
+      return scoped(`/broadcasts/${item.broadcast.id}`, productOf(products, item.broadcast.inbox_id)?.id ?? "")
+    if (item.discussion)
+      return item.discussion.kind === "idea"
+        ? `/board/ideas/${item.discussion.id}`
+        : `/docs/discussions/${item.discussion.id}`
+    return item.conversation ? `/inbox/${item.conversation.id}` : null
+  }
+}
+
+export function useSendAt() {
+  const { t, i18n } = useLingui()
+  const zone = useSession().membership.workspace.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+  const now = useMinute()
+  return (item: FeedItem) => {
+    const at = item.broadcast?.send_at
+    if (!at || (item.event !== "broadcast_approval_requested" && item.event !== "broadcast_changes_requested"))
+      return undefined
+    const ahead = Date.parse(at) - now
+    const when =
+      ahead > 0 && ahead < 7 * 86_400_000 ? formatRelative(at, i18n.locale, now) : zonedDateTime(at, zone, i18n.locale)
+    return t`goes out ${when}`
+  }
 }
 
 export function subjectKey(item: FeedItem) {

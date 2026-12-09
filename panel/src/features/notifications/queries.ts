@@ -9,8 +9,6 @@ export type FeedEvent = components["schemas"]["FeedEvent"]
 export type FeedItem = components["schemas"]["FeedItem"]
 export type FeedState = components["schemas"]["FeedState"]
 
-export const FRESH = 60_000
-
 export type FeedFilter = { events: FeedEvent[]; unread: boolean; state: FeedState; product: string }
 
 export function useFeed({ events, unread, state, product }: FeedFilter) {
@@ -34,7 +32,6 @@ export function useFeed({ events, unread, state, product }: FeedFilter) {
       ),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor,
-    refetchInterval: FRESH,
   })
 }
 
@@ -44,7 +41,6 @@ export function useFeedUnread() {
     queryKey: [...keys.feed(ws), "unread"],
     queryFn: () => unwrap(api.GET("/v1/me/feed", { params: { query: { unread: true, limit: 1 } } })),
     select: (page) => page.unread,
-    refetchInterval: FRESH,
   })
 }
 

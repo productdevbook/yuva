@@ -13,7 +13,7 @@ import { arrange, useFeedAddress } from "@/features/notifications/feedAddress"
 import { FeedNav } from "@/features/notifications/FeedNav"
 import { GroupRow, ItemRow, type RowCommon } from "@/features/notifications/FeedRows"
 import { useFeedChange, useFeedCounts } from "@/features/notifications/feedState"
-import { feedHref, REASON_EVENTS, useDay } from "@/features/notifications/feedText"
+import { REASON_EVENTS, useDay, useFeedHref } from "@/features/notifications/feedText"
 import { FeedToolbar } from "@/features/notifications/FeedToolbar"
 import { useFeed, useMarkFeedRead, type FeedItem } from "@/features/notifications/queries"
 import { useSelection } from "@/hooks/use-selection"
@@ -76,6 +76,7 @@ export function NotificationsPage() {
   const counts = useFeedCounts().data
   const mark = useMarkFeedRead()
   const change = useFeedChange()
+  const href = useFeedHref()
   const [grouped, setGrouped] = useState(readGrouped)
   const [snoozing, setSnoozing] = useState<string | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -95,7 +96,8 @@ export function NotificationsPage() {
   }
   const open = (list: FeedItem[]) => {
     markItems(list)
-    void navigate(feedHref(list[0]))
+    const to = href(list[0])
+    if (to) void navigate(to)
   }
   const { cursorId } = useListCursor(
     rows,

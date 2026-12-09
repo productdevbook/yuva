@@ -2,7 +2,7 @@ import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { FRESH, type FeedItem } from "@/features/notifications/queries"
+import type { FeedItem } from "@/features/notifications/queries"
 import { api, unwrap } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { keys } from "@/lib/keys"
@@ -20,7 +20,6 @@ export function useFeedCounts() {
   return useQuery({
     queryKey: [...keys.feed(ws), "counts"],
     queryFn: () => unwrap(api.GET("/v1/me/feed/counts")),
-    refetchInterval: FRESH,
   })
 }
 
