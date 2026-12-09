@@ -13,6 +13,7 @@ import { ViewTabs } from "@/features/public/ViewTabs"
 import { useGo } from "@/features/public/useGo"
 import { usePercent } from "@/features/status/DayBars"
 import { certExpiring } from "@/features/status/certificate"
+import { MonitorDayBars } from "@/features/status/MonitorDays"
 import { MonitorState, monitorState } from "@/features/status/MonitorState"
 import { useStatusComponents, useStatusEach } from "@/features/status/queries"
 import { useMonitorMutations, useMonitorSummary, useStatusMonitors } from "@/features/status/monitorQueries"
@@ -174,6 +175,12 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
             columns={[
               { key: "state", head: t`State`, text: true, cell: (x) => <MonitorState monitor={x} /> },
               { key: "response", head: t`Response, 24 hours`, from: "md", cell: (x) => <Response m={x} /> },
+              {
+                key: "days",
+                head: t`30 days`,
+                from: "lg",
+                cell: (x) => <MonitorDayBars monitor={x} className="w-40" />,
+              },
               { key: "uptime", head: t`Uptime`, from: "sm", cell: (x) => <Uptime m={x} /> },
             ]}
           />

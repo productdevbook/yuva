@@ -21,7 +21,11 @@ export function Responses({ monitor: m }: { monitor: StatusMonitor }) {
   const ms = (v: number) => formatMs(v, i18n.locale)
   const at = new Intl.DateTimeFormat(
     i18n.locale,
-    range === "24h" ? { timeStyle: "short" } : { weekday: "short", hour: "numeric", minute: "numeric" }
+    range === "24h"
+      ? { timeStyle: "short" }
+      : range === "30d"
+        ? { dateStyle: "medium", timeZone: "UTC" }
+        : { weekday: "short", hour: "numeric", minute: "numeric" }
   )
   const stats = data
     ? [
@@ -44,6 +48,7 @@ export function Responses({ monitor: m }: { monitor: StatusMonitor }) {
             options={[
               ["24h", t`24 hours`],
               ["7d", t`7 days`],
+              ["30d", t`30 days`],
             ]}
             onChange={setRange}
           />

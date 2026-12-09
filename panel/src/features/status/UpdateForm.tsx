@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { MailIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Choices } from "@/components/Choices"
@@ -6,11 +7,14 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from "@/components/ui/input-group"
 import { Spinner } from "@/components/ui/spinner"
+import { NoticePreview } from "@/features/status/NoticePreview"
 import { NotifyField } from "@/features/status/NotifyField"
 import { useIncidentMutations } from "@/features/status/queries"
 import { nextStates, useStatusText } from "@/features/status/text"
 import type { StatusIncident, StatusIncidentState, StatusPage } from "@/lib/api"
-import { mod } from "@/lib/shortcuts"
+import { useAltKey } from "@/hooks/use-alt-key"
+import { usePageActions } from "@/lib/pageActions"
+import { alt, mod } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
 
 export type UpdateDraft = { body: string; state?: StatusIncidentState }
@@ -32,12 +36,23 @@ export function UpdateForm({
   const text = useStatusText()
   const { postUpdate } = useIncidentMutations(page.id)
   const [choice, setChoice] = useState<boolean>()
+  const [previewing, setPreviewing] = useState(false)
   const states = nextStates(i)
   const state = draft.state && states.includes(draft.state) ? draft.state : i.state
   const closing = state === "resolved" || state === "completed"
   const ready = !!draft.body.trim() && !postUpdate.isPending
   const notify = choice ?? state !== i.state
   const asks = !!i.published_at && page.published && page.email_subscribers.enabled
+  const mayPreview = asks && notify && ready
+  const preview = () => mayPreview && setPreviewing(true)
+  useAltKey("KeyP", preview)
+  usePageActions(
+    {
+      title: t`Update`,
+      actions: mayPreview ? [{ id: "update-preview", label: t`Preview e-mail`, keys: `${alt} p`, run: preview }] : [],
+    },
+    false
+  )
   const post = () => {
     if (!ready) return
     postUpdate.mutate(
@@ -85,7 +100,26 @@ export function UpdateForm({
               onChange={setChoice}
             />
           )}
-          <Button size="sm" className="ms-auto" disabled={!ready} title={`${mod}↵`} onClick={post}>
+          {asks && notify && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ms-auto"
+              disabled={!ready}
+              title={`${alt} P`}
+              onClick={preview}
+            >
+              <MailIcon data-icon="inline-start" />
+              <Trans>Preview e-mail</Trans>
+            </Button>
+          )}
+          <Button
+            size="sm"
+            className={asks && notify ? undefined : "ms-auto"}
+            disabled={!ready}
+            title={`${mod}↵`}
+            onClick={post}
+          >
             {postUpdate.isPending && <Spinner data-icon="inline-start" />}
             {closing ? (
               i.kind === "maintenance" ? (
@@ -102,6 +136,14 @@ export function UpdateForm({
         </InputGroupAddon>
       </InputGroup>
       <ErrorAlert error={postUpdate.error} />
+      {previewing && (
+        <NoticePreview
+          pageId={page.id}
+          incidentId={i.id}
+          update={{ body: draft.body.trim(), state, notify }}
+          onClose={() => setPreviewing(false)}
+        />
+      )}
     </section>
   )
 }

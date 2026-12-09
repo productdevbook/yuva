@@ -15,6 +15,7 @@ import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
 import { useGo } from "@/features/public/useGo"
 import { Opening } from "@/features/public/writing/Opening"
 import { Checks } from "@/features/status/Checks"
+import { MonitorDays } from "@/features/status/MonitorDays"
 import { MonitorForm } from "@/features/status/MonitorForm"
 import { MonitorState } from "@/features/status/MonitorState"
 import { MonitorToken } from "@/features/status/MonitorToken"
@@ -175,6 +176,7 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
           <Responses monitor={m} />
         </div>
       </Box>
+      <MonitorDays monitor={m} />
       <Checks monitor={m} />
       {editing && <MonitorForm pageId={page.id} edit={m} onClose={() => setEditing(false)} onToken={setToken} />}
       {token && <MonitorToken monitor={token} onClose={() => setToken(undefined)} />}
