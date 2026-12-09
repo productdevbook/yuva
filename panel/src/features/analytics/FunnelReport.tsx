@@ -1,12 +1,14 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { HistoryIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { HistoryIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { FunnelDevices } from "@/features/analytics/FunnelDevices"
 import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { todayIso, useView } from "@/features/analytics/state"
 import { ApiError, type AnalyticsFunnelReport } from "@/lib/api"
 import { formatDate } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
 export function FunnelProblem({ error, tooLong }: { error: unknown; tooLong: boolean }) {
   const { i18n } = useLingui()
@@ -56,6 +58,34 @@ export function FunnelProblem({ error, tooLong }: { error: unknown; tooLong: boo
   )
 }
 
+function Change({ report }: { report: AnalyticsFunnelReport }) {
+  const { i18n } = useLingui()
+  const before = report.previous?.steps.at(-1)?.conversion_rate
+  const now = report.steps.at(-1)?.conversion_rate
+  if (before === undefined || now === undefined || !report.previous?.steps[0]?.visitors) return null
+  const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 1 })
+  const earlier = percent.format(before / 100)
+  const diff = Math.round((now - before) * 10) / 10
+  const Icon = diff > 0 ? TrendingUpIcon : TrendingDownIcon
+  return (
+    <span className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground">
+      {diff !== 0 && (
+        <span
+          className={cn(
+            "inline-flex items-center gap-1 text-xs font-medium tabular-nums",
+            diff > 0 ? "text-good" : "text-late"
+          )}
+        >
+          <Icon aria-hidden className="size-3.5" />
+          <span className="sr-only">{diff > 0 ? "+" : "−"}</span>
+          <Plural value={Math.abs(diff)} one="# point" other="# points" />
+        </span>
+      )}
+      <Trans>previous period {earlier}</Trans>
+    </span>
+  )
+}
+
 export function FunnelReport({ report, consented }: { report: AnalyticsFunnelReport; consented: boolean }) {
   const { i18n } = useLingui()
   const n = new Intl.NumberFormat(i18n.locale)
@@ -79,6 +109,7 @@ export function FunnelReport({ report, consented }: { report: AnalyticsFunnelRep
             of the visitors who reached the first step also reached the last, {from} – {to}
           </Trans>
         </span>
+        <Change report={report} />
       </p>
       <ol className="flex flex-col gap-4 text-sm">
         {report.steps.map((s, i) => {
@@ -117,6 +148,7 @@ export function FunnelReport({ report, consented }: { report: AnalyticsFunnelRep
           )
         })}
       </ol>
+      <FunnelDevices report={report} />
     </div>
   )
 }
