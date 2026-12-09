@@ -15,6 +15,8 @@ import { useMemberStatus } from "@/features/settings/team/useMemberStatus"
 import { useNow } from "@/hooks/use-now"
 import type { Member, Role } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
+import { formatRelative } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { useSession } from "@/lib/session"
 import { useMembers, useTeams } from "@/lib/workspace"
 import { ChevronRightIcon } from "lucide-react"
@@ -54,7 +56,17 @@ function Summary({ total }: { total: number }) {
   )
 }
 
-function Row({ m, teams }: { m: Member; teams: string[] }) {
+const COLS = "sm:grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_1rem]"
+const COLS_ACTIVE = "sm:grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_7.5rem_1rem]"
+
+function LastActive({ m }: { m: Member }) {
+  const { i18n } = useLingui()
+  if (m.online) return <Trans>Now</Trans>
+  if (!m.last_active_at) return <span className="text-muted-foreground">—</span>
+  return <>{formatRelative(m.last_active_at, i18n.locale)}</>
+}
+
+function Row({ m, teams, active }: { m: Member; teams: string[]; active: boolean }) {
   const { t } = useLingui()
   const text = useEnumText()
   const status = useMemberStatus()(m)
@@ -64,7 +76,10 @@ function Row({ m, teams }: { m: Member; teams: string[] }) {
     <Link
       to={`/team/${m.id}`}
       role="listitem"
-      className="grid min-h-14 grid-cols-[2rem_minmax(0,1fr)_1rem] items-center gap-x-3 border-t px-4 py-2 outline-none first:border-t-0 [&:nth-child(2)]:border-t-0 hover:bg-muted/60 focus-visible:bg-muted sm:grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_1rem] sm:px-[18px]"
+      className={cn(
+        "grid min-h-14 grid-cols-[2rem_minmax(0,1fr)_1rem] items-center gap-x-3 border-t px-4 py-2 outline-none first:border-t-0 [&:nth-child(2)]:border-t-0 hover:bg-muted/60 focus-visible:bg-muted sm:px-[18px]",
+        active ? COLS_ACTIVE : COLS
+      )}
     >
       <PersonAvatar name={name} online={m.online && m.availability === "auto"} size="sm" />
       <span className="flex min-w-0 flex-col">
@@ -85,6 +100,11 @@ function Row({ m, teams }: { m: Member; teams: string[] }) {
       <span className="truncate text-[13px] max-sm:hidden">
         {teams.length ? teams.join(", ") : <span className="text-muted-foreground">{t`No team`}</span>}
       </span>
+      {active && (
+        <span className="truncate text-[13px] max-sm:hidden">
+          <LastActive m={m} />
+        </span>
+      )}
       <ChevronRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
     </Link>
   )
@@ -127,17 +147,24 @@ export function MembersPage() {
               <Card
                 rows={
                   <div role="list" aria-label={t`Members`} className="border-t">
-                    <div className="grid grid-cols-[2rem_minmax(0,1.6fr)_6.5rem_minmax(0,1fr)_1rem] gap-x-3 border-b bg-band px-[18px] py-1.5 text-xs font-medium text-muted-foreground max-sm:hidden">
+                    <div
+                      className={cn(
+                        "grid gap-x-3 border-b bg-band px-[18px] py-1.5 text-xs font-medium text-muted-foreground max-sm:hidden",
+                        canManage ? COLS_ACTIVE : COLS
+                      )}
+                    >
                       <span />
                       <span>{t`Member`}</span>
                       <span>{t`Role`}</span>
                       <span>{t`Teams`}</span>
+                      {canManage && <span>{t`Last active`}</span>}
                       <span />
                     </div>
                     {shown.map((m) => (
                       <Row
                         key={m.id}
                         m={m}
+                        active={canManage}
                         teams={teams.filter((x) => x.member_ids.includes(m.id)).map((x) => x.name)}
                       />
                     ))}
