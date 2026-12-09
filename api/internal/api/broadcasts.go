@@ -64,6 +64,7 @@ var (
 	errBroadcastsApproval   = problem(http.StatusForbidden, "broadcasts_approval_required", "the server's operator has not approved broadcasts for this workspace yet; ask in Settings")
 	errBroadcastsSuspended  = problem(http.StatusForbidden, "broadcasts_suspended", "the workspace is suspended from sending broadcasts")
 	errBroadcastsByKeys     = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "API keys and assistants may not schedule broadcasts in this workspace; an owner or admin can allow it")
+	errBroadcastsDraftsOnly = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "this connection was approved to write drafts only; a member schedules or resumes the broadcast")
 	errBroadcastNotDraft    = problem(http.StatusConflict, "not_draft", "only a draft can be changed or scheduled")
 	errBroadcastActive      = problem(http.StatusConflict, "broadcast_active", "the broadcast is scheduled or sending; cancel it first")
 	errBroadcastState       = problem(http.StatusConflict, "invalid_state", "the broadcast is not in a state that allows this")
@@ -436,6 +437,9 @@ func (s *Server) sendGate(p principal, w store.Workspace) error {
 		return errBroadcastsApproval
 	case wsSuspended:
 		return errBroadcastsSuspended
+	}
+	if p.scoped() && p.draftsOnly {
+		return errBroadcastsDraftsOnly
 	}
 	if p.scoped() && !w.BroadcastsByKeys {
 		return errBroadcastsByKeys

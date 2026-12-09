@@ -262,6 +262,21 @@ func (s *Server) CreateCannedReply(ctx context.Context, req oas.CreateCannedRepl
 	return oas.CreateCannedReply201JSONResponse(cannedBody(out, seen)), nil
 }
 
+// refuseDraftsOnlyCanned keeps a drafts-only grant from changing what a send_reply rule sends.
+func (s *Server) refuseDraftsOnlyCanned(ctx context.Context, p principal, id uuid.UUID) error {
+	if !p.draftsOnly {
+		return nil
+	}
+	used, err := s.st.CannedReplySentByRule(ctx, store.CannedReplySentByRuleParams{WorkspaceID: p.workspaceID, CannedReplyID: id})
+	if err != nil {
+		return err
+	}
+	if used {
+		return errDraftsOnly
+	}
+	return nil
+}
+
 func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedReplyRequestObject) (oas.UpdateCannedReplyResponseObject, error) {
 	p := principalFrom(ctx)
 	if err := requireManagerOrKey(p); err != nil {
@@ -269,6 +284,9 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	}
 	c, seen, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.refuseDraftsOnlyCanned(ctx, p, c.ID); err != nil {
 		return nil, err
 	}
 	if req.Body.Shortcut != nil {
@@ -328,6 +346,9 @@ func (s *Server) DeleteCannedReply(ctx context.Context, req oas.DeleteCannedRepl
 		return nil, err
 	}
 	if _, _, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId); err != nil {
+		return nil, err
+	}
+	if err := s.refuseDraftsOnlyCanned(ctx, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
 	n, err := s.st.DeleteCannedReply(ctx, store.DeleteCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})

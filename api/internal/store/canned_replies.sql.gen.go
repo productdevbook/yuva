@@ -12,6 +12,26 @@ import (
 	"uuid"
 )
 
+const cannedReplySentByRule = `-- name: CannedReplySentByRule :one
+SELECT EXISTS (
+    SELECT 1 FROM automation_rules
+    WHERE workspace_id = $1
+      AND actions @> jsonb_build_array(jsonb_build_object('type', 'send_reply', 'canned_reply_id', $2::uuid))
+)::bool
+`
+
+type CannedReplySentByRuleParams struct {
+	WorkspaceID   uuid.UUID
+	CannedReplyID uuid.UUID
+}
+
+func (q *Queries) CannedReplySentByRule(ctx context.Context, arg CannedReplySentByRuleParams) (bool, error) {
+	row := q.db.QueryRow(ctx, cannedReplySentByRule, arg.WorkspaceID, arg.CannedReplyID)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const createCannedReply = `-- name: CreateCannedReply :one
 INSERT INTO canned_replies (id, workspace_id, shortcut, title, body, inbox_ids, saved_by_kind, saved_by_member_id, saved_by_api_key_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6::uuid[], $7, $8, $9, $10, $10)

@@ -61,6 +61,23 @@ func (q *Queries) DeleteOtherSessions(ctx context.Context, arg DeleteOtherSessio
 	return result.RowsAffected(), nil
 }
 
+const deletePersonSession = `-- name: DeletePersonSession :execrows
+DELETE FROM sessions WHERE person_id = $1 AND id = $2
+`
+
+type DeletePersonSessionParams struct {
+	PersonID uuid.UUID
+	ID       uuid.UUID
+}
+
+func (q *Queries) DeletePersonSession(ctx context.Context, arg DeletePersonSessionParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deletePersonSession, arg.PersonID, arg.ID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const deleteSession = `-- name: DeleteSession :exec
 DELETE FROM sessions WHERE id = $1
 `

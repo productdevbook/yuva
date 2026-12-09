@@ -28,3 +28,19 @@ RETURNING *;
 SELECT i.* FROM invites i JOIN workspaces w ON w.id = i.workspace_id
 WHERE i.email = @email AND i.expires_at > @now AND w.deleted_at IS NULL
 ORDER BY i.created_at DESC LIMIT 1;
+
+-- An invite is looked up by the invitee's address before they are a member of its workspace.
+-- name: ListInvitesForEmail :many
+SELECT i.id, i.workspace_id, i.role, i.expires_at, w.name AS workspace_name,
+       coalesce(nullif(p.name, ''), p.email, '')::text AS invited_by_name
+FROM invites i
+JOIN workspaces w ON w.id = i.workspace_id AND w.deleted_at IS NULL
+LEFT JOIN members m ON m.workspace_id = i.workspace_id AND m.id = i.invited_by
+LEFT JOIN people p ON p.id = m.person_id
+WHERE i.email = @email AND i.expires_at > @now::timestamptz
+ORDER BY i.created_at DESC, i.id;
+
+-- name: LockInviteForEmail :one
+SELECT i.* FROM invites i JOIN workspaces w ON w.id = i.workspace_id AND w.deleted_at IS NULL
+WHERE i.id = @id AND i.email = @email AND i.expires_at > @now::timestamptz
+FOR UPDATE OF i;

@@ -67,6 +67,11 @@ var operationAccess = map[string]access{
 	"ListSessions":              accessPerson,
 	"DeleteOtherSessions":       accessPerson,
 	"DeleteMe":                  accessPerson,
+	"DeleteSession":             accessPerson,
+	"ListMyInvites":             accessPerson,
+	"AcceptMyInvite":            accessPerson,
+	"DeclineMyInvite":           accessPerson,
+	"LeaveWorkspace":            accessPerson,
 	"CreateWorkspace":           accessPerson,
 
 	"MarkConversationRead":   accessMember,
@@ -216,7 +221,9 @@ type principal struct {
 	via              string
 	mcpOnly          bool
 	firstParty       bool
-	ssoSettings      *uuid.UUID
+	// draftsOnly is set for a grant approved to write drafts only: it never delivers.
+	draftsOnly  bool
+	ssoSettings *uuid.UUID
 	// ssoWorkspace is set for a session made through a workspace's single sign-on: it acts only there.
 	ssoWorkspace *uuid.UUID
 	// rule is set when an automation rule acts: it sees every inbox and writes as the system.

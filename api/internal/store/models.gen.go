@@ -2106,6 +2106,7 @@ type OauthGrant struct {
 	RequestCount  int64
 	RevokedAt     *time.Time
 	SsoSettingsID *uuid.UUID
+	DraftsOnly    bool
 }
 
 type OauthRequest struct {

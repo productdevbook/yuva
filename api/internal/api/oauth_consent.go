@@ -91,13 +91,13 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 		}
 		g, err := q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{
 			WorkspaceID: m.WorkspaceID, ID: newID(), MemberID: m.ID, ClientID: r.ClientRef, Scopes: scopes,
-			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings,
+			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: b.DraftsOnly != nil && *b.DraftsOnly,
 		})
 		if err != nil {
 			return err
 		}
 		by := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
-		if err := s.audit(ctx, q, by, oas.AuditOAuthGrantCreated, oas.AuditTargetOAuthGrant, g.ID, auditDetails{"client": r.ClientName, "scopes": g.Scopes}); err != nil {
+		if err := s.audit(ctx, q, by, oas.AuditOAuthGrantCreated, oas.AuditTargetOAuthGrant, g.ID, auditDetails{"client": r.ClientName, "scopes": g.Scopes, "drafts_only": g.DraftsOnly}); err != nil {
 			return err
 		}
 		code := randomToken(32)
@@ -156,7 +156,7 @@ func (s *Server) ListOAuthGrants(ctx context.Context, _ oas.ListOAuthGrantsReque
 		item := oas.OAuthGrant{
 			Id: g.ID, Client: oas.OAuthClient{ClientId: g.ClientKey, Name: g.ClientName, ClientUri: g.ClientUri},
 			MemberId: g.MemberID, Scopes: make([]oas.ApiKeyScope, len(g.Scopes)), Resource: s.resourceKind(g.Resource),
-			CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt,
+			DraftsOnly: g.DraftsOnly, CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt,
 		}
 		for i, sc := range g.Scopes {
 			item.Scopes[i] = oas.ApiKeyScope(sc)

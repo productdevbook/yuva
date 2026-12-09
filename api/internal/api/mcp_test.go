@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"slices"
@@ -49,6 +50,12 @@ func (h *harness) oauthToken(member *client, workspace, clientName, resource str
 // oauthTokenVia registers the client with registeredURI as its redirect URI and runs the flow with
 // redirect.
 func (h *harness) oauthTokenVia(member *client, workspace, clientName, resource string, scopes []string, registeredURI, redirect string) string {
+	h.t.Helper()
+	return h.oauthTokenApproving(member, workspace, clientName, resource, scopes, registeredURI, redirect, nil)
+}
+
+// oauthTokenApproving runs the flow with extra fields in the approval, such as drafts_only.
+func (h *harness) oauthTokenApproving(member *client, workspace, clientName, resource string, scopes []string, registeredURI, redirect string, extra map[string]any) string {
 	h.t.Helper()
 	ip := h.client().ip
 	post := func(path string, body io.Reader, ct string) *http.Response {
@@ -95,8 +102,9 @@ func (h *harness) oauthTokenVia(member *client, workspace, clientName, resource 
 	if err != nil || consent.Query().Get("request") == "" {
 		h.t.Fatalf("authorize: %d %s", ares.StatusCode, ares.Header.Get("Location"))
 	}
-	approved := member.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+consent.Query().Get("request")+"/approve",
-		map[string]any{"workspace_id": workspace, "scopes": scopes})
+	approval := map[string]any{"workspace_id": workspace, "scopes": scopes}
+	maps.Copy(approval, extra)
+	approved := member.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+consent.Query().Get("request")+"/approve", approval)
 	back, err := url.Parse(approved.str("redirect_url"))
 	if err != nil || back.Query().Get("code") == "" {
 		h.t.Fatalf("approve: %s", approved.raw)

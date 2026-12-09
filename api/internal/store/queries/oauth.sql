@@ -27,10 +27,11 @@ WHERE r.id = @id AND r.expires_at > @now::timestamptz;
 DELETE FROM oauth_requests WHERE id = $1;
 
 -- name: UpsertOAuthGrant :one
-INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id)
-VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id))
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only)
+VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id), @drafts_only)
 ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
-DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id
+DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
+    drafts_only = EXCLUDED.drafts_only
 RETURNING *;
 
 -- name: CreateOAuthCode :exec
@@ -85,7 +86,7 @@ DELETE FROM oauth_tokens WHERE workspace_id = $1 AND grant_id = $2;
 DELETE FROM oauth_codes WHERE workspace_id = $1 AND grant_id = $2;
 
 -- name: GetOAuthAccess :one
-SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, m.id AS member_id, m.person_id, m.role,
+SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, m.id AS member_id, m.person_id, m.role,
        cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
@@ -102,7 +103,7 @@ UPDATE oauth_grants SET last_used_at = @now::timestamptz,
 WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = @workspace_id AND g.revoked_at IS NULL

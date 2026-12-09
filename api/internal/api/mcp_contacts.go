@@ -17,6 +17,7 @@ var (
 	errManagersOnly = problem(http.StatusForbidden, "forbidden", "only owners, admins and API keys may do this")
 	errNoGrantSetup = problem(http.StatusForbidden, "forbidden", "only owners, admins and API keys set this up; an OAuth connection cannot, so use an API key or the panel")
 	botSendingNote  = "sending is off for assistants in this workspace, so the message was stored as a draft for a member to send"
+	draftsOnlyNote  = "this connection was approved to write drafts only, so the message was stored as a draft for a member to send"
 )
 
 func managerTool(ops ...string) mcpTool {
@@ -473,6 +474,9 @@ var mcpContactTools = []mcpTool{
 			draft := !in.Send || !mayDeliver(c.p)
 			if in.Send && draft {
 				out.Note = botSendingNote
+				if c.p.draftsOnly {
+					out.Note = draftsOnlyNote
+				}
 			}
 			msg := oas.MessageCreate{Kind: oas.MessageCreateKindMessage, Direction: new(oas.Out), Body: &in.Body, DesignId: in.DesignID, DesignLocale: in.locale()}
 			if draft {

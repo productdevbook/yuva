@@ -48,6 +48,17 @@ func maySchedule(p principal) error {
 	return nil
 }
 
+// mayStartBroadcast gates the tools that make a broadcast send: a drafts-only grant may still stop one.
+func mayStartBroadcast(p principal) error {
+	if err := maySchedule(p); err != nil {
+		return err
+	}
+	if p.draftsOnly {
+		return errBroadcastsDraftsOnly
+	}
+	return nil
+}
+
 type mcpEmailTemplate struct {
 	Slug        string   `json:"slug" jsonschema:"pass as template to create_design"`
 	Category    string   `json:"category"`
@@ -1064,7 +1075,7 @@ var mcpBroadcastTools = []mcpTool{
 	defineTool("schedule_broadcast", "Schedule a broadcast or start a triggered e-mail",
 		"Schedules a draft broadcast to go out to its audience at send_at, or at send_at_local in the broadcast's time zone (now when neither is given); with sending hours that are closed then, sending waits for them. For a triggered e-mail it starts it then instead: from then on each contact the trigger enrolls gets it once, after the delay; backfill_days also enrolls those whose trigger happened in that many days before the start, and a service one needs confirm_service. confirm_recipients must be the recipient count that get_broadcast showed and the person you work for confirmed (for a triggered e-mail the back-fill count); if it changed since, nothing is scheduled. The review must pass. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/schedule.",
 		delivering, nil,
-		mcpTool{ops: []string{"ScheduleBroadcast"}, gate: maySchedule},
+		mcpTool{ops: []string{"ScheduleBroadcast"}, gate: mayStartBroadcast},
 		func(ctx context.Context, c *mcpCall, in scheduleBroadcastIn) (mcpBroadcast, error) {
 			body := &oas.BroadcastSchedule{SendAt: in.SendAt, SendAtLocal: optString[string](in.SendAtLocal), ConfirmRecipients: &in.ConfirmRecipients, BackfillDays: in.BackfillDays}
 			if in.ConfirmService {

@@ -51,6 +51,9 @@ func requireDiscussionWriter(p principal) error {
 	if p.isKey() {
 		return errMemberSessionRequired
 	}
+	if p.draftsOnly {
+		return errDraftsOnly
+	}
 	if !mayDeliver(p) {
 		return errBotPostingDisabled
 	}

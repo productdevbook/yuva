@@ -1256,6 +1256,143 @@ paths:
           $ref: "#/components/responses/Problem"
         "403":
           $ref: "#/components/responses/Problem"
+  /v1/me/sessions/{sessionId}:
+    delete:
+      operationId: deleteSession
+      summary: End one sign-in session
+      description: |
+        Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+        its live updates close within a minute. The session making this request is refused with
+        `409 current_session` (sign out instead), and a session that is not the person's, or no
+        longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+        `403 member_session_required`. A session made through single sign-on is refused with
+        `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/SessionId"
+      responses:
+        "204":
+          description: Ended.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/me/invites:
+    get:
+      operationId: listMyInvites
+      summary: Invites waiting for the signed-in person
+      description: |
+        Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+        newest first; for a session made through single sign-on only those of its workspace. Signing
+        in with a code accepts them all; these endpoints let the person accept or decline one at a
+        time. Needs a member session: keys and tokens get `403 member_session_required`.
+      tags: [me]
+      security:
+        - session: []
+      responses:
+        "200":
+          description: The invites.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MyInviteList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/me/invites/{inviteId}/accept:
+    post:
+      operationId: acceptMyInvite
+      summary: Accept an invite
+      description: |
+        Makes the person a member of the invite's workspace with its role, as signing in with a code
+        does, and answers the person with their memberships. Audited as `member.joined`. An invite
+        that is not to the person's address, expired, withdrawn or already answered is
+        `404 not_found`; a session made through single sign-on is refused for any other workspace
+        with `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/InviteId"
+      responses:
+        "200":
+          description: The person and their memberships, the new one included.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/me/invites/{inviteId}/decline:
+    post:
+      operationId: declineMyInvite
+      summary: Decline an invite
+      description: |
+        Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+        not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+        session made through single sign-on is refused for any other workspace with
+        `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/InviteId"
+      responses:
+        "204":
+          description: Declined.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/me/memberships/{workspaceId}:
+    delete:
+      operationId: leaveWorkspace
+      summary: Leave a workspace
+      description: |
+        Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+        does, with the person as the actor: their private drafts go, and the body says what happens
+        to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+        named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+        owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+        member of is `404 not_found`; a session made through single sign-on is refused for any
+        other workspace with `403 sso_session_scope`.
+      tags: [me]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/MembershipWorkspaceId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberRemoval"
+      responses:
+        "204":
+          description: Left.
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/push/vapid-public-key:
     get:
       operationId: getVapidPublicKey
@@ -13715,7 +13852,8 @@ paths:
         use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
         workspace the person is not a member of, are refused (`400 validation_failed`,
         `403 not_a_member`), and so is any workspace but its own for a session made through single
-        sign-on (`403 sso_session_scope`).
+        sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+        (see `OAuthApproval`).
       tags: [oauth]
       security:
         - session: []
@@ -22652,6 +22790,20 @@ components:
       schema:
         type: string
         format: uuid
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    MembershipWorkspaceId:
+      name: workspaceId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -23638,12 +23790,14 @@ components:
         The action; the part before the dot is the target's type. `details` by action:
         - `member.joined`: `role`; the actor is the member who accepted an invite.
         - `member.role_changed`: `from`, `to`.
-        - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+        - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+          `self: true` when they left the workspace.
         - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-        - `invite.created`: `email`, `role`. `invite.deleted`: none.
+        - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+          since the person is not a member): `email`.
         - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
           `api_key.revoked`: `name`, `prefix`.
-        - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+        - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
         - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
           `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
           `webhook.secret_rotated`: none.
@@ -23749,6 +23903,7 @@ components:
         - member.inbox_access_revoked
         - invite.created
         - invite.deleted
+        - invite.declined
         - api_key.created
         - api_key.revoked
         - oauth_grant.created
@@ -23826,7 +23981,7 @@ components:
         - member_address.removed
         - email_design.updated
         - broadcast.scheduled
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
     AuditTargetType:
       type: string
       description: "`conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's."
@@ -24177,7 +24332,7 @@ components:
           description: The person's e-mail address (case is ignored); anything else is refused with `400 confirmation_mismatch`.
     Membership:
       type: object
-      required: [workspace, member_id, role]
+      required: [workspace, member_id, role, only_owner, inbox_count, member_count, unread]
       properties:
         workspace:
           $ref: "#/components/schemas/Workspace"
@@ -24186,6 +24341,18 @@ components:
           format: uuid
         role:
           $ref: "#/components/schemas/Role"
+        only_owner:
+          type: boolean
+          description: The person is the workspace's only owner, so they cannot leave it.
+        inbox_count:
+          type: integer
+          description: The support inboxes the member sees.
+        member_count:
+          type: integer
+          description: The workspace's members.
+        unread:
+          type: integer
+          description: Unread items in the member's notification feed (`GET /v1/me/feed`).
     Me:
       type: object
       required: [person, memberships]
@@ -24400,6 +24567,43 @@ components:
         expires_at:
           type: string
           format: date-time
+    MyInvite:
+      type: object
+      description: An invite to the signed-in person's address.
+      required: [id, workspace, role, expires_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workspace:
+          $ref: "#/components/schemas/MyInviteWorkspace"
+        role:
+          $ref: "#/components/schemas/Role"
+        invited_by:
+          type: string
+          description: |
+            The inviting member's name, or their address when they have none, as the invite e-mail
+            named them; absent when that member was removed.
+        expires_at:
+          type: string
+          format: date-time
+    MyInviteWorkspace:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    MyInviteList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/MyInvite"
     InviteList:
       type: object
       required: [items]
@@ -43527,6 +43731,17 @@ components:
           minItems: 1
           items:
             $ref: "#/components/schemas/ApiKeyScope"
+        drafts_only:
+          type: boolean
+          default: false
+          description: |
+            Every message the client writes is a draft for a member to send, and it cannot send
+            drafts, forward, post in discussions, schedule or resume broadcasts, save an enabled
+            automation rule with `send_reply` in its name (it may still switch one off), or change
+            or delete a canned reply that a `send_reply` rule sends, whatever the workspace's
+            `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
+            `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
+            Approving the same client again replaces the setting.
     OAuthRedirect:
       type: object
       required: [redirect_url]
@@ -43536,7 +43751,7 @@ components:
           description: Send the browser here.
     OAuthGrant:
       type: object
-      required: [id, client, member_id, scopes, resource, created_at, requests_this_month]
+      required: [id, client, member_id, scopes, resource, drafts_only, created_at, requests_this_month]
       properties:
         id:
           type: string
@@ -43552,6 +43767,9 @@ components:
             $ref: "#/components/schemas/ApiKeyScope"
         resource:
           $ref: "#/components/schemas/OAuthResource"
+        drafts_only:
+          type: boolean
+          description: The client only writes drafts (`OAuthApproval.drafts_only`).
         created_at:
           type: string
           format: date-time

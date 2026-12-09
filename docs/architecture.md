@@ -5538,6 +5538,12 @@ they belong to no channel. (#136, migration 00095)
     these rows belong to a person (or, for `login_codes`, an e-mail address before sign-in), not
     to a workspace. Their queries are scoped by the person id, the e-mail address or a secret
     hash instead; everything a person may do in a workspace goes through their `members` row.
+  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`):
+    an invite is found by the invitee's address before they are a member of its workspace
+    (`ListInvitesForEmail`, `LockInviteForEmail`, which also require a live workspace), and the
+    figures of each membership (`Membership*`) and ending one session (`DeletePersonSession`)
+    read or delete only the person's own rows, through their `members` rows or `sessions.person_id`.
+    Everything an accepted or declined invite does after the lookup is scoped by its workspace.
   - The reader account endpoints (`/v1/account/*`) list a person's discussions, follows and
     notifications across every workspace. `reader_tokens` and `reader_notifications` carry
     `workspace_id` (and every write and workspace-side read filters by it), but these account

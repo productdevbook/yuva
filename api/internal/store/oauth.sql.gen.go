@@ -288,7 +288,7 @@ func (q *Queries) DeleteUnusedOAuthClients(ctx context.Context, before time.Time
 }
 
 const getOAuthAccess = `-- name: GetOAuthAccess :one
-SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, m.id AS member_id, m.person_id, m.role,
+SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, m.id AS member_id, m.person_id, m.role,
        cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
@@ -306,6 +306,7 @@ type GetOAuthAccessRow struct {
 	Scopes           []string
 	Resource         string
 	SsoSettingsID    *uuid.UUID
+	DraftsOnly       bool
 	MemberID         uuid.UUID
 	PersonID         uuid.UUID
 	Role             string
@@ -325,6 +326,7 @@ func (q *Queries) GetOAuthAccess(ctx context.Context, tokenHash []byte) (GetOAut
 		&i.Scopes,
 		&i.Resource,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
 		&i.MemberID,
 		&i.PersonID,
 		&i.Role,
@@ -357,7 +359,7 @@ func (q *Queries) GetOAuthClientByClientID(ctx context.Context, clientID string)
 }
 
 const getOAuthGrant = `-- name: GetOAuthGrant :one
-SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
+SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
 `
 
 type GetOAuthGrantParams struct {
@@ -381,6 +383,7 @@ func (q *Queries) GetOAuthGrant(ctx context.Context, arg GetOAuthGrantParams) (O
 		&i.RequestCount,
 		&i.RevokedAt,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
 	)
 	return i, err
 }
@@ -498,7 +501,7 @@ func (q *Queries) GetOAuthTokenByHash(ctx context.Context, tokenHash []byte) (Ge
 }
 
 const listOAuthGrants = `-- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = $1 AND g.revoked_at IS NULL
@@ -516,6 +519,7 @@ type ListOAuthGrantsRow struct {
 	MemberID     uuid.UUID
 	Scopes       []string
 	Resource     string
+	DraftsOnly   bool
 	CreatedAt    time.Time
 	LastUsedAt   *time.Time
 	RequestMonth *time.Time
@@ -539,6 +543,7 @@ func (q *Queries) ListOAuthGrants(ctx context.Context, arg ListOAuthGrantsParams
 			&i.MemberID,
 			&i.Scopes,
 			&i.Resource,
+			&i.DraftsOnly,
 			&i.CreatedAt,
 			&i.LastUsedAt,
 			&i.RequestMonth,
@@ -726,11 +731,12 @@ func (q *Queries) SaveMetadataClient(ctx context.Context, arg SaveMetadataClient
 }
 
 const upsertOAuthGrant = `-- name: UpsertOAuthGrant :one
-INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
-DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id
-RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id
+DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
+    drafts_only = EXCLUDED.drafts_only
+RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only
 `
 
 type UpsertOAuthGrantParams struct {
@@ -742,6 +748,7 @@ type UpsertOAuthGrantParams struct {
 	Resource      string
 	CreatedAt     time.Time
 	SsoSettingsID *uuid.UUID
+	DraftsOnly    bool
 }
 
 func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantParams) (OauthGrant, error) {
@@ -754,6 +761,7 @@ func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantPara
 		arg.Resource,
 		arg.CreatedAt,
 		arg.SsoSettingsID,
+		arg.DraftsOnly,
 	)
 	var i OauthGrant
 	err := row.Scan(
@@ -769,6 +777,7 @@ func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantPara
 		&i.RequestCount,
 		&i.RevokedAt,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
 	)
 	return i, err
 }

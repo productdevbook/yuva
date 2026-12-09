@@ -47,6 +47,9 @@ func (t mcpTool) refusal(p principal) error {
 		}
 	}
 	if t.allow != nil && !t.allow(p) {
+		if t.denied == errBotSendingDisabled {
+			return deliveryRefused(p)
+		}
 		if t.denied != nil {
 			return t.denied
 		}
@@ -649,7 +652,15 @@ func (c *mcpCall) changeLabels(ctx context.Context, in labelsIn, add bool) (mcpC
 	return out.Updated[0], nil
 }
 
-func mayDeliver(p principal) bool { return !(p.deliversAsBot() && !p.botsMaySend) }
+func mayDeliver(p principal) bool { return !p.draftsOnly && !(p.deliversAsBot() && !p.botsMaySend) }
+
+// deliveryRefused says why mayDeliver refused the caller.
+func deliveryRefused(p principal) *apiError {
+	if p.draftsOnly {
+		return errDraftsOnly
+	}
+	return errBotSendingDisabled
+}
 
 var mcpTools = append([]mcpTool{
 	defineTool("search_conversations", "Search conversations",

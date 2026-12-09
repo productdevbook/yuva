@@ -1194,6 +1194,7 @@ const (
 	AuditInboxIdentitySecretRotated          AuditAction = "inbox.identity_secret_rotated"
 	AuditInboxPurposeChanged                 AuditAction = "inbox.purpose_changed"
 	AuditInviteCreated                       AuditAction = "invite.created"
+	AuditInviteDeclined                      AuditAction = "invite.declined"
 	AuditInviteDeleted                       AuditAction = "invite.deleted"
 	AuditIssueIntegrationConnected           AuditAction = "issue_integration.connected"
 	AuditIssueIntegrationDisconnected        AuditAction = "issue_integration.disconnected"
@@ -1310,6 +1311,8 @@ func (e AuditAction) Valid() bool {
 	case AuditInboxPurposeChanged:
 		return true
 	case AuditInviteCreated:
+		return true
+	case AuditInviteDeclined:
 		return true
 	case AuditInviteDeleted:
 		return true
@@ -10892,12 +10895,14 @@ type Attributes map[string]interface{}
 // AuditAction The action; the part before the dot is the target's type. `details` by action:
 //   - `member.joined`: `role`; the actor is the member who accepted an invite.
 //   - `member.role_changed`: `from`, `to`.
-//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+//     `self: true` when they left the workspace.
 //   - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-//   - `invite.created`: `email`, `role`. `invite.deleted`: none.
+//   - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+//     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.secret_rotated`: none.
@@ -11035,12 +11040,14 @@ type AuditEntry struct {
 	// Action The action; the part before the dot is the target's type. `details` by action:
 	// - `member.joined`: `role`; the actor is the member who accepted an invite.
 	// - `member.role_changed`: `from`, `to`.
-	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+	//   `self: true` when they left the workspace.
 	// - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-	// - `invite.created`: `email`, `role`. `invite.deleted`: none.
+	// - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.secret_rotated`: none.
@@ -21183,8 +21190,19 @@ type MemberUpdate struct {
 
 // Membership defines model for Membership.
 type Membership struct {
-	MemberId  uuid.UUID `json:"member_id"`
-	Role      Role      `json:"role"`
+	// InboxCount The support inboxes the member sees.
+	InboxCount int `json:"inbox_count"`
+
+	// MemberCount The workspace's members.
+	MemberCount int       `json:"member_count"`
+	MemberId    uuid.UUID `json:"member_id"`
+
+	// OnlyOwner The person is the workspace's only owner, so they cannot leave it.
+	OnlyOwner bool `json:"only_owner"`
+	Role      Role `json:"role"`
+
+	// Unread Unread items in the member's notification feed (`GET /v1/me/feed`).
+	Unread    int       `json:"unread"`
 	Workspace Workspace `json:"workspace"`
 }
 
@@ -23051,6 +23069,29 @@ type MigrationUploadPartInput struct {
 	Sha256 string `json:"sha256"`
 }
 
+// MyInvite An invite to the signed-in person's address.
+type MyInvite struct {
+	ExpiresAt time.Time `json:"expires_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InvitedBy The inviting member's name, or their address when they have none, as the invite e-mail
+	// named them; absent when that member was removed.
+	InvitedBy *string           `json:"invited_by,omitempty"`
+	Role      Role              `json:"role"`
+	Workspace MyInviteWorkspace `json:"workspace"`
+}
+
+// MyInviteList defines model for MyInviteList.
+type MyInviteList struct {
+	Items []MyInvite `json:"items"`
+}
+
+// MyInviteWorkspace defines model for MyInviteWorkspace.
+type MyInviteWorkspace struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
 // NotificationChannels defines model for NotificationChannels.
 type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
@@ -23112,6 +23153,14 @@ type NotificationSettingsUpdate struct {
 
 // OAuthApproval defines model for OAuthApproval.
 type OAuthApproval struct {
+	// DraftsOnly Every message the client writes is a draft for a member to send, and it cannot send
+	// drafts, forward, post in discussions, schedule or resume broadcasts, save an enabled
+	// automation rule with `send_reply` in its name (it may still switch one off), or change
+	// or delete a canned reply that a `send_reply` rule sends, whatever the workspace's
+	// `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
+	// `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
+	// Approving the same client again replaces the setting.
+	DraftsOnly  *bool         `json:"drafts_only,omitempty"`
 	Scopes      []ApiKeyScope `json:"scopes"`
 	WorkspaceId uuid.UUID     `json:"workspace_id"`
 }
@@ -23183,11 +23232,14 @@ type OAuthError struct {
 
 // OAuthGrant defines model for OAuthGrant.
 type OAuthGrant struct {
-	Client     OAuthClient `json:"client"`
-	CreatedAt  time.Time   `json:"created_at"`
-	Id         uuid.UUID   `json:"id"`
-	LastUsedAt *time.Time  `json:"last_used_at,omitempty"`
-	MemberId   uuid.UUID   `json:"member_id"`
+	Client    OAuthClient `json:"client"`
+	CreatedAt time.Time   `json:"created_at"`
+
+	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
+	DraftsOnly bool       `json:"drafts_only"`
+	Id         uuid.UUID  `json:"id"`
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+	MemberId   uuid.UUID  `json:"member_id"`
 
 	// RequestsThisMonth Requests made with the grant's tokens in the current calendar month (UTC).
 	RequestsThisMonth int64 `json:"requests_this_month"`
@@ -27556,6 +27608,9 @@ type MemberAddressId = uuid.UUID
 // MemberId defines model for MemberId.
 type MemberId = uuid.UUID
 
+// MembershipWorkspaceId defines model for MembershipWorkspaceId.
+type MembershipWorkspaceId = uuid.UUID
+
 // MessageId defines model for MessageId.
 type MessageId = uuid.UUID
 
@@ -27624,6 +27679,9 @@ type RoadmapBoardId = uuid.UUID
 
 // Search defines model for Search.
 type Search = string
+
+// SessionId defines model for SessionId.
+type SessionId = uuid.UUID
 
 // SlaPolicyId defines model for SlaPolicyId.
 type SlaPolicyId = uuid.UUID
@@ -33185,6 +33243,9 @@ type SetMyAvatarMultipartRequestBody = AvatarUpload
 
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
+
+// LeaveWorkspaceJSONRequestBody defines body for LeaveWorkspace for application/json ContentType.
+type LeaveWorkspaceJSONRequestBody = MemberRemoval
 
 // UpdateNotificationSettingsJSONRequestBody defines body for UpdateNotificationSettings for application/json ContentType.
 type UpdateNotificationSettingsJSONRequestBody = NotificationSettingsUpdate
@@ -46805,6 +46866,67 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
 	MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMyInvites Invites waiting for the signed-in person
+	//
+	// Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+	// newest first; for a session made through single sign-on only those of its workspace. Signing
+	// in with a code accepts them all; these endpoints let the person accept or decline one at a
+	// time. Needs a member session: keys and tokens get `403 member_session_required`.
+	//
+	// Corresponds with GET /v1/me/invites (the `ListMyInvites` operationId).
+	ListMyInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcceptMyInvite Accept an invite
+	//
+	// Makes the person a member of the invite's workspace with its role, as signing in with a code
+	// does, and answers the person with their memberships. Audited as `member.joined`. An invite
+	// that is not to the person's address, expired, withdrawn or already answered is
+	// `404 not_found`; a session made through single sign-on is refused for any other workspace
+	// with `403 sso_session_scope`.
+	//
+	// Corresponds with POST /v1/me/invites/{inviteId}/accept (the `AcceptMyInvite` operationId).
+	AcceptMyInvite(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeclineMyInvite Decline an invite
+	//
+	// Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+	// not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+	// session made through single sign-on is refused for any other workspace with
+	// `403 sso_session_scope`.
+	//
+	// Corresponds with POST /v1/me/invites/{inviteId}/decline (the `DeclineMyInvite` operationId).
+	DeclineMyInvite(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LeaveWorkspaceWithBody Leave a workspace
+	//
+	// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+	// does, with the person as the actor: their private drafts go, and the body says what happens
+	// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+	// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+	// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+	// member of is `404 not_found`; a session made through single sign-on is refused for any
+	// other workspace with `403 sso_session_scope`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+	LeaveWorkspaceWithBody(ctx context.Context, workspaceId MembershipWorkspaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LeaveWorkspace Leave a workspace
+	//
+	// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+	// does, with the person as the actor: their private drafts go, and the body says what happens
+	// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+	// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+	// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+	// member of is `404 not_found`; a session made through single sign-on is refused for any
+	// other workspace with `403 sso_session_scope`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+	LeaveWorkspace(ctx context.Context, workspaceId MembershipWorkspaceId, body LeaveWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListMentions Notes that mention you
 	//
 	// Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -47017,6 +47139,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
 	ListSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteSession End one sign-in session
+	//
+	// Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+	// its live updates close within a minute. The session making this request is refused with
+	// `409 current_session` (sign out instead), and a session that is not the person's, or no
+	// longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. A session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// Corresponds with DELETE /v1/me/sessions/{sessionId} (the `DeleteSession` operationId).
+	DeleteSession(ctx context.Context, sessionId SessionId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMySignatures Your signatures
 	//
@@ -48186,7 +48320,8 @@ type ClientInterface interface {
 	// use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
-	// sign-on (`403 sso_session_scope`).
+	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+	// (see `OAuthApproval`).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -48200,7 +48335,8 @@ type ClientInterface interface {
 	// use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
-	// sign-on (`403 sso_session_scope`).
+	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+	// (see `OAuthApproval`).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -64783,6 +64919,117 @@ func (c *Client) MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, b
 	return c.Client.Do(req)
 }
 
+// ListMyInvites Invites waiting for the signed-in person
+//
+// Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+// newest first; for a session made through single sign-on only those of its workspace. Signing
+// in with a code accepts them all; these endpoints let the person accept or decline one at a
+// time. Needs a member session: keys and tokens get `403 member_session_required`.
+//
+// Corresponds with GET /v1/me/invites (the `ListMyInvites` operationId).
+func (c *Client) ListMyInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyInvitesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcceptMyInvite Accept an invite
+//
+// Makes the person a member of the invite's workspace with its role, as signing in with a code
+// does, and answers the person with their memberships. Audited as `member.joined`. An invite
+// that is not to the person's address, expired, withdrawn or already answered is
+// `404 not_found`; a session made through single sign-on is refused for any other workspace
+// with `403 sso_session_scope`.
+//
+// Corresponds with POST /v1/me/invites/{inviteId}/accept (the `AcceptMyInvite` operationId).
+func (c *Client) AcceptMyInvite(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcceptMyInviteRequest(c.Server, inviteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeclineMyInvite Decline an invite
+//
+// Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+// not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+// session made through single sign-on is refused for any other workspace with
+// `403 sso_session_scope`.
+//
+// Corresponds with POST /v1/me/invites/{inviteId}/decline (the `DeclineMyInvite` operationId).
+func (c *Client) DeclineMyInvite(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeclineMyInviteRequest(c.Server, inviteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LeaveWorkspaceWithBody Leave a workspace
+//
+// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+// does, with the person as the actor: their private drafts go, and the body says what happens
+// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+// member of is `404 not_found`; a session made through single sign-on is refused for any
+// other workspace with `403 sso_session_scope`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+func (c *Client) LeaveWorkspaceWithBody(ctx context.Context, workspaceId MembershipWorkspaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLeaveWorkspaceRequestWithBody(c.Server, workspaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LeaveWorkspace Leave a workspace
+//
+// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+// does, with the person as the actor: their private drafts go, and the body says what happens
+// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+// member of is `404 not_found`; a session made through single sign-on is refused for any
+// other workspace with `403 sso_session_scope`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+func (c *Client) LeaveWorkspace(ctx context.Context, workspaceId MembershipWorkspaceId, body LeaveWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLeaveWorkspaceRequest(c.Server, workspaceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListMentions Notes that mention you
 //
 // Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -65196,6 +65443,28 @@ func (c *Client) DeleteOtherSessions(ctx context.Context, reqEditors ...RequestE
 // Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
 func (c *Client) ListSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListSessionsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteSession End one sign-in session
+//
+// Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+// its live updates close within a minute. The session making this request is refused with
+// `409 current_session` (sign out instead), and a session that is not the person's, or no
+// longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+// `403 member_session_required`. A session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// Corresponds with DELETE /v1/me/sessions/{sessionId} (the `DeleteSession` operationId).
+func (c *Client) DeleteSession(ctx context.Context, sessionId SessionId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSessionRequest(c.Server, sessionId)
 	if err != nil {
 		return nil, err
 	}
@@ -67014,7 +67283,8 @@ func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthReques
 // use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
-// sign-on (`403 sso_session_scope`).
+// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+// (see `OAuthApproval`).
 //
 // Takes any type of body and a specified content type.
 //
@@ -67038,7 +67308,8 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, oauthRequestId
 // use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
-// sign-on (`403 sso_session_scope`).
+// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+// (see `OAuthApproval`).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -96357,6 +96628,148 @@ func NewMarkFeedReadRequestWithBody(server string, params *MarkFeedReadParams, c
 	return req, nil
 }
 
+// NewListMyInvitesRequest constructs an http.Request for the ListMyInvites method
+func NewListMyInvitesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/invites")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAcceptMyInviteRequest constructs an http.Request for the AcceptMyInvite method
+func NewAcceptMyInviteRequest(server string, inviteId InviteId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inviteId", inviteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/invites/%s/accept", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeclineMyInviteRequest constructs an http.Request for the DeclineMyInvite method
+func NewDeclineMyInviteRequest(server string, inviteId InviteId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inviteId", inviteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/invites/%s/decline", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewLeaveWorkspaceRequest calls the generic LeaveWorkspace builder with application/json body
+func NewLeaveWorkspaceRequest(server string, workspaceId MembershipWorkspaceId, body LeaveWorkspaceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewLeaveWorkspaceRequestWithBody(server, workspaceId, "application/json", bodyReader)
+}
+
+// NewLeaveWorkspaceRequestWithBody constructs an http.Request for the LeaveWorkspace method, with any body, and a specified content type
+func NewLeaveWorkspaceRequestWithBody(server string, workspaceId MembershipWorkspaceId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/memberships/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListMentionsRequest constructs an http.Request for the ListMentions method
 func NewListMentionsRequest(server string, params *ListMentionsParams) (*http.Request, error) {
 	var err error
@@ -97069,6 +97482,40 @@ func NewListSessionsRequest(server string) (*http.Request, error) {
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteSessionRequest constructs an http.Request for the DeleteSession method
+func NewDeleteSessionRequest(server string, sessionId SessionId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/sessions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -116193,6 +116640,73 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/me/feed/read (the `MarkFeedRead` operationId).
 	MarkFeedReadWithResponse(ctx context.Context, params *MarkFeedReadParams, body MarkFeedReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkFeedReadResponse, error)
 
+	// ListMyInvitesWithResponse Invites waiting for the signed-in person
+	//
+	// Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+	// newest first; for a session made through single sign-on only those of its workspace. Signing
+	// in with a code accepts them all; these endpoints let the person accept or decline one at a
+	// time. Needs a member session: keys and tokens get `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/invites (the `ListMyInvites` operationId).
+	ListMyInvitesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyInvitesResponse, error)
+
+	// AcceptMyInviteWithResponse Accept an invite
+	//
+	// Makes the person a member of the invite's workspace with its role, as signing in with a code
+	// does, and answers the person with their memberships. Audited as `member.joined`. An invite
+	// that is not to the person's address, expired, withdrawn or already answered is
+	// `404 not_found`; a session made through single sign-on is refused for any other workspace
+	// with `403 sso_session_scope`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/invites/{inviteId}/accept (the `AcceptMyInvite` operationId).
+	AcceptMyInviteWithResponse(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*AcceptMyInviteResponse, error)
+
+	// DeclineMyInviteWithResponse Decline an invite
+	//
+	// Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+	// not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+	// session made through single sign-on is refused for any other workspace with
+	// `403 sso_session_scope`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/invites/{inviteId}/decline (the `DeclineMyInvite` operationId).
+	DeclineMyInviteWithResponse(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*DeclineMyInviteResponse, error)
+
+	// LeaveWorkspaceWithBodyWithResponse Leave a workspace
+	//
+	// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+	// does, with the person as the actor: their private drafts go, and the body says what happens
+	// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+	// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+	// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+	// member of is `404 not_found`; a session made through single sign-on is refused for any
+	// other workspace with `403 sso_session_scope`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+	LeaveWorkspaceWithBodyWithResponse(ctx context.Context, workspaceId MembershipWorkspaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LeaveWorkspaceResponse, error)
+
+	// LeaveWorkspaceWithResponse Leave a workspace
+	//
+	// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+	// does, with the person as the actor: their private drafts go, and the body says what happens
+	// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+	// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+	// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+	// member of is `404 not_found`; a session made through single sign-on is refused for any
+	// other workspace with `403 sso_session_scope`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+	LeaveWorkspaceWithResponse(ctx context.Context, workspaceId MembershipWorkspaceId, body LeaveWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*LeaveWorkspaceResponse, error)
+
 	// ListMentionsWithResponse Notes that mention you
 	//
 	// Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -116431,6 +116945,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
 	ListSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error)
+
+	// DeleteSessionWithResponse End one sign-in session
+	//
+	// Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+	// its live updates close within a minute. The session making this request is refused with
+	// `409 current_session` (sign out instead), and a session that is not the person's, or no
+	// longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. A session made through single sign-on is refused with
+	// `403 sso_session_scope`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/sessions/{sessionId} (the `DeleteSession` operationId).
+	DeleteSessionWithResponse(ctx context.Context, sessionId SessionId, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error)
 
 	// ListMySignaturesWithResponse Your signatures
 	//
@@ -117666,7 +118194,8 @@ type ClientWithResponsesInterface interface {
 	// use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
-	// sign-on (`403 sso_session_scope`).
+	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+	// (see `OAuthApproval`).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -117680,7 +118209,8 @@ type ClientWithResponsesInterface interface {
 	// use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 	// workspace the person is not a member of, are refused (`400 validation_failed`,
 	// `403 not_a_member`), and so is any workspace but its own for a session made through single
-	// sign-on (`403 sso_session_scope`).
+	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+	// (see `OAuthApproval`).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -147061,6 +147591,247 @@ func (r MarkFeedReadResponse) ContentType() string {
 	return ""
 }
 
+type ListMyInvitesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MyInviteList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyInvitesResponse) GetJSON200() *MyInviteList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListMyInvitesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListMyInvitesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyInvitesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyInvitesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyInvitesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyInvitesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcceptMyInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Me
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcceptMyInviteResponse) GetJSON200() *Me {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r AcceptMyInviteResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r AcceptMyInviteResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r AcceptMyInviteResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r AcceptMyInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcceptMyInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcceptMyInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcceptMyInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeclineMyInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeclineMyInviteResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeclineMyInviteResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeclineMyInviteResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeclineMyInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeclineMyInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeclineMyInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeclineMyInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type LeaveWorkspaceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r LeaveWorkspaceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r LeaveWorkspaceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r LeaveWorkspaceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r LeaveWorkspaceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r LeaveWorkspaceResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r LeaveWorkspaceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LeaveWorkspaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LeaveWorkspaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LeaveWorkspaceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListMentionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -148053,6 +148824,68 @@ func (r ListSessionsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListSessionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteSessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteSessionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteSessionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteSessionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteSessionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteSessionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteSessionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -171100,6 +171933,103 @@ func (c *ClientWithResponses) MarkFeedReadWithResponse(ctx context.Context, para
 	return ParseMarkFeedReadResponse(rsp)
 }
 
+// ListMyInvitesWithResponse Invites waiting for the signed-in person
+//
+// Pending, unexpired invites to the person's e-mail address in workspaces that still exist,
+// newest first; for a session made through single sign-on only those of its workspace. Signing
+// in with a code accepts them all; these endpoints let the person accept or decline one at a
+// time. Needs a member session: keys and tokens get `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/invites (the `ListMyInvites` operationId).
+func (c *ClientWithResponses) ListMyInvitesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyInvitesResponse, error) {
+	rsp, err := c.ListMyInvites(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyInvitesResponse(rsp)
+}
+
+// AcceptMyInviteWithResponse Accept an invite
+//
+// Makes the person a member of the invite's workspace with its role, as signing in with a code
+// does, and answers the person with their memberships. Audited as `member.joined`. An invite
+// that is not to the person's address, expired, withdrawn or already answered is
+// `404 not_found`; a session made through single sign-on is refused for any other workspace
+// with `403 sso_session_scope`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/invites/{inviteId}/accept (the `AcceptMyInvite` operationId).
+func (c *ClientWithResponses) AcceptMyInviteWithResponse(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*AcceptMyInviteResponse, error) {
+	rsp, err := c.AcceptMyInvite(ctx, inviteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcceptMyInviteResponse(rsp)
+}
+
+// DeclineMyInviteWithResponse Decline an invite
+//
+// Deletes the invite; the workspace's audit log records `invite.declined`. An invite that is
+// not to the person's address, expired, withdrawn or already answered is `404 not_found`; a
+// session made through single sign-on is refused for any other workspace with
+// `403 sso_session_scope`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/invites/{inviteId}/decline (the `DeclineMyInvite` operationId).
+func (c *ClientWithResponses) DeclineMyInviteWithResponse(ctx context.Context, inviteId InviteId, reqEditors ...RequestEditorFn) (*DeclineMyInviteResponse, error) {
+	rsp, err := c.DeclineMyInvite(ctx, inviteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeclineMyInviteResponse(rsp)
+}
+
+// LeaveWorkspaceWithBodyWithResponse Leave a workspace
+//
+// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+// does, with the person as the actor: their private drafts go, and the body says what happens
+// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+// member of is `404 not_found`; a session made through single sign-on is refused for any
+// other workspace with `403 sso_session_scope`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+func (c *ClientWithResponses) LeaveWorkspaceWithBodyWithResponse(ctx context.Context, workspaceId MembershipWorkspaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LeaveWorkspaceResponse, error) {
+	rsp, err := c.LeaveWorkspaceWithBody(ctx, workspaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLeaveWorkspaceResponse(rsp)
+}
+
+// LeaveWorkspaceWithResponse Leave a workspace
+//
+// Removes the signed-in person's membership in the workspace as `DELETE /v1/members/{id}`
+// does, with the person as the actor: their private drafts go, and the body says what happens
+// to each personal mailbox they own (`409 personal_mailbox` with `inbox_ids` when one is not
+// named). The workspace's only owner is refused with `409 last_owner`: make someone else an
+// owner first. Audited as `member.removed` with `self: true`. A workspace the person is not a
+// member of is `404 not_found`; a session made through single sign-on is refused for any
+// other workspace with `403 sso_session_scope`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/memberships/{workspaceId} (the `LeaveWorkspace` operationId).
+func (c *ClientWithResponses) LeaveWorkspaceWithResponse(ctx context.Context, workspaceId MembershipWorkspaceId, body LeaveWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*LeaveWorkspaceResponse, error) {
+	rsp, err := c.LeaveWorkspace(ctx, workspaceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLeaveWorkspaceResponse(rsp)
+}
+
 // ListMentionsWithResponse Notes that mention you
 //
 // Notes in the workspace whose `mentions` name the calling member, written by someone else,
@@ -171463,6 +172393,26 @@ func (c *ClientWithResponses) ListSessionsWithResponse(ctx context.Context, reqE
 		return nil, err
 	}
 	return ParseListSessionsResponse(rsp)
+}
+
+// DeleteSessionWithResponse End one sign-in session
+//
+// Ends one of the signed-in person's sessions with its push subscriptions and reader tokens;
+// its live updates close within a minute. The session making this request is refused with
+// `409 current_session` (sign out instead), and a session that is not the person's, or no
+// longer exists, is `404 not_found`. Needs a member session: keys and tokens get
+// `403 member_session_required`. A session made through single sign-on is refused with
+// `403 sso_session_scope`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/sessions/{sessionId} (the `DeleteSession` operationId).
+func (c *ClientWithResponses) DeleteSessionWithResponse(ctx context.Context, sessionId SessionId, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error) {
+	rsp, err := c.DeleteSession(ctx, sessionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSessionResponse(rsp)
 }
 
 // ListMySignaturesWithResponse Your signatures
@@ -173083,7 +174033,8 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, o
 // use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
-// sign-on (`403 sso_session_scope`).
+// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+// (see `OAuthApproval`).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -173103,7 +174054,8 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 // use, valid 60 seconds), `state` and `iss`. Scopes not offered in that workspace, or a
 // workspace the person is not a member of, are refused (`400 validation_failed`,
 // `403 not_a_member`), and so is any workspace but its own for a session made through single
-// sign-on (`403 sso_session_scope`).
+// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
+// (see `OAuthApproval`).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -197638,6 +198590,193 @@ func ParseMarkFeedReadResponse(rsp *http.Response) (*MarkFeedReadResponse, error
 	return response, nil
 }
 
+// ParseListMyInvitesResponse parses an HTTP response from a ListMyInvitesWithResponse call
+func ParseListMyInvitesResponse(rsp *http.Response) (*ListMyInvitesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyInvitesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyInviteList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcceptMyInviteResponse parses an HTTP response from a AcceptMyInviteWithResponse call
+func ParseAcceptMyInviteResponse(rsp *http.Response) (*AcceptMyInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcceptMyInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Me
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeclineMyInviteResponse parses an HTTP response from a DeclineMyInviteWithResponse call
+func ParseDeclineMyInviteResponse(rsp *http.Response) (*DeclineMyInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeclineMyInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseLeaveWorkspaceResponse parses an HTTP response from a LeaveWorkspaceWithResponse call
+func ParseLeaveWorkspaceResponse(rsp *http.Response) (*LeaveWorkspaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LeaveWorkspaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListMentionsResponse parses an HTTP response from a ListMentionsWithResponse call
 func ParseListMentionsResponse(rsp *http.Response) (*ListMentionsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -198384,6 +199523,56 @@ func ParseListSessionsResponse(rsp *http.Response) (*ListSessionsResponse, error
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteSessionResponse parses an HTTP response from a DeleteSessionWithResponse call
+func ParseDeleteSessionResponse(rsp *http.Response) (*DeleteSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

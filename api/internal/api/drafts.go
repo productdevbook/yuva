@@ -450,8 +450,8 @@ func (s *Server) deleteDraftConversation(ctx context.Context, q *store.Queries, 
 
 func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObject) (oas.SendMessageResponseObject, error) {
 	p := principalFrom(ctx)
-	if p.deliversAsBot() && !p.botsMaySend {
-		return nil, errBotSendingDisabled
+	if !mayDeliver(p) {
+		return nil, deliveryRefused(p)
 	}
 	var cc, bcc copyList
 	var from *string

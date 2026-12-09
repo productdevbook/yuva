@@ -94,6 +94,87 @@ func (q *Queries) ListInvites(ctx context.Context, arg ListInvitesParams) ([]Inv
 	return items, nil
 }
 
+const listInvitesForEmail = `-- name: ListInvitesForEmail :many
+SELECT i.id, i.workspace_id, i.role, i.expires_at, w.name AS workspace_name,
+       coalesce(nullif(p.name, ''), p.email, '')::text AS invited_by_name
+FROM invites i
+JOIN workspaces w ON w.id = i.workspace_id AND w.deleted_at IS NULL
+LEFT JOIN members m ON m.workspace_id = i.workspace_id AND m.id = i.invited_by
+LEFT JOIN people p ON p.id = m.person_id
+WHERE i.email = $1 AND i.expires_at > $2::timestamptz
+ORDER BY i.created_at DESC, i.id
+`
+
+type ListInvitesForEmailParams struct {
+	Email string
+	Now   time.Time
+}
+
+type ListInvitesForEmailRow struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	Role          string
+	ExpiresAt     time.Time
+	WorkspaceName string
+	InvitedByName string
+}
+
+// An invite is looked up by the invitee's address before they are a member of its workspace.
+func (q *Queries) ListInvitesForEmail(ctx context.Context, arg ListInvitesForEmailParams) ([]ListInvitesForEmailRow, error) {
+	rows, err := q.db.Query(ctx, listInvitesForEmail, arg.Email, arg.Now)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListInvitesForEmailRow
+	for rows.Next() {
+		var i ListInvitesForEmailRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.Role,
+			&i.ExpiresAt,
+			&i.WorkspaceName,
+			&i.InvitedByName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const lockInviteForEmail = `-- name: LockInviteForEmail :one
+SELECT i.id, i.workspace_id, i.email, i.role, i.locale, i.invited_by, i.created_at, i.expires_at FROM invites i JOIN workspaces w ON w.id = i.workspace_id AND w.deleted_at IS NULL
+WHERE i.id = $1 AND i.email = $2 AND i.expires_at > $3::timestamptz
+FOR UPDATE OF i
+`
+
+type LockInviteForEmailParams struct {
+	ID    uuid.UUID
+	Email string
+	Now   time.Time
+}
+
+func (q *Queries) LockInviteForEmail(ctx context.Context, arg LockInviteForEmailParams) (Invite, error) {
+	row := q.db.QueryRow(ctx, lockInviteForEmail, arg.ID, arg.Email, arg.Now)
+	var i Invite
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Email,
+		&i.Role,
+		&i.Locale,
+		&i.InvitedBy,
+		&i.CreatedAt,
+		&i.ExpiresAt,
+	)
+	return i, err
+}
+
 const takePendingInvites = `-- name: TakePendingInvites :many
 DELETE FROM invites WHERE email = $1 AND expires_at > $2
   AND workspace_id IN (SELECT id FROM workspaces WHERE deleted_at IS NULL)

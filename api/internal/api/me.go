@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"slices"
+	"time"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -22,6 +23,30 @@ func (s *Server) buildMe(ctx context.Context, q *store.Queries, personID uuid.UU
 	if err != nil {
 		return oas.Me{}, err
 	}
+	counts, err := q.MembershipMemberCounts(ctx, personID)
+	if err != nil {
+		return oas.Me{}, err
+	}
+	inboxes, err := q.MembershipInboxCounts(ctx, personID)
+	if err != nil {
+		return oas.Me{}, err
+	}
+	unread, err := q.MembershipUnreadFeed(ctx, personID)
+	if err != nil {
+		return oas.Me{}, err
+	}
+	byWorkspace := make(map[uuid.UUID]*store.MembershipMemberCountsRow, len(counts))
+	for i := range counts {
+		byWorkspace[counts[i].WorkspaceID] = &counts[i]
+	}
+	inboxCount := make(map[uuid.UUID]int, len(inboxes))
+	for _, r := range inboxes {
+		inboxCount[r.WorkspaceID] = int(r.Inboxes)
+	}
+	unreadCount := make(map[uuid.UUID]int, len(unread))
+	for _, r := range unread {
+		unreadCount[r.WorkspaceID] = int(r.Unread)
+	}
 	me := oas.Me{
 		Person: oas.Person{
 			Id: p.ID, Email: oas.Email(p.Email), Name: p.Name, Locale: oas.Locale(p.Locale), Availability: oas.Availability(p.Availability),
@@ -39,9 +64,23 @@ func (s *Server) buildMe(ctx context.Context, q *store.Queries, personID uuid.UU
 		if err != nil {
 			return oas.Me{}, err
 		}
-		me.Memberships = append(me.Memberships, oas.Membership{MemberId: r.MemberID, Role: oas.Role(r.Role), Workspace: ws})
+		m := oas.Membership{
+			MemberId: r.MemberID, Role: oas.Role(r.Role), Workspace: ws,
+			InboxCount: inboxCount[r.WorkspaceID], Unread: unreadCount[r.WorkspaceID],
+		}
+		if c := byWorkspace[r.WorkspaceID]; c != nil {
+			m.MemberCount, m.OnlyOwner = int(c.Members), r.Role == roleOwner && c.Owners == 1
+		}
+		me.Memberships = append(me.Memberships, m)
 	}
 	return me, nil
+}
+
+// ssoMemberships keeps, for a session made through single sign-on, only the workspace that made it.
+func (p principal) ssoMemberships(me *oas.Me) {
+	if p.ssoWorkspace != nil {
+		me.Memberships = slices.DeleteFunc(me.Memberships, func(m oas.Membership) bool { return m.Workspace.Id != *p.ssoWorkspace })
+	}
 }
 
 func (s *Server) GetMe(ctx context.Context, _ oas.GetMeRequestObject) (oas.GetMeResponseObject, error) {
@@ -50,9 +89,7 @@ func (s *Server) GetMe(ctx context.Context, _ oas.GetMeRequestObject) (oas.GetMe
 	if err != nil {
 		return nil, err
 	}
-	if p.ssoWorkspace != nil {
-		me.Memberships = slices.DeleteFunc(me.Memberships, func(m oas.Membership) bool { return m.Workspace.Id != *p.ssoWorkspace })
-	}
+	p.ssoMemberships(&me)
 	return oas.GetMe200JSONResponse(me), nil
 }
 
@@ -164,4 +201,103 @@ func (s *Server) availabilityChanged(ctx context.Context, personID uuid.UUID, av
 			s.wakeAssignWaiting(ctx, m.WorkspaceID)
 		}
 	}
+}
+
+func (s *Server) ListMyInvites(ctx context.Context, _ oas.ListMyInvitesRequestObject) (oas.ListMyInvitesResponseObject, error) {
+	p := principalFrom(ctx)
+	person, err := s.st.GetPerson(ctx, p.personID)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := s.st.ListInvitesForEmail(ctx, store.ListInvitesForEmailParams{Email: person.Email, Now: s.now()})
+	if err != nil {
+		return nil, err
+	}
+	out := oas.ListMyInvites200JSONResponse{Items: make([]oas.MyInvite, 0, len(rows))}
+	for _, r := range rows {
+		if p.ssoScope(&r.WorkspaceID) != nil {
+			continue
+		}
+		out.Items = append(out.Items, oas.MyInvite{
+			Id: r.ID, Workspace: oas.MyInviteWorkspace{Id: r.WorkspaceID, Name: r.WorkspaceName}, Role: oas.Role(r.Role),
+			InvitedBy: optional(r.InvitedByName), ExpiresAt: r.ExpiresAt,
+		})
+	}
+	return out, nil
+}
+
+// lockMyInvite finds an invite to the signed-in person's address that is still open.
+func lockMyInvite(ctx context.Context, q *store.Queries, p principal, id uuid.UUID, now time.Time) (store.Invite, error) {
+	person, err := q.GetPerson(ctx, p.personID)
+	if err != nil {
+		return store.Invite{}, err
+	}
+	inv, err := q.LockInviteForEmail(ctx, store.LockInviteForEmailParams{ID: id, Email: person.Email, Now: now})
+	if store.IsNotFound(err) {
+		return inv, errNotFound
+	}
+	if err != nil {
+		return inv, err
+	}
+	return inv, p.ssoScope(&inv.WorkspaceID)
+}
+
+func (s *Server) AcceptMyInvite(ctx context.Context, req oas.AcceptMyInviteRequestObject) (oas.AcceptMyInviteResponseObject, error) {
+	p := principalFrom(ctx)
+	now := s.now()
+	var me oas.Me
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		inv, err := lockMyInvite(ctx, q, p, req.InviteId, now)
+		if err != nil {
+			return err
+		}
+		if _, _, err := acceptInvites(ctx, q, inv.Email, &inv.WorkspaceID, now); err != nil {
+			return err
+		}
+		me, err = s.buildMe(ctx, q, p.personID)
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	p.ssoMemberships(&me)
+	return oas.AcceptMyInvite200JSONResponse(me), nil
+}
+
+func (s *Server) DeclineMyInvite(ctx context.Context, req oas.DeclineMyInviteRequestObject) (oas.DeclineMyInviteResponseObject, error) {
+	p := principalFrom(ctx)
+	now := s.now()
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		inv, err := lockMyInvite(ctx, q, p, req.InviteId, now)
+		if err != nil {
+			return err
+		}
+		if _, err := q.DeleteInvite(ctx, store.DeleteInviteParams{WorkspaceID: inv.WorkspaceID, ID: inv.ID}); err != nil {
+			return err
+		}
+		return writeSystemAudit(ctx, q, inv.WorkspaceID, now, oas.AuditInviteDeclined, oas.AuditTargetInvite, inv.ID, auditDetails{"email": inv.Email})
+	})
+	if err != nil {
+		return nil, err
+	}
+	return oas.DeclineMyInvite204Response{}, nil
+}
+
+func (s *Server) LeaveWorkspace(ctx context.Context, req oas.LeaveWorkspaceRequestObject) (oas.LeaveWorkspaceResponseObject, error) {
+	p := principalFrom(ctx)
+	if err := p.ssoScope(&req.WorkspaceId); err != nil {
+		return nil, err
+	}
+	m, err := s.st.GetMemberByPerson(ctx, store.GetMemberByPersonParams{WorkspaceID: req.WorkspaceId, PersonID: p.personID})
+	if store.IsNotFound(err) {
+		return nil, errNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	self := principal{personID: p.personID, sessionID: p.sessionID, workspaceID: m.WorkspaceID, memberID: m.ID, role: m.Role}
+	if err := s.removeMember(ctx, self, m.ID, req.Body, auditDetails{"self": true}); err != nil {
+		return nil, err
+	}
+	return oas.LeaveWorkspace204Response{}, nil
 }

@@ -1196,6 +1196,7 @@ const (
 	AuditInboxIdentitySecretRotated          AuditAction = "inbox.identity_secret_rotated"
 	AuditInboxPurposeChanged                 AuditAction = "inbox.purpose_changed"
 	AuditInviteCreated                       AuditAction = "invite.created"
+	AuditInviteDeclined                      AuditAction = "invite.declined"
 	AuditInviteDeleted                       AuditAction = "invite.deleted"
 	AuditIssueIntegrationConnected           AuditAction = "issue_integration.connected"
 	AuditIssueIntegrationDisconnected        AuditAction = "issue_integration.disconnected"
@@ -1312,6 +1313,8 @@ func (e AuditAction) Valid() bool {
 	case AuditInboxPurposeChanged:
 		return true
 	case AuditInviteCreated:
+		return true
+	case AuditInviteDeclined:
 		return true
 	case AuditInviteDeleted:
 		return true
@@ -10846,12 +10849,14 @@ type Attributes map[string]interface{}
 // AuditAction The action; the part before the dot is the target's type. `details` by action:
 //   - `member.joined`: `role`; the actor is the member who accepted an invite.
 //   - `member.role_changed`: `from`, `to`.
-//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+//     `self: true` when they left the workspace.
 //   - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-//   - `invite.created`: `email`, `role`. `invite.deleted`: none.
+//   - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+//     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.secret_rotated`: none.
@@ -10989,12 +10994,14 @@ type AuditEntry struct {
 	// Action The action; the part before the dot is the target's type. `details` by action:
 	// - `member.joined`: `role`; the actor is the member who accepted an invite.
 	// - `member.role_changed`: `from`, `to`.
-	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+	//   `self: true` when they left the workspace.
 	// - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-	// - `invite.created`: `email`, `role`. `invite.deleted`: none.
+	// - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.secret_rotated`: none.
@@ -21137,8 +21144,19 @@ type MemberUpdate struct {
 
 // Membership defines model for Membership.
 type Membership struct {
-	MemberId  uuid.UUID `json:"member_id"`
-	Role      Role      `json:"role"`
+	// InboxCount The support inboxes the member sees.
+	InboxCount int `json:"inbox_count"`
+
+	// MemberCount The workspace's members.
+	MemberCount int       `json:"member_count"`
+	MemberId    uuid.UUID `json:"member_id"`
+
+	// OnlyOwner The person is the workspace's only owner, so they cannot leave it.
+	OnlyOwner bool `json:"only_owner"`
+	Role      Role `json:"role"`
+
+	// Unread Unread items in the member's notification feed (`GET /v1/me/feed`).
+	Unread    int       `json:"unread"`
 	Workspace Workspace `json:"workspace"`
 }
 
@@ -23005,6 +23023,29 @@ type MigrationUploadPartInput struct {
 	Sha256 string `json:"sha256"`
 }
 
+// MyInvite An invite to the signed-in person's address.
+type MyInvite struct {
+	ExpiresAt time.Time `json:"expires_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InvitedBy The inviting member's name, or their address when they have none, as the invite e-mail
+	// named them; absent when that member was removed.
+	InvitedBy *string           `json:"invited_by,omitempty"`
+	Role      Role              `json:"role"`
+	Workspace MyInviteWorkspace `json:"workspace"`
+}
+
+// MyInviteList defines model for MyInviteList.
+type MyInviteList struct {
+	Items []MyInvite `json:"items"`
+}
+
+// MyInviteWorkspace defines model for MyInviteWorkspace.
+type MyInviteWorkspace struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
 // NotificationChannels defines model for NotificationChannels.
 type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
@@ -23066,6 +23107,14 @@ type NotificationSettingsUpdate struct {
 
 // OAuthApproval defines model for OAuthApproval.
 type OAuthApproval struct {
+	// DraftsOnly Every message the client writes is a draft for a member to send, and it cannot send
+	// drafts, forward, post in discussions, schedule or resume broadcasts, save an enabled
+	// automation rule with `send_reply` in its name (it may still switch one off), or change
+	// or delete a canned reply that a `send_reply` rule sends, whatever the workspace's
+	// `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
+	// `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
+	// Approving the same client again replaces the setting.
+	DraftsOnly  *bool         `json:"drafts_only,omitempty"`
 	Scopes      []ApiKeyScope `json:"scopes"`
 	WorkspaceId uuid.UUID     `json:"workspace_id"`
 }
@@ -23137,11 +23186,14 @@ type OAuthError struct {
 
 // OAuthGrant defines model for OAuthGrant.
 type OAuthGrant struct {
-	Client     OAuthClient `json:"client"`
-	CreatedAt  time.Time   `json:"created_at"`
-	Id         uuid.UUID   `json:"id"`
-	LastUsedAt *time.Time  `json:"last_used_at,omitempty"`
-	MemberId   uuid.UUID   `json:"member_id"`
+	Client    OAuthClient `json:"client"`
+	CreatedAt time.Time   `json:"created_at"`
+
+	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
+	DraftsOnly bool       `json:"drafts_only"`
+	Id         uuid.UUID  `json:"id"`
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+	MemberId   uuid.UUID  `json:"member_id"`
 
 	// RequestsThisMonth Requests made with the grant's tokens in the current calendar month (UTC).
 	RequestsThisMonth int64 `json:"requests_this_month"`
@@ -27510,6 +27562,9 @@ type MemberAddressId = uuid.UUID
 // MemberId defines model for MemberId.
 type MemberId = uuid.UUID
 
+// MembershipWorkspaceId defines model for MembershipWorkspaceId.
+type MembershipWorkspaceId = uuid.UUID
+
 // MessageId defines model for MessageId.
 type MessageId = uuid.UUID
 
@@ -27578,6 +27633,9 @@ type RoadmapBoardId = uuid.UUID
 
 // Search defines model for Search.
 type Search = string
+
+// SessionId defines model for SessionId.
+type SessionId = uuid.UUID
 
 // SlaPolicyId defines model for SlaPolicyId.
 type SlaPolicyId = uuid.UUID
@@ -33070,6 +33128,9 @@ type SetMyAvatarMultipartRequestBody = AvatarUpload
 
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
+
+// LeaveWorkspaceJSONRequestBody defines body for LeaveWorkspace for application/json ContentType.
+type LeaveWorkspaceJSONRequestBody = MemberRemoval
 
 // UpdateNotificationSettingsJSONRequestBody defines body for UpdateNotificationSettings for application/json ContentType.
 type UpdateNotificationSettingsJSONRequestBody = NotificationSettingsUpdate
@@ -38725,6 +38786,18 @@ type ServerInterface interface {
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams)
+	// ListMyInvites Invites waiting for the signed-in person
+	// (GET /v1/me/invites)
+	ListMyInvites(w http.ResponseWriter, r *http.Request)
+	// AcceptMyInvite Accept an invite
+	// (POST /v1/me/invites/{inviteId}/accept)
+	AcceptMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId)
+	// DeclineMyInvite Decline an invite
+	// (POST /v1/me/invites/{inviteId}/decline)
+	DeclineMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId)
+	// LeaveWorkspace Leave a workspace
+	// (DELETE /v1/me/memberships/{workspaceId})
+	LeaveWorkspace(w http.ResponseWriter, r *http.Request, workspaceId MembershipWorkspaceId)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(w http.ResponseWriter, r *http.Request, params ListMentionsParams)
@@ -38776,6 +38849,9 @@ type ServerInterface interface {
 	// ListSessions List sign-in sessions
 	// (GET /v1/me/sessions)
 	ListSessions(w http.ResponseWriter, r *http.Request)
+	// DeleteSession End one sign-in session
+	// (DELETE /v1/me/sessions/{sessionId})
+	DeleteSession(w http.ResponseWriter, r *http.Request, sessionId SessionId)
 	// ListMySignatures Your signatures
 	// (GET /v1/me/signatures)
 	ListMySignatures(w http.ResponseWriter, r *http.Request, params ListMySignaturesParams)
@@ -62197,6 +62273,98 @@ func (siw *ServerInterfaceWrapper) MarkFeedRead(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyInvites operation middleware
+func (siw *ServerInterfaceWrapper) ListMyInvites(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyInvites(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AcceptMyInvite operation middleware
+func (siw *ServerInterfaceWrapper) AcceptMyInvite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inviteId" -------------
+	var inviteId InviteId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inviteId", r.PathValue("inviteId"), &inviteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inviteId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AcceptMyInvite(w, r, inviteId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeclineMyInvite operation middleware
+func (siw *ServerInterfaceWrapper) DeclineMyInvite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inviteId" -------------
+	var inviteId InviteId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inviteId", r.PathValue("inviteId"), &inviteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inviteId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeclineMyInvite(w, r, inviteId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// LeaveWorkspace operation middleware
+func (siw *ServerInterfaceWrapper) LeaveWorkspace(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workspaceId" -------------
+	var workspaceId MembershipWorkspaceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workspaceId", r.PathValue("workspaceId"), &workspaceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspaceId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LeaveWorkspace(w, r, workspaceId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListMentions operation middleware
 func (siw *ServerInterfaceWrapper) ListMentions(w http.ResponseWriter, r *http.Request) {
 
@@ -62742,6 +62910,32 @@ func (siw *ServerInterfaceWrapper) ListSessions(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListSessions(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSession operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSession(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "sessionId" -------------
+	var sessionId SessionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "sessionId", r.PathValue("sessionId"), &sessionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sessionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSession(w, r, sessionId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -71878,6 +72072,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/passkeys/{passkeyId}", wrapper.DeletePasskey)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions", wrapper.DeleteOtherSessions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/sessions", wrapper.ListSessions)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions/{sessionId}", wrapper.DeleteSession)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/invites", wrapper.ListMyInvites)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/accept", wrapper.AcceptMyInvite)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/decline", wrapper.DeclineMyInvite)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/memberships/{workspaceId}", wrapper.LeaveWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/push/vapid-public-key", wrapper.GetVapidPublicKey)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.ListPushSubscriptions)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.CreatePushSubscription)
@@ -108277,6 +108476,272 @@ func (response MarkFeedRead403ApplicationProblemPlusJSONResponse) VisitMarkFeedR
 	return err
 }
 
+type ListMyInvitesRequestObject struct {
+}
+
+type ListMyInvitesResponseObject interface {
+	VisitListMyInvitesResponse(w http.ResponseWriter) error
+}
+
+type ListMyInvites200JSONResponse MyInviteList
+
+func (response ListMyInvites200JSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyInvites401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyInvites401ApplicationProblemPlusJSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyInvites403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyInvites403ApplicationProblemPlusJSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInviteRequestObject struct {
+	InviteId InviteId `json:"inviteId"`
+}
+
+type AcceptMyInviteResponseObject interface {
+	VisitAcceptMyInviteResponse(w http.ResponseWriter) error
+}
+
+type AcceptMyInvite200JSONResponse Me
+
+func (response AcceptMyInvite200JSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AcceptMyInvite401ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite403ApplicationProblemPlusJSONResponse Problem
+
+func (response AcceptMyInvite403ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite404ApplicationProblemPlusJSONResponse Problem
+
+func (response AcceptMyInvite404ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInviteRequestObject struct {
+	InviteId InviteId `json:"inviteId"`
+}
+
+type DeclineMyInviteResponseObject interface {
+	VisitDeclineMyInviteResponse(w http.ResponseWriter) error
+}
+
+type DeclineMyInvite204Response struct {
+}
+
+func (response DeclineMyInvite204Response) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeclineMyInvite401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeclineMyInvite401ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInvite403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeclineMyInvite403ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInvite404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeclineMyInvite404ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspaceRequestObject struct {
+	WorkspaceId MembershipWorkspaceId `json:"workspaceId"`
+	Body        *LeaveWorkspaceJSONRequestBody
+}
+
+type LeaveWorkspaceResponseObject interface {
+	VisitLeaveWorkspaceResponse(w http.ResponseWriter) error
+}
+
+type LeaveWorkspace204Response struct {
+}
+
+func (response LeaveWorkspace204Response) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type LeaveWorkspace400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response LeaveWorkspace400ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace401ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace401ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace403ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace403ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace404ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace404ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace409ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace409ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListMentionsRequestObject struct {
 	Params ListMentionsParams
 }
@@ -109307,6 +109772,80 @@ func (response ListSessions403ApplicationProblemPlusJSONResponse) VisitListSessi
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSessionRequestObject struct {
+	SessionId SessionId `json:"sessionId"`
+}
+
+type DeleteSessionResponseObject interface {
+	VisitDeleteSessionResponse(w http.ResponseWriter) error
+}
+
+type DeleteSession204Response struct {
+}
+
+func (response DeleteSession204Response) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteSession401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteSession401ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession403ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession404ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession409ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -122377,6 +122916,18 @@ type StrictServerInterface interface {
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(ctx context.Context, request MarkFeedReadRequestObject) (MarkFeedReadResponseObject, error)
+	// ListMyInvites Invites waiting for the signed-in person
+	// (GET /v1/me/invites)
+	ListMyInvites(ctx context.Context, request ListMyInvitesRequestObject) (ListMyInvitesResponseObject, error)
+	// AcceptMyInvite Accept an invite
+	// (POST /v1/me/invites/{inviteId}/accept)
+	AcceptMyInvite(ctx context.Context, request AcceptMyInviteRequestObject) (AcceptMyInviteResponseObject, error)
+	// DeclineMyInvite Decline an invite
+	// (POST /v1/me/invites/{inviteId}/decline)
+	DeclineMyInvite(ctx context.Context, request DeclineMyInviteRequestObject) (DeclineMyInviteResponseObject, error)
+	// LeaveWorkspace Leave a workspace
+	// (DELETE /v1/me/memberships/{workspaceId})
+	LeaveWorkspace(ctx context.Context, request LeaveWorkspaceRequestObject) (LeaveWorkspaceResponseObject, error)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(ctx context.Context, request ListMentionsRequestObject) (ListMentionsResponseObject, error)
@@ -122428,6 +122979,9 @@ type StrictServerInterface interface {
 	// ListSessions List sign-in sessions
 	// (GET /v1/me/sessions)
 	ListSessions(ctx context.Context, request ListSessionsRequestObject) (ListSessionsResponseObject, error)
+	// DeleteSession End one sign-in session
+	// (DELETE /v1/me/sessions/{sessionId})
+	DeleteSession(ctx context.Context, request DeleteSessionRequestObject) (DeleteSessionResponseObject, error)
 	// ListMySignatures Your signatures
 	// (GET /v1/me/signatures)
 	ListMySignatures(ctx context.Context, request ListMySignaturesRequestObject) (ListMySignaturesResponseObject, error)
@@ -134685,6 +135239,118 @@ func (sh *strictHandler) MarkFeedRead(w http.ResponseWriter, r *http.Request, pa
 	}
 }
 
+// ListMyInvites operation middleware
+func (sh *strictHandler) ListMyInvites(w http.ResponseWriter, r *http.Request) {
+	var request ListMyInvitesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyInvites(ctx, request.(ListMyInvitesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyInvites")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyInvitesResponseObject); ok {
+		if err := validResponse.VisitListMyInvitesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AcceptMyInvite operation middleware
+func (sh *strictHandler) AcceptMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId) {
+	var request AcceptMyInviteRequestObject
+
+	request.InviteId = inviteId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AcceptMyInvite(ctx, request.(AcceptMyInviteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AcceptMyInvite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AcceptMyInviteResponseObject); ok {
+		if err := validResponse.VisitAcceptMyInviteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeclineMyInvite operation middleware
+func (sh *strictHandler) DeclineMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId) {
+	var request DeclineMyInviteRequestObject
+
+	request.InviteId = inviteId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeclineMyInvite(ctx, request.(DeclineMyInviteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeclineMyInvite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeclineMyInviteResponseObject); ok {
+		if err := validResponse.VisitDeclineMyInviteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// LeaveWorkspace operation middleware
+func (sh *strictHandler) LeaveWorkspace(w http.ResponseWriter, r *http.Request, workspaceId MembershipWorkspaceId) {
+	var request LeaveWorkspaceRequestObject
+
+	request.WorkspaceId = workspaceId
+
+	var body LeaveWorkspaceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LeaveWorkspace(ctx, request.(LeaveWorkspaceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LeaveWorkspace")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LeaveWorkspaceResponseObject); ok {
+		if err := validResponse.VisitLeaveWorkspaceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListMentions operation middleware
 func (sh *strictHandler) ListMentions(w http.ResponseWriter, r *http.Request, params ListMentionsParams) {
 	var request ListMentionsRequestObject
@@ -135137,6 +135803,32 @@ func (sh *strictHandler) ListSessions(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListSessionsResponseObject); ok {
 		if err := validResponse.VisitListSessionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteSession operation middleware
+func (sh *strictHandler) DeleteSession(w http.ResponseWriter, r *http.Request, sessionId SessionId) {
+	var request DeleteSessionRequestObject
+
+	request.SessionId = sessionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteSession(ctx, request.(DeleteSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSessionResponseObject); ok {
+		if err := validResponse.VisitDeleteSessionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

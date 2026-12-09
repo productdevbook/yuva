@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"maps"
 	"net/http"
 	"strings"
 	"unicode/utf8"
@@ -167,6 +168,15 @@ func (s *Server) RemoveMember(ctx context.Context, req oas.RemoveMemberRequestOb
 	if err := requireManager(p); err != nil {
 		return nil, err
 	}
+	if err := s.removeMember(ctx, p, req.MemberId, req.Body, nil); err != nil {
+		return nil, err
+	}
+	return oas.RemoveMember204Response{}, nil
+}
+
+// removeMember removes a member as p, who is a manager or the member leaving; details add to the
+// member.removed audit entry.
+func (s *Server) removeMember(ctx context.Context, p principal, memberID uuid.UUID, body *oas.MemberRemoval, details auditDetails) error {
 	var pages []uuid.UUID
 	err := s.inTxWith(ctx, p.workspaceID, func(tx pgx.Tx, q *store.Queries, events *eventBatch) error {
 		// Taken before the workspace row, as access changes do: a hand-over to this member or a new
@@ -174,7 +184,7 @@ func (s *Server) RemoveMember(ctx context.Context, req oas.RemoveMemberRequestOb
 		if err := q.LockInboxAccess(ctx, p.workspaceID); err != nil {
 			return err
 		}
-		target, err := lockedMember(ctx, q, p, req.MemberId)
+		target, err := lockedMember(ctx, q, p, memberID)
 		if err != nil {
 			return err
 		}
@@ -190,7 +200,7 @@ func (s *Server) RemoveMember(ctx context.Context, req oas.RemoveMemberRequestOb
 		if err != nil {
 			return err
 		}
-		choices, err := leaveChoices(owned, req.Body, target.ID)
+		choices, err := leaveChoices(owned, body, target.ID)
 		if err != nil {
 			return err
 		}
@@ -200,19 +210,22 @@ func (s *Server) RemoveMember(ctx context.Context, req oas.RemoveMemberRequestOb
 		if err := s.deleteMemberDrafts(ctx, tx, q, p.workspaceID, target.ID); err != nil {
 			return err
 		}
+		d := auditDetails{"role": target.Role}
+		maps.Copy(d, details)
+		// Written before the member goes, so that a member who leaves is still named as the actor.
+		if err := s.audit(ctx, q, p, oas.AuditMemberRemoved, oas.AuditTargetMember, target.ID, d); err != nil {
+			return err
+		}
 		if err := q.DeleteMember(ctx, store.DeleteMemberParams{WorkspaceID: p.workspaceID, ID: target.ID}); err != nil {
 			return err
 		}
-		if err := q.ClearMacroAssignee(ctx, store.ClearMacroAssigneeParams{WorkspaceID: p.workspaceID, MemberID: target.ID.String()}); err != nil {
-			return err
-		}
-		return s.audit(ctx, q, p, oas.AuditMemberRemoved, oas.AuditTargetMember, target.ID, auditDetails{"role": target.Role})
+		return q.ClearMacroAssignee(ctx, store.ClearMacroAssigneeParams{WorkspaceID: p.workspaceID, MemberID: target.ID.String()})
 	})
 	if err != nil {
-		return nil, err
+		return err
 	}
 	s.forgetStatusDomains(pages)
-	return oas.RemoveMember204Response{}, nil
+	return nil
 }
 
 func lockedMember(ctx context.Context, q *store.Queries, p principal, id oas.MemberId) (store.GetMemberRow, error) {

@@ -216,8 +216,8 @@ func (s *Server) ForwardConversation(ctx context.Context, req oas.ForwardConvers
 	if err := requireScope(p, oas.MessagesWrite); err != nil {
 		return nil, err
 	}
-	if !draft && p.deliversAsBot() && !p.botsMaySend {
-		return nil, errBotSendingDisabled
+	if !draft && !mayDeliver(p) {
+		return nil, deliveryRefused(p)
 	}
 	note := ""
 	if b.Note != nil {

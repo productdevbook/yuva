@@ -25,3 +25,10 @@ DELETE FROM canned_replies WHERE workspace_id = @workspace_id AND inbox_ids = AR
 -- name: StripInboxFromCannedReplies :exec
 UPDATE canned_replies SET inbox_ids = array_remove(inbox_ids, @inbox_id::uuid), updated_at = @now
 WHERE workspace_id = @workspace_id AND @inbox_id::uuid = ANY (inbox_ids);
+
+-- name: CannedReplySentByRule :one
+SELECT EXISTS (
+    SELECT 1 FROM automation_rules
+    WHERE workspace_id = @workspace_id
+      AND actions @> jsonb_build_array(jsonb_build_object('type', 'send_reply', 'canned_reply_id', @canned_reply_id::uuid))
+)::bool;

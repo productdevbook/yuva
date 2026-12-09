@@ -673,6 +673,10 @@ func ruleAuthority(ctx context.Context, q *store.Queries, p principal, cur *stor
 	return false, nil
 }
 
+func sendsReply(actions []oas.AutomationAction) bool {
+	return slices.ContainsFunc(actions, func(a oas.AutomationAction) bool { return a.Type == oas.AutomationActionSendReply })
+}
+
 func (s *Server) CreateAutomationRule(ctx context.Context, req oas.CreateAutomationRuleRequestObject) (oas.CreateAutomationRuleResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
@@ -687,6 +691,9 @@ func (s *Server) CreateAutomationRule(ctx context.Context, req oas.CreateAutomat
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, _ *eventBatch) error {
 		if err := q.LockAutomationRules(ctx, p.workspaceID); err != nil {
 			return err
+		}
+		if p.draftsOnly && sendsReply(f.actions) {
+			return errDraftsOnly
 		}
 		personal, err := ruleAuthority(ctx, q, p, nil, f.inbox)
 		if err != nil {
@@ -777,6 +784,10 @@ func (s *Server) UpdateAutomationRule(ctx context.Context, req oas.UpdateAutomat
 		}
 		if b.Actions != nil {
 			f.actions, fields = *b.Actions, append(fields, "actions")
+		}
+		// A drafts-only grant may switch a sending rule off, never make one send in its name.
+		if p.draftsOnly && ((b.Actions != nil && sendsReply(*b.Actions)) || (f.enabled && sendsReply(f.actions) && behaviourChanged(cur, f))) {
+			return errDraftsOnly
 		}
 		personal, err := ruleAuthority(ctx, q, p, &cur, f.inbox)
 		if err != nil {

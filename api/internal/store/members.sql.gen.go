@@ -326,6 +326,112 @@ func (q *Queries) MemberExistsByEmail(ctx context.Context, arg MemberExistsByEma
 	return member, err
 }
 
+const membershipInboxCounts = `-- name: MembershipInboxCounts :many
+SELECT m.workspace_id, count(i.id)::int AS inboxes
+FROM members m JOIN inboxes i ON i.workspace_id = m.workspace_id AND i.purpose = 'support'
+WHERE m.person_id = $1
+  AND ((m.role IN ('owner', 'admin') AND NOT i.personal) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = m.id))
+GROUP BY m.workspace_id
+`
+
+type MembershipInboxCountsRow struct {
+	WorkspaceID uuid.UUID
+	Inboxes     int32
+}
+
+func (q *Queries) MembershipInboxCounts(ctx context.Context, personID uuid.UUID) ([]MembershipInboxCountsRow, error) {
+	rows, err := q.db.Query(ctx, membershipInboxCounts, personID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MembershipInboxCountsRow
+	for rows.Next() {
+		var i MembershipInboxCountsRow
+		if err := rows.Scan(&i.WorkspaceID, &i.Inboxes); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const membershipMemberCounts = `-- name: MembershipMemberCounts :many
+SELECT m.workspace_id, count(o.id)::int AS members, (count(o.id) FILTER (WHERE o.role = 'owner'))::int AS owners
+FROM members m JOIN members o ON o.workspace_id = m.workspace_id
+WHERE m.person_id = $1
+GROUP BY m.workspace_id
+`
+
+type MembershipMemberCountsRow struct {
+	WorkspaceID uuid.UUID
+	Members     int32
+	Owners      int32
+}
+
+// The figures of GET /v1/me's memberships, read across the person's own members rows.
+func (q *Queries) MembershipMemberCounts(ctx context.Context, personID uuid.UUID) ([]MembershipMemberCountsRow, error) {
+	rows, err := q.db.Query(ctx, membershipMemberCounts, personID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MembershipMemberCountsRow
+	for rows.Next() {
+		var i MembershipMemberCountsRow
+		if err := rows.Scan(&i.WorkspaceID, &i.Members, &i.Owners); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const membershipUnreadFeed = `-- name: MembershipUnreadFeed :many
+SELECT m.workspace_id, count(f.id)::int AS unread
+FROM members m
+JOIN member_feed f ON f.workspace_id = m.workspace_id AND f.member_id = m.id AND f.read_at IS NULL
+JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+WHERE m.person_id = $1
+  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = m.id))
+GROUP BY m.workspace_id
+`
+
+type MembershipUnreadFeedRow struct {
+	WorkspaceID uuid.UUID
+	Unread      int32
+}
+
+func (q *Queries) MembershipUnreadFeed(ctx context.Context, personID uuid.UUID) ([]MembershipUnreadFeedRow, error) {
+	rows, err := q.db.Query(ctx, membershipUnreadFeed, personID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MembershipUnreadFeedRow
+	for rows.Next() {
+		var i MembershipUnreadFeedRow
+		if err := rows.Scan(&i.WorkspaceID, &i.Unread); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const updateMemberRole = `-- name: UpdateMemberRole :exec
 UPDATE members SET role = $3 WHERE workspace_id = $1 AND id = $2
 `

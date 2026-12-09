@@ -360,7 +360,7 @@ var mcpDesignTools = []mcpTool{
 		}),
 	defineTool("resume_broadcast", "Resume a broadcast",
 		"Resumes a paused broadcast, so it goes on sending to the rest of its audience; a triggered e-mail is reviewed again and sends with its design as it is now. Only when the person you work for asks. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/resume.",
-		delivering, nil, mcpTool{ops: []string{"ResumeBroadcast"}, gate: maySchedule},
+		delivering, nil, mcpTool{ops: []string{"ResumeBroadcast"}, gate: mayStartBroadcast},
 		func(ctx context.Context, c *mcpCall, in broadcastIn) (mcpBroadcast, error) {
 			res, err := c.s.ResumeBroadcast(ctx, oas.ResumeBroadcastRequestObject{BroadcastId: in.BroadcastID})
 			if err != nil {
