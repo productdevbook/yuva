@@ -4,6 +4,7 @@ import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { hoursInvalid, windowOf } from "@/features/broadcasts/hours"
+import { GoalPicker } from "@/features/broadcasts/GoalPicker"
 import { HoursFields } from "@/features/broadcasts/HoursFields"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
 import { hasPace, paceInvalid, paceOf, paceTextOf } from "@/features/broadcasts/pace"
@@ -112,6 +113,7 @@ export function OptionFields({ edit, review }: { edit: Editing; review: Broadcas
         onChange={(on) => set({ utm: on }, { utm: on }, 0)}
       />
       {d.utm && <Campaign edit={edit} />}
+      {d.utm && b.kind === "once" && <GoalPicker b={b} propertyId={undefined} />}
       <div id="broadcast-pace">
         <Option
           id="broadcast-pace-on"

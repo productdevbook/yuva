@@ -11,6 +11,7 @@ import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { useLanguageReport } from "@/features/broadcasts/languageReport"
 import { Points, sentOnes } from "@/features/broadcasts/LastSent"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
+import { ByList, GoalReached } from "@/features/broadcasts/ReportGoal"
 import { ByLanguage, CampaignVisits, Links, Replies } from "@/features/broadcasts/ReportParts"
 import type { Broadcast, BroadcastReport } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
@@ -238,10 +239,12 @@ export function Report({ b }: { b: Broadcast }) {
       </Box>
       {data && (
         <>
-          {b.click_tracking && <Links report={data} />}
+          {b.click_tracking && <Links b={b} report={data} />}
           {!locale && whole.data && <ByLanguage b={b} report={whole.data} />}
+          {!locale && <ByList report={data} />}
           <Replies report={data} />
           <CampaignVisits b={b} report={data} />
+          {!locale && <GoalReached b={b} report={data} />}
         </>
       )}
     </>

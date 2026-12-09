@@ -170,6 +170,8 @@ export const keys = {
   broadcastRates: (ws: string) => ["ws", ws, "broadcast-rates"] as const,
   broadcastSignoff: (ws: string, id: string, version: string) =>
     ["ws", ws, "broadcasts", "signoff", id, version] as const,
+  triggeredReport: (ws: string, inbox: string, days: number) =>
+    ["ws", ws, "broadcasts", "triggered-report", inbox, days] as const,
   broadcastReview: (ws: string, id: string) => ["ws", ws, "broadcasts", "review", id] as const,
   broadcastAudience: (ws: string, id: string, audience: string) =>
     ["ws", ws, "broadcasts", "audience", id, audience] as const,

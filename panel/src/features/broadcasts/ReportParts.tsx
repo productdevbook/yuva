@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { Link } from "react-router"
 
 import { DataTable, type Column } from "@/components/DataTable"
@@ -7,7 +7,12 @@ import { PersonAvatar } from "@/components/PersonAvatar"
 import { Box, Flush, Meter } from "@/features/broadcasts/Box"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import type { Broadcast, BroadcastReport } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { formatShort, useLanguageName } from "@/lib/format"
+
+const LinkOverlayButton = lazy(() =>
+  import("@/features/broadcasts/LinkOverlay").then((m) => ({ default: m.LinkOverlayButton }))
+)
 
 export function Part({
   title,
@@ -106,13 +111,18 @@ export function ByLanguage({ b, report }: { b: Broadcast; report: BroadcastRepor
   )
 }
 
-export function Links({ report }: { report: BroadcastReport }) {
+export function Links({ b, report }: { b: Broadcast; report: BroadcastReport }) {
   const { t } = useLingui()
   const num = useNumber()
   const most = Math.max(1, ...(report.links ?? []).map((l) => l.clicks))
   return (
     <Part
       title={<Trans>Links</Trans>}
+      actions={
+        <Suspense fallback={null}>
+          <LinkOverlayButton b={b} report={report} />
+        </Suspense>
+      }
       text={
         <Trans>
           People who opened each link at least once. Scanner clicks are left out, so this is a close estimate.
@@ -134,11 +144,11 @@ export function Links({ report }: { report: BroadcastReport }) {
                 href={l.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                dir="ltr"
+                dir={l.label ? "auto" : "ltr"}
                 title={l.url}
                 className="underline-offset-4 hover:underline"
               >
-                {l.url}
+                {l.label || l.url}
               </a>
             ),
           },

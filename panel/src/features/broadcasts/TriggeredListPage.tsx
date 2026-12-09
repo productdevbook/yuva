@@ -8,6 +8,7 @@ import { broadcastLink } from "@/features/broadcasts/link"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { useEnumText } from "@/lib/enums"
 
+import { TriggeredReportBox } from "@/features/broadcasts/TriggeredReportBox"
 import { BroadcastListPage } from "@/features/broadcasts/BroadcastListPage"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import { sentenceCase, useTriggerSentence } from "@/features/broadcasts/trigger"
@@ -93,7 +94,12 @@ export function TriggeredListPage() {
         </Trans>
       }
       note={<Trans>Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens.</Trans>}
-      above={(items) => <Paused items={items} />}
+      above={(items) => (
+        <>
+          <Paused items={items} />
+          <TriggeredReportBox />
+        </>
+      )}
       create={t`New triggered e-mail`}
       search={t`Search triggered e-mails`}
       empty={{ icon: <ZapIcon />, title: <Trans>No triggered e-mails yet</Trans> }}
