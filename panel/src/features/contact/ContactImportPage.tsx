@@ -11,6 +11,8 @@ import { PickSelect } from "@/components/PickSelect"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Side } from "@/components/Side"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { listLink, useLists } from "@/features/broadcasts/listQueries"
 import { useAddress } from "@/hooks/use-address"
 import type { MailingList } from "@/lib/api"
@@ -18,6 +20,9 @@ import { lazy } from "@/lib/lazy"
 import { productOf, useProduct, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
+const ContactImports = lazy(() =>
+  import("@/features/contact/import/ContactImports").then((m) => ({ default: m.ContactImports }))
+)
 const Imports = lazy(() => import("@/features/broadcasts/lists/import/Imports").then((m) => ({ default: m.Imports })))
 
 function Target({ list }: { list: MailingList }) {
@@ -43,6 +48,59 @@ function Target({ list }: { list: MailingList }) {
         </dd>
       </dl>
     </Side>
+  )
+}
+
+function Where({
+  people,
+  list,
+  onChange,
+}: {
+  people: boolean
+  list?: MailingList
+  onChange: (people: boolean) => void
+}) {
+  const { t, i18n } = useLingui()
+  const subscribed = list ? new Intl.NumberFormat(i18n.locale).format(list.counts.subscribed) : ""
+  const name = list?.name ?? ""
+  return (
+    <fieldset className="flex max-w-160 flex-col gap-2">
+      <legend className="mb-2 text-sm font-medium">
+        <Trans>Where</Trans>
+      </legend>
+      <RadioGroup
+        aria-label={t`Where`}
+        value={people ? "people" : "list"}
+        onValueChange={(v) => onChange(v === "people")}
+      >
+        <Field orientation="horizontal">
+          <RadioGroupItem id="import-to-list" value="list" />
+          <FieldLabel htmlFor="import-to-list" className="flex-wrap font-normal">
+            <span className="font-medium">
+              <Trans>As people and subscribers of a list</Trans>
+            </span>
+            {list && (
+              <span className="text-muted-foreground">
+                <Trans>
+                  List: {name} · {subscribed} subscribers
+                </Trans>
+              </span>
+            )}
+          </FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <RadioGroupItem id="import-to-people" value="people" />
+          <FieldLabel htmlFor="import-to-people" className="flex-wrap font-normal">
+            <span className="font-medium">
+              <Trans>Only as people, without adding them to a list</Trans>
+            </span>
+            <span className="text-muted-foreground">
+              <Trans>To bring a customer list in without subscribing anyone.</Trans>
+            </span>
+          </FieldLabel>
+        </Field>
+      </RadioGroup>
+    </fieldset>
   )
 }
 
@@ -82,6 +140,7 @@ export function ContactImportPage() {
   const chosen = params.get("list") ?? ""
   const list = all.find((l) => l.id === chosen) ?? (all.length === 1 ? all[0] : undefined)
   const many = all.length > 1
+  const people = params.get("to") === "people" || (!lists.isPending && all.length === 0)
   return (
     <Page
       back={
@@ -99,36 +158,39 @@ export function ContactImportPage() {
         </span>
       }
       meta={
-        list ? (
+        list && !people ? (
           <span>
             <Trans>Into {list.name}</Trans>
           </span>
         ) : undefined
       }
-      aside={<Aside list={list} />}
+      aside={<Aside list={people ? undefined : list} />}
     >
       <p className="text-sm">
-        <Trans>
-          People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or
-          confirmation e-mail when the import starts.
-        </Trans>
+        {people ? (
+          <Trans>
+            People come in from a CSV file without joining a list, so no consent is asked for. Nobody gets an e-mail.
+          </Trans>
+        ) : (
+          <Trans>
+            People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome
+            or confirmation e-mail when the import starts.
+          </Trans>
+        )}
       </p>
+      {canManage && !params.get("import") && all.length > 0 && (
+        <Where people={people} list={list} onChange={(p) => set({ to: p ? "people" : "", import: "" })} />
+      )}
       {!canManage ? (
         <EmptyPage title={<Trans>Only owners and admins can import people</Trans>} />
+      ) : people ? (
+        <Suspense fallback={<RowSkeletons count={3} />}>
+          <ContactImports />
+        </Suspense>
       ) : lists.error && !lists.data ? (
         <ErrorAlert error={lists.error} onRetry={() => void lists.refetch()} />
       ) : lists.isPending ? (
         <RowSkeletons count={3} />
-      ) : all.length === 0 ? (
-        <EmptyPage
-          title={<Trans>There is no list to import into yet</Trans>}
-          text={<Trans>Imported people join a list. Make one first, then come back with the file.</Trans>}
-          action={
-            <LinkButton variant="outline" to="/broadcasts/lists">
-              <Trans>Lists</Trans>
-            </LinkButton>
-          }
-        />
       ) : (
         <>
           {many && (
