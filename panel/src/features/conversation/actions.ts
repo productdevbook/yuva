@@ -222,7 +222,7 @@ export function useConversationActions(
         )
         return undefined
       }
-      onDone?.()
+      if (close) onDone?.()
       const key = `${c.id}:${newId()}`
       const scheduled = !!req.sendAt
       const status: ConversationUpdate["status"] = close ? "closed" : "pending"

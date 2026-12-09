@@ -18769,10 +18769,6 @@ msgstr "Lähetä toinen testiviesti"
 msgid "Send drafts"
 msgstr "Lähetä luonnokset"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Lähetä sähköposti"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Lähetä tapahtumia"

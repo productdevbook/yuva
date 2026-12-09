@@ -18769,10 +18769,6 @@ msgstr "Újabb tesztüzenet küldése"
 msgid "Send drafts"
 msgstr "Piszkozatok küldése"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "E-mail küldése"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Események küldése"

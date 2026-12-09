@@ -18769,10 +18769,6 @@ msgstr "Hantar mesej ujian lain"
 msgid "Send drafts"
 msgstr "Hantar draf"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Hantar e-mel"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Hantar peristiwa"

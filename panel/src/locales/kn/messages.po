@@ -18769,10 +18769,6 @@ msgstr "ಇನ್ನೊಂದು ಪರೀಕ್ಷಾ ಸಂದೇಶ ಕಳು
 msgid "Send drafts"
 msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "ಇಮೇಲ್ ಕಳುಹಿಸಿ"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "ಈವೆಂಟ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ"

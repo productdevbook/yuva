@@ -18769,10 +18769,6 @@ msgstr "மற்றொரு சோதனைச் செய்தியை அ
 msgid "Send drafts"
 msgstr "வரைவுகளை அனுப்பு"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "மின்னஞ்சல் அனுப்பு"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "நிகழ்வுகளை அனுப்பு"

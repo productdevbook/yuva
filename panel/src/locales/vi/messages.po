@@ -18769,10 +18769,6 @@ msgstr "Gửi thêm một tin nhắn thử"
 msgid "Send drafts"
 msgstr "Gửi bản nháp"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Gửi email"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Gửi sự kiện"

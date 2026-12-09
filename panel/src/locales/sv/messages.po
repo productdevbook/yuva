@@ -18769,10 +18769,6 @@ msgstr "Skicka ett till testmeddelande"
 msgid "Send drafts"
 msgstr "Skicka utkast"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Skicka e-post"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Skicka händelser"
