@@ -51,6 +51,13 @@ export function AppShell() {
   const header = !phone || chrome.header
   const tabBar = phone && chrome.tabBar && !pane
   useRealtime(workspaceId, membership.member_id)
+  useEffect(() => {
+    const root = document.documentElement.style
+    if (tabBar) root.setProperty("--tab-inset", "var(--tab-bar)")
+    return () => {
+      root.removeProperty("--tab-inset")
+    }
+  }, [tabBar])
   const opened = /^\/inbox\/([0-9a-f-]{36})$/.exec(path)?.[1]
   useEffect(() => {
     if (opened) void import("@/lib/recent").then((m) => m.rememberConversation(workspaceId, opened))

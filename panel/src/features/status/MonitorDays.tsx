@@ -24,7 +24,11 @@ export function MonitorDayBars({ monitor: m, className }: { monitor: StatusMonit
   const day = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeZone: "UTC" })
   if (!data) return <Skeleton className={cn("h-6", className)} />
   return (
-    <span role="img" aria-label={t`Daily uptime, 30 days`} className={cn("flex h-6 gap-0.5", className)}>
+    <span
+      role="img"
+      aria-label={t`Daily uptime, 30 days`}
+      className={cn("flex h-6 justify-end gap-0.5 overflow-hidden", className)}
+    >
       {data.buckets.map((b) => {
         const said = b.checks === 0 ? t`No checks` : percent(((b.checks - b.failures) / b.checks) * 100)
         return (

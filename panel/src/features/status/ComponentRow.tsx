@@ -79,7 +79,7 @@ export function ComponentRow({
         </ItemTitle>
         {why && <ItemDescription className="line-clamp-1">{why}</ItemDescription>}
       </ItemContent>
-      <div className="min-w-0 flex-1 max-md:hidden">
+      <div className="flex min-w-0 flex-1 justify-end max-md:hidden">
         {seen?.days && <DayBars days={seen.days} count={days} label={t`${name}, last ${days} days`} />}
       </div>
       {seen?.uptime !== undefined && (
@@ -87,7 +87,7 @@ export function ComponentRow({
           {percent(seen.uptime)}
         </span>
       )}
-      <ItemActions className="justify-end">
+      <ItemActions className="justify-end lg:w-52">
         <MenuButton
           align="end"
           button={
