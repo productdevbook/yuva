@@ -30,7 +30,7 @@ export function PageBar({
   const { t } = useLingui()
   const up = trail?.at(-1)
   return (
-    <div className="sticky top-(--header-h) z-20 flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b bg-background px-4 py-1 sm:px-6">
+    <div className="sticky top-0 z-20 flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b bg-background px-4 py-1 sm:px-6">
       <nav aria-label={t`Breadcrumb`} className="flex min-w-0 flex-1 items-center gap-2">
         {up && (
           <Link

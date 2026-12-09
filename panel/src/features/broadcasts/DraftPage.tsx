@@ -266,7 +266,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             </FieldGroup>
           </Part>
         </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0">
+        <div className="flex min-w-0 flex-col gap-4">
           {signoff && pending && (
             <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => setOpen("answer")} />
           )}

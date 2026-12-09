@@ -88,7 +88,7 @@ export function TopBar({
   )
   const n = new Intl.NumberFormat(i18n.locale)
   return (
-    <div className="sticky top-(--header-h) z-10 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+    <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
       <div className="flex min-h-12 items-center gap-2 px-2 py-1.5 md:px-4 lg:px-6">
         {back && (
           <LinkButton

@@ -6,7 +6,7 @@ import { AppSidebar } from "@/app/AppSidebar"
 import { BellLink } from "@/app/BellLink"
 import { MemberMenu } from "@/app/MemberMenu"
 import { NewMenu } from "@/app/NewMenu"
-import { useHeaderHeight, useIsPhone } from "@/app/frame"
+import { useIsPhone } from "@/app/frame"
 import { placeAt, scoped, usePlaces } from "@/app/places"
 import { usePlacePage } from "@/app/PlaceTabs"
 import { ProductMenu } from "@/app/ProductMenu"
@@ -67,10 +67,9 @@ export function AppHeader({ onSearch, onKeys }: { onSearch: () => void; onKeys: 
   const { t } = useLingui()
   const phone = useIsPhone()
   const search = t`Search or jump to…`
-  const stick = useHeaderHeight()
   if (phone)
     return (
-      <header ref={stick} className="sticky top-0 z-30 shrink-0 border-b bg-sidebar pt-[env(safe-area-inset-top)]">
+      <header className="shrink-0 border-b bg-sidebar pt-[env(safe-area-inset-top)]">
         <div className="flex h-14 items-center gap-2 ps-3 pe-2">
           <AppSidebar onKeys={onKeys} className="hidden" />
           <WorkspaceMenu compact />
@@ -84,7 +83,7 @@ export function AppHeader({ onSearch, onKeys }: { onSearch: () => void; onKeys: 
       </header>
     )
   return (
-    <header ref={stick} className="sticky top-0 z-30 shrink-0 border-b bg-sidebar">
+    <header className="shrink-0 border-b bg-sidebar">
       <div className="flex items-center gap-2 px-4 pt-4 pb-2 max-md:[&_:is(a,button)]:min-h-10 max-md:[&_:is(a,button)]:min-w-10">
         <div className="flex min-w-0 items-center gap-1">
           <AppSidebar onKeys={onKeys} />
