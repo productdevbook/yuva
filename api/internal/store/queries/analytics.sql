@@ -280,3 +280,8 @@ DELETE FROM analytics_daily_goals WHERE ctid = ANY(ARRAY(
 DELETE FROM analytics_daily_props WHERE ctid = ANY(ARRAY(
     SELECT t.ctid FROM analytics_daily_props t
     WHERE t.workspace_id = @workspace_id AND t.property_id = @property_id AND t.day < @before LIMIT 1000));
+
+-- name: CountOpenChatConversations :one
+SELECT count(*) FROM conversations
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND status = 'open' AND channel_kind = 'chat' AND kind = 'conversation'
+  AND NOT spam AND trashed_at IS NULL AND draft_of IS NULL;

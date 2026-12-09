@@ -124,6 +124,24 @@ func (q *Queries) CountAnalyticsSegments(ctx context.Context, arg CountAnalytics
 	return count, err
 }
 
+const countOpenChatConversations = `-- name: CountOpenChatConversations :one
+SELECT count(*) FROM conversations
+WHERE workspace_id = $1 AND inbox_id = $2 AND status = 'open' AND channel_kind = 'chat' AND kind = 'conversation'
+  AND NOT spam AND trashed_at IS NULL AND draft_of IS NULL
+`
+
+type CountOpenChatConversationsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) CountOpenChatConversations(ctx context.Context, arg CountOpenChatConversationsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countOpenChatConversations, arg.WorkspaceID, arg.InboxID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countPendingAnalyticsRollups = `-- name: CountPendingAnalyticsRollups :one
 SELECT count(*) FROM analytics_rollup_days
 WHERE workspace_id = $1 AND property_id = $2 AND (built_at IS NULL OR dirty)

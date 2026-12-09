@@ -5,6 +5,7 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
@@ -180,4 +181,8 @@ func (s *Server) RefreshMigrationCounts(ctx context.Context, ws, id uuid.UUID, m
 	}
 	_, _, err = s.refreshMigrationCounts(ctx, s.st.Queries, m, months)
 	return err
+}
+
+func (s *Server) WrapAnalyticsStore(wrap func(analytics.Store) analytics.Store) {
+	s.analytics.store = wrap(s.analytics.store)
 }

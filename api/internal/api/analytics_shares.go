@@ -665,6 +665,9 @@ func (s *Server) GetSharedAnalyticsRealtime(ctx context.Context, req oas.GetShar
 	if err != nil {
 		return nil, err
 	}
+	if !shareHas(sh, oas.AnalyticsShareGoals) {
+		out.GoalConversions, out.Goals = nil, nil
+	}
 	return oas.GetSharedAnalyticsRealtime200JSONResponse(out), nil
 }
 

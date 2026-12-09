@@ -1,8 +1,10 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"slices"
@@ -506,6 +508,12 @@ func (s *Server) GetAnalyticsFunnelReport(ctx context.Context, req oas.GetAnalyt
 	if err := s.analyticsOn(); err != nil {
 		return nil, err
 	}
+	if c := req.Params.Compare; c != nil && !c.Valid() {
+		return nil, errValidation("compare must be previous")
+	}
+	if b := req.Params.Breakdown; b != nil && !b.Valid() {
+		return nil, errValidation("breakdown must be device")
+	}
 	p := principalFrom(ctx)
 	prop, err := visibleProperty(ctx, s.st.Queries, p, req.PropertyId, false)
 	if err != nil {
@@ -557,28 +565,80 @@ func (s *Server) GetAnalyticsFunnelReport(ctx context.Context, req oas.GetAnalyt
 		}
 		steps[i], names[i], versions[i] = *goalDef(goals[j]), goals[j].Name, strconv.FormatInt(goals[j].Version, 10)
 	}
-	a := s.analytics
-	key := prop.ID.String() + "|funnel|" + f.ID.String() + "|" + f.UpdatedAt.String() + "|" + strings.Join(versions, ",") + "|" +
-		from.Format(time.DateOnly) + "|" + to.Format(time.DateOnly)
-	var counts []analytics.FunnelStep
-	if v, ok := a.answers.get(key, now); ok {
-		counts = v.([]analytics.FunnelStep)
-	} else {
+	byDevice := req.Params.Breakdown != nil && *req.Params.Breakdown == oas.AnalyticsFunnelBreakdownDevice
+	keyBase := prop.ID.String() + "|funnel|" + f.ID.String() + "|" + f.UpdatedAt.String() + "|" + strings.Join(versions, ",") + "|"
+	counts := func(from, to time.Time) (analytics.FunnelResult, error) {
+		a := s.analytics
+		key := keyBase + from.Format(time.DateOnly) + "|" + to.Format(time.DateOnly)
+		if byDevice {
+			key += "|device"
+		}
+		if v, ok := a.answers.get(key, now); ok {
+			return v.(analytics.FunnelResult), nil
+		}
 		release, err := a.slots.acquire(ctx, prop.WorkspaceID)
 		if err != nil {
-			return nil, err
+			return analytics.FunnelResult{}, err
 		}
-		counts, err = a.store.Funnel(ctx, p.workspaceID, prop.ID, from, to, steps)
+		res, err := a.store.Funnel(ctx, p.workspaceID, prop.ID, from, to, steps, analytics.FunnelOptions{ByDevice: byDevice})
 		release()
+		if err != nil {
+			return res, err
+		}
+		a.answers.put(key, res, now, analyticsFunnelTTL)
+		return res, nil
+	}
+	cur, err := counts(from, to)
+	if err != nil {
+		return nil, err
+	}
+	out := oas.AnalyticsFunnelReport{FunnelId: f.ID, From: openapi_types.Date{Time: from}, To: openapi_types.Date{Time: to},
+		RawWindowFrom: openapi_types.Date{Time: rawFrom}, Steps: funnelStepsBody(f.Steps, names, cur.Steps)}
+	if req.Params.Compare != nil && *req.Params.Compare == oas.AnalyticsFunnelComparePrevious {
+		pFrom, pTo, err := comparisonRange(oas.AnalyticsCompare{With: oas.AnalyticsComparePrevious}, from, to)
 		if err != nil {
 			return nil, err
 		}
-		a.answers.put(key, counts, now, analyticsFunnelTTL)
+		if !pFrom.Before(rawFrom) && int(pTo.Sub(pFrom).Hours()/24)+1 <= limit {
+			prev, err := counts(pFrom, pTo)
+			switch {
+			case err == nil:
+				out.Previous = &oas.AnalyticsFunnelPrevious{From: openapi_types.Date{Time: pFrom}, To: openapi_types.Date{Time: pTo},
+					Steps: funnelStepsBody(f.Steps, names, prev.Steps)}
+			case ctx.Err() != nil || !(store.IsQueryCanceled(err) || errors.Is(err, context.DeadlineExceeded)):
+				return nil, err
+			}
+		}
 	}
-	out := oas.AnalyticsFunnelReport{FunnelId: f.ID, From: openapi_types.Date{Time: from}, To: openapi_types.Date{Time: to},
-		RawWindowFrom: openapi_types.Date{Time: rawFrom}, Steps: make([]oas.AnalyticsFunnelStep, len(steps))}
+	if byDevice {
+		devices := []oas.AnalyticsFunnelDevice{}
+		for _, fd := range funnelDevices {
+			c, name := cur.Devices[fd.code], fd.name
+			if len(c) == 0 || c[0].Visitors == 0 {
+				continue
+			}
+			d := oas.AnalyticsFunnelDevice{Device: name, Steps: make([]oas.AnalyticsFunnelDeviceStep, len(c))}
+			for i, st := range funnelStepsBody(f.Steps, names, c) {
+				d.Steps[i] = oas.AnalyticsFunnelDeviceStep{GoalId: st.GoalId, Visitors: st.Visitors, Visits: st.Visits, Dropoff: st.Dropoff,
+					ConversionRate: st.ConversionRate, StepRate: st.StepRate}
+			}
+			devices = append(devices, d)
+		}
+		slices.SortStableFunc(devices, func(x, y oas.AnalyticsFunnelDevice) int { return cmp.Compare(y.Steps[0].Visitors, x.Steps[0].Visitors) })
+		out.Devices = &devices
+	}
+	return oas.GetAnalyticsFunnelReport200JSONResponse(out), nil
+}
+
+var funnelDevices = []struct {
+	code int16
+	name oas.AnalyticsFunnelDeviceDevice
+}{{1, oas.AnalyticsFunnelDesktop}, {2, oas.AnalyticsFunnelMobile}, {3, oas.AnalyticsFunnelTablet}, {0, oas.AnalyticsFunnelOther}}
+
+func funnelStepsBody(ids []uuid.UUID, names []string, counts []analytics.FunnelStep) []oas.AnalyticsFunnelStep {
+	out := make([]oas.AnalyticsFunnelStep, len(counts))
 	for i, c := range counts {
-		st := oas.AnalyticsFunnelStep{GoalId: f.Steps[i], Name: names[i], Visitors: c.Visitors, Visits: c.Visits, ConsentedVisitors: c.Consented, StepRate: 100}
+		st := oas.AnalyticsFunnelStep{GoalId: ids[i], Name: names[i], Visitors: c.Visitors, Visits: c.Visits, ConsentedVisitors: c.Consented, StepRate: 100}
 		if first := counts[0].Visitors; first > 0 {
 			st.ConversionRate = percent(c.Visitors, first)
 		}
@@ -589,9 +649,9 @@ func (s *Server) GetAnalyticsFunnelReport(ctx context.Context, req oas.GetAnalyt
 				st.StepRate = percent(c.Visitors, prev)
 			}
 		}
-		out.Steps[i] = st
+		out[i] = st
 	}
-	return oas.GetAnalyticsFunnelReport200JSONResponse(out), nil
+	return out
 }
 
 func percent(a, b int64) float64 {

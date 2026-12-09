@@ -10,6 +10,9 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/jackc/pgx/v5/pgconn"
+
+	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/api"
 )
 
@@ -454,4 +457,147 @@ func TestAnalyticsComparisonsWithGoalsEventsAndSegments(t *testing.T) {
 	if c := r.body["comparison"].(map[string]any)["totals"].(map[string]any); c["conversions"].(float64) != 2 || revenueOf(c) != "EUR:2990/1,USD:500/1" {
 		t.Fatalf("comparison of the same day: %s", r.raw)
 	}
+}
+
+func TestAnalyticsFunnelCompareAndDevices(t *testing.T) {
+	const uaIPad = "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1"
+	h := newHarnessWith(t, func(d *api.Deps) { d.Analytics.RawDays = 120 })
+	tm := newTeam(t, h)
+	other := newTeam(t, h)
+	id, key := createProperty(tm.owner, map[string]any{"name": "Funnel", "domains": []string{"example.com"}})
+	land, price, signup := view("/"), view("/pricing"), event("Signup", "/signup", nil, nil)
+	type visitor struct {
+		ip, ua string
+		steps  []map[string]any
+	}
+	visit := func(vs []visitor) {
+		for _, v := range vs {
+			for _, s := range v.steps {
+				h.clock.Advance(time.Minute)
+				send(h, key, v.ip, v.ua+" visitor/"+v.ip, s)
+			}
+		}
+	}
+	h.clock.Set(time.Date(2026, 10, 11, 9, 0, 0, 0, time.UTC))
+	visit([]visitor{{"203.0.113.7", uaMac, []map[string]any{land, price}}})
+	h.clock.Set(time.Date(2026, 10, 12, 9, 0, 0, 0, time.UTC))
+	visit([]visitor{
+		{"203.0.113.1", uaMac, []map[string]any{land, price, signup}},
+		{"203.0.113.2", uaWindows, []map[string]any{land, price}},
+		{"203.0.113.3", uaPixel, []map[string]any{price}},
+		{"203.0.113.4", uaIPad, []map[string]any{land, price, signup}},
+		{"203.0.113.5", uaPixel, []map[string]any{view("/bot"), land, price, signup}},
+		{"203.0.113.6", uaWindows, []map[string]any{view("/other"), land}},
+	})
+	h.flushAnalytics()
+	ctx := context.Background()
+	if _, err := h.st.Pool.Exec(ctx, `UPDATE analytics_visits SET bot = entry_path = '/bot', device = CASE WHEN entry_path = '/other' THEN 0 ELSE device END
+		WHERE workspace_id = $1 AND property_id = $2`, tm.ws, id); err != nil {
+		t.Fatal(err)
+	}
+	goal := func(body map[string]any) string {
+		return tm.owner.expect(http.StatusCreated, "POST", "/v1/analytics/properties/"+id+"/goals", body).str("id")
+	}
+	g1 := goal(map[string]any{"name": "Landed", "kind": "pageview", "path_pattern": "/"})
+	g2 := goal(map[string]any{"name": "Pricing", "kind": "pageview", "path_pattern": "/pricing"})
+	g3 := goal(map[string]any{"name": "Signup", "kind": "event", "event_name": "Signup"})
+	f := tm.owner.expect(http.StatusCreated, "POST", "/v1/analytics/properties/"+id+"/funnels", map[string]any{"name": "Sign-up", "steps": []string{g1, g2, g3}}).str("id")
+	report := "/v1/analytics/properties/" + id + "/funnels/" + f + "/report"
+	steps := func(v any) string {
+		var got []string
+		for _, s := range v.([]any) {
+			m := s.(map[string]any)
+			if _, ok := m["consented_visitors"]; !ok && m["name"] == nil {
+				got = append(got, fmt.Sprintf("%v/%v/%v/%v/%v", m["visitors"], m["visits"], m["dropoff"], m["conversion_rate"], m["step_rate"]))
+				continue
+			}
+			got = append(got, fmt.Sprintf("%s:%v/%v", m["name"], m["visitors"], m["dropoff"]))
+		}
+		return strings.Join(got, " ")
+	}
+
+	plain := tm.owner.expect(http.StatusOK, "GET", report+"?period=today", nil)
+	if steps(plain.body["steps"]) != "Landed:4/0 Pricing:3/1 Signup:2/1" || plain.body["previous"] != nil || plain.body["devices"] != nil {
+		t.Fatalf("plain %s", plain.raw)
+	}
+	byDevice := tm.owner.expect(http.StatusOK, "GET", report+"?period=today&breakdown=device", nil)
+	if steps(byDevice.body["steps"]) != "Landed:4/0 Pricing:3/1 Signup:2/1" || byDevice.body["previous"] != nil {
+		t.Fatalf("by device totals %s", byDevice.raw)
+	}
+	var devices []string
+	for _, d := range byDevice.body["devices"].([]any) {
+		m := d.(map[string]any)
+		devices = append(devices, fmt.Sprintf("%s[%s]", m["device"], steps(m["steps"])))
+	}
+	if strings.Join(devices, " ") != "desktop[2/2/0/100/100 2/2/0/100/100 1/1/1/50/50] tablet[1/1/0/100/100 1/1/0/100/100 1/1/0/100/100] other[1/1/0/100/100 0/0/1/0/0 0/0/0/0/0]" {
+		t.Fatalf("devices %v %s", devices, byDevice.raw)
+	}
+	if strings.Contains(string(byDevice.raw), `"devices":[{"device":"desktop","steps":[{"consented`) || strings.Count(string(byDevice.raw), "consented_visitors") != 3 {
+		t.Fatalf("consented visitors broken down %s", byDevice.raw)
+	}
+	if again := tm.owner.expect(http.StatusOK, "GET", report+"?period=today", nil); string(again.raw) != string(plain.raw) {
+		t.Fatalf("a plain answer after a device answer %s", again.raw)
+	}
+
+	compared := tm.owner.expect(http.StatusOK, "GET", report+"?period=today&compare=previous", nil)
+	prev := compared.body["previous"].(map[string]any)
+	yesterday := tm.owner.expect(http.StatusOK, "GET", report+"?from=2026-10-11&to=2026-10-11", nil)
+	if prev["from"] != "2026-10-11" || prev["to"] != "2026-10-11" || steps(prev["steps"]) != "Landed:1/0 Pricing:1/0 Signup:0/1" ||
+		steps(prev["steps"]) != steps(yesterday.body["steps"]) || compared.body["devices"] != nil {
+		t.Fatalf("previous %s, yesterday %s", compared.raw, yesterday.raw)
+	}
+	both := tm.owner.expect(http.StatusOK, "GET", report+"?period=today&compare=previous&breakdown=device", nil)
+	if both.body["previous"] == nil || len(both.body["devices"].([]any)) != 3 {
+		t.Fatalf("both %s", both.raw)
+	}
+	for q, want := range map[string]string{
+		"?period=month&compare=previous":                  "2026-09-19..2026-09-30",
+		"?from=2026-10-05&to=2026-10-12&compare=previous": "2026-09-27..2026-10-04",
+		"?period=7d&compare=previous&breakdown=device":    "2026-09-29..2026-10-05",
+		"?period=90d&compare=previous":                    "",
+		"?from=2026-06-15&to=2026-07-14&compare=previous": "",
+		"?from=2026-07-15&to=2026-08-13&compare=previous": "2026-06-15..2026-07-14",
+	} {
+		r := tm.owner.expect(http.StatusOK, "GET", report+q, nil)
+		got := ""
+		if p, ok := r.body["previous"].(map[string]any); ok {
+			got = fmt.Sprintf("%s..%s", p["from"], p["to"])
+		}
+		if got != want {
+			t.Fatalf("%s: previous %q, want %q (%s)", q, got, want, r.raw)
+		}
+	}
+
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "GET", report+"?compare=year", nil)
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "GET", report+"?breakdown=country", nil)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", report+"?compare=previous&breakdown=device", nil)
+	tm.agent.expectProblem(http.StatusNotFound, "not_found", "GET", report+"?compare=previous&breakdown=device", nil)
+
+	reader := tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "funnels", "scopes": []string{"analytics:read"}}).str("secret")
+	out, errText := callTool(t, h.mcpSession(reader), "funnel_report", map[string]any{"property_id": id, "funnel_id": f, "period": "today", "compare": "previous", "by_device": true})
+	if errText != "" || out["previous"].(map[string]any)["from"] != "2026-10-11" || len(out["devices"].([]any)) != 3 ||
+		out["devices"].([]any)[0].(map[string]any)["device"] != "desktop" || out["devices"].([]any)[0].(map[string]any)["steps"].([]any)[2].(map[string]any)["step_rate"] != 50.0 {
+		t.Fatalf("funnel_report %v %s", out, errText)
+	}
+
+	h.srv.WrapAnalyticsStore(func(st analytics.Store) analytics.Store {
+		return timeoutBefore{st, time.Date(2026, 10, 10, 0, 0, 0, 0, time.UTC)}
+	})
+	slow := tm.owner.expect(http.StatusOK, "GET", report+"?from=2026-10-10&to=2026-10-12&compare=previous", nil)
+	if slow.body["previous"] != nil || steps(slow.body["steps"]) != "Landed:5/0 Pricing:4/1 Signup:2/2" {
+		t.Fatalf("a previous range that timed out %s", slow.raw)
+	}
+}
+
+// timeoutBefore answers funnels over ranges starting before from as a statement timeout.
+type timeoutBefore struct {
+	analytics.Store
+	from time.Time
+}
+
+func (s timeoutBefore) Funnel(ctx context.Context, ws, prop uuid.UUID, from, to time.Time, steps []analytics.Goal, opt analytics.FunnelOptions) (analytics.FunnelResult, error) {
+	if from.Before(s.from) {
+		return analytics.FunnelResult{}, &pgconn.PgError{Code: "57014", Message: "canceling statement due to statement timeout"}
+	}
+	return s.Store.Funnel(ctx, ws, prop, from, to, steps, opt)
 }

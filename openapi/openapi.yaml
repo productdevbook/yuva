@@ -15155,7 +15155,10 @@ paths:
       summary: The last 30 minutes
       description: |
         Visitors and page views of the last 30 minutes, per minute, with the top pages, sources and
-        countries. Cached for ten seconds.
+        countries, the goal completions of those 30 minutes and, when the property has an inbox, the
+        inbox's open live chats right now. Cached for ten seconds. The goal numbers are best-effort:
+        when counting them exceeds the query time limit, `goal_conversions` and `goals` are left out
+        and the rest answers.
 
         Scope: `analytics:read`.
       tags: [analytics]
@@ -15622,6 +15625,11 @@ paths:
         more than 10 million events over the last 30 days (`422 range_too_large`). Answers are
         cached for ten minutes.
 
+        `compare=previous` adds `previous`, the same steps over the range of the same length just
+        before; it is left out when that range starts before the raw window. `breakdown=device`
+        adds `devices`, the steps per device class: a visitor's progress of a day counts on the
+        device of the visit where it got furthest, so per step the devices add up to the totals.
+
         Scope: `analytics:read`.
       tags: [analytics]
       parameters:
@@ -15646,6 +15654,20 @@ paths:
           schema:
             type: string
             format: date
+        - name: compare
+          in: query
+          description: "`previous` adds the steps of the range of the same length just before."
+          schema:
+            type: string
+            enum: [previous]
+            x-enum-varnames: [AnalyticsFunnelComparePrevious]
+        - name: breakdown
+          in: query
+          description: "`device` adds the steps per device class."
+          schema:
+            type: string
+            enum: [device]
+            x-enum-varnames: [AnalyticsFunnelBreakdownDevice]
       responses:
         "200":
           description: The funnel's steps.
@@ -21568,6 +21590,8 @@ paths:
       description: |
         `getAnalyticsRealtime` for a share link with the `realtime` view (`403 view_not_shared`
         otherwise). A link with a password needs its access token (`401 share_password_required`).
+        `open_chats` is never included; `goal_conversions` and `goals` only when the link also has
+        the `goals` view.
       tags: [client]
       security:
         - {}
@@ -41431,6 +41455,41 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AnalyticsTopValue"
+        open_chats:
+          type: integer
+          format: int64
+          description: |
+            Open live chat conversations of the property's inbox right now, however old, counted as
+            the inbox counts them (not spam, trashed or private drafts). A count only, linked to no
+            visitor. Absent when the property has no inbox, and on share links.
+        goal_conversions:
+          type: integer
+          format: int64
+          description: Goal completions (events, not visitors) in the last 30 minutes, all goals added up.
+        goals:
+          type: array
+          description: |
+            The (at most ten) goals completed at least once in the last 30 minutes, most completions
+            first, then by name. Absent when the property has no goals; empty when none was completed.
+          items:
+            $ref: "#/components/schemas/AnalyticsRealtimeGoal"
+    AnalyticsRealtimeGoal:
+      type: object
+      required: [goal_id, name, conversions, visitors]
+      properties:
+        goal_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        conversions:
+          type: integer
+          format: int64
+          description: Completions in the last 30 minutes.
+        visitors:
+          type: integer
+          format: int64
+          description: Distinct visitors who completed it in the last 30 minutes.
     AnalyticsDropCounts:
       type: object
       required: [bot, rate, origin, invalid, late, over_limit, buffer, excluded]
@@ -41997,6 +42056,71 @@ components:
         raw_window_from:
           type: string
           format: date
+        previous:
+          $ref: "#/components/schemas/AnalyticsFunnelPrevious"
+        devices:
+          type: array
+          description: |
+            With `breakdown=device`: the devices whose first step has visitors, the most first-step
+            visitors first. Visitors with a persistent id are not broken down.
+          items:
+            $ref: "#/components/schemas/AnalyticsFunnelDevice"
+    AnalyticsFunnelPrevious:
+      type: object
+      description: |
+        With `compare=previous`: the same steps over the range of the same length just before
+        `from`. Absent when that range starts before the raw window.
+      required: [from, to, steps]
+      properties:
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnalyticsFunnelStep"
+    AnalyticsFunnelDevice:
+      type: object
+      required: [device, steps]
+      properties:
+        device:
+          type: string
+          enum: [desktop, mobile, tablet, other]
+          x-enum-varnames: [AnalyticsFunnelDesktop, AnalyticsFunnelMobile, AnalyticsFunnelTablet, AnalyticsFunnelOther]
+          description: "`other` is a visit without a known device, such as an app or a server."
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnalyticsFunnelDeviceStep"
+    AnalyticsFunnelDeviceStep:
+      type: object
+      required: [goal_id, visitors, visits, dropoff, conversion_rate, step_rate]
+      properties:
+        goal_id:
+          type: string
+          format: uuid
+        visitors:
+          type: integer
+          format: int64
+          description: The device's visitors who reached this step after all before it within a visit, added up per day.
+        visits:
+          type: integer
+          format: int64
+        dropoff:
+          type: integer
+          format: int64
+          description: The device's visitors of the step before who did not reach this one; 0 for the first step.
+        conversion_rate:
+          type: number
+          format: double
+          description: Percent of the device's first-step visitors.
+        step_rate:
+          type: number
+          format: double
+          description: Percent of the device's visitors of the step before; 100 for the first step.
     AnalyticsSegment:
       type: object
       required: [id, name, filters, created_at, updated_at]

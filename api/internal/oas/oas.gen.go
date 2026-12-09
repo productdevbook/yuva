@@ -614,6 +614,30 @@ func (e AnalyticsFilterDimension) Valid() bool {
 	}
 }
 
+// Defines values for AnalyticsFunnelDeviceDevice.
+const (
+	AnalyticsFunnelDesktop AnalyticsFunnelDeviceDevice = "desktop"
+	AnalyticsFunnelMobile  AnalyticsFunnelDeviceDevice = "mobile"
+	AnalyticsFunnelOther   AnalyticsFunnelDeviceDevice = "other"
+	AnalyticsFunnelTablet  AnalyticsFunnelDeviceDevice = "tablet"
+)
+
+// Valid indicates whether the value is a known member of the AnalyticsFunnelDeviceDevice enum.
+func (e AnalyticsFunnelDeviceDevice) Valid() bool {
+	switch e {
+	case AnalyticsFunnelDesktop:
+		return true
+	case AnalyticsFunnelMobile:
+		return true
+	case AnalyticsFunnelOther:
+		return true
+	case AnalyticsFunnelTablet:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AnalyticsGeoIPSource.
 const (
 	AnalyticsGeoIPDBIP AnalyticsGeoIPSource = "dbip"
@@ -8588,6 +8612,36 @@ func (e GetAnalyticsFunnelReportParamsPeriod) Valid() bool {
 	}
 }
 
+// Defines values for GetAnalyticsFunnelReportParamsCompare.
+const (
+	AnalyticsFunnelComparePrevious GetAnalyticsFunnelReportParamsCompare = "previous"
+)
+
+// Valid indicates whether the value is a known member of the GetAnalyticsFunnelReportParamsCompare enum.
+func (e GetAnalyticsFunnelReportParamsCompare) Valid() bool {
+	switch e {
+	case AnalyticsFunnelComparePrevious:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAnalyticsFunnelReportParamsBreakdown.
+const (
+	AnalyticsFunnelBreakdownDevice GetAnalyticsFunnelReportParamsBreakdown = "device"
+)
+
+// Valid indicates whether the value is a known member of the GetAnalyticsFunnelReportParamsBreakdown enum.
+func (e GetAnalyticsFunnelReportParamsBreakdown) Valid() bool {
+	switch e {
+	case AnalyticsFunnelBreakdownDevice:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for QueryAnalyticsParamsFormat.
 const (
 	AnalyticsFormatCSV  QueryAnalyticsParamsFormat = "csv"
@@ -9678,18 +9732,60 @@ type AnalyticsFunnelCreate struct {
 	Steps []uuid.UUID `json:"steps"`
 }
 
+// AnalyticsFunnelDevice defines model for AnalyticsFunnelDevice.
+type AnalyticsFunnelDevice struct {
+	// Device `other` is a visit without a known device, such as an app or a server.
+	Device AnalyticsFunnelDeviceDevice `json:"device"`
+	Steps  []AnalyticsFunnelDeviceStep `json:"steps"`
+}
+
+// AnalyticsFunnelDeviceDevice `other` is a visit without a known device, such as an app or a server.
+type AnalyticsFunnelDeviceDevice string
+
+// AnalyticsFunnelDeviceStep defines model for AnalyticsFunnelDeviceStep.
+type AnalyticsFunnelDeviceStep struct {
+	// ConversionRate Percent of the device's first-step visitors.
+	ConversionRate float64 `json:"conversion_rate"`
+
+	// Dropoff The device's visitors of the step before who did not reach this one; 0 for the first step.
+	Dropoff int64     `json:"dropoff"`
+	GoalId  uuid.UUID `json:"goal_id"`
+
+	// StepRate Percent of the device's visitors of the step before; 100 for the first step.
+	StepRate float64 `json:"step_rate"`
+
+	// Visitors The device's visitors who reached this step after all before it within a visit, added up per day.
+	Visitors int64 `json:"visitors"`
+	Visits   int64 `json:"visits"`
+}
+
 // AnalyticsFunnelList defines model for AnalyticsFunnelList.
 type AnalyticsFunnelList struct {
 	Items []AnalyticsFunnel `json:"items"`
 }
 
+// AnalyticsFunnelPrevious With `compare=previous`: the same steps over the range of the same length just before
+// `from`. Absent when that range starts before the raw window.
+type AnalyticsFunnelPrevious struct {
+	From  openapi_types.Date    `json:"from"`
+	Steps []AnalyticsFunnelStep `json:"steps"`
+	To    openapi_types.Date    `json:"to"`
+}
+
 // AnalyticsFunnelReport defines model for AnalyticsFunnelReport.
 type AnalyticsFunnelReport struct {
-	From          openapi_types.Date    `json:"from"`
-	FunnelId      uuid.UUID             `json:"funnel_id"`
-	RawWindowFrom openapi_types.Date    `json:"raw_window_from"`
-	Steps         []AnalyticsFunnelStep `json:"steps"`
-	To            openapi_types.Date    `json:"to"`
+	// Devices With `breakdown=device`: the devices whose first step has visitors, the most first-step
+	// visitors first. Visitors with a persistent id are not broken down.
+	Devices  *[]AnalyticsFunnelDevice `json:"devices,omitempty"`
+	From     openapi_types.Date       `json:"from"`
+	FunnelId uuid.UUID                `json:"funnel_id"`
+
+	// Previous With `compare=previous`: the same steps over the range of the same length just before
+	// `from`. Absent when that range starts before the raw window.
+	Previous      *AnalyticsFunnelPrevious `json:"previous,omitempty"`
+	RawWindowFrom openapi_types.Date       `json:"raw_window_from"`
+	Steps         []AnalyticsFunnelStep    `json:"steps"`
+	To            openapi_types.Date       `json:"to"`
 }
 
 // AnalyticsFunnelStep defines model for AnalyticsFunnelStep.
@@ -10306,8 +10402,20 @@ type AnalyticsRawEventType string
 type AnalyticsRealtime struct {
 	Countries []AnalyticsTopValue `json:"countries"`
 
+	// GoalConversions Goal completions (events, not visitors) in the last 30 minutes, all goals added up.
+	GoalConversions *int64 `json:"goal_conversions,omitempty"`
+
+	// Goals The (at most ten) goals completed at least once in the last 30 minutes, most completions
+	// first, then by name. Absent when the property has no goals; empty when none was completed.
+	Goals *[]AnalyticsRealtimeGoal `json:"goals,omitempty"`
+
 	// Minutes The last 30 minutes, oldest first, every minute present.
 	Minutes []AnalyticsMinute `json:"minutes"`
+
+	// OpenChats Open live chat conversations of the property's inbox right now, however old, counted as
+	// the inbox counts them (not spam, trashed or private drafts). A count only, linked to no
+	// visitor. Absent when the property has no inbox, and on share links.
+	OpenChats *int64 `json:"open_chats,omitempty"`
 
 	// Pages The ten paths with the most visitors.
 	Pages     []AnalyticsTopValue `json:"pages"`
@@ -10317,6 +10425,17 @@ type AnalyticsRealtime struct {
 	Sources []AnalyticsTopValue `json:"sources"`
 
 	// Visitors Distinct visitors with an event in the last 30 minutes.
+	Visitors int64 `json:"visitors"`
+}
+
+// AnalyticsRealtimeGoal defines model for AnalyticsRealtimeGoal.
+type AnalyticsRealtimeGoal struct {
+	// Conversions Completions in the last 30 minutes.
+	Conversions int64     `json:"conversions"`
+	GoalId      uuid.UUID `json:"goal_id"`
+	Name        string    `json:"name"`
+
+	// Visitors Distinct visitors who completed it in the last 30 minutes.
 	Visitors int64 `json:"visitors"`
 }
 
@@ -28806,12 +28925,24 @@ type GetAnalyticsFunnelReportParams struct {
 	From   *openapi_types.Date                   `form:"from,omitempty" json:"from,omitempty"`
 	To     *openapi_types.Date                   `form:"to,omitempty" json:"to,omitempty"`
 
+	// Compare `previous` adds the steps of the range of the same length just before.
+	Compare *GetAnalyticsFunnelReportParamsCompare `form:"compare,omitempty" json:"compare,omitempty"`
+
+	// Breakdown `device` adds the steps per device class.
+	Breakdown *GetAnalyticsFunnelReportParamsBreakdown `form:"breakdown,omitempty" json:"breakdown,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
 // GetAnalyticsFunnelReportParamsPeriod defines parameters for GetAnalyticsFunnelReport.
 type GetAnalyticsFunnelReportParamsPeriod string
+
+// GetAnalyticsFunnelReportParamsCompare defines parameters for GetAnalyticsFunnelReport.
+type GetAnalyticsFunnelReportParamsCompare string
+
+// GetAnalyticsFunnelReportParamsBreakdown defines parameters for GetAnalyticsFunnelReport.
+type GetAnalyticsFunnelReportParamsBreakdown string
 
 // ListAnalyticsGoalsParams defines parameters for ListAnalyticsGoals.
 type ListAnalyticsGoalsParams struct {
@@ -43844,6 +43975,32 @@ func (siw *ServerInterfaceWrapper) GetAnalyticsFunnelReport(w http.ResponseWrite
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "compare" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "compare", r.URL.Query(), &params.Compare, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "compare"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "compare", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "breakdown" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "breakdown", r.URL.Query(), &params.Breakdown, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "breakdown"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "breakdown", Err: err})
 		}
 		return
 	}
