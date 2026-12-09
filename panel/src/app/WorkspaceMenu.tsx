@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils"
 
 const WorkspaceItems = lazy(() => import("@/app/WorkspaceItems").then((m) => ({ default: m.WorkspaceItems })))
 
-export function WorkspaceMark({ name }: { name: string }) {
+export function WorkspaceMark({ name, logo }: { name: string; logo?: string }) {
+  if (logo) return <img src={logo} alt="" className="size-7 shrink-0 rounded-lg object-cover" />
   return (
     <span
       aria-hidden
@@ -22,11 +23,11 @@ export function WorkspaceMark({ name }: { name: string }) {
 
 export function WorkspaceMenu({ compact }: { compact?: boolean }) {
   const { membership } = useSession()
-  const { name } = membership.workspace
+  const { name, logo_url } = membership.workspace
   const product = useProduct().id
   const face = (
     <>
-      <WorkspaceMark name={name} />
+      <WorkspaceMark name={name} logo={logo_url} />
       {!compact && <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>}
     </>
   )

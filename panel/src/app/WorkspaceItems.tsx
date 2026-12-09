@@ -56,7 +56,7 @@ export function WorkspaceItems() {
                 if (!here) switchWorkspace(m.workspace.id)
               }}
             >
-              <WorkspaceMark name={m.workspace.name} />
+              <WorkspaceMark name={m.workspace.name} logo={m.workspace.logo_url} />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{m.workspace.name}</span>
                 <span className="truncate text-xs text-muted-foreground">

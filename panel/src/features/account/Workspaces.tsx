@@ -22,7 +22,8 @@ function tone(id: string) {
   return TONES[n]
 }
 
-export function WorkspaceMark({ id, name }: { id: string; name: string }) {
+export function WorkspaceMark({ id, name, logo }: { id: string; name: string; logo?: string }) {
+  if (logo) return <img src={logo} alt="" className="size-8 shrink-0 rounded-md object-cover" />
   return (
     <span
       aria-hidden
@@ -127,7 +128,7 @@ export function Workspaces() {
         return (
           <Fragment key={m.workspace.id}>
             <AccountRow
-              icon={<WorkspaceMark id={m.workspace.id} name={name} />}
+              icon={<WorkspaceMark id={m.workspace.id} name={name} logo={m.workspace.logo_url} />}
               title={
                 <>
                   <span className="truncate">{name}</span>
