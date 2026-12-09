@@ -3,6 +3,7 @@ import { useState } from "react"
 
 import { useListActions } from "@/features/inbox/memberState"
 import { useBulkTeam, useBulkUpdateConversations, useCounts, useDeleteConversations } from "@/features/inbox/queries"
+import { spamBulkDone } from "@/features/conversation/spamText"
 import { useStar } from "@/features/inbox/star"
 import type { Selection } from "@/hooks/use-selection"
 import {
@@ -63,28 +64,32 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
   const send = async (ids: string[], change: Change) => {
     const done = new Set<string>()
     const failed: ConversationBulkFailure[] = []
+    let spread = 0
     for (let at = 0; at < ids.length; at += BATCH) {
       try {
         const r = await updater.mutateAsync({ conversation_ids: ids.slice(at, at + BATCH), ...change })
-        for (const c of r.updated) done.add(c.id)
+        for (const c of r.updated) {
+          done.add(c.id)
+          spread += c.spam_spread ?? 0
+        }
         failed.push(...r.failed)
       } catch (e) {
         fail(e)
         break
       }
     }
-    return { done, failed }
+    return { done, failed, spread }
   }
   const finish = (
     before: ConversationListItem[],
-    { done, failed }: Awaited<ReturnType<typeof send>>,
-    text: (n: number) => string,
+    { done, failed, spread }: Awaited<ReturnType<typeof send>>,
+    text: (n: number, spread: number) => string,
     back: (c: ConversationListItem) => Change
   ) => {
     if (failed.length > 0) setFailures(failed)
     if (done.size === 0) return
     sel.stop()
-    toast(text(done.size), async () => {
+    toast(text(done.size, spread), async () => {
       for (const g of groupBack(
         before.filter((c) => done.has(c.id)),
         back
@@ -95,7 +100,7 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
   const change = async (
     targets: ConversationListItem[],
     to: Change,
-    text: (n: number) => string,
+    text: (n: number, spread: number) => string,
     back: (c: ConversationListItem) => Change
   ) => {
     if (targets.length === 0) return sel.stop()
@@ -179,7 +184,7 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
         running.set(id, n + 1)
         plan.set(id, [...(plan.get(id) ?? []), c.id])
       }
-      const all = { done: new Set<string>(), failed: [] as ConversationBulkFailure[] }
+      const all = { done: new Set<string>(), failed: [] as ConversationBulkFailure[], spread: 0 }
       for (const [assignee_id, ids] of plan) {
         const r = await send(ids, { assignee_id })
         for (const id of r.done) all.done.add(id)
@@ -227,7 +232,7 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
       change(
         chosen,
         { spam },
-        (n) => (spam ? t`${n} marked as spam` : t`${n} marked as not spam`),
+        (n, spread) => spamBulkDone(spam, n, spread),
         () => ({ spam: !spam })
       ),
     block: async () => {
