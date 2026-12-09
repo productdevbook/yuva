@@ -11,9 +11,10 @@ import {
 } from "lucide-react"
 
 import type { FeedEvent, FeedItem } from "@/features/notifications/queries"
+import { formatSpan } from "@/lib/format"
 import { useMinute } from "@/lib/sla"
 
-export const REASONS = ["assigned", "mentions", "forwards", "problems"] as const
+export const REASONS = ["assigned", "mentions", "forwards", "problems", "approvals", "discussions"] as const
 
 export type Reason = (typeof REASONS)[number]
 
@@ -22,6 +23,8 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   mentions: ["mentioned"],
   forwards: ["forward_answer", "mail_forwarded"],
   problems: ["sla_breached", "scheduled_send_failed"],
+  approvals: ["broadcast_approval_requested"],
+  discussions: ["discussion_post"],
 }
 
 export const REASON_ICONS: Record<Reason, LucideIcon> = {
@@ -29,6 +32,8 @@ export const REASON_ICONS: Record<Reason, LucideIcon> = {
   mentions: AtSignIcon,
   forwards: ForwardIcon,
   problems: ClockAlertIcon,
+  approvals: MailCheckIcon,
+  discussions: MessagesSquareIcon,
 }
 
 export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
@@ -57,12 +62,47 @@ export function useReasonNames(): Record<Reason, string> {
     mentions: t`Mentions`,
     forwards: t`Forwards`,
     problems: t`Missed and failed`,
+    approvals: t`Approvals`,
+    discussions: t`Discussions`,
   }
+}
+
+export function feedHref(item: FeedItem) {
+  if (item.broadcast) return `/broadcasts/${item.broadcast.id}`
+  if (item.discussion)
+    return item.discussion.kind === "idea"
+      ? `/board/ideas/${item.discussion.id}`
+      : `/docs/discussions/${item.discussion.id}`
+  return `/inbox/${item.conversation?.id ?? ""}`
+}
+
+export function subjectKey(item: FeedItem) {
+  return item.conversation?.id ?? item.broadcast?.id ?? item.discussion?.id ?? item.id
 }
 
 export function useContactName() {
   const { t } = useLingui()
-  return (item: FeedItem) => item.conversation.contact.name || item.conversation.contact.email || t`a contact`
+  return (item: FeedItem) => item.conversation?.contact.name || item.conversation?.contact.email || t`a contact`
+}
+
+export function useSubject() {
+  const name = useContactName()
+  return (item: FeedItem) =>
+    item.broadcast?.name ?? item.discussion?.title ?? (item.conversation?.subject || name(item))
+}
+
+export function useSlaText() {
+  const { t, i18n } = useLingui()
+  const targets = { first_reply: t`first reply`, next_reply: t`next reply`, resolution: t`resolution` }
+  return (item: FeedItem) => {
+    if (!item.sla) return undefined
+    const target = targets[item.sla.target]
+    const goal =
+      item.sla.target_minutes === undefined
+        ? target
+        : `${target} ${formatSpan(item.sla.target_minutes * 60, i18n.locale)}`
+    return `${item.sla.policy_name} · ${goal}`
+  }
 }
 
 export function useFeedTitle() {
@@ -86,6 +126,14 @@ export function useFeedTitle() {
         return t`An SLA target was missed in ${contact}’s conversation`
       case "scheduled_send_failed":
         return t`Your scheduled message to ${contact} was not sent`
+      case "broadcast_approval_requested": {
+        const name = item.broadcast?.name ?? ""
+        return who ? t`${who} asks you to approve ${name}` : t`${name} is waiting for your approval`
+      }
+      case "discussion_post": {
+        const title = item.discussion?.title ?? ""
+        return who ? t`${who} wrote in ${title}` : t`New post in ${title}`
+      }
     }
   }
 }

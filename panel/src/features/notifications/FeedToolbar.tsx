@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckCheckIcon, ChevronDownIcon } from "lucide-react"
+import { AlarmClockIcon, CheckCheckIcon, CheckIcon, ChevronDownIcon, InboxIcon } from "lucide-react"
 import { Link } from "react-router"
 
 import { MenuButton } from "@/components/MenuButton"
@@ -9,17 +9,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import type { FeedAddress } from "@/features/notifications/feedAddress"
+import type { FeedChange } from "@/features/notifications/feedState"
 import { REASONS, useReasonNames } from "@/features/notifications/feedText"
+import { FeedSnoozeMenu } from "@/features/notifications/FeedSnooze"
+import type { FeedItem } from "@/features/notifications/queries"
 import type { Selection } from "@/hooks/use-selection"
 import type { Product } from "@/lib/products"
 import { cn } from "@/lib/utils"
-
-export type FeedAddress = {
-  show: string
-  unread: boolean
-  product: string
-  at: (patch: Partial<Omit<FeedAddress, "at">>) => string
-}
 
 function Segment({ to, on, children }: { to: string; on: boolean; children: React.ReactNode }) {
   return (
@@ -70,9 +67,18 @@ function Pick({
   )
 }
 
+function Count({ n }: { n: number }) {
+  return <span className="rounded-full bg-foreground/5 px-1.5 text-xs leading-5 font-medium tabular-nums">{n}</span>
+}
+
 export function FeedToolbar({
   address,
   left,
+  total,
+  chosen,
+  change,
+  snoozing,
+  onSnoozing,
   selection,
   grouped,
   onGrouped,
@@ -82,6 +88,11 @@ export function FeedToolbar({
 }: {
   address: FeedAddress
   left: number
+  total: number | undefined
+  chosen: FeedItem[]
+  change: FeedChange
+  snoozing: boolean
+  onSnoozing: (open: boolean) => void
   selection: Selection
   grouped: boolean
   onGrouped: (on: boolean) => void
@@ -106,10 +117,46 @@ export function FeedToolbar({
       <div className="flex min-h-12 items-center gap-1 border-b bg-band px-4 py-1">
         {all}
         <SelectionBar selection={selection}>
-          <Button variant="outline" size="sm" onClick={onMarkSelected}>
-            <CheckCheckIcon data-icon="inline-start" />
-            <Trans>Mark as read</Trans>
-          </Button>
+          {chosen.some((i) => !i.read) && (
+            <Button variant="outline" size="sm" className="max-md:h-10" onClick={onMarkSelected}>
+              <CheckCheckIcon data-icon="inline-start" />
+              <Trans>Mark as read</Trans>
+            </Button>
+          )}
+          <FeedSnoozeMenu
+            items={chosen}
+            change={change}
+            align="start"
+            open={snoozing}
+            onOpenChange={onSnoozing}
+            button={
+              <Button variant="outline" size="sm" className="max-md:h-10">
+                <AlarmClockIcon data-icon="inline-start" />
+                <Trans>Snooze</Trans>
+              </Button>
+            }
+          />
+          {address.state === "done" ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="max-md:h-10"
+              onClick={() => void change.toInbox(chosen).then(selection.stop)}
+            >
+              <InboxIcon data-icon="inline-start" />
+              <Trans>Move to the inbox</Trans>
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              className="max-md:h-10"
+              onClick={() => void change.done(chosen).then(selection.stop)}
+            >
+              <CheckIcon data-icon="inline-start" />
+              <Trans>Done</Trans>
+            </Button>
+          )}
         </SelectionBar>
       </div>
     )
@@ -118,24 +165,30 @@ export function FeedToolbar({
       {all}
       <Segment to={address.at({ unread: false })} on={!address.unread}>
         <Trans>All</Trans>
+        {!address.unread && total !== undefined && total > 0 && <Count n={total} />}
       </Segment>
-      <Segment to={address.at({ unread: true })} on={address.unread}>
-        <Trans>Unread</Trans>
-        {left > 0 && (
-          <span className="rounded-full bg-foreground/5 px-1.5 text-xs leading-5 font-medium tabular-nums">{left}</span>
-        )}
-      </Segment>
+      {address.state === "inbox" && (
+        <Segment to={address.at({ unread: true })} on={address.unread}>
+          <Trans>Unread</Trans>
+          {(address.unread ? (total ?? 0) : left) > 0 && <Count n={address.unread ? (total ?? 0) : left} />}
+        </Segment>
+      )}
       <span className="flex-1" />
       <Label className="flex h-8 items-center gap-2 text-sm font-normal max-md:h-10">
         <Switch checked={grouped} onCheckedChange={onGrouped} />
-        <Trans>Group by conversation</Trans>
+        <span className="max-sm:hidden">
+          <Trans>Group by conversation</Trans>
+        </span>
+        <span className="sm:hidden">
+          <Trans>Group</Trans>
+        </span>
       </Label>
       <span className="flex items-center max-md:hidden">
         <Pick
           label={t`Type`}
           value={address.show === "all" ? "" : address.show}
           options={[{ value: "", label: t`Every type` }, ...REASONS.map((r) => ({ value: r, label: reasons[r] }))]}
-          onPick={(v) => onGo(address.at({ show: v || "all" }))}
+          onPick={(v) => onGo(address.at({ show: (v || "all") as FeedAddress["show"] }))}
         />
         {products.length > 1 && (
           <Pick

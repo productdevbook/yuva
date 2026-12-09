@@ -10,7 +10,7 @@ export type SideNavItem = {
   count?: React.ReactNode
 }
 
-export type SideNavGroup = { label?: string; items: SideNavItem[] }
+export type SideNavGroup = { label?: string; items: SideNavItem[]; note?: React.ReactNode }
 
 export function SideNav({
   label,
@@ -68,6 +68,7 @@ export function SideNav({
               </Link>
             )
           })}
+          {g.note && <p className="px-2 pt-1 text-xs text-muted-foreground max-md:hidden">{g.note}</p>}
         </div>
       ))}
     </nav>
