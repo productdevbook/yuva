@@ -12,6 +12,67 @@ import (
 	"uuid"
 )
 
+const automationRuleRunSummary = `-- name: AutomationRuleRunSummary :many
+SELECT r.rule_id, max(r.created_at)::timestamptz AS last_run_at,
+    (array_agg(r.outcome ORDER BY r.created_at DESC, r.id DESC))[1]::text AS last_outcome,
+    count(*) FILTER (WHERE r.outcome = 'applied')::int AS applied,
+    count(*) FILTER (WHERE r.outcome = 'failed')::int AS failed
+FROM automation_runs r
+JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id
+WHERE r.workspace_id = $1 AND r.rule_id = ANY($2::uuid[]) AND r.created_at >= $3 AND c.trashed_at IS NULL
+  AND (($4::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR c.inbox_id = ANY($5::uuid[]))
+GROUP BY r.rule_id
+`
+
+type AutomationRuleRunSummaryParams struct {
+	WorkspaceID uuid.UUID
+	RuleIds     []uuid.UUID
+	Since       time.Time
+	AllInboxes  bool
+	InboxIds    []uuid.UUID
+}
+
+type AutomationRuleRunSummaryRow struct {
+	RuleID      uuid.UUID
+	LastRunAt   time.Time
+	LastOutcome string
+	Applied     int32
+	Failed      int32
+}
+
+// One row per rule with runs since @since, counted as the log lists them.
+func (q *Queries) AutomationRuleRunSummary(ctx context.Context, arg AutomationRuleRunSummaryParams) ([]AutomationRuleRunSummaryRow, error) {
+	rows, err := q.db.Query(ctx, automationRuleRunSummary,
+		arg.WorkspaceID,
+		arg.RuleIds,
+		arg.Since,
+		arg.AllInboxes,
+		arg.InboxIds,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AutomationRuleRunSummaryRow
+	for rows.Next() {
+		var i AutomationRuleRunSummaryRow
+		if err := rows.Scan(
+			&i.RuleID,
+			&i.LastRunAt,
+			&i.LastOutcome,
+			&i.Applied,
+			&i.Failed,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const automationRunExists = `-- name: AutomationRunExists :one
 SELECT EXISTS (SELECT 1 FROM automation_runs WHERE workspace_id = $1 AND rule_id = $2 AND trigger_key = $3) AS found
 `
@@ -627,6 +688,184 @@ func (q *Queries) ListIdleConversations(ctx context.Context, arg ListIdleConvers
 	for rows.Next() {
 		var i ListIdleConversationsRow
 		if err := rows.Scan(&i.ID, &i.LastActivityAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listRulePreviewConversationRows = `-- name: ListRulePreviewConversationRows :many
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type ListRulePreviewConversationRowsParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+func (q *Queries) ListRulePreviewConversationRows(ctx context.Context, arg ListRulePreviewConversationRowsParams) ([]Conversation, error) {
+	rows, err := q.db.Query(ctx, listRulePreviewConversationRows, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Conversation
+	for rows.Next() {
+		var i Conversation
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.InboxID,
+			&i.ContactID,
+			&i.ChannelID,
+			&i.Subject,
+			&i.Status,
+			&i.SnoozeUntil,
+			&i.Priority,
+			&i.AssigneeID,
+			&i.LastMessageAt,
+			&i.LastActivityAt,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.Spam,
+			&i.EmailToken,
+			&i.RelatedConversationID,
+			&i.ContinuityThrough,
+			&i.ContinuitySentAt,
+			&i.Kind,
+			&i.Feedback,
+			&i.EmailAddress,
+			&i.ClosedAt,
+			&i.Rating,
+			&i.RatingComment,
+			&i.RatedAt,
+			&i.RatingRequestedAt,
+			&i.LastReadByContactAt,
+			&i.PageUrl,
+			&i.PageTitle,
+			&i.ChannelKind,
+			&i.BroadcastID,
+			&i.MigrationID,
+			&i.ImportedAt,
+			&i.FeedbackProgress,
+			&i.HelpArticleID,
+			&i.TrashedAt,
+			&i.TrashedByMemberID,
+			&i.TrashedByApiKeyID,
+			&i.PushThrough,
+			&i.PushSentAt,
+			&i.TeamID,
+			&i.Fields,
+			&i.SlaDueAt,
+			&i.SnoozeRuleID,
+			&i.AssignWaitingSince,
+			&i.AssignAfterRules,
+			&i.DraftOf,
+			&i.ClientInfo,
+			&i.ClientInfoAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listRulePreviewConversations = `-- name: ListRulePreviewConversations :many
+SELECT id, created_at FROM conversations
+WHERE workspace_id = $1 AND inbox_id = $2 AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= $3
+ORDER BY created_at DESC, id DESC
+LIMIT $4
+`
+
+type ListRulePreviewConversationsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Since       time.Time
+	Lim         int32
+}
+
+type ListRulePreviewConversationsRow struct {
+	ID        uuid.UUID
+	CreatedAt time.Time
+}
+
+func (q *Queries) ListRulePreviewConversations(ctx context.Context, arg ListRulePreviewConversationsParams) ([]ListRulePreviewConversationsRow, error) {
+	rows, err := q.db.Query(ctx, listRulePreviewConversations,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Since,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRulePreviewConversationsRow
+	for rows.Next() {
+		var i ListRulePreviewConversationsRow
+		if err := rows.Scan(&i.ID, &i.CreatedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listRulePreviewMessages = `-- name: ListRulePreviewMessages :many
+SELECT m.id, m.conversation_id, m.created_at
+FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = $1 AND c.inbox_id = $2 AND c.trashed_at IS NULL
+  AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft AND m.imported_at IS NULL AND m.created_at >= $3
+  AND (NOT $4::bool OR EXISTS (
+      SELECT 1 FROM message_emails e WHERE e.workspace_id = m.workspace_id AND e.message_id = m.id AND e.direction = 'in'))
+ORDER BY m.created_at DESC, m.id DESC
+LIMIT $5
+`
+
+type ListRulePreviewMessagesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Since       time.Time
+	Mail        bool
+	Lim         int32
+}
+
+type ListRulePreviewMessagesRow struct {
+	ID             uuid.UUID
+	ConversationID uuid.UUID
+	CreatedAt      time.Time
+}
+
+// The contact's messages in an inbox since @since, newest first, as message_received and, with
+// @mail, mail_received see them.
+func (q *Queries) ListRulePreviewMessages(ctx context.Context, arg ListRulePreviewMessagesParams) ([]ListRulePreviewMessagesRow, error) {
+	rows, err := q.db.Query(ctx, listRulePreviewMessages,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Since,
+		arg.Mail,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRulePreviewMessagesRow
+	for rows.Next() {
+		var i ListRulePreviewMessagesRow
+		if err := rows.Scan(&i.ID, &i.ConversationID, &i.CreatedAt); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

@@ -860,11 +860,13 @@ func (s *Server) GetStatusMonitorCheckSummary(ctx context.Context, req oas.GetSt
 		case oas.StatusCheckRange24h:
 		case oas.StatusCheckRange7d:
 			rng, bucket, span = oas.StatusCheckRange7d, time.Hour, 7*24*time.Hour
+		case oas.StatusCheckRange30d:
+			rng, bucket, span = oas.StatusCheckRange30d, 24*time.Hour, 30*24*time.Hour
 		default:
-			return nil, errValidation("range must be 24h or 7d")
+			return nil, errValidation("range must be 24h, 7d or 30d")
 		}
 	}
-	until := s.now().Truncate(bucket).Add(bucket)
+	until := s.now().UTC().Truncate(bucket).Add(bucket)
 	since := until.Add(-span)
 	rows, err := s.st.StatusCheckBuckets(ctx, store.StatusCheckBucketsParams{
 		BucketSeconds: int32(bucket / time.Second), WorkspaceID: p.workspaceID, MonitorID: m.ID, Since: since, Until: until,

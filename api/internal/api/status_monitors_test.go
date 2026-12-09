@@ -530,3 +530,34 @@ func TestStatusMonitorIngressLimits(t *testing.T) {
 	h.clock.Advance(time.Minute)
 	call(http.StatusOK, "GET", "/ingress/heartbeat/"+token, nil)
 }
+
+func TestStatusCheckSummary30Days(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	st := newStatusTeam(t, h)
+	id, _ := st.monitor(t, map[string]any{"kind": "heartbeat", "name": "Nightly job", "component_id": st.api, "interval": 60, "grace": 30})
+	now := h.clock.Now().UTC()
+	today := now.Truncate(24 * time.Hour)
+	for _, c := range []struct {
+		at time.Time
+		ok bool
+	}{
+		{now, true}, {today.Add(-time.Hour), false}, {today.Add(-2 * time.Hour), true},
+		{today.AddDate(0, 0, -29).Add(time.Minute), true}, {today.AddDate(0, 0, -29).Add(-time.Minute), true},
+	} {
+		if _, err := h.st.Pool.Exec(context.Background(), "INSERT INTO status_checks (id, workspace_id, monitor_id, at, ok, source) VALUES ($1, $2, $3, $4, $5, 'beat')",
+			uuid.New(), st.ws, id, c.at, c.ok); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r := st.owner.expect(http.StatusOK, "GET", st.path("/monitors/"+id+"/checks/summary?range=30d"), nil)
+	buckets := r.body["buckets"].([]any)
+	first, last := buckets[0].(map[string]any), buckets[len(buckets)-1].(map[string]any)
+	yesterday := buckets[len(buckets)-2].(map[string]any)
+	if r.str("range") != "30d" || r.body["bucket_seconds"] != 86400.0 || len(buckets) != 30 || r.body["checks"] != 4.0 || r.body["failures"] != 1.0 ||
+		r.body["uptime"] != 75.0 || first["start"] != today.AddDate(0, 0, -29).Format(time.RFC3339) || first["checks"] != 1.0 ||
+		last["start"] != today.Format(time.RFC3339) || last["checks"] != 1.0 || yesterday["checks"] != 2.0 || yesterday["failures"] != 1.0 {
+		t.Fatalf("30d summary %s", r.raw)
+	}
+	st.owner.expectProblem(http.StatusBadRequest, "validation_failed", "GET", st.path("/monitors/"+id+"/checks/summary?range=90d"), nil)
+}

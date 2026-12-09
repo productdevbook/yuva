@@ -7304,6 +7304,7 @@ func (e SsoProtocol) Valid() bool {
 // Defines values for StatusCheckRange.
 const (
 	StatusCheckRange24h StatusCheckRange = "24h"
+	StatusCheckRange30d StatusCheckRange = "30d"
 	StatusCheckRange7d  StatusCheckRange = "7d"
 )
 
@@ -7311,6 +7312,8 @@ const (
 func (e StatusCheckRange) Valid() bool {
 	switch e {
 	case StatusCheckRange24h:
+		return true
+	case StatusCheckRange30d:
 		return true
 	case StatusCheckRange7d:
 		return true
@@ -11401,6 +11404,9 @@ type AutomationRule struct {
 	// among that mailbox's filters.
 	Position int32 `json:"position"`
 
+	// Runs Only on the list.
+	Runs *AutomationRuleRuns `json:"runs,omitempty"`
+
 	// SavedBy Who last changed what a rule does (its trigger, scope, conditions, actions or `enabled`), or
 	// a canned reply's text. A rule's reply goes out while `bots_may_send` is off only when both
 	// the rule's and the canned reply's are a member who is still an owner or admin when the rule
@@ -11467,12 +11473,61 @@ type AutomationRuleOrder struct {
 	Ids []uuid.UUID `json:"ids"`
 }
 
+// AutomationRulePreview defines model for AutomationRulePreview.
+type AutomationRulePreview struct {
+	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
+	InboxId    uuid.UUID              `json:"inbox_id"`
+
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
+	// the status changed, also when a contact's message or the snooze time reopened it.
+	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
+	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
+	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
+	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
+	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	Trigger AutomationTrigger `json:"trigger"`
+}
+
+// AutomationRulePreviewMatch defines model for AutomationRulePreviewMatch.
+type AutomationRulePreviewMatch struct {
+	// At When the trigger happened.
+	At             time.Time `json:"at"`
+	ConversationId uuid.UUID `json:"conversation_id"`
+
+	// MessageId The triggering message; absent for `conversation_created`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+}
+
+// AutomationRulePreviewResult defines model for AutomationRulePreviewResult.
+type AutomationRulePreviewResult struct {
+	// Count How many of the scanned triggers matched.
+	Count int32 `json:"count"`
+
+	// Items The first 50 matches, newest first.
+	Items []AutomationRulePreviewMatch `json:"items"`
+
+	// Scanned How many triggers were evaluated, at most 1000.
+	Scanned int32 `json:"scanned"`
+}
+
 // AutomationRuleRef defines model for AutomationRuleRef.
 type AutomationRuleRef struct {
 	Id uuid.UUID `json:"id"`
 
 	// Name The rule's name when it acted.
 	Name string `json:"name"`
+}
+
+// AutomationRuleRuns The rule's runs of the last 30 days as its log counts them: on conversations that are not
+// trashed and that the caller's inboxes hold.
+type AutomationRuleRuns struct {
+	Applied30d  int32                 `json:"applied_30d"`
+	Failed30d   int32                 `json:"failed_30d"`
+	LastOutcome *AutomationRunOutcome `json:"last_outcome,omitempty"`
+
+	// LastRunAt Absent without a run in the last 30 days.
+	LastRunAt *time.Time `json:"last_run_at,omitempty"`
 }
 
 // AutomationRuleUpdate defines model for AutomationRuleUpdate.
@@ -26345,6 +26400,13 @@ type StatusNoticeList struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
+// StatusNoticePreview defines model for StatusNoticePreview.
+type StatusNoticePreview struct {
+	Html    string `json:"html"`
+	Subject string `json:"subject"`
+	Text    string `json:"text"`
+}
+
 // StatusNoticeReach defines model for StatusNoticeReach.
 type StatusNoticeReach struct {
 	Subscribers int64 `json:"subscribers"`
@@ -28737,6 +28799,12 @@ type CreateAutomationRuleParams struct {
 
 // OrderAutomationRulesParams defines parameters for OrderAutomationRules.
 type OrderAutomationRulesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// PreviewAutomationRuleParams defines parameters for PreviewAutomationRule.
+type PreviewAutomationRuleParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32206,6 +32274,12 @@ type CreateStatusIncidentUpdateParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// PreviewStatusIncidentUpdateParams defines parameters for PreviewStatusIncidentUpdate.
+type PreviewStatusIncidentUpdateParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // EditStatusIncidentUpdateParams defines parameters for EditStatusIncidentUpdate.
 type EditStatusIncidentUpdateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33301,6 +33375,9 @@ type CreateAutomationRuleJSONRequestBody = AutomationRuleCreate
 // OrderAutomationRulesJSONRequestBody defines body for OrderAutomationRules for application/json ContentType.
 type OrderAutomationRulesJSONRequestBody = AutomationRuleOrder
 
+// PreviewAutomationRuleJSONRequestBody defines body for PreviewAutomationRule for application/json ContentType.
+type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
+
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
 
@@ -33768,6 +33845,9 @@ type ReplyToStatusIncidentConversationsJSONRequestBody = LinkedReplyCreate
 
 // CreateStatusIncidentUpdateJSONRequestBody defines body for CreateStatusIncidentUpdate for application/json ContentType.
 type CreateStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
+
+// PreviewStatusIncidentUpdateJSONRequestBody defines body for PreviewStatusIncidentUpdate for application/json ContentType.
+type PreviewStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
 
 // EditStatusIncidentUpdateJSONRequestBody defines body for EditStatusIncidentUpdate for application/json ContentType.
 type EditStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateEdit
@@ -38522,6 +38602,9 @@ type ServerInterface interface {
 	// OrderAutomationRules Reorder automation rules
 	// (PUT /v1/automation-rules/order)
 	OrderAutomationRules(w http.ResponseWriter, r *http.Request, params OrderAutomationRulesParams)
+	// PreviewAutomationRule Try conditions on past triggers
+	// (POST /v1/automation-rules/preview)
+	PreviewAutomationRule(w http.ResponseWriter, r *http.Request, params PreviewAutomationRuleParams)
 	// DeleteAutomationRule Delete an automation rule
 	// (DELETE /v1/automation-rules/{automationRuleId})
 	DeleteAutomationRule(w http.ResponseWriter, r *http.Request, automationRuleId AutomationRuleId, params DeleteAutomationRuleParams)
@@ -39764,6 +39847,9 @@ type ServerInterface interface {
 	// CreateStatusIncidentUpdate Post an update
 	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates)
 	CreateStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params CreateStatusIncidentUpdateParams)
+	// PreviewStatusIncidentUpdate Preview the notice of an update
+	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview)
+	PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params PreviewStatusIncidentUpdateParams)
 	// EditStatusIncidentUpdate Edit an update's text
 	// (PATCH /v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId})
 	EditStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, updateId StatusUpdateId, params EditStatusIncidentUpdateParams)
@@ -45311,6 +45397,47 @@ func (siw *ServerInterfaceWrapper) OrderAutomationRules(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.OrderAutomationRules(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewAutomationRule operation middleware
+func (siw *ServerInterfaceWrapper) PreviewAutomationRule(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewAutomationRuleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewAutomationRule(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -70374,6 +70501,65 @@ func (siw *ServerInterfaceWrapper) CreateStatusIncidentUpdate(w http.ResponseWri
 	handler.ServeHTTP(w, r)
 }
 
+// PreviewStatusIncidentUpdate operation middleware
+func (siw *ServerInterfaceWrapper) PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "pageId" -------------
+	var pageId StatusPageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "pageId", r.PathValue("pageId"), &pageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "incidentId" -------------
+	var incidentId StatusIncidentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "incidentId", r.PathValue("incidentId"), &incidentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "incidentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewStatusIncidentUpdateParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewStatusIncidentUpdate(w, r, pageId, incidentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // EditStatusIncidentUpdate operation middleware
 func (siw *ServerInterfaceWrapper) EditStatusIncidentUpdate(w http.ResponseWriter, r *http.Request) {
 
@@ -73203,6 +73389,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sla-policies/{slaPolicyId}", wrapper.UpdateSlaPolicy)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/automation-rules", wrapper.ListAutomationRules)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/automation-rules", wrapper.CreateAutomationRule)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/automation-rules/preview", wrapper.PreviewAutomationRule)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/automation-rules/order", wrapper.OrderAutomationRules)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/automation-rules/{automationRuleId}", wrapper.DeleteAutomationRule)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/automation-rules/{automationRuleId}", wrapper.GetAutomationRule)
@@ -73535,6 +73722,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}", wrapper.UpdateStatusIncident)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/publish", wrapper.PublishStatusIncident)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates", wrapper.CreateStatusIncidentUpdate)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview", wrapper.PreviewStatusIncidentUpdate)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId}", wrapper.EditStatusIncidentUpdate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/conversations", wrapper.ListStatusIncidentConversations)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/conversations/{conversationId}", wrapper.UnlinkStatusIncidentConversation)
@@ -87038,6 +87226,101 @@ func (response OrderAutomationRules403ApplicationProblemPlusJSONResponse) VisitO
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRuleRequestObject struct {
+	Params PreviewAutomationRuleParams
+	Body   *PreviewAutomationRuleJSONRequestBody
+}
+
+type PreviewAutomationRuleResponseObject interface {
+	VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error
+}
+
+type PreviewAutomationRule200JSONResponse AutomationRulePreviewResult
+
+func (response PreviewAutomationRule200JSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewAutomationRule400ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule401ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule403ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule404ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule429ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule429ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -120040,6 +120323,103 @@ func (response CreateStatusIncidentUpdate409ApplicationProblemPlusJSONResponse) 
 	return err
 }
 
+type PreviewStatusIncidentUpdateRequestObject struct {
+	PageId     StatusPageId     `json:"pageId"`
+	IncidentId StatusIncidentId `json:"incidentId"`
+	Params     PreviewStatusIncidentUpdateParams
+	Body       *PreviewStatusIncidentUpdateJSONRequestBody
+}
+
+type PreviewStatusIncidentUpdateResponseObject interface {
+	VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error
+}
+
+type PreviewStatusIncidentUpdate200JSONResponse StatusNoticePreview
+
+func (response PreviewStatusIncidentUpdate200JSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewStatusIncidentUpdate400ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate401ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate403ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate404ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate409ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate409ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type EditStatusIncidentUpdateRequestObject struct {
 	PageId     StatusPageId     `json:"pageId"`
 	IncidentId StatusIncidentId `json:"incidentId"`
@@ -123669,6 +124049,9 @@ type StrictServerInterface interface {
 	// OrderAutomationRules Reorder automation rules
 	// (PUT /v1/automation-rules/order)
 	OrderAutomationRules(ctx context.Context, request OrderAutomationRulesRequestObject) (OrderAutomationRulesResponseObject, error)
+	// PreviewAutomationRule Try conditions on past triggers
+	// (POST /v1/automation-rules/preview)
+	PreviewAutomationRule(ctx context.Context, request PreviewAutomationRuleRequestObject) (PreviewAutomationRuleResponseObject, error)
 	// DeleteAutomationRule Delete an automation rule
 	// (DELETE /v1/automation-rules/{automationRuleId})
 	DeleteAutomationRule(ctx context.Context, request DeleteAutomationRuleRequestObject) (DeleteAutomationRuleResponseObject, error)
@@ -124911,6 +125294,9 @@ type StrictServerInterface interface {
 	// CreateStatusIncidentUpdate Post an update
 	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates)
 	CreateStatusIncidentUpdate(ctx context.Context, request CreateStatusIncidentUpdateRequestObject) (CreateStatusIncidentUpdateResponseObject, error)
+	// PreviewStatusIncidentUpdate Preview the notice of an update
+	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview)
+	PreviewStatusIncidentUpdate(ctx context.Context, request PreviewStatusIncidentUpdateRequestObject) (PreviewStatusIncidentUpdateResponseObject, error)
 	// EditStatusIncidentUpdate Edit an update's text
 	// (PATCH /v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId})
 	EditStatusIncidentUpdate(ctx context.Context, request EditStatusIncidentUpdateRequestObject) (EditStatusIncidentUpdateResponseObject, error)
@@ -128651,6 +129037,39 @@ func (sh *strictHandler) OrderAutomationRules(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(OrderAutomationRulesResponseObject); ok {
 		if err := validResponse.VisitOrderAutomationRulesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PreviewAutomationRule operation middleware
+func (sh *strictHandler) PreviewAutomationRule(w http.ResponseWriter, r *http.Request, params PreviewAutomationRuleParams) {
+	var request PreviewAutomationRuleRequestObject
+
+	request.Params = params
+
+	var body PreviewAutomationRuleJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewAutomationRule(ctx, request.(PreviewAutomationRuleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewAutomationRule")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewAutomationRuleResponseObject); ok {
+		if err := validResponse.VisitPreviewAutomationRuleResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -140890,6 +141309,41 @@ func (sh *strictHandler) CreateStatusIncidentUpdate(w http.ResponseWriter, r *ht
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateStatusIncidentUpdateResponseObject); ok {
 		if err := validResponse.VisitCreateStatusIncidentUpdateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PreviewStatusIncidentUpdate operation middleware
+func (sh *strictHandler) PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params PreviewStatusIncidentUpdateParams) {
+	var request PreviewStatusIncidentUpdateRequestObject
+
+	request.PageId = pageId
+	request.IncidentId = incidentId
+	request.Params = params
+
+	var body PreviewStatusIncidentUpdateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewStatusIncidentUpdate(ctx, request.(PreviewStatusIncidentUpdateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewStatusIncidentUpdate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewStatusIncidentUpdateResponseObject); ok {
+		if err := validResponse.VisitPreviewStatusIncidentUpdateResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

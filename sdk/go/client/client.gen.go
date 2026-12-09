@@ -7302,6 +7302,7 @@ func (e SsoProtocol) Valid() bool {
 // Defines values for StatusCheckRange.
 const (
 	StatusCheckRange24h StatusCheckRange = "24h"
+	StatusCheckRange30d StatusCheckRange = "30d"
 	StatusCheckRange7d  StatusCheckRange = "7d"
 )
 
@@ -7309,6 +7310,8 @@ const (
 func (e StatusCheckRange) Valid() bool {
 	switch e {
 	case StatusCheckRange24h:
+		return true
+	case StatusCheckRange30d:
 		return true
 	case StatusCheckRange7d:
 		return true
@@ -11447,6 +11450,9 @@ type AutomationRule struct {
 	// among that mailbox's filters.
 	Position int32 `json:"position"`
 
+	// Runs Only on the list.
+	Runs *AutomationRuleRuns `json:"runs,omitempty"`
+
 	// SavedBy Who last changed what a rule does (its trigger, scope, conditions, actions or `enabled`), or
 	// a canned reply's text. A rule's reply goes out while `bots_may_send` is off only when both
 	// the rule's and the canned reply's are a member who is still an owner or admin when the rule
@@ -11513,12 +11519,61 @@ type AutomationRuleOrder struct {
 	Ids []uuid.UUID `json:"ids"`
 }
 
+// AutomationRulePreview defines model for AutomationRulePreview.
+type AutomationRulePreview struct {
+	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
+	InboxId    uuid.UUID              `json:"inbox_id"`
+
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
+	// the status changed, also when a contact's message or the snooze time reopened it.
+	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
+	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
+	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
+	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
+	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	Trigger AutomationTrigger `json:"trigger"`
+}
+
+// AutomationRulePreviewMatch defines model for AutomationRulePreviewMatch.
+type AutomationRulePreviewMatch struct {
+	// At When the trigger happened.
+	At             time.Time `json:"at"`
+	ConversationId uuid.UUID `json:"conversation_id"`
+
+	// MessageId The triggering message; absent for `conversation_created`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+}
+
+// AutomationRulePreviewResult defines model for AutomationRulePreviewResult.
+type AutomationRulePreviewResult struct {
+	// Count How many of the scanned triggers matched.
+	Count int32 `json:"count"`
+
+	// Items The first 50 matches, newest first.
+	Items []AutomationRulePreviewMatch `json:"items"`
+
+	// Scanned How many triggers were evaluated, at most 1000.
+	Scanned int32 `json:"scanned"`
+}
+
 // AutomationRuleRef defines model for AutomationRuleRef.
 type AutomationRuleRef struct {
 	Id uuid.UUID `json:"id"`
 
 	// Name The rule's name when it acted.
 	Name string `json:"name"`
+}
+
+// AutomationRuleRuns The rule's runs of the last 30 days as its log counts them: on conversations that are not
+// trashed and that the caller's inboxes hold.
+type AutomationRuleRuns struct {
+	Applied30d  int32                 `json:"applied_30d"`
+	Failed30d   int32                 `json:"failed_30d"`
+	LastOutcome *AutomationRunOutcome `json:"last_outcome,omitempty"`
+
+	// LastRunAt Absent without a run in the last 30 days.
+	LastRunAt *time.Time `json:"last_run_at,omitempty"`
 }
 
 // AutomationRuleUpdate defines model for AutomationRuleUpdate.
@@ -26391,6 +26446,13 @@ type StatusNoticeList struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
+// StatusNoticePreview defines model for StatusNoticePreview.
+type StatusNoticePreview struct {
+	Html    string `json:"html"`
+	Subject string `json:"subject"`
+	Text    string `json:"text"`
+}
+
 // StatusNoticeReach defines model for StatusNoticeReach.
 type StatusNoticeReach struct {
 	Subscribers int64 `json:"subscribers"`
@@ -28837,6 +28899,12 @@ type CreateAutomationRuleParams struct {
 
 // OrderAutomationRulesParams defines parameters for OrderAutomationRules.
 type OrderAutomationRulesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// PreviewAutomationRuleParams defines parameters for PreviewAutomationRule.
+type PreviewAutomationRuleParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32306,6 +32374,12 @@ type CreateStatusIncidentUpdateParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// PreviewStatusIncidentUpdateParams defines parameters for PreviewStatusIncidentUpdate.
+type PreviewStatusIncidentUpdateParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // EditStatusIncidentUpdateParams defines parameters for EditStatusIncidentUpdate.
 type EditStatusIncidentUpdateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33416,6 +33490,9 @@ type CreateAutomationRuleJSONRequestBody = AutomationRuleCreate
 // OrderAutomationRulesJSONRequestBody defines body for OrderAutomationRules for application/json ContentType.
 type OrderAutomationRulesJSONRequestBody = AutomationRuleOrder
 
+// PreviewAutomationRuleJSONRequestBody defines body for PreviewAutomationRule for application/json ContentType.
+type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
+
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
 
@@ -33883,6 +33960,9 @@ type ReplyToStatusIncidentConversationsJSONRequestBody = LinkedReplyCreate
 
 // CreateStatusIncidentUpdateJSONRequestBody defines body for CreateStatusIncidentUpdate for application/json ContentType.
 type CreateStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
+
+// PreviewStatusIncidentUpdateJSONRequestBody defines body for PreviewStatusIncidentUpdate for application/json ContentType.
+type PreviewStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
 
 // EditStatusIncidentUpdateJSONRequestBody defines body for EditStatusIncidentUpdate for application/json ContentType.
 type EditStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateEdit
@@ -41175,7 +41255,7 @@ type ClientInterface interface {
 	// keys) see the workspace rules and the rules of their inboxes. With `inbox_id` of an inbox
 	// the caller sees, only that inbox's rules. A personal mailbox's filters are listed only with
 	// its `inbox_id` and only to its owner (session or own grant); anyone else, owners, admins
-	// and keys included, gets `404`.
+	// and keys included, gets `404`. Each rule carries `runs`, the summary of its log.
 	//
 	// Scope: `automations:read`.
 	//
@@ -41245,6 +41325,54 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/automation-rules/order (the `OrderAutomationRules` operationId).
 	OrderAutomationRules(ctx context.Context, params *OrderAutomationRulesParams, body OrderAutomationRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewAutomationRuleWithBody Try conditions on past triggers
+	//
+	// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+	// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+	// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+	// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+	// customer text.
+	//
+	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+	// rate_limited`).
+	//
+	// Scopes: `automations:read` and `conversations:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+	PreviewAutomationRuleWithBody(ctx context.Context, params *PreviewAutomationRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewAutomationRule Try conditions on past triggers
+	//
+	// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+	// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+	// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+	// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+	// customer text.
+	//
+	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+	// rate_limited`).
+	//
+	// Scopes: `automations:read` and `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+	PreviewAutomationRule(ctx context.Context, params *PreviewAutomationRuleParams, body PreviewAutomationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAutomationRule Delete an automation rule
 	//
@@ -50338,6 +50466,38 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates (the `CreateStatusIncidentUpdate` operationId).
 	CreateStatusIncidentUpdate(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *CreateStatusIncidentUpdateParams, body CreateStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PreviewStatusIncidentUpdateWithBody Preview the notice of an update
+	//
+	// The e-mail an update with this body would send to the page's subscribers, rendered by the
+	// notice code in the page's language with the page's sender and accent color, before it is
+	// posted. The incident is shown in `state` (its current state when absent) with this update
+	// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+	// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+	// since a preview has no subscriber.
+	//
+	// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+	PreviewStatusIncidentUpdateWithBody(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewStatusIncidentUpdate Preview the notice of an update
+	//
+	// The e-mail an update with this body would send to the page's subscribers, rendered by the
+	// notice code in the page's language with the page's sender and accent color, before it is
+	// posted. The incident is shown in `state` (its current state when absent) with this update
+	// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+	// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+	// since a preview has no subscriber.
+	//
+	// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+	PreviewStatusIncidentUpdate(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, body PreviewStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EditStatusIncidentUpdateWithBody Edit an update's text
 	//
 	// A published incident's update shows "edited" afterwards (`edited_at`).
@@ -50514,8 +50674,9 @@ type ClientInterface interface {
 
 	// GetStatusMonitorCheckSummary A monitor's response times and uptime
 	//
-	// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default) or of the
-	// last 7 days in hourly buckets (`range=7d`), oldest first, every bucket present. Uptime is the
+	// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default), of the
+	// last 7 days in hourly buckets (`range=7d`) or of the last 30 days in daily buckets that are
+	// UTC days, today included (`range=30d`), oldest first, every bucket present. Uptime is the
 	// share of checks that succeeded; response times are the 50th and 95th percentile of the
 	// successful checks that measured one (`http` and `tcp`), absent when there are none.
 	//
@@ -55671,7 +55832,7 @@ func (c *Client) StartSsoSignIn(ctx context.Context, body StartSsoSignInJSONRequ
 // keys) see the workspace rules and the rules of their inboxes. With `inbox_id` of an inbox
 // the caller sees, only that inbox's rules. A personal mailbox's filters are listed only with
 // its `inbox_id` and only to its owner (session or own grant); anyone else, owners, admins
-// and keys included, gets `404`.
+// and keys included, gets `404`. Each rule carries `runs`, the summary of its log.
 //
 // Scope: `automations:read`.
 //
@@ -55782,6 +55943,74 @@ func (c *Client) OrderAutomationRulesWithBody(ctx context.Context, params *Order
 // Corresponds with PUT /v1/automation-rules/order (the `OrderAutomationRules` operationId).
 func (c *Client) OrderAutomationRules(ctx context.Context, params *OrderAutomationRulesParams, body OrderAutomationRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrderAutomationRulesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewAutomationRuleWithBody Try conditions on past triggers
+//
+// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+// customer text.
+//
+// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+// rate_limited`).
+//
+// Scopes: `automations:read` and `conversations:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+func (c *Client) PreviewAutomationRuleWithBody(ctx context.Context, params *PreviewAutomationRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewAutomationRuleRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewAutomationRule Try conditions on past triggers
+//
+// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+// customer text.
+//
+// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+// rate_limited`).
+//
+// Scopes: `automations:read` and `conversations:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+func (c *Client) PreviewAutomationRule(ctx context.Context, params *PreviewAutomationRuleParams, body PreviewAutomationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewAutomationRuleRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -70494,6 +70723,58 @@ func (c *Client) CreateStatusIncidentUpdate(ctx context.Context, pageId StatusPa
 	return c.Client.Do(req)
 }
 
+// PreviewStatusIncidentUpdateWithBody Preview the notice of an update
+//
+// The e-mail an update with this body would send to the page's subscribers, rendered by the
+// notice code in the page's language with the page's sender and accent color, before it is
+// posted. The incident is shown in `state` (its current state when absent) with this update
+// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+// since a preview has no subscriber.
+//
+// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+func (c *Client) PreviewStatusIncidentUpdateWithBody(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewStatusIncidentUpdateRequestWithBody(c.Server, pageId, incidentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewStatusIncidentUpdate Preview the notice of an update
+//
+// The e-mail an update with this body would send to the page's subscribers, rendered by the
+// notice code in the page's language with the page's sender and accent color, before it is
+// posted. The incident is shown in `state` (its current state when absent) with this update
+// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+// since a preview has no subscriber.
+//
+// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+func (c *Client) PreviewStatusIncidentUpdate(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, body PreviewStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewStatusIncidentUpdateRequest(c.Server, pageId, incidentId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EditStatusIncidentUpdateWithBody Edit an update's text
 //
 // A published incident's update shows "edited" afterwards (`edited_at`).
@@ -70770,8 +71051,9 @@ func (c *Client) ListStatusMonitorChecks(ctx context.Context, pageId StatusPageI
 
 // GetStatusMonitorCheckSummary A monitor's response times and uptime
 //
-// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default) or of the
-// last 7 days in hourly buckets (`range=7d`), oldest first, every bucket present. Uptime is the
+// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default), of the
+// last 7 days in hourly buckets (`range=7d`) or of the last 30 days in daily buckets that are
+// UTC days, today included (`range=30d`), oldest first, every bucket present. Uptime is the
 // share of checks that succeeded; response times are the 50th and 95th percentile of the
 // successful checks that measured one (`http` and `tcp`), absent when there are none.
 //
@@ -79108,6 +79390,61 @@ func NewOrderAutomationRulesRequestWithBody(server string, params *OrderAutomati
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewPreviewAutomationRuleRequest calls the generic PreviewAutomationRule builder with application/json body
+func NewPreviewAutomationRuleRequest(server string, params *PreviewAutomationRuleParams, body PreviewAutomationRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewAutomationRuleRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewPreviewAutomationRuleRequestWithBody constructs an http.Request for the PreviewAutomationRule method, with any body, and a specified content type
+func NewPreviewAutomationRuleRequestWithBody(server string, params *PreviewAutomationRuleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/automation-rules/preview")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -105938,6 +106275,75 @@ func NewCreateStatusIncidentUpdateRequestWithBody(server string, pageId StatusPa
 	return req, nil
 }
 
+// NewPreviewStatusIncidentUpdateRequest calls the generic PreviewStatusIncidentUpdate builder with application/json body
+func NewPreviewStatusIncidentUpdateRequest(server string, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, body PreviewStatusIncidentUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewStatusIncidentUpdateRequestWithBody(server, pageId, incidentId, params, "application/json", bodyReader)
+}
+
+// NewPreviewStatusIncidentUpdateRequestWithBody constructs an http.Request for the PreviewStatusIncidentUpdate method, with any body, and a specified content type
+func NewPreviewStatusIncidentUpdateRequestWithBody(server string, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "pageId", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "incidentId", incidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/status-pages/%s/incidents/%s/updates/preview", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewEditStatusIncidentUpdateRequest calls the generic EditStatusIncidentUpdate builder with application/json body
 func NewEditStatusIncidentUpdateRequest(server string, pageId StatusPageId, incidentId StatusIncidentId, updateId StatusUpdateId, params *EditStatusIncidentUpdateParams, body EditStatusIncidentUpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -111672,7 +112078,7 @@ type ClientWithResponsesInterface interface {
 	// keys) see the workspace rules and the rules of their inboxes. With `inbox_id` of an inbox
 	// the caller sees, only that inbox's rules. A personal mailbox's filters are listed only with
 	// its `inbox_id` and only to its owner (session or own grant); anyone else, owners, admins
-	// and keys included, gets `404`.
+	// and keys included, gets `404`. Each rule carries `runs`, the summary of its log.
 	//
 	// Scope: `automations:read`.
 	//
@@ -111744,6 +112150,54 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/automation-rules/order (the `OrderAutomationRules` operationId).
 	OrderAutomationRulesWithResponse(ctx context.Context, params *OrderAutomationRulesParams, body OrderAutomationRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*OrderAutomationRulesResponse, error)
+
+	// PreviewAutomationRuleWithBodyWithResponse Try conditions on past triggers
+	//
+	// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+	// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+	// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+	// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+	// customer text.
+	//
+	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+	// rate_limited`).
+	//
+	// Scopes: `automations:read` and `conversations:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+	PreviewAutomationRuleWithBodyWithResponse(ctx context.Context, params *PreviewAutomationRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewAutomationRuleResponse, error)
+
+	// PreviewAutomationRuleWithResponse Try conditions on past triggers
+	//
+	// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+	// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+	// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+	// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+	// customer text.
+	//
+	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+	// rate_limited`).
+	//
+	// Scopes: `automations:read` and `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+	PreviewAutomationRuleWithResponse(ctx context.Context, params *PreviewAutomationRuleParams, body PreviewAutomationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewAutomationRuleResponse, error)
 
 	// DeleteAutomationRuleWithResponse Delete an automation rule
 	//
@@ -121357,6 +121811,38 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates (the `CreateStatusIncidentUpdate` operationId).
 	CreateStatusIncidentUpdateWithResponse(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *CreateStatusIncidentUpdateParams, body CreateStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusIncidentUpdateResponse, error)
 
+	// PreviewStatusIncidentUpdateWithBodyWithResponse Preview the notice of an update
+	//
+	// The e-mail an update with this body would send to the page's subscribers, rendered by the
+	// notice code in the page's language with the page's sender and accent color, before it is
+	// posted. The incident is shown in `state` (its current state when absent) with this update
+	// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+	// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+	// since a preview has no subscriber.
+	//
+	// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+	PreviewStatusIncidentUpdateWithBodyWithResponse(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewStatusIncidentUpdateResponse, error)
+
+	// PreviewStatusIncidentUpdateWithResponse Preview the notice of an update
+	//
+	// The e-mail an update with this body would send to the page's subscribers, rendered by the
+	// notice code in the page's language with the page's sender and accent color, before it is
+	// posted. The incident is shown in `state` (its current state when absent) with this update
+	// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+	// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+	// since a preview has no subscriber.
+	//
+	// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+	PreviewStatusIncidentUpdateWithResponse(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, body PreviewStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewStatusIncidentUpdateResponse, error)
+
 	// EditStatusIncidentUpdateWithBodyWithResponse Edit an update's text
 	//
 	// A published incident's update shows "edited" afterwards (`edited_at`).
@@ -121541,8 +122027,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetStatusMonitorCheckSummaryWithResponse A monitor's response times and uptime
 	//
-	// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default) or of the
-	// last 7 days in hourly buckets (`range=7d`), oldest first, every bucket present. Uptime is the
+	// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default), of the
+	// last 7 days in hourly buckets (`range=7d`) or of the last 30 days in daily buckets that are
+	// UTC days, today included (`range=30d`), oldest first, every bucket present. Uptime is the
 	// share of checks that succeeded; response times are the 50th and 95th percentile of the
 	// successful checks that measured one (`http` and `tcp`), absent when there are none.
 	//
@@ -130671,6 +131158,82 @@ func (r OrderAutomationRulesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r OrderAutomationRulesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewAutomationRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AutomationRulePreviewResult
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewAutomationRuleResponse) GetJSON200() *AutomationRulePreviewResult {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PreviewAutomationRuleResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PreviewAutomationRuleResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PreviewAutomationRuleResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PreviewAutomationRuleResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r PreviewAutomationRuleResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewAutomationRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewAutomationRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewAutomationRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewAutomationRuleResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -158538,6 +159101,82 @@ func (r CreateStatusIncidentUpdateResponse) ContentType() string {
 	return ""
 }
 
+type PreviewStatusIncidentUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StatusNoticePreview
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewStatusIncidentUpdateResponse) GetJSON200() *StatusNoticePreview {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PreviewStatusIncidentUpdateResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PreviewStatusIncidentUpdateResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PreviewStatusIncidentUpdateResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PreviewStatusIncidentUpdateResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PreviewStatusIncidentUpdateResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewStatusIncidentUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewStatusIncidentUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewStatusIncidentUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewStatusIncidentUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EditStatusIncidentUpdateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -165392,7 +166031,7 @@ func (c *ClientWithResponses) StartSsoSignInWithResponse(ctx context.Context, bo
 // keys) see the workspace rules and the rules of their inboxes. With `inbox_id` of an inbox
 // the caller sees, only that inbox's rules. A personal mailbox's filters are listed only with
 // its `inbox_id` and only to its owner (session or own grant); anyone else, owners, admins
-// and keys included, gets `404`.
+// and keys included, gets `404`. Each rule carries `runs`, the summary of its log.
 //
 // Scope: `automations:read`.
 //
@@ -165493,6 +166132,66 @@ func (c *ClientWithResponses) OrderAutomationRulesWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseOrderAutomationRulesResponse(rsp)
+}
+
+// PreviewAutomationRuleWithBodyWithResponse Try conditions on past triggers
+//
+// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+// customer text.
+//
+// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+// rate_limited`).
+//
+// Scopes: `automations:read` and `conversations:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+func (c *ClientWithResponses) PreviewAutomationRuleWithBodyWithResponse(ctx context.Context, params *PreviewAutomationRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewAutomationRuleResponse, error) {
+	rsp, err := c.PreviewAutomationRuleWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewAutomationRuleResponse(rsp)
+}
+
+// PreviewAutomationRuleWithResponse Try conditions on past triggers
+//
+// Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+// the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+// mail), for `message_received` the contact's messages (not drafts or imported ones), for
+// `conversation_created` the conversations created there (not imported ones). At most 1000 are
+// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+// customer text.
+//
+// The same access as creating a rule in that inbox: owners, admins and API keys not limited
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+// rate_limited`).
+//
+// Scopes: `automations:read` and `conversations:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/automation-rules/preview (the `PreviewAutomationRule` operationId).
+func (c *ClientWithResponses) PreviewAutomationRuleWithResponse(ctx context.Context, params *PreviewAutomationRuleParams, body PreviewAutomationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewAutomationRuleResponse, error) {
+	rsp, err := c.PreviewAutomationRule(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewAutomationRuleResponse(rsp)
 }
 
 // DeleteAutomationRuleWithResponse Delete an automation rule
@@ -178473,6 +179172,50 @@ func (c *ClientWithResponses) CreateStatusIncidentUpdateWithResponse(ctx context
 	return ParseCreateStatusIncidentUpdateResponse(rsp)
 }
 
+// PreviewStatusIncidentUpdateWithBodyWithResponse Preview the notice of an update
+//
+// The e-mail an update with this body would send to the page's subscribers, rendered by the
+// notice code in the page's language with the page's sender and accent color, before it is
+// posted. The incident is shown in `state` (its current state when absent) with this update
+// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+// since a preview has no subscriber.
+//
+// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+func (c *ClientWithResponses) PreviewStatusIncidentUpdateWithBodyWithResponse(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewStatusIncidentUpdateResponse, error) {
+	rsp, err := c.PreviewStatusIncidentUpdateWithBody(ctx, pageId, incidentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewStatusIncidentUpdateResponse(rsp)
+}
+
+// PreviewStatusIncidentUpdateWithResponse Preview the notice of an update
+//
+// The e-mail an update with this body would send to the page's subscribers, rendered by the
+// notice code in the page's language with the page's sender and accent color, before it is
+// posted. The incident is shown in `state` (its current state when absent) with this update
+// alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+// `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+// since a preview has no subscriber.
+//
+// Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview (the `PreviewStatusIncidentUpdate` operationId).
+func (c *ClientWithResponses) PreviewStatusIncidentUpdateWithResponse(ctx context.Context, pageId StatusPageId, incidentId StatusIncidentId, params *PreviewStatusIncidentUpdateParams, body PreviewStatusIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewStatusIncidentUpdateResponse, error) {
+	rsp, err := c.PreviewStatusIncidentUpdate(ctx, pageId, incidentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewStatusIncidentUpdateResponse(rsp)
+}
+
 // EditStatusIncidentUpdateWithBodyWithResponse Edit an update's text
 //
 // A published incident's update shows "edited" afterwards (`edited_at`).
@@ -178717,8 +179460,9 @@ func (c *ClientWithResponses) ListStatusMonitorChecksWithResponse(ctx context.Co
 
 // GetStatusMonitorCheckSummaryWithResponse A monitor's response times and uptime
 //
-// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default) or of the
-// last 7 days in hourly buckets (`range=7d`), oldest first, every bucket present. Uptime is the
+// The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default), of the
+// last 7 days in hourly buckets (`range=7d`) or of the last 30 days in daily buckets that are
+// UTC days, today included (`range=30d`), oldest first, every bucket present. Uptime is the
 // share of checks that succeeded; response times are the 50th and 95th percentile of the
 // successful checks that measured one (`http` and `tcp`), absent when there are none.
 //
@@ -186382,6 +187126,67 @@ func ParseOrderAutomationRulesResponse(rsp *http.Response) (*OrderAutomationRule
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewAutomationRuleResponse parses an HTTP response from a PreviewAutomationRuleWithResponse call
+func ParsePreviewAutomationRuleResponse(rsp *http.Response) (*PreviewAutomationRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewAutomationRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AutomationRulePreviewResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 
@@ -208286,6 +209091,67 @@ func ParseCreateStatusIncidentUpdateResponse(rsp *http.Response) (*CreateStatusI
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewStatusIncidentUpdateResponse parses an HTTP response from a PreviewStatusIncidentUpdateWithResponse call
+func ParsePreviewStatusIncidentUpdateResponse(rsp *http.Response) (*PreviewStatusIncidentUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewStatusIncidentUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StatusNoticePreview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest Problem

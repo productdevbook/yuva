@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -19,7 +20,11 @@ const (
 	maxAutomationConditions = 20
 	maxAutomationActions    = 10
 	maxAutomationNote       = 10000
+	rulePreviewScanned      = 1000
+	rulePreviewItems        = 50
 )
+
+var limitRulePreview = limit{10, time.Minute}
 
 var (
 	errAutomationRuleGone  = problem(http.StatusNotFound, "not_found", "no such automation rule")
@@ -587,14 +592,159 @@ func (s *Server) ListAutomationRules(ctx context.Context, req oas.ListAutomation
 		return nil, errInboxGone
 	}
 	out := []oas.AutomationRule{}
+	var ids []uuid.UUID
 	for _, r := range rows {
 		_, personal := v.personal(r)
 		if inbox != nil && !sameID(r.InboxID, inbox) || inbox == nil && personal || !v.visible(r) {
 			continue
 		}
 		out = append(out, automationRuleBody(r))
+		ids = append(ids, r.ID)
+	}
+	if len(ids) == 0 {
+		return oas.ListAutomationRules200JSONResponse{Items: out}, nil
+	}
+	arg := store.AutomationRuleRunSummaryParams{WorkspaceID: p.workspaceID, RuleIds: ids, Since: s.now().Add(-automationRunsKept), AllInboxes: v.seen == nil}
+	if mine {
+		arg.AllInboxes, arg.InboxIds = false, []uuid.UUID{*inbox}
+	} else {
+		for id := range v.seen {
+			arg.InboxIds = append(arg.InboxIds, id)
+		}
+	}
+	sums, err := s.st.AutomationRuleRunSummary(ctx, arg)
+	if err != nil {
+		return nil, err
+	}
+	byRule := make(map[uuid.UUID]store.AutomationRuleRunSummaryRow, len(sums))
+	for _, r := range sums {
+		byRule[r.RuleID] = r
+	}
+	for i := range out {
+		runs := oas.AutomationRuleRuns{}
+		if r, ok := byRule[out[i].Id]; ok {
+			runs = oas.AutomationRuleRuns{LastRunAt: &r.LastRunAt, LastOutcome: new(oas.AutomationRunOutcome(r.LastOutcome)), Applied30d: r.Applied, Failed30d: r.Failed}
+		}
+		out[i].Runs = &runs
 	}
 	return oas.ListAutomationRules200JSONResponse{Items: out}, nil
+}
+
+type rulePreviewTrigger struct {
+	conversation uuid.UUID
+	message      *uuid.UUID
+	at           time.Time
+}
+
+// PreviewAutomationRule evaluates conditions with ruleMatches on past triggers of one inbox, as a
+// rule would have run on them now; it writes nothing.
+func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutomationRuleRequestObject) (oas.PreviewAutomationRuleResponseObject, error) {
+	p := principalFrom(ctx)
+	b := req.Body
+	q := s.st.Queries
+	in, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: b.InboxId})
+	if store.IsNotFound(err) || err == nil && isPersonal(in) && !managesMailbox(p, in) {
+		return nil, errInboxGone
+	}
+	if err != nil {
+		return nil, err
+	}
+	if !isPersonal(in) {
+		if err := requireManagerOrFullKey(p); err != nil {
+			return nil, err
+		}
+	}
+	mail := b.Trigger == oas.AutomationTriggerMailReceived
+	switch b.Trigger {
+	case oas.AutomationTriggerMailReceived, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerConversationCreated:
+	case oas.AutomationTriggerStatusChanged, oas.AutomationTriggerIdle:
+		return nil, errValidation("status_changed and idle have no past triggers to try")
+	default:
+		return nil, errValidation("trigger must be conversation_created, message_received, status_changed, idle or mail_received")
+	}
+	if mail && in.Purpose != string(oas.InboxPurposeMail) {
+		return nil, errValidation("the mail_received trigger needs the inbox_id of a mail inbox")
+	}
+	if isPersonal(in) && !mail {
+		return nil, errValidation("a personal mailbox's filters use the mail_received trigger")
+	}
+	conds := listOf(b.Conditions)
+	if len(conds) > maxAutomationConditions {
+		return nil, errValidation("a rule has at most 20 conditions")
+	}
+	for i := range conds {
+		if err := checkCondition(ctx, q, p.workspaceID, &conds[i], "conditions["+strconv.Itoa(i)+"]", mail); err != nil {
+			return nil, err
+		}
+	}
+	if ok, wait := s.limits.takeAll(ctx, "rule_preview:"+p.workspaceID.String()+":"+p.viewerID().String(), limitRulePreview, 1); !ok {
+		return nil, rateLimited(wait)
+	}
+	since := s.now().Add(-automationRunsKept)
+	var triggers []rulePreviewTrigger
+	if b.Trigger == oas.AutomationTriggerConversationCreated {
+		rows, err := q.ListRulePreviewConversations(ctx, store.ListRulePreviewConversationsParams{WorkspaceID: p.workspaceID, InboxID: in.ID, Since: since, Lim: rulePreviewScanned})
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range rows {
+			triggers = append(triggers, rulePreviewTrigger{conversation: r.ID, at: r.CreatedAt})
+		}
+	} else {
+		rows, err := q.ListRulePreviewMessages(ctx, store.ListRulePreviewMessagesParams{WorkspaceID: p.workspaceID, InboxID: in.ID, Since: since, Mail: mail, Lim: rulePreviewScanned})
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range rows {
+			triggers = append(triggers, rulePreviewTrigger{conversation: r.ConversationID, message: &r.ID, at: r.CreatedAt})
+		}
+	}
+	ids := make([]uuid.UUID, 0, len(triggers))
+	for _, t := range triggers {
+		ids = append(ids, t.conversation)
+	}
+	rows, err := q.ListRulePreviewConversationRows(ctx, store.ListRulePreviewConversationRowsParams{WorkspaceID: p.workspaceID, Ids: sortedIDs(ids)})
+	if err != nil {
+		return nil, err
+	}
+	convs := make(map[uuid.UUID]*store.Conversation, len(rows))
+	for i := range rows {
+		if rows[i].TrashedAt == nil && rows[i].InboxID == in.ID {
+			convs[rows[i].ID] = &rows[i]
+		}
+	}
+	out := oas.PreviewAutomationRule200JSONResponse{Items: []oas.AutomationRulePreviewMatch{}}
+	for _, t := range triggers {
+		out.Scanned++
+		c := convs[t.conversation]
+		if c == nil {
+			continue
+		}
+		job := ruleJob{in: in}
+		if mail {
+			facts, err := q.MailFactsOf(ctx, store.MailFactsOfParams{WorkspaceID: p.workspaceID, ConversationID: c.ID, ID: *t.message})
+			if store.IsNotFound(err) {
+				continue
+			}
+			if err != nil {
+				return nil, err
+			}
+			job.mail = &facts
+		}
+		a := AutomationRunArgs{WorkspaceID: p.workspaceID, ConversationID: c.ID, Trigger: string(b.Trigger), MessageID: t.message}
+		match, err := s.ruleMatches(ctx, q, *c, a, conds, t.at, job)
+		if err != nil {
+			return nil, err
+		}
+		if !match {
+			continue
+		}
+		out.Count++
+		if len(out.Items) < rulePreviewItems {
+			out.Items = append(out.Items, oas.AutomationRulePreviewMatch{ConversationId: c.ID, MessageId: t.message, At: t.at})
+		}
+	}
+	return out, nil
 }
 
 // visibleAutomationRule is a rule of the caller's workspace that the caller sees.
