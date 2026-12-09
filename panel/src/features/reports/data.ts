@@ -10,12 +10,14 @@ import {
   type ReportGroupBy,
   type ReportMetric,
 } from "@/lib/api"
+import type { components } from "@/lib/schema.gen"
 import { saveDownload } from "@/lib/download"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 const PAGES = 10
-const WEEK_START = "monday" as const
+
+type ReportWeekStart = components["schemas"]["ReportWeekStart"]
 
 export function dayStart(daysAgo: number, from = new Date()) {
   const d = new Date(from)
@@ -88,21 +90,31 @@ export type ReportQuery = {
   origin?: ConversationOrigin
 }
 
-function reportParams(q: ReportQuery) {
+export type ReportZone = { timezone: string; week_start: ReportWeekStart }
+
+export function useReportZone(): ReportZone {
+  const { me, membership } = useSession()
+  const { timezone, week_start } = membership.workspace
+  return {
+    timezone: me.person.time_zone ?? timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+    week_start,
+  }
+}
+
+function reportParams(q: ReportQuery, zone: ReportZone) {
   return {
     ...q,
+    ...zone,
     group_by: q.group_by === undefined ? undefined : [q.group_by].flat(),
-    week_start: WEEK_START,
     product_inbox_id: q.product_inbox_id || undefined,
     label_id: q.label_id || undefined,
     team_id: q.team_id || undefined,
     member_id: q.member_id || undefined,
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   }
 }
 
-function reportQuery(ws: string, q: ReportQuery) {
-  const query = reportParams(q)
+function reportQuery(ws: string, q: ReportQuery, zone: ReportZone) {
+  const query = reportParams(q, zone)
   return {
     queryKey: [...keys.stats(ws), "report", query],
     queryFn: () => unwrap(api.GET("/v1/reports", { params: { query } })),
@@ -113,17 +125,19 @@ function reportQuery(ws: string, q: ReportQuery) {
 
 export function useReport(q: ReportQuery, enabled = true) {
   const { workspaceId: ws } = useSession()
-  return useQuery({ ...reportQuery(ws, q), enabled })
+  const zone = useReportZone()
+  return useQuery({ ...reportQuery(ws, q, zone), enabled })
 }
 
 export function useProductReports(productIds: string[], q: ReportQuery) {
   const { workspaceId: ws } = useSession()
-  return useQueries({ queries: productIds.map((id) => reportQuery(ws, { ...q, product_inbox_id: id })) })
+  const zone = useReportZone()
+  return useQueries({ queries: productIds.map((id) => reportQuery(ws, { ...q, product_inbox_id: id }, zone)) })
 }
 
-export function downloadReport(q: ReportQuery) {
+export function downloadReport(q: ReportQuery, zone: ReportZone) {
   return saveDownload(
-    api.GET("/v1/reports/export", { params: { query: reportParams(q) }, parseAs: "blob" }),
+    api.GET("/v1/reports/export", { params: { query: reportParams(q, zone) }, parseAs: "blob" }),
     `yuva-report-${q.from}-${q.to}.csv`
   )
 }
