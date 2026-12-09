@@ -48,7 +48,7 @@ func (s *Server) ListContactImports(ctx context.Context, req oas.ListContactImpo
 	if err != nil {
 		return nil, err
 	}
-	out := oas.ListContactImports200JSONResponse{Items: make([]oas.ListImport, 0, len(rows))}
+	out := oas.ListContactImports200JSONResponse{Items: make([]oas.ListImport, 0, len(rows)), Limits: s.importLimits()}
 	if len(rows) > int(lim) {
 		rows = rows[:lim]
 		out.NextCursor = new(encodeCursor(rows[lim-1].CreatedAt, rows[lim-1].ID))
@@ -76,11 +76,12 @@ func (s *Server) CreateContactImport(ctx context.Context, req oas.CreateContactI
 	if err != nil {
 		return nil, err
 	}
-	columns := []oas.ListImportColumn{}
-	if up.mapping != nil {
-		if columns, err = checkImportMapping(up.mapping.Columns, nil); err != nil {
-			return nil, err
-		}
+	columns, constants, err := up.columns()
+	if err != nil {
+		return nil, err
+	}
+	if err := checkConstantFields(ctx, s.st.Queries, p.workspaceID, constants); err != nil {
+		return nil, err
 	}
 	id := newID()
 	key := "list-imports/" + p.workspaceID.String() + "/" + id.String()
@@ -96,7 +97,8 @@ func (s *Server) CreateContactImport(ctx context.Context, req oas.CreateContactI
 		var err error
 		imp, err = q.CreateListImport(ctx, store.CreateListImportParams{
 			ID: id, WorkspaceID: p.workspaceID, MemberID: p.memberRef(), ApiKeyID: keyID,
-			Filename: truncateRunes(cleanFilename(up.filename), 255), StorageKey: &key, Columns: mustJSON(columns), Now: s.now(),
+			Filename: truncateRunes(cleanFilename(up.filename), 255), StorageKey: &key, Columns: mustJSON(columns), Constants: mustJSON(constants),
+			SizeBytes: new(int64(len(up.data))), Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errImportRunning
@@ -125,24 +127,8 @@ func (s *Server) UpdateContactImport(ctx context.Context, req oas.UpdateContactI
 		if cur.State != importReady {
 			return errImportNotReady
 		}
-		existing := importColumns(cur.Columns)
-		header := make([]string, len(existing))
-		for i, c := range existing {
-			header[i] = c.Header
-		}
-		columns, err := checkImportMapping(req.Body.Columns, header)
-		if err != nil {
-			return err
-		}
-		imp, err = q.RevalidateListImport(ctx, store.RevalidateListImportParams{WorkspaceID: p.workspaceID, ID: cur.ID, Columns: mustJSON(columns), Now: s.now()})
-		if store.IsUniqueViolation(err) {
-			return errImportRunning
-		}
-		if err != nil {
-			return err
-		}
-		events.job(ListImportArgs{WorkspaceID: p.workspaceID, ImportID: cur.ID}, listImportOpts())
-		return nil
+		imp, err = s.remapImport(ctx, q, events, cur, *req.Body)
+		return err
 	})
 	if err != nil {
 		return nil, err

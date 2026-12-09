@@ -1,8 +1,8 @@
 -- name: CreateListImport :one
-INSERT INTO list_imports (id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, columns,
-    attestation, consent_source, reconfirm, created_at, updated_at)
+INSERT INTO list_imports (id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, columns, constants,
+    size_bytes, attestation, consent_source, reconfirm, created_at, updated_at)
 VALUES (@id, @workspace_id, sqlc.narg(list_id), sqlc.narg(member_id), sqlc.narg(api_key_id), 'validating', @filename, @storage_key,
-    @columns, @attestation, @consent_source, @reconfirm, @now, @now)
+    @columns, @constants, @size_bytes, @attestation, @consent_source, @reconfirm, @now, @now)
 RETURNING *;
 
 -- name: GetListImport :one
@@ -20,8 +20,13 @@ ORDER BY created_at DESC, id DESC
 LIMIT @lim;
 
 -- name: RevalidateListImport :one
-UPDATE list_imports SET state = 'validating', columns = @columns, preview = NULL, counts = '{}', rows_total = 0,
-    error = NULL, updated_at = @now
+UPDATE list_imports SET state = 'validating', columns = @columns, constants = @constants, preview = NULL, counts = '{}',
+    rows_total = 0, error = NULL, updated_at = @now
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: SetListImportConstants :one
+UPDATE list_imports SET constants = @constants, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 

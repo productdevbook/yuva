@@ -5511,6 +5511,9 @@ they belong to no channel. (#136, migration 00095)
     `status_notice_deliveries.header_message_id` (unique across the server too), and `/i/{token}` finds an
     e-mail image by its token (`email_images.token`, unique across the server) before the workspace
     is known; everything after those lookups is scoped by the workspace they returned.
+  - Hosted sign-up pages (M46.7): `/l/{token}` finds its list by `mailing_lists.page_token`, unique
+    across the server, before the workspace is known; everything after that lookup is scoped by the
+    workspace it returned.
   - The widget and the apps name only a chat or app channel's public key, which is unique across
     the server: a new contact session finds its channel by `chat_channels.public_key` (app
     channels live in the same table), and a CORS preflight, which

@@ -10,9 +10,11 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"reflect"
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/csvimport"
@@ -39,6 +41,9 @@ const (
 	importProgressEvery = time.Second
 	importPreviewRows   = 20
 	importPreviewCell   = 200
+	maxImportConstants  = 10
+	// list_imports_running_idx (00038) enforces it: one validating or importing row per workspace.
+	maxRunningImportsPerWorkspace = 1
 )
 
 var (
@@ -81,6 +86,19 @@ func importColumns(raw []byte) []oas.ListImportColumn {
 	return out
 }
 
+func importConstants(raw []byte) []oas.ListImportConstant {
+	out := []oas.ListImportConstant{}
+	_ = json.Unmarshal(raw, &out)
+	return out
+}
+
+func (s *Server) importLimits() oas.ListImportLimits {
+	return oas.ListImportLimits{
+		MaxBytes: maxImportBytes, MaxRows: int32(s.imports.MaxRows), RunningPerWorkspace: maxRunningImportsPerWorkspace,
+		ErrorRowsKeptDays: int32(importErrorsKept / (24 * time.Hour)), UnstartedCancelDays: int32(importStaleAfter / (24 * time.Hour)),
+	}
+}
+
 func importCounts(raw []byte) oas.ListImportCounts {
 	var out oas.ListImportCounts
 	_ = json.Unmarshal(raw, &out)
@@ -91,8 +109,9 @@ func listImportBody(imp store.ListImport) oas.ListImport {
 	out := oas.ListImport{
 		Id: imp.ID, ListId: imp.ListID, State: oas.ListImportState(imp.State), Filename: imp.Filename, Reconfirm: imp.Reconfirm,
 		Attestation: imp.Attestation, ConsentSource: imp.ConsentSource, RowsTotal: imp.RowsTotal, RowsDone: imp.RowsDone,
-		Counts: importCounts(imp.Counts), Columns: importColumns(imp.Columns), Error: imp.Error, MemberId: imp.MemberID,
-		ApiKeyId: imp.ApiKeyID, CreatedAt: imp.CreatedAt, UpdatedAt: imp.UpdatedAt, StartedAt: imp.StartedAt, FinishedAt: imp.FinishedAt,
+		Counts: importCounts(imp.Counts), Columns: importColumns(imp.Columns), Constants: importConstants(imp.Constants), SizeBytes: imp.SizeBytes,
+		Error: imp.Error, MemberId: imp.MemberID, ApiKeyId: imp.ApiKeyID, CreatedAt: imp.CreatedAt, UpdatedAt: imp.UpdatedAt,
+		StartedAt: imp.StartedAt, FinishedAt: imp.FinishedAt,
 	}
 	if imp.Encoding != nil {
 		out.Encoding = new(oas.ListImportEncoding(*imp.Encoding))
@@ -146,9 +165,9 @@ func visibleListImport(ctx context.Context, q *store.Queries, p principal, listI
 	return list, imp, err
 }
 
-// checkImportMapping validates a mapping; with a header it must fit it and the result names every
-// column of the file.
-func checkImportMapping(m []oas.ListImportColumnMapping, header []string) ([]oas.ListImportColumn, error) {
+// checkImportMapping validates a mapping and its constants; with a header it must fit it and the
+// result names every column of the file.
+func checkImportMapping(m []oas.ListImportColumnMapping, constants []oas.ListImportConstant, header []string) ([]oas.ListImportColumn, error) {
 	byIndex := map[int32]oas.ListImportColumnMapping{}
 	emails := 0
 	for _, c := range m {
@@ -176,6 +195,9 @@ func checkImportMapping(m []oas.ListImportColumnMapping, header []string) ([]oas
 	if emails != 1 {
 		return nil, errEmailColumnRequired
 	}
+	if err := checkImportConstants(constants, m); err != nil {
+		return nil, err
+	}
 	n := len(header)
 	if header == nil {
 		for i := range byIndex {
@@ -194,6 +216,58 @@ func checkImportMapping(m []oas.ListImportColumnMapping, header []string) ([]oas
 		out[i] = col
 	}
 	return out, nil
+}
+
+// checkConstantFields refuses a constant that the workspace's contact field of the same key would
+// drop at import.
+func checkConstantFields(ctx context.Context, q *store.Queries, ws uuid.UUID, constants []oas.ListImportConstant) error {
+	if len(constants) == 0 {
+		return nil
+	}
+	defs, err := contactFieldDefs(ctx, q, ws)
+	if err != nil {
+		return err
+	}
+	attrs := make(map[string]any, len(constants))
+	for _, c := range constants {
+		attrs[c.Attribute] = c.Value
+	}
+	if _, dropped := keepValidContactFields(defs, attrs, true); len(dropped) > 0 {
+		return errValidation("the constant for " + dropped[0] + " is not a valid value of the contact field " + dropped[0])
+	}
+	return nil
+}
+
+// checkImportConstants trims the values in place.
+func checkImportConstants(constants []oas.ListImportConstant, m []oas.ListImportColumnMapping) error {
+	if len(constants) > maxImportConstants {
+		return errValidation("constants: at most " + strconv.Itoa(maxImportConstants))
+	}
+	seen := map[string]bool{}
+	for _, c := range m {
+		if c.Field == oas.ListImportFieldAttribute && c.Attribute != nil {
+			seen[*c.Attribute] = true
+		}
+	}
+	for i := range constants {
+		c := &constants[i]
+		if !attributeName.MatchString(c.Attribute) {
+			return errValidation("a constant's attribute is letters, digits, _ . or -, at most 64")
+		}
+		if seen[c.Attribute] {
+			return errValidation("the attribute " + c.Attribute + " is named twice by the columns and constants")
+		}
+		seen[c.Attribute] = true
+		v, err := trimmed(c.Value, 1, 200, "a constant's value")
+		if err != nil {
+			return err
+		}
+		if strings.ContainsFunc(v, unicode.IsControl) {
+			return errValidation("a constant's value holds a control character")
+		}
+		c.Value = v
+	}
+	return nil
 }
 
 func (s *Server) ListListImports(ctx context.Context, req oas.ListListImportsRequestObject) (oas.ListListImportsResponseObject, error) {
@@ -224,7 +298,7 @@ func (s *Server) ListListImports(ctx context.Context, req oas.ListListImportsReq
 	for i, r := range rows {
 		items[i] = listImportBody(r)
 	}
-	return oas.ListListImports200JSONResponse{Items: items, NextCursor: next}, nil
+	return oas.ListListImports200JSONResponse{Items: items, NextCursor: next, Limits: s.importLimits()}, nil
 }
 
 func (s *Server) GetListImport(ctx context.Context, req oas.GetListImportRequestObject) (oas.GetListImportResponseObject, error) {
@@ -244,6 +318,19 @@ type importUpload struct {
 	reconfirm     bool
 	mapping       *oas.ListImportMappingUpdate
 	sawFile       bool
+}
+
+// columns checks the upload's mapping; without one the columns are guessed from the file.
+func (up importUpload) columns() ([]oas.ListImportColumn, []oas.ListImportConstant, error) {
+	if up.mapping == nil {
+		return []oas.ListImportColumn{}, []oas.ListImportConstant{}, nil
+	}
+	constants := []oas.ListImportConstant{}
+	if up.mapping.Constants != nil {
+		constants = *up.mapping.Constants
+	}
+	columns, err := checkImportMapping(up.mapping.Columns, constants, nil)
+	return columns, constants, err
 }
 
 // readImportUpload reads the multipart form of an import; consent asks for the attestation and
@@ -332,12 +419,12 @@ func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportR
 	if err != nil {
 		return nil, err
 	}
-	columns := []oas.ListImportColumn{}
-	if up.mapping != nil {
-		var err error
-		if columns, err = checkImportMapping(up.mapping.Columns, nil); err != nil {
-			return nil, err
-		}
+	columns, constants, err := up.columns()
+	if err != nil {
+		return nil, err
+	}
+	if err := checkConstantFields(ctx, s.st.Queries, p.workspaceID, constants); err != nil {
+		return nil, err
 	}
 	id := newID()
 	key := "list-imports/" + p.workspaceID.String() + "/" + id.String()
@@ -364,8 +451,8 @@ func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportR
 		}
 		imp, err = q.CreateListImport(ctx, store.CreateListImportParams{
 			ID: id, WorkspaceID: p.workspaceID, ListID: &list.ID, MemberID: p.memberRef(), ApiKeyID: keyID,
-			Filename: truncateRunes(cleanFilename(up.filename), 255), StorageKey: &key, Columns: mustJSON(columns),
-			Attestation: up.attestation, ConsentSource: up.consentSource, Reconfirm: up.reconfirm, Now: s.now(),
+			Filename: truncateRunes(cleanFilename(up.filename), 255), StorageKey: &key, Columns: mustJSON(columns), Constants: mustJSON(constants),
+			SizeBytes: new(int64(len(up.data))), Attestation: up.attestation, ConsentSource: up.consentSource, Reconfirm: up.reconfirm, Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errImportRunning
@@ -397,29 +484,48 @@ func (s *Server) UpdateListImport(ctx context.Context, req oas.UpdateListImportR
 		if cur.State != importReady {
 			return errImportNotReady
 		}
-		existing := importColumns(cur.Columns)
-		header := make([]string, len(existing))
-		for i, c := range existing {
-			header[i] = c.Header
-		}
-		columns, err := checkImportMapping(req.Body.Columns, header)
-		if err != nil {
-			return err
-		}
-		imp, err = q.RevalidateListImport(ctx, store.RevalidateListImportParams{WorkspaceID: p.workspaceID, ID: cur.ID, Columns: mustJSON(columns), Now: s.now()})
-		if store.IsUniqueViolation(err) {
-			return errImportRunning
-		}
-		if err != nil {
-			return err
-		}
-		events.job(ListImportArgs{WorkspaceID: p.workspaceID, ImportID: cur.ID}, listImportOpts())
-		return nil
+		imp, err = s.remapImport(ctx, q, events, cur, *req.Body)
+		return err
 	})
 	if err != nil {
 		return nil, err
 	}
 	return oas.UpdateListImport200JSONResponse(listImportBody(imp)), nil
+}
+
+// remapImport changes a ready import's mapping and validates the file again; new constants with
+// the same columns are saved without a new validation, as they change no counts.
+func (s *Server) remapImport(ctx context.Context, q *store.Queries, events *eventBatch, cur store.ListImport, b oas.ListImportMappingUpdate) (store.ListImport, error) {
+	existing := importColumns(cur.Columns)
+	header := make([]string, len(existing))
+	for i, c := range existing {
+		header[i] = c.Header
+	}
+	constants := importConstants(cur.Constants)
+	if b.Constants != nil {
+		constants = *b.Constants
+	}
+	columns, err := checkImportMapping(b.Columns, constants, header)
+	if err != nil {
+		return cur, err
+	}
+	if err := checkConstantFields(ctx, q, cur.WorkspaceID, constants); err != nil {
+		return cur, err
+	}
+	if b.Constants != nil && reflect.DeepEqual(columns, existing) {
+		return q.SetListImportConstants(ctx, store.SetListImportConstantsParams{WorkspaceID: cur.WorkspaceID, ID: cur.ID, Constants: mustJSON(constants), Now: s.now()})
+	}
+	imp, err := q.RevalidateListImport(ctx, store.RevalidateListImportParams{
+		WorkspaceID: cur.WorkspaceID, ID: cur.ID, Columns: mustJSON(columns), Constants: mustJSON(constants), Now: s.now(),
+	})
+	if store.IsUniqueViolation(err) {
+		return imp, errImportRunning
+	}
+	if err != nil {
+		return imp, err
+	}
+	events.job(ListImportArgs{WorkspaceID: cur.WorkspaceID, ImportID: cur.ID}, listImportOpts())
+	return imp, nil
 }
 
 func (s *Server) StartListImport(ctx context.Context, req oas.StartListImportRequestObject) (oas.StartListImportResponseObject, error) {

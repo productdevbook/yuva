@@ -1,8 +1,10 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 	"uuid"
@@ -132,7 +134,7 @@ func (s *Server) mailingListBodies(ctx context.Context, q *store.Queries, ws uui
 			Id: l.ID, InboxId: l.InboxID, Kind: oas.MailingListKind(l.Kind), ChannelId: l.ChannelID, Name: l.Name, Description: l.Description,
 			DoubleOptIn: l.DoubleOptIn, Public: l.Public, Commercial: l.Commercial, Welcome: l.Welcome,
 			ArchivedAt: l.ArchivedAt, Counts: byList[l.ID], CreatedAt: l.CreatedAt, UpdatedAt: l.UpdatedAt,
-			SenderReady: l.ChannelID != nil && ready[*l.ChannelID],
+			SenderReady: l.ChannelID != nil && ready[*l.ChannelID], HostedPage: hostedPageBody(s, l),
 		}
 		if id, ok := pages[l.ID]; ok {
 			out[i].StatusPageId = &id
@@ -264,9 +266,15 @@ func (s *Server) CreateMailingList(ctx context.Context, req oas.CreateMailingLis
 			return nil, err
 		}
 	}
+	hosted := boolOr(b.HostedPage, false)
+	if hosted {
+		if err := hostedPageAllowed(store.MailingList{Kind: listKindList, Public: f.public, ChannelID: b.ChannelId}, b.ChannelId != nil); err != nil {
+			return nil, err
+		}
+	}
 	l, err := s.st.CreateMailingList(ctx, store.CreateMailingListParams{
 		ID: newID(), WorkspaceID: p.workspaceID, InboxID: in.ID, ChannelID: b.ChannelId, Kind: listKindList, Name: f.name, Description: f.description,
-		DoubleOptIn: f.doubleOptIn, Public: f.public, Commercial: f.commercial, Welcome: f.welcome, Now: s.now(),
+		DoubleOptIn: f.doubleOptIn, Public: f.public, Commercial: f.commercial, Welcome: f.welcome, HostedPage: hosted, Now: s.now(),
 	})
 	if store.IsUniqueViolation(err) {
 		return nil, errListNameTaken
@@ -307,7 +315,7 @@ func (s *Server) UpdateMailingList(ctx context.Context, req oas.UpdateMailingLis
 			return err
 		}
 		if cur.Kind == listKindStatus && (b.DoubleOptIn != nil || b.Public != nil || b.Commercial != nil || b.Welcome != nil ||
-			b.ChannelId.IsSpecified() || b.Archived != nil) {
+			b.ChannelId.IsSpecified() || b.Archived != nil || b.HostedPage != nil) {
 			return errListKind
 		}
 		f := listFields{
@@ -343,9 +351,21 @@ func (s *Server) UpdateMailingList(ctx context.Context, req oas.UpdateMailingLis
 				archived = new(s.now())
 			}
 		}
+		hosted := boolOr(b.HostedPage, cur.HostedPage)
+		if b.HostedPage != nil && *b.HostedPage {
+			next := cur
+			next.Public, next.ChannelID, next.ArchivedAt = f.public, channel, archived
+			ready, err := s.readyChannels(ctx, q, p.workspaceID, []store.MailingList{next})
+			if err != nil {
+				return err
+			}
+			if err := hostedPageAllowed(next, channel != nil && ready[*channel]); err != nil {
+				return err
+			}
+		}
 		out, err = q.UpdateMailingList(ctx, store.UpdateMailingListParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Description: f.description, DoubleOptIn: f.doubleOptIn,
-			Public: f.public, Commercial: f.commercial, Welcome: f.welcome, ChannelID: channel, ArchivedAt: archived, Now: s.now(),
+			Public: f.public, Commercial: f.commercial, Welcome: f.welcome, ChannelID: channel, ArchivedAt: archived, HostedPage: hosted, Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errListNameTaken
@@ -438,6 +458,39 @@ func (s *Server) GetMailingListGrowth(ctx context.Context, req oas.GetMailingLis
 	if c.Asked > 0 {
 		out.ConfirmationRate = new(float64(c.Confirmed) / float64(c.Asked))
 	}
+	if out.Leavers, err = s.listLeavers(ctx, l, first, days); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (s *Server) listLeavers(ctx context.Context, l store.MailingList, since time.Time, days int32) (oas.MailingListLeavers, error) {
+	out := oas.MailingListLeavers{ByReason: []oas.MailingListLeaverReason{}, Recent: oas.MailingListRecentLeavers{Days: days}}
+	rows, err := s.st.MailingListLeavers(ctx, store.MailingListLeaversParams{WorkspaceID: l.WorkspaceID, ListID: l.ID, Since: since})
+	if err != nil {
+		return out, err
+	}
+	for _, r := range rows {
+		out.Total += r.Total
+		out.Recent.Count += r.Recent
+		if r.UnsubscribeReason != nil {
+			out.ByReason = append(out.ByReason, oas.MailingListLeaverReason{Reason: oas.UnsubscribeReason(*r.UnsubscribeReason), Count: r.Total})
+		}
+	}
+	slices.SortFunc(out.ByReason, func(a, b oas.MailingListLeaverReason) int {
+		return cmp.Or(cmp.Compare(b.Count, a.Count), cmp.Compare(a.Reason, b.Reason))
+	})
+	if out.Recent.Count == 0 {
+		return out, nil
+	}
+	top, err := s.st.MailingListLeaversTopBroadcast(ctx, store.MailingListLeaversTopBroadcastParams{WorkspaceID: l.WorkspaceID, ListID: l.ID, Since: since})
+	if store.IsNotFound(err) {
+		return out, nil
+	}
+	if err != nil {
+		return out, err
+	}
+	out.Recent.TopBroadcast = &oas.MailingListLeaverBroadcast{Broadcast: oas.BroadcastRef{Id: top.ID, Name: top.Name}, Count: top.Leavers}
 	return out, nil
 }
 

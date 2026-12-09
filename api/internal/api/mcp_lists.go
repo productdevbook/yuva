@@ -199,6 +199,7 @@ type createMailingListIn struct {
 	Public      *bool      `json:"public,omitempty" jsonschema:"offered on subscribe forms and the preference page; true when absent"`
 	Commercial  *bool      `json:"commercial,omitempty" jsonschema:"marketing content rather than service announcements; true when absent"`
 	Welcome     *bool      `json:"welcome,omitempty" jsonschema:"send a receipt with an unsubscribe link right after someone subscribes; true when absent"`
+	HostedPage  *bool      `json:"hosted_page,omitempty" jsonschema:"turn on a sign-up page Yuva hosts for the list; needs a public list with channel_id; false when absent"`
 }
 
 type updateMailingListIn struct {
@@ -210,12 +211,14 @@ type updateMailingListIn struct {
 	Public      *bool      `json:"public,omitempty"`
 	Commercial  *bool      `json:"commercial,omitempty"`
 	Welcome     *bool      `json:"welcome,omitempty"`
+	HostedPage  *bool      `json:"hosted_page,omitempty" jsonschema:"turn the hosted sign-up page on or off; on needs a public, unarchived list whose channel can send"`
 }
 
 func mailingListOut(l oas.MailingList) mcpMailingList {
 	return mcpMailingList{
 		ID: l.Id, InboxID: l.InboxId, ChannelID: l.ChannelId, Name: l.Name, Description: l.Description, Public: l.Public,
 		Commercial: l.Commercial, DoubleOptIn: l.DoubleOptIn, SenderReady: l.SenderReady, Subscribed: l.Counts.Subscribed, Pending: l.Counts.Pending,
+		HostedPage: deref(l.HostedPage.Url),
 	}
 }
 
@@ -327,10 +330,16 @@ type createListImportIn struct {
 	Columns       []importColumnIn `json:"columns,omitempty" jsonschema:"what each column holds; exactly one email column; found from the header when absent"`
 }
 
+type importConstantIn struct {
+	Attribute string `json:"attribute" jsonschema:"the contact attribute to fill: letters, digits, _ . or -, at most 64"`
+	Value     string `json:"value" jsonschema:"1 to 200 characters"`
+}
+
 type updateImportMappingIn struct {
-	ListID   uuid.UUID        `json:"list_id"`
-	ImportID uuid.UUID        `json:"import_id"`
-	Columns  []importColumnIn `json:"columns" jsonschema:"columns left out are skipped; exactly one must be email"`
+	ListID    uuid.UUID           `json:"list_id"`
+	ImportID  uuid.UUID           `json:"import_id"`
+	Columns   []importColumnIn    `json:"columns" jsonschema:"columns left out are skipped; exactly one must be email"`
+	Constants *[]importConstantIn `json:"constants,omitempty" jsonschema:"at most 10 attributes given to every row, only where the contact lacks the key; absent keeps the import's constants, an empty list removes them; an attribute may not also be a column's"`
 }
 
 type startImportIn struct {
@@ -359,6 +368,11 @@ type mcpImportColumn struct {
 	Attribute string `json:"attribute,omitempty"`
 }
 
+type mcpImportConstant struct {
+	Attribute string `json:"attribute"`
+	Value     string `json:"value"`
+}
+
 type mcpImportContent struct {
 	Preview [][]string `json:"preview,omitempty" jsonschema:"the first data rows of the file"`
 }
@@ -373,6 +387,8 @@ type mcpListImport struct {
 	RowsDone        int32                `json:"rows_done"`
 	Counts          oas.ListImportCounts `json:"counts" jsonschema:"valid is how many rows would be added: start_list_import needs it as confirm_count; the rest are refused rows by reason"`
 	Columns         []mcpImportColumn    `json:"columns"`
+	Constants       []mcpImportConstant  `json:"constants" jsonschema:"attributes every row gets where the contact lacks the key"`
+	SizeBytes       *int64               `json:"size_bytes,omitempty" jsonschema:"the uploaded file's size"`
 	Error           string               `json:"error,omitempty"`
 	Attestation     string               `json:"attestation"`
 	ConsentSource   string               `json:"consent_source"`
@@ -388,6 +404,10 @@ func listImportOut(imp oas.ListImport) mcpListImport {
 		ID: imp.Id, ListID: derefID(imp.ListId), State: string(imp.State), Filename: imp.Filename, Reconfirm: imp.Reconfirm, RowsTotal: imp.RowsTotal,
 		RowsDone: imp.RowsDone, Counts: imp.Counts, Columns: []mcpImportColumn{}, Error: deref(imp.Error), Attestation: imp.Attestation,
 		ConsentSource: imp.ConsentSource, CreatedAt: imp.CreatedAt, StartedAt: imp.StartedAt, FinishedAt: imp.FinishedAt, ErrorsUntil: imp.ErrorsUntil,
+		Constants: []mcpImportConstant{}, SizeBytes: imp.SizeBytes,
+	}
+	for _, k := range imp.Constants {
+		out.Constants = append(out.Constants, mcpImportConstant{Attribute: k.Attribute, Value: k.Value})
 	}
 	for _, c := range imp.Columns {
 		out.Columns = append(out.Columns, mcpImportColumn{Index: c.Index, Header: c.Header, Field: string(c.Field), Attribute: deref(c.Attribute)})
@@ -583,12 +603,12 @@ var mcpListTools = []mcpTool{
 			}, nil
 		}),
 	defineTool("create_mailing_list", "Create a mailing list",
-		"Creates a newsletter or announcement list for an inbox. Subscribers come from its subscribe form (get_install_snippet with a subscribe- framework), add_subscription or a CSV import. Owners, admins and keys only. Maps to POST /v1/lists.",
+		"Creates a newsletter or announcement list for an inbox. Subscribers come from its subscribe form (get_install_snippet with a subscribe- framework), its hosted sign-up page (hosted_page, where everyone confirms by mail), add_subscription or a CSV import. Owners, admins and keys only. Maps to POST /v1/lists.",
 		additive, nil, listTool("CreateMailingList"),
 		func(ctx context.Context, c *mcpCall, in createMailingListIn) (mcpMailingList, error) {
 			res, err := c.s.CreateMailingList(ctx, oas.CreateMailingListRequestObject{Body: &oas.MailingListCreate{
 				InboxId: in.InboxID, Name: in.Name, Description: optString[string](in.Description), ChannelId: in.ChannelID,
-				DoubleOptIn: in.DoubleOptIn, Public: in.Public, Commercial: in.Commercial, Welcome: in.Welcome,
+				DoubleOptIn: in.DoubleOptIn, Public: in.Public, Commercial: in.Commercial, Welcome: in.Welcome, HostedPage: in.HostedPage,
 			}})
 			if err != nil {
 				return mcpMailingList{}, err
@@ -596,11 +616,12 @@ var mcpListTools = []mcpTool{
 			return mailingListOut(oas.MailingList(res.(oas.CreateMailingList201JSONResponse))), nil
 		}),
 	defineTool("update_mailing_list", "Change a mailing list",
-		"Changes the fields you pass on a mailing list: name, description, the e-mail channel that sends its confirmations, double opt-in, public, commercial and the welcome receipt. Owners, admins and keys only. Maps to PATCH /v1/lists/{id}.",
+		"Changes the fields you pass on a mailing list: name, description, the e-mail channel that sends its confirmations, double opt-in, public, commercial, the welcome receipt and the hosted sign-up page. Owners, admins and keys only. Maps to PATCH /v1/lists/{id}.",
 		idempotent, nil, listTool("UpdateMailingList"),
 		func(ctx context.Context, c *mcpCall, in updateMailingListIn) (mcpMailingList, error) {
 			body := oas.MailingListUpdate{
 				Name: in.Name, Description: in.Description, DoubleOptIn: in.DoubleOptIn, Public: in.Public, Commercial: in.Commercial, Welcome: in.Welcome,
+				HostedPage: in.HostedPage,
 			}
 			if in.ChannelID != nil {
 				body.ChannelId = nullable.NewNullableWithValue(*in.ChannelID)
@@ -740,10 +761,17 @@ var mcpListTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("update_list_import_mapping", "Change what an import's columns hold",
-		"Sets what each column of a ready import holds (exactly one email column) and validates the file again; read the new counts with get_list_import. Owners, admins and keys only. Maps to PATCH /v1/lists/{id}/imports/{import_id}.",
+		"Sets what each column of a ready import holds (exactly one email column) and the constants, attributes every row gets, then validates the file again; read the new counts with get_list_import. Changing only the constants keeps the import ready without a new validation. Owners, admins and keys only. Maps to PATCH /v1/lists/{id}/imports/{import_id}.",
 		idempotent, map[string][]any{"columns.field": importFields}, listTool("UpdateListImport"),
 		func(ctx context.Context, c *mcpCall, in updateImportMappingIn) (mcpListImport, error) {
 			body := importMapping(in.Columns)
+			if in.Constants != nil {
+				constants := make([]oas.ListImportConstant, len(*in.Constants))
+				for i, k := range *in.Constants {
+					constants[i] = oas.ListImportConstant{Attribute: k.Attribute, Value: k.Value}
+				}
+				body.Constants = &constants
+			}
 			res, err := c.s.UpdateListImport(ctx, oas.UpdateListImportRequestObject{ListId: in.ListID, ImportId: in.ImportID, Body: &body})
 			if err != nil {
 				return mcpListImport{}, err

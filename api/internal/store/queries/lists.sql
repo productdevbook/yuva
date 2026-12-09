@@ -1,6 +1,8 @@
 -- name: CreateMailingList :one
-INSERT INTO mailing_lists (id, workspace_id, inbox_id, channel_id, kind, name, description, double_opt_in, public, commercial, welcome, created_at, updated_at)
-VALUES (@id, @workspace_id, @inbox_id, sqlc.narg(channel_id), @kind, @name, @description, @double_opt_in, @public, @commercial, @welcome, @now, @now)
+INSERT INTO mailing_lists (id, workspace_id, inbox_id, channel_id, kind, name, description, double_opt_in, public, commercial, welcome,
+    hosted_page, created_at, updated_at)
+VALUES (@id, @workspace_id, @inbox_id, sqlc.narg(channel_id), @kind, @name, @description, @double_opt_in, @public, @commercial, @welcome,
+    @hosted_page, @now, @now)
 RETURNING *;
 
 -- name: GetMailingList :one
@@ -12,9 +14,13 @@ SELECT * FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 -- name: UpdateMailingList :one
 UPDATE mailing_lists SET name = @name, description = @description, double_opt_in = @double_opt_in, public = @public,
     commercial = @commercial, welcome = @welcome, channel_id = sqlc.narg(channel_id), archived_at = sqlc.narg(archived_at),
-    updated_at = @now
+    hosted_page = @hosted_page, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
+
+-- name: FindMailingListByPageToken :one
+-- The documented exception: a hosted sign-up page finds its list by its token before its workspace is known.
+SELECT * FROM mailing_lists WHERE page_token = $1;
 
 -- name: DeleteMailingList :execrows
 DELETE FROM mailing_lists WHERE workspace_id = $1 AND id = $2;
@@ -76,6 +82,21 @@ SELECT count(*) FILTER (WHERE confirmed_at IS NOT NULL)::bigint AS confirmed,
        count(*) FILTER (WHERE confirmed_at IS NOT NULL OR state = 'pending' OR confirmations_sent > 0)::bigint AS asked
 FROM list_subscriptions
 WHERE workspace_id = @workspace_id AND list_id = @list_id AND created_at >= @since;
+
+-- name: MailingListLeavers :many
+SELECT unsubscribe_reason, count(*)::bigint AS total, count(*) FILTER (WHERE unsubscribed_at >= @since::timestamptz)::bigint AS recent
+FROM list_subscriptions
+WHERE workspace_id = @workspace_id AND list_id = @list_id AND state = 'unsubscribed'
+GROUP BY unsubscribe_reason;
+
+-- name: MailingListLeaversTopBroadcast :one
+SELECT b.id, b.name, count(*)::bigint AS leavers
+FROM list_subscriptions s
+JOIN broadcasts b ON b.workspace_id = s.workspace_id AND b.id = s.unsubscribe_broadcast_id
+WHERE s.workspace_id = @workspace_id AND s.list_id = @list_id AND s.state = 'unsubscribed' AND s.unsubscribed_at >= @since::timestamptz
+GROUP BY b.id, b.name
+ORDER BY leavers DESC, b.id
+LIMIT 1;
 
 -- name: CreateSubscription :one
 INSERT INTO list_subscriptions (id, workspace_id, list_id, contact_id, email, state, source, consent_at, confirmed_at, created_at, updated_at)

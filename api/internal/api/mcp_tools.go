@@ -278,6 +278,7 @@ type mcpMailingList struct {
 	SenderReady bool       `json:"sender_ready"`
 	Subscribed  int64      `json:"subscribed"`
 	Pending     int64      `json:"pending"`
+	HostedPage  string     `json:"hosted_page_url,omitempty" jsonschema:"the list's hosted sign-up page, while it is on"`
 }
 
 type mailingListsIn struct {

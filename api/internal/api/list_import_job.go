@@ -254,9 +254,10 @@ func importLocale(v string) string {
 	return v
 }
 
-// importRows reads every data row against the mapping and refuses what the file alone shows:
-// bad addresses, repeats (the first one wins), role addresses and domains known to take no mail.
-func importRows(f csvimport.File, cols []oas.ListImportColumn, domains map[string]bool) []importRow {
+// importRows reads every data row against the mapping and its constants and refuses what the file
+// alone shows: bad addresses, repeats (the first one wins), role addresses and domains known to take
+// no mail.
+func importRows(f csvimport.File, cols []oas.ListImportColumn, constants []oas.ListImportConstant, domains map[string]bool) []importRow {
 	at := func(field oas.ListImportField) int { return importColumn(cols, field) }
 	emailCol, nameCol, firstCol, lastCol := at(oas.ListImportFieldEmail), at(oas.ListImportFieldName), at(oas.ListImportFieldFirstName), at(oas.ListImportFieldLastName)
 	localeCol, extCol := at(oas.ListImportFieldLocale), at(oas.ListImportFieldExternalId)
@@ -300,6 +301,15 @@ func importRows(f csvimport.File, cols []oas.ListImportColumn, domains map[strin
 					}
 					row.attrs[*c.Attribute] = truncateRunes(v, importAttrMaxRunes)
 				}
+			}
+			for _, c := range constants {
+				if _, ok := row.attrs[c.Attribute]; ok {
+					continue
+				}
+				if row.attrs == nil {
+					row.attrs = map[string]any{}
+				}
+				row.attrs[c.Attribute] = c.Value
 			}
 			if row.attrs != nil && len(mustJSON(row.attrs)) > maxAttributesBytes {
 				row.attrs = nil
@@ -502,11 +512,11 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 	_ = json.Unmarshal(imp.Domains, &domains)
 	var counts oas.ListImportCounts
 	if importColumn(cols, oas.ListImportFieldEmail) >= 0 {
-		rows := importRows(f, cols, domains)
+		rows := importRows(f, cols, nil, domains)
 		if !s.checkDomains(ctx, rows, domains, deadline) {
 			return false, s.st.SaveListImportDomains(ctx, store.SaveListImportDomainsParams{WorkspaceID: ws, ID: imp.ID, Domains: mustJSON(domains)})
 		}
-		rows = importRows(f, cols, domains)
+		rows = importRows(f, cols, nil, domains)
 		for start := 0; start < len(rows); start += importBatch {
 			batch := make([]*importRow, 0, importBatch)
 			for i := start; i < min(start+importBatch, len(rows)); i++ {
@@ -567,7 +577,7 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 	}
 	domains := map[string]bool{}
 	_ = json.Unmarshal(imp.Domains, &domains)
-	rows := importRows(f, cols, domains)
+	rows := importRows(f, cols, importConstants(imp.Constants), domains)
 	if imp.ListID == nil {
 		return s.importContactRows(ctx, imp, rows, deadline)
 	}

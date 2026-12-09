@@ -21530,6 +21530,9 @@ type ListImport struct {
 	// ConsentSource Where and when the people in the file agreed, as the importer wrote it; empty for a contact import.
 	ConsentSource string `json:"consent_source"`
 
+	// Constants Attributes given to every row.
+	Constants []ListImportConstant `json:"constants"`
+
 	// Counts `valid` is found by the validation: rows that would be added. The rest are refused rows
 	// by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
@@ -21566,7 +21569,10 @@ type ListImport struct {
 	RowsDone  int32 `json:"rows_done"`
 
 	// RowsTotal Data rows in the file, empty rows left out; 0 until validated.
-	RowsTotal int32      `json:"rows_total"`
+	RowsTotal int32 `json:"rows_total"`
+
+	// SizeBytes The uploaded file's size; absent for imports from before it was recorded.
+	SizeBytes *int64     `json:"size_bytes,omitempty"`
 	StartedAt *time.Time `json:"started_at,omitempty"`
 
 	// State `validating` (the file is read and checked, nothing written), `ready` (checked; waiting
@@ -21605,6 +21611,16 @@ type ListImportColumnMapping struct {
 	// column.
 	Field ListImportField `json:"field"`
 	Index int32           `json:"index"`
+}
+
+// ListImportConstant Fills the contact attribute `attribute` with `value`, exactly like an `attribute` column:
+// only on contacts that do not have the key yet, never overwriting it. It is not consent and
+// changes no counts.
+type ListImportConstant struct {
+	Attribute string `json:"attribute"`
+
+	// Value Trimmed; no control characters.
+	Value string `json:"value"`
 }
 
 // ListImportCounts `valid` is found by the validation: rows that would be added. The rest are refused rows
@@ -21658,15 +21674,41 @@ type ListImportEventType string
 // column.
 type ListImportField string
 
+// ListImportLimits The server's limits on imports.
+type ListImportLimits struct {
+	// ErrorRowsKeptDays Days the refused rows are kept after an import ends.
+	ErrorRowsKeptDays int32 `json:"error_rows_kept_days"`
+
+	// MaxBytes The largest file.
+	MaxBytes int64 `json:"max_bytes"`
+
+	// MaxRows The most data rows in a file (`YUVA_IMPORT_MAX_ROWS`).
+	MaxRows int32 `json:"max_rows"`
+
+	// RunningPerWorkspace Imports of a workspace that validate or import at the same time.
+	RunningPerWorkspace int32 `json:"running_per_workspace"`
+
+	// UnstartedCancelDays Days after which an import left validating or ready is cancelled.
+	UnstartedCancelDays int32 `json:"unstarted_cancel_days"`
+}
+
 // ListImportMappingUpdate defines model for ListImportMappingUpdate.
 type ListImportMappingUpdate struct {
 	// Columns Columns left out are skipped. Exactly one must be `email`.
 	Columns []ListImportColumnMapping `json:"columns"`
+
+	// Constants The same attribute for every row. An attribute named twice, or also by an `attribute`
+	// column, or a value the contact custom field of that key refuses, answers `400
+	// validation_failed`. Absent keeps the import's constants; `[]` removes them.
+	Constants *[]ListImportConstant `json:"constants,omitempty"`
 }
 
 // ListImportPage defines model for ListImportPage.
 type ListImportPage struct {
 	Items []ListImport `json:"items"`
+
+	// Limits The server's limits on imports.
+	Limits ListImportLimits `json:"limits"`
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
@@ -21939,9 +21981,18 @@ type MailingList struct {
 	Description string `json:"description"`
 
 	// DoubleOptIn Form subscribers confirm by mail before they are subscribed.
-	DoubleOptIn bool      `json:"double_opt_in"`
-	Id          uuid.UUID `json:"id"`
-	InboxId     uuid.UUID `json:"inbox_id"`
+	DoubleOptIn bool `json:"double_opt_in"`
+
+	// HostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+	// opaque token: the list's name and description, an address, an optional name and an unticked
+	// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+	// German, else English), which is stored as the consent text. Everyone who signs up there
+	// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+	// page answers every address alike and has the form's limits. It answers 404 while the list is
+	// archived, not public or cannot send. `url` is present only while `enabled`.
+	HostedPage MailingListHostedPage `json:"hosted_page"`
+	Id         uuid.UUID             `json:"id"`
+	InboxId    uuid.UUID             `json:"inbox_id"`
 
 	// Kind `list`: a newsletter or announcement list. `status`: the e-mail subscribers of a status page (`status_page_id`).
 	Kind MailingListKind `json:"kind"`
@@ -21974,16 +22025,23 @@ type MailingListCreate struct {
 	Commercial  *bool      `json:"commercial,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	DoubleOptIn *bool      `json:"double_opt_in,omitempty"`
-	InboxId     uuid.UUID  `json:"inbox_id"`
-	Name        string     `json:"name"`
-	Public      *bool      `json:"public,omitempty"`
-	Welcome     *bool      `json:"welcome,omitempty"`
+
+	// HostedPage Turns the hosted sign-up page on (`MailingListHostedPage`).
+	HostedPage *bool     `json:"hosted_page,omitempty"`
+	InboxId    uuid.UUID `json:"inbox_id"`
+	Name       string    `json:"name"`
+	Public     *bool     `json:"public,omitempty"`
+	Welcome    *bool     `json:"welcome,omitempty"`
 }
 
 // MailingListGrowth defines model for MailingListGrowth.
 type MailingListGrowth struct {
 	ConfirmationRate *float64               `json:"confirmation_rate,omitempty"`
 	Days             []MailingListGrowthDay `json:"days"`
+
+	// Leavers The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+	// `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+	Leavers MailingListLeavers `json:"leavers"`
 }
 
 // MailingListGrowthDay defines model for MailingListGrowthDay.
@@ -21996,8 +22054,49 @@ type MailingListGrowthDay struct {
 	Unsubscribed int64 `json:"unsubscribed"`
 }
 
+// MailingListHostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+// opaque token: the list's name and description, an address, an optional name and an unticked
+// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+// German, else English), which is stored as the consent text. Everyone who signs up there
+// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+// page answers every address alike and has the form's limits. It answers 404 while the list is
+// archived, not public or cannot send. `url` is present only while `enabled`.
+type MailingListHostedPage struct {
+	Enabled bool    `json:"enabled"`
+	Url     *string `json:"url,omitempty"`
+}
+
 // MailingListKind `list`: a newsletter or announcement list. `status`: the e-mail subscribers of a status page (`status_page_id`).
 type MailingListKind string
+
+// MailingListLeaverBroadcast defines model for MailingListLeaverBroadcast.
+type MailingListLeaverBroadcast struct {
+	Broadcast BroadcastRef `json:"broadcast"`
+
+	// Count The recent leavers who left from it.
+	Count int64 `json:"count"`
+}
+
+// MailingListLeaverReason defines model for MailingListLeaverReason.
+type MailingListLeaverReason struct {
+	Count int64 `json:"count"`
+
+	// Reason `link` (the unsubscribe page), `one_click` (RFC 8058 from the mail client), `preferences`
+	// (the preference page), `client` (the widget or an app), `member`, `api`, `complaint` (the
+	// person reported a mail as spam), `erasure`.
+	Reason UnsubscribeReason `json:"reason"`
+}
+
+// MailingListLeavers The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+// `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+type MailingListLeavers struct {
+	ByReason []MailingListLeaverReason `json:"by_reason"`
+
+	// Recent Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+	// mail most of them left; absent when none left through a broadcast.
+	Recent MailingListRecentLeavers `json:"recent"`
+	Total  int64                    `json:"total"`
+}
 
 // MailingListPage defines model for MailingListPage.
 type MailingListPage struct {
@@ -22005,6 +22104,14 @@ type MailingListPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// MailingListRecentLeavers Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+// mail most of them left; absent when none left through a broadcast.
+type MailingListRecentLeavers struct {
+	Count        int64                       `json:"count"`
+	Days         int32                       `json:"days"`
+	TopBroadcast *MailingListLeaverBroadcast `json:"top_broadcast,omitempty"`
 }
 
 // MailingListRef defines model for MailingListRef.
@@ -22026,9 +22133,12 @@ type MailingListUpdate struct {
 	Commercial  *bool                        `json:"commercial,omitempty"`
 	Description *string                      `json:"description,omitempty"`
 	DoubleOptIn *bool                        `json:"double_opt_in,omitempty"`
-	Name        *string                      `json:"name,omitempty"`
-	Public      *bool                        `json:"public,omitempty"`
-	Welcome     *bool                        `json:"welcome,omitempty"`
+
+	// HostedPage Turns the hosted sign-up page on or off; its address stays the same.
+	HostedPage *bool   `json:"hosted_page,omitempty"`
+	Name       *string `json:"name,omitempty"`
+	Public     *bool   `json:"public,omitempty"`
+	Welcome    *bool   `json:"welcome,omitempty"`
 }
 
 // Me defines model for Me.

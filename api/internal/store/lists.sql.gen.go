@@ -207,9 +207,11 @@ func (q *Queries) CountSubscriptions(ctx context.Context, arg CountSubscriptions
 }
 
 const createMailingList = `-- name: CreateMailingList :one
-INSERT INTO mailing_lists (id, workspace_id, inbox_id, channel_id, kind, name, description, double_opt_in, public, commercial, welcome, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $12)
-RETURNING id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind
+INSERT INTO mailing_lists (id, workspace_id, inbox_id, channel_id, kind, name, description, double_opt_in, public, commercial, welcome,
+    hosted_page, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+    $12, $13, $13)
+RETURNING id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token
 `
 
 type CreateMailingListParams struct {
@@ -224,6 +226,7 @@ type CreateMailingListParams struct {
 	Public      bool
 	Commercial  bool
 	Welcome     bool
+	HostedPage  bool
 	Now         time.Time
 }
 
@@ -240,6 +243,7 @@ func (q *Queries) CreateMailingList(ctx context.Context, arg CreateMailingListPa
 		arg.Public,
 		arg.Commercial,
 		arg.Welcome,
+		arg.HostedPage,
 		arg.Now,
 	)
 	var i MailingList
@@ -258,6 +262,8 @@ func (q *Queries) CreateMailingList(ctx context.Context, arg CreateMailingListPa
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
 	)
 	return i, err
 }
@@ -447,8 +453,37 @@ func (q *Queries) ExpirePendingSubscriptions(ctx context.Context, arg ExpirePend
 	return items, nil
 }
 
+const findMailingListByPageToken = `-- name: FindMailingListByPageToken :one
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE page_token = $1
+`
+
+// The documented exception: a hosted sign-up page finds its list by its token before its workspace is known.
+func (q *Queries) FindMailingListByPageToken(ctx context.Context, pageToken string) (MailingList, error) {
+	row := q.db.QueryRow(ctx, findMailingListByPageToken, pageToken)
+	var i MailingList
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ChannelID,
+		&i.Name,
+		&i.Description,
+		&i.DoubleOptIn,
+		&i.Public,
+		&i.Commercial,
+		&i.Welcome,
+		&i.ArchivedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
+	)
+	return i, err
+}
+
 const getMailingList = `-- name: GetMailingList :one
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE workspace_id = $1 AND id = $2
 `
 
 type GetMailingListParams struct {
@@ -474,6 +509,8 @@ func (q *Queries) GetMailingList(ctx context.Context, arg GetMailingListParams) 
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
 	)
 	return i, err
 }
@@ -913,7 +950,7 @@ func (q *Queries) ListIYSRecords(ctx context.Context, arg ListIYSRecordsParams) 
 }
 
 const listInboxMailingLists = `-- name: ListInboxMailingLists :many
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists WHERE workspace_id = $1 AND inbox_id = $2 ORDER BY name, id
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE workspace_id = $1 AND inbox_id = $2 ORDER BY name, id
 `
 
 type ListInboxMailingListsParams struct {
@@ -945,6 +982,8 @@ func (q *Queries) ListInboxMailingLists(ctx context.Context, arg ListInboxMailin
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.Kind,
+			&i.HostedPage,
+			&i.PageToken,
 		); err != nil {
 			return nil, err
 		}
@@ -957,7 +996,7 @@ func (q *Queries) ListInboxMailingLists(ctx context.Context, arg ListInboxMailin
 }
 
 const listMailingLists = `-- name: ListMailingLists :many
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists l
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists l
 WHERE l.workspace_id = $1
   AND ($2::uuid IS NULL OR l.inbox_id = $2::uuid)
   AND $3::bool = (l.archived_at IS NOT NULL)
@@ -1018,6 +1057,8 @@ func (q *Queries) ListMailingLists(ctx context.Context, arg ListMailingListsPara
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.Kind,
+			&i.HostedPage,
+			&i.PageToken,
 		); err != nil {
 			return nil, err
 		}
@@ -1030,7 +1071,7 @@ func (q *Queries) ListMailingLists(ctx context.Context, arg ListMailingListsPara
 }
 
 const listMailingListsByIDs = `-- name: ListMailingListsByIDs :many
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
 type ListMailingListsByIDsParams struct {
@@ -1062,6 +1103,8 @@ func (q *Queries) ListMailingListsByIDs(ctx context.Context, arg ListMailingList
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.Kind,
+			&i.HostedPage,
+			&i.PageToken,
 		); err != nil {
 			return nil, err
 		}
@@ -1074,7 +1117,7 @@ func (q *Queries) ListMailingListsByIDs(ctx context.Context, arg ListMailingList
 }
 
 const listPublicMailingLists = `-- name: ListPublicMailingLists :many
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists
 WHERE workspace_id = $1 AND inbox_id = $2 AND public AND archived_at IS NULL AND kind = 'list'
 ORDER BY name, id
 `
@@ -1108,6 +1151,8 @@ func (q *Queries) ListPublicMailingLists(ctx context.Context, arg ListPublicMail
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.Kind,
+			&i.HostedPage,
+			&i.PageToken,
 		); err != nil {
 			return nil, err
 		}
@@ -1318,7 +1363,7 @@ func (q *Queries) LockEmailSubscriptions(ctx context.Context, arg LockEmailSubsc
 }
 
 const lockMailingList = `-- name: LockMailingList :one
-SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockMailingListParams struct {
@@ -1344,6 +1389,8 @@ func (q *Queries) LockMailingList(ctx context.Context, arg LockMailingListParams
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
 	)
 	return i, err
 }
@@ -1496,6 +1543,74 @@ func (q *Queries) MailingListGrowth(ctx context.Context, arg MailingListGrowthPa
 		return nil, err
 	}
 	return items, nil
+}
+
+const mailingListLeavers = `-- name: MailingListLeavers :many
+SELECT unsubscribe_reason, count(*)::bigint AS total, count(*) FILTER (WHERE unsubscribed_at >= $1::timestamptz)::bigint AS recent
+FROM list_subscriptions
+WHERE workspace_id = $2 AND list_id = $3 AND state = 'unsubscribed'
+GROUP BY unsubscribe_reason
+`
+
+type MailingListLeaversParams struct {
+	Since       time.Time
+	WorkspaceID uuid.UUID
+	ListID      uuid.UUID
+}
+
+type MailingListLeaversRow struct {
+	UnsubscribeReason *string
+	Total             int64
+	Recent            int64
+}
+
+func (q *Queries) MailingListLeavers(ctx context.Context, arg MailingListLeaversParams) ([]MailingListLeaversRow, error) {
+	rows, err := q.db.Query(ctx, mailingListLeavers, arg.Since, arg.WorkspaceID, arg.ListID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MailingListLeaversRow
+	for rows.Next() {
+		var i MailingListLeaversRow
+		if err := rows.Scan(&i.UnsubscribeReason, &i.Total, &i.Recent); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const mailingListLeaversTopBroadcast = `-- name: MailingListLeaversTopBroadcast :one
+SELECT b.id, b.name, count(*)::bigint AS leavers
+FROM list_subscriptions s
+JOIN broadcasts b ON b.workspace_id = s.workspace_id AND b.id = s.unsubscribe_broadcast_id
+WHERE s.workspace_id = $1 AND s.list_id = $2 AND s.state = 'unsubscribed' AND s.unsubscribed_at >= $3::timestamptz
+GROUP BY b.id, b.name
+ORDER BY leavers DESC, b.id
+LIMIT 1
+`
+
+type MailingListLeaversTopBroadcastParams struct {
+	WorkspaceID uuid.UUID
+	ListID      uuid.UUID
+	Since       time.Time
+}
+
+type MailingListLeaversTopBroadcastRow struct {
+	ID      uuid.UUID
+	Name    string
+	Leavers int64
+}
+
+func (q *Queries) MailingListLeaversTopBroadcast(ctx context.Context, arg MailingListLeaversTopBroadcastParams) (MailingListLeaversTopBroadcastRow, error) {
+	row := q.db.QueryRow(ctx, mailingListLeaversTopBroadcast, arg.WorkspaceID, arg.ListID, arg.Since)
+	var i MailingListLeaversTopBroadcastRow
+	err := row.Scan(&i.ID, &i.Name, &i.Leavers)
+	return i, err
 }
 
 const markConfirmationSent = `-- name: MarkConfirmationSent :exec
@@ -1688,9 +1803,9 @@ func (q *Queries) SubscriptionContactByEmail(ctx context.Context, arg Subscripti
 const updateMailingList = `-- name: UpdateMailingList :one
 UPDATE mailing_lists SET name = $1, description = $2, double_opt_in = $3, public = $4,
     commercial = $5, welcome = $6, channel_id = $7, archived_at = $8,
-    updated_at = $9
-WHERE workspace_id = $10 AND id = $11
-RETURNING id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind
+    hosted_page = $9, updated_at = $10
+WHERE workspace_id = $11 AND id = $12
+RETURNING id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token
 `
 
 type UpdateMailingListParams struct {
@@ -1702,6 +1817,7 @@ type UpdateMailingListParams struct {
 	Welcome     bool
 	ChannelID   *uuid.UUID
 	ArchivedAt  *time.Time
+	HostedPage  bool
 	Now         time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
@@ -1717,6 +1833,7 @@ func (q *Queries) UpdateMailingList(ctx context.Context, arg UpdateMailingListPa
 		arg.Welcome,
 		arg.ChannelID,
 		arg.ArchivedAt,
+		arg.HostedPage,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -1737,6 +1854,8 @@ func (q *Queries) UpdateMailingList(ctx context.Context, arg UpdateMailingListPa
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
 	)
 	return i, err
 }

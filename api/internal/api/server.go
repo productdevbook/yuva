@@ -448,6 +448,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST "+unsubscribePathPrefix+"{token}", s.serveUnsubscribePost)
 	mux.HandleFunc("GET "+confirmPathPrefix+"{token}", s.serveConfirmPage)
 	mux.HandleFunc("POST "+confirmPathPrefix+"{token}", s.serveConfirmPost)
+	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}", s.serveHostedPage)
+	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}/sent", s.serveHostedPage)
+	mux.HandleFunc("POST "+hostedPagePathPrefix+"{token}", s.serveHostedPost)
+	mux.HandleFunc(hostedPagePathPrefix, func(w http.ResponseWriter, _ *http.Request) { goneHostedPage(w) })
 	mux.HandleFunc("GET "+managePathPrefix+"{token}", s.serveManagePage)
 	mux.HandleFunc("POST "+managePathPrefix+"{token}", s.serveManagePost)
 	mux.HandleFunc("GET "+clickPathPrefix+"{token}", s.serveClick)
@@ -489,7 +493,7 @@ func (s *Server) Handler() http.Handler {
 	return telemetry.Middleware(s.recoverer(s.logRequests(noSniff(s.helpHost(s.statusHost(s.linkHost(oauthCORS(s.clientCORS(s.guardCookieWrites(s.limitBody(s.idempotency(telemetry.Route(mux)))))))))))))
 }
 
-var mailLinkPrefixes = []string{managePathPrefix, confirmPathPrefix, clickPathPrefix, emailImagePathPrefix}
+var mailLinkPrefixes = []string{managePathPrefix, confirmPathPrefix, clickPathPrefix, emailImagePathPrefix, hostedPagePathPrefix}
 
 // linkHost answers only the mail link routes on YUVA_MAIL_LINK_URL's host when it differs from the
 // server's own, so the link domain never serves the panel or the API.

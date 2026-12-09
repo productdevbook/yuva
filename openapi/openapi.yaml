@@ -5454,7 +5454,7 @@ paths:
       summary: Change a contact import's column mapping
       description: |
         As for a list import: only while `ready` (`409 not_ready`), and the file is validated
-        again.
+        again unless only `constants` change.
 
         Owners, admins and API keys. Scope: `contacts:write`.
       tags: [contacts]
@@ -5469,7 +5469,7 @@ paths:
               $ref: "#/components/schemas/ListImportMappingUpdate"
       responses:
         "200":
-          description: The import, `validating`.
+          description: The import, `validating`, or still `ready` when only `constants` changed.
           content:
             application/json:
               schema:
@@ -10931,7 +10931,8 @@ paths:
         confirmation and welcome mails; it must be an e-mail channel of the same inbox with an SMTP
         account (`409 email_channel_required`). A list without one still takes subscribers from the
         API, but its forms send nothing and its subscriptions stay `pending`. Names are unique per
-        inbox (`409 name_taken`).
+        inbox (`409 name_taken`). `hosted_page: true` needs a public list with such a channel
+        (`409 hosted_page_unavailable`, the detail says what is missing).
 
         Owners, admins and API keys. Scope: `lists:write`.
       tags: [lists]
@@ -10990,7 +10991,10 @@ paths:
         Changes the given fields. `channel_id: null` leaves the list without a sending channel;
         `archived: true` hides it from forms, the preference page and the default list. A status
         list takes only `name` and `description`; its channel is set on its status page (`409
-        list_kind` for anything else).
+        list_kind` for anything else). `hosted_page: true` needs the list, as changed, to be
+        public, not archived and to have an e-mail channel with an SMTP account (`409
+        hosted_page_unavailable`, the detail says what is missing); a later change that breaks one
+        of these keeps `hosted_page.enabled` but the page answers 404 until it is fixed.
 
         Owners, admins and API keys. Scope: `lists:write`.
       tags: [lists]
@@ -11053,6 +11057,8 @@ paths:
         Per UTC day of the last `days` days (30 by default), oldest first and without gaps: new
         subscriptions, confirmations and unsubscriptions. `confirmation_rate` is the share of the
         period's subscriptions that needed a confirmation and got one; absent when none needed one.
+        `leavers` says how the list's unsubscribed subscriptions left, and which broadcast most of
+        the period's leavers left from.
 
         Scope: `lists:read`.
       tags: [lists]
@@ -11526,7 +11532,10 @@ paths:
       summary: Change an import's column mapping
       description: |
         Only while `ready` (`409 not_ready`): sets what each column holds and validates the file
-        again (the import goes back to `validating`). Exactly one column must be `email`.
+        again (the import goes back to `validating`). Exactly one column must be `email`. When the
+        request sends `constants` with unchanged columns, the import stays `ready` and is not
+        validated again. A constant that a contact custom field of the same key refuses answers
+        `400 validation_failed`.
 
         Owners, admins and API keys. Scope: `lists:write`.
       tags: [lists]
@@ -11542,7 +11551,7 @@ paths:
               $ref: "#/components/schemas/ListImportMappingUpdate"
       responses:
         "200":
-          description: The import, `validating`.
+          description: The import, `validating`, or still `ready` when only `constants` changed.
           content:
             application/json:
               schema:
@@ -39153,7 +39162,7 @@ components:
       x-enum-varnames: [MailingListKindList, MailingListKindStatus]
     MailingList:
       type: object
-      required: [id, inbox_id, kind, name, description, double_opt_in, public, commercial, welcome, sender_ready, counts, created_at, updated_at]
+      required: [id, inbox_id, kind, name, description, double_opt_in, public, commercial, welcome, sender_ready, hosted_page, counts, created_at, updated_at]
       properties:
         id:
           type: string
@@ -39191,6 +39200,8 @@ components:
         sender_ready:
           type: boolean
           description: "`channel_id` names an e-mail channel with an SMTP account, so the list's mails can go out."
+        hosted_page:
+          $ref: "#/components/schemas/MailingListHostedPage"
         archived_at:
           type: string
           format: date-time
@@ -39202,6 +39213,23 @@ components:
         updated_at:
           type: string
           format: date-time
+    MailingListHostedPage:
+      type: object
+      description: |
+        A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+        opaque token: the list's name and description, an address, an optional name and an unticked
+        consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+        German, else English), which is stored as the consent text. Everyone who signs up there
+        confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+        page answers every address alike and has the form's limits. It answers 404 while the list is
+        archived, not public or cannot send. `url` is present only while `enabled`.
+      required: [enabled]
+      properties:
+        enabled:
+          type: boolean
+        url:
+          type: string
+          format: uri
     MailingListRef:
       type: object
       required: [id, inbox_id, name, kind]
@@ -39245,6 +39273,10 @@ components:
         channel_id:
           type: string
           format: uuid
+        hosted_page:
+          type: boolean
+          default: false
+          description: Turns the hosted sign-up page on (`MailingListHostedPage`).
     MailingListUpdate:
       type: object
       minProperties: 1
@@ -39270,6 +39302,9 @@ components:
           description: "`null` leaves the list without a sending channel."
         archived:
           type: boolean
+        hosted_page:
+          type: boolean
+          description: Turns the hosted sign-up page on or off; its address stays the same.
     MailingListPage:
       type: object
       required: [items]
@@ -39300,7 +39335,7 @@ components:
           format: int64
     MailingListGrowth:
       type: object
-      required: [days]
+      required: [days, leavers]
       properties:
         days:
           type: array
@@ -39311,6 +39346,58 @@ components:
           format: double
           minimum: 0
           maximum: 1
+        leavers:
+          $ref: "#/components/schemas/MailingListLeavers"
+    MailingListLeavers:
+      type: object
+      description: |
+        The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+        `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+      required: [total, by_reason, recent]
+      properties:
+        total:
+          type: integer
+          format: int64
+        by_reason:
+          type: array
+          items:
+            $ref: "#/components/schemas/MailingListLeaverReason"
+        recent:
+          $ref: "#/components/schemas/MailingListRecentLeavers"
+    MailingListLeaverReason:
+      type: object
+      required: [reason, count]
+      properties:
+        reason:
+          $ref: "#/components/schemas/UnsubscribeReason"
+        count:
+          type: integer
+          format: int64
+    MailingListRecentLeavers:
+      type: object
+      description: |
+        Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+        mail most of them left; absent when none left through a broadcast.
+      required: [days, count]
+      properties:
+        days:
+          type: integer
+          format: int32
+        count:
+          type: integer
+          format: int64
+        top_broadcast:
+          $ref: "#/components/schemas/MailingListLeaverBroadcast"
+    MailingListLeaverBroadcast:
+      type: object
+      required: [broadcast, count]
+      properties:
+        broadcast:
+          $ref: "#/components/schemas/BroadcastRef"
+        count:
+          type: integer
+          format: int64
+          description: The recent leavers who left from it.
     SubscriptionState:
       type: string
       description: |
@@ -39807,6 +39894,31 @@ components:
           description: Columns left out are skipped. Exactly one must be `email`.
           items:
             $ref: "#/components/schemas/ListImportColumnMapping"
+        constants:
+          type: array
+          maxItems: 10
+          description: |
+            The same attribute for every row. An attribute named twice, or also by an `attribute`
+            column, or a value the contact custom field of that key refuses, answers `400
+            validation_failed`. Absent keeps the import's constants; `[]` removes them.
+          items:
+            $ref: "#/components/schemas/ListImportConstant"
+    ListImportConstant:
+      type: object
+      description: |
+        Fills the contact attribute `attribute` with `value`, exactly like an `attribute` column:
+        only on contacts that do not have the key yet, never overwriting it. It is not consent and
+        changes no counts.
+      required: [attribute, value]
+      properties:
+        attribute:
+          type: string
+          pattern: "^[A-Za-z0-9_.-]{1,64}$"
+        value:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Trimmed; no control characters.
     ListImportCounts:
       type: object
       description: |
@@ -39857,7 +39969,7 @@ components:
           format: int64
     ListImport:
       type: object
-      required: [id, state, filename, reconfirm, attestation, consent_source, rows_total, rows_done, counts, columns, created_at, updated_at]
+      required: [id, state, filename, reconfirm, attestation, consent_source, rows_total, rows_done, counts, columns, constants, created_at, updated_at]
       properties:
         id:
           type: string
@@ -39899,6 +40011,16 @@ components:
           description: The file's columns with what each holds; empty until validated.
           items:
             $ref: "#/components/schemas/ListImportColumn"
+        constants:
+          type: array
+          description: Attributes given to every row.
+          items:
+            $ref: "#/components/schemas/ListImportConstant"
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+          description: The uploaded file's size; absent for imports from before it was recorded.
         preview:
           type: array
           description: The first 20 data rows, cells cut at 200 characters; absent once the import ends.
@@ -39935,7 +40057,7 @@ components:
           description: When the refused rows (`/errors`) are deleted.
     ListImportPage:
       type: object
-      required: [items]
+      required: [items, limits]
       properties:
         items:
           type: array
@@ -39944,6 +40066,33 @@ components:
         next_cursor:
           type: string
           description: Absent on the last page.
+        limits:
+          $ref: "#/components/schemas/ListImportLimits"
+    ListImportLimits:
+      type: object
+      description: The server's limits on imports.
+      required: [max_bytes, max_rows, running_per_workspace, error_rows_kept_days, unstarted_cancel_days]
+      properties:
+        max_bytes:
+          type: integer
+          format: int64
+          description: The largest file.
+        max_rows:
+          type: integer
+          format: int32
+          description: The most data rows in a file (`YUVA_IMPORT_MAX_ROWS`).
+        running_per_workspace:
+          type: integer
+          format: int32
+          description: Imports of a workspace that validate or import at the same time.
+        error_rows_kept_days:
+          type: integer
+          format: int32
+          description: Days the refused rows are kept after an import ends.
+        unstarted_cancel_days:
+          type: integer
+          format: int32
+          description: Days after which an import left validating or ready is cancelled.
     ListImportUpload:
       type: object
       required: [file, attestation, consent_source]

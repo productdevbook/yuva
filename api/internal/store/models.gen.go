@@ -1686,6 +1686,8 @@ type ListImport struct {
 	UpdatedAt     time.Time
 	StartedAt     *time.Time
 	FinishedAt    *time.Time
+	Constants     []byte
+	SizeBytes     *int64
 }
 
 type ListImportError struct {
@@ -1786,6 +1788,8 @@ type MailingList struct {
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 	Kind        string
+	HostedPage  bool
+	PageToken   string
 }
 
 type Member struct {
