@@ -1880,6 +1880,75 @@ func (e Availability) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastActivityActorKind.
+const (
+	BroadcastActivityActorKindApiKey BroadcastActivityActorKind = "api_key"
+	BroadcastActivityActorKindMember BroadcastActivityActorKind = "member"
+	BroadcastActivityActorKindSystem BroadcastActivityActorKind = "system"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityActorKind enum.
+func (e BroadcastActivityActorKind) Valid() bool {
+	switch e {
+	case BroadcastActivityActorKindApiKey:
+		return true
+	case BroadcastActivityActorKindMember:
+		return true
+	case BroadcastActivityActorKindSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastActivityKind.
+const (
+	BroadcastActivityKindCancelled               BroadcastActivityKind = "cancelled"
+	BroadcastActivityKindComment                 BroadcastActivityKind = "comment"
+	BroadcastActivityKindCreated                 BroadcastActivityKind = "created"
+	BroadcastActivityKindPaused                  BroadcastActivityKind = "paused"
+	BroadcastActivityKindResumed                 BroadcastActivityKind = "resumed"
+	BroadcastActivityKindScheduled               BroadcastActivityKind = "scheduled"
+	BroadcastActivityKindSignoffApproved         BroadcastActivityKind = "signoff_approved"
+	BroadcastActivityKindSignoffChangesRequested BroadcastActivityKind = "signoff_changes_requested"
+	BroadcastActivityKindSignoffRequested        BroadcastActivityKind = "signoff_requested"
+	BroadcastActivityKindSignoffWithdrawn        BroadcastActivityKind = "signoff_withdrawn"
+	BroadcastActivityKindTestSent                BroadcastActivityKind = "test_sent"
+	BroadcastActivityKindUnscheduled             BroadcastActivityKind = "unscheduled"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityKind enum.
+func (e BroadcastActivityKind) Valid() bool {
+	switch e {
+	case BroadcastActivityKindCancelled:
+		return true
+	case BroadcastActivityKindComment:
+		return true
+	case BroadcastActivityKindCreated:
+		return true
+	case BroadcastActivityKindPaused:
+		return true
+	case BroadcastActivityKindResumed:
+		return true
+	case BroadcastActivityKindScheduled:
+		return true
+	case BroadcastActivityKindSignoffApproved:
+		return true
+	case BroadcastActivityKindSignoffChangesRequested:
+		return true
+	case BroadcastActivityKindSignoffRequested:
+		return true
+	case BroadcastActivityKindSignoffWithdrawn:
+		return true
+	case BroadcastActivityKindTestSent:
+		return true
+	case BroadcastActivityKindUnscheduled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -8548,16 +8617,16 @@ func (e ListContactsParamsKind) Valid() bool {
 
 // Defines values for ListContactsParamsSort.
 const (
-	Created  ListContactsParamsSort = "created"
-	LastSeen ListContactsParamsSort = "last_seen"
+	ListContactsParamsSortCreated  ListContactsParamsSort = "created"
+	ListContactsParamsSortLastSeen ListContactsParamsSort = "last_seen"
 )
 
 // Valid indicates whether the value is a known member of the ListContactsParamsSort enum.
 func (e ListContactsParamsSort) Valid() bool {
 	switch e {
-	case Created:
+	case ListContactsParamsSortCreated:
 		return true
-	case LastSeen:
+	case ListContactsParamsSortLastSeen:
 		return true
 	default:
 		return false
@@ -11652,6 +11721,83 @@ type Broadcast struct {
 	WindowOpensAt *time.Time `json:"window_opens_at,omitempty"`
 }
 
+// BroadcastActivity defines model for BroadcastActivity.
+type BroadcastActivity struct {
+	Actor BroadcastActivityActor `json:"actor"`
+
+	// Body A comment's text, plain.
+	Body      *string   `json:"body,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Detail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+	// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+	// pause, `detail`.
+	Detail *BroadcastActivityDetail `json:"detail,omitempty"`
+
+	// Id For `created`, the broadcast's id.
+	Id uuid.UUID `json:"id"`
+
+	// Kind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+	// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+	// `cancelled`: its state changed; a pause without a member or key was automatic.
+	// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+	// a reviewer's sign-off.
+	Kind BroadcastActivityKind `json:"kind"`
+}
+
+// BroadcastActivityActor defines model for BroadcastActivityActor.
+type BroadcastActivityActor struct {
+	// ApiKeyId Absent once the key was deleted.
+	ApiKeyId *uuid.UUID `json:"api_key_id,omitempty"`
+
+	// Kind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+	Kind BroadcastActivityActorKind `json:"kind"`
+
+	// MemberId Absent once the member was removed.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// Name The member's name or the key's bot name; empty for `system` and for a removed member.
+	Name string `json:"name"`
+
+	// Via The client it was written through (an assistant connected over MCP), when not the panel.
+	Via *string `json:"via,omitempty"`
+}
+
+// BroadcastActivityActorKind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+type BroadcastActivityActorKind string
+
+// BroadcastActivityDetail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+// pause, `detail`.
+type BroadcastActivityDetail struct {
+	Detail    *string      `json:"detail,omitempty"`
+	MemberIds *[]uuid.UUID `json:"member_ids,omitempty"`
+
+	// Reason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
+	// or was resumed bounced (after at least 200). `complaint_rate`: 0.3% or more were reported as
+	// spam (after at least 1,000). `sender_error`: the SMTP server refused the account, its TLS or
+	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
+	// workspace was suspended from sending. `operator`: the server's operator paused it.
+	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
+	// `state_detail` says which.
+	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
+	Recipients *int64                `json:"recipients,omitempty"`
+	SendAt     *time.Time            `json:"send_at,omitempty"`
+}
+
+// BroadcastActivityKind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+// `cancelled`: its state changed; a pause without a member or key was automatic.
+// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+// a reviewer's sign-off.
+type BroadcastActivityKind string
+
+// BroadcastActivityPage defines model for BroadcastActivityPage.
+type BroadcastActivityPage struct {
+	Items      []BroadcastActivity `json:"items"`
+	NextCursor *string             `json:"next_cursor,omitempty"`
+}
+
 // BroadcastApprovalRequest defines model for BroadcastApprovalRequest.
 type BroadcastApprovalRequest struct {
 	// ConsentDescription How the subscribers agreed to get them.
@@ -11751,6 +11897,11 @@ type BroadcastCampaignVisits struct {
 	PropertyName string    `json:"property_name"`
 	Visitors     int64     `json:"visitors"`
 	Visits       int64     `json:"visits"`
+}
+
+// BroadcastCommentCreate defines model for BroadcastCommentCreate.
+type BroadcastCommentCreate struct {
+	Body string `json:"body"`
 }
 
 // BroadcastCondition defines model for BroadcastCondition.
@@ -27583,6 +27734,9 @@ type WorkspaceUpdate struct {
 	RetentionDays nullable.Nullable[int32] `json:"retention_days,omitempty"`
 }
 
+// ActivityId defines model for ActivityId.
+type ActivityId = uuid.UUID
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -28604,6 +28758,18 @@ type UpdateBroadcastParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListBroadcastActivityParams defines parameters for ListBroadcastActivity.
+type ListBroadcastActivityParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CountBroadcastAudienceParams defines parameters for CountBroadcastAudience.
 type CountBroadcastAudienceParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -28618,6 +28784,18 @@ type CancelBroadcastParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastCommentParams defines parameters for CreateBroadcastComment.
+type CreateBroadcastCommentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastCommentParams defines parameters for DeleteBroadcastComment.
+type DeleteBroadcastCommentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -33066,6 +33244,9 @@ type BulkChangeBroadcastsJSONRequestBody = BroadcastBulkChange
 
 // UpdateBroadcastJSONRequestBody defines body for UpdateBroadcast for application/json ContentType.
 type UpdateBroadcastJSONRequestBody = BroadcastUpdate
+
+// CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
+type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
@@ -38247,12 +38428,21 @@ type ServerInterface interface {
 	// UpdateBroadcast Change a draft
 	// (PATCH /v1/broadcasts/{broadcastId})
 	UpdateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params UpdateBroadcastParams)
+	// ListBroadcastActivity A broadcast's activity
+	// (GET /v1/broadcasts/{broadcastId}/activity)
+	ListBroadcastActivity(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastActivityParams)
 	// CountBroadcastAudience Count the audience
 	// (POST /v1/broadcasts/{broadcastId}/audience)
 	CountBroadcastAudience(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CountBroadcastAudienceParams)
 	// CancelBroadcast Cancel a broadcast
 	// (POST /v1/broadcasts/{broadcastId}/cancel)
 	CancelBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CancelBroadcastParams)
+	// CreateBroadcastComment Comment on a broadcast
+	// (POST /v1/broadcasts/{broadcastId}/comments)
+	CreateBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CreateBroadcastCommentParams)
+	// DeleteBroadcastComment Delete a comment on a broadcast
+	// (DELETE /v1/broadcasts/{broadcastId}/comments/{activityId})
+	DeleteBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, activityId ActivityId, params DeleteBroadcastCommentParams)
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastDeliveriesParams)
@@ -45621,6 +45811,82 @@ func (siw *ServerInterfaceWrapper) UpdateBroadcast(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// ListBroadcastActivity operation middleware
+func (siw *ServerInterfaceWrapper) ListBroadcastActivity(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListBroadcastActivityParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListBroadcastActivity(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CountBroadcastAudience operation middleware
 func (siw *ServerInterfaceWrapper) CountBroadcastAudience(w http.ResponseWriter, r *http.Request) {
 
@@ -45750,6 +46016,115 @@ func (siw *ServerInterfaceWrapper) CancelBroadcast(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CancelBroadcast(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateBroadcastComment operation middleware
+func (siw *ServerInterfaceWrapper) CreateBroadcastComment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateBroadcastCommentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateBroadcastComment(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteBroadcastComment operation middleware
+func (siw *ServerInterfaceWrapper) DeleteBroadcastComment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "activityId" -------------
+	var activityId ActivityId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "activityId", r.PathValue("activityId"), &activityId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "activityId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteBroadcastCommentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteBroadcastComment(w, r, broadcastId, activityId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -72907,6 +73282,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.UpdateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/audience", wrapper.CountBroadcastAudience)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/review", wrapper.ReviewBroadcast)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/activity", wrapper.ListBroadcastActivity)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/comments", wrapper.CreateBroadcastComment)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/comments/{activityId}", wrapper.DeleteBroadcastComment)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/test", wrapper.SendBroadcastTest)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/schedule", wrapper.ScheduleBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/unschedule", wrapper.UnscheduleBroadcast)
@@ -87311,6 +87689,87 @@ func (response UpdateBroadcast409ApplicationProblemPlusJSONResponse) VisitUpdate
 	return err
 }
 
+type ListBroadcastActivityRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      ListBroadcastActivityParams
+}
+
+type ListBroadcastActivityResponseObject interface {
+	VisitListBroadcastActivityResponse(w http.ResponseWriter) error
+}
+
+type ListBroadcastActivity200JSONResponse BroadcastActivityPage
+
+func (response ListBroadcastActivity200JSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListBroadcastActivity400ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity401ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity403ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity404ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CountBroadcastAudienceRequestObject struct {
 	BroadcastId BroadcastId `json:"broadcastId"`
 	Params      CountBroadcastAudienceParams
@@ -87448,6 +87907,178 @@ func (response CancelBroadcast404ApplicationProblemPlusJSONResponse) VisitCancel
 type CancelBroadcast409ApplicationProblemPlusJSONResponse Problem
 
 func (response CancelBroadcast409ApplicationProblemPlusJSONResponse) VisitCancelBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastCommentRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      CreateBroadcastCommentParams
+	Body        *CreateBroadcastCommentJSONRequestBody
+}
+
+type CreateBroadcastCommentResponseObject interface {
+	VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error
+}
+
+type CreateBroadcastComment201JSONResponse BroadcastActivity
+
+func (response CreateBroadcastComment201JSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateBroadcastComment400ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment401ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment403ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment404ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment429ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastCommentRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	ActivityId  ActivityId  `json:"activityId"`
+	Params      DeleteBroadcastCommentParams
+}
+
+type DeleteBroadcastCommentResponseObject interface {
+	VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error
+}
+
+type DeleteBroadcastComment204Response struct {
+}
+
+func (response DeleteBroadcastComment204Response) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteBroadcastComment401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteBroadcastComment401ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment403ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment404ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment409ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -122944,12 +123575,21 @@ type StrictServerInterface interface {
 	// UpdateBroadcast Change a draft
 	// (PATCH /v1/broadcasts/{broadcastId})
 	UpdateBroadcast(ctx context.Context, request UpdateBroadcastRequestObject) (UpdateBroadcastResponseObject, error)
+	// ListBroadcastActivity A broadcast's activity
+	// (GET /v1/broadcasts/{broadcastId}/activity)
+	ListBroadcastActivity(ctx context.Context, request ListBroadcastActivityRequestObject) (ListBroadcastActivityResponseObject, error)
 	// CountBroadcastAudience Count the audience
 	// (POST /v1/broadcasts/{broadcastId}/audience)
 	CountBroadcastAudience(ctx context.Context, request CountBroadcastAudienceRequestObject) (CountBroadcastAudienceResponseObject, error)
 	// CancelBroadcast Cancel a broadcast
 	// (POST /v1/broadcasts/{broadcastId}/cancel)
 	CancelBroadcast(ctx context.Context, request CancelBroadcastRequestObject) (CancelBroadcastResponseObject, error)
+	// CreateBroadcastComment Comment on a broadcast
+	// (POST /v1/broadcasts/{broadcastId}/comments)
+	CreateBroadcastComment(ctx context.Context, request CreateBroadcastCommentRequestObject) (CreateBroadcastCommentResponseObject, error)
+	// DeleteBroadcastComment Delete a comment on a broadcast
+	// (DELETE /v1/broadcasts/{broadcastId}/comments/{activityId})
+	DeleteBroadcastComment(ctx context.Context, request DeleteBroadcastCommentRequestObject) (DeleteBroadcastCommentResponseObject, error)
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(ctx context.Context, request ListBroadcastDeliveriesRequestObject) (ListBroadcastDeliveriesResponseObject, error)
@@ -128189,6 +128829,33 @@ func (sh *strictHandler) UpdateBroadcast(w http.ResponseWriter, r *http.Request,
 	}
 }
 
+// ListBroadcastActivity operation middleware
+func (sh *strictHandler) ListBroadcastActivity(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastActivityParams) {
+	var request ListBroadcastActivityRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListBroadcastActivity(ctx, request.(ListBroadcastActivityRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListBroadcastActivity")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListBroadcastActivityResponseObject); ok {
+		if err := validResponse.VisitListBroadcastActivityResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CountBroadcastAudience operation middleware
 func (sh *strictHandler) CountBroadcastAudience(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CountBroadcastAudienceParams) {
 	var request CountBroadcastAudienceRequestObject
@@ -128236,6 +128903,68 @@ func (sh *strictHandler) CancelBroadcast(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CancelBroadcastResponseObject); ok {
 		if err := validResponse.VisitCancelBroadcastResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateBroadcastComment operation middleware
+func (sh *strictHandler) CreateBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CreateBroadcastCommentParams) {
+	var request CreateBroadcastCommentRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body CreateBroadcastCommentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateBroadcastComment(ctx, request.(CreateBroadcastCommentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateBroadcastComment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateBroadcastCommentResponseObject); ok {
+		if err := validResponse.VisitCreateBroadcastCommentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteBroadcastComment operation middleware
+func (sh *strictHandler) DeleteBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, activityId ActivityId, params DeleteBroadcastCommentParams) {
+	var request DeleteBroadcastCommentRequestObject
+
+	request.BroadcastId = broadcastId
+	request.ActivityId = activityId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteBroadcastComment(ctx, request.(DeleteBroadcastCommentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteBroadcastComment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteBroadcastCommentResponseObject); ok {
+		if err := validResponse.VisitDeleteBroadcastCommentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

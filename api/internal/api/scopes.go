@@ -267,6 +267,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"GetBroadcastReport":       {oas.BroadcastsRead},
 	"ListBroadcastDeliveries":  {oas.BroadcastsRead, oas.ContactsRead},
 	"ListBroadcastEnrollments": {oas.BroadcastsRead, oas.ContactsRead},
+	"ListBroadcastActivity":    {oas.BroadcastsRead},
 
 	"CreateBroadcast":           {oas.BroadcastsWrite},
 	"UpdateBroadcast":           {oas.BroadcastsWrite},
@@ -274,6 +275,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"BulkChangeBroadcasts":      {oas.BroadcastsWrite},
 	"SendBroadcastTest":         {oas.BroadcastsWrite},
 	"RemoveBroadcastEnrollment": {oas.BroadcastsWrite},
+	"CreateBroadcastComment":    {oas.BroadcastsWrite},
+	"DeleteBroadcastComment":    {oas.BroadcastsWrite},
 
 	"ScheduleBroadcast":   {oas.BroadcastsSend},
 	"UnscheduleBroadcast": {oas.BroadcastsSend},

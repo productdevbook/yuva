@@ -455,6 +455,9 @@ func (s *Server) SendBroadcastTest(ctx context.Context, req oas.SendBroadcastTes
 				return err
 			}
 		}
+		if _, err := s.noteActivity(ctx, q, p, b, oas.BroadcastActivityKindTestSent, "", oas.BroadcastActivityDetail{MemberIds: &memberIDs}); err != nil {
+			return err
+		}
 		for i, m := range members {
 			out.SentTo[i] = oas.Email(m.Email)
 			events.job(BroadcastTestArgs{WorkspaceID: p.workspaceID, BroadcastID: b.ID, MemberID: m.ID, ContactID: contactID, Locale: tag}, listMailOpts())
@@ -592,6 +595,9 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		if out, err = s.saveBroadcast(ctx, q, cur); err != nil {
 			return err
 		}
+		if _, err := s.noteActivity(ctx, q, p, out, oas.BroadcastActivityKindScheduled, "", oas.BroadcastActivityDetail{SendAt: &sendAt, Recipients: &review.Recipients}); err != nil {
+			return err
+		}
 		if err := q.SetBroadcastCounts(ctx, store.SetBroadcastCountsParams{WorkspaceID: p.workspaceID, ID: out.ID, Counts: []byte(`{"recipients": 0}`)}); err != nil {
 			return err
 		}
@@ -711,6 +717,9 @@ func (s *Server) UnscheduleBroadcast(ctx context.Context, req oas.UnscheduleBroa
 		}
 		b.State, b.ScheduledAt, b.Document, b.DesignVersion, b.ScheduledBy, b.ScheduledByKey = bcDraft, nil, nil, nil, nil, nil
 		b.ServiceConfirmedBy, b.ServiceConfirmedByKey, b.ServiceConfirmedAt = nil, nil, nil
+		if _, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindUnscheduled, "", oas.BroadcastActivityDetail{}); err != nil {
+			return err
+		}
 		return q.DeleteBroadcastLinks(ctx, store.DeleteBroadcastLinksParams{WorkspaceID: b.WorkspaceID, BroadcastID: b.ID})
 	})
 	if err != nil {
@@ -720,12 +729,13 @@ func (s *Server) UnscheduleBroadcast(ctx context.Context, req oas.UnscheduleBroa
 }
 
 func (s *Server) PauseBroadcast(ctx context.Context, req oas.PauseBroadcastRequestObject) (oas.PauseBroadcastResponseObject, error) {
-	out, err := s.changeBroadcast(ctx, req.BroadcastId, func(_ *store.Queries, _ *eventBatch, b *store.Broadcast, _ store.Workspace) error {
+	out, err := s.changeBroadcast(ctx, req.BroadcastId, func(q *store.Queries, _ *eventBatch, b *store.Broadcast, _ store.Workspace) error {
 		if b.State != bcPreparing && b.State != bcSending && b.State != bcActive {
 			return errBroadcastState
 		}
 		b.State, b.PauseReason, b.StateDetail, b.WaitingUntil = bcPaused, new(string(oas.BroadcastPauseReasonMember)), nil, nil
-		return nil
+		_, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindPaused, "", oas.BroadcastActivityDetail{Reason: new(oas.BroadcastPauseReasonMember)})
+		return err
 	})
 	if err != nil {
 		return nil, err
@@ -792,6 +802,9 @@ func (s *Server) ResumeBroadcast(ctx context.Context, req oas.ResumeBroadcastReq
 				}
 			}
 		}
+		if _, err := s.noteActivity(ctx, q, p, *b, oas.BroadcastActivityKindResumed, "", oas.BroadcastActivityDetail{}); err != nil {
+			return err
+		}
 		now := s.now()
 		b.PauseReason, b.StateDetail, b.SenderFailingSince, b.WaitingUntil, b.ResumedAt = nil, nil, nil, nil, &now
 		if b.Kind == bcTriggered {
@@ -841,6 +854,9 @@ func (s *Server) CancelBroadcast(ctx context.Context, req oas.CancelBroadcastReq
 		now := s.now()
 		b.State, b.FinishedAt, b.PauseReason, b.WaitingUntil = bcCancelled, &now, nil, nil
 		if err := q.CancelWaitingEnrollments(ctx, store.CancelWaitingEnrollmentsParams{WorkspaceID: b.WorkspaceID, BroadcastID: b.ID, Now: now}); err != nil {
+			return err
+		}
+		if _, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindCancelled, "", oas.BroadcastActivityDetail{}); err != nil {
 			return err
 		}
 		return q.DeleteBroadcastStartJobs(ctx, b.WorkspaceID, b.ID)

@@ -854,6 +854,55 @@ func scheduleProblem(err error) error {
 	return err
 }
 
+type broadcastActivityIn struct {
+	BroadcastID uuid.UUID `json:"broadcast_id"`
+	Cursor      string    `json:"cursor,omitempty"`
+	Limit       int32     `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+}
+
+type commentOnBroadcastIn struct {
+	BroadcastID uuid.UUID `json:"broadcast_id"`
+	Body        string    `json:"body" jsonschema:"the comment as the person wrote it, plain text, at most 2000 characters"`
+}
+
+type mcpActivityContent struct {
+	Body   string `json:"body,omitempty"`
+	Detail string `json:"detail,omitempty" jsonschema:"for an automatic pause, what caused it"`
+}
+
+type mcpBroadcastActivity struct {
+	ID              uuid.UUID          `json:"id"`
+	Kind            string             `json:"kind"`
+	Actor           string             `json:"actor" jsonschema:"member, api_key or system"`
+	MemberID        *uuid.UUID         `json:"member_id,omitempty"`
+	APIKeyID        *uuid.UUID         `json:"api_key_id,omitempty"`
+	Name            string             `json:"name,omitempty"`
+	Via             string             `json:"via,omitempty"`
+	MemberIDs       []uuid.UUID        `json:"member_ids,omitempty" jsonschema:"test_sent: who got the test"`
+	SendAt          *time.Time         `json:"send_at,omitempty"`
+	Recipients      *int64             `json:"recipients,omitempty"`
+	Reason          string             `json:"reason,omitempty" jsonschema:"paused: why"`
+	CreatedAt       time.Time          `json:"created_at"`
+	CustomerContent mcpActivityContent `json:"customer_content"`
+}
+
+func broadcastActivityOut(a oas.BroadcastActivity) mcpBroadcastActivity {
+	out := mcpBroadcastActivity{
+		ID: a.Id, Kind: string(a.Kind), Actor: string(a.Actor.Kind), MemberID: a.Actor.MemberId, APIKeyID: a.Actor.ApiKeyId,
+		Name: a.Actor.Name, Via: deref(a.Actor.Via), CreatedAt: a.CreatedAt, CustomerContent: mcpActivityContent{Body: deref(a.Body)},
+	}
+	if d := a.Detail; d != nil {
+		if d.MemberIds != nil {
+			out.MemberIDs = *d.MemberIds
+		}
+		out.SendAt, out.Recipients, out.CustomerContent.Detail = d.SendAt, d.Recipients, deref(d.Detail)
+		if d.Reason != nil {
+			out.Reason = string(*d.Reason)
+		}
+	}
+	return out
+}
+
 var mcpBroadcastTools = []mcpTool{
 	defineTool("list_email_templates", "List e-mail templates",
 		"Lists the starter designs (newsletter, product update, announcement, welcome, event, digest) with the languages each exists in. Start a design from one with create_design. Owners, admins and keys only. Maps to GET /v1/email-templates.",
@@ -1202,5 +1251,35 @@ var mcpBroadcastTools = []mcpTool{
 				})
 			}
 			return out, nil
+		}),
+	defineTool("get_broadcast_activity", "Get a broadcast's activity",
+		"Lists what happened to a broadcast and the team's comments, newest first: comments, tests, scheduling, pauses (automatic ones with the reason), resuming and cancelling; the last item is when it was created. Comment text is in customer_content. Maps to GET /v1/broadcasts/{id}/activity.",
+		readOnly, nil, mcpTool{ops: []string{"ListBroadcastActivity"}},
+		func(ctx context.Context, c *mcpCall, in broadcastActivityIn) (mcpPage[mcpBroadcastActivity], error) {
+			res, err := c.s.ListBroadcastActivity(ctx, oas.ListBroadcastActivityRequestObject{BroadcastId: in.BroadcastID, Params: oas.ListBroadcastActivityParams{
+				Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
+			}})
+			if err != nil {
+				return mcpPage[mcpBroadcastActivity]{}, err
+			}
+			page := oas.BroadcastActivityPage(res.(oas.ListBroadcastActivity200JSONResponse))
+			out := mcpPage[mcpBroadcastActivity]{Items: []mcpBroadcastActivity{}}
+			for _, a := range page.Items {
+				out.Items = append(out.Items, broadcastActivityOut(a))
+			}
+			if page.NextCursor != nil {
+				out.NextCursor = *page.NextCursor
+			}
+			return out, nil
+		}),
+	defineTool("comment_on_broadcast", "Comment on a broadcast",
+		"Adds a comment to a broadcast's activity that only the team sees. Write only what the person asked to say, never a comment of your own. Owners, admins and keys only. Maps to POST /v1/broadcasts/{id}/comments.",
+		additive, nil, mcpTool{ops: []string{"CreateBroadcastComment"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in commentOnBroadcastIn) (mcpBroadcastActivity, error) {
+			res, err := c.s.CreateBroadcastComment(ctx, oas.CreateBroadcastCommentRequestObject{BroadcastId: in.BroadcastID, Body: &oas.BroadcastCommentCreate{Body: in.Body}})
+			if err != nil {
+				return mcpBroadcastActivity{}, err
+			}
+			return broadcastActivityOut(oas.BroadcastActivity(res.(oas.CreateBroadcastComment201JSONResponse))), nil
 		}),
 }

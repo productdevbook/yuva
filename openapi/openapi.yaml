@@ -12065,6 +12065,101 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/activity:
+    get:
+      operationId: listBroadcastActivity
+      summary: A broadcast's activity
+      description: |
+        What happened to the broadcast and what the team said about it, newest first: comments,
+        tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+        resuming and cancelling. The last item of the last page is `created`, made from the
+        broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+        realtime frame carries them and they do not change the broadcast's `updated_at`.
+
+        Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of activity.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BroadcastActivityPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/comments:
+    post:
+      operationId: createBroadcastComment
+      summary: Comment on a broadcast
+      description: |
+        A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+        30 comments an hour per member or API key (`429 rate_limited`).
+
+        Owners, admins and API keys. Scope: `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastCommentCreate"
+      responses:
+        "201":
+          description: The comment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BroadcastActivity"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/comments/{activityId}:
+    delete:
+      operationId: deleteBroadcastComment
+      summary: Delete a comment on a broadcast
+      description: |
+        Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+        comments); anyone else gets `403 forbidden`. Only comments can be deleted
+        (`409 not_a_comment`).
+
+        Scope: `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+        - $ref: "#/components/parameters/ActivityId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/broadcasts/{broadcastId}/test:
     post:
       operationId: sendBroadcastTest
@@ -23289,6 +23384,13 @@ components:
         format: uuid
     BroadcastId:
       name: broadcastId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ActivityId:
+      name: activityId
       in: path
       required: true
       schema:
@@ -37180,6 +37282,97 @@ components:
         at:
           type: string
           format: date-time
+    BroadcastActivityKind:
+      type: string
+      description: |
+        `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+        `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+        `cancelled`: its state changed; a pause without a member or key was automatic.
+        `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+        a reviewer's sign-off.
+      enum: [created, comment, test_sent, signoff_requested, signoff_changes_requested, signoff_approved, signoff_withdrawn, scheduled, unscheduled, paused, resumed, cancelled]
+    BroadcastActivityActor:
+      type: object
+      required: [kind, name]
+      properties:
+        kind:
+          type: string
+          description: "`member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known."
+          enum: [member, api_key, system]
+        member_id:
+          type: string
+          format: uuid
+          description: Absent once the member was removed.
+        api_key_id:
+          type: string
+          format: uuid
+          description: Absent once the key was deleted.
+        name:
+          type: string
+          description: The member's name or the key's bot name; empty for `system` and for a removed member.
+        via:
+          type: string
+          description: The client it was written through (an assistant connected over MCP), when not the panel.
+    BroadcastActivityDetail:
+      type: object
+      description: |
+        By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+        audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+        pause, `detail`.
+      properties:
+        member_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        send_at:
+          type: string
+          format: date-time
+        recipients:
+          type: integer
+          format: int64
+        reason:
+          $ref: "#/components/schemas/BroadcastPauseReason"
+        detail:
+          type: string
+    BroadcastActivity:
+      type: object
+      required: [id, kind, actor, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: For `created`, the broadcast's id.
+        kind:
+          $ref: "#/components/schemas/BroadcastActivityKind"
+        actor:
+          $ref: "#/components/schemas/BroadcastActivityActor"
+        body:
+          type: string
+          description: A comment's text, plain.
+        detail:
+          $ref: "#/components/schemas/BroadcastActivityDetail"
+        created_at:
+          type: string
+          format: date-time
+    BroadcastActivityPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/BroadcastActivity"
+        next_cursor:
+          type: string
+    BroadcastCommentCreate:
+      type: object
+      required: [body]
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 2000
     BroadcastReport:
       type: object
       required: [broadcast_id, counts, rates, timeline, replies]

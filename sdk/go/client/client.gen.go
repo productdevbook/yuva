@@ -1878,6 +1878,75 @@ func (e Availability) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastActivityActorKind.
+const (
+	BroadcastActivityActorKindApiKey BroadcastActivityActorKind = "api_key"
+	BroadcastActivityActorKindMember BroadcastActivityActorKind = "member"
+	BroadcastActivityActorKindSystem BroadcastActivityActorKind = "system"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityActorKind enum.
+func (e BroadcastActivityActorKind) Valid() bool {
+	switch e {
+	case BroadcastActivityActorKindApiKey:
+		return true
+	case BroadcastActivityActorKindMember:
+		return true
+	case BroadcastActivityActorKindSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastActivityKind.
+const (
+	BroadcastActivityKindCancelled               BroadcastActivityKind = "cancelled"
+	BroadcastActivityKindComment                 BroadcastActivityKind = "comment"
+	BroadcastActivityKindCreated                 BroadcastActivityKind = "created"
+	BroadcastActivityKindPaused                  BroadcastActivityKind = "paused"
+	BroadcastActivityKindResumed                 BroadcastActivityKind = "resumed"
+	BroadcastActivityKindScheduled               BroadcastActivityKind = "scheduled"
+	BroadcastActivityKindSignoffApproved         BroadcastActivityKind = "signoff_approved"
+	BroadcastActivityKindSignoffChangesRequested BroadcastActivityKind = "signoff_changes_requested"
+	BroadcastActivityKindSignoffRequested        BroadcastActivityKind = "signoff_requested"
+	BroadcastActivityKindSignoffWithdrawn        BroadcastActivityKind = "signoff_withdrawn"
+	BroadcastActivityKindTestSent                BroadcastActivityKind = "test_sent"
+	BroadcastActivityKindUnscheduled             BroadcastActivityKind = "unscheduled"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityKind enum.
+func (e BroadcastActivityKind) Valid() bool {
+	switch e {
+	case BroadcastActivityKindCancelled:
+		return true
+	case BroadcastActivityKindComment:
+		return true
+	case BroadcastActivityKindCreated:
+		return true
+	case BroadcastActivityKindPaused:
+		return true
+	case BroadcastActivityKindResumed:
+		return true
+	case BroadcastActivityKindScheduled:
+		return true
+	case BroadcastActivityKindSignoffApproved:
+		return true
+	case BroadcastActivityKindSignoffChangesRequested:
+		return true
+	case BroadcastActivityKindSignoffRequested:
+		return true
+	case BroadcastActivityKindSignoffWithdrawn:
+		return true
+	case BroadcastActivityKindTestSent:
+		return true
+	case BroadcastActivityKindUnscheduled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -8594,16 +8663,16 @@ func (e ListContactsParamsKind) Valid() bool {
 
 // Defines values for ListContactsParamsSort.
 const (
-	Created  ListContactsParamsSort = "created"
-	LastSeen ListContactsParamsSort = "last_seen"
+	ListContactsParamsSortCreated  ListContactsParamsSort = "created"
+	ListContactsParamsSortLastSeen ListContactsParamsSort = "last_seen"
 )
 
 // Valid indicates whether the value is a known member of the ListContactsParamsSort enum.
 func (e ListContactsParamsSort) Valid() bool {
 	switch e {
-	case Created:
+	case ListContactsParamsSortCreated:
 		return true
-	case LastSeen:
+	case ListContactsParamsSortLastSeen:
 		return true
 	default:
 		return false
@@ -11698,6 +11767,83 @@ type Broadcast struct {
 	WindowOpensAt *time.Time `json:"window_opens_at,omitempty"`
 }
 
+// BroadcastActivity defines model for BroadcastActivity.
+type BroadcastActivity struct {
+	Actor BroadcastActivityActor `json:"actor"`
+
+	// Body A comment's text, plain.
+	Body      *string   `json:"body,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Detail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+	// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+	// pause, `detail`.
+	Detail *BroadcastActivityDetail `json:"detail,omitempty"`
+
+	// Id For `created`, the broadcast's id.
+	Id uuid.UUID `json:"id"`
+
+	// Kind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+	// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+	// `cancelled`: its state changed; a pause without a member or key was automatic.
+	// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+	// a reviewer's sign-off.
+	Kind BroadcastActivityKind `json:"kind"`
+}
+
+// BroadcastActivityActor defines model for BroadcastActivityActor.
+type BroadcastActivityActor struct {
+	// ApiKeyId Absent once the key was deleted.
+	ApiKeyId *uuid.UUID `json:"api_key_id,omitempty"`
+
+	// Kind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+	Kind BroadcastActivityActorKind `json:"kind"`
+
+	// MemberId Absent once the member was removed.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// Name The member's name or the key's bot name; empty for `system` and for a removed member.
+	Name string `json:"name"`
+
+	// Via The client it was written through (an assistant connected over MCP), when not the panel.
+	Via *string `json:"via,omitempty"`
+}
+
+// BroadcastActivityActorKind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+type BroadcastActivityActorKind string
+
+// BroadcastActivityDetail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+// pause, `detail`.
+type BroadcastActivityDetail struct {
+	Detail    *string      `json:"detail,omitempty"`
+	MemberIds *[]uuid.UUID `json:"member_ids,omitempty"`
+
+	// Reason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
+	// or was resumed bounced (after at least 200). `complaint_rate`: 0.3% or more were reported as
+	// spam (after at least 1,000). `sender_error`: the SMTP server refused the account, its TLS or
+	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
+	// workspace was suspended from sending. `operator`: the server's operator paused it.
+	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
+	// `state_detail` says which.
+	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
+	Recipients *int64                `json:"recipients,omitempty"`
+	SendAt     *time.Time            `json:"send_at,omitempty"`
+}
+
+// BroadcastActivityKind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+// `cancelled`: its state changed; a pause without a member or key was automatic.
+// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+// a reviewer's sign-off.
+type BroadcastActivityKind string
+
+// BroadcastActivityPage defines model for BroadcastActivityPage.
+type BroadcastActivityPage struct {
+	Items      []BroadcastActivity `json:"items"`
+	NextCursor *string             `json:"next_cursor,omitempty"`
+}
+
 // BroadcastApprovalRequest defines model for BroadcastApprovalRequest.
 type BroadcastApprovalRequest struct {
 	// ConsentDescription How the subscribers agreed to get them.
@@ -11797,6 +11943,11 @@ type BroadcastCampaignVisits struct {
 	PropertyName string    `json:"property_name"`
 	Visitors     int64     `json:"visitors"`
 	Visits       int64     `json:"visits"`
+}
+
+// BroadcastCommentCreate defines model for BroadcastCommentCreate.
+type BroadcastCommentCreate struct {
+	Body string `json:"body"`
 }
 
 // BroadcastCondition defines model for BroadcastCondition.
@@ -27629,6 +27780,9 @@ type WorkspaceUpdate struct {
 	RetentionDays nullable.Nullable[int32] `json:"retention_days,omitempty"`
 }
 
+// ActivityId defines model for ActivityId.
+type ActivityId = uuid.UUID
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -28704,6 +28858,18 @@ type UpdateBroadcastParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListBroadcastActivityParams defines parameters for ListBroadcastActivity.
+type ListBroadcastActivityParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CountBroadcastAudienceParams defines parameters for CountBroadcastAudience.
 type CountBroadcastAudienceParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -28718,6 +28884,18 @@ type CancelBroadcastParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastCommentParams defines parameters for CreateBroadcastComment.
+type CreateBroadcastCommentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastCommentParams defines parameters for DeleteBroadcastComment.
+type DeleteBroadcastCommentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -33181,6 +33359,9 @@ type BulkChangeBroadcastsJSONRequestBody = BroadcastBulkChange
 
 // UpdateBroadcastJSONRequestBody defines body for UpdateBroadcast for application/json ContentType.
 type UpdateBroadcastJSONRequestBody = BroadcastUpdate
+
+// CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
+type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
@@ -41184,6 +41365,19 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/broadcasts/{broadcastId} (the `UpdateBroadcast` operationId).
 	UpdateBroadcast(ctx context.Context, broadcastId BroadcastId, params *UpdateBroadcastParams, body UpdateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBroadcastActivity A broadcast's activity
+	//
+	// What happened to the broadcast and what the team said about it, newest first: comments,
+	// tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+	// resuming and cancelling. The last item of the last page is `created`, made from the
+	// broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+	// realtime frame carries them and they do not change the broadcast's `updated_at`.
+	//
+	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/activity (the `ListBroadcastActivity` operationId).
+	ListBroadcastActivity(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CountBroadcastAudience Count the audience
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
@@ -41208,6 +41402,41 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/broadcasts/{broadcastId}/cancel (the `CancelBroadcast` operationId).
 	CancelBroadcast(ctx context.Context, broadcastId BroadcastId, params *CancelBroadcastParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastCommentWithBody Comment on a broadcast
+	//
+	// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+	// 30 comments an hour per member or API key (`429 rate_limited`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+	CreateBroadcastCommentWithBody(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastComment Comment on a broadcast
+	//
+	// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+	// 30 comments an hour per member or API key (`429 rate_limited`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+	CreateBroadcastComment(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, body CreateBroadcastCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteBroadcastComment Delete a comment on a broadcast
+	//
+	// Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+	// comments); anyone else gets `403 forbidden`. Only comments can be deleted
+	// (`409 not_a_comment`).
+	//
+	// Scope: `broadcasts:write`.
+	//
+	// Corresponds with DELETE /v1/broadcasts/{broadcastId}/comments/{activityId} (the `DeleteBroadcastComment` operationId).
+	DeleteBroadcastComment(ctx context.Context, broadcastId BroadcastId, activityId ActivityId, params *DeleteBroadcastCommentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	//
@@ -55822,6 +56051,29 @@ func (c *Client) UpdateBroadcast(ctx context.Context, broadcastId BroadcastId, p
 	return c.Client.Do(req)
 }
 
+// ListBroadcastActivity A broadcast's activity
+//
+// What happened to the broadcast and what the team said about it, newest first: comments,
+// tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+// resuming and cancelling. The last item of the last page is `created`, made from the
+// broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+// realtime frame carries them and they do not change the broadcast's `updated_at`.
+//
+// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/activity (the `ListBroadcastActivity` operationId).
+func (c *Client) ListBroadcastActivity(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBroadcastActivityRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CountBroadcastAudience Count the audience
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
@@ -55857,6 +56109,71 @@ func (c *Client) CountBroadcastAudience(ctx context.Context, broadcastId Broadca
 // Corresponds with POST /v1/broadcasts/{broadcastId}/cancel (the `CancelBroadcast` operationId).
 func (c *Client) CancelBroadcast(ctx context.Context, broadcastId BroadcastId, params *CancelBroadcastParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCancelBroadcastRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastCommentWithBody Comment on a broadcast
+//
+// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+// 30 comments an hour per member or API key (`429 rate_limited`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+func (c *Client) CreateBroadcastCommentWithBody(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastCommentRequestWithBody(c.Server, broadcastId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastComment Comment on a broadcast
+//
+// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+// 30 comments an hour per member or API key (`429 rate_limited`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+func (c *Client) CreateBroadcastComment(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, body CreateBroadcastCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastCommentRequest(c.Server, broadcastId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteBroadcastComment Delete a comment on a broadcast
+//
+// Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+// comments); anyone else gets `403 forbidden`. Only comments can be deleted
+// (`409 not_a_comment`).
+//
+// Scope: `broadcasts:write`.
+//
+// Corresponds with DELETE /v1/broadcasts/{broadcastId}/comments/{activityId} (the `DeleteBroadcastComment` operationId).
+func (c *Client) DeleteBroadcastComment(ctx context.Context, broadcastId BroadcastId, activityId ActivityId, params *DeleteBroadcastCommentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteBroadcastCommentRequest(c.Server, broadcastId, activityId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -79360,6 +79677,94 @@ func NewUpdateBroadcastRequestWithBody(server string, broadcastId BroadcastId, p
 	return req, nil
 }
 
+// NewListBroadcastActivityRequest constructs an http.Request for the ListBroadcastActivity method
+func NewListBroadcastActivityRequest(server string, broadcastId BroadcastId, params *ListBroadcastActivityParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/activity", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCountBroadcastAudienceRequest constructs an http.Request for the CountBroadcastAudience method
 func NewCountBroadcastAudienceRequest(server string, broadcastId BroadcastId, params *CountBroadcastAudienceParams) (*http.Request, error) {
 	var err error
@@ -79473,6 +79878,124 @@ func NewCancelBroadcastRequest(server string, broadcastId BroadcastId, params *C
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateBroadcastCommentRequest calls the generic CreateBroadcastComment builder with application/json body
+func NewCreateBroadcastCommentRequest(server string, broadcastId BroadcastId, params *CreateBroadcastCommentParams, body CreateBroadcastCommentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateBroadcastCommentRequestWithBody(server, broadcastId, params, "application/json", bodyReader)
+}
+
+// NewCreateBroadcastCommentRequestWithBody constructs an http.Request for the CreateBroadcastComment method, with any body, and a specified content type
+func NewCreateBroadcastCommentRequestWithBody(server string, broadcastId BroadcastId, params *CreateBroadcastCommentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/comments", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteBroadcastCommentRequest constructs an http.Request for the DeleteBroadcastComment method
+func NewDeleteBroadcastCommentRequest(server string, broadcastId BroadcastId, activityId ActivityId, params *DeleteBroadcastCommentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "activityId", activityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/comments/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -111353,6 +111876,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/broadcasts/{broadcastId} (the `UpdateBroadcast` operationId).
 	UpdateBroadcastWithResponse(ctx context.Context, broadcastId BroadcastId, params *UpdateBroadcastParams, body UpdateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBroadcastResponse, error)
 
+	// ListBroadcastActivityWithResponse A broadcast's activity
+	//
+	// What happened to the broadcast and what the team said about it, newest first: comments,
+	// tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+	// resuming and cancelling. The last item of the last page is `created`, made from the
+	// broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+	// realtime frame carries them and they do not change the broadcast's `updated_at`.
+	//
+	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/activity (the `ListBroadcastActivity` operationId).
+	ListBroadcastActivityWithResponse(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastActivityParams, reqEditors ...RequestEditorFn) (*ListBroadcastActivityResponse, error)
+
 	// CountBroadcastAudienceWithResponse Count the audience
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
@@ -111381,6 +111919,43 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/broadcasts/{broadcastId}/cancel (the `CancelBroadcast` operationId).
 	CancelBroadcastWithResponse(ctx context.Context, broadcastId BroadcastId, params *CancelBroadcastParams, reqEditors ...RequestEditorFn) (*CancelBroadcastResponse, error)
+
+	// CreateBroadcastCommentWithBodyWithResponse Comment on a broadcast
+	//
+	// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+	// 30 comments an hour per member or API key (`429 rate_limited`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+	CreateBroadcastCommentWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastCommentResponse, error)
+
+	// CreateBroadcastCommentWithResponse Comment on a broadcast
+	//
+	// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+	// 30 comments an hour per member or API key (`429 rate_limited`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+	CreateBroadcastCommentWithResponse(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, body CreateBroadcastCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastCommentResponse, error)
+
+	// DeleteBroadcastCommentWithResponse Delete a comment on a broadcast
+	//
+	// Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+	// comments); anyone else gets `403 forbidden`. Only comments can be deleted
+	// (`409 not_a_comment`).
+	//
+	// Scope: `broadcasts:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/broadcasts/{broadcastId}/comments/{activityId} (the `DeleteBroadcastComment` operationId).
+	DeleteBroadcastCommentWithResponse(ctx context.Context, broadcastId BroadcastId, activityId ActivityId, params *DeleteBroadcastCommentParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastCommentResponse, error)
 
 	// ListBroadcastDeliveriesWithResponse List a broadcast's deliveries
 	//
@@ -130640,6 +131215,75 @@ func (r UpdateBroadcastResponse) ContentType() string {
 	return ""
 }
 
+type ListBroadcastActivityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BroadcastActivityPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBroadcastActivityResponse) GetJSON200() *BroadcastActivityPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListBroadcastActivityResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListBroadcastActivityResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListBroadcastActivityResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListBroadcastActivityResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBroadcastActivityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBroadcastActivityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBroadcastActivityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBroadcastActivityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CountBroadcastAudienceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -130765,6 +131409,144 @@ func (r CancelBroadcastResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CancelBroadcastResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateBroadcastCommentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *BroadcastActivity
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateBroadcastCommentResponse) GetJSON201() *BroadcastActivity {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateBroadcastCommentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateBroadcastCommentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateBroadcastCommentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateBroadcastCommentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateBroadcastCommentResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateBroadcastCommentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateBroadcastCommentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateBroadcastCommentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateBroadcastCommentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteBroadcastCommentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteBroadcastCommentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteBroadcastCommentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteBroadcastCommentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteBroadcastCommentResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteBroadcastCommentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteBroadcastCommentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteBroadcastCommentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteBroadcastCommentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -164928,6 +165710,27 @@ func (c *ClientWithResponses) UpdateBroadcastWithResponse(ctx context.Context, b
 	return ParseUpdateBroadcastResponse(rsp)
 }
 
+// ListBroadcastActivityWithResponse A broadcast's activity
+//
+// What happened to the broadcast and what the team said about it, newest first: comments,
+// tests, scheduling and unscheduling, pauses (by someone or automatic, with the reason),
+// resuming and cancelling. The last item of the last page is `created`, made from the
+// broadcast's `created_at` and `created_by`. Comments are team-only: no event, webhook or
+// realtime frame carries them and they do not change the broadcast's `updated_at`.
+//
+// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/activity (the `ListBroadcastActivity` operationId).
+func (c *ClientWithResponses) ListBroadcastActivityWithResponse(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastActivityParams, reqEditors ...RequestEditorFn) (*ListBroadcastActivityResponse, error) {
+	rsp, err := c.ListBroadcastActivity(ctx, broadcastId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBroadcastActivityResponse(rsp)
+}
+
 // CountBroadcastAudienceWithResponse Count the audience
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
@@ -164967,6 +165770,61 @@ func (c *ClientWithResponses) CancelBroadcastWithResponse(ctx context.Context, b
 		return nil, err
 	}
 	return ParseCancelBroadcastResponse(rsp)
+}
+
+// CreateBroadcastCommentWithBodyWithResponse Comment on a broadcast
+//
+// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+// 30 comments an hour per member or API key (`429 rate_limited`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+func (c *ClientWithResponses) CreateBroadcastCommentWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastCommentResponse, error) {
+	rsp, err := c.CreateBroadcastCommentWithBody(ctx, broadcastId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastCommentResponse(rsp)
+}
+
+// CreateBroadcastCommentWithResponse Comment on a broadcast
+//
+// A team-only comment in the broadcast's activity. Plain text, 1 to 2000 characters. At most
+// 30 comments an hour per member or API key (`429 rate_limited`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/comments (the `CreateBroadcastComment` operationId).
+func (c *ClientWithResponses) CreateBroadcastCommentWithResponse(ctx context.Context, broadcastId BroadcastId, params *CreateBroadcastCommentParams, body CreateBroadcastCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastCommentResponse, error) {
+	rsp, err := c.CreateBroadcastComment(ctx, broadcastId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastCommentResponse(rsp)
+}
+
+// DeleteBroadcastCommentWithResponse Delete a comment on a broadcast
+//
+// Its author, an owner or admin, or any API key with `broadcasts:write` (a bot that removes
+// comments); anyone else gets `403 forbidden`. Only comments can be deleted
+// (`409 not_a_comment`).
+//
+// Scope: `broadcasts:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/broadcasts/{broadcastId}/comments/{activityId} (the `DeleteBroadcastComment` operationId).
+func (c *ClientWithResponses) DeleteBroadcastCommentWithResponse(ctx context.Context, broadcastId BroadcastId, activityId ActivityId, params *DeleteBroadcastCommentParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastCommentResponse, error) {
+	rsp, err := c.DeleteBroadcastComment(ctx, broadcastId, activityId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteBroadcastCommentResponse(rsp)
 }
 
 // ListBroadcastDeliveriesWithResponse List a broadcast's deliveries
@@ -185924,6 +186782,60 @@ func ParseUpdateBroadcastResponse(rsp *http.Response) (*UpdateBroadcastResponse,
 	return response, nil
 }
 
+// ParseListBroadcastActivityResponse parses an HTTP response from a ListBroadcastActivityWithResponse call
+func ParseListBroadcastActivityResponse(rsp *http.Response) (*ListBroadcastActivityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBroadcastActivityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BroadcastActivityPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCountBroadcastAudienceResponse parses an HTTP response from a CountBroadcastAudienceWithResponse call
 func ParseCountBroadcastAudienceResponse(rsp *http.Response) (*CountBroadcastAudienceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -185991,6 +186903,117 @@ func ParseCancelBroadcastResponse(rsp *http.Response) (*CancelBroadcastResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateBroadcastCommentResponse parses an HTTP response from a CreateBroadcastCommentWithResponse call
+func ParseCreateBroadcastCommentResponse(rsp *http.Response) (*CreateBroadcastCommentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateBroadcastCommentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BroadcastActivity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteBroadcastCommentResponse parses an HTTP response from a DeleteBroadcastCommentWithResponse call
+func ParseDeleteBroadcastCommentResponse(rsp *http.Response) (*DeleteBroadcastCommentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteBroadcastCommentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Problem

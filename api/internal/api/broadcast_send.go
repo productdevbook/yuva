@@ -551,6 +551,9 @@ func (s *Server) StartBroadcast(ctx context.Context, ws, id uuid.UUID, budget ti
 		case s.broadcastMode() == broadcastsOff || w.BroadcastsStatus != wsAllowed:
 			b.State, b.PauseReason = bcPaused, new(string(oas.BroadcastPauseReasonWorkspaceSuspended))
 			b.StateDetail = new("the workspace may not send broadcasts now")
+			if _, err := s.noteActivity(ctx, q, principal{workspaceID: ws}, b, oas.BroadcastActivityKindPaused, "", pausedDetail(oas.BroadcastPauseReasonWorkspaceSuspended, b.StateDetail)); err != nil {
+				return err
+			}
 		case b.Kind == bcTriggered:
 			if err := s.startTriggered(ctx, q, &b, w); err != nil {
 				return err
@@ -764,6 +767,9 @@ func (s *Server) pauseBroadcast(ctx context.Context, q *store.Queries, events *e
 	b.State, b.PauseReason, b.WaitingUntil = bcPaused, new(string(reason)), nil
 	b.StateDetail = optionalText(detail, 1000)
 	if b, err = s.saveBroadcast(ctx, q, b); err != nil {
+		return false, err
+	}
+	if _, err := s.noteActivity(ctx, q, principal{workspaceID: ws}, b, oas.BroadcastActivityKindPaused, "", pausedDetail(reason, b.StateDetail)); err != nil {
 		return false, err
 	}
 	s.emitBroadcast(events, b, prev)

@@ -588,6 +588,20 @@ type Broadcast struct {
 	ServiceConfirmedAt    *time.Time
 }
 
+type BroadcastActivity struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	BroadcastID uuid.UUID
+	Kind        string
+	Actor       string
+	MemberID    *uuid.UUID
+	ApiKeyID    *uuid.UUID
+	Via         *string
+	Body        string
+	Detail      []byte
+	CreatedAt   time.Time
+}
+
 type BroadcastClick struct {
 	WorkspaceID uuid.UUID
 	DeliveryID  uuid.UUID

@@ -548,7 +548,7 @@ func (s *Server) ListContacts(ctx context.Context, req oas.ListContactsRequestOb
 		rows []contactRow
 		pos  []time.Time
 	)
-	if prm.Sort != nil && *prm.Sort == oas.LastSeen {
+	if prm.Sort != nil && *prm.Sort == oas.ListContactsParamsSortLastSeen {
 		found, err := s.st.ListContactsByActivity(ctx, store.ListContactsByActivityParams(arg))
 		if err != nil {
 			return nil, err
