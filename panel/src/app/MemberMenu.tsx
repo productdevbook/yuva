@@ -7,9 +7,11 @@ import { useSession } from "@/lib/session"
 const MemberItems = lazy(() => import("@/app/MemberItems").then((m) => ({ default: m.MemberItems })))
 
 export function MemberMenu({ onKeys }: { onKeys: () => void }) {
-  const { name, email, availability } = useSession().me.person
+  const { name, email, availability, avatar_url } = useSession().me.person
   const label = name || email
-  const avatar = <PersonAvatar name={label} online={availability !== "away"} />
+  const avatar = (
+    <PersonAvatar name={label} online={availability !== "away"} away={availability === "away"} src={avatar_url} />
+  )
   return (
     <MenuButton
       align="end"

@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Plural, useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { Link, useLocation } from "react-router"
 
@@ -21,6 +21,7 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar"
 import { useCounts } from "@/features/inbox/queries"
+import { useEnumText } from "@/lib/enums"
 import { useProduct, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
@@ -77,7 +78,10 @@ function Products() {
 export function NavSheet({ onKeys }: { onKeys: () => void }) {
   const { pathname } = useLocation()
   const [shown, show] = useNavSheet()
-  const { name } = useSession().membership.workspace
+  const { membership } = useSession()
+  const { name } = membership.workspace
+  const { role } = useEnumText()
+  const productCount = useProducts()?.length || membership.inbox_count
   const places = usePlaces()
   const product = useProduct().id
   const total = useCounts(undefined, null).data?.all ?? 0
@@ -90,9 +94,15 @@ export function NavSheet({ onKeys }: { onKeys: () => void }) {
           side="left"
           className="gap-0 bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-72 data-[side=left]:sm:max-w-72"
         >
-          <SheetHeader className="h-14 flex-row items-center gap-2 border-b px-4 py-0 pe-12">
+          <SheetHeader className="h-16 flex-row items-center gap-2.5 border-b px-4 py-0 pe-12">
             <WorkspaceMark name={name} />
-            <SheetTitle className="truncate font-medium">{name}</SheetTitle>
+            <span className="flex min-w-0 flex-col">
+              <SheetTitle className="truncate font-medium">{name}</SheetTitle>
+              <span className="truncate text-xs text-muted-foreground">
+                {role[membership.role]} · <Plural value={productCount} one="# product" other="# products" /> ·{" "}
+                <Plural value={membership.member_count} one="# person" other="# people" />
+              </span>
+            </span>
           </SheetHeader>
           <SidebarContent className="py-2">
             <SidebarGroup>
