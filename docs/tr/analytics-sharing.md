@@ -217,4 +217,4 @@ curl -X POST https://support.example.com/v1/analytics/properties/$PROPERTY/expor
 
 İndirme, `status` `done` olana kadar `409 export_not_ready`, dosyanın süresi dolunca `404` döner. Tıkladığınız bir
 bağlantı başlık gönderemez; bu yüzden indirme `?workspace_id=<id>` da kabul eder. Tüm alanlar [API
-sözleşmesindedir](../openapi/openapi.yaml).
+sözleşmesindedir](../../openapi/openapi.yaml).

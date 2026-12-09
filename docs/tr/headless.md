@@ -556,6 +556,7 @@ Taslak olmayan bir mesajda: `409 not_a_draft`. Taslaklar `draft.created`, `draft
 | Sayfalar | `has_more` true iken `limit`'ten az olay içerebilir. |
 | Yetkiler | `conversations:read`; kişi olayları için ayrıca `contacts:read`. |
 | Yazıyor | `typing` çerçevelerinin `id`'si yoktur ve tekrar oynatılmaz. |
+| Akış | `feed.changed` (boş `data`) yalnızca [akışı](account.md#bildirim-akışı) değişen üyeye, değişiklik kaydedildikten sonra gider. `id`'si yoktur, saklanmaz ve tekrar oynatılmaz: geldiğinde ve yeniden bağlanınca `GET /v1/me/feed` çağrısını yeniden yapın. |
 
 ### Konuşmaları silme
 

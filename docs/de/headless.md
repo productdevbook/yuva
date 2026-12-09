@@ -572,6 +572,7 @@ Bei einer Nachricht, die kein Entwurf ist: `409 not_a_draft`. Entwürfe lösen `
 | Seiten | Können weniger als `limit` enthalten, solange `has_more` true ist. |
 | Scopes | `conversations:read`; Kontaktereignisse zusätzlich `contacts:read`. |
 | Tippen | `typing`-Frames haben keine `id` und werden nicht erneut abgespielt. |
+| Feed | `feed.changed` (leeres `data`) geht nur an das Mitglied, dessen [Feed](account.md#der-benachrichtigungsfeed) sich geändert hat, nachdem die Änderung festgeschrieben war. Es hat keine `id`, wird nicht gespeichert und nicht erneut abgespielt: rufen Sie `GET /v1/me/feed` erneut ab, wenn es eintrifft und nach einem Neuverbinden. |
 
 ### Unterhaltungen löschen
 

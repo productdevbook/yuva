@@ -48,6 +48,14 @@ geplante Nachricht, Post, die ein Filter an Sie weitergeleitet hat, einen
 [Ihnen zugewiesenen Idee](roadmap-board.md#eine-idee-zuweisen). Einträge bleiben 90 Tage, unabhängig von Ihren
 Benachrichtigungseinstellungen.
 
+Ein Broadcast-Eintrag trägt die `inbox_id` des Broadcasts und ein `send_at`: die Zeit, die eine offene Sign-off-Anfrage verlangt, sonst
+die Zeit, für die der Broadcast geplant ist (fehlt, wenn keines zutrifft).
+
+Ändert sich Ihr Feed (ein Eintrag kommt an oder wacht aus der Schlummerfunktion auf, oder wird in einem anderen Tab oder auf einem anderen
+Gerät gelesen, erledigt, zurückgestellt oder wiederhergestellt), sendet die Echtzeitverbindung Ihnen ein Ereignis `feed.changed` mit leerem
+`data`. Nur Sie erhalten es. Es wird nicht gespeichert, daher nicht nach einem Neuverbinden erneut abgespielt und steht nicht in `/v1/events`:
+rufen Sie `GET /v1/me/feed` erneut ab, wenn es eintrifft und nach jedem Neuverbinden. Einträge, die der Aufbewahrungsjob entfernt, senden keines.
+
 | Aufruf | Wirkung |
 |---|---|
 | `GET /v1/me/feed` | Eine Seite Einträge. `state` ist `inbox` (Standard), `snoozed` oder `done`; `inbox_id` und `product_inbox_id` grenzen ein, `event` und `unread` filtern. `total` zählt alle Seiten unter denselben Filtern, `unread` die ungelesenen Einträge in `inbox`. |

@@ -46,6 +46,14 @@ you, a [broadcast waiting for your approval](broadcasts.md#approval-on-hosted-se
 an [idea assigned to you](roadmap-board.md#assign-an-idea). Items stay for 90 days, whatever your
 notification settings.
 
+A broadcast item carries the broadcast's `inbox_id` and a `send_at`: the time an open sign-off request asks for, or
+else the time the broadcast is scheduled for (absent when neither applies).
+
+When your feed changes (an item arrives or wakes from a snooze, or is read, done, snoozed or restored from another tab
+or device), the realtime connection sends you a `feed.changed` event with empty `data`. Only you receive it. It is not
+stored, so it is not replayed after a reconnect and is not in `/v1/events`: fetch `GET /v1/me/feed` again when it
+arrives and after every reconnect. Items the retention job removes send none.
+
 | Call | Does |
 |---|---|
 | `GET /v1/me/feed` | A page of items. `state` is `inbox` (default), `snoozed` or `done`; `inbox_id` and `product_inbox_id` narrow it, `event` and `unread` filter. `total` counts all pages under the same filters and `unread` counts the unread items in `inbox`. |

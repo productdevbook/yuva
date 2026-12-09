@@ -551,6 +551,7 @@ and `draft.deleted`.
 | Pages | May hold fewer than `limit` while `has_more` is true. |
 | Scopes | `conversations:read`; contact events also `contacts:read`. |
 | Typing | `typing` frames have no `id` and are not replayed. |
+| Feed | `feed.changed` (empty `data`) goes only to the member whose [feed](account.md#the-notification-feed) changed, after the change committed. It has no `id`, is not stored and is not replayed: refetch `GET /v1/me/feed` when it arrives and after a reconnect. |
 
 ### Deleting conversations
 

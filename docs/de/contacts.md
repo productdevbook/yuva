@@ -12,7 +12,8 @@ stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](li
 Namen, E-Mail-Adressen und externe IDs; `kind` ist `known` (eine E-Mail-Adresse oder eine externe ID) oder `visitor`
 (keines von beiden); `has_open` behält Kontakte mit oder ohne offene Unterhaltung, die Sie sehen können;
 `inbox_id` und `product_inbox_id` behalten die Kontakte eines Posteingangs oder Produkts. Es braucht
-`contacts:read`. Mit `lists:read` trägt jeder Kontakt außerdem `list_ids`, die Listen, auf denen er steht.
+`contacts:read`. Mit `lists:read` trägt jeder Kontakt außerdem `list_ids`, die Listen, auf denen er steht. Jeder Kontakt hat `online`: wahr, wenn eine Verbindung des Kontakts zum Live-Chat in
+den letzten 75 Sekunden gesehen wurde, dieselbe Regel wie bei `GET /v1/contacts/{contactId}/presence`.
 
 Um nach dem zu filtern, was Ihre App per [Identität](identity.md) sendet, geben Sie `attribute.<key>=<value>` an, zum
 Beispiel `attribute.plan=pro`. Ein Kontakt passt, wenn dieses Attribut genau den Wert hält. Ein Schlüssel, der ein

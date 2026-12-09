@@ -222,4 +222,4 @@ curl -X POST https://support.example.com/v1/analytics/properties/$PROPERTY/expor
 
 Der Download antwortet mit `409 export_not_ready`, bis `status` `done` ist, und mit `404`, wenn die Datei abgelaufen
 ist. Ein Link, den Sie anklicken, kann keine Header senden; deshalb akzeptiert der Download auch
-`?workspace_id=<id>`. Alle Felder stehen im [API-Vertrag](../openapi/openapi.yaml).
+`?workspace_id=<id>`. Alle Felder stehen im [API-Vertrag](../../openapi/openapi.yaml).

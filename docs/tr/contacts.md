@@ -12,7 +12,8 @@ içinde anlatılır.
 e-posta adreslerinde ve harici kimliklerde arar; `kind` `known` (bir e-posta adresi ya da harici kimlik) veya
 `visitor` (hiçbiri); `has_open` görebildiğiniz açık bir konuşması olan ya da olmayan kişileri tutar; `inbox_id` ve
 `product_inbox_id` bir gelen kutusunun ya da ürünün kişilerini tutar. `contacts:read` ister. `lists:read` ile her
-kişi ayrıca üyesi olduğu listeleri veren `list_ids` taşır.
+kişi ayrıca üyesi olduğu listeleri veren `list_ids` taşır. Her kişide `online` vardır: kişinin canlı sohbete bağlantısı son 75 saniyede
+görüldüyse doğrudur, `GET /v1/contacts/{contactId}/presence` ile aynı kural.
 
 Uygulamanızın [kimlik](identity.md) ile gönderdiği şeylere göre süzmek için `attribute.<key>=<value>` verin, örneğin
 `attribute.plan=pro`. Bir kişi, o öznitelik tam olarak o değeri tutuyorsa eşleşir. Bir [kişi özel alanı](custom-fields.md#3-kişiler)

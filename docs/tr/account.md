@@ -45,6 +45,14 @@ yanıt, aşılmış bir SLA hedefi, başarısız olan zamanlanmış bir mesaj, b
 [onayınızı bekleyen bir bülten](broadcasts.md#barındırılan-sunucularda-onay) ve [size atanmış bir fikirdeki](roadmap-board.md#bir-fikri-atama) bir
 ileti vardır. Öğeler bildirim ayarlarınız ne olursa olsun 90 gün kalır.
 
+Bir bülten öğesi bültenin `inbox_id` değerini ve `send_at` taşır: açık bir onay isteğinin istediği zaman, yoksa bültenin
+zamanlandığı zaman (ikisi de yoksa bulunmaz).
+
+Akışınız değiştiğinde (bir öğe gelir ya da erteden döner, ya da başka bir sekmeden veya cihazdan okunur, bitirilir, ertelenir
+veya geri alınır) gerçek zamanlı bağlantı size boş `data` ile bir `feed.changed` olayı gönderir. Yalnızca siz alırsınız.
+Saklanmaz, bu yüzden yeniden bağlanınca tekrar oynatılmaz ve `/v1/events` içinde yoktur: geldiğinde ve her yeniden bağlanmadan sonra
+`GET /v1/me/feed` çağrısını yeniden yapın. Saklama işinin kaldırdığı öğeler olay göndermez.
+
 | Çağrı | Ne yapar |
 |---|---|
 | `GET /v1/me/feed` | Bir sayfa öğe. `state` `inbox` (varsayılan), `snoozed` veya `done`; `inbox_id` ve `product_inbox_id` daraltır, `event` ve `unread` süzer. `total` aynı süzgeçler altında tüm sayfaları sayar, `unread` `inbox` içindeki okunmamışları. |

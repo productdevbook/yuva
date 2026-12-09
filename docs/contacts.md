@@ -12,7 +12,9 @@ file. Customers' messages and notes are described in [Headless](headless.md); li
 searches names, e-mail addresses and external ids; `kind` is `known` (an e-mail address or an external id) or
 `visitor` (neither); `has_open` keeps contacts with or without an open conversation you can see; `inbox_id`
 and `product_inbox_id` keep the contacts of one inbox or of a product. It needs `contacts:read`. With
-`lists:read` each contact also carries `list_ids`, the lists it is on.
+`lists:read` each contact also carries `list_ids`, the lists it is on. Every contact has `online`, true when a
+connection of the contact to the live chat was seen in the last 75 seconds, the same rule as
+`GET /v1/contacts/{contactId}/presence`.
 
 To filter by what your app sends with [identity](identity.md), give `attribute.<key>=<value>`, for example
 `attribute.plan=pro`. A contact matches when that attribute holds exactly the value. A key that is a
