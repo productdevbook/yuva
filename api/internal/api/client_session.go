@@ -46,6 +46,7 @@ func (s *Server) CreateClientSession(ctx context.Context, req oas.CreateClientSe
 		return nil, err
 	}
 	if !s.originAllowedFor(ctx, ch.WorkspaceID, originFrom(ctx), ch.Kind, ch.AllowedOrigins) {
+		s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), false)
 		return nil, errOriginRefused
 	}
 	ws := ch.WorkspaceID
@@ -86,6 +87,7 @@ func (s *Server) CreateClientSession(ctx context.Context, req oas.CreateClientSe
 	if err != nil {
 		return nil, err
 	}
+	s.sawOrigin(ws, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), true)
 	return oas.CreateClientSession201JSONResponse(out), nil
 }
 
@@ -120,6 +122,7 @@ func (s *Server) GetClientChannel(ctx context.Context, req oas.GetClientChannelR
 		return nil, err
 	}
 	if !s.originAllowedFor(ctx, ch.WorkspaceID, originFrom(ctx), ch.Kind, ch.AllowedOrigins) {
+		s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), false)
 		return nil, errOriginRefused
 	}
 	inbox, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ch.WorkspaceID, ID: ch.InboxID})
@@ -130,6 +133,7 @@ func (s *Server) GetClientChannel(ctx context.Context, req oas.GetClientChannelR
 	if err != nil {
 		return nil, err
 	}
+	s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), true)
 	return oas.GetClientChannel200JSONResponse(out), nil
 }
 

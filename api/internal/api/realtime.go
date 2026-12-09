@@ -408,6 +408,10 @@ func (f *eventFilter) allows(ctx context.Context, q *store.Queries, e realtime.E
 		if e.InboxID == nil {
 			return f.p.seesAllInboxes(), nil
 		}
+	case eventChannelOriginSeen:
+		if requireManagerOrKey(f.p) != nil || requireScope(f.p, oas.InboxesRead) != nil {
+			return false, nil
+		}
 	case eventTeamCreated, eventTeamUpdated, eventTeamDeleted:
 		return f.teamEventVisible(e)
 	case eventMigrationUpdated, eventMigrationProgress, eventMigrationForwardingConfirmation:

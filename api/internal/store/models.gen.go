@@ -763,6 +763,15 @@ type Channel struct {
 	AttachmentTypes    []string
 }
 
+type ChannelOrigin struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Origin      string
+	Allowed     bool
+	FirstSeenAt time.Time
+	LastSeenAt  time.Time
+}
+
 type ChatChannel struct {
 	WorkspaceID      uuid.UUID
 	ChannelID        uuid.UUID

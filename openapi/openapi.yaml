@@ -26658,12 +26658,55 @@ components:
             `email` channels, when the server has a forwarding domain: another address the channel
             receives mail at, for a mailbox to forward to (its own address would loop).
             `POST …/forwarding-address/rotate` changes it.
+        origins_seen:
+          type: array
+          description: |
+            `chat` channels, on `GET /v1/channels/{channelId}` and `GET /v1/inboxes/{inboxId}/channels`
+            for owners, admins and keys: the web origins the widget was loaded from, most recently seen
+            first. An allowed origin is recorded when the widget loads or starts a session there; a
+            refused one when a page with a valid channel key is turned away (only `https` origins, at
+            most 20 per channel: a new one replaces the refused origin seen longest ago).
+            `last_seen_at` moves at most hourly; an origin not seen for 90 days is dropped. The
+            server's own origin is never listed. The first sight of an origin, and a change of its
+            `allowed`, sends the `channel.origin_seen` realtime event.
+          items:
+            $ref: "#/components/schemas/ChannelOrigin"
         created_at:
           type: string
           format: date-time
         updated_at:
           type: string
           format: date-time
+    ChannelOrigin:
+      type: object
+      required: [origin, allowed, first_seen_at, last_seen_at]
+      properties:
+        origin:
+          $ref: "#/components/schemas/Origin"
+        allowed:
+          type: boolean
+          description: Whether the channel let the page in at the last sight.
+        first_seen_at:
+          type: string
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+          description: Moves at most once an hour.
+    ChannelOriginSeen:
+      type: object
+      required: [channel_id, inbox_id, origin, allowed]
+      properties:
+        channel_id:
+          type: string
+          format: uuid
+        inbox_id:
+          type: string
+          format: uuid
+        origin:
+          $ref: "#/components/schemas/Origin"
+        allowed:
+          type: boolean
     ChannelCreate:
       type: object
       required: [kind, name]
@@ -33314,6 +33357,32 @@ components:
           format: date-time
         data:
           $ref: "#/components/schemas/InboxRef"
+    ChannelOriginSeenEvent:
+      type: object
+      description: |
+        `channel.origin_seen`: a chat channel's widget was seen on a web origin for the first time,
+        or the origin went from refused to allowed or back (see `Channel.origins_seen`). Delivered on
+        realtime and `GET /v1/events` to owners, admins and keys with `inboxes:read` that see the
+        inbox; not a webhook.
+      required: [id, type, workspace_id, inbox_id, created_at, data]
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+          enum: [channel.origin_seen]
+        workspace_id:
+          type: string
+          format: uuid
+        inbox_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        data:
+          $ref: "#/components/schemas/ChannelOriginSeen"
     ConversationReadEvent:
       type: object
       description: The receiving member's read cursor moved, in this or another tab or device.
@@ -34445,6 +34514,7 @@ components:
         - $ref: "#/components/schemas/InboxUpdatedEvent"
         - $ref: "#/components/schemas/InboxDeletedEvent"
         - $ref: "#/components/schemas/InboxAccessChangedEvent"
+        - $ref: "#/components/schemas/ChannelOriginSeenEvent"
         - $ref: "#/components/schemas/TeamEvent"
         - $ref: "#/components/schemas/ConversationSlaEvent"
         - $ref: "#/components/schemas/ConversationReadEvent"
@@ -34484,6 +34554,7 @@ components:
           inbox.updated: "#/components/schemas/InboxUpdatedEvent"
           inbox.deleted: "#/components/schemas/InboxDeletedEvent"
           inbox_access.changed: "#/components/schemas/InboxAccessChangedEvent"
+          channel.origin_seen: "#/components/schemas/ChannelOriginSeenEvent"
           team.created: "#/components/schemas/TeamEvent"
           team.updated: "#/components/schemas/TeamEvent"
           team.deleted: "#/components/schemas/TeamEvent"
@@ -34556,6 +34627,7 @@ components:
         - $ref: "#/components/schemas/InboxUpdatedEvent"
         - $ref: "#/components/schemas/InboxDeletedEvent"
         - $ref: "#/components/schemas/InboxAccessChangedEvent"
+        - $ref: "#/components/schemas/ChannelOriginSeenEvent"
         - $ref: "#/components/schemas/TeamEvent"
         - $ref: "#/components/schemas/ConversationSlaEvent"
         - $ref: "#/components/schemas/ConversationReadEvent"
@@ -34615,6 +34687,7 @@ components:
           inbox.updated: "#/components/schemas/InboxUpdatedEvent"
           inbox.deleted: "#/components/schemas/InboxDeletedEvent"
           inbox_access.changed: "#/components/schemas/InboxAccessChangedEvent"
+          channel.origin_seen: "#/components/schemas/ChannelOriginSeenEvent"
           team.created: "#/components/schemas/TeamEvent"
           team.updated: "#/components/schemas/TeamEvent"
           team.deleted: "#/components/schemas/TeamEvent"

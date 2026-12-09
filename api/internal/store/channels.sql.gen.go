@@ -72,6 +72,23 @@ func (q *Queries) DeleteChannel(ctx context.Context, arg DeleteChannelParams) er
 	return err
 }
 
+const deleteStaleChannelOrigins = `-- name: DeleteStaleChannelOrigins :execrows
+DELETE FROM channel_origins WHERE workspace_id = $1 AND last_seen_at < $2
+`
+
+type DeleteStaleChannelOriginsParams struct {
+	WorkspaceID uuid.UUID
+	Before      time.Time
+}
+
+func (q *Queries) DeleteStaleChannelOrigins(ctx context.Context, arg DeleteStaleChannelOriginsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteStaleChannelOrigins, arg.WorkspaceID, arg.Before)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const getChannel = `-- name: GetChannel :one
 SELECT id, workspace_id, inbox_id, kind, name, settings, created_at, updated_at, attachment_max_bytes, attachment_types FROM channels WHERE workspace_id = $1 AND id = $2
 `
@@ -120,6 +137,43 @@ func (q *Queries) GetChannelAttachmentLimits(ctx context.Context, arg GetChannel
 	return i, err
 }
 
+const listChannelOrigins = `-- name: ListChannelOrigins :many
+SELECT workspace_id, channel_id, origin, allowed, first_seen_at, last_seen_at FROM channel_origins WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+ORDER BY channel_id, last_seen_at DESC, origin
+`
+
+type ListChannelOriginsParams struct {
+	WorkspaceID uuid.UUID
+	ChannelIds  []uuid.UUID
+}
+
+func (q *Queries) ListChannelOrigins(ctx context.Context, arg ListChannelOriginsParams) ([]ChannelOrigin, error) {
+	rows, err := q.db.Query(ctx, listChannelOrigins, arg.WorkspaceID, arg.ChannelIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ChannelOrigin
+	for rows.Next() {
+		var i ChannelOrigin
+		if err := rows.Scan(
+			&i.WorkspaceID,
+			&i.ChannelID,
+			&i.Origin,
+			&i.Allowed,
+			&i.FirstSeenAt,
+			&i.LastSeenAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listChannels = `-- name: ListChannels :many
 SELECT id, workspace_id, inbox_id, kind, name, settings, created_at, updated_at, attachment_max_bytes, attachment_types FROM channels WHERE workspace_id = $1 AND inbox_id = $2 ORDER BY created_at, id
 `
@@ -158,6 +212,78 @@ func (q *Queries) ListChannels(ctx context.Context, arg ListChannelsParams) ([]C
 		return nil, err
 	}
 	return items, nil
+}
+
+const seeAllowedChannelOrigin = `-- name: SeeAllowedChannelOrigin :one
+INSERT INTO channel_origins AS o (workspace_id, channel_id, origin, allowed, first_seen_at, last_seen_at)
+VALUES ($1, $2, $3, true, $4, $4)
+ON CONFLICT (workspace_id, channel_id, origin) DO UPDATE SET allowed = true, last_seen_at = excluded.last_seen_at
+WHERE NOT o.allowed OR o.last_seen_at < $5
+RETURNING (old.origin IS NULL OR NOT old.allowed)::bool AS changed
+`
+
+type SeeAllowedChannelOriginParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Origin      string
+	Now         time.Time
+	StaleBefore time.Time
+}
+
+func (q *Queries) SeeAllowedChannelOrigin(ctx context.Context, arg SeeAllowedChannelOriginParams) (bool, error) {
+	row := q.db.QueryRow(ctx, seeAllowedChannelOrigin,
+		arg.WorkspaceID,
+		arg.ChannelID,
+		arg.Origin,
+		arg.Now,
+		arg.StaleBefore,
+	)
+	var changed bool
+	err := row.Scan(&changed)
+	return changed, err
+}
+
+const seeRefusedChannelOrigin = `-- name: SeeRefusedChannelOrigin :one
+WITH evict AS (
+    DELETE FROM channel_origins d
+    WHERE d.workspace_id = $1 AND d.channel_id = $2
+      AND NOT EXISTS (SELECT 1 FROM channel_origins y WHERE y.workspace_id = $1 AND y.channel_id = $2 AND y.origin = $3)
+      AND d.origin IN (
+        SELECT r.origin FROM (
+            SELECT x.origin, row_number() OVER (ORDER BY x.last_seen_at DESC, x.origin DESC) AS n FROM channel_origins x
+            WHERE x.workspace_id = $1 AND x.channel_id = $2 AND NOT x.allowed) r
+        WHERE r.n >= $6::int)
+)
+INSERT INTO channel_origins AS o (workspace_id, channel_id, origin, allowed, first_seen_at, last_seen_at)
+VALUES ($1, $2, $3, false, $4, $4)
+ON CONFLICT (workspace_id, channel_id, origin) DO UPDATE SET allowed = false, last_seen_at = excluded.last_seen_at
+WHERE o.allowed OR o.last_seen_at < $5
+RETURNING (old.origin IS NULL OR old.allowed)::bool AS changed
+`
+
+type SeeRefusedChannelOriginParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Origin      string
+	Now         time.Time
+	StaleBefore time.Time
+	MaxRefused  int32
+}
+
+// A new refused origin over the cap replaces the refused one seen longest ago, so junk origins
+// cannot keep a real one out.
+func (q *Queries) SeeRefusedChannelOrigin(ctx context.Context, arg SeeRefusedChannelOriginParams) (bool, error) {
+	row := q.db.QueryRow(ctx, seeRefusedChannelOrigin,
+		arg.WorkspaceID,
+		arg.ChannelID,
+		arg.Origin,
+		arg.Now,
+		arg.StaleBefore,
+		arg.MaxRefused,
+	)
+	var changed bool
+	err := row.Scan(&changed)
+	return changed, err
 }
 
 const updateChannel = `-- name: UpdateChannel :one

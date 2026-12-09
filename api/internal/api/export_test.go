@@ -170,3 +170,5 @@ func (x Sockets) Ready(s Socket) bool { return x.c.ready(s.s) }
 func (x Sockets) Close(s Socket) bool { return x.c.close(s.s) }
 
 func SetAddressMatchCap(n int) { addressMatchCap.Store(int64(n)) }
+
+func (s *Server) WaitOrigins() { s.origins.wg.Wait() }

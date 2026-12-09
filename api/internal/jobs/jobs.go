@@ -40,6 +40,7 @@ const (
 	IdempotencyRetention        = 24 * time.Hour
 	EmailConfirmationRetention  = 30 * 24 * time.Hour
 	FeedRetention               = 90 * 24 * time.Hour
+	ChannelOriginRetention      = 90 * 24 * time.Hour
 	UnusedOAuthClientAge        = 30 * 24 * time.Hour
 	PresenceSweepInterval       = time.Minute
 	OperatorDigestInterval      = time.Minute
@@ -521,6 +522,9 @@ func (w *EventCleanupWorker) Work(ctx context.Context, _ *river.Job[EventCleanup
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}
 		if _, err := w.Queries.DeleteOldFeed(ctx, store.DeleteOldFeedParams{WorkspaceID: id, Before: w.Now().Add(-FeedRetention)}); err != nil {
+			return fmt.Errorf("workspace %s: %w", id, err)
+		}
+		if _, err := w.Queries.DeleteStaleChannelOrigins(ctx, store.DeleteStaleChannelOriginsParams{WorkspaceID: id, Before: w.Now().Add(-ChannelOriginRetention)}); err != nil {
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}
 		if _, err := w.Queries.DeleteExpiredOAuthTokens(ctx, store.DeleteExpiredOAuthTokensParams{WorkspaceID: id, Before: w.Now()}); err != nil {

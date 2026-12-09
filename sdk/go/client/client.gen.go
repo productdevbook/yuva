@@ -2535,6 +2535,21 @@ func (e ChannelKind) Valid() bool {
 	}
 }
 
+// Defines values for ChannelOriginSeenEventType.
+const (
+	ChannelOriginSeenEventTypeChannelOriginSeen ChannelOriginSeenEventType = "channel.origin_seen"
+)
+
+// Valid indicates whether the value is a known member of the ChannelOriginSeenEventType enum.
+func (e ChannelOriginSeenEventType) Valid() bool {
+	switch e {
+	case ChannelOriginSeenEventTypeChannelOriginSeen:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ChatLauncherPosition.
 const (
 	Left  ChatLauncherPosition = "left"
@@ -13453,6 +13468,16 @@ type Channel struct {
 	Kind ChannelKind `json:"kind"`
 	Name string      `json:"name"`
 
+	// OriginsSeen `chat` channels, on `GET /v1/channels/{channelId}` and `GET /v1/inboxes/{inboxId}/channels`
+	// for owners, admins and keys: the web origins the widget was loaded from, most recently seen
+	// first. An allowed origin is recorded when the widget loads or starts a session there; a
+	// refused one when a page with a valid channel key is turned away (only `https` origins, at
+	// most 20 per channel: a new one replaces the refused origin seen longest ago).
+	// `last_seen_at` moves at most hourly; an origin not seen for 90 days is dropped. The
+	// server's own origin is never listed. The first sight of an origin, and a change of its
+	// `allowed`, sends the `channel.origin_seen` realtime event.
+	OriginsSeen *[]ChannelOrigin `json:"origins_seen,omitempty"`
+
 	// Settings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 	Settings  ChannelSettings `json:"settings"`
 	UpdatedAt time.Time       `json:"updated_at"`
@@ -13519,6 +13544,49 @@ type ChannelKind string
 type ChannelList struct {
 	Items []Channel `json:"items"`
 }
+
+// ChannelOrigin defines model for ChannelOrigin.
+type ChannelOrigin struct {
+	// Allowed Whether the channel let the page in at the last sight.
+	Allowed     bool      `json:"allowed"`
+	FirstSeenAt time.Time `json:"first_seen_at"`
+
+	// LastSeenAt Moves at most once an hour.
+	LastSeenAt time.Time `json:"last_seen_at"`
+
+	// Origin A web origin, `scheme://host[:port]`, without a path.
+	//
+	// Examples: https://www.example.com
+	Origin Origin `json:"origin"`
+}
+
+// ChannelOriginSeen defines model for ChannelOriginSeen.
+type ChannelOriginSeen struct {
+	Allowed   bool      `json:"allowed"`
+	ChannelId uuid.UUID `json:"channel_id"`
+	InboxId   uuid.UUID `json:"inbox_id"`
+
+	// Origin A web origin, `scheme://host[:port]`, without a path.
+	//
+	// Examples: https://www.example.com
+	Origin Origin `json:"origin"`
+}
+
+// ChannelOriginSeenEvent `channel.origin_seen`: a chat channel's widget was seen on a web origin for the first time,
+// or the origin went from refused to allowed or back (see `Channel.origins_seen`). Delivered on
+// realtime and `GET /v1/events` to owners, admins and keys with `inboxes:read` that see the
+// inbox; not a webhook.
+type ChannelOriginSeenEvent struct {
+	CreatedAt   time.Time                  `json:"created_at"`
+	Data        ChannelOriginSeen          `json:"data"`
+	Id          int64                      `json:"id"`
+	InboxId     uuid.UUID                  `json:"inbox_id"`
+	Type        ChannelOriginSeenEventType `json:"type"`
+	WorkspaceId uuid.UUID                  `json:"workspace_id"`
+}
+
+// ChannelOriginSeenEventType defines model for ChannelOriginSeenEvent.Type.
+type ChannelOriginSeenEventType string
 
 // ChannelSettings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 type ChannelSettings map[string]interface{}
@@ -36074,6 +36142,32 @@ func (t *RealtimeMessage) MergeInboxAccessChangedEvent(v InboxAccessChangedEvent
 	return err
 }
 
+// AsChannelOriginSeenEvent returns the union data inside the RealtimeMessage as a ChannelOriginSeenEvent
+func (t RealtimeMessage) AsChannelOriginSeenEvent() (ChannelOriginSeenEvent, error) {
+	var body ChannelOriginSeenEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChannelOriginSeenEvent overwrites any union data inside the RealtimeMessage as the provided ChannelOriginSeenEvent
+func (t *RealtimeMessage) FromChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChannelOriginSeenEvent performs a merge with any union data inside the RealtimeMessage, using the provided ChannelOriginSeenEvent
+func (t *RealtimeMessage) MergeChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTeamEvent returns the union data inside the RealtimeMessage as a TeamEvent
 func (t RealtimeMessage) AsTeamEvent() (TeamEvent, error) {
 	var body TeamEvent
@@ -37092,6 +37186,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsChangelogEntrySignal()
 	case "changelog.updated":
 		return t.AsChangelogSignal()
+	case "channel.origin_seen":
+		return t.AsChannelOriginSeenEvent()
 	case "contact.deleted":
 		return t.AsContactDeletedEvent()
 	case "contact.presence":
@@ -37537,6 +37633,32 @@ func (t *StoredEvent) FromInboxAccessChangedEvent(v InboxAccessChangedEvent) err
 
 // MergeInboxAccessChangedEvent performs a merge with any union data inside the StoredEvent, using the provided InboxAccessChangedEvent
 func (t *StoredEvent) MergeInboxAccessChangedEvent(v InboxAccessChangedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChannelOriginSeenEvent returns the union data inside the StoredEvent as a ChannelOriginSeenEvent
+func (t StoredEvent) AsChannelOriginSeenEvent() (ChannelOriginSeenEvent, error) {
+	var body ChannelOriginSeenEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChannelOriginSeenEvent overwrites any union data inside the StoredEvent as the provided ChannelOriginSeenEvent
+func (t *StoredEvent) FromChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChannelOriginSeenEvent performs a merge with any union data inside the StoredEvent, using the provided ChannelOriginSeenEvent
+func (t *StoredEvent) MergeChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -38039,6 +38161,8 @@ func (t StoredEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsChangelogEntryEvent()
 	case "changelog.entry.unpublished":
 		return t.AsChangelogEntryEvent()
+	case "channel.origin_seen":
+		return t.AsChannelOriginSeenEvent()
 	case "contact.deleted":
 		return t.AsContactDeletedEvent()
 	case "contact.read":

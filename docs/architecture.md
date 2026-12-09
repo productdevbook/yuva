@@ -1801,6 +1801,20 @@ inline thread inside a product's own panel.
   writes a minute per network, ceilings 6,000 and 12,000). An IP address
   starts at most `YUVA_ANONYMOUS_CONTACTS_PER_HOUR` (20) new anonymous visitors per channel and
   hour (`429 anonymous_limit`); resuming a visitor does not count.
+- Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
+  last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
+  visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
+  refused one when a page with a valid channel key is turned away, only for `https` origins. The
+  server decides in process before any query: one write per channel and origin an hour (sooner
+  when `allowed` changes), at most one refused write per channel a minute, key lookups for pages
+  CORS refused at most once per key and origin a minute and 10 a second in all. Writes run in the
+  background on 4 slots and are dropped when those are busy, so the widget never waits for or fails
+  on them; a dropped write takes back its throttles. A channel keeps at most 20 refused rows: a new
+  refused origin replaces the one seen longest ago, so junk origins cannot keep a real one out. The
+  cleanup job deletes rows not seen for 90 days. `Channel.origins_seen` lists them for owners,
+  admins and keys; the first sight of an origin and each change of `allowed` write the event
+  `channel.origin_seen`, delivered on realtime and `/v1/events` to the same people (keys with
+  `inboxes:read`) when they see the inbox, never a webhook.
 - Contacts see their own conversations of the inbox, messages only (no notes, no internal events),
   conversation status, and of members only the display name and initials.
 - `live` inboxes show who is available: members with access to the inbox, with an open
@@ -1823,13 +1837,6 @@ inline thread inside a product's own panel.
   language (else the inbox's), never visitor text, and it goes only to the contact's own addresses,
   never to an unconfirmed typed one. The contact's last seen time is saved before their connection is removed, so a check
   never finds them both disconnected and not recently seen.
-
-**Widget origins seen (M45 API, package M).** `channel_origins` records the origin of every widget session
-that starts (at most once an hour per origin) and, for a refused CORS origin with a valid channel key, only an
-`https` origin, at most one write a minute and at most 20 refused rows per channel. `Channel.origins_seen`
-lists them for owners, admins and `inboxes:read`; the first sight writes the realtime event
-`channel.origin_seen` to members who see the inbox, never a webhook. Rows without a sight for 90 days are
-deleted. Only the origin is kept, no visitor data.
 
 ### In-app messaging (mobile)
 
