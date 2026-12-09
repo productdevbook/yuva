@@ -58,6 +58,12 @@ function GrantRow({ g, onRevoke }: { g: OAuthGrant; onRevoke: () => void }) {
           {canManage && `${who} · `}
           {g.resource === "mcp" ? <Trans>MCP only</Trans> : <Trans>Full API</Trans>}
           {" · "}
+          {g.drafts_only && (
+            <>
+              <Trans>Drafts only: a member reviews and sends</Trans>
+              {" · "}
+            </>
+          )}
           {used ? <Trans>last used {used}</Trans> : <Trans>never used</Trans>}
           {" · "}
           <Plural value={g.requests_this_month} one="# request this month" other="# requests this month" />

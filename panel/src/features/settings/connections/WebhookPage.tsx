@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, WebhookIcon } from "lucide-react"
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
 import { CopyText } from "@/components/CopyText"
@@ -140,9 +140,13 @@ function Address({ e }: { e: WebhookEndpoint }) {
           [
             t`Product`,
             e.inbox_id ? (
-              <Trans key="p">{product}: receives only this product’s events</Trans>
+              <Fragment key="p">
+                <Trans>{product}: receives only this product’s events</Trans>
+              </Fragment>
             ) : (
-              <Trans key="p">All products</Trans>
+              <Fragment key="p">
+                <Trans>All products</Trans>
+              </Fragment>
             ),
           ],
         ]}

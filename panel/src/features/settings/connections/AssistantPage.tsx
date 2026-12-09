@@ -69,6 +69,12 @@ export function AssistantPage() {
                 <Trans>last used {used}</Trans>
               </>
             )}
+            {g.drafts_only && (
+              <>
+                {" · "}
+                <Trans>drafts only</Trans>
+              </>
+            )}
           </>
         ) : (
           <span role="status">
@@ -134,7 +140,8 @@ export function AssistantPage() {
             <p>
               {sends ? (
                 <Trans>
-                  <b>Bots may send</b> is on, so an assistant allowed to write messages sends replies itself.
+                  <b>Bots may send</b> is on, so an assistant allowed to write messages sends replies itself, unless it
+                  was connected as drafts only.
                 </Trans>
               ) : (
                 <Trans>

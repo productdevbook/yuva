@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { WorkflowIcon } from "lucide-react"
-import { useEffect } from "react"
+import { Fragment, useEffect } from "react"
 import { useLocation, useNavigate, useParams } from "react-router"
 
 import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
@@ -40,12 +40,24 @@ function Summary({ rule }: { rule: AutomationRule }) {
   const inbox = useRuleInbox(rule.inbox_id ?? "")
   const list = (items: string[]) => new Intl.ListFormat(i18n.locale).format(items)
   const rows: [React.ReactNode, string][] = [
-    [<Trans key="when">When</Trans>, [text.trigger[rule.trigger], inbox?.name].filter(Boolean).join(" · ")],
     [
-      <Trans key="if">If</Trans>,
+      <Fragment key="when">
+        <Trans>When</Trans>
+      </Fragment>,
+      [text.trigger[rule.trigger], inbox?.name].filter(Boolean).join(" · "),
+    ],
+    [
+      <Fragment key="if">
+        <Trans>If</Trans>
+      </Fragment>,
       list(rule.conditions.map((c) => `${text.field[c.field]} ${text.operator[c.operator]}`)),
     ],
-    [<Trans key="then">Then</Trans>, list(rule.actions.map((a) => text.action[a.type]))],
+    [
+      <Fragment key="then">
+        <Trans>Then</Trans>
+      </Fragment>,
+      list(rule.actions.map((a) => text.action[a.type])),
+    ],
   ]
   return (
     <Card bare>
